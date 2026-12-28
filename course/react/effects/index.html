@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -119,6 +119,7 @@
       <p class="lede">Effect paint ke baad chalta hai taaki subscription ya timer sync rahe, aur cleanup return kar sake. Rules of hooks: top level, same order, sirf component ya custom hook se.</p>
       <ul class="meta">
         <li>15 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=effect">effect</a> <a class="tag" href="../../../search/?tag=useEffect">useEffect</a> <a class="tag" href="../../../search/?tag=rules-of-hooks">rules-of-hooks</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-paint-ke-baad">1. Paint ke baad</a><ol><li><a href="#hi-11-effect-ki-definition">1.1 Effect ki definition</a></li><li><a href="#hi-12-cleanup">1.2 Cleanup</a></li></ol></li><li><a href="#hi-2-rules-of-hooks">2. Rules of hooks</a><ol><li><a href="#hi-21-top-level">2.1 Top level</a></li><li><a href="#hi-22-custom-hook">2.2 Custom hook</a></li></ol></li><li><a href="#hi-3-dependencies">3. Dependencies</a><ol><li><a href="#hi-31-array">3.1 Array</a></li><li><a href="#hi-32-loop-se-bacho">3.2 Loop se bacho</a></li></ol></li><li><a href="#hi-4-event-nahi">4. Event nahi</a><ol><li><a href="#hi-41-click-alag-hai">4.1 Click alag hai</a></li><li><a href="#hi-42-teen-rules-yaad">4.2 Teen rules yaad</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
@@ -247,6 +248,7 @@ useState,useEffect,useMemo</code></pre></figure>
       <p class="lede">An effect runs after paint so a subscription or timer can stay in sync, and it can return a cleanup. Rules of hooks: top level, same order, only from a component or a custom hook.</p>
       <ul class="meta">
         <li>15 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=effect">effect</a> <a class="tag" href="../../../search/?tag=useEffect">useEffect</a> <a class="tag" href="../../../search/?tag=rules-of-hooks">rules-of-hooks</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-after-paint">1. After paint</a><ol><li><a href="#en-11-the-effect-definition">1.1 The effect definition</a></li><li><a href="#en-12-cleanup">1.2 Cleanup</a></li></ol></li><li><a href="#en-2-rules-of-hooks">2. Rules of hooks</a><ol><li><a href="#en-21-top-level">2.1 Top level</a></li><li><a href="#en-22-a-custom-hook">2.2 A custom hook</a></li></ol></li><li><a href="#en-3-dependencies">3. Dependencies</a><ol><li><a href="#en-31-the-array">3.1 The array</a></li><li><a href="#en-32-avoid-a-loop">3.2 Avoid a loop</a></li></ol></li><li><a href="#en-4-not-an-event">4. Not an event</a><ol><li><a href="#en-41-a-click-is-different">4.1 A click is different</a></li><li><a href="#en-42-three-rules-to-remember">4.2 Three rules to remember</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>

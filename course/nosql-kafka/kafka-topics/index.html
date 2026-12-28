@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Topic append-only log hai. Consumer padhne par message nahi mitaata. Offset 0 se dubara padh sakte ho.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=topic">topic</a> <a class="tag" href="../../../search/?tag=offset">offset</a> <a class="tag" href="../../../search/?tag=log">log</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-topic-banana-aur-likhna">Topic banana aur likhna</a></li><li><a href="#hi-padhna-aur-dubara-padhna">Padhna aur dubara padhna</a></li><li><a href="#hi-retention-aur-compaction-log-hamesha-nahi-rehta">Retention aur compaction: log hamesha nahi rehta</a></li><li><a href="#hi-schema-registry-bytes-ko-ek-contract-chahiye">Schema registry: bytes ko ek contract chahiye</a></li><li><a href="#hi-failure-modes-aur-unke-fix">Failure modes aur unke fix</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -191,6 +192,7 @@ paid</code></pre></figure>
       <p class="lede">A topic is an append-only log. A consumer does not delete a message by reading it. You can read again from offset 0.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=topic">topic</a> <a class="tag" href="../../../search/?tag=offset">offset</a> <a class="tag" href="../../../search/?tag=log">log</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-creating-a-topic-and-writing">Creating a topic and writing</a></li><li><a href="#en-reading-and-reading-again">Reading, and reading again</a></li><li><a href="#en-retention-and-compaction-the-log-is-not-forever">Retention and compaction: the log is not forever</a></li><li><a href="#en-schema-registry-bytes-need-a-contract">Schema registry: bytes need a contract</a></li><li><a href="#en-failure-modes-and-fixes">Failure modes and fixes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

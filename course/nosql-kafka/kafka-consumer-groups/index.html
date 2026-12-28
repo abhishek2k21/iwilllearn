@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Ek group partitions baantta hai. Doosra group wahi topic dubara padhta hai. Rebalance bacha hua member ko tukda de deta hai.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=consumer-group">consumer-group</a> <a class="tag" href="../../../search/?tag=rebalance">rebalance</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-group-kaam-banta-hai">Ek group, kaam banta hai</a></li><li><a href="#hi-doosra-group-dubara-padhta-hai">Doosra group dubara padhta hai</a></li><li><a href="#hi-rebalance">Rebalance</a></li><li><a href="#hi-eager-aur-cooperative-rebalance">Eager aur cooperative rebalance</a></li><li><a href="#hi-lag-ek-rate-ki-problem-hai-sirf-ek-number-nahi">Lag ek rate ki problem hai, sirf ek number nahi</a></li><li><a href="#hi-failure-modes-aur-unke-fix">Failure modes aur unke fix</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -185,6 +186,7 @@ billing  orders  1          1               0    member-a</code></pre></figure>
       <p class="lede">One group splits the partitions. A second group reads the same topic again. A rebalance gives the remaining member the slice.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=consumer-group">consumer-group</a> <a class="tag" href="../../../search/?tag=rebalance">rebalance</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-one-group-splits-the-work">One group splits the work</a></li><li><a href="#en-a-second-group-reads-again">A second group reads again</a></li><li><a href="#en-rebalance">Rebalance</a></li><li><a href="#en-eager-versus-cooperative-rebalance">Eager versus cooperative rebalance</a></li><li><a href="#en-lag-is-a-rate-problem-not-just-a-number">Lag is a rate problem, not just a number</a></li><li><a href="#en-failure-modes-and-fixes">Failure modes and fixes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

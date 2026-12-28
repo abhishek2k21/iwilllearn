@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Direct exchange routing key billing se queue tak pahunchta hai. Message basicAck tak unacknowledged rehta hai.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=rabbitmq">rabbitmq</a> <a class="tag" href="../../../search/?tag=amqp">amqp</a> <a class="tag" href="../../../search/?tag=ack">ack</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-exchange-route-karta-hai-queue-message-rakhti-hai">Exchange route karta hai, queue message rakhti hai</a></li><li><a href="#hi-basicack-tak-message-unacknowledged-rehta-hai">basicAck tak message unacknowledged rehta hai</a></li><li><a href="#hi-fanout-direct-aur-topic">Fanout, direct, aur topic</a></li><li><a href="#hi-ack-nack-aur-dead-letter-exchange">Ack, nack aur dead-letter exchange</a></li><li><a href="#hi-quorum-queues-classic-mirrored-queues-nahi">Quorum queues, classic mirrored queues nahi</a></li><li><a href="#hi-kafka-ya-rabbitmq">Kafka ya RabbitMQ?</a></li><li><a href="#hi-failure-modes-aur-unke-fix">Failure modes aur unke fix</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -223,6 +224,7 @@ channel.basicConsume(<span class="tok-s">&quot;billing.q&quot;</span>, <span cla
       <p class="lede">A direct exchange routes the billing key to a queue. The message stays unacknowledged until basicAck.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=rabbitmq">rabbitmq</a> <a class="tag" href="../../../search/?tag=amqp">amqp</a> <a class="tag" href="../../../search/?tag=ack">ack</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-exchange-routes-and-the-queue-holds-the-message">The exchange routes, and the queue holds the message</a></li><li><a href="#en-the-message-stays-unacknowledged-until-basicack">The message stays unacknowledged until basicAck</a></li><li><a href="#en-fanout-direct-and-topic">Fanout, direct, and topic</a></li><li><a href="#en-ack-nack-and-the-dead-letter-exchange">Ack, nack, and the dead-letter exchange</a></li><li><a href="#en-quorum-queues-not-classic-mirrored-queues">Quorum queues, not classic mirrored queues</a></li><li><a href="#en-kafka-or-rabbitmq">Kafka or RabbitMQ?</a></li><li><a href="#en-failure-modes-and-fixes">Failure modes and fixes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

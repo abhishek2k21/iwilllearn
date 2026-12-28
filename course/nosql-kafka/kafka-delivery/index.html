@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Commit pehle ho to message kho sakta hai. Kaam pehle ho to message dohra sakta hai. Doosri baar wahi payment id ignore hoti hai.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=delivery">delivery</a> <a class="tag" href="../../../search/?tag=commit">commit</a> <a class="tag" href="../../../search/?tag=idempotent">idempotent</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-commit-ka-order">Commit ka order</a></li><li><a href="#hi-doosri-baar-ignore">Doosri baar ignore</a></li><li><a href="#hi-acks-isr-aur-mininsyncreplicas-durability-ka-hisaab">acks, ISR aur min.insync.replicas: durability ka hisaab</a></li><li><a href="#hi-exactly-once-ki-ek-seema-hai">Exactly-once ki ek seema hai</a></li><li><a href="#hi-failure-modes-aur-unke-fix">Failure modes aur unke fix</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -197,6 +198,7 @@ ignored pay-12</code></pre></figure>
       <p class="lede">A commit first can lose a message. Work first can repeat a message. The same payment id is ignored the second time.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=delivery">delivery</a> <a class="tag" href="../../../search/?tag=commit">commit</a> <a class="tag" href="../../../search/?tag=idempotent">idempotent</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-order-of-the-commit">The order of the commit</a></li><li><a href="#en-ignore-the-second-time">Ignore the second time</a></li><li><a href="#en-acks-isr-and-mininsyncreplicas-the-durability-math">acks, ISR, and min.insync.replicas: the durability math</a></li><li><a href="#en-exactly-once-has-a-scope">Exactly-once has a scope</a></li><li><a href="#en-failure-modes-and-fixes">Failure modes and fixes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -119,6 +119,7 @@
       <p class="lede">Span, trace, W3C traceparent propagation, baggage ki limits, aur head vs tail sampling ka hisaab.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=opentelemetry">opentelemetry</a> <a class="tag" href="../../../search/?tag=span">span</a> <a class="tag" href="../../../search/?tag=trace">trace</a> <a class="tag" href="../../../search/?tag=sampling">sampling</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-span-log-ya-metric-sawaal-se-chuno">Span, log, ya metric: sawaal se chuno</a></li><li><a href="#hi-context-propagation-traceparent-aur-baggage">Context propagation: traceparent aur baggage</a></li><li><a href="#hi-sampling-head-vs-tail">Sampling: head vs tail</a></li><li><a href="#hi-cardinality-aur-span-attributes">Cardinality aur span attributes</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -220,6 +221,7 @@ duration_ms=640 status=OK payment.method=card</code></pre></figure>
       <p class="lede">Spans, traces, W3C traceparent propagation, baggage caveats, and head vs tail sampling with the math.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=opentelemetry">opentelemetry</a> <a class="tag" href="../../../search/?tag=span">span</a> <a class="tag" href="../../../search/?tag=trace">trace</a> <a class="tag" href="../../../search/?tag=sampling">sampling</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-span-log-or-metric-pick-by-question">Span, log, or metric: pick by question</a></li><li><a href="#en-context-propagation-traceparent-and-baggage">Context propagation: traceparent and baggage</a></li><li><a href="#en-sampling-head-vs-tail">Sampling: head vs tail</a></li><li><a href="#en-cardinality-and-span-attributes">Cardinality and span attributes</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
