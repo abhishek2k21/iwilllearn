@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Career</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">English: Zero to Expert</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Interview Preparation</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Resume, LinkedIn &amp; Job Hunt</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/agile/">Agile, Scrum &amp; Jira</a></li><li><span class="soon"><span class="nav-title">Engineering Communication</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">Explain in 60 seconds, with one work sentence, how release can be both a noun and a verb, and name the subject and verb in your sentence.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">Release means release only, in sentence words are just words, grammar is not important for speaking.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">In 'I sent the release note', I is the subject and sent is the verb, and release describes the note. But in 'we release on Friday', release is the verb itself. The job of the word decides what it is.</p>
         </div>
       </div>
@@ -188,7 +188,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The quick deploy failed" aria-label="Play: The quick deploy failed">🔊</button><span class="speak__say">The quick deploy failed</span><span class="speak__gloss">quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The quick deploy failed" aria-label="Play: The quick deploy failed"><span aria-hidden="true">🔊</span></button><span class="speak__say">The quick deploy failed</span><span class="speak__gloss">quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.</span></li></ul>
   </div>
 <p>Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.</p>
 <h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
@@ -200,7 +200,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I sent the release." aria-label="Play: I sent the release.">🔊</button><span class="speak__say">I sent the release.</span><span class="speak__gloss">I subject hai, sent verb hai, release noun hai. Kaam pe yahi teen kaafi hain shuruat ke liye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I sent the release notes to the team." aria-label="Play: I sent the release notes to the team.">🔊</button><span class="speak__say">I sent the release notes to the team.</span><span class="speak__gloss">Release notes noun hai, sent verb hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The evening bus is late." aria-label="Play: The evening bus is late.">🔊</button><span class="speak__say">The evening bus is late.</span><span class="speak__gloss">Bus noun hai, evening adjective hai, late bhi noun ko bata raha hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I closed the kitchen window quietly." aria-label="Play: I closed the kitchen window quietly.">🔊</button><span class="speak__say">I closed the kitchen window quietly.</span><span class="speak__gloss">closed verb hai, quietly adverb hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The quick deploy failed." aria-label="Play: The quick deploy failed.">🔊</button><span class="speak__say">The quick deploy failed.</span><span class="speak__gloss">quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think.">🔊</button><span class="speak__say">Let me think.</span><span class="speak__gloss">Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Which word is the verb in that line?" aria-label="Play: Which word is the verb in that line?">🔊</button><span class="speak__say">Which word is the verb in that line?</span><span class="speak__gloss">Unse poochho ki line mein verb kaun sa shabd hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="It was a quick deploy." aria-label="Play: It was a quick deploy.">🔊</button><span class="speak__say">It was a quick deploy.</span><span class="speak__gloss">Turn ki doosri line, detail ke liye.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I sent the release." aria-label="Play: I sent the release."><span aria-hidden="true">🔊</span></button><span class="speak__say">I sent the release.</span><span class="speak__gloss">I subject hai, sent verb hai, release noun hai. Kaam pe yahi teen kaafi hain shuruat ke liye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I sent the release notes to the team." aria-label="Play: I sent the release notes to the team."><span aria-hidden="true">🔊</span></button><span class="speak__say">I sent the release notes to the team.</span><span class="speak__gloss">Release notes noun hai, sent verb hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The evening bus is late." aria-label="Play: The evening bus is late."><span aria-hidden="true">🔊</span></button><span class="speak__say">The evening bus is late.</span><span class="speak__gloss">Bus noun hai, evening adjective hai, late bhi noun ko bata raha hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I closed the kitchen window quietly." aria-label="Play: I closed the kitchen window quietly."><span aria-hidden="true">🔊</span></button><span class="speak__say">I closed the kitchen window quietly.</span><span class="speak__gloss">closed verb hai, quietly adverb hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The quick deploy failed." aria-label="Play: The quick deploy failed."><span aria-hidden="true">🔊</span></button><span class="speak__say">The quick deploy failed.</span><span class="speak__gloss">quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think."><span aria-hidden="true">🔊</span></button><span class="speak__say">Let me think.</span><span class="speak__gloss">Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Which word is the verb in that line?" aria-label="Play: Which word is the verb in that line?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Which word is the verb in that line?</span><span class="speak__gloss">Unse poochho ki line mein verb kaun sa shabd hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="It was a quick deploy." aria-label="Play: It was a quick deploy."><span aria-hidden="true">🔊</span></button><span class="speak__say">It was a quick deploy.</span><span class="speak__gloss">Turn ki doosri line, detail ke liye.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -269,11 +269,11 @@
       <p class="interview-mode__prompt" lang="en">Explain in 60 seconds, with one work sentence, how release can be both a noun and a verb, and name the subject and verb in your sentence.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">Release means release only, in sentence words are just words, grammar is not important for speaking.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">In 'I sent the release note', I is the subject and sent is the verb, and release describes the note. But in 'we release on Friday', release is the verb itself. The job of the word decides what it is.</p>
         </div>
       </div>
@@ -322,7 +322,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The quick deploy failed" aria-label="Play: The quick deploy failed">🔊</button><span class="speak__say">The quick deploy failed</span><span class="speak__gloss">Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The quick deploy failed" aria-label="Play: The quick deploy failed"><span aria-hidden="true">🔊</span></button><span class="speak__say">The quick deploy failed</span><span class="speak__gloss">Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.</span></li></ul>
   </div>
 <p>Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.</p>
 <h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
@@ -334,7 +334,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I sent the release." aria-label="Play: I sent the release.">🔊</button><span class="speak__say">I sent the release.</span><span class="speak__gloss">I is the pronoun, sent is the verb, and release is the noun. At work, those three jobs cover most lines you need.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I sent the release notes to the team." aria-label="Play: I sent the release notes to the team.">🔊</button><span class="speak__say">I sent the release notes to the team.</span><span class="speak__gloss">Use this with a teammate or a manager.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The evening bus is late." aria-label="Play: The evening bus is late.">🔊</button><span class="speak__say">The evening bus is late.</span><span class="speak__gloss">Use this outside, with a driver, a shop, or a stranger.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I closed the kitchen window quietly." aria-label="Play: I closed the kitchen window quietly.">🔊</button><span class="speak__say">I closed the kitchen window quietly.</span><span class="speak__gloss">Use this at home, with family or the people you live with.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The quick deploy failed." aria-label="Play: The quick deploy failed.">🔊</button><span class="speak__say">The quick deploy failed.</span><span class="speak__gloss">Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think.">🔊</button><span class="speak__say">Let me think.</span><span class="speak__gloss">Use this when you need a second, then finish the main line.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Which word is the verb in that line?" aria-label="Play: Which word is the verb in that line?">🔊</button><span class="speak__say">Which word is the verb in that line?</span><span class="speak__gloss">Ask this back so the other person has a turn.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="It was a quick deploy." aria-label="Play: It was a quick deploy.">🔊</button><span class="speak__say">It was a quick deploy.</span><span class="speak__gloss">The second line of the short turn. Add it only if they are still listening.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I sent the release." aria-label="Play: I sent the release."><span aria-hidden="true">🔊</span></button><span class="speak__say">I sent the release.</span><span class="speak__gloss">I is the pronoun, sent is the verb, and release is the noun. At work, those three jobs cover most lines you need.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I sent the release notes to the team." aria-label="Play: I sent the release notes to the team."><span aria-hidden="true">🔊</span></button><span class="speak__say">I sent the release notes to the team.</span><span class="speak__gloss">Use this with a teammate or a manager.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The evening bus is late." aria-label="Play: The evening bus is late."><span aria-hidden="true">🔊</span></button><span class="speak__say">The evening bus is late.</span><span class="speak__gloss">Use this outside, with a driver, a shop, or a stranger.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I closed the kitchen window quietly." aria-label="Play: I closed the kitchen window quietly."><span aria-hidden="true">🔊</span></button><span class="speak__say">I closed the kitchen window quietly.</span><span class="speak__gloss">Use this at home, with family or the people you live with.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The quick deploy failed." aria-label="Play: The quick deploy failed."><span aria-hidden="true">🔊</span></button><span class="speak__say">The quick deploy failed.</span><span class="speak__gloss">Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think."><span aria-hidden="true">🔊</span></button><span class="speak__say">Let me think.</span><span class="speak__gloss">Use this when you need a second, then finish the main line.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Which word is the verb in that line?" aria-label="Play: Which word is the verb in that line?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Which word is the verb in that line?</span><span class="speak__gloss">Ask this back so the other person has a turn.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="It was a quick deploy." aria-label="Play: It was a quick deploy."><span aria-hidden="true">🔊</span></button><span class="speak__say">It was a quick deploy.</span><span class="speak__gloss">The second line of the short turn. Add it only if they are still listening.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
