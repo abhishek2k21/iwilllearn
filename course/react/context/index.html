@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">Theme, locale, and the current user are prop-drilled through six levels, but putting everything in context made the whole app re-render. In 90 seconds: what belongs in context and how do you limit re-renders?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">Context is for global data like theme and user, so we put shared values there and any component can read them without props passing.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">Context fits low-frequency, widely read values like theme and locale; fast-changing state like form input or scroll position does not, because every consumer re-renders when the provider value identity changes. I split contexts by change frequency, memoize the provider value, and keep server data in a query cache instead. Guard: a missing provider should fail loudly with a clear error, not silently use a stale default.</p>
         </div>
       </div>
@@ -243,7 +243,7 @@ signed-out</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Context lets distant components read a value without middle props." aria-label="Play: Context lets distant components read a value without middle props.">🔊</button><span class="speak__say">Context lets distant components read a value without middle props.</span><span class="speak__gloss">Beech ke layouts theme nahi padhte.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Outside the provider I get the fallback." aria-label="Play: Outside the provider I get the fallback.">🔊</button><span class="speak__say">Outside the provider I get the fallback.</span><span class="speak__gloss">light fallback hai, dark provider ki value hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A missing name is signed-out, not a guest user." aria-label="Play: A missing name is signed-out, not a guest user.">🔊</button><span class="speak__say">A missing name is signed-out, not a guest user.</span><span class="speak__gloss">Fallback asli session nahi hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split theme and user so they do not wake each other." aria-label="Play: I split theme and user so they do not wake each other.">🔊</button><span class="speak__say">I split theme and user so they do not wake each other.</span><span class="speak__gloss">Ek object har reader ko jaga deta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="useContext is a hook, so I call it at the top." aria-label="Play: useContext is a hook, so I call it at the top.">🔊</button><span class="speak__say">useContext is a hook, so I call it at the top.</span><span class="speak__gloss">Condition value pe lagti hai, call pe nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Two close children should use props, not context." aria-label="Play: Two close children should use props, not context.">🔊</button><span class="speak__say">Two close children should use props, not context.</span><span class="speak__gloss">Pickup lift tha, context nahi.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Context lets distant components read a value without middle props." aria-label="Play: Context lets distant components read a value without middle props."><span aria-hidden="true">🔊</span></button><span class="speak__say">Context lets distant components read a value without middle props.</span><span class="speak__gloss">Beech ke layouts theme nahi padhte.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Outside the provider I get the fallback." aria-label="Play: Outside the provider I get the fallback."><span aria-hidden="true">🔊</span></button><span class="speak__say">Outside the provider I get the fallback.</span><span class="speak__gloss">light fallback hai, dark provider ki value hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A missing name is signed-out, not a guest user." aria-label="Play: A missing name is signed-out, not a guest user."><span aria-hidden="true">🔊</span></button><span class="speak__say">A missing name is signed-out, not a guest user.</span><span class="speak__gloss">Fallback asli session nahi hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split theme and user so they do not wake each other." aria-label="Play: I split theme and user so they do not wake each other."><span aria-hidden="true">🔊</span></button><span class="speak__say">I split theme and user so they do not wake each other.</span><span class="speak__gloss">Ek object har reader ko jaga deta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="useContext is a hook, so I call it at the top." aria-label="Play: useContext is a hook, so I call it at the top."><span aria-hidden="true">🔊</span></button><span class="speak__say">useContext is a hook, so I call it at the top.</span><span class="speak__gloss">Condition value pe lagti hai, call pe nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Two close children should use props, not context." aria-label="Play: Two close children should use props, not context."><span aria-hidden="true">🔊</span></button><span class="speak__say">Two close children should use props, not context.</span><span class="speak__gloss">Pickup lift tha, context nahi.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -312,11 +312,11 @@ signed-out</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">Theme, locale, and the current user are prop-drilled through six levels, but putting everything in context made the whole app re-render. In 90 seconds: what belongs in context and how do you limit re-renders?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">Context is for global data like theme and user, so we put shared values there and any component can read them without props passing.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">Context fits low-frequency, widely read values like theme and locale; fast-changing state like form input or scroll position does not, because every consumer re-renders when the provider value identity changes. I split contexts by change frequency, memoize the provider value, and keep server data in a query cache instead. Guard: a missing provider should fail loudly with a clear error, not silently use a stale default.</p>
         </div>
       </div>
@@ -420,7 +420,7 @@ signed-out</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Context lets distant components read a value without middle props." aria-label="Play: Context lets distant components read a value without middle props.">🔊</button><span class="speak__say">Context lets distant components read a value without middle props.</span><span class="speak__gloss">Middle layouts do not read the theme.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Outside the provider I get the fallback." aria-label="Play: Outside the provider I get the fallback.">🔊</button><span class="speak__say">Outside the provider I get the fallback.</span><span class="speak__gloss">light is the fallback. dark is the provider value.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A missing name is signed-out, not a guest user." aria-label="Play: A missing name is signed-out, not a guest user.">🔊</button><span class="speak__say">A missing name is signed-out, not a guest user.</span><span class="speak__gloss">Do not treat the fallback as a real session.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split theme and user so they do not wake each other." aria-label="Play: I split theme and user so they do not wake each other.">🔊</button><span class="speak__say">I split theme and user so they do not wake each other.</span><span class="speak__gloss">One object wakes every reader.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="useContext is a hook, so I call it at the top." aria-label="Play: useContext is a hook, so I call it at the top.">🔊</button><span class="speak__say">useContext is a hook, so I call it at the top.</span><span class="speak__gloss">The condition sits on the value, not on the call.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Two close children should use props, not context." aria-label="Play: Two close children should use props, not context.">🔊</button><span class="speak__say">Two close children should use props, not context.</span><span class="speak__gloss">Pickup was a lift, not context.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Context lets distant components read a value without middle props." aria-label="Play: Context lets distant components read a value without middle props."><span aria-hidden="true">🔊</span></button><span class="speak__say">Context lets distant components read a value without middle props.</span><span class="speak__gloss">Middle layouts do not read the theme.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Outside the provider I get the fallback." aria-label="Play: Outside the provider I get the fallback."><span aria-hidden="true">🔊</span></button><span class="speak__say">Outside the provider I get the fallback.</span><span class="speak__gloss">light is the fallback. dark is the provider value.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A missing name is signed-out, not a guest user." aria-label="Play: A missing name is signed-out, not a guest user."><span aria-hidden="true">🔊</span></button><span class="speak__say">A missing name is signed-out, not a guest user.</span><span class="speak__gloss">Do not treat the fallback as a real session.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split theme and user so they do not wake each other." aria-label="Play: I split theme and user so they do not wake each other."><span aria-hidden="true">🔊</span></button><span class="speak__say">I split theme and user so they do not wake each other.</span><span class="speak__gloss">One object wakes every reader.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="useContext is a hook, so I call it at the top." aria-label="Play: useContext is a hook, so I call it at the top."><span aria-hidden="true">🔊</span></button><span class="speak__say">useContext is a hook, so I call it at the top.</span><span class="speak__gloss">The condition sits on the value, not on the call.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Two close children should use props, not context." aria-label="Play: Two close children should use props, not context."><span aria-hidden="true">🔊</span></button><span class="speak__say">Two close children should use props, not context.</span><span class="speak__gloss">Pickup was a lift, not context.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

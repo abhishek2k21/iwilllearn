@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">A form reloads the page on submit, a button fires during render, and a delete click also triggers the row click. In 90 seconds: explain handler references, preventDefault, and event bubbling fixes.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">We use onClick for button and onSubmit for form. In submit we call preventDefault so page does not reload, and handler runs on click.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">onClick takes a function reference; onClick={save()} calls it during render, which is the classic bug. Submit handlers call preventDefault to stop the browser navigation, then validate and send. Clicks bubble from child to parent, so the delete button stops propagation when the row also has a handler. Trade-off: stopping propagation everywhere breaks analytics and menus, so I stop it only where two actions truly conflict.</p>
         </div>
       </div>
@@ -218,7 +218,7 @@ rejected</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I pass a function to onClick. I do not call it there." aria-label="Play: I pass a function to onClick. I do not call it there.">🔊</button><span class="speak__say">I pass a function to onClick. I do not call it there.</span><span class="speak__gloss">Parentheses render ke dauran call kar dete hain.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I narrow the event type before I act." aria-label="Play: I narrow the event type before I act.">🔊</button><span class="speak__say">I narrow the event type before I act.</span><span class="speak__gloss">Submit click handler ka kaam nahi hota.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="preventDefault stops the form from reloading." aria-label="Play: preventDefault stops the form from reloading.">🔊</button><span class="speak__say">preventDefault stops the form from reloading.</span><span class="speak__gloss">Yeh sirf is event ka default rokta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I copy event fields before I await." aria-label="Play: I copy event fields before I await.">🔊</button><span class="speak__say">I copy event fields before I await.</span><span class="speak__gloss">Amount local variable mein rehna chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A click is a handler. A socket is an effect." aria-label="Play: A click is a handler. A socket is an effect.">🔊</button><span class="speak__say">A click is a handler. A socket is an effect.</span><span class="speak__gloss">Page khulte hi pay nahi hona chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I update state in the handler and let the next render show it." aria-label="Play: I update state in the handler and let the next render show it.">🔊</button><span class="speak__say">I update state in the handler and let the next render show it.</span><span class="speak__gloss">DOM ko haath se mat likho, yeh React se ladta hai.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I pass a function to onClick. I do not call it there." aria-label="Play: I pass a function to onClick. I do not call it there."><span aria-hidden="true">🔊</span></button><span class="speak__say">I pass a function to onClick. I do not call it there.</span><span class="speak__gloss">Parentheses render ke dauran call kar dete hain.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I narrow the event type before I act." aria-label="Play: I narrow the event type before I act."><span aria-hidden="true">🔊</span></button><span class="speak__say">I narrow the event type before I act.</span><span class="speak__gloss">Submit click handler ka kaam nahi hota.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="preventDefault stops the form from reloading." aria-label="Play: preventDefault stops the form from reloading."><span aria-hidden="true">🔊</span></button><span class="speak__say">preventDefault stops the form from reloading.</span><span class="speak__gloss">Yeh sirf is event ka default rokta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I copy event fields before I await." aria-label="Play: I copy event fields before I await."><span aria-hidden="true">🔊</span></button><span class="speak__say">I copy event fields before I await.</span><span class="speak__gloss">Amount local variable mein rehna chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A click is a handler. A socket is an effect." aria-label="Play: A click is a handler. A socket is an effect."><span aria-hidden="true">🔊</span></button><span class="speak__say">A click is a handler. A socket is an effect.</span><span class="speak__gloss">Page khulte hi pay nahi hona chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I update state in the handler and let the next render show it." aria-label="Play: I update state in the handler and let the next render show it."><span aria-hidden="true">🔊</span></button><span class="speak__say">I update state in the handler and let the next render show it.</span><span class="speak__gloss">DOM ko haath se mat likho, yeh React se ladta hai.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -287,11 +287,11 @@ rejected</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">A form reloads the page on submit, a button fires during render, and a delete click also triggers the row click. In 90 seconds: explain handler references, preventDefault, and event bubbling fixes.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">We use onClick for button and onSubmit for form. In submit we call preventDefault so page does not reload, and handler runs on click.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">onClick takes a function reference; onClick={save()} calls it during render, which is the classic bug. Submit handlers call preventDefault to stop the browser navigation, then validate and send. Clicks bubble from child to parent, so the delete button stops propagation when the row also has a handler. Trade-off: stopping propagation everywhere breaks analytics and menus, so I stop it only where two actions truly conflict.</p>
         </div>
       </div>
@@ -370,7 +370,7 @@ rejected</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I pass a function to onClick. I do not call it there." aria-label="Play: I pass a function to onClick. I do not call it there.">🔊</button><span class="speak__say">I pass a function to onClick. I do not call it there.</span><span class="speak__gloss">Parentheses call it during render.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I narrow the event type before I act." aria-label="Play: I narrow the event type before I act.">🔊</button><span class="speak__say">I narrow the event type before I act.</span><span class="speak__gloss">Submit is not the click handler's job.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="preventDefault stops the form from reloading." aria-label="Play: preventDefault stops the form from reloading.">🔊</button><span class="speak__say">preventDefault stops the form from reloading.</span><span class="speak__gloss">It stops only this event's default.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I copy event fields before I await." aria-label="Play: I copy event fields before I await.">🔊</button><span class="speak__say">I copy event fields before I await.</span><span class="speak__gloss">The amount should live in a local variable.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A click is a handler. A socket is an effect." aria-label="Play: A click is a handler. A socket is an effect.">🔊</button><span class="speak__say">A click is a handler. A socket is an effect.</span><span class="speak__gloss">Pay should not happen just because the page opened.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I update state in the handler and let the next render show it." aria-label="Play: I update state in the handler and let the next render show it.">🔊</button><span class="speak__say">I update state in the handler and let the next render show it.</span><span class="speak__gloss">Do not write the DOM by hand.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I pass a function to onClick. I do not call it there." aria-label="Play: I pass a function to onClick. I do not call it there."><span aria-hidden="true">🔊</span></button><span class="speak__say">I pass a function to onClick. I do not call it there.</span><span class="speak__gloss">Parentheses call it during render.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I narrow the event type before I act." aria-label="Play: I narrow the event type before I act."><span aria-hidden="true">🔊</span></button><span class="speak__say">I narrow the event type before I act.</span><span class="speak__gloss">Submit is not the click handler's job.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="preventDefault stops the form from reloading." aria-label="Play: preventDefault stops the form from reloading."><span aria-hidden="true">🔊</span></button><span class="speak__say">preventDefault stops the form from reloading.</span><span class="speak__gloss">It stops only this event's default.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I copy event fields before I await." aria-label="Play: I copy event fields before I await."><span aria-hidden="true">🔊</span></button><span class="speak__say">I copy event fields before I await.</span><span class="speak__gloss">The amount should live in a local variable.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A click is a handler. A socket is an effect." aria-label="Play: A click is a handler. A socket is an effect."><span aria-hidden="true">🔊</span></button><span class="speak__say">A click is a handler. A socket is an effect.</span><span class="speak__gloss">Pay should not happen just because the page opened.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I update state in the handler and let the next render show it." aria-label="Play: I update state in the handler and let the next render show it."><span aria-hidden="true">🔊</span></button><span class="speak__say">I update state in the handler and let the next render show it.</span><span class="speak__gloss">Do not write the DOM by hand.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

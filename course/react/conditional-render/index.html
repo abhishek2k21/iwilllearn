@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">Your orders screen flashes a spinner, then an empty message, then data, and sometimes shows a stray 0. In 90 seconds: how do you model loading, error, empty, and ready so exactly one branch renders?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">We use if conditions and ternary operators for loading and data. For count we write count &amp;&amp; label so label shows only when count exists.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">I model status as one explicit value, loading, error, empty, or ready, and branch on it once, so impossible combinations cannot render. The stray 0 comes from count &amp;&amp; label when count is 0, because React renders the falsy number; I use count &gt; 0 instead. Trade-off: a status enum is slightly more code than booleans, but three booleans allow 8 combinations, most of them bugs.</p>
         </div>
       </div>
@@ -220,7 +220,7 @@ items:2</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I check loading before I call the cart empty." aria-label="Play: I check loading before I call the cart empty.">🔊</button><span class="speak__say">I check loading before I call the cart empty.</span><span class="speak__gloss">Null item loading ke dauran empty nahi hota.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A ternary is for two branches. Three branches use if." aria-label="Play: A ternary is for two branches. Three branches use if.">🔊</button><span class="speak__say">A ternary is for two branches. Three branches use if.</span><span class="speak__gloss">Nested ternary padhna mushkil hota hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="count &amp;&amp; label can render the number 0." aria-label="Play: count &amp;&amp; label can render the number 0.">🔊</button><span class="speak__say">count &amp;&amp; label can render the number 0.</span><span class="speak__gloss">Zero falsy hai aur screen pe dikh sakta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I compare count &gt; 0 before I use &amp;&amp;." aria-label="Play: I compare count &gt; 0 before I use &amp;&amp;.">🔊</button><span class="speak__say">I compare count &gt; 0 before I use &amp;&amp;.</span><span class="speak__gloss">Left side boolean honi chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Hooks stay above any early return." aria-label="Play: Hooks stay above any early return.">🔊</button><span class="speak__say">Hooks stay above any early return.</span><span class="speak__gloss">Return ke neeche hook order todta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="null hides a badge. An empty page still needs a sentence." aria-label="Play: null hides a badge. An empty page still needs a sentence.">🔊</button><span class="speak__say">null hides a badge. An empty page still needs a sentence.</span><span class="speak__gloss">Blank cart page user ko kuch nahi batati.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I check loading before I call the cart empty." aria-label="Play: I check loading before I call the cart empty."><span aria-hidden="true">🔊</span></button><span class="speak__say">I check loading before I call the cart empty.</span><span class="speak__gloss">Null item loading ke dauran empty nahi hota.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A ternary is for two branches. Three branches use if." aria-label="Play: A ternary is for two branches. Three branches use if."><span aria-hidden="true">🔊</span></button><span class="speak__say">A ternary is for two branches. Three branches use if.</span><span class="speak__gloss">Nested ternary padhna mushkil hota hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="count &amp;&amp; label can render the number 0." aria-label="Play: count &amp;&amp; label can render the number 0."><span aria-hidden="true">🔊</span></button><span class="speak__say">count &amp;&amp; label can render the number 0.</span><span class="speak__gloss">Zero falsy hai aur screen pe dikh sakta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I compare count &gt; 0 before I use &amp;&amp;." aria-label="Play: I compare count &gt; 0 before I use &amp;&amp;."><span aria-hidden="true">🔊</span></button><span class="speak__say">I compare count &gt; 0 before I use &amp;&amp;.</span><span class="speak__gloss">Left side boolean honi chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Hooks stay above any early return." aria-label="Play: Hooks stay above any early return."><span aria-hidden="true">🔊</span></button><span class="speak__say">Hooks stay above any early return.</span><span class="speak__gloss">Return ke neeche hook order todta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="null hides a badge. An empty page still needs a sentence." aria-label="Play: null hides a badge. An empty page still needs a sentence."><span aria-hidden="true">🔊</span></button><span class="speak__say">null hides a badge. An empty page still needs a sentence.</span><span class="speak__gloss">Blank cart page user ko kuch nahi batati.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -289,11 +289,11 @@ items:2</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">Your orders screen flashes a spinner, then an empty message, then data, and sometimes shows a stray 0. In 90 seconds: how do you model loading, error, empty, and ready so exactly one branch renders?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">We use if conditions and ternary operators for loading and data. For count we write count &amp;&amp; label so label shows only when count exists.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">I model status as one explicit value, loading, error, empty, or ready, and branch on it once, so impossible combinations cannot render. The stray 0 comes from count &amp;&amp; label when count is 0, because React renders the falsy number; I use count &gt; 0 instead. Trade-off: a status enum is slightly more code than booleans, but three booleans allow 8 combinations, most of them bugs.</p>
         </div>
       </div>
@@ -374,7 +374,7 @@ items:2</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I check loading before I call the cart empty." aria-label="Play: I check loading before I call the cart empty.">🔊</button><span class="speak__say">I check loading before I call the cart empty.</span><span class="speak__gloss">A null item during loading is not empty.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A ternary is for two branches. Three branches use if." aria-label="Play: A ternary is for two branches. Three branches use if.">🔊</button><span class="speak__say">A ternary is for two branches. Three branches use if.</span><span class="speak__gloss">A nested ternary is hard to read.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="count &amp;&amp; label can render the number 0." aria-label="Play: count &amp;&amp; label can render the number 0.">🔊</button><span class="speak__say">count &amp;&amp; label can render the number 0.</span><span class="speak__gloss">Zero is falsy and can show on the screen.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I compare count &gt; 0 before I use &amp;&amp;." aria-label="Play: I compare count &gt; 0 before I use &amp;&amp;.">🔊</button><span class="speak__say">I compare count &gt; 0 before I use &amp;&amp;.</span><span class="speak__gloss">The left side should be a boolean.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Hooks stay above any early return." aria-label="Play: Hooks stay above any early return.">🔊</button><span class="speak__say">Hooks stay above any early return.</span><span class="speak__gloss">A hook below the return breaks the order.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="null hides a badge. An empty page still needs a sentence." aria-label="Play: null hides a badge. An empty page still needs a sentence.">🔊</button><span class="speak__say">null hides a badge. An empty page still needs a sentence.</span><span class="speak__gloss">A blank cart page tells the user nothing.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I check loading before I call the cart empty." aria-label="Play: I check loading before I call the cart empty."><span aria-hidden="true">🔊</span></button><span class="speak__say">I check loading before I call the cart empty.</span><span class="speak__gloss">A null item during loading is not empty.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A ternary is for two branches. Three branches use if." aria-label="Play: A ternary is for two branches. Three branches use if."><span aria-hidden="true">🔊</span></button><span class="speak__say">A ternary is for two branches. Three branches use if.</span><span class="speak__gloss">A nested ternary is hard to read.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="count &amp;&amp; label can render the number 0." aria-label="Play: count &amp;&amp; label can render the number 0."><span aria-hidden="true">🔊</span></button><span class="speak__say">count &amp;&amp; label can render the number 0.</span><span class="speak__gloss">Zero is falsy and can show on the screen.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I compare count &gt; 0 before I use &amp;&amp;." aria-label="Play: I compare count &gt; 0 before I use &amp;&amp;."><span aria-hidden="true">🔊</span></button><span class="speak__say">I compare count &gt; 0 before I use &amp;&amp;.</span><span class="speak__gloss">The left side should be a boolean.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Hooks stay above any early return." aria-label="Play: Hooks stay above any early return."><span aria-hidden="true">🔊</span></button><span class="speak__say">Hooks stay above any early return.</span><span class="speak__gloss">A hook below the return breaks the order.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="null hides a badge. An empty page still needs a sentence." aria-label="Play: null hides a badge. An empty page still needs a sentence."><span aria-hidden="true">🔊</span></button><span class="speak__say">null hides a badge. An empty page still needs a sentence.</span><span class="speak__gloss">A blank cart page tells the user nothing.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">A reorderable todo list loses checkbox state and input text when items move, because keys are array indexes. In 90 seconds: how do keys drive reconciliation, and when is index acceptable?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">We map over array and give key as index or id. Key helps React identify items, so list updates correctly when items are added or removed.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">Keys tell React which item is which across renders, so state follows the item, not the position. Index keys break that identity on reorder or delete: state sticks to the slot and lands on the wrong row. I use stable server ids, never random values, which remount everything each render. Index is acceptable only for a static list that never reorders, filters, or holds per-row state.</p>
         </div>
       </div>
@@ -209,7 +209,7 @@ console.log(line([items[1], items[0]]));</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I map items to elements and key them with a stable id." aria-label="Play: I map items to elements and key them with a stable id.">🔊</button><span class="speak__say">I map items to elements and key them with a stable id.</span><span class="speak__gloss">Id naam ke saath rehti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An index key sticks state to a position." aria-label="Play: An index key sticks state to a position.">🔊</button><span class="speak__say">An index key sticks state to a position.</span><span class="speak__gloss">Sort ke baad quantity galat row pe ja sakti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not use Math.random as a key." aria-label="Play: I do not use Math.random as a key.">🔊</button><span class="speak__say">I do not use Math.random as a key.</span><span class="speak__gloss">Har render nayi key state mita deti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The key is not props.key. I pass a separate prop to display the id." aria-label="Play: The key is not props.key. I pass a separate prop to display the id.">🔊</button><span class="speak__say">The key is not props.key. I pass a separate prop to display the id.</span><span class="speak__gloss">React key ko andar nahi bhejti.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not call hooks inside map." aria-label="Play: I do not call hooks inside map.">🔊</button><span class="speak__say">I do not call hooks inside map.</span><span class="speak__gloss">Row component ke apne hooks ho sakte hain.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Empty means zero items after a finished load." aria-label="Play: Empty means zero items after a finished load.">🔊</button><span class="speak__say">Empty means zero items after a finished load.</span><span class="speak__gloss">Loading aur error alag states hain.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I map items to elements and key them with a stable id." aria-label="Play: I map items to elements and key them with a stable id."><span aria-hidden="true">🔊</span></button><span class="speak__say">I map items to elements and key them with a stable id.</span><span class="speak__gloss">Id naam ke saath rehti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An index key sticks state to a position." aria-label="Play: An index key sticks state to a position."><span aria-hidden="true">🔊</span></button><span class="speak__say">An index key sticks state to a position.</span><span class="speak__gloss">Sort ke baad quantity galat row pe ja sakti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not use Math.random as a key." aria-label="Play: I do not use Math.random as a key."><span aria-hidden="true">🔊</span></button><span class="speak__say">I do not use Math.random as a key.</span><span class="speak__gloss">Har render nayi key state mita deti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The key is not props.key. I pass a separate prop to display the id." aria-label="Play: The key is not props.key. I pass a separate prop to display the id."><span aria-hidden="true">🔊</span></button><span class="speak__say">The key is not props.key. I pass a separate prop to display the id.</span><span class="speak__gloss">React key ko andar nahi bhejti.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not call hooks inside map." aria-label="Play: I do not call hooks inside map."><span aria-hidden="true">🔊</span></button><span class="speak__say">I do not call hooks inside map.</span><span class="speak__gloss">Row component ke apne hooks ho sakte hain.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Empty means zero items after a finished load." aria-label="Play: Empty means zero items after a finished load."><span aria-hidden="true">🔊</span></button><span class="speak__say">Empty means zero items after a finished load.</span><span class="speak__gloss">Loading aur error alag states hain.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -278,11 +278,11 @@ console.log(line([items[1], items[0]]));</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">A reorderable todo list loses checkbox state and input text when items move, because keys are array indexes. In 90 seconds: how do keys drive reconciliation, and when is index acceptable?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">We map over array and give key as index or id. Key helps React identify items, so list updates correctly when items are added or removed.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">Keys tell React which item is which across renders, so state follows the item, not the position. Index keys break that identity on reorder or delete: state sticks to the slot and lands on the wrong row. I use stable server ids, never random values, which remount everything each render. Index is acceptable only for a static list that never reorders, filters, or holds per-row state.</p>
         </div>
       </div>
@@ -352,7 +352,7 @@ console.log(line([items[1], items[0]]));</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I map items to elements and key them with a stable id." aria-label="Play: I map items to elements and key them with a stable id.">🔊</button><span class="speak__say">I map items to elements and key them with a stable id.</span><span class="speak__gloss">The id stays with the name.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An index key sticks state to a position." aria-label="Play: An index key sticks state to a position.">🔊</button><span class="speak__say">An index key sticks state to a position.</span><span class="speak__gloss">After a sort the quantity can sit on the wrong row.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not use Math.random as a key." aria-label="Play: I do not use Math.random as a key.">🔊</button><span class="speak__say">I do not use Math.random as a key.</span><span class="speak__gloss">A new key every render wipes state.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The key is not props.key. I pass a separate prop to display the id." aria-label="Play: The key is not props.key. I pass a separate prop to display the id.">🔊</button><span class="speak__say">The key is not props.key. I pass a separate prop to display the id.</span><span class="speak__gloss">React does not pass the key inward.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not call hooks inside map." aria-label="Play: I do not call hooks inside map.">🔊</button><span class="speak__say">I do not call hooks inside map.</span><span class="speak__gloss">A row component can have its own hooks.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Empty means zero items after a finished load." aria-label="Play: Empty means zero items after a finished load.">🔊</button><span class="speak__say">Empty means zero items after a finished load.</span><span class="speak__gloss">Loading and error are different states.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I map items to elements and key them with a stable id." aria-label="Play: I map items to elements and key them with a stable id."><span aria-hidden="true">🔊</span></button><span class="speak__say">I map items to elements and key them with a stable id.</span><span class="speak__gloss">The id stays with the name.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An index key sticks state to a position." aria-label="Play: An index key sticks state to a position."><span aria-hidden="true">🔊</span></button><span class="speak__say">An index key sticks state to a position.</span><span class="speak__gloss">After a sort the quantity can sit on the wrong row.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not use Math.random as a key." aria-label="Play: I do not use Math.random as a key."><span aria-hidden="true">🔊</span></button><span class="speak__say">I do not use Math.random as a key.</span><span class="speak__gloss">A new key every render wipes state.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The key is not props.key. I pass a separate prop to display the id." aria-label="Play: The key is not props.key. I pass a separate prop to display the id."><span aria-hidden="true">🔊</span></button><span class="speak__say">The key is not props.key. I pass a separate prop to display the id.</span><span class="speak__gloss">React does not pass the key inward.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not call hooks inside map." aria-label="Play: I do not call hooks inside map."><span aria-hidden="true">🔊</span></button><span class="speak__say">I do not call hooks inside map.</span><span class="speak__gloss">A row component can have its own hooks.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Empty means zero items after a finished load." aria-label="Play: Empty means zero items after a finished load."><span aria-hidden="true">🔊</span></button><span class="speak__say">Empty means zero items after a finished load.</span><span class="speak__gloss">Loading and error are different states.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
