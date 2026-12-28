@@ -14,6 +14,8 @@ Creating `new Thread` for every request allocates a fresh stack each time, and a
 
 ## Definition
 
+Picture a kitchen counter. Orders wait in one queue, and a fixed number of cooks take the next order when they are free. You hand in an order and get a token; the token is how you collect the result.
+
 An `ExecutorService` pairs a task queue with a set of worker threads that pull tasks from that queue—in English, a **thread pool**. Calling `submit()` places a task on the queue and returns a `Future`, while `Future.get()` blocks the caller until the task's result arrives. Calling `shutdown()` stops accepting new tasks and lets already-queued tasks finish so the pool's workers can exit. For example, submitting `40 + 60` lets `get()` return `100`, and `finally` shuts the pool down cleanly.
 
 ## How it works
@@ -47,6 +49,26 @@ A pool is not a replacement for `Thread` when you have one small one-off job tha
 | Common pitfall | Leaving a non-daemon running | Forgetting `shutdown`, so the process stays up |
 
 Which one should you pick? Use a pool, `get`, then `shutdown` when many tasks share a small worker list. A plain `Thread` is enough for one thread you `join` yourself.
+
+### How many workers: CPU work versus waiting work
+
+Pool size is a starting estimate, not a law, and you measure after. For CPU-bound work, about one worker per core is right, because extra workers only take turns on the same cores. For work that mostly waits, use cores times one plus the wait-to-compute ratio. With 4 cores and a task that computes for 10 ms and waits 90 ms, the ratio is 9, so 4 times 10 gives about 40 workers. Each worker also carries a stack, so a huge pool costs memory even when idle.
+
+### The queue decides what overload looks like
+
+`newFixedThreadPool` uses an unbounded `LinkedBlockingQueue`. Tasks then never get rejected; they pile up in memory instead, and under steady overload the heap fills until the process dies with `OutOfMemoryError`. A bounded `ArrayBlockingQueue` makes overload visible early. A `SynchronousQueue`, used by the cached pool, holds nothing: a task is handed straight to a worker or a new worker starts.
+
+When a bounded queue is full, the rejection policy runs. `AbortPolicy`, the default, throws `RejectedExecutionException` so the caller learns at once. `CallerRunsPolicy` runs the task on the submitting thread, which slows the producer down but can stall a thread that should stay free. `DiscardPolicy` and `DiscardOldestPolicy` drop work silently, which is only acceptable when losing that work is truly fine.
+
+| | Unbounded queue | Bounded queue, Abort | Bounded queue, CallerRuns |
+| --- | --- | --- | --- |
+| What it is | Tasks wait without limit | Full queue throws to the caller | Full queue runs on the caller |
+| Syntax | `newFixedThreadPool(n)` | `ArrayBlockingQueue<>(100)` | `new ThreadPoolExecutor.CallerRunsPolicy()` |
+| When to use | Bursts are short and memory is ample | Overload must be seen and handled | The producer may safely slow down |
+| Speed or memory | Heap grows with the backlog | Backlog is capped | Backlog is capped, caller pays |
+| Common pitfall | Silent pile-up, then OOM | Ignoring the exception | Stalling a request thread |
+
+Which one should you pick? Bound the queue and choose the rejection behaviour on purpose. An unbounded queue hides overload until memory runs out.
 
 ## Example
 
@@ -109,6 +131,53 @@ second
 
 The first task prints `first` and returns. Only then does that same worker run `second`. Two workers do not give this order. Both `get` calls hold `main` until the prints have happened. `shutdown` lets the worker exit.
 
+One worker is busy, one task is queued, and a third arrives. Guess both lines.
+
+```java RejectedTask.java run
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public class RejectedTask {
+    public static void main(String[] args) throws Exception {
+        // one worker, room for one queued task, then rejection
+        ThreadPoolExecutor pool = new ThreadPoolExecutor(
+            1, 1, 0, TimeUnit.SECONDS,
+            new ArrayBlockingQueue<>(1),
+            new ThreadPoolExecutor.AbortPolicy());
+        CountDownLatch started = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        pool.submit(() -> {
+            started.countDown();
+            release.await();
+            return null;
+        });
+        started.await();
+        pool.submit(() -> null);
+        try {
+            pool.submit(() -> null);
+            System.out.println("accepted");
+        } catch (RejectedExecutionException ex) {
+            System.out.println("rejected");
+        }
+        release.countDown();
+        pool.shutdown();
+        pool.awaitTermination(5, TimeUnit.SECONDS);
+        System.out.println("done");
+    }
+}
+```
+
+**Expected output**
+
+```output
+rejected
+done
+```
+
+The latch proves the first task is running before the second is submitted, so the queue of capacity one holds the second and the third has nowhere to go. `AbortPolicy` throws, the catch prints `rejected`, and after the release the pool drains and prints `done`. Nothing here depends on timing luck.
+
 Try it yourself. Remove `shutdown` from `PoolResult` and let `main` return. Why does the process not stop at once?
 
 :::answer
@@ -121,7 +190,10 @@ The worker in a single-thread pool is not a daemon. Without `shutdown`, that thr
 - Calling `shutdownNow` when the queued tasks should still run.
 - Expecting submission order from two workers. That order comes from one worker.
 - Looking for the task's exception without the `ExecutionException` from `get`. The cause is inside it.
-- Reading a shared field the task writes, before `get`. `get` is that wait.
+
+- Trusting an unbounded queue. Overload becomes heap growth and then `OutOfMemoryError`, not a clean rejection.
+
+- A pool task that submits to the same small pool and blocks on `get`. If every worker waits that way, no worker is left to run the inner task.
 
 ## Summary
 
@@ -135,16 +207,16 @@ The next chapter is Concurrent collections. There a `ConcurrentHashMap` keeps a 
 
 ## Practice
 
-1. Where does `PoolResult` print `100` from, and which block holds `shutdown`?
+1. A machine has 8 cores. Each task computes for 20 ms and waits 60 ms on a database. What starting pool size does the wait-ratio formula give, and why is 8 too few?
 
 :::answer
-The task returns `40 + 60`. `get` waits for that result and gives `100` to `main`. `shutdown` is in `finally`, so the pool still closes if `get` throws. The worker is not a daemon, so `shutdown` is what lets the process stop.
+The ratio is 60 / 20 = 3, so 8 times (1 + 3) = 32 workers. With only 8 workers, most of them sit waiting while cores idle, even though waiting threads use no CPU. It is a starting estimate; measure and adjust.
 :::
 
-2. Why can `PoolOrder` not print `second` before `first`?
+2. A pool has 2 workers and a bounded queue of capacity 3, with `AbortPolicy`. Both workers are busy and 3 tasks are queued. What happens to the next submitted task, and what changes with `CallerRunsPolicy`?
 
 :::answer
-The pool has one worker. It runs the queue in submission order. The second task starts only after the first has returned, and the first print happens before that return. Two workers do not make this promise. Both `get` calls let `main` move on after the prints.
+With `AbortPolicy` the submit throws `RejectedExecutionException` and the task does not run. With `CallerRunsPolicy` the submitting thread runs the task itself, so the work happens but the producer is slowed until it finishes.
 :::
 
 ## Interview Q&A
@@ -172,3 +244,11 @@ Why does a single-thread pool give an order?
 ---
 One worker runs one task at a time, in the order of `submit`. The second task does not start before the first returns. That is why `PoolOrder` prints `first` and then `second`. A pool with two workers does not give that order. The sample keeps the one worker.
 :::
+
+:::qa
+How do you size a thread pool, and what queue do you put behind it?
+---
+CPU-bound work gets about one worker per core. Waiting work gets cores times one plus the wait-to-compute ratio, then I measure. I bound the queue, because an unbounded queue turns overload into heap growth and OOM, and I pick the rejection policy deliberately: abort to surface it, or caller-runs to slow the producer.
+:::
+
+Say it in the interview: "A pool is a queue plus reused workers; `submit` returns a `Future`, `get` waits and wraps failures in `ExecutionException`, and `shutdown` lets queued work finish. I size by cores and wait ratio, bound the queue, and choose what rejection does."

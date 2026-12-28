@@ -52,11 +52,21 @@ Practice ke baad stop choose karo jab disk chahiye, aur terminate jab demo machi
 
 ### Jo file mein nahi hai
 
-Account ID, password, asli bucket name, aur security group ID jaan-boojh kar bahar rakhe gaye hain taaki template safe aur reusable rahe. JSON ko upar se neeche—image, type, counts, aur tag—padho; neeche dikhaya gaya `shape accepted` output sirf request structure ko validate karne ka example hai, koi live AWS response nahi.
+Account ID, password, asli bucket name, aur security group ID jaan-boojh kar bahar rakhe gaye hain taaki template safe aur reusable rahe. JSON ko upar se neeche—image, type, counts, aur tag—padho; example mein IDs sample placeholders hain, asli account ki IDs nahi.
+
+### Storage, identity, aur bill
+
+Instance AMI se boot hokar root volume par aata hai. **EBS** volumes ke saath disk machine se alag rehti hai, isliye EBS-backed instance ko stop karne par disk bachi rehti hai (aur uska storage charge bhi) jabki compute billing ruk jaati hai. **Instance store** iska ulta hai: tez local disk jo instance stop ya terminate hote hi gayab ho jaati hai, isliye woh cache aur scratch data ke liye theek hai, kisi cheez ki akeli copy ke liye kabhi nahi. Terminate instance ko delete karta hai, aur by default uska root EBS volume bhi saath jaata hai; extra volumes tabhi bachte hain jab unka delete-on-termination flag aisa kahe.
+
+Instance ko **IAM role** do, copy ki hui access key kabhi nahi. Phir machine par chalta code temporary credentials khud paa leta hai, aur aap machine ko chhue bina role ko tight kar sakte ho. User data startup script ke saath bhi wahi dhyaan rakho: woh API se dikhti hai, isliye passwords aur tokens usme nahi jaate.
+
+Cost par hi beginner ko chot lagti hai. `t3.micro` ka rate assume karo $0.0104 per hour (current pricing check karna): poora month chalta chhod do to 0.0104 × 730 ≈ $7.59 us machine ke liye jise koi use hi nahi kar raha, upar se EBS storage, aur idle Elastic IP assume kiye $0.005 per hour par lagbhag $3.65 per month us address ke liye jo kisi cheez se attached hi nahi. Spot instances compute cost tez girate hain badle mein interruption ke, jab AWS ko capacity wapas chahiye ho; yeh restart ho sakne wale batch jobs ke liye theek hai, database ke liye nahi. Pick rule: seekhte waqt on-demand, spot sirf interruptible kaam ke liye, aur practice machines usi din stop ya terminate.
+
+**Asli job mein:** aap load balancer ke peeche launch template se instances launch karoge, health check fail hone par unke logs padhoge, aur bill mein idle machines dhoondhoge.
 
 ## Example
 
-Neeche ki request run-instances ka shape hai. Bucket yahan nahi hai. Account id gayab hai. Docs ke field naam se match kar lena, yaad se mat banana.
+Neeche ki request `demo-web` naam ka ek `t3.micro` launch karti hai. `ami-placeholder` asli AMI ID nahi hai; asli `ami-...` ID apne region ke catalog se lo, kyunki AMI IDs region ke hisaab se alag hoti hain.
 
 ```json run-instances.json
 {
@@ -75,77 +85,80 @@ Neeche ki request run-instances ka shape hai. Bucket yahan nahi hai. Account id 
 }
 ```
 
-Pehle andaaza lagao ki output mein instance id hogi ya nahi.
+Launch karo, phir kaam ho jaaye to practice machine stop kar do. Jis instance ID mein `demo` hai woh clearly-sample placeholder hai.
 
-```output
-shape accepted
-ImageId ami-placeholder
-InstanceType t3.micro
-no account id in file
+```sh
+aws ec2 run-instances --cli-input-json file://run-instances.json \
+  --query 'Instances[].{Id:InstanceId,State:State.Name,Type:InstanceType}'
+aws ec2 stop-instances --instance-ids i-0demo1234567890a
 ```
 
-Output shape dikhata hai. `ami-placeholder` asli id nahi hai. `t3.micro` lesson choice hai. Account id file mein nahi hai. Yeh site ne AWS call nahi kiya.
+Pehle result ka andaaza lagao, phir sample output padho. Neeche ka output launch response ke shape ka sample hai.
 
-Khud try karo. Stop aur terminate mein disk ka kya farak hai?
+```output
+[
+  {"Id": "i-0demo1234567890a", "State": "pending", "Type": "t3.micro"}
+]
+```
+
+State `pending` se shuru hoti hai jab machine boot hoti hai, phir `running` ban jaati hai — aur running rehte hi billing chalti hai, use ho ya na ho. `stop-instances` compute billing khatam karta hai lekin EBS disk rakhta hai; terminate woh alag call hai jo instance ko hata deti hai.
+
+Khud try karo: aapki practice instance ke root volume par ek report ki akeli copy hai. Stop ya terminate, aur kya bachega?
 
 :::answer
-Stop instance ko band karta hai aur disk aksar rehta hai. Terminate instance ko hata deta hai. Dono is start JSON mein nahi hain. Running instance paise leti hai, isliye practice ke baad ek action chuno. Sample ne koi instance start nahi kiya.
+Stop karo. Stop karne par EBS root volume bacha rehta hai, isliye report bachi rehti hai aur sirf storage charges chalte hain. Terminate instance ko delete kar deta aur by default report wala root volume bhi. Aur behtar: report ko S3 par copy karo, phir bina dare terminate karo.
 :::
 
 ## Common mistakes
 
-- `ami-placeholder` ko asli AMI id samajh kar chala dena. Catalog se apni region ki id lo.
-- Account id ya security group id invent kar dena. Woh account ke andar banti hai.
-- Private key ko git mein commit kar dena. Key download ke baad sirf aapke paas rehti hai.
-- Running instance ko bhool jaana. Bill tab bhi banta hai jab aap use na karo.
-- Stop aur terminate ko ek hi kaam samajhna. Terminate instance hata deta hai.
+- Doosre region ke tutorial se AMI ID copy kar dena. AMI IDs region-specific hoti hain; apne region ka catalog use karo.
+- Running practice instance ko bhool jaana. Assume kiye $0.0104/hour par bhoola hua `t3.micro` lagbhag $7.59 per month hai, aur bade types aur zyada chubhte hain.
+- User data mein lambi access key ya password daal dena. IAM role use karo, aur secrets Secrets Manager mein rakho.
+- Data ki akeli copy instance store par, ya us root volume par rakhna jise baad mein terminate kar doge. EBS aur S3 durable jagah hain.
+- Security group mein SSH ko `0.0.0.0/0` par khol dena. Use apne IP tak seemit rakho, ya Session Manager use karke open port hi hata do.
+- Stop aur terminate ko ek hi kaam samajhna. Stop disk rakhta hai; terminate instance aur aam taur par uska root volume hata deta hai.
 
 ## Summary
 
-- **Instance.** EC2 virtual machine hai. Image aur size aap chunte ho.
-- **AMI.** Disk ka template hai. `ami-placeholder` asli id nahi hai.
-- **Size.** `t3.micro` lesson choice hai, measured load nahi. Count 1 hai.
-- **Tag.** `demo-web` sirf naam hai. Security group id is file mein nahi hai.
-- **Bill.** Running paise leta hai. Stop disk rakhta hai. Terminate instance hataata hai.
+- **Instance.** Virtual machine hai: AMI disk image chunta hai, instance type CPU aur memory ka size chunta hai.
+- **Storage.** EBS stop ke baad bachta hai; instance store nahi. Terminate instance aur by default uska root volume delete karta hai.
+- **Identity.** Instance ko temporary credentials wala IAM role milta hai, copy ki hui access key kabhi nahi.
+- **Cost.** Running rehte hi per-hour bill banta hai, idle ho tab bhi; idle Elastic IP aur bhoole hue volumes bhi bill banate hain.
+- **Single point of failure.** Akela instance production nahi hai; load balancer aur Auto Scaling group aage aayenge.
 
-Agle chapter S3 mein aap bucket, object, aur HTTPS deny padhoge.
+Agle chapter S3 mein aap files ko machine ki disk ki jagah objects ke roop mein store karoge.
 
 ## Practice
 
-1. `ami-placeholder` ko catalog ki id kyun nahi maante?
+1. Ek batch job raat ko 3 ghante chalta hai, checkpoint se restart ho sakta hai, aur machine ka assumed cost on-demand $0.10/hour ya Spot par $0.03/hour hai. Har ek ka 30 raaton ke month mein cost kya hai, aur aap kaun sa chunoge?
 
 :::answer
-Asli AMI id `ami-` se shuru hoti hai aur region ke catalog mein hoti hai. `ami-placeholder` jaan boojh kar fake hai, taaki koi is page se copy karke galat image start na kar de. Region badle to id bhi badalti hai. Apni id catalog se lo, aur use is lesson mein wapas mat likho.
+On-demand: 0.10 × 3 × 30 = $9.00 per month. Spot: 0.03 × 3 × 30 = $2.70 per month. Spot chuno, kyunki job checkpoint karta hai aur interruption ke baad restart ho sakta hai; checkpoint S3 ya EBS par rakho, instance store par nahi jo machine ke saath gayab ho jaata hai.
 :::
 
-2. Practice ke baad stop kab choose karoge, terminate kab?
+2. Aapke app server ko ek S3 bucket padhna hai aur AWS mein aur kuch nahi. Use permission kaise milegi, aur aap kya nahi karoge?
 
 :::answer
-Stop tab jab machine band karni ho aur disk aksar rehna chahiye. Terminate tab jab demo instance hata dena ho. Dono start JSON ke fields nahi hain. Running state paise leti hai, chahe aap login na karo. Sample ne koi instance start nahi kiya, isliye yahan se bill nahi banta.
+Instance par IAM role attach karo jisme sirf us bucket ke ARN par zaroori S3 actions allowed hon. Access key bana kar disk par ya user data mein copy mat karo: woh khud expire nahi hoti aur kisi bhi disk snapshot ya Git commit ke saath leak ho jaati hai.
 :::
 
 ## Interview Q&A
 
 :::qa
-EC2 instance ko ek line mein kaise explain karoge?
+AMI aur instance type — har ek kya decide karta hai?
 ---
-EC2 ek virtual machine hai. Aap AMI se disk chunte ho, instance type se CPU aur memory ka size chunte ho, aur ek instance start karte ho. Sample mein ImageId ami-placeholder hai, jo asli id nahi hai, aur type t3.micro lesson choice hai. Account id, security group id, aur private key is file mein nahi hain. Running instance paise leti hai, isliye practice ke baad stop ya terminate karte hain.
+AMI woh disk template hai jisse machine boot hoti hai, operating system samet. Instance type size hai: machine ko kitna CPU aur memory milega. AMI IDs region ke hisaab se alag hoti hain, isliye unhe apne region ke catalog se chunte hain.
 :::
 
 :::qa
-AMI aur instance type alag kyun hain?
+Stop aur terminate mein farak?
 ---
-AMI disk ka template hai, jisme operating system ho sakta hai. Instance type size hai, jaise t3.micro. Dono alag choices hain. AMI id region ke saath badalti hai, isliye ami-placeholder ko catalog ki id mat samajhna. Type ka naam real ho sakta hai, lekin production size aapke load se aani chahiye. Yahan koi load measure nahi hua.
+Stop machine ko band karta hai aur uske EBS volumes rakhta hai, isliye compute billing rukti hai lekin storage charges chalte rehte hain. Terminate instance ko hata deta hai aur by default uska root volume delete kar deta hai, isliye jo kuch sirf us disk par tha woh gaya.
 :::
 
 :::qa
-Private key JSON mein kyun nahi hai?
+EC2 instance doosri AWS services ko kaise call kare?
 ---
-SSH key login ke liye hoti hai, lekin private key download ke baad sirf aapke paas rehti hai. Use git mein commit karna leak hai. Sample mein KeyName field hi nahi, taaki fake naam official na lage. Password se roz ka login mat banao. User data mein bhi secret mat daalna, kyunki woh log mein dikh sakta hai.
+Instance par attach IAM role ke zariye, jo khud rotate hone wale temporary credentials deta hai. Lambi access key machine par kabhi copy nahi karte, kyunki woh snapshots ke saath leak hoti hai aur khud expire nahi hoti.
 :::
 
-:::qa
-Stop aur terminate ka farak kya hai?
----
-Stop instance ko band karta hai aur disk aksar rehta hai. Terminate instance ko hata deta hai. Is chapter ki JSON sirf start request ka shape hai. Band karna alag API call hai. Running state paise leti hai, chahe aap use na karo. Practice ke baad ek action zaroor chuno. Yeh page ne koi instance start nahi kiya, isliye example output mein instance id nahi hai.
-:::

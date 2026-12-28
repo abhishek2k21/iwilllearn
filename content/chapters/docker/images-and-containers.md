@@ -42,6 +42,10 @@ Container koi virtual machine nahi hai: VM ke andar apna alag kernel boot hota h
 
 Kyunki image layers registry mein push ho sakti hain, isliye agar aapne `RUN` mein koi secret likha to agli line mein delete karne ke baad bhi woh purani layer mein bacha rehta hai. Secrets hamesha runtime par pass karein, aur examples mein demo password ke liye sirf `demo` jaisa placeholder use karein. Isi tarah host ka absolute path hardcode karne se image ek machine se bandh jaati hai, kyunki build context sirf wahi folder hota hai jo `docker build` ko diya jaata hai. Simple rule yeh hai ki image mein sirf code aur runtime files honi chahiye, secrets nahi.
 
+### Detached, interactive, aur runtime env
+
+`docker run -d` container ko background mein chalata hai aur container ID print karta hai, naam nahi. `docker run -it` aapka terminal jod deta hai, jo shell ya ek baar ke tool ke liye sahi hai; server aam taur par detached chalta hai aur aap use `docker logs` se padhte ho. `-e APP_MODE=demo` environment variable sirf us container ke liye set karta hai, isliye ek hi image alag settings ke saath chal sakti hai aur koi secret layer mein nahi daalna padta. Agar `docker run -p 8080:80` par "port is already allocated" error aaye, to host port `8080` koi aur process pehle se pakde hue hai: app ke container port ko badalne ke bajay free host port choose karo, jaise `-p 8081:80`.
+
 | | Image | Container |
 | --- | --- | --- |
 | Kya hai | Read-only template, layers aur start config | Us template ka running ya stopped instance |
@@ -59,6 +63,8 @@ Image tab choose karo jab aapko template chahiye, aur container tab jab aapko pr
 ```bash pull-nginx.sh
 docker pull nginx:1.27
 ```
+
+Neeche ka output sample hai.
 
 ```output
 1.27: Pulling from library/nginx

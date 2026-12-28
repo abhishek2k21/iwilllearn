@@ -12,7 +12,11 @@ template: concept
 
 Kafka messages ko log mein rakhta hai taaki doosra group unhe dubara padh sake. Wahin billing ka `fee` message ek queue ko milna chahiye aur kaam poora hone ke baad acknowledge hona chahiye—agar worker `basicAck` se pehle crash ho jaaye, to broker us message ko kisi aur ko dubara bhej sakta hai. Interviews mein exchange, binding, aur ack ko alag-alag samjhana hota hai, aur asli kaam mein `direct` exchange `billing` routing key ko queue tak bhejta hai jabki `basicAck` kaam poora hone ki confirmation deta hai.
 
+Asli job mein: emails, invoices aur image jobs ke task queues, jahan har job ek baar chale aur failed jobs ke liye dead-letter queue ho.
+
 ## Definition
+
+Post office ki sorting desk socho. Aap letter seedha worker ki tray mein nahi daalte; desk address label padhti hai aur letter sahi tray mein daal deti hai. Exchange wahi desk hai, routing key wahi label hai, aur queue wahi tray hai.
 
 RabbitMQ ek message broker hai jahan producer *exchange* par publish karta hai, *binding* routing key ke hisaab se message ko *queue* mein bhejti hai, aur consumer `basicConsume` se padhta hai. Jab `autoAck` `false` ho, to deliver hua message `basicAck` call hone tak unacknowledged rehta hai.
 
@@ -22,7 +26,7 @@ Chhote example se samjhein: `direct` exchange `desk` par `billing.q` queue routi
 
 ### Exchange route karta hai, queue message rakhti hai
 
-Producer kabhi seedhe queue ke naam se publish nahi karta, balki exchange ka naam aur routing key deta hai. `exchangeDeclare("desk", "direct")` ek direct exchange banata hai jahan routing key binding key se bilkul match honi chahiye. `queueDeclare("billing.q", true, false, false, null)` queue banata hai: pehla `true` durable hai taaki restart par queue rahe, doosra `false` non-exclusive hai taaki aur connections use kar sakein, aur teesra `false` auto-delete band karta hai taaki consumer hatne par queue gayab na ho. `queueBind("billing.q", "desk", "billing")` se sirf `billing` key wale messages is queue mein aate hain.
+Producer exchange par routing key ke saath publish karta hai, seedhe queue mein nahi. Ek exception default exchange hai, jahan routing key hi queue ka naam hoti hai; is chapter mein named exchange hai taaki routing saaf dikhe. `exchangeDeclare("desk", "direct")` ek direct exchange banata hai jahan routing key binding key se bilkul match honi chahiye. `queueDeclare("billing.q", true, false, false, null)` queue banata hai: pehla `true` durable hai taaki restart par queue rahe, doosra `false` non-exclusive hai taaki aur connections use kar sakein, aur teesra `false` auto-delete band karta hai taaki consumer hatne par queue gayab na ho. `queueBind("billing.q", "desk", "billing")` se sirf `billing` key wale messages is queue mein aate hain.
 
 `basicPublish("desk", "billing", null, body)` message ko `desk` par key `billing` ke saath bhejta hai, aur direct exchange use `billing.q` mein daal deta hai. Agar key `tax` ho to woh match nahi karegi, aur agar koi binding match na ho to broker message ko drop kar deta hai—isliye bind hamesha publish se pehle hona chahiye. Dhyan rakhein ki `fee` message body hai aur `billing` routing key.
 
@@ -56,6 +60,38 @@ Billing ke liye `direct` chunein kyunki routing key `billing` is binding se exac
 
 Is page par broker start nahi hota.
 
+### Ack, nack aur dead-letter exchange
+
+`basicAck` kehta hai ki kaam ho gaya. `basicNack(tag, false, true)` kehta hai ki kaam fail hua aur message requeue karo, jo chhoti database outage ke liye sahi hai lekin poison message ke liye khatarnak hai: jo message worker ko hamesha crash karta hai, woh turant redeliver hota hai, phir crash karta hai, aur hamesha loop chalta rehta hai, queue bhukhi reh jaati hai. `basicNack(tag, false, false)` ya `basicReject(tag, false)` use is queue se gira deta hai. Dead-letter exchange configured ho (queue par `x-dead-letter-exchange`), to gire hue, expire hue (TTL) ya queue-length se bahar hue messages us exchange par dubara publish hote hain aur dead-letter queue mein jaate hain, jahan insaan ya slow retry job unhe dekh sakta hai. Aam pattern hai seemit retries delay queues ke saath, phir dead-letter queue; turant infinite requeue kabhi nahi.
+
+Publisher side ki do settings bhi utni hi zaroori hain. Publisher confirms (`confirmSelect`) batate hain ki broker ne message accept kiya; inke bina dead connection par publish chup-chaap gayab ho sakta hai. `mandatory` flag (return listener ke saath) batata hai ki message unroutable tha, default silent drop ki jagah. Durability ke liye dono hisse chahiye: durable queue aur persistent messages (`deliveryMode=2`). Transient messages wali durable queue restart ke baad khaali wapas aati hai; non-durable queue mein persistent messages queue ke saath gayab ho jaate hain.
+
+Prefetch (`basicQos`) har consumer ke unacknowledged messages ki seema lagata hai. Prefetch 10 aur 5 consumers hon to zyada se zyada 50 messages in flight hote hain; seema na ho to ek tez consumer poori queue apne buffer mein bhar sakta hai jabki baaki khaali baithe hain, aur crash par ek bada dher ek saath redeliver hota hai.
+
+### Quorum queues, classic mirrored queues nahi
+
+Replicated queues ke liye quorum queues use karo. Quorum queue Raft protocol se replicate hoti hai aur writes ke liye majority chahiye: 3 replicas ko 2 zinda chahiye aur woh 1 failure jhelti hai; 5 replicas ko 3 chahiye aur woh 2 jhelti hai. Chaar replicas ko bhi 3 chahiye aur woh phir bhi sirf 1 failure jhelti hai, isliye even counts kuch nahi dete; odd numbers use karo. Classic mirrored queues (`ha-mode` policies) deprecated hain aur RabbitMQ 4.0 mein hata di gayi hain, isliye naye systems un par mat banao. Quorum queues hamesha durable aur replicated hoti hain, isliye classic queue ke muqable har message mehenga padta hai; yahi keemat hai node girne par acknowledged messages na khone ki, publisher confirms ke saath.
+
+### Kafka ya RabbitMQ?
+
+| | Kafka | RabbitMQ |
+| --- | --- | --- |
+| Kya hai | Offsets aur replay wala append-only log | Messages ko queues mein route karne wala broker |
+| Syntax | Topic, partition, consumer group | Exchange, binding, routing key, queue |
+| Kab use karein | Event streams jinhe kai readers replay karein | Tasks jo ek worker chalaye, complex routing |
+| Speed ya memory | High throughput; disk retention ke saath badhta hai | Routing ke liye kam per-message overhead; ack ke baad message chala jaata hai |
+| Aam galti | Per-message retries ke saath task queue ki tarah use karna | Ack ke baad replay ki ummeed; rewind karne ko offset nahi hai |
+
+History aur replay zaroori ho to Kafka chuno; routing, per-message ack ya nack, priorities, ya dead-letter handling zaroori ho to RabbitMQ chuno.
+
+### Failure modes aur unke fix
+
+| Failure | Kya hota hai | Fix |
+| --- | --- | --- |
+| Poison message turant requeue | Crash-redeliver loop queue ko rok deta hai | Delay ke saath seemit retries, phir dead-letter queue |
+| Confirms ke bina publish | Dead connection par message chup-chaap kho jaata hai | Publisher confirms aur unroutable messages ke liye `mandatory` returns |
+| Durable queue, transient messages | Restart khaali queue wapas laata hai | Durable queue ke saath persistent delivery mode bhi |
+| Prefetch limit nahi | Ek consumer messages bhar leta hai; crash par dher redeliver hota hai | `basicQos` prefetch chhota rakho |
 ## Example
 
 Routing key `billing` hai aur `autoAck` false hai. Consumer body padh kar `basicAck` karega ya message unacked reh jaayega, yeh pehle guess karo.
@@ -142,16 +178,16 @@ Agla chapter ActiveMQ hai, jahan JMS queue ek consumer ko deta hai aur topic har
 
 ## Practice
 
-1. `autoAck` false hai aur callback `basicAck(deliveryTag, false)` call karta hai. Broker is delivery ko kab acknowledge maanta hai?
+1. Ek worker message `invoice-404` par hamesha crash hota hai kyunki uska amount field gayab hai, aur code `basicNack(tag, false, true)` call karta hai. Queue ka kya hoga, aur code ko iske badle kya karna chahiye?
 
 :::answer
-`basicAck` ke call ke baad. `basicConsume` ka `false` auto-ack band karta hai, isliye delivery akeli acknowledge nahi hoti. Doosra `false` sirf is tag ko acknowledge karta hai, usse pehle ke saare tags ko nahi. Body `fee` tabhi safely hati hai jab yeh call ho chuki ho.
+Message requeue hokar turant redeliver hota hai, worker ko phir crash karta hai, aur loop chalta rehta hai, isliye peeche ke healthy messages ruk jaate hain. Iske badle transient errors ke liye delay ke saath seemit baar retry karo, phir bina requeue nack karo taaki dead-letter exchange `invoice-404` ko jaanch ke liye dead-letter queue mein bhej de.
 :::
 
-2. Worker `basicAck` se pehle crash ho jaaye to `fee` kahan rehta hai?
+2. Ek quorum queue ke 4 replicas hain aur ek node maintenance ke liye pehle se down hai. Woh aur kitne node failures jhel sakti hai, aur aap kaunsa replica count chunoge?
 
 :::answer
-Message unacknowledged rehta hai. Broker use gayab nahi maanta. Connection band hote hi woh `fee` ko dubara de sakta hai. Yeh `poll()` nahi hai, kyunki kisi local list se item nikal kar delete nahi hua. Ack kaam ke baad hona chahiye, kaam se pehle nahi.
+Chaar replicas ko 3 ki majority chahiye, isliye ek node down hone par sirf 3 bachte hain aur woh aur koi failure nahi jhel sakti. Odd count chuno: 3 replicas 1 failure jhelte hain aur 5 replicas 2, isliye asal zyada safety 5 wala count deta hai.
 :::
 
 ## Interview Q&A
@@ -179,3 +215,5 @@ Binding publish se pehle kyun honi chahiye?
 ---
 Direct exchange message ko tabhi queue mein daalta hai jab routing key kisi binding se mile. `queueBind` key `billing` lagata hai, isliye `basicPublish` usi key par `fee` ko `billing.q` tak pahunchata hai. Bind na ho to message unroutable hota hai aur default par drop ho jaata hai. Key `tax` is binding se nahi milti.
 :::
+
+**Interview mein aise bolo:** "Producers exchange par publish karte hain; bindings aur routing keys tay karte hain ki kin queues ko copy milegi." "Kaam ke baad ack karo, poison messages ko dead-letter queue mein nack karo, aur replication ke liye quorum queues use karo." 

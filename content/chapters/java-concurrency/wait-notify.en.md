@@ -10,49 +10,68 @@ template: concept
 
 ## Why it matters
 
-In the previous chapter, `synchronized` kept a second thread outside until the first update finished. Sometimes a thread needs to wait for another thread's work to finish without holding the lock the whole time; without `wait()`, it keeps polling a flag and keeps the CPU core busy. Interviewers ask why the check uses `while` instead of `if`, what a missed signal is, and what a spurious wakeup is. Where you'll see this in a real job: one worker pauses until another marks a result ready, leaving the lock free for that other worker in between.
+Sometimes a thread must pause until another thread makes a condition true, without holding the lock the whole time. Polling a flag in a loop burns a CPU core, and holding the lock while polling blocks the very thread that would set the flag. Interviewers ask why the check uses `while` instead of `if`, what a missed signal is, and when `notify()` loses a wakeup. Where you'll see this in a real job: one worker pauses until another marks a result ready, leaving the lock free for that other worker in between.
 
 ## Definition
 
-`wait()` releases an object's monitor and parks the calling thread, while `notify()` or `notifyAll()` wakes parked threads waiting on that object. In English, this mechanism is called a **condition wait**. All three calls must happen while the calling thread holds that object's monitor, or Java throws `IllegalMonitorStateException`. The condition itself is a flag checked in a `while` loop so the waiter re-reads the flag after waking up. For example, when `ready` is already `true`, `wait()` is never called and the score is already `100`.
+Picture a waiting room with one counter key. You need a result that is not ready, so you hand the key back and sit down. When the result is ready, your name is called, you take the key again, and you check the board before you proceed. In Java words, this is a **condition wait**: `wait()` releases an object's monitor and parks the caller, and `notify()` or `notifyAll()` wakes threads parked on that object. All three calls are legal only while the caller holds that object's monitor. The condition itself is a flag, checked in a `while` loop under the same lock. Tiny example: if `ready` is already `true`, the loop body never runs, `wait()` is never called, and the score is read at once.
 
 ## How it works
 
 ### wait releases the lock, notify does not hand it over
 
-Calling `box.wait()` is legal only inside `synchronized (box)`. Calling `wait()` releases the monitor and parks the thread so the writer can enter `box`, set `score = 100`, flip `ready = true`, and call `notifyAll()`. Calling `notifyAll()` does not hand the monitor straight to the waiter; the writer exits the `synchronized` block first, and only then does the waiter re-acquire the monitor and return from `wait()`. This order ensures the waiter reads the flag under the same lock the writer used to update it, preventing stale reads of `false`.
+`box.wait()` is legal only inside `synchronized (box)`. The same rule holds for `notify()` and `notifyAll()`. Calling any of them without holding that object's monitor throws `IllegalMonitorStateException`. These methods live on `Object`, not on `Thread`, because the wait set belongs to the monitor, not to the thread.
 
-`notify()` wakes a single waiting thread, whereas `notifyAll()` wakes every thread waiting on that object. With one condition and one waiter, `notify()` is enough, but when multiple conditions share one object, `notify()` can wake the wrong waiter—which then goes right back to sleep in its `while` loop. The sample uses `notifyAll()` to avoid that trap, and the key rule remains: waking up is not the signal to proceed; always re-check the flag after waking.
-
-If the waiting thread is interrupted during `wait()`, it throws `InterruptedException` and clears its interrupt status. The sample restores that interrupt status and exits the loop; because nothing interrupts in this program, the waiter exits only when `ready` becomes `true`, and `main` prints after both `join()` calls finish.
+`wait()` releases the monitor completely, including reentrant holds: if the thread entered `synchronized (box)` twice, `wait()` still gives the monitor up, and when the thread later re-acquires it, the hold count is restored to what it was. While parked, the thread is in state `WAITING`, or `TIMED_WAITING` for `wait(millis)`. The writer can now enter `box`, set `score = 100`, set `ready = true`, and call `notifyAll()`. That call does not hand the monitor to the waiter. The writer must first exit its `synchronized` block. Only then can the waiter re-acquire the monitor and return from `wait()`. So the waiter always re-reads the flag while holding the same lock the writer used, and the writer's unlock happens-before the waiter's re-lock, which makes `score` and `ready` visible.
 
 ### while, the flag, and a missed signal
 
-Java allows `wait()` to return even without a `notify()`, which is called a **spurious wakeup**. Using `if (!ready) box.wait()` treats that wakeup as proof and moves on even when the writer has not finished yet. Using `while (!ready)` re-checks the flag after every wakeup and calls `wait()` again if `ready` is still `false`, so the loop guards the condition rather than just waiting for one wakeup.
+Java allows `wait()` to return without any notify. That is a **spurious wakeup**, and the specification permits it, so correct code must survive it. With `if (!ready) box.wait()`, a spurious wakeup is treated as proof and the thread proceeds while `ready` is still `false`. With `while (!ready) box.wait()`, the flag is re-checked after every wakeup, and the thread waits again if the condition is still false. The loop guards the condition; the wakeup alone proves nothing.
 
-A **missed signal** happens when the writer sets `ready = true` and calls `notifyAll()` before the waiter ever reaches `wait()`. That signal hits no one, so without a flag a later `wait()` could sleep forever. Because the flag is already `true`, the `while` body never runs at all—which is what `FlagBeforeWait` shows on one thread, and what `WaitForScore` guarantees across two threads regardless of which one runs first.
+A **missed signal** is the opposite failure. The writer sets `ready = true` and calls `notifyAll()` before the waiter ever reaches `wait()`. The signal wakes nobody, because nobody is waiting yet, and signals are not remembered. Without a flag, the waiter would then call `wait()` and sleep with no signal left to wake it. The flag fixes this: the waiter checks `ready` first, sees `true`, and never waits. That is what `FlagBeforeWait` shows on one thread, and what `WaitForScore` guarantees across two threads whichever runs first.
 
-Both reading and writing the flag must happen under the same monitor; reading `ready` outside the lock is itself a race. Here the writer updates `score = 100`, sets `ready = true`, and calls `notifyAll()` inside one block, the waiter leaves only after seeing `ready`, and `main` reads `score` after both `join()` calls.
+Both the flag and the data it guards must be read and written under the same monitor. Reading `ready` outside the lock is itself a race, with no happens-before edge to the writer. In the sample, the writer updates `score`, then `ready`, then notifies, all inside one block, and `main` reads `score` only after both joins.
+
+### notify versus notifyAll and the lost wakeup
+
+`notify()` wakes one waiting thread, chosen by the JVM, not by you. `notifyAll()` wakes every thread waiting on that object, and each re-checks its condition in its `while` loop. With one condition and any number of waiters who all want the same thing, `notify()` can be enough. The trap is two different conditions sharing one object: say some threads wait for "queue not empty" and others wait for "queue not full", all on the same monitor. A producer adds an item and calls `notify()`. If the JVM wakes a producer waiting for "not full" instead of a consumer, that producer re-checks, sees the queue still full for its purpose, and waits again. The consumer never woke, even though an item is available. That is a **lost wakeup**: the signal was consumed by the wrong waiter. `notifyAll()` avoids it by waking everyone and letting each `while` loop sort out who can proceed. It costs more wakeups, which is the trade-off below. When in doubt, use `notifyAll()`.
+
+If a waiting thread is interrupted, `wait()` throws `InterruptedException`, clears the interrupt flag, and the thread must re-acquire the monitor before the exception propagates. The sample restores the flag in the catch block instead of swallowing it. Nothing interrupts in these programs, so the waiter exits only when `ready` becomes `true`.
 
 ### How this differs from a spin
 
-Checking a flag in an empty `while (!ready) { }` loop is called a **spin**. The loop ends once the condition turns `true`, but until then the CPU core stays busy on that thread. Worse, if you put a spin loop inside `synchronized`, the thread never releases the monitor, so the writer can never enter to set `ready = true`—causing a self-deadlock. Calling `wait()` avoids both problems by parking the thread and releasing the monitor. `Thread.sleep()` also depends on wall-clock time, so this chapter avoids it to keep the output deterministic.
+Checking a flag in an empty `while (!ready) { }` loop is a **spin**. It can work for a very short wait, but until the flag flips, a CPU core stays busy doing nothing. Worse, a spin inside `synchronized` never releases the monitor, so the writer can never enter to set `ready = true`. That is a self-deadlock. `wait()` avoids both problems by parking the thread and releasing the monitor. `Thread.sleep()` is also the wrong tool here: it waits for time to pass, not for a condition, and it does not release any monitor. This chapter avoids `sleep` so output never depends on a clock.
 
-A `Lock` `Condition` is the explicit-lock equivalent of this pattern, which you will see alongside `ReentrantLock` in the next chapter. Here the coordination methods live directly on `Object`: `wait()`, `notify()`, and `notifyAll()`.
+An explicit `Lock` offers the same pattern through a `Condition` object, with `await()` and `signal()`, which you will see in the next chapter. The flag and the `while` loop are still required there.
 
-| | Spin on the flag | wait and notifyAll |
+| | Spin on the flag | `wait` and `notifyAll` |
 | --- | --- | --- |
-| What it is | Reading `ready` again and again | Releasing the lock to sleep, then waking on a signal |
-| Syntax | `while (!ready) { }` | `while (!ready) box.wait()` and `box.notifyAll()` |
-| When to use | The wait is so short that parking costs more | Move on when the other thread has written the result |
-| Speed or memory | The core stays busy | The thread is parked, and the monitor is released |
-| Common pitfall | A spin inside the lock, so the writer never enters | `notifyAll` too early, with no flag, then a `wait` that lasts |
+| What it is | Reading `ready` again and again | Releasing the monitor to park, then waking on a signal |
+| Syntax | `while (!ready) { }` | `while (!ready) box.wait();` and `box.notifyAll();` |
+| When to use | The wait is tiny and the lock is not held | Move on when another thread makes the condition true |
+| Speed or memory | A core stays busy the whole wait | The thread parks in `WAITING`; the monitor is free |
+| Common pitfall | Spinning inside the lock, so the writer never enters | No flag, so an early signal is missed forever |
 
-Which one should you pick? When you need the other thread's result and a free core, use `while`, a flag, and `wait`. Leave a spin for a wait that is truly short, with the lock outside that loop.
+Which one should you pick? When you need another thread's result, use a flag, a `while` loop, and `wait()`. Leave spinning for waits so short that parking costs more, and never spin while holding the lock the writer needs.
+
+### Production trade-offs
+
+`notifyAll()` is safer and simpler, but every waiter wakes, re-checks, and most go back to sleep. With many waiters that thundering herd wastes CPU and lock contention. `notify()` wakes one thread and is cheaper, but it is correct only when every waiter waits for the same condition and any one of them can proceed. Separate `Condition` objects from one `ReentrantLock`, next chapter, remove the mixed-condition trap while keeping single wakeups. In production code, prefer higher-level tools like blocking queues when they fit, and drop to `wait`/`notify` only when you are building such a tool.
+
+### Failure modes and mitigations
+
+| Failure | What happens | Mitigation |
+| --- | --- | --- |
+| `wait` or `notify` without the monitor | `IllegalMonitorStateException` at runtime | Call all three only inside `synchronized` on that same object |
+| `if` instead of `while` | A spurious wakeup lets the thread proceed with the condition false | Always re-check the flag in a `while` loop after waking |
+| Notify before wait, no flag | The signal is lost and the waiter sleeps forever | Guard with a flag checked before waiting, under the same lock |
+| `notify()` with mixed conditions | The wrong waiter wakes, re-waits, and the right one never runs | Use `notifyAll()`, or separate `Condition` objects per condition |
+| Spin inside `synchronized` | The writer can never enter; self-deadlock | Use `wait()`, which releases the monitor while parked |
+| Swallowing `InterruptedException` | The stop request disappears and the waiter may hang | Restore the interrupt flag and exit, as the sample does |
 
 ## Example
 
-The waiter calls `wait` while `ready` is false. The writer stores `100`, sets the flag, and calls `notifyAll`. Guess the line after the joins.
+The waiter calls `wait()` while `ready` is false. The writer stores `100`, sets the flag, and calls `notifyAll()`. Guess the line after the joins.
 
 ```java WaitForScore.java run
 public class WaitForScore {
@@ -94,9 +113,9 @@ public class WaitForScore {
 100
 ```
 
-If the writer runs first, the flag is already true. The waiter never enters the body of `while`. If the waiter calls `wait` first, the writer notifies, the waiter wakes, sees the flag, and leaves the block. On both paths `score` is `100` before `ready` is set. Both joins happen before the print.
+If the writer runs first, `ready` is already `true` and the waiter never enters the loop body. If the waiter runs first, it parks in `wait()` and releases the monitor, the writer enters, sets `score = 100` and `ready = true`, notifies, and exits the block. The waiter then re-acquires the monitor, re-checks `ready`, sees `true`, and leaves. On both paths `score` is `100` before `ready` is set, and both joins happen before the print.
 
-`ready` starts true. Guess whether the loop calls `wait`.
+`ready` starts true. Guess whether the loop calls `wait()`.
 
 ```java FlagBeforeWait.java run
 public class FlagBeforeWait {
@@ -121,68 +140,73 @@ public class FlagBeforeWait {
 already 100
 ```
 
-The condition is true on the first check. The body never runs. An early signal is not required here. If `ready` were false and a `notifyAll` had already happened, `wait` would sleep with no signal left. That hang is not in this file.
+The condition is true on the first check, so `while (!ready)` is false and the body never runs. No signal is needed, because the flag already carries the news. If `ready` were false and a `notifyAll()` had already happened with no flag to record it, `wait()` would sleep with no signal left. That hanging version is deliberately not run here.
 
-Try it yourself. Replace the `while` in `WaitForScore` with `if (!ready) box.wait()`, and let a spurious wakeup arrive while `ready` is still false. What does the waiter assume?
+### Dry run
+
+Trace `WaitForScore` with the waiter first. The waiter locks `box`, sees `ready` is `false`, and calls `box.wait()`, which releases the monitor and parks it in `WAITING`. The writer now locks `box`, writes `score = 100`, writes `ready = true`, calls `notifyAll()`, and unlocks on block exit. The waiter wakes, re-acquires `box`, and loops back to the condition: `ready` is `true`, so it exits the loop and the block. Both joins return, and `main` prints `100`. Run the writer first and the waiter simply skips the loop; the printed line is identical.
+
+Try it yourself. Replace the `while` in `WaitForScore` with `if (!ready) box.wait();` and imagine a spurious wakeup while `ready` is still `false`. What does the waiter wrongly assume?
 
 :::answer
-`if` checks once. After a spurious wakeup it leaves `wait` and moves on, even if the writer has not set `ready` yet. `while` checks again and sleeps once more when the flag is false. The sample keeps `while` for that reason.
+It assumes the condition became true just because `wait()` returned. With `if`, there is no second check, so the waiter proceeds while `score` may still be `0`. The `while` loop re-reads `ready` after every wakeup and waits again when it is still `false`. A wakeup is a hint to re-check, never proof.
 :::
 
 ## Common mistakes
 
-- Calling `wait` or `notifyAll` outside the lock. The result is `IllegalMonitorStateException`.
-- Checking the condition with `if`. A spurious wakeup lets the program move on.
-- Calling `notifyAll` before `wait` and keeping no flag. A missed signal can leave the waiter stuck.
-- Treating `notifyAll` as if the waiter takes the monitor immediately. The writer leaves the block first.
-- Writing an empty spin inside `synchronized`. The writer can never enter on that object.
+- Calling `wait()`, `notify()`, or `notifyAll()` without holding that object's monitor. The result is `IllegalMonitorStateException`.
+- Checking the condition with `if`. A spurious wakeup then lets the program proceed too early.
+- Notifying before anyone waits and keeping no flag. The missed signal can leave the waiter stuck forever.
+- Believing `notifyAll()` hands the monitor straight to a waiter. The notifier must exit the block first.
+- Using `notify()` when different conditions share one object. The wrong waiter can consume the signal.
+- Spinning on the flag inside `synchronized`. The writer can never enter to change the flag.
 
 ## Summary
 
-- **Park.** `wait` releases the monitor and parks the caller. `notifyAll` wakes the waiters on that object.
-- **Same object.** `wait` and `notifyAll` run on that monitor, or you get `IllegalMonitorStateException`.
-- **while.** The loop reads the flag again, because a wakeup can arrive with no signal.
-- **Flag.** A flag that is already true skips `wait`, so an early signal is not lost.
-- **Print.** `main` prints `100` after both joins. The hanging program does not run here.
+- **Park and release.** `wait()` releases the monitor, including reentrant holds, and parks the caller until notified, interrupted, or spuriously woken.
+- **Monitor required.** `wait()`, `notify()`, and `notifyAll()` are legal only while holding that object's monitor.
+- **`while`, not `if`.** The flag is re-checked after every wakeup, because a wakeup alone does not prove the condition.
+- **Flag stops missed signals.** If `ready` is already `true`, the waiter never waits, so an early notify is not lost.
+- **`notifyAll` is the safe default.** `notify()` can wake the wrong waiter when conditions are mixed; `notifyAll()` wakes everyone to re-check.
 
-The next chapter is Locks. There you write `unlock` yourself, and the same thread can lock twice.
+The next chapter is Locks. There you write `unlock()` yourself, and the same thread can lock twice.
 
 ## Practice
 
-1. Why does `WaitForScore` print `100`, whether the writer runs first or the waiter reaches `wait` first?
+1. In `WaitForScore`, the writer stores `75` instead of `100` and sets `ready = true`, and `main` still joins both threads before printing. What prints, and does the answer change if the waiter starts after the writer has finished?
 
 :::answer
-The writer sets `ready` only after `score = 100`, inside one monitor. The waiter leaves `while` only when `ready` is true. If the writer is first, the waiter never sleeps. If the waiter is first, `notifyAll` wakes it. Both joins happen before the print.
+It prints `75` in both cases. If the waiter runs first, it parks, the writer sets `score = 75` and `ready = true` and notifies, and the waiter re-checks the flag and leaves. If the writer finishes first, `ready` is already `true`, so the waiter skips `wait()` entirely. The flag, not the signal timing, decides.
 :::
 
-2. Why does `FlagBeforeWait` never call `wait`?
+2. Two consumers wait for "queue not empty" and one producer waits for "queue not full", all on the same monitor. A second producer adds an item and calls `notify()`. Explain how the program can stall even though an item is available, and give two fixes.
 
 :::answer
-`ready` starts `true`. The condition of `while (!ready)` is false, so the body is skipped. The line is `already 100`. That check is what stops a missed signal. Without a flag, a `notifyAll` that already happened does not reach a later `wait`.
+`notify()` wakes one waiter chosen by the JVM. If it wakes the producer waiting for "not full", that producer re-checks its condition, finds it still false, and waits again. The consumers never woke, so the item sits unused and the signal is lost. Fix one: call `notifyAll()` so every waiter re-checks. Fix two: use separate `Condition` objects for "not empty" and "not full", so each signal reaches only its own waiters.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why do wait and notifyAll need the lock?
+Why must wait() and notify() be called while holding the monitor?
 ---
-Both run on the monitor of the object the caller holds. A call without the lock throws `IllegalMonitorStateException`. `wait` releases the monitor so the writer can enter. `notifyAll` does not give the monitor to the waiter. The writer leaves the block, then the waiter takes the lock and returns from `wait`.
+The wait set belongs to the object's monitor, so the caller must own that monitor; otherwise Java throws `IllegalMonitorStateException`. Holding the lock also makes checking the flag and starting to wait one atomic step. Without it, a notify could slip between the check and the wait and be missed.
 :::
 
 :::qa
-Why is the condition a while, not an if?
+Why is the condition checked in a while loop, not an if?
 ---
-`wait` can return with no notify. That is a spurious wakeup. `if` moves on after that wakeup. `while` reads the flag again and waits once more when it is false. The flag belongs under the same lock.
+`wait()` may return without any notify, a spurious wakeup, and `notifyAll()` also wakes threads whose condition is still false. An `if` proceeds after the first wakeup regardless. A `while` loop re-reads the flag under the lock and waits again while it is false.
 :::
 
 :::qa
-What is a missed signal, and how does the flag stop it?
+What is a missed signal, and how does the flag prevent it?
 ---
-If `notifyAll` runs while nobody is in `wait`, the signal is gone. A later `wait` with no flag can sleep forever. When the flag is already true, the `while` body never runs. `FlagBeforeWait` shows that skip. The hanging program is not run here.
+If `notifyAll()` runs before anyone is waiting, the signal wakes nobody and is not remembered. A later `wait()` with no flag would sleep forever. Checking a flag first fixes it: if the condition already became true, the `while` body never runs and the thread never waits.
 :::
 
 :::qa
-What is the difference between notify and notifyAll?
+When is notify() unsafe, and what does notifyAll() cost?
 ---
-`notify` wakes one waiter. `notifyAll` wakes every waiter on that object. With one condition, `notify` can be enough. With two conditions on one object, the wrong waiter can wake, and `while` sends it back to sleep. The sample uses `notifyAll`, then checks the flag.
+`notify()` wakes one arbitrary waiter, so with different conditions on one object it can wake the wrong thread, which re-waits while the right thread stays asleep: a lost wakeup. `notifyAll()` wakes everyone to re-check, which is safe but costs extra wakeups and contention when there are many waiters.
 :::

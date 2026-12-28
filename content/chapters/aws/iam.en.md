@@ -54,9 +54,19 @@ Choose a role for a machine, because temporary credentials leak less than a long
 
 To allow reading objects later, add `s3:GetObject` in a separate statement scoped to that specific bucket's ARN (`arn:aws:s3:::your-bucket/*`) rather than loosening the list statement. `Version` `2012-10-17` specifies the IAM policy language version, and sensitive fields like account IDs and real bucket names stay out of the template.
 
+### How a request is actually decided
+
+Every call goes through policy evaluation, and the order matters. An **explicit `Deny`** anywhere wins over every `Allow`, so a deny statement is the strongest tool you have. If no statement allows the action, the result is an **implicit deny** — silence means no. Only an explicit `Allow` with no explicit `Deny` against it lets the call through.
+
+Two policy families meet here. An **identity policy** is attached to a user, group, or role and says what that identity may do. A **resource policy** sits on the resource itself, like an S3 bucket policy, and names the `Principal` it allows or denies. In the same account, an allow from either side can be enough; across accounts, both sides must allow. Two more layers only cap permissions and never grant them: a **permission boundary** limits what a user or role can ever get, and an **SCP** (service control policy) in AWS Organizations caps a whole account. Even an admin policy cannot go past those caps.
+
+This is why least privilege is a habit, not a slogan. Start with the smallest action list that works, scope `Resource` to one bucket or table where the API allows it, and widen only when a real call fails. Use the IAM Policy Simulator or `simulate-principal-policy` to test a policy before you attach it to anyone.
+
+**Where you'll see this in a real job:** you will debug `AccessDenied` errors by reading the policy, checking for an explicit deny, and asking whether the allow is on the identity, the resource, or neither.
+
 ## Example
 
-The identity policy below allows only listing buckets. There is no user ARN. The account id is absent.
+The identity policy below allows only listing buckets. It has no `Principal`, because it attaches to an identity.
 
 ```json list-buckets.json
 {
@@ -72,77 +82,91 @@ The identity policy below allows only listing buckets. There is no user ARN. The
 }
 ```
 
-Guess whether GetObject is allowed.
+Create the policy, then simulate two actions against a demo user. The account ID `123456789012` in the ARN is a clearly-sample placeholder, not a real account.
 
-```output
-shape accepted
-Allow s3:ListAllMyBuckets
-GetObject absent
-no account id
+```sh
+aws iam create-policy --policy-name ListBucketsOnly \
+  --policy-document file://list-buckets.json
+aws iam simulate-principal-policy \
+  --policy-source-arn arn:aws:iam::123456789012:user/demo-reader \
+  --action-names s3:ListAllMyBuckets s3:GetObject
 ```
 
-The output shows one allowed action. `GetObject` is absent. There is no account id. This site did not run the policy simulator.
+First guess the result, then read the sample output. The output below is a sample of the simulator response shape.
 
-Try it yourself. Why is `Resource` `*` not S3 admin in this policy?
+```output
+{
+  "EvaluationResults": [
+    {"EvalActionName": "s3:ListAllMyBuckets", "EvalDecision": "allowed"},
+    {"EvalActionName": "s3:GetObject", "EvalDecision": "implicitDeny"}
+  ]
+}
+```
+
+Read it line by line: `s3:ListAllMyBuckets` is `allowed` because the policy names it. `s3:GetObject` is `implicitDeny` because no statement allows it — nobody wrote a deny, and it still fails. That silence-means-no rule is the whole lesson.
+
+Try it yourself: you add a second statement with `Effect: Deny` and `Action: s3:ListAllMyBuckets`. What does the simulator say now?
 
 :::answer
-The Action array contains only `s3:ListAllMyBuckets`. That list is the buckets in the account, so it asks for resource star. `GetObject`, `PutObject`, and `DeleteBucket` are not there. The star becomes admin when the action is a star too. Here the action is one string.
+Both actions fail. `s3:ListAllMyBuckets` becomes `explicitDeny`, because an explicit deny beats the allow in the first statement. `s3:GetObject` stays `implicitDeny`. Order of statements in the file does not change this.
 :::
 
 ## Common mistakes
 
-- Building an admin policy of action star and resource star just to learn.
-- Adding `GetObject` to the list statement when reading an object is not required.
-- Inventing an account id inside a user ARN. The sample has no ARN.
-- Keeping an access key in the policy file or in git. The key is shown only once.
-- Doing the daily deploy as root. Use a small user or a role.
+- Attaching `"Action": "*"` with `"Resource": "*"` for learning. That is full admin, and a leaked key then owns the account.
+- Expecting an `Allow` to beat an explicit `Deny`. It never does; deny always wins.
+- Putting a `Principal` inside an identity policy, or leaving it out of a bucket policy. Each family has its own shape.
+- Baking a long-lived access key into an EC2 server or Lambda function. Give the machine a role with temporary credentials instead.
+- Committing an access key to Git. The secret is shown once; store it in a password manager and rotate it if it leaks.
+- Using the root user for daily deploys. Put MFA on root, lock it away, and work as a scoped user or role.
 
 ## Summary
 
-- **IAM.** A principal, an action, and a resource decide whether a call can happen.
-- **Allow.** The sample allows only `s3:ListAllMyBuckets`. `GetObject` is absent.
-- **Star.** Resource star is for this list. Without action star this is not admin.
-- **Role.** A role for a machine gives temporary credentials. Do not stick a long-lived key on it.
-- **Root.** Keep it away from daily work. This sample has no user ARN.
+- **Evaluation.** Explicit deny wins, silence is an implicit deny, and only a clean allow lets a call through.
+- **Two families.** Identity policies attach to users and roles; resource policies sit on the resource and name a principal.
+- **Caps.** Permission boundaries and SCPs only limit the maximum; they never grant anything by themselves.
+- **Least privilege.** Start with the smallest action list, scope the resource, and widen only on a real failure.
+- **Roles for machines.** EC2 and Lambda get roles with temporary credentials, never a copied access key.
 
-In the next chapter, VPC, you will read a private network, a CIDR, and a security group.
+Next chapter, VPC: you will build the private network those identities run inside.
 
 ## Practice
 
-1. Why can this policy not read an object?
+1. A role allows `s3:GetObject` on `arn:aws:s3:::demo-orders/*`, but the bucket policy denies `s3:GetObject` for everyone outside the office IP range. A request comes from home. Allowed or denied, and why?
 
 :::answer
-The Action array contains only `s3:ListAllMyBuckets`. `GetObject` is not written. Listing buckets means seeing bucket names in the account, not reading object bytes. If you need to read an object, write `s3:GetObject` in a separate statement and tighten the resource to that bucket ARN. Do not open the list line.
+Denied. The bucket policy is an explicit deny, and an explicit deny beats the identity policy's allow. The fix is to come from an allowed network or change the bucket policy deliberately — not to add more allows to the role.
 :::
 
-2. What is the difference for the principal between an identity policy and a bucket policy?
+2. A new Lambda function only needs to write logs and read one DynamoDB table named `orders`. Write the action list you would start with.
 
 :::answer
-An identity policy is attached to a user or a role, so the principal is not inside the JSON. A resource policy, such as one on S3, writes the principal inside. The sample is an identity policy. Do not mix the two. This file has no account id, so no user ARN is shown.
+Start with `logs:CreateLogStream` and `logs:PutLogEvents` on the function's log group, plus `dynamodb:GetItem` and `dynamodb:Query` scoped to the `orders` table ARN. No `dynamodb:*`, no `Resource: "*"` where the API accepts a table ARN. Add actions only when a real call returns AccessDenied.
 :::
 
 ## Interview Q&A
 
 :::qa
-How would you show least privilege with this sample?
+How does IAM decide if a call is allowed?
 ---
-The policy allows only s3:ListAllMyBuckets. GetObject, PutObject, and DeleteBucket are not there. Resource star is there because the list action is not about one bucket. It is the list of buckets in the account. The action is limited, so the star is not admin. Do not give a demo user an admin policy of action star and resource star. That opens both delete and data.
+An explicit deny anywhere wins over every allow. If nothing allows the action, it is an implicit deny, so silence means no. Only an explicit allow with no deny against it lets the call through.
 :::
 
 :::qa
-When do you choose an IAM user, and when a role?
+Identity policy versus resource policy — what is the difference?
 ---
-A person gets an IAM user. For EC2 or Lambda you choose a role, because a role gives temporary credentials. Sticking a long-lived access key on a machine is a leak risk. The same small policy can sit on a role. A group attaches one policy to many users, so you do not forget an update on a separate copy for every user.
+An identity policy attaches to a user, group, or role and says what that identity may do. A resource policy sits on the resource, like a bucket, and names the principal it allows or denies. Across accounts, both sides must allow the call.
 :::
 
 :::qa
-Why do you not write an access key in the file?
+Why do machines get roles instead of access keys?
 ---
-A key is a secret. After you create an IAM user, it is shown once. Keep it in a password manager, not in git. The sample has no AccessKey field at all. There is no user ARN either, because an ARN needs an account id created inside an AWS account. The policy only shows the action and the resource.
+A role issues short-lived temporary credentials that rotate automatically, so there is no long-lived secret sitting on the server. If a key leaks from Git or a disk image, it works until someone notices; a role credential expires on its own.
 :::
 
 :::qa
-Why does root not do daily work?
+What do permission boundaries and SCPs do?
 ---
-Root owns the whole account. A daily deploy from root puts the bill, delete, and data on that one login. Turn on MFA and keep root aside. Do daily work with a small user or a role. The sample JSON does not enable MFA. That is a separate console step. The root password is not in this lesson.
+They cap the maximum permissions an identity or a whole account can ever receive, and they grant nothing by themselves. Even an admin policy cannot go past the cap, which is how platform teams stop account owners from doing certain things.
 :::
+

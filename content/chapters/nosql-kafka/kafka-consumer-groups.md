@@ -10,9 +10,13 @@ template: concept
 
 ## Why it matters
 
-Do machines billing ka kaam aapas mein baant sakti hain taaki ek message do baar process na ho, jabki analytics ko wahi events alag se padhne hote hain. Ek consumer group ke andar ek partition ek waqt par sirf ek member ko milta hai, isliye duplicate writes nahi hote. Doosra group apna alag offset rakhta hai aur shuru se padh sakta hai. Interviews mein group ID aur rebalance ke baare mein poocha jaata hai, aur asli kaam mein ek hi topic par `billing` aur `analytics` jaise alag group names chalte hain.
+Do machines billing ka kaam aapas mein baant sakti hain taaki aam taur par ek message do baar process na ho, jabki analytics ko wahi events alag se padhne hote hain. Ek consumer group ke andar ek partition ek waqt par sirf ek member ko milta hai, isliye steady state mein duplicate writes nahi hote, haalaanki commit se pehle crash ho to redelivery ho sakti hai. Doosra group apna alag offset rakhta hai aur shuru se padh sakta hai. Interviews mein group ID aur rebalance ke baare mein poocha jaata hai, aur asli kaam mein ek hi topic par `billing` aur `analytics` jaise alag group names chalte hain.
+
+Asli job mein: ek hi orders topic par `billing` aur `analytics` groups chalte hain, aur har group partition count tak members badha kar scale hota hai.
 
 ## Definition
+
+Ek team socho jo files ka ek dher baant kar kaam karti hai: har file sirf ek member ko jaati hai, isliye koi ek file do baar nahi karta. Doosri team ko usi dher ki apni copy milti hai aur woh apni speed se kaam karti hai. Consumer group wahi team hai, aur partitions wahi files hain.
 
 Consumer group ek shared naam hai jise kai consumers mil kar ek topic padhne ke liye use karte hain. Group ke andar partitions members mein bat jaate hain taaki har partition ek waqt par sirf ek member padhe, jabki doosra group wahi topic apne khud ke offset se padhta hai. Jab koi member group chhodta hai ya naya judta hai, to rebalance bache hue members ke beech partitions dubara baant deta hai.
 
@@ -46,6 +50,24 @@ Kaun sa chunein? Ek hi kaam ke workers ek group mein rakhein, aur kisi doosre ka
 
 Apna group ID hamesha stable rakhein—`billing` ko roz `billing-2` mat banayein, warna offsets shuru se padhne padenge aur purane payments dubara process ho sakte hain. Naya group sirf tab banayein jab kaam alag ho, jaise `analytics`. Partitions se zyada members mat chalayein, kyunki do partitions par teesra member khali baithega aur phir bhi har rebalance mein shamil hoga. Dashboard par lag dekhte rahein: agar lag badh raha hai to koi member slow hai ya band ho gaya hai, aur agar lag `0` hai phir bhi business data late aa raha hai to dikkat producer ya clock mein ho sakti hai. `describe` ki line ko business total mat samjhein—offset `2` ka matlab hai do messages commit hue hain, balance `2` rupaye nahi hai, isliye paise ginne ke liye event ki value padhein. Cursor tabhi aage badhta hai jab aap commit karte hain, aur commit se pehle message dubara aa sakta hai.
 
+### Eager aur cooperative rebalance
+
+Rebalance muft nahi hota. Eager assignor (jaise `RangeAssignor`) ke saath har member pehle apne saare partitions chhod deta hai, poore group ka processing ruk jaata hai, phir partitions dubara bante hain; yahi stop-the-world pause baar-baar ke rebalances ko mehenga banata hai. Cooperative assignor (`CooperativeStickyAssignor`) ke saath sirf wahi partitions revoke hote hain jinhe move hona hai, woh bhi doosre round mein, isliye members apne bache hue partitions par kaam karte rehte hain. Cooperative rebalancing ke liye saare members ka client use support karna chahiye, aur ek group mein assignors milane se rebalance fail ho sakta hai. Static membership (`group.instance.id`) bhi madad karti hai: jaldi restart hone wala member apne partitions rakh leta hai aur rebalance nahi hota, bas woh `session.timeout.ms` ke andar wapas aa jaaye.
+
+Do timers achanak rebalance karwate hain. Heartbeats `session.timeout.ms` se zyada der ruk jaayein to broker member ko dead maan leta hai. Ek `poll` batch ko process karne mein `max.poll.interval.ms` se zyada time lage to member hata diya jaata hai, chahe process zinda ho; uske partitions move ho jaate hain aur wahi records do baar process ho sakte hain. Batch processing is interval se kaafi kam rakho, ya `max.poll.records` ghatao.
+
+### Lag ek rate ki problem hai, sirf ek number nahi
+
+Lag matlab end offset minus committed offset. Committed offset agla padhne wala offset hota hai, isliye committed offset 850 aur end offset 1,000 ho to lag 150 hai aur agla record 850 padha jaayega. Lag ki pareshani rates par nirbhar karti hai: lag 9,000 ho, consumers 1,000 per second process karein aur producers 700 per second jodein, to group sirf 300 per second aage badhta hai aur pakadne mein lagbhag 30 seconds lagte hain. Producers 1,200 per second jodne lagein to lag hamesha badhta rahega, chahe har consumer healthy dikhe. Ek lag value par nahi, lag ke badhne aur catch-up time par alert lagao.
+
+### Failure modes aur unke fix
+
+| Failure | Kya hota hai | Fix |
+| --- | --- | --- |
+| Slow batch `max.poll.interval.ms` se zyada leta hai | Member hat jaata hai, partitions move hote hain, records repeat hote hain | `max.poll.records` chhota karo, processing tez karo, ya interval dhyaan se badhao |
+| Deploy saare members ek saath restart karta hai | Baar-baar eager rebalances poora group rokte hain | Rolling deploys, cooperative assignor, static membership |
+| Partitions se zyada members | Extra members khaali baithe rehte hain lekin rebalances mein hissa lete hain | Members ko partition count tak rakho; zyada parallelism chahiye to partitions badhao |
+| Group ID galti se rename ho gaya | Naya group `auto.offset.reset` se shuru hota hai, history replay ya skip ho jaati hai | Group IDs ko production config samjho; inke changes ko schema change ki tarah review karo |
 ## Example
 
 Pehle socho: analytics billing ka offset use karega ya nahi.
@@ -100,16 +122,16 @@ Agla chapter Delivery teen tarah hai, jahan commit pehle ho to message kho sakta
 
 ## Practice
 
-1. Describe mein dono partitions `member-a` par kyun hain?
+1. Ek group ka lag 12,000 hai. Consumers kul 900 messages per second process karte hain aur producers 600 per second jodte hain. Rates wahi rahein to group kitni der mein pakdega?
 
 :::answer
-Doosra member group mein nahi hai. Rebalance ne partition 0 aur 1 bache hue member ko de diye. Lag 0 ka matlab woh end par hai. Analytics is group ki table mein nahi aata.
+Group 900 - 600 = 300 messages per second aage badhta hai. 12,000 messages pakadne mein 12,000 / 300 = 40 seconds lagenge. Producers 900 per second se upar jaayein to lag ghatne ke badle badhne lagega.
 :::
 
-2. Billing aur analytics ek group kyun nahi hain?
+2. Ek topic mein 12 partitions hain aur aap ek group mein 15 consumers chalate ho. Kitne consumers ko partitions mil sakte hain, aur baaki kya karte hain?
 
 :::answer
-Ek group kaam baantta hai. Analytics ko wahi events shuru se chahiye, billing ke offset se nahi. Alag group id alag offset rakhti hai. Ek group mein analytics billing ka tukda chheen leti.
+Zyada se zyada 12 consumers ko partitions milte hain, kyunki ek partition ek time par ek member ko jaata hai. Baaki 3 group mein khaali baithe rehte hain aur rebalances mein phir bhi hissa lete hain. Unhe kaam dena hai to partition count badhao ya members kam chalao.
 :::
 
 ## Interview Q&A
@@ -137,3 +159,5 @@ subscribe aur assign mein farak kya hai?
 ---
 subscribe group join karta hai aur rebalance partitions deta hai. assign aap khud partition chunte ho aur group ka rebalance nahi chalta. Console consumer subscribe wala raasta hai. group.id usi subscribe ke saath lagta hai.
 :::
+
+**Interview mein aise bolo:** "Ek group ke andar har partition ka ek owner hota hai; doosra group apne offsets ke saath doosri job hai." "Cooperative rebalancing sirf move hone wale partitions revoke karta hai, eager rebalancing sabko rok deta hai." 

@@ -12,7 +12,11 @@ template: concept
 
 Redis ki list `LPOP` karne par item ko mita deti hai, isliye jab billing aur analytics dono ko order ka wahi event chahiye ho to ek ke pop karte hi doosre ko kuch nahi milta. Kafka topic padhne par bhi message ko rakh leta hai, jisse kai readers wahi stream dubara padh sakte hain. Interviews mein append-only log, offset, aur replay ke baare mein poocha jaata hai, aur asli kaam mein `created` aur `paid` isi log mein rehte hain taaki koi bhi naya consumer shuru se padh sake.
 
+Asli job mein: order, payment aur shipment ke events ek log mein rehte hain, taaki billing, search aur analytics teeno unhe dubara padh sakein.
+
 ## Definition
+
+Ek shared notebook socho jisme aap sirf end mein nayi lines jodte ho. Line padhne se page phat nahi jaata, isliye agla reader bhi wahi line padh sakta hai. Kafka topic bilkul aise hi kaam karta hai, aur line number ko offset kehte hain.
 
 Topic ek naam wala append-only log hai jahan naye messages sirf end mein judte hain aur beech ki kisi entry ko edit nahi kiya jaata. Har message ko `0` se shuru hone wali ek sequential position milti hai jise offset kehte hain, aur consumer apna offset yaad rakh kar aage badhta hai.
 
@@ -30,7 +34,7 @@ Producer sirf aage jodta hai: `kafka-console-producer.sh` mein likhi har line ek
 
 `kafka-console-consumer.sh --from-beginning` offset `0` se padh kar `created` aur `paid` dikhata hai aur unhe mitaata nahi hai, isliye doosra consumer bhi `--from-beginning` chala kar wahi messages dubara padh sakta hai. Redis list ka `LPOP` yeh nahi kar sakta kyunki pop item ko hata deta hai.
 
-Java client bhi isi tarah kaam karta hai: `KafkaProducer.send` ek `ProducerRecord` bhejta hai, aur `assign` ya `subscribe` ke baad `KafkaConsumer.poll` broker se records laata hai (yeh local list ka `get` nahi hai), jabki `seek` aapko wapas offset `0` par le jaa sakta hai. Durability broker ki zimmedari hai—`acks=all` ke saath producer tab tak wait karta hai jab tak broker message likh na le.
+Java client bhi isi tarah kaam karta hai: `KafkaProducer.send` ek `ProducerRecord` bhejta hai, aur `assign` ya `subscribe` ke baad `KafkaConsumer.poll` broker se records laata hai (yeh local list ka `get` nahi hai), jabki `seek` aapko wapas offset `0` par le jaa sakta hai. Durability broker ki zimmedari hai—`acks=all` ke saath producer tab tak wait karta hai jab tak leader aur in-sync replicas message likh na lein (iska hisaab delivery chapter mein hai).
 
 | | Kafka topic | Redis list |
 | --- | --- | --- |
@@ -48,6 +52,24 @@ Producer `flush()` ya `close()` par apna buffer khali karta hai; console produce
 
 Sample mein `created` aur `paid` plain strings hain taaki offsets saaf dikhein, lekin production mein aksar order ID aur amount wala JSON payload bheja jaata hai taaki Java producer aur Python consumer wahi bytes padh sakein. Dhyan rakhein ki broker message ko sirf raw bytes maanta hai aur JSON validate nahi karta—galat JSON tabhi pakda jaata hai jab consumer use parse karta hai, isliye producer ko khud test karein. Is log mein `created` offset `0` par aur `paid` offset `1` par bina kisi gap ke rehta hai jab tak compaction na chalaya jaaye, aur har consumer jo offset `0` se padhta hai use wahi records usi order mein milte hain bina kisi doosri service ke liye delete hue. Aap retention window ke andar poora topic jitni baar chahein dubara replay kar sakte hain, jisse nayi services bina producer ko roke purani state ko aasani se rebuild kar paati hain.
 
+### Retention aur compaction: log hamesha nahi rehta
+
+Padhne se message delete nahi hota, lekin retention se hota hai. `cleanup.policy=delete` (yeh default hai) aur `retention.ms` 7 din ho, to 7 din se purane segments hat jaate hain, isliye replay sirf 7 din peeche tak jaata hai. Replay ka vaada karne se pehle disk ka hisaab lagao: 1,000 messages per second, har message 1 KB, matlab lagbhag 1 MB per second, yani ek copy ke liye ek din mein 86.4 GB. Saat din matlab lagbhag 605 GB, aur replication factor 3 ho to poora cluster lagbhag 1.8 TB rakhta hai. Yeh sirf payload ka hisaab hai; index aur overhead iske upar lagega.
+
+`cleanup.policy=compact` ho to Kafka har key ki kam se kam latest value rakhta hai aur usi key ki purani values background mein hata deta hai. Yeh "har order ki current state" wale topic ke liye sahi hai, event history ke liye nahi, kyunki beech ki states gayab ho jaati hain. Compaction turant nahi hota aur offsets ko dubara number nahi deta, isliye compacted partition mein offsets 5, 7 aur 9 gaps ke saath dikh sakte hain. `null` value wala record tombstone hota hai: woh key ko delete mark karta hai, aur tombstone khud `delete.retention.ms` ke baad hat jaata hai.
+
+### Schema registry: bytes ko ek contract chahiye
+
+Broker bytes store karta hai, aapka JSON check nahi karta. Schema registry agreed shape (jaise Avro ya JSON Schema) store karti hai aur har naye version ko compatibility rule se check karti hai, tabhi producer use kar sakta hai. Backward compatibility ka matlab hai ki naye schema wala consumer purane schema se likha data padh sakta hai, isliye pehle consumers upgrade hote hain. Forward compatibility ka matlab hai ki purane schema wala consumer naya data padh sakta hai, isliye pehle producers upgrade hote hain. Full compatibility mein dono shartein lagti hain. Default ke saath naya field jodna aam taur par backward compatible hota hai; purane readers ko chahiye wala field hatana nahi hota. Asli faisla format aur defaults par nirbhar karta hai, isliye guess karne ke badle registry se check karwao.
+
+### Failure modes aur unke fix
+
+| Failure | Kya hota hai | Fix |
+| --- | --- | --- |
+| Retention consumer ki outage se chhota | Consumer wapas aata hai to uska offset pehle hi delete ho chuka hota hai (`OffsetOutOfRange`) | Lag par alert lagao, retention sabse lambi expected outage se bada rakho, aur `auto.offset.reset` soch kar chuno |
+| Event-history topic par compaction | Ek key ke purane events gayab ho jaate hain, replay se history nahi banti | Events ke liye `delete` rakho; `compact` sirf latest-state topic ke liye rakho |
+| Producer galat JSON bhejta hai | Broker accept kar leta hai; har consumer parse karte time fail hota hai | Schema registry se validate karo aur producer ka contract test karo |
+| Bade topic par 0 se replay | Naya consumer ghanton leta hai aur brokers par load padta hai | Off-peak time mein replay karo, partitions ya consumers badhao, aur lag dekho |
 ## Example
 
 Pehle socho: doosra consumer `created` dekhega ya nahi.
@@ -114,16 +136,16 @@ Agla chapter Partition aur offset hai, jahan har tukde ka offset 0 se shuru hota
 
 ## Practice
 
-1. Producer `created` phir `paid` bhejta hai. Naya consumer `--from-beginning` kya dikhata hai?
+1. Ek compacted topic mein keys `order-31`, `order-32` aur phir `order-31` ke offsets 5, 7 aur 9 dikhte hain. Offsets 6 aur 8 kyun gayab hain, aur `order-31` ke liye kaunsi value jeetegi?
 
 :::answer
-Pehle created, phir paid. created offset 0 hai aur paid offset 1 hai. Consumer message nahi mitaata, isliye dusra naya consumer bhi yahi do lines dekhta hai.
+Compaction ne purani values hatayi aur bache hue records ko dubara number nahi diya, isliye gaps normal hain. `order-31` ke liye offset 9 wali value latest hai aur offset 5 par jeetegi. Kuch bhi padh kar delete nahi hua; cleaner ne purane records background mein hataye.
 :::
 
-2. Redis `LPOP` yahan kyun kaam nahi karta?
+2. Ek topic par 500 messages per second aate hain, har message 2 KB ka hai, retention 3 din hai aur replication factor 3 hai. Cluster lagbhag kitni disk rakhega?
 
 :::answer
-LPOP item mita deta hai. Billing aur analytics dono ko wahi event chahiye. Pop pehla reader le jaata hai aur doosra bhuka rehta hai. Topic padhne par message rakhta hai.
+500 x 2 KB matlab lagbhag 1 MB per second, isliye ek din lagbhag 86.4 GB aur 3 din ek copy ke liye lagbhag 259 GB. Replication factor 3 ke saath cluster lagbhag 778 GB payload rakhta hai, index aur segment overhead iske upar lagega.
 :::
 
 ## Interview Q&A
@@ -151,3 +173,5 @@ List aur topic mein farak kya hai?
 ---
 LPOP item mita deta hai, isliye ek hi worker use leta hai. Topic padhne par message rakhta hai, isliye billing aur analytics dono padh sakte hain. Queue ke liye list lo. Do readers ke liye topic lo.
 :::
+
+**Interview mein aise bolo:** "Topic ek append-only log hai; padhne se delete nahi hota, isliye har consumer group apne offset se replay karta hai." "Purane records retention ya compaction hatata hai, padhna nahi, aur compaction har key ki latest value rakhta hai." 

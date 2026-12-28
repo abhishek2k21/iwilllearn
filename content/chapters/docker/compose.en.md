@@ -32,13 +32,13 @@ Compose prefixes all resource names with the project name, which defaults to the
 
 `depends_on` controls startup order, not readiness. `condition: service_started` only waits until the other container has started, not until the process inside is actually listening on its port. For a database or dependency that takes time to initialize, add a `healthcheck` (a test command, interval, and retries) and pair it with `condition: service_healthy`. Exit code `0` from the test command marks the container healthy, while repeated non-zero exits mark it unhealthy; without a `healthcheck` command, `service_healthy` never triggers. Even with a healthcheck, apps should still include connection retry logic to handle brief startup gaps.
 
-Never create a dependency cycle where `web` depends on `api` and `api` depends on `web`, because startup can stall—dependencies must form a one-way graph, and mutual dependencies should rely on retries instead. (In our example, `api` depends on `web` only to illustrate ordering; in a real backend, `api` normally depends on the database.) Verify the port manually with `curl` before adding a healthcheck, and avoid overly tight intervals that waste CPU.
+Never create a dependency cycle where `web` depends on `api` and `api` depends on `web`, because startup can stall—dependencies must form a one-way graph, and mutual dependencies should rely on retries instead. In the example below, `api` depends on `db` with a healthcheck, and `web` only needs start order after `api`. Verify the port manually with `curl` before adding a healthcheck, and avoid overly tight intervals that waste CPU.
 
-Running `docker compose config` prints the final resolved YAML before you run `up`, and the order of `-f` flags determines which override file wins. A local dev override can keep ports bound to loopback while keeping secrets out of the base file (the example below avoids `${}` variable substitution so the YAML parses directly).
+Running `docker compose config` prints the final resolved YAML before you run `up`, and the order of `-f` flags determines which override file wins. A local dev override can keep ports bound to loopback while keeping secrets out of the base file (the example below uses `${POSTGRES_PASSWORD:?}` so a missing password fails fast).
 
 ### up, down, and one host
 
-Running `docker compose up` in the foreground streams logs to your terminal until Ctrl-C stops the stack, while `docker compose up -d` runs it in the background. From there, `docker compose ps` checks status, `docker compose logs api` shows logs for `api` alone, and `-f` follows new output (Ctrl-C on `logs -f` detaches without stopping containers). `docker compose down` stops and removes containers along with the network, leaving volumes intact unless you pass `-v`. Re-running `up` reuses containers whose config hasn't changed and recreates any that changed.
+Running `docker compose up` in the foreground streams logs to your terminal until Ctrl-C stops the stack, while `docker compose -p demo up -d` runs it in the background. From there, `docker compose ps` checks status, `docker compose logs api` shows logs for `api` alone, and `-f` follows new output (Ctrl-C on `logs -f` detaches without stopping containers). `docker compose down` stops and removes containers along with the network, leaving volumes intact unless you pass `-v`. Re-running `up` reuses containers whose config hasn't changed and recreates any that changed.
 
 `docker compose pull` fetches newer images without touching already-running containers—you must run `up -d` afterward to recreate them on the new image. For one-off tasks like running a database migration, use `docker compose run` instead of `up`.
 
@@ -56,7 +56,7 @@ Pick `service_healthy` when the next process should wait for a port, because `se
 
 ## Example
 
-`web` is published on loopback. `api` has no host port. `APP_MODE` is demo. There is no secret in this file.
+`web` is published on loopback. `api` and `db` have no host port. The password comes from a gitignored `.env` file, and `${...:?}` makes Compose fail fast if it is missing instead of starting with an empty password. This output is a sample; names carry the project prefix.
 
 ```yaml compose.yaml
 services:
@@ -64,38 +64,64 @@ services:
     image: nginx:1.27
     ports:
       - "127.0.0.1:8080:80"
+    depends_on:
+      - api
     networks:
       - shop
   api:
     image: demo-api:1
+    restart: unless-stopped
     environment:
       APP_MODE: demo
+      DB_HOST: db
+      DB_PORT: "5432"
     depends_on:
-      - web
+      db:
+        condition: service_healthy
+    networks:
+      - shop
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - "pgdata:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
     networks:
       - shop
 networks:
   shop:
+volumes:
+  pgdata:
 ```
 
-The `depends_on` list here is start order, like `service_started`. Healthy needs a separate `healthcheck`.
+`web` uses the short list form, which is only start order. `api` uses the long form with `condition: service_healthy`, so it waits until `pg_isready` passes inside `db`. `restart: unless-stopped` brings `api` back after a crash or a Docker restart, but respects a manual stop.
 
 ```bash compose-up.sh
 docker compose up -d
 ```
 
 ```output
-Network shop created
-Container web started
-Container api started
+ Network demo_shop  Created
+ Volume demo_pgdata  Created
+ Container demo-db-1  Healthy
+ Container demo-api-1  Started
+ Container demo-web-1  Started
 ```
 
-The YAML shows two services and one network. The output lines are examples. This page does not start the stack. Your name can differ once the project prefix is added.
+The YAML shows three services, one network, and one volume. `Healthy` in the sample means the `db` healthcheck passed before `api` started. This page does not start the stack.
 
 Try it yourself. Why is `depends_on` not ready, and why does `down` leave the volume?
 
 :::answer
-The list form only says the `web` container starts first. Whether the port is listening is what a healthcheck reports. `down` removes containers and the network. It deletes the volume only when `-v` is set. Without `-v` the data stays.
+The list form only says the other container starts first. Whether the port is listening is what a healthcheck reports, which is why `api` waits for `service_healthy` on `db`. `down` removes containers and the network. It deletes the volume only when `-v` is set. Without `-v` the data stays.
 :::
 
 ## Common mistakes
@@ -118,10 +144,10 @@ The next chapter, Multi-stage Builds, covers a build stage and a final JRE.
 
 ## Practice
 
-1. Why can `api` get connection refused right after `web` starts?
+1. A teammate deletes the `healthcheck` from `db` but keeps `condition: service_healthy`. What happens on `up`, and what is the fix?
 
 :::answer
-The `depends_on` list only says the `web` container has started. Whether nginx is listening is what a healthcheck reports. Without a test, `service_healthy` never happens. The app still needs a retry. Read `docker compose logs web` first. Then check the host port with curl. Refused means there is no listener yet.
+`service_healthy` has nothing to wait for: with no healthcheck, `db` never becomes healthy and `api` does not start. Restore the `pg_isready` healthcheck, or drop the condition back to `service_started` and give the app connection retries. Read `docker compose logs db` first. Refused from `api` after a plain start means Postgres was not listening yet.
 :::
 
 2. Why does the old container still show the old image after `docker compose pull`?
@@ -145,7 +171,7 @@ Why should you not call `depends_on` ready?
 ---
 `service_started` only means the container process has started. Whether it is listening is what a healthcheck reports. `service_healthy` waits for that check. Without a test, healthy never happens. Exit `0` from the test is healthy.
 
-The app still needs a retry. Do not build a cycle. A tight interval spends CPU. Curl by hand first, then add a healthcheck. The sample list shows order, not ready.
+The app still needs a retry. Do not build a cycle. A tight interval spends CPU. Curl by hand first, then add a healthcheck. In the sample, the `web` list shows order, and `api` waits for the healthcheck.
 :::
 
 :::qa

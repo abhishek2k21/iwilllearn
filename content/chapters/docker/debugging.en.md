@@ -26,7 +26,7 @@ For example, exit code `137` with `OOMKilled: false` means `SIGKILL` killed the 
 
 Exit code `0` means the process finished without an error, which is still a bug if you expected a server to stay running in the foreground. Exit `1` indicates an application error, `137` (`128 + 9`) indicates `SIGKILL`, and `143` (`128 + 15`) indicates `SIGTERM`—often normal when `docker stop` shuts down an app cleanly. If you see `137` without having stopped the container yourself, check the `OOMKilled` flag and the logs together before deciding whether it was an out-of-memory kill or an external `kill -9`.
 
-`--restart unless-stopped` is helpful for recovering from rare crashes, but harmful when bad config kills the process every second. In a crash loop, stop it with `docker update --restart no web` so you can inspect a single failure, and check `State.RestartingCount` to distinguish a one-off restart from a continuous loop. Always put the fix in the Dockerfile or environment variables rather than editing a running container.
+`--restart unless-stopped` is helpful for recovering from rare crashes, but harmful when bad config kills the process every second. In a crash loop, stop it with `docker update --restart no web` so you can inspect a single failure, and check `RestartCount` in `docker inspect` (`.RestartCount`, not a `State` field) to distinguish a one-off restart from a continuous loop. Always put the fix in the Dockerfile or environment variables rather than editing a running container.
 
 ### Logs belong on stdout
 
@@ -39,6 +39,17 @@ If a container is `Exited` with empty logs, the process either exited before pri
 `docker inspect web` outputs a large JSON document, so use `--format` to extract only `State`. Read the logs before raising a memory limit, or you risk masking a memory leak. When a container is running, `docker exec -it web sh` opens a shell inside it for inspection (such as running `ls`, `env`, or `cat /proc/1/cmdline` to verify PID 1 is `java -jar` rather than `/bin/sh -c`).
 
 Remember that any edit made inside `docker exec` lives only in that container's writable layer and disappears on the next image build or deploy. Treat `exec` strictly as a diagnostic tool, apply the permanent fix in your Dockerfile or environment configuration, and share only the exit code, `OOMKilled` flag, and relevant log line with teammates—never paste the full `inspect` JSON, which may contain secret environment variables.
+
+### Restart policies, picked on purpose
+
+| Policy | Behaviour | Pick it when |
+| --- | --- | --- |
+| `no` | Never restart (the default) | A one-off job or a demo |
+| `on-failure:3` | Restart only on non-zero exit, at most 3 times | A flaky start that should give up loudly |
+| `unless-stopped` | Restart after crashes and daemon restarts, unless you stopped it | A long-running service on one host |
+| `always` | Restart even after a manual stop once the daemon restarts | Rarely; it surprises people after maintenance |
+
+`always` and `unless-stopped` look alike until you stop a container by hand and restart Docker: `always` brings it back, `unless-stopped` respects your stop. A restart policy is not a fix for bad config; with a crash loop it only repeats the error faster and fills the disk with logs, so cap log size with `--log-opt max-size=10m --log-opt max-file=3` on long-running containers. Before deleting anything to free space, run `docker system df`; `docker container prune` removes stopped containers and their logs, and `docker volume prune` can delete data, so neither is a first step.
 
 | | `docker logs` | `docker inspect` |
 | --- | --- | --- |
@@ -60,6 +71,8 @@ docker logs --tail 20 web
 docker inspect web --format 'status={{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}}'
 ```
 
+The output below is a sample.
+
 ```output
 NAMES   STATUS
 web     Exited (137) 8 seconds ago
@@ -70,7 +83,7 @@ status=exited exit=137 oom=false
 This runs when the container is running. `cmdline` should show `java`. If you see `sh -c`, the `ENTRYPOINT` is shell form. 
 
 ```bash pid-one.sh
-docker exec web cat /proc/1/cmdline
+docker exec web sh -c 'tr "\0" " " < /proc/1/cmdline; echo'
 ```
 
 ```output

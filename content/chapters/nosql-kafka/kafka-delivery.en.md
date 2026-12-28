@@ -12,9 +12,13 @@ template: concept
 
 A consumer reads a message, writes the payment, and then commits its offset. If the commit happens first and the process crashes before the write, the message is lost; if the write happens first and the crash hits before the commit, the message arrives again and `pay-12` must not charge the customer twice. Interviewers routinely ask about at-most-once, at-least-once, and idempotent processing, and in production you pair `acks=all` on the producer with calling `commitSync` only after the work succeeds.
 
+Where you'll see this in a real job: a payment consumer that charges first, commits after, and ignores a repeated payment ID.
+
 ## Definition
 
-Delivery semantics describe how many times a message's side effect takes place. *At-most-once* commits the offset before processing, so a crash can drop a message without ever repeating it; *at-least-once* processes first and commits afterward, so a message is never lost though it may repeat; and an *idempotent* effect ensures a duplicate delivery performs no extra work.
+Think of a courier who needs a signature. Signing before you open the parcel can lose the goods; opening first and signing after can make the courier come twice. Delivery semantics are the same choice: commit the offset before the work, or do the work first and accept a repeat.
+
+Delivery semantics describe how many times a message's side effect takes place. *At-most-once* commits the offset before processing, so a crash can drop a message without ever repeating it; *at-least-once* processes first and commits afterward, so the commit order does not lose it, though it may repeat and retention can still expire it; and an *idempotent* effect ensures a duplicate delivery performs no extra work.
 
 For example, the first delivery writes `pay-12`, while a second delivery finds that ID already recorded and ignores it.
 
@@ -24,7 +28,7 @@ For example, the first delivery writes `pay-12`, while a second delivery finds t
 
 Setting `enable.auto.commit=true` commits offsets automatically after `poll`, often before your processing finishes, so a crash in that window loses the message—giving you at-most-once behavior. Setting `enable.auto.commit=false` disables auto-commit so you can record the payment first and then call `commitSync`. If the process crashes before `commitSync`, the broker redelivers that offset on restart, giving you at-least-once delivery where messages can repeat but are not lost.
 
-On the producer side, `acks=all` waits until the leader and all in-sync replicas have written the message. By contrast, `acks=0` returns immediately and risks losing messages before they even reach the broker, so keep `acks=all` on any topic handling money.
+On the producer side, `acks=all` waits for the replicas currently in sync, which is only strong with the right `min.insync.replicas` (the math is below). By contrast, `acks=0` returns immediately and risks losing messages before they even reach the broker.
 
 ### Ignore the second time
 
@@ -44,6 +48,26 @@ Which one should you pick? For payments, use at-least-once delivery and deduplic
 
 Calling `commitSync` once per batch is fine as long as every record in that batch has been written; committing after every single record adds broker overhead, though it shrinks the crash window. The `200` ms `poll` timeout here is just for the sample—in production you tune it to your load. Replace the in-memory `seen` set with a unique constraint in your database, such as `payments(id primary key)`, so a duplicate insert fails safely and acts as the ignore guard. Coordinating a Kafka transaction with a database transaction is a heavier design; the guarantee in this chapter is simpler and practical: do the work first, commit second, and block duplicates with a key. Also keep batch processing time well below `max.poll.interval.ms` so the group does not trigger a rebalance and redeliver in-flight records.
 
+### acks, ISR, and min.insync.replicas: the durability math
+
+Each partition has one leader replica and follower replicas. Followers that are caught up form the in-sync replicas, the ISR. The producer setting `acks` decides what the leader waits for: `acks=0` waits for nothing, so a broker or network failure can lose the message silently. `acks=1` waits for the leader only; if the leader dies before followers copy the record, a new leader without that record can be elected and the acknowledged message is lost. `acks=all` waits for every replica currently in the ISR.
+
+That last phrase matters. With replication factor 3 and `min.insync.replicas=2`, a write with `acks=all` needs at least 2 ISR copies: one broker can be down and writes still succeed, but with two brokers down the producer gets an error instead of a false success. With `min.insync.replicas=1`, `acks=all` can succeed on the leader alone when followers fall out of the ISR, which is barely stronger than `acks=1`. Durability is the pair (`acks=all`, `min.insync.replicas` at least 2), not either setting alone. Also keep unclean leader election off for money topics: electing an out-of-sync follower restores availability but can drop acknowledged records.
+
+### Exactly-once has a scope
+
+Kafka exactly-once is real but bounded. The idempotent producer stops retry duplicates inside Kafka using a producer ID and per-partition sequence numbers. Transactions plus `isolation.level=read_committed` make a consume-process-produce loop atomic when the output and the offsets both live in Kafka. Neither mechanism can roll back your database, send an email once, or charge a card once, because those systems are outside the Kafka transaction. For an external system you still need deduplication by a stable ID, as this chapter shows, or the outbox pattern: write the business row and an outbox row in one database transaction, then publish from the outbox and mark it sent, accepting that publishing can repeat and consumers deduplicate.
+
+Schema changes interact with delivery too: a consumer that cannot parse a new schema version will fail, not commit, and redeliver the same record forever. A dead-letter topic plus a schema registry compatibility check (topics chapter) turns that poison record into an alert instead of a stuck partition.
+
+### Failure modes and fixes
+
+| Failure | What happens | Mitigation |
+| --- | --- | --- |
+| `acks=1` and leader crashes | Acknowledged record missing on the new leader | `acks=all` with `min.insync.replicas=2` and replication factor 3 |
+| Two of three brokers down, min ISR 2 | Writes fail with not-enough-replicas errors | This is the safe failure; alert and restore brokers instead of lowering the minimum blindly |
+| Crash after database write, before commit | Record redelivers and the charge repeats | Deduplicate on a database primary key or unique constraint |
+| Poison record that never parses | Same offset retries forever, partition stalls | Schema checks, bounded retries, and a dead-letter topic |
 ## Example
 
 Guess first: if auto commit is true and the process dies in the middle, does the message survive?
@@ -66,6 +90,9 @@ for (ConsumerRecord<String, String> record : records) {
     String paymentId = record.key();
     if (seen.add(paymentId)) {
         ledger.charge(paymentId);
+        System.out.println("charged " + paymentId);
+    } else {
+        System.out.println("ignored " + paymentId);
     }
 }
 consumer.commitSync();
@@ -106,16 +133,16 @@ The next chapter is How to choose a store, where a balance goes in a table, a me
 
 ## Practice
 
-1. `enable-auto-commit` is false and `commitSync` is after the loop. The crash is after the charge. Does the message come again?
+1. A topic has replication factor 3, `min.insync.replicas=2`, and producers use `acks=all`. Two brokers go down. Do writes succeed, fail, or succeed with weaker durability?
 
 :::answer
-Yes. The offset is not committed yet, so the broker sends that record again. seen, or a database key, recognizes pay-12 and does not charge a second time. Without that key the money moves twice.
+Writes fail. Only one replica remains in sync, which is below the minimum of 2, so the producer gets a not-enough-replicas error instead of a false success. That failure is the point of the setting: it trades availability for durability.
 :::
 
-2. What does `acks=all` wait for?
+2. Your service writes an order row to PostgreSQL and must publish `order-created` to Kafka. The process can crash between the two. Design the fix and name the duplicate that can still happen.
 
 :::answer
-The producer does not return until the leader and the replicas have written the message. acks=0 lets the producer go at once, and the message can be lost before it reaches the broker. Keep all on a payment topic.
+Use the outbox pattern: write the order row and an outbox row in one database transaction, then a publisher sends the outbox row to Kafka and marks it sent. A crash after sending but before marking can publish the same event twice, so consumers deduplicate by order ID. The database write and the publish are never one atomic step.
 :::
 
 ## Interview Q&A
@@ -143,3 +170,5 @@ How does Kafka exactly once save the database?
 ---
 acks and commit alone do not stop the database from writing twice. You make the payment id a key in the ledger. The second delivery stops on that key. A Kafka transaction feature is a separate question. The key for the effect still has to live in your database.
 :::
+
+**Say it in the interview:** "At-least-once plus idempotent processing is the practical default; exactly-once in Kafka covers Kafka-to-Kafka flows." "Durability needs acks=all together with min.insync.replicas of at least 2." 

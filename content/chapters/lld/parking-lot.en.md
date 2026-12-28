@@ -2,84 +2,146 @@
 title: "Parking lot"
 slug: parking-lot
 section: lld
-description: "A spot holds no plate, or exactly one plate. The next plate hears full."
-tags: ["parking", "spot", "invariant"]
+description: "Requirements to classes: best-fit spot allocation, a ticket with entry time, fee on exit, and why two gates must never sell the same spot."
+tags: ["parking", "allocation", "ticket", "concurrency"]
 code: java
 template: concept
 ---
 
 ## Why it matters
 
-If two cars ever end up assigned to the same spot, nobody can tell which car is supposed to leave. The spot itself must enforce that rule rather than relying on a separate status string on the lot. Interviewers often ask whether a second plate overwrites the first or gets rejected, and whether a mismatched `leave` clears the spot or leaves it intact. In real systems, each `Spot` owns its `car` field, the lot simply looks up spots by code, and an occupied spot consistently reports `full`.
+A parking lot looks easy until two entry gates hand the same empty spot to two cars in the same second. Then one car reaches a bay that is already taken, and nobody can say which ticket is real. Interviewers use this problem to check three things: can you turn requirements into classes, can you pick a spot sensibly, and can you protect the one rule that must never break. That rule is simple: one spot holds at most one vehicle at a time.
+
+Where you'll see this in a real job: any booking of a limited thing — seats, rooms, slots — has the same shape as this lot.
 
 ## Definition
 
-A parking spot holds either no plate or at most one plate—a rule known as an invariant, meaning a condition that stays true after every method call. Here, `park` stores a plate only when the field is empty and returns `full` otherwise, while `leave` clears the field only when the provided plate `equals` the stored one.
-
-As a quick example, `KA01AB1234` gets `parked` at spot `A1`, the next car receives `full`, and the spot keeps the first plate.
+Think of the lot as a hotel for vehicles. A vehicle arrives, the desk finds a free room that fits its size, and the driver gets a ticket that says which room and from what time. On exit, the ticket comes back, the fee is counted from the entry time, and the room becomes free again. In design words, this is **resource allocation**: a fixed set of spots, each either free or taken by exactly one vehicle, with a ticket as the proof of who took it and when.
 
 ## How it works
 
-### One field, one fact
+### Requirements first
 
-`Spot` holds a `code` and a `car` field that starts as `null` because the constructor leaves it unset, representing an empty spot. Calling `park` checks `car != null` first: if a car is already parked, it returns `"full"` without touching `car`; otherwise it assigns `car = plate` and returns `"parked " + plate + " at " + code`.
+Ask before you draw classes. A good short list for this chapter:
 
-In `main`, parking `KA01AB1234` first prints `parked KA01AB1234 at A1`, and then trying to park `KA02CD5678` sees `car != null` and prints `full` without overwriting `car`, so `A1` still holds `KA01AB1234`. Rejecting overwrites prevents `leave` from losing track of which car is actually in the bay, and the single `car` field guarantees only two states exist (`null` or one plate)—never a list of two plates.
+- The lot has floors, and each floor has spots of different sizes: bike, car, truck.
+- A vehicle takes the smallest free spot that fits it, so a bike does not waste a truck bay.
+- Entry gives a ticket with the spot code and entry time. Exit takes the ticket, charges by the hour, and frees the spot.
+- If no spot fits, entry is refused. The lot never invents a spot.
+- Two gates can work at the same time, so the same spot must never be given twice.
 
-Notice that `"full"` is a single status word without the spot code appended. Using consistent wording across both `Spot` and `Bay` (rather than mixing `"full A1"` and `"busy"`) ensures callers never have to guess between multiple refusal strings: the spot code `A1` appears on success (`parked KA01AB1234 at A1`), while refusal is simply `full`.
+Out of scope for now: payment gateways, number-plate cameras, and monthly passes. Naming what you will not build is also a design decision, and it stops the design from growing without a reason.
 
-### Leave clears the field only when the plate matches
+### Classes from the requirements
 
-`Bay` adds the `leave` rule while keeping the exact same `park` behaviour and `"full"` response. Inside `leave`, one guard checks `car == null || !car.equals(plate)`: if the spot is empty or the plate does not match, it returns `"missing"` and leaves `car` untouched; if it matches, it sets `car = null` and returns `"left " + plate`. Because plates are strings, matching uses `equals` to compare characters rather than `==`, which only checks object identity.
+Nouns in the requirements become classes. Verbs become methods.
 
-In `main`, `B2` first parks `MH12XY1001`, then receives `leave("MH99ZZ0000")` and prints `missing` while keeping `MH12XY1001`. Trying to park `MH12XY1002` next prints `full` because the spot is still occupied. Once the matching plate leaves (`left MH12XY1001`), `car` resets to `null`, allowing `MH12XY1002` to park (`parked MH12XY1002 at B2`).
+```text
+ParkingLot  1 ---- * Floor  1 ---- * Spot
+Spot        code, size, vehicle (null = free)
+Vehicle     plate, size
+Ticket      spot code, plate, entry hour
+ParkingLot  park(vehicle) -> ticket or full
+            leave(ticket, exit hour) -> fee
+```
 
-Notice how the invariant holds after every single call: after `park` there is one plate; after a mismatched `leave` or a `full` refusal that same plate remains; and after a valid `leave` the spot is empty again, ready for the next car. No sequence of calls can ever create two plates in one spot or let the wrong plate clear it.
+`Spot` owns the fact "who is parked here" in one field. The lot does not keep a separate free-or-taken string, because two copies of one fact will disagree one day. `Ticket` is a separate class, not three loose values, because the fee needs the entry hour and the exit needs the plate check together. Size is a plain number here (1 bike, 2 car, 3 truck). An enum with the same three values is a fine upgrade, but the number keeps the fit check as one comparison: `spot.size >= vehicle.size`.
 
-### The spot owns the plate, not the lot
+### Design flow: park, then leave
 
-If the lot maintained a separate string like `"A1 free"` while `Spot.car` held a plate, the two sources of truth could easily drift out of sync. Keeping the state directly inside each spot's `car` field avoids that split—even when a larger `ParkingLot` later indexes spots in a `Map<String, Spot>` by code, the map only locates the spot while each `Spot` still enforces its own invariant.
+Parking is a search plus a claim. The lot scans spots, keeps the smallest free spot that fits (best fit), and then claims it by writing the plate into that spot. Best fit matters: if a bike takes the only truck bay because it was first in the list, the next truck hears "full" while small spots sit empty. First fit is faster to code and sometimes fine, but it wastes big spots early.
 
-Even parking the exact same plate string twice returns `full`, because `park` only checks `car != null` rather than `equals`. Only a matching `leave` resets `car` to `null`, making `full` a strict refusal rather than an overwrite.
+Leaving is the reverse. The ticket names the spot, the lot checks the plate on the ticket matches the plate in the spot, counts the fee from entry to exit hour, and only then clears the spot. A wrong plate changes nothing. That check stops one driver from freeing another driver's spot with a copied ticket code.
 
-| | Empty spot | Taken spot |
+### The race: two gates, one spot
+
+Here is the trap interviewers wait for. Gate 1 and Gate 2 both scan at the same moment. Both see spot `A2` free. Both write their plate into `A2`. The second write silently replaces the first, and two tickets now point at one bay.
+
+The fix is to make "check free and claim" one unbreakable step. In Java, marking the claim method `synchronized` means only one thread runs it at a time, so the second gate sees `A2` already taken and moves on. The programs below run on one thread, so you will not see the race happen; the guard is there so the design is correct when gates become threads. In a bigger system with many servers, the same idea becomes a database rule: claim the spot with one update that only succeeds while the spot is still free, and check how many rows changed.
+
+### Trade-offs
+
+| | Best fit | First fit | One lock for whole lot | One lock per spot |
+| --- | --- | --- | --- | --- |
+| What it is | Smallest spot that fits | First spot that fits | All gates take turns | Gates clash only on same spot |
+| Syntax | Scan all, keep smallest fit | Scan until first fit | `synchronized park(...)` | `synchronized` on the spot |
+| When to use | Mixed vehicle sizes | All spots same size | Small lot, simple code | Many gates, busy lot |
+| Speed or memory | Scans every spot | Stops early | Gates queue behind each other | More parallel, more code |
+| Common pitfall | Forgetting the size check | Bike wastes truck bay | Slow when lot is huge | Deadlock if two spots locked in opposite order |
+
+Pick best fit with one lot-level lock first. It is correct and easy to explain. Move to per-spot locks only when gate traffic makes the single lock the bottleneck, and say that reason out loud.
+
+### Failure modes
+
+| Failure | What breaks | Mitigation |
 | --- | --- | --- |
-| What it is | `car` is `null` | `car` is exactly one plate |
-| Syntax | `car = plate` and `parked` | `full`, no assignment |
-| When to use | The first car arrives | A second car arrives on the same spot |
-| Speed or memory | One null check | The same one check, no list |
-| Common pitfall | Forgetting null after leave | Replacing the old plate with the second plate |
+| Two gates claim one spot | Two tickets, one bay | Claim inside `synchronized`, or one conditional update in a database |
+| Wrong plate on exit | Someone else's spot freed | Compare ticket plate with spot plate before clearing |
+| Exit hour before entry hour | Negative fee | Reject, or charge the minimum one hour; never print a negative fee |
+| Vehicle bigger than every spot | Endless search, then crash | Return "full" when no spot fits; full is an answer, not an error |
+| Ticket lost | Car cannot prove entry time | Real lots charge a fixed lost-ticket fee; name the policy, do not guess a time |
 
-Write `park` when the spot is empty, and return `full` when it is taken, because the spot holds no plate or exactly one plate.
+### Extensibility, without over-engineering
+
+New vehicle size: add one size value; the fit check does not change. New pricing (weekend rate, first hour free): put the fee rule in one `fee` method so it changes in one place. Reserved spots for staff: add a flag on `Spot` and skip reserved spots in the scan. What not to build yet: a strategy class per vehicle type, or a plugin system for pricing. Three sizes and one fee rule do not need that machinery.
 
 ## Example
 
-What will the first plate and the second plate hear on `A1`? Guess both lines before the output.
+Spots are `A1` size 1, `A2` size 2, `A3` size 2, `A4` size 3. A car, a bike, a car, and a car arrive, then a truck. Guess which spot each vehicle gets, and what the truck hears, before the output.
 
-```java ParkCar.java run
+```java ParkingLotDemo.java run
+import java.util.ArrayList;
+import java.util.List;
+
 class Spot {
     final String code;
-    String car;
+    final int size;
+    String plate; // null means free
 
-    Spot(String code) {
+    Spot(String code, int size) {
         this.code = code;
-    }
-
-    String park(String plate) {
-        if (car != null) {
-            return "full";
-        }
-        car = plate;
-        return "parked " + plate + " at " + code;
+        this.size = size;
     }
 }
 
-public class ParkCar {
+class ParkingLot {
+    final List<Spot> spots = new ArrayList<>();
+
+    void addSpot(String code, int size) {
+        spots.add(new Spot(code, size));
+    }
+
+    // synchronized: check-and-claim is one step, so two gates
+    // can never take the same spot.
+    synchronized String park(String plate, int vehicleSize) {
+        Spot best = null;
+        for (Spot spot : spots) {
+            if (spot.plate == null && spot.size >= vehicleSize) {
+                if (best == null || spot.size < best.size) {
+                    best = spot;
+                }
+            }
+        }
+        if (best == null) {
+            return "full for " + plate;
+        }
+        best.plate = plate;
+        return "parked " + plate + " at " + best.code;
+    }
+}
+
+public class ParkingLotDemo {
     public static void main(String[] args) {
-        // The second plate does not replace the first. The status word is full.
-        Spot spot = new Spot("A1");
-        System.out.println(spot.park("KA01AB1234"));
-        System.out.println(spot.park("KA02CD5678"));
+        ParkingLot lot = new ParkingLot();
+        lot.addSpot("A1", 1);
+        lot.addSpot("A2", 2);
+        lot.addSpot("A3", 2);
+        lot.addSpot("A4", 3);
+        System.out.println(lot.park("KA01AB1234", 2)); // car
+        System.out.println(lot.park("KA02CD5678", 1)); // bike
+        System.out.println(lot.park("MH12XY1001", 2)); // car
+        System.out.println(lot.park("MH12XY1002", 2)); // car
+        System.out.println(lot.park("DL01TR9000", 3)); // truck
     }
 }
 ```
@@ -87,49 +149,61 @@ public class ParkCar {
 **Expected output**
 
 ```output
-parked KA01AB1234 at A1
-full
+parked KA01AB1234 at A2
+parked KA02CD5678 at A1
+parked MH12XY1001 at A3
+parked MH12XY1002 at A4
+full for DL01TR9000
 ```
 
-The first call finds the field empty. `car` becomes `KA01AB1234`. The line also says the code. The second call finds `car != null`. There is no assignment. The line is `full`. `KA02CD5678` is not in the field. The rule is still one plate.
+Read it line by line. The first car skips `A1` because size 1 is smaller than the car, and takes `A2`, the smallest spot that fits. The bike then takes `A1`, which first fit would also give, but note the car did not waste it. The second car takes `A3`. The third car finds only `A4` free; size 3 fits a size 2 car, so it parks there. That is best fit doing its best with what is left. The truck then hears `full`, even though the lot once had a truck bay, because a car is sitting in it. That is a real trade-off of best fit: it delays waste, it does not remove it.
 
-Now leave. A wrong plate, a taken park, the right leave, then a new plate. Guess the five lines before the output.
+Now exit and fee. A car enters at hour 10, a wrong plate tries to leave, then the right plate leaves at hour 13. The rate is 50 per hour, minimum one hour. Guess the three lines.
 
-```java LeaveSpot.java run
+```java ParkingFee.java run
+class Ticket {
+    final String spotCode;
+    final String plate;
+    final int entryHour;
+
+    Ticket(String spotCode, String plate, int entryHour) {
+        this.spotCode = spotCode;
+        this.plate = plate;
+        this.entryHour = entryHour;
+    }
+}
+
 class Bay {
     final String code;
-    String car;
+    String plate;
 
     Bay(String code) {
         this.code = code;
     }
 
-    String park(String plate) {
-        if (car != null) {
-            return "full";
+    String leave(Ticket ticket, int exitHour, int ratePerHour) {
+        if (plate == null || !plate.equals(ticket.plate)) {
+            return "missing " + ticket.plate;
         }
-        car = plate;
-        return "parked " + plate + " at " + code;
-    }
-
-    String leave(String plate) {
-        if (car == null || !car.equals(plate)) {
-            return "missing";
+        int hours = exitHour - ticket.entryHour;
+        if (hours < 1) {
+            hours = 1;
         }
-        car = null;
-        return "left " + plate;
+        plate = null;
+        return "left " + ticket.plate + " fee " + (hours * ratePerHour);
     }
 }
 
-public class LeaveSpot {
+public class ParkingFee {
     public static void main(String[] args) {
-        // A wrong plate stays. full means the spot still holds one plate.
+        // Wrong plate first, then the right plate, then the same ticket again.
         Bay bay = new Bay("B2");
-        System.out.println(bay.park("MH12XY1001"));
-        System.out.println(bay.leave("MH99ZZ0000"));
-        System.out.println(bay.park("MH12XY1002"));
-        System.out.println(bay.leave("MH12XY1001"));
-        System.out.println(bay.park("MH12XY1002"));
+        bay.plate = "MH12XY1001";
+        Ticket ticket = new Ticket("B2", "MH12XY1001", 10);
+        Ticket wrong = new Ticket("B2", "MH99ZZ0000", 10);
+        System.out.println(bay.leave(wrong, 13, 50));
+        System.out.println(bay.leave(ticket, 13, 50));
+        System.out.println(bay.leave(ticket, 13, 50));
     }
 }
 ```
@@ -137,75 +211,74 @@ public class LeaveSpot {
 **Expected output**
 
 ```output
-parked MH12XY1001 at B2
-missing
-full
-left MH12XY1001
-parked MH12XY1002 at B2
+missing MH99ZZ0000
+left MH12XY1001 fee 150
+missing MH12XY1001
 ```
 
-The first line is the park. The second is `missing`, because `MH99ZZ0000` does not `equals` the stored plate. The field is not removed. The third line is `full`, because the second plate does not assign. The fourth line is the right plate, and `car` becomes `null`. The fifth line is the new plate, because the spot was empty again. `full` is the taken status in both programs.
+The wrong plate hears `missing` and the spot still holds the car, because the plate check runs before any clearing. The right plate stays 13 − 10 = 3 hours, and 3 × 50 = 150. The third call is the same ticket again: the spot is already empty, so it hears `missing`. One ticket can free a spot only once, which is exactly what stops a copied ticket from being reused.
 
-Try it yourself. `MH12XY1001` is parked on `Bay` and you call `park("MH12XY1002")` before `leave("MH12XY1001")`. What does that park return?
+Try it yourself. Spots `A1` size 2 and `A2` size 3 are both free. A bike of size 1 arrives. Which spot does best fit give, and why not the other?
 
 :::answer
-`full`. The field is still `MH12XY1001`, not `null`. `park` does not assign. `MH12XY1002` does not enter. Only after the right `leave` does the next `park` hear `parked`. After that call the rule is still exactly one plate.
+`A1`. Both spots fit a size 1 bike, and best fit keeps the smallest fitting spot, so size 2 beats size 3. `A2` stays free for a vehicle that truly needs size 3. First fit would give the same answer here only because `A1` also comes first in the list; swap the list order and first fit would waste `A2` while best fit still picks `A1`.
 :::
 
 ## Common mistakes
 
-- Overwriting `car` with the second plate. The sample says `full` and the old plate stays.
-- Setting `car = null` on the wrong plate. `missing` does not touch the field.
-- Comparing plates with `==`. Letters use `equals`.
-- Writing free or full in a separate string on the lot, while the fact lives in the spot's `car`.
-- Keeping two words, `full` and `busy`, for a taken spot. Both programs use the one word `full`.
+- Checking "free" and claiming in two separate steps, so two gates both pass the check and take one spot.
+- Giving a bike the first free spot even when it is the only truck bay. Fit the size, not just the emptiness.
+- Clearing the spot before checking the plate, so a wrong ticket frees someone else's car.
+- Computing the fee from a stored "hours" guess instead of entry and exit time on the ticket.
+- Treating "full" as a crash. Full is a normal answer; the driver needs a clear refusal, not an exception.
+- Building a pricing plugin system for one rate. One `fee` method is enough until a second rule truly arrives.
 
 ## Summary
 
-- **Invariant.** After every method the spot holds no plate, or it holds exactly one plate.
-- **Park.** `KA01AB1234` is `parked`. `KA02CD5678` hears `full` and the field does not change.
-- **Wrong leave.** `MH99ZZ0000` is `missing`. `MH12XY1001` stays in the field.
-- **Right leave.** `left MH12XY1001` sets the field to `null`. Then `MH12XY1002` can park.
-- **One word.** A taken spot says `full`. `full A1` and `busy` are not the answers in this chapter.
+- **Requirements first.** Sizes, ticket, fee, full, and two gates — the classes come from these lines.
+- **One fact, one place.** `Spot.plate` is the only record of who is parked; `null` means free.
+- **Best fit.** The smallest free spot that fits, so small vehicles do not waste big bays.
+- **Race guard.** Check-and-claim inside `synchronized`, so one spot is never sold twice.
+- **Exit check.** Plate must match before clearing, fee is hours × rate with a one-hour minimum, and one ticket works once.
 
-The next chapter is Ek seat book karna, where a seat stays empty or stays booked for one name.
+The next chapter is BookMyShow, where the same one-owner rule gets a time limit: a seat can be held, and the hold expires.
 
 ## Practice
 
-1. After `KA01AB1234` is on `Spot` `A1`, what does `park("KA01AB1234")` return the second time? What stays in the field?
+1. Spots: `A1` size 1 free, `A2` size 2 taken, `A3` size 3 free. A car of size 2 arrives, then a bike of size 1. Where does each park under best fit?
 
 :::answer
-`full`. After the first call `car` is not null, even when the plate has the same letters. The method does not assign the second time. The field stays `KA01AB1234`. The same letters are not a second booking. The empty check does not look at `equals`. It only looks at `null`.
+The car cannot use `A1` (too small) and `A2` is taken, so it takes `A3`, the only fitting free spot. The bike then takes `A1`. Note the order matters: if the bike came first it would still take `A1`, because best fit protects `A3` for bigger vehicles. The car still ends in `A3` either way here.
 :::
 
-2. What does `leave("MH12XY1001")` return on an empty `Bay`, and why does the field not change?
+2. A ticket says entry hour 9. The car leaves at hour 9, rate 40 per hour. What fee is charged, and why is it not zero?
 
 :::answer
-`missing`. The condition `car == null` is true, so the method returns before it reaches `equals`. The line `car = null` never runs, and the field was already null. Leave says `left` only when the stored plate `equals` the argument.
+40. Hours = 9 − 9 = 0, and the minimum-one-hour rule raises it to 1, so 1 × 40 = 40. A zero fee would let short stays park free and would also hide clock mistakes; the minimum keeps every stay paid and every fee non-negative.
 :::
 
 ## Interview Q&A
 
 :::qa
-What is the invariant of this spot?
+Two gates, one free spot. How do you stop both cars getting it?
 ---
-An invariant is a rule that is still true after every method. Here the spot holds no plate, or exactly one plate. `park` writes only when the field is null. The second call returns `full`, and the old plate stays. A list of two plates does not exist in this class. `leave` sets null only when the letters match.
+Make check-and-claim one atomic step. In one Java program, `synchronized` on the park method means the second gate waits, then sees the spot taken. Across many servers, use one conditional database update that only succeeds while the spot is free, and check that exactly one row changed. Say this in one line: "The claim must be atomic; a separate check then write is a race."
 :::
 
 :::qa
-Why is a wrong leave missing, and why does the field stay?
+Why best fit instead of first fit?
 ---
-`leave` returns `missing` when `car == null` or `!car.equals(plate)`. `MH99ZZ0000` does not match `MH12XY1001` in the letters. The assignment `car = null` is not in that branch. The right plate returns `left MH12XY1001` and clears the field. After that, `MH12XY1002` can park. After a wrong leave, the next park is `full`.
+First fit gives the first free spot, so a bike can take the only truck bay and the next truck is refused while small spots sit empty. Best fit gives the smallest spot that fits, which keeps big bays for big vehicles. The cost is scanning every spot instead of stopping early. For a small lot that scan is cheap; for a huge lot, keep free spots grouped by size so the search stays short.
 :::
 
 :::qa
-Why equals, and not ==?
+Where does the fee rule live, and what if pricing changes?
 ---
-A plate is a `String`. `==` checks whether both variables are one object. `equals` checks the letters. Two different string objects can hold the same plate text. Leave needs the text, not the identity. `MH12XY1001` is `left` only when the letters match. The wrong letters are `missing`.
+In one method that takes entry hour, exit hour, and rate. Weekend pricing or a free first hour changes that one method, not the parking flow. I would not build a pricing strategy hierarchy for a single rate; I would add it when a second real rule arrives and the method starts branching.
 :::
 
 :::qa
-Why does the spot own the plate, and not the lot?
+What classes would you draw first, and why?
 ---
-The fact lives in one field, `car`. If the lot writes free in a separate string while the spot still holds a plate, the two disagree. The code is the spot's name. A map of many spots can later find a spot by code. The rule stays in each spot's `park` and `leave`. The taken answer in both programs is `full`, so a second word does not grow a second meaning.
+`ParkingLot`, `Floor`, `Spot`, `Vehicle`, and `Ticket`, because those are the nouns in the requirements. `Spot` owns who is parked, `Ticket` carries spot, plate, and entry time together for the exit check and fee. I keep payment and cameras out until the interviewer asks, and I say so.
 :::

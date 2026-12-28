@@ -52,9 +52,19 @@ Give users the balancer, not one instance IP, because traffic to an unhealthy ta
 
 A load balancer is only as reliable as its `/health` endpoint. Always test `/health` locally before creating the target group—a mismatched path or port makes every target fail health checks and cuts off all traffic. When adapting this template, update `Name`, adjust `HealthCheckPath` if your app uses a different route, and add HTTPS with an ACM certificate once your domain is ready.
 
+### ALB versus NLB, and what health really means
+
+An **Application Load Balancer (ALB)** works at layer 7, HTTP and HTTPS. It can route by path and host, so `/api/*` goes to one target group and `/images/*` to another, and it terminates TLS with an ACM certificate. A **Network Load Balancer (NLB)** works at layer 4, TCP and UDP: it forwards connections with very low latency, supports static IPs per AZ, and passes TLS through untouched, but it cannot see paths. Pick ALB for normal web apps and APIs; pick NLB when you need static IPs, non-HTTP protocols, or extreme connection rates.
+
+Health checks decide who gets traffic, so design `/health` honestly. A shallow check that only proves the process is up keeps a target in rotation during a database outage, which may be right — if every target fails health because the shared database is down, the balancer has nobody to send traffic to and users get errors either way. A deep check that tests the database makes that failure explicit but can empty the whole target group at once. Most teams keep `/health` shallow and alert on dependency checks separately. Note the failure mode when **all** targets are unhealthy: an ALB fails open and sends traffic to all of them anyway, which surprises people during incidents.
+
+Cost trap: a balancer bills by the hour whether traffic comes or not. Assume an ALB at $0.0225 per hour plus capacity units (check current pricing): an idle ALB left from practice is 0.0225 × 730 ≈ $16.43 a month for nothing. Delete practice balancers, and remember targets in private subnets still work — the balancer sits in public subnets and forwards inward.
+
+**Where you'll see this in a real job:** you will debug 502 and 503 errors by checking target health first, and route new API versions by path instead of changing DNS.
+
 ## Example
 
-The target group below is the shape of a health check. There is no balancer ARN. The account id is absent.
+The target group below expects HTTP `200` from `/health`, with two consecutive successes to enter service and two failures to leave it. Those counts are lesson choices you tune to your app.
 
 ```json target-group.json
 {
@@ -69,78 +79,87 @@ The target group below is the shape of a health check. There is no balancer ARN.
 }
 ```
 
-Guess whether the healthy code is 200 or something else.
+Create the group in your VPC, register targets, then read target health. IDs containing `demo` and the account ID `123456789012` are clearly-sample placeholders.
 
-```output
-shape accepted
-name demo-orders-tg
-health /health expects 200
-counts are lesson choices
-no account id
+```sh
+aws elbv2 create-target-group --cli-input-json file://target-group.json \
+  --vpc-id vpc-0demo1234567890a \
+  --query 'TargetGroups[].{Name:TargetGroupName,Port:Port,Health:HealthCheckPath}'
+aws elbv2 describe-target-health \
+  --target-group-arn arn:aws:elasticloadbalancing:ap-south-1:123456789012:targetgroup/demo-orders-tg/0demo1234567890a
 ```
 
-The output shows the name and the health path. The counts are lesson choices. There is no account id. This site did not create a balancer.
+First guess the result, then read the sample output. The output below is a sample of the target-health response shape.
 
-Try it yourself. Why should the health path not always return `200`?
+```output
+{
+  "TargetHealthDescriptions": [
+    {"Target": {"Id": "i-0demo1234567890a", "Port": 80},
+     "TargetHealth": {"State": "healthy"}},
+    {"Target": {"Id": "i-0demo1234567890b", "Port": 80},
+     "TargetHealth": {"State": "unhealthy", "Reason": "Target.ResponseCodeMismatch"}}
+  ]
+}
+```
+
+One target is `healthy` and receives traffic. The other is `unhealthy` with `Target.ResponseCodeMismatch`: its `/health` answered, but not with `200`. That reason string is the first thing to read in an incident — it separates a wrong status code from a timeout or a refused connection.
+
+Try it yourself: all three targets turn unhealthy during a database outage because `/health` checks the database. What does the ALB do?
 
 :::answer
-Always returning `200` makes a broken app look healthy too, and the balancer keeps sending it traffic. The path should tell the truth, such as whether the process is up. The sample matcher only expects `200`. After two failures the target is out, and that is a lesson choice, not a measured fleet.
+It fails open: with no healthy target, the ALB sends traffic to all targets anyway, so requests reach apps that then fail on the database. A shallow `/health` would have kept targets in rotation and produced the same user errors with clearer signals. Either way, fix the database; the balancer cannot route around a shared dependency.
 :::
 
 ## Common mistakes
 
-- Giving users one instance IP. When that machine is down, traffic stops.
-- Making `/health` always return `200`, even when the app is broken.
-- Treating the threshold `2` as an average from a dashboard. It is a lesson choice.
-- Inventing a balancer ARN or a certificate ARN. Both contain an account id.
-- Turning sticky sessions on at the start, before you know whether the app is stateless.
+- Making `/health` always return `200`. A broken app then looks healthy and keeps receiving traffic.
+- Making `/health` depend on every downstream system. One shared outage empties the target group and the ALB fails open.
+- Giving users an instance IP instead of the balancer DNS name. That machine becomes a single point of failure.
+- Leaving a practice ALB running. At an assumed $0.0225/hour it is about $16.43 a month even with zero traffic.
+- Choosing NLB for a normal HTTP API and then missing path routing and TLS termination. ALB is the default for web traffic.
+- Forgetting the target security group must allow the balancer's group on the app port. Health checks then fail with timeouts.
 
 ## Summary
 
-- **Front door.** Users talk to one DNS name, not to one instance IP.
-- **Target group.** `demo-orders-tg` is a placeholder. HTTP port `80` is a lesson choice.
-- **Health.** `/health` must return `200`. A false `200` sends traffic to a broken app.
-- **Counts.** Healthy `2` and unhealthy `2` are lesson choices, not a measured fleet.
-- **Absent.** A balancer ARN, a subnet id, and an account id are not in this file.
+- **Front door.** Users reach one DNS name; the balancer forwards only to healthy targets.
+- **ALB vs NLB.** ALB is layer 7 with path routing and TLS termination; NLB is layer 4 with static IPs and raw TCP/UDP.
+- **Health.** `/health` must tell the truth, and shallow checks avoid emptying the group during a shared outage.
+- **Fail open.** When every target is unhealthy, an ALB still sends traffic to all of them.
+- **Cost.** The balancer bills hourly even when idle, so delete practice balancers.
 
-In the next chapter, Autoscaling, you will read min, desired, and max count.
+Next chapter, Auto Scaling: you will keep the right number of healthy targets behind this balancer automatically.
 
 ## Practice
 
-1. Why does a user not hit an instance IP directly?
+1. Your API needs `/v1/*` on the old service and `/v2/*` on the new one, both behind one HTTPS domain. ALB or NLB, and how is it set up?
 
 :::answer
-One IP is one machine. When it is down, traffic stops. The balancer sits in the middle and removes an unhealthy target. The user talks to a DNS name. The sample has no instance id. Registering a target is a later step. The health path has to tell the truth first.
+ALB. One HTTPS listener with the ACM certificate, two target groups, and listener rules matching the path prefix: `/v2/*` to the new group, default or `/v1/*` to the old. An NLB cannot see HTTP paths, so it cannot do this routing.
 :::
 
-2. Why is `HealthyThresholdCount` 2 not a live metric?
+2. Health checks pass from your laptop with curl, but targets show unhealthy with timeouts. Name two likely causes.
 
 :::answer
-It is a lesson choice. After two healthy checks the target is treated as in service, by this sample. After two failures it is out. There is no fleet here, so no average was measured. Change the number when you have your own reason. Do not copy a dashboard.
+First, the target security group does not allow the balancer's security group on the app port, so health-check traffic never arrives. Second, the app listens on a different port or only on localhost, while the target group checks the registered port. The reason string in target health separates timeout from response-code mismatch.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why is a load balancer different from one instance IP?
+ALB versus NLB?
 ---
-A user talks to one DNS name, not to one machine IP. The balancer sends traffic to healthy targets and removes the unhealthy ones. The sample target group is demo-orders-tg, which is a placeholder. The health check asks for HTTP 200 on /health. The counts 2 and 2 are lesson choices. The account id and a balancer ARN are not in this file, because an ARN contains an account id.
+An ALB is layer 7: it routes HTTP by path and host and terminates TLS with ACM certificates. An NLB is layer 4: raw TCP and UDP, static IPs per AZ, and very low latency, but no path awareness. Web apps default to ALB; NLB fits non-HTTP protocols and static-IP needs.
 :::
 
 :::qa
-When does a health check lie?
+What should a health check actually check?
 ---
-When /health always returns 200, even if the app is broken. Then the balancer keeps sending traffic to a broken target. The path should tell the truth, such as whether the process is up. Whether to fail when the database is down is your design. The sample only writes matcher 200. This is not measured uptime.
+That this target can serve traffic, usually a shallow check that the process is up and responding. Checking every shared dependency risks emptying the whole target group during one outage, and then the ALB fails open anyway.
 :::
 
 :::qa
-Why is a balancer ARN absent from the sample?
+Users get 503 errors. Where do you look first?
 ---
-A load balancer ARN contains an account id. The sample does not include one. The sample stops at the target group: name, protocol, port, health path, counts, and matcher. Subnet ids are absent too. First a VPC, then subnets, then a balancer. A certificate ARN is not here either, because it also needs an account id. See your own ARN in the console, and do not paste it onto this page.
+Target health. If no target is healthy, the balancer has nowhere to send requests, so I read each target's state and reason, then check the app port, security groups, and the /health response on the instance itself.
 :::
 
-:::qa
-Why does a sticky session stay off at the start?
----
-Sticky pins one user to one target. Often the app does not need that. Learn a stateless health check first. The sample does not turn sticky on, and it does not measure a session count. Idle timeout is also the docs default. Change it when the app truly keeps a long request.
-:::

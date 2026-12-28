@@ -50,9 +50,19 @@ Dono chahiye, lekin kaam alag hai: balancer traffic bhejta hai, ASG count rakhta
 
 AWS setup sahi order mein karo: pehle VPC, phir EC2 instance, phir load balancer, aur uske baad Auto Scaling group. Subnets ke bina ASG akela boot nahi kar sakta, isliye yeh sample account-specific IDs ko chhod kar sirf capacity structure par focus karta hai. Launch template mein AMI hamesha catalog se lo aur user data mein kabhi secrets mat daalna.
 
+### Scaling policies aur instance refresh
+
+Desired capacity woh number hai jise group defend karta hai; policies use ghumati hain. **Target tracking** aam choice hai: aap ek metric aur target naam dete ho, jaise average CPU 50% par, aur AWS desired capacity ko wahan rokne ke liye adjust karta hai, thermostat ki tarah. **Step scaling** alarm thresholds par fixed jumps se react karta hai, aur **scheduled scaling** jaane-pehchaane rush se pehle capacity badha deta hai, jaise subah ka peak. Policy jo bhi ho, min aur max use phir bhi baandhte hain — max aapki budget ceiling hai, isliye use cost se set karo, ummeed se nahi: agar ek instance $0.04 per hour assume karein, to max 10 compute ko 10 × 0.04 × 730 ≈ $292 per month ke paas rokta hai, jabki laparwah max 100 use lagbhag $2,920 ke paas rokta hai.
+
+Naye instances ko time chahiye: boot, code pull, cache warm. **Health check grace period** group ko un instances ko maarne se rokta hai jo abhi start ho rahe hain, aur target tracking ka warmup nayi capacity ko metric bigaadne se rokta hai. Scale-in khatarnaak direction hai: instance terminate hone se pehle balancer ko connections drain karne chahiye (deregistration delay), warna beech mein chal rahi requests mar jaati hain.
+
+Jab aap launch template badalte ho — nayi AMI ya app version — to running instances khud nahi badalte. **Instance refresh** fleet ko roll karta hai: woh instances ko batches mein replace karta hai, minimum healthy percentage ko service mein rakhte hue, isliye fleet bina downtime naye template par aa jaati hai. Woh failure mode jaan lo: agar naya template toota hai, to refresh aur ELB health checks instances ko hamesha cycle kar sakte hain, launch aur kill karte hue; activity history dekho aur churn chalne dene ki jagah refresh roko.
+
+**Asli job mein:** aap min, desired, aur max traffic aur budget se set karoge, instance refresh se nayi AMIs roll karoge, aur capacity bigadne par scaling activity history padhoge.
+
 ## Example
 
-Neeche ka group teen sizes aur ELB health dikhata hai. Subnet id nahi hai. Account id gayab hai.
+Neeche ka group ek instance rakhta hai, kabhi ek se neeche nahi aur kabhi do se upar nahi, aur load balancer ke health check par bharosa karta hai. Yeh numbers lesson choices hain, measured load test nahi.
 
 ```json asg.json
 {
@@ -64,77 +74,81 @@ Neeche ka group teen sizes aur ELB health dikhata hai. Subnet id nahi hai. Accou
 }
 ```
 
-Pehle andaaza lagao ki desired max se bada hai ya nahi.
+Group ko launch template aur do AZs ke subnets ke saath banao, phir use describe karo. Jin subnet IDs mein `demo` hai woh clearly-sample placeholders hain.
 
-```output
-shape accepted
-min 1 desired 1 max 2
-health ELB
-lesson choices, no account id
+```sh
+aws autoscaling create-auto-scaling-group --cli-input-json file://asg.json \
+  --launch-template LaunchTemplateName=demo-orders-lt,Version='$Latest' \
+  --vpc-zone-identifier subnet-0demo1234567890a,subnet-0demo1234567890b
+aws autoscaling describe-auto-scaling-groups \
+  --auto-scaling-group-names demo-orders-asg \
+  --query 'AutoScalingGroups[].{Min:MinSize,Desired:DesiredCapacity,Max:MaxSize,Instances:length(Instances)}'
 ```
 
-Output teen numbers dikhata hai. Health ELB hai. Yeh lesson choices hain. Account id nahi hai. Yeh site ne group create nahi kiya.
+Pehle result ka andaaza lagao, phir sample output padho. Neeche ka output describe response ke shape ka sample hai.
 
-Khud try karo. Desired `3` aur max `2` kyun nahi likhte?
+```output
+[{"Min": 1, "Desired": 1, "Max": 2, "Instances": 1}]
+```
+
+`Min 1, Desired 1, Max 2` ek instance ke saath matlab group apne target par hai. Us instance ko maar do to group desired par wapas aane ke liye replacement launch karta hai — koi scaling policy hone se pehle bhi yahi self-healing core behaviour hai.
+
+Khud try karo: traffic har subah 9 baje double ho jaata hai aur raat ko gir jaata hai. Kaun si policy theek hai, aur budget ko phir bhi kya bachata hai?
 
 :::answer
-Desired max se bada nahi ho sakta. Min desired se bada nahi hona chahiye. Sample mein `1`, `1`, `2` yeh order follow karta hai. Yeh load test ka result nahi hai. Max chhota isliye hai taaki galti se bahut si machines na khul jayein.
+9 baje se pehle desired capacity badhane ke liye scheduled scaling, ya khud react karne ke liye CPU ya request count par target tracking; pattern pata ho to scheduled shaant rehta hai. MaxSize phir bhi sab kuch rokta hai, isliye bura metric ya traffic spike bhi aapki cost se set ceiling ke paar launch nahi kar sakta.
 :::
 
 ## Common mistakes
 
-- Desired ko max se bada likh dena. Group set nahi hota.
-- `1`, `2` ko kisi city ke rush ka measurement samajhna. Yeh lesson choices hain.
-- CPU percent invent kar dena. Sample mein scaling policy hai hi nahi.
-- Launch template id ya subnet id invent kar dena. Dono account ke andar bante hain.
-- Max `100` anjaane mein likh dena. Woh budget cap hai, galti se bill bana deta hai.
+- Cost math kiye bina `MaxSize` 100 set kar dena. Max budget ceiling hai; spike ya bura metric wahan tak kharch karega.
+- Desired capacity ko min–max range ke bahar rakhna. Order `MinSize <= DesiredCapacity <= MaxSize` rehna chahiye.
+- Health check grace period na rakhna, isliye slow boot hone wale instances loop mein mare aur replace hote rehte hain.
+- Launch template update karke ummeed rakhna ki running instances badal jayenge. Woh nahi badalte; instance refresh chalao.
+- Bina deregistration delay ke scale-in karna, beech ki requests ko maarte hue. Balancer ko pehle drain karne do.
+- Poore group ke liye ek AZ mein ek subnet rakhna. Phir AZ failure poori fleet le jaata hai; kam se kam do AZs mein phailao.
 
 ## Summary
 
-- **Count.** ASG desired ke paas instances rakhta hai. Min floor hai, max ceiling hai.
-- **Sample.** `1`, `1`, aur `2` lesson choices hain, measured load nahi.
-- **Health.** `ELB` ka matlab balancer ki health se replace ho sakta hai.
-- **Order.** Min desired se chhota ya barabar, desired max se chhota ya barabar.
-- **Absent.** Subnet id, template id, aur account id is file mein nahi hain.
+- **Teen numbers.** Min floor hai, desired defend kiya jaane wala target hai, max budget ceiling hai.
+- **Policies.** Target tracking metric ko rokta hai, step scaling alarms par jump karta hai, scheduled scaling jaane rush ki taiyaari karta hai.
+- **Health.** ELB health checks toote instances replace karte hain; grace period boot hote instances ko bachata hai.
+- **Instance refresh.** Template changes batches mein roll hote hain, minimum healthy share service mein rehte hue.
+- **Cost cap.** Max guna instance price aapka worst-case compute bill hai — set karne se pehle use gin lo.
 
-Agle chapter Lambda mein aap event, timeout, aur role ke bina function padhoge.
+Agle chapter Lambda mein aap bina scale karne wale instances ke events par code chalaoge.
 
 ## Practice
 
-1. ASG load balancer se alag kya karta hai?
+1. Ek instance aapke CPU target par lagbhag 200 requests per second sambhalta hai, aur peak traffic 900 requests per second hai. $0.04 per instance-hour assume karo. Peak ko kaun si desired capacity cover karegi, aur woh capacity poora month chale to monthly cost kya hai?
 
 :::answer
-Balancer traffic healthy targets tak bhejta hai. ASG instances ki count desired number ke paas rakhta hai. Koi instance gir jaaye to group naya start kar sakta hai. Sample `HealthCheckType` `ELB` isliye hai taaki unhealthy target replace ho sake. Dono kaam alag hain. Ek doosre ka substitute nahi hai.
+900 / 200 = 4.5, isliye peak par 5 instances. 5 ko poora month chalana 5 × 0.04 × 730 = $146 hai. Asal mein target tracking off-peak mein scale down karta hai, isliye asli bill kam hota hai; max ko 5 se thoda upar rakho, 100 par nahi.
 :::
 
-2. Max `2` budget se kaise judta hai?
+2. Aap nayi AMI publish karke launch template update karte ho, lekin ek ghante baad bhi users ko purana app version dikhta hai. Aapne kya miss kiya?
 
 :::answer
-Max ceiling hai. Galti se sau machines na khul jayein, isliye lesson mein `2` hai. Production mein max aapka budget cap hai. Use `100` anjaane mein mat likhna. Yeh page koi instance start nahi karti. Desired `1` practice ke liye kaafi hai, aur yeh measured load nahi hai.
+Running instances template changes khud kabhi nahi uthate. Instance refresh shuru karo taaki fleet naye template ke saath batches mein replace ho, minimum healthy percentage service mein rehte hue, aur naye instances register hote waqt target health dekho.
 :::
 
 ## Interview Q&A
 
 :::qa
-Auto Scaling group ke teen numbers kya hain?
+Auto Scaling group mein min, desired, aur max ka matlab kya hai?
 ---
-MinSize floor hai, DesiredCapacity target hai, aur MaxSize ceiling hai. Sample mein 1, 1, aur 2 hain. Yeh lesson choices hain, kisi rush ka measurement nahi. Desired max se bada nahi likhte, aur min desired se bada nahi hota. Scaling policy is JSON mein nahi hai. Maine CPU percent nahi likha, kyunki yahan koi metric collect nahi hui.
+Min woh floor hai jisse group kabhi neeche nahi jaata, desired woh target count hai jise woh instances launch ya terminate karke defend karta hai, aur max woh ceiling hai jise woh kabhi paar nahi karta. Max budget cap ka kaam bhi karta hai, isliye use cost math se set karte hain.
 :::
 
 :::qa
-HealthCheckType ELB kya kehta hai?
+Target tracking scaling kaise kaam karta hai?
 ---
-Group load balancer ke health ko maanta hai. Target unhealthy hai to ASG use replace kar sakta hai. EC2 health alag check hai. Replace ka matlab naya instance launch se aana chahiye, SSH se haath ka fix nahi. Is sample mein launch template id nahi hai, kyunki lt- id account ke andar banti hai. Balancer pehle target ko bahar kare, phir terminate. Draining seconds yahan nahi likhe.
+Aap ek metric aur target value chunte ho, jaise average CPU 50 percent par, aur AWS desired capacity ko metric ko wahan rokne ke liye adjust karta hai, thermostat ki tarah. Min aur max use phir bhi baandhte hain, aur warmup time naye instances ko metric bigaadne se rokta hai.
 :::
 
 :::qa
-Subnet id sample mein kyun nahi hai?
+Running fleet par nayi AMI kaise roll karte ho?
 ---
-ASG ko subnet chahiye taaki instance boot ho, lekin subnet id account ke andar banti hai. VPCZoneIdentifier jaan boojh kar gayab hai. demo-orders-asg placeholder naam hai. Launch template bhi alag file ho sakti hai. AMI catalog se aani chahiye. Seekhne ka order VPC, instance, balancer, phir ASG hai. Account id is file mein nahi hai.
+Launch template update karo, phir instance refresh shuru karo. Woh minimum healthy percentage ko service mein rakhte hue instances ko batches mein replace karta hai, isliye fleet bina downtime naye template par aa jaati hai — aur aap health dekhte ho taaki toota template hamesha cycle na kare.
 :::
 
-:::qa
-Scale out aur scale in alag kyun hain?
----
-Scale out nayi instance jodta hai jab load badhe. Scale in instance hataata hai jab load ghate. Sample mein policy nahi hai, isliye yeh automatic nahi hai. Pehle teen numbers haath se samajho. Scale in pe user us instance pe ho sakta hai, isliye balancer use pehle traffic se bahar karta hai. Koi request-per-second number yahan measured nahi hai.
-:::

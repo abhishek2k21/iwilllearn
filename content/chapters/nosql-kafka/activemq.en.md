@@ -12,7 +12,11 @@ template: concept
 
 When two workers listen on the same queue, a message like `fee` should go to only one of them so the bill is never built twice. By contrast, a status message like `open` should reach every consumer that subscribed before it was sent. Interviewers frequently ask you to distinguish queues from topics, often using the older JMS terminology. In production, `desk.billing` delivers each message to one worker, while `desk.status` sends a copy of `open` to every connected subscriber.
 
+Where you'll see this in a real job: older enterprise Java systems using JMS queues for orders and topics for status broadcasts, often through Spring's `JmsTemplate`.
+
 ## Definition
+
+Think of two counters. At the parcel counter, one parcel goes to exactly one person. At the announcement counter, everyone standing there hears the same announcement, and anyone who arrives later misses it. A JMS queue is the parcel counter and a JMS topic is the announcement.
 
 ActiveMQ is a JMS message broker. A queue delivers each message to a single consumer (point-to-point), whereas a topic delivers a copy of each message to every consumer that is already subscribed (publish-subscribe). Although interviews still refer to JMS, the newer package name is Jakarta Messaging; the client in this chapter uses the classic `javax.jms` calls.
 
@@ -56,6 +60,28 @@ Choose a queue when one consumer should take the work, and choose a topic when e
 
 This page does not start a broker.
 
+### ActiveMQ Classic is not ActiveMQ Artemis
+
+Two different brokers share the ActiveMQ name. ActiveMQ Classic is the older broker in this chapter: OpenWire protocol on port 61616, `javax.jms` client, and KahaDB as the default message store. ActiveMQ Artemis is the newer, separate broker (originally HornetQ): its own high-performance journal, core protocol plus AMQP, MQTT, and OpenWire support, and an address model where an address has queues with anycast routing (one consumer, like a queue) or multicast routing (a copy per subscription, like a topic). Artemis is where new development happens, but Classic systems are still common in older jobs, and interviewers often say just "ActiveMQ" while meaning Classic JMS. Name which one you mean.
+
+### Persistence: delivery mode plus the store
+
+A queue keeping a message for a late consumer only works across a broker restart if the message is persistent. In JMS, `DeliveryMode.PERSISTENT` (the default for producers) tells the broker to write the message to its store, KahaDB on Classic, before acknowledging the send; `NON_PERSISTENT` messages live in memory and can vanish on restart, in exchange for speed. Size the store like any disk: 50,000 waiting messages of 2 KB each are at least 100 MB of payload, and KahaDB journal and index files add overhead on top. A full store makes producers block or fail, so monitor store usage, not just queue depth.
+
+Durable subscriptions fix the late-topic problem: `createDurableSubscriber` with a client ID and subscription name makes the broker remember that subscriber and hold topic messages while it is offline. The cost is that a forgotten durable subscription keeps accumulating messages forever, so unsubscribe deliberately when a subscriber retires.
+
+### Ack modes and redelivery
+
+`AUTO_ACKNOWLEDGE` acks when `receive` returns, which can lose work if processing then crashes. `CLIENT_ACKNOWLEDGE` lets you ack after processing, and a transacted session commits receives and sends together. When a message keeps failing, the broker redelivers it up to a redelivery limit and then moves it to the dead-letter queue (`ActiveMQ.DLQ` by default on Classic), so one poison message does not block the queue forever. Prefetch matters here too: the broker pushes messages to consumers up to a prefetch limit, so one slow consumer can hold many messages hostage while others idle.
+
+### Failure modes and fixes
+
+| Failure | What happens | Mitigation |
+| --- | --- | --- |
+| Non-persistent messages, broker restarts | Waiting messages vanish | `PERSISTENT` delivery for work that must survive |
+| Topic subscriber offline, not durable | It misses every message sent meanwhile | Durable subscription with a stable client ID |
+| Forgotten durable subscription | Messages accumulate and fill the store | Unsubscribe retired subscribers; monitor store usage |
+| Poison message | Endless redelivery blocks the queue | Redelivery limit plus the dead-letter queue |
 ## Example
 
 One `fee` goes to the queue `desk.billing`. Guess whether `receive` will show `fee` or a second copy will also be built, before you read the result.
@@ -158,16 +184,16 @@ This course ends here, and the next course on the DevOps path is Git, Linux and 
 
 ## Practice
 
-1. One `fee` is sent on `desk.billing` and one consumer calls `receive`. What is printed, and why does another consumer not get that body?
+1. A producer sends 200 order messages with `NON_PERSISTENT` delivery to a queue, no consumer is running, and the broker restarts. What do consumers find afterwards, and what one change fixes it?
 
 :::answer
-The print is `fee`. The queue gives this message to one consumer. Another consumer does not see a copy of that delivery. Giving `fee` to both can run the bill twice. A copy appears on a topic when the destination is a topic and the subscriber was already attached.
+They may find nothing: non-persistent messages live in memory and can vanish on restart even though the queue itself still exists. Sending with `DeliveryMode.PERSISTENT` makes the broker write them to KahaDB before acknowledging, so they survive the restart.
 :::
 
-2. Why does `second` miss `open` if that topic consumer is created after the send?
+2. A reporting service subscribes to a status topic, goes offline for an hour, and must not miss updates. Which subscription type does it need, and what new risk does that create?
 
 :::answer
-A topic message goes to the consumers that subscribed before the send. A consumer created later is not in line for that old `open`. This chapter does not create a durable subscription. Both lines are `open` when `first` and `second` have both called `createConsumer` before the send.
+It needs a durable subscription with a stable client ID and subscription name, so the broker holds topic messages while it is offline. The new risk is accumulation: if the service never returns and nobody unsubscribes it, held messages keep filling the store.
 :::
 
 ## Interview Q&A
@@ -195,3 +221,5 @@ Why do both topic consumers receive open?
 ---
 Both `createConsumer` calls attach to the topic `desk.status` before the send. The producer sends `open`. A topic gives a copy to every subscribed consumer, so both `receive` calls return `open`. On a queue only one consumer would take the body. A consumer that subscribes after the send does not receive this old `open`.
 :::
+
+**Say it in the interview:** "A JMS queue delivers to one consumer; a topic copies to every current subscriber, and durable subscriptions remember offline ones." "ActiveMQ Classic uses KahaDB; Artemis is the newer broker with anycast and multicast addresses." 

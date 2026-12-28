@@ -14,6 +14,8 @@ Ek hi order mein balance, menu, session, aur events chaaron cheezein aati hain. 
 
 ## Definition
 
+Ek analogy se shuru karte hain: ghar mein tijori, fridge, jeb aur diary — paisa tijori mein, khana fridge mein, ticket jeb mein, aur roz ki baatein diary mein. Sab ek hi dabbe mein daal doge to ya paisa ghumega ya khana sadega. Store chunna bhi aisa hi hai: har fact apni sahi jagah, aur jagah sawal se tay hoti hai.
+
 Store chunne ka sahi tareeka hai ki roz chalne wale sawal ki command pehle likhein aur product ka naam baad mein sochein. Data modeling mein balance update ek row hai, menu ek JSON document hai, session ek key hai, aur events ek append-only log hain. Ek hi ID jaise `o1` alag-alag shapes mein ho sakti hai, par har fact ka source of truth ek hi hona chahiye.
 
 Chhote example se samjhein: `SELECT balance FROM accounts WHERE id = 7` bill nikalta hai, `findOne` menu laata hai, `GET session:s1` login check karta hai, aur consumer `paid` event padhta hai.
@@ -47,6 +49,14 @@ Jab bhi koi naya feature aaye, pehle apna sawal likhein: "Kya ise ek se zyada co
 Kaun sa chunein? Har fact ka sawal alag likhein—ek hi database mein chaaron rakhne ki koi majboori nahi hai.
 
 Ek chhote app mein aksar do stores kaafi hote hain: ek relational table aur Redis. Document store ya log tabhi jodein jab menu bada ho jaaye ya do consumers ko wahi events chahiye hon; day one par chaar products kholne se har store ka backup, password, aur on-call badhta hai. Agar `SELECT` aur `GET` se kaam chal raha hai to wahin ruk jaayein. Cassandra tab aata hai jab ek key ke neeche bahut saari ordered rows hon aur joins ki zaroorat na ho (jise agle chapter mein padhenge), aur graph tab jab roz ka sawal ho ki kaun kis se juda hai—menu aur balance us sawal mein nahi aate. Jab team naya store maange to unse pehle uski command likhwa kar dekhein; agar command na bane to naye store ki zaroorat nahi hai. Interview mein bhi bina sawal likhe Redis ya Kafka bolna adhoora jawab hai—pehle yeh bataein ki fact kaise padhenge, uske baad command aur store ka naam lein.
+
+### Failure modes aur bachaav
+
+Sabse chhupa failure dual-write hai: balance table mein likha, event log mein bhejna bhool gaye ya app beech mein gir gaya, to do stores do alag sach bolte hain. Bachaav hai outbox pattern — event ko usi transaction mein ek outbox table mein likho, phir ek alag process use log tak bheje. Do stores mein ek saath likhne ko kabhi pakka mat samjho.
+
+Doosra failure hai har fact ke liye naya store kholna. Chaar stores matlab chaar backup, chaar password, chaar on-call. Hisab simple hai: ek chhote app mein table aur Redis aksar kaafi hain; teesra store tabhi jodo jab uska sawal roz ka ho aur pehle do se seedha na bane.
+
+DynamoDB is chapter mein fit baithta hai kyunki woh key-value aur document ke beech ka managed store hai. Wahan *single-table design* chalta hai: kai tarah ke records ek hi table mein, partition key aur sort key ke pattern se alag-alag sawal nikalte hain. *GSI* (global secondary index) ek doosri key se sawal poochne deta hai, par woh eventually consistent hota hai aur alag se paisa leta hai; *LSI* (local secondary index) wahi partition key rakh kar doosra sort deta hai, par table banate waqt hi tay hota hai. Wahan bhi hot partition wahi dard hai: ek hi key par saara traffic aaya to woh hissa garam ho jaata hai, chahe baaki table khaali ho. Capacity mein *on-demand* mein per-request paisa lagta hai aur spike khud sambhalta hai, jabki *provisioned* mein pehle se capacity book hoti hai — sasta pad sakta hai agar traffic stable ho, par spike par throttling milti hai. Yeh sab access pattern pehle likhne ki hi keemat hai: DynamoDB mein sawal baad mein badalna mehnga padta hai.
 
 ## Example
 
@@ -112,16 +122,16 @@ Agla chapter Cassandra hai, jahan partition key node chunti hai aur clustering r
 
 ## Practice
 
-1. Balance aur session alag stores mein kyun hain?
+1. Ek food app mein restaurant search shehar aur cuisine se hota hai, aur order status har 5 second mein poll hota hai. Search aur status ke liye kya chunoge, aur kyun?
 
 :::answer
-Balance galat nahi ho sakta, isliye SELECT wali table use karti hai. Session ek key hai aur thodi der mein mar sakta hai, isliye GET aur EX theek hain. Redis eviction balance ke liye loss hai. Session ke liye dubara login kaafi hai.
+Search document ya table par index ke saath, kyunki sawal field par filter hai, ek key par nahi. Status ek key lookup hai, isliye Redis key `order:o9:status` par `GET` seedha hai, chhote TTL ke saath. Status ka source phir bhi order table hai; Redis sirf copy hai.
 :::
 
-2. `o1` document aur table dono mein ho to bill kahan se padhoge?
+2. Team DynamoDB mein pehle table bana kar sawal baad mein sochna chahti hai. Kya dikkat aayegi, aur GSI iska ilaaj kab hai aur kab nahi?
 
 :::answer
-Table se. Document menu dikhane ke liye hai. Balance ki source table hai. Document se bill padhoge to purani price dikh sakti hai. Ek fact ki ek source rakho.
+DynamoDB mein key design hi sawal hai; galat partition key par query scan ya hot partition banegi. GSI ek doosra sawal jod sakta hai, par woh eventually consistent hai, paisa leta hai, aur hot partition ko theek nahi karta. Sahi ilaaj pehle access pattern likhna hai.
 :::
 
 ## Interview Q&A
@@ -149,3 +159,5 @@ Ek id kai shapes mein ho to source kaun hai?
 ---
 Har fact ki ek source. o1 ka balance table hai. Menu document hai. Cache copy ho sakti hai, source nahi. Log event ka record hai, balance ki jagah nahi. Do jagah se bill padhoge to do sach ban jaate hain.
 :::
+
+**Interview mein bolo:** "Main har fact ka sawal alag likhta hoon — balance table mein kyunki galti mehngi hai, session key mein kyunki woh chhota aur jaldi marne wala hai, aur har fact ki source of truth sirf ek rakhta hoon."

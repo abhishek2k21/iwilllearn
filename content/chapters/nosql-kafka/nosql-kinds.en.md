@@ -14,6 +14,8 @@ Not every dataset fits cleanly into relational tables and joins. A login session
 
 ## Definition
 
+Start with an analogy: folding clothes in a cupboard, arranging one thali, and mapping a web of friends are three different arrangements because you take things out differently. A database works the same way: first decide which question will fetch the data — that is the *access pattern*. The shape follows the question, and the product name comes last.
+
 NoSQL covers data models designed for access patterns that do not center on relational table joins. The four common shapes are *document*, *key-value*, *wide-column*, and *graph*: a document holds a JSON-like record such as a menu with its prices, key-value maps one key directly to one value like a session ID to a user ID, wide-column stores ordered rows under a partition key, and a graph models nodes and edges.
 
 For example, `{ "name": "thali", "price": 180 }` fits a document store, while `session:s1` mapping to `user42` fits a key-value store.
@@ -49,6 +51,14 @@ A graph database stores nodes and edges to answer who connects to whom. A query 
 Which one should you pick? Take the shape of the question you ask every day. The product name comes after that shape.
 
 In practice, most applications start with one primary store—often a relational database or a document store—and add a second shape like Redis only when a clear bottleneck appears, such as session lookups or rate limiting. Avoid introducing wide-column or graph databases on day one unless your daily queries genuinely require time-ordered partition scans or multi-hop edge traversals, because every extra store adds operational overhead, backups, and failure modes to monitor.
+
+### Failure modes and mitigations
+
+Skipping the access pattern is the biggest failure. Build the table or collection first and invent the question later, and every read scans the whole list. Do the math: finding one session among 100,000 by scanning reads 100,000 records, while `GET session:s1` goes straight to one key. The mitigation is simple: write the 3-4 daily questions and their commands first, then pick the shape.
+
+Each shape has its own failure. Copying a shared fact into documents makes a rename write in a hundred places; the mitigation is a reference, covered in the next chapters. Asking a key-value store to search inside values becomes a scan; give search questions to a document or table store — some key-value stores offer separate search modules, but that is not core `GET`. A join question on wide-column asks every node; the mitigation is one table per daily question, because here the table is designed around the query. In a graph, an unbounded traversal explodes: with 10 friends per node, 3 steps reach 10 x 10 x 10 = 1,000 nodes. Limit both depth and result size.
+
+One more truth: NoSQL does not mean "no schema". The schema hides in your code and data shape. Once wrongly shaped data is written, changing it touches every old record, so the first design must come from the question.
 
 ## Example
 
@@ -143,16 +153,16 @@ The next chapter is Document and embed, where a small menu stays inside the docu
 
 ## Practice
 
-1. You have a login session and a restaurant menu. Which shape do you use for each, and what is the command?
+1. An OTP lives for 5 minutes and is fetched by phone number. A blog post opens on one screen with title, body, and tags. Give the shape and command for each.
 
 :::answer
-The session is key-value. `SET session:s1 user42` and `GET session:s1`. The menu is a document. `insertOne` with the menu array, and `findOne` by that `_id`. Do not put the session in the menu collection.
+The OTP is key-value: `SET otp:98765 482913 EX 300`, then `GET otp:98765`. One key, one value, and expiry cleans it up. The blog post is a document: one `findOne` brings title, body, and tags together. Making the OTP a document is a whole query engine for one key.
 :::
 
-2. Why should you not pull every key where `city = Pune` from a key-value store?
+2. "Friends of my friends who live in Pune" — which shape answers this directly, and what breaks without a limit?
 
 :::answer
-A key-value store goes from key to value. Searching inside the value is not its job. You would read every key. If you look up by city, use a document or a table, where city is a field and can have an index.
+A graph, because the question walks relationships: edge by edge from friend to friend. Without a limit each step multiplies nodes — 3 steps of 10 friends can reach 1,000 nodes. Limit both the depth and the result.
 :::
 
 ## Interview Q&A
@@ -180,3 +190,5 @@ When do you pick a graph, and when do you not?
 ---
 When the question is about a relationship, such as which customer placed which order. MATCH follows an edge. Do not open a graph for a menu price. That is a document or a table. A graph is expensive when you only want one record.
 :::
+
+**Say it like this:** "I write the access pattern first, then pick the shape — document for one screen's record, key-value for one key lookup, wide-column for ordered rows under one key, and graph for relationship questions."

@@ -52,6 +52,50 @@ Interface khud ek object nahi hota, isliye `new RideKind()` compile nahi hoga. L
 
 Rule wale number ke liye private field chuno, kyunki `spend` hi mana kar sakta hai. Public field tab chuno jab value pe koi refusal na ho.
 
+### Composition has-a hai, inheritance is-a hai
+
+Car ke paas engine hota hai. Car khud engine nahi hoti, isliye `Car extends Engine` galat shape hai, chahe woh compile ho jaaye aur `start()` reuse bhi kar le. Composition ka matlab hai ki car ek `Engine` field rakhti hai aur use call karti hai. Baad mein us field mein doosra engine object aa sakta hai bina car ki class badle, aur engine ko alag se test bhi kar sakte ho. Inheritance tab sahi hai jab har child sach mein parent ho aur parent ki call ka jawab de sake, jaise rides `fare` ka jawab deti hain. Jab sirf code reuse karna ho to composition chunna behtar hota hai, kyunki parent class child ko apni har public method bhi de deti hai, chahe woh chahiye ho ya na ho.
+
+```java CarEngine.java run
+class Engine {
+    String start() {
+        return "engine on";
+    }
+}
+
+class Car {
+    private final Engine engine;
+
+    Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    String drive() {
+        return engine.start() + " car moves";
+    }
+}
+
+public class CarEngine {
+    public static void main(String[] args) {
+        // Car engine rakhti hai. Car engine ko extend nahi karti.
+        Car car = new Car(new Engine());
+        System.out.println(car.drive());
+    }
+}
+```
+
+**Expected output**
+
+```output
+engine on car moves
+```
+
+Dhyan dene wale failure modes yeh hain:
+
+- Getter private list ko hi return kar de, to caller item jod ya hata sakta hai aur woh rule toot jaata hai jise field chhupa raha tha. Iske badle copy ya unmodifiable view return karo.
+- Har field ka setter ho to `private` sirf sajawat reh jaata hai, kyunki koi bhi caller object ko galat haalat mein daal sakta hai. Raw write ke badle `spend` jaisi action do.
+- Jis class ki sirf ek hi implementation kabhi hogi, uske liye interface banane se ek extra file mein ghumna padta hai. Interface tab banao jab doosri implementation ya test double sach mein chahiye ho, usse pehle nahi. Yehi YAGNI hai: jo change saamne hai uske liye banao, jo change sirf socha hai uske liye nahi.
+
 ## Example
 
 Wallet 100 se shuru hota hai. Pehla `spend(40)` ke baad kitne paise bachte hain, aur doosra `spend(80)` field ko 20 pe le jaata hai ya 60 pe chhodta hai? Dono lines output se pehle guess karo.
@@ -157,10 +201,10 @@ Agla chapter SRP aur OCP hai. Ek class ek kaam rakhegi, aur naya rule nayi class
 
 ## Practice
 
-1. `WalletBox` 50 se shuru hota hai. `spend(20)` ke baad `spend(40)` kya return karta hai, aur field kitna rehta hai?
+1. `WalletBox` 90 se shuru hota hai. `spend(35)` ke baad `spend(60)` kya return karta hai, aur field kitna rehta hai?
 
 :::answer
-Pehla call `paid 30` return karta hai, kyunki 20, 50 se chhota hai aur 30 bachta hai. Doosra call `blocked 30` return karta hai. 40, 30 se bada hai, isliye field 30 pe rehta hai. `paid 10` galat hota, kyunki assignment refusal branch mein hoti hi nahi.
+Pehli call `paid 55` deti hai, kyunki 90 mein se 35 gaye to 55 bache. Doosri call `blocked 55` deti hai. 60, 55 se bada hai, isliye field 55 par hi rehta hai. Mana wali branch subtraction chalati hi nahi.
 :::
 
 2. `RideKind ride = new CabRide();` hai aur aap `ride.fare(4)` call karte ho. Print kya hai, aur bike wala number kyun nahi aata?
@@ -194,3 +238,5 @@ Public balance kya tod deta hai?
 ---
 Koi bhi class `paise` ko 0 ya negative kar sakti hai aur `spend` ko chhod sakti hai. Compiler use rokta nahi, kyunki public field class ke bahar se dikhta hai. Printed line phir rule nahi rehti. Woh sirf woh number rehti hai jo kisi aur ne likh diya. Private field aur ek method is darwaze ko band karte hain.
 :::
+
+**Interview mein bolo:** Encapsulation balance ko private rakhta hai taaki sirf `spend` use badal sake, aur composition ka matlab hai ki car ke paas engine hai, woh engine ko extend nahi karti.

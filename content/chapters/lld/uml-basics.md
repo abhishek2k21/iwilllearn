@@ -52,6 +52,31 @@ Agar rule yeh hota ki kam se kam ek ticket ke bina shopper valid nahi hoga, tab 
 
 Ids chahiye hon to association chuno, kyunki `int` id `12` aur `13` nahi rakh sakta. Number field tab chuno jab sawal sirf count ka ho aur id ki zaroorat na ho.
 
+### Arrow batata hai ki malik kaun hai
+
+Do boxes ke beech ki line ek hi cheez nahi hoti. Saadi line association hai: ek object doosre ka reference rakhta hai. Whole wale kinare par khaali diamond aggregation hai: part whole ke bina bhi jee sakta hai, jaise ticket jo shopper list mitne par bhi rehta hai. Bhara hua diamond composition hai: part whole ke saath marta hai, jaise order lines jo apne order ke bina kuch nahi hotin. Khaale triangle wala arrow child se parent ki taraf jaata hai inheritance ke liye, isliye `Bike ----|> Ride` padha jaata hai "bike ek ride hai". Dashed arrow dependency hai: class doosri class ko sirf method mein use karti hai, use store nahi karti.
+
+Yeh diagram neeche wale `OrderLink` code se match karta hai, field se field aur method se method.
+
+```text
++----------------+ 1        0..* +----------------+
+|    Shopper     |----------------|  ShopTicket    |
+|----------------|                |----------------|
+| name           |                | id             |
+| tickets        |                |----------------|
+|----------------|                |                |
+| add(ticket)    |                +----------------+
+| summary()      |
++----------------+
+```
+
+Dhyan dene wale failure modes yeh hain:
+
+- Diagram composition kehta hai lekin code ek ticket object do shoppers ke beech share karta hai. Ek shopper mitne par shared ticket nahi mitna chahiye. Wahi diamond banao jise code sach mein maanta hai.
+- Triangle ulta point kare, parent se child ki taraf, to padhne wala sochta hai ki `Ride` `Bike` ko extend karta hai. Arrow ka sir hamesha parent ko chhoota hai.
+- Har getter aur setter bana do, to box text ki deewaar ban jaata hai aur asli link kho jaata hai. Fields banao aur woh methods banao jo unhe badalte hain. Diagram ek map hai, file ki copy nahi.
+- Diagram ek baar bankar kabhi update na ho, to woh dheere-dheere jhoot bolne lagta hai. Jab code mein multiplicity ya ownership badle, to usi commit mein line badlo, ya diagram hata do.
+
 ## Example
 
 Cart ka box teen lines mein kya bolega? Naam, field, aur method output se pehle guess karo.
@@ -162,10 +187,10 @@ Agla chapter Factory aur builder hai, jahan naam se object banta hai aur optiona
 
 ## Practice
 
-1. Diagram orders ke kinare `1` kehta hai, aur code doosri baar `shopper.add` karta hai. Kaun jhoot hai?
+1. Ek shopper tickets 21, 22, aur 23 jodta hai, aur diagram ke orders kinare par `0..*` likha hai. Summary kitne tickets batati hai, aur kya diagram ab bhi sahi hai?
 
 :::answer
-Diagram jhoot hai agar code do tickets rakhta hai. `1` ka matlab exactly ek object hai. Doosra `add` size `2` kar deta hai, jo `Asha orders 2 ids 12,13` print karta hai. Kinare ko `0..*` hona chahiye, kyunki list zero se shuru ho kar badhti hai. Code ko ek add pe rokna tab sahi hota jab rule sach mein exactly ek ho.
+Teen tickets, ids `21,22,23` add ke order mein. Diagram sahi hai, kyunki `0..*` zero, teen, ya usse bada koi bhi count deta hai. Woh tabhi tootega jab kinare par `1` ya `1..2` likha ho, kyunki teen dono ke bahar hai.
 :::
 
 2. `itemCount` field `2` hai aur list mein id `12` aur `13` ke alawa koi link nahi. Ids print kyun nahi ho sakti?
@@ -199,3 +224,5 @@ Asha ki line comma kahan lagati hai?
 ---
 `summary` naam, phir ` orders `, phir size, phir ` ids ` jodta hai. Loop har id likhta hai. Comma tab lagta hai jab index `0` se bada ho. Isliye pehli id `12` se pehle comma nahi hai, aur `12` aur `13` ke beech ek comma hai. Print `Asha orders 2 ids 12,13` hai. `ArrayList` wohi order rakhti hai jis order mein `add` hua.
 :::
+
+**Interview mein bolo:** Line par multiplicity code ki ijazat se match karni chahiye, aur diamond batata hai ki part whole ke bina jee sakta hai ya nahi.

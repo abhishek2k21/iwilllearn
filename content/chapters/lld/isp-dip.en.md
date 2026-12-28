@@ -48,6 +48,60 @@ Because the `port` field is `private final`, the implementation passed to the co
 
 When the lane can change, choose `PayPort`, because the desk's source stays the same and the interface keeps only `pay`.
 
+### The fat interface, before and after
+
+Before, one interface carries `pay` and `refund`. The wallet lane cannot refund, so it writes a body that returns `unsupported`. That body compiles, and that is the trap: a caller who trusts the interface calls `refund` and gets a refusal at runtime instead of a compile error. After, `PayPort` carries only `pay`, and refund lives on its own small interface that only lanes with refunds implement.
+
+```java FatPort.java run
+interface FatPay {
+    String pay(int amount);
+    String refund(int amount);
+}
+
+class WalletFat implements FatPay {
+    public String pay(int amount) {
+        return "wallet " + amount;
+    }
+
+    public String refund(int amount) {
+        return "unsupported";
+    }
+}
+
+interface PayOnly {
+    String pay(int amount);
+}
+
+class WalletLane implements PayOnly {
+    public String pay(int amount) {
+        return "wallet " + amount;
+    }
+}
+
+public class FatPort {
+    public static void main(String[] args) {
+        // The fat interface forces a fake refund. The small port asks only for pay.
+        FatPay fat = new WalletFat();
+        System.out.println(fat.refund(70));
+        PayOnly small = new WalletLane();
+        System.out.println(small.pay(70));
+    }
+}
+```
+
+**Expected output**
+
+```output
+unsupported
+wallet 70
+```
+
+Failure modes and honest limits:
+
+- DIP with a `null` port passes the constructor and crashes later inside `charge`, far from the wiring mistake. Check for `null` in the constructor so the failure points at the caller who wired it.
+- An interface for a dependency that will only ever have one implementation, and is never faked in tests, is ceremony. Depend on the concrete class until a second implementation or a test double is real.
+- Splitting interfaces too far gives one interface per method and a constructor with six ports. Group methods that the same caller uses together. ISP is about callers not depending on methods they never call, not about the smallest possible interface.
+
 ## Example
 
 What will the card lane and the wallet lane say for `charge(100)`? Guess both lines before the output.
@@ -174,10 +228,10 @@ The next chapter is UML, where a class box shows the name, the fields, and the m
 
 ## Practice
 
-1. If you write `if (port is card)` inside `CheckoutDesk`, what gets edited for a new lane?
+1. The desk is built with `new CheckoutDesk(new WalletLane())`. What does `charge(250)` return, and what would change in the desk if the lane were card instead?
 
 :::answer
-The desk's file opens, because the new word has to join that `if`. In the `PayPort` design the new lane is a new class that implements `pay`. `main` passes it to the constructor. `charge` stays as it is, only `port.pay(amount)`. The desk does not learn the lane's name.
+`wallet 250`, because `charge` returns `port.pay(250)` and the wallet lane prepends its label. Nothing in the desk would change for card: `main` would pass `new CardLane()` and the same `charge` would return `card 250`.
 :::
 
 2. Wallet does not refund, and `PayPort` has `refund`. What will the compiler ask for?
@@ -211,3 +265,5 @@ Why does refund go on a separate interface?
 ---
 Checkout does not call refund. Put it on `PayPort` and both `CardLane` and `WalletLane` must write the method. Even when wallet does not refund, the compiler asks for it. The other interface is for the lanes that do refund. A lane that only pays stays on the small `PayPort`.
 :::
+
+**Say it in the interview:** Keep the interface to what the caller calls, and pass the implementation in from outside so the desk never names a concrete lane.

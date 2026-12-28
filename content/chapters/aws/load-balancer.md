@@ -52,9 +52,19 @@ Users ko balancer do, ek instance IP nahi, kyunki unhealthy target ko traffic ba
 
 Load balancer tabhi kaam ka hai jab `/health` sach bole. Target group banane se pehle `/health` ko local par zaroor test karo—agar path ya port galat hua to saare targets unhealthy dikhenge aur saara traffic ruk jayega. Template use karte waqt `Name` update karo, zaroorat ho to `HealthCheckPath` badlo, aur domain ready hone par ACM certificate ke saath HTTPS add karo.
 
+### ALB banam NLB, aur health ka asal matlab
+
+**Application Load Balancer (ALB)** layer 7 par kaam karta hai, HTTP aur HTTPS. Woh path aur host ke hisaab se route kar sakta hai, isliye `/api/*` ek target group ko jaata hai aur `/images/*` doosre ko, aur woh ACM certificate se TLS terminate karta hai. **Network Load Balancer (NLB)** layer 4 par kaam karta hai, TCP aur UDP: woh connections ko bahut kam latency se forward karta hai, per AZ static IPs deta hai, aur TLS ko bina chhue aage bhej deta hai, lekin woh paths nahi dekh sakta. Normal web apps aur APIs ke liye ALB chuno; NLB tab jab static IPs, non-HTTP protocols, ya bahut zyada connection rate chahiye.
+
+Health checks decide karte hain ki traffic kise milega, isliye `/health` ko imaandaari se design karo. Shallow check jo sirf process ke zinda hone ko saabit kare woh database outage ke dauran bhi target ko rotation mein rakhta hai, jo sahi ho sakta hai — agar shared database down hone se har target health fail kar de, to balancer ke paas traffic bhejne ko koi nahi bachta aur users ko error dono haal mein milta hai. Deep check jo database ko test kare woh failure ko saaf dikhata hai lekin poora target group ek saath khaali kar sakta hai. Zyadaatar teams `/health` shallow rakhti hain aur dependency checks par alag se alert lagati hain. Woh failure mode note karo jab **saare** targets unhealthy hon: ALB fail open karta hai aur traffic phir bhi sab ko bhejta hai, jo incident ke waqt logon ko chaunka deta hai.
+
+Cost trap: balancer per hour bill banata hai, traffic aaye ya na aaye. ALB ka rate assume karo $0.0225 per hour capacity units ke upar (current pricing check karna): practice se bhoola hua idle ALB 0.0225 × 730 ≈ $16.43 per month hai, bilkul bekaar. Practice balancers delete karo, aur yaad rakho private subnets ke targets phir bhi kaam karte hain — balancer public subnets mein baithta hai aur traffic andar forward karta hai.
+
+**Asli job mein:** aap 502 aur 503 errors ko pehle target health check karke debug karoge, aur DNS badle bina naye API versions ko path se route karoge.
+
 ## Example
 
-Neeche ka target group health check ka shape hai. Balancer ARN nahi hai. Account id gayab hai.
+Neeche ka target group `/health` se HTTP `200` expect karta hai, service mein aane ke liye do lagatar successes aur bahar hone ke liye do failures ke saath. Yeh counts lesson choices hain jinhe aap apni app ke hisaab se tune karte ho.
 
 ```json target-group.json
 {
@@ -69,78 +79,87 @@ Neeche ka target group health check ka shape hai. Balancer ARN nahi hai. Account
 }
 ```
 
-Pehle andaaza lagao ki healthy code 200 hai ya koi aur.
+Group ko apne VPC mein banao, targets register karo, phir target health padho. Jin IDs mein `demo` hai aur account ID `123456789012` clearly-sample placeholders hain.
 
-```output
-shape accepted
-name demo-orders-tg
-health /health expects 200
-counts are lesson choices
-no account id
+```sh
+aws elbv2 create-target-group --cli-input-json file://target-group.json \
+  --vpc-id vpc-0demo1234567890a \
+  --query 'TargetGroups[].{Name:TargetGroupName,Port:Port,Health:HealthCheckPath}'
+aws elbv2 describe-target-health \
+  --target-group-arn arn:aws:elasticloadbalancing:ap-south-1:123456789012:targetgroup/demo-orders-tg/0demo1234567890a
 ```
 
-Output naam aur health path dikhata hai. Counts lesson choices hain. Account id nahi hai. Yeh site ne balancer create nahi kiya.
+Pehle result ka andaaza lagao, phir sample output padho. Neeche ka output target-health response ke shape ka sample hai.
 
-Khud try karo. Health path hamesha `200` kyun nahi dena chahiye?
+```output
+{
+  "TargetHealthDescriptions": [
+    {"Target": {"Id": "i-0demo1234567890a", "Port": 80},
+     "TargetHealth": {"State": "healthy"}},
+    {"Target": {"Id": "i-0demo1234567890b", "Port": 80},
+     "TargetHealth": {"State": "unhealthy", "Reason": "Target.ResponseCodeMismatch"}}
+  ]
+}
+```
+
+Ek target `healthy` hai aur traffic paata hai. Doosra `Target.ResponseCodeMismatch` ke saath `unhealthy` hai: uske `/health` ne jawab diya, lekin `200` se nahi. Incident mein yahi reason string sabse pehle padhni chahiye — woh galat status code ko timeout ya refused connection se alag karti hai.
+
+Khud try karo: database outage ke dauran teeno targets unhealthy ho jaate hain kyunki `/health` database check karta hai. ALB kya karega?
 
 :::answer
-Hamesha `200` tooti app ko bhi healthy dikha deta hai, aur balancer use traffic deta rehta hai. Path ko sach bolna chahiye, jaise process up hai ya nahi. Sample matcher sirf `200` expect karta hai. Do fail ke baad target bahar hota hai, yeh lesson choice hai, measured fleet nahi.
+Woh fail open karega: koi healthy target na ho to ALB traffic phir bhi saare targets ko bhejta hai, isliye requests un apps tak pahunchti hain jo phir database par fail hoti hain. Shallow `/health` targets ko rotation mein rakhta aur wahi user errors saaf signals ke saath deta. Dono haal mein database theek karo; balancer shared dependency ke aas-paas route nahi kar sakta.
 :::
 
 ## Common mistakes
 
-- Users ko ek instance IP dena. Woh machine down ho to traffic ruk jaata hai.
-- `/health` ko hamesha `200` return karana, chahe app tooti ho.
-- Threshold `2` ko kisi dashboard ka average samajhna. Yeh lesson choice hai.
-- Balancer ARN ya certificate ARN invent karna. Dono mein account id hoti hai.
-- Sticky session shuru mein on kar dena, bina yeh jaane ki app stateless hai ya nahi.
+- `/health` ko hamesha `200` return karana. Tooti app phir healthy dikhti hai aur traffic paati rehti hai.
+- `/health` ko har downstream system par nirbhar kar dena. Ek shared outage target group khaali kar deta hai aur ALB fail open karta hai.
+- Users ko balancer DNS naam ki jagah instance IP dena. Woh machine single point of failure ban jaati hai.
+- Practice ALB chalta chhod dena. Assume kiye $0.0225/hour par woh zero traffic par bhi lagbhag $16.43 per month hai.
+- Normal HTTP API ke liye NLB chunna aur phir path routing aur TLS termination miss karna. Web traffic ke liye ALB default hai.
+- Bhool jaana ki target security group ko app port par balancer ke group ko allow karna chahiye. Phir health checks timeouts se fail hote hain.
 
 ## Summary
 
-- **Front door.** Users ek DNS se baat karte hain, ek instance IP se nahi.
-- **Target group.** `demo-orders-tg` placeholder hai. HTTP port `80` lesson choice hai.
-- **Health.** `/health` pe `200` chahiye. Jhoot ka `200` tooti app ko traffic deta hai.
-- **Counts.** Healthy `2` aur unhealthy `2` lesson choices hain, measured fleet nahi.
-- **Absent.** Balancer ARN, subnet id, aur account id is file mein nahi hain.
+- **Front door.** Users ek DNS naam tak pahunchte hain; balancer sirf healthy targets ko forward karta hai.
+- **ALB vs NLB.** ALB layer 7 hai path routing aur TLS termination ke saath; NLB layer 4 hai static IPs aur raw TCP/UDP ke saath.
+- **Health.** `/health` ko sach bolna chahiye, aur shallow checks shared outage mein group khaali hone se bachate hain.
+- **Fail open.** Jab har target unhealthy ho, ALB phir bhi traffic sab ko bhejta hai.
+- **Cost.** Balancer idle rehne par bhi hourly bill banata hai, isliye practice balancers delete karo.
 
-Agle chapter Autoscaling mein aap min, desired, aur max count padhoge.
+Agle chapter Auto Scaling mein aap is balancer ke peeche sahi sankhya mein healthy targets khud-ba-khud rakhoge.
 
 ## Practice
 
-1. User seedha instance IP pe kyun nahi aata?
+1. Aapki API ko ek HTTPS domain ke peeche `/v1/*` purani service par aur `/v2/*` nayi service par chahiye. ALB ya NLB, aur setup kaise hoga?
 
 :::answer
-Ek IP ek machine hai. Woh down ho to traffic ruk jaata hai. Balancer beech mein hota hai aur unhealthy target ko hata deta hai. User DNS naam se baat karta hai. Sample mein instance id nahi hai. Target register baad ka step hai. Pehle health path sach hona chahiye.
+ALB. ACM certificate ke saath ek HTTPS listener, do target groups, aur path prefix match karne wale listener rules: `/v2/*` naye group ko, default ya `/v1/*` purane ko. NLB HTTP paths dekh hi nahi sakta, isliye woh yeh routing nahi kar sakta.
 :::
 
-2. `HealthyThresholdCount` 2 live metric kyun nahi hai?
+2. Health checks laptop se curl par pass hote hain, lekin targets timeouts ke saath unhealthy dikhte hain. Do sambhaavit kaaran batao.
 
 :::answer
-Yeh lesson choice hai. Do healthy checks ke baad target in service maana jaata hai, is sample ke hisaab se. Do fail ke baad bahar. Koi fleet yahan nahi hai, isliye koi average measure nahi hua. Apna reason ho to number badalna. Dashboard ki nakal mat banana.
+Pehla, target security group app port par balancer ke security group ko allow nahi karta, isliye health-check traffic pahunchta hi nahi. Doosra, app kisi alag port par ya sirf localhost par sunti hai, jabki target group registered port check karta hai. Target health ki reason string timeout ko response-code mismatch se alag karti hai.
 :::
 
 ## Interview Q&A
 
 :::qa
-Load balancer ek instance IP se alag kyun hai?
+ALB aur NLB mein farak?
 ---
-User ek DNS naam se baat karta hai, ek machine ke IP se nahi. Balancer traffic healthy targets tak bhejta hai aur unhealthy ko hata deta hai. Sample target group demo-orders-tg hai, jo placeholder hai. Health check /health pe HTTP 200 maangta hai. Counts 2 aur 2 lesson choices hain. Account id aur balancer ARN is file mein nahi hain, kyunki ARN mein account id hoti hai.
+ALB layer 7 hai: woh HTTP ko path aur host se route karta hai aur ACM certificates se TLS terminate karta hai. NLB layer 4 hai: raw TCP aur UDP, per AZ static IPs, aur bahut kam latency, lekin path ki samajh nahi. Web apps ALB se shuru hoti hain; NLB non-HTTP protocols aur static-IP zarooraton ke liye theek hai.
 :::
 
 :::qa
-Health check jhoot kab bolti hai?
+Health check ko asal mein kya check karna chahiye?
 ---
-Jab /health hamesha 200 return kare, chahe app tooti ho. Tab balancer toote target ko bhi traffic deta rehta hai. Path ko sach bolna chahiye, jaise process up hai. Database down pe fail karna ya nahi, yeh aapka design hai. Sample sirf matcher 200 likhta hai. Yeh measured uptime nahi hai.
+Ki yeh target traffic serve kar sakta hai, aam taur par shallow check ki process zinda hai aur jawab de raha hai. Har shared dependency ko check karne se ek outage mein poora target group khaali ho sakta hai, aur phir ALB waise bhi fail open karta hai.
 :::
 
 :::qa
-Balancer ARN sample mein kyun nahi hai?
+Users ko 503 errors mil rahe hain. Pehle kahan dekhoge?
 ---
-Load balancer ARN mein account id hoti hai. Sample use nahi rakhta. Sample target group tak rukta hai: naam, protocol, port, health path, counts, aur matcher. Subnet ids bhi gayab hain. Pehle VPC, phir subnets, phir balancer. Certificate ARN bhi yahan nahi hai, kyunki woh bhi account id maangta hai. Apna ARN console se dekho, is page pe paste mat karna.
+Target health. Agar koi target healthy nahi hai to balancer ke paas requests bhejne ki jagah nahi hai, isliye main har target ki state aur reason padhta hoon, phir app port, security groups, aur instance par khud /health response check karta hoon.
 :::
 
-:::qa
-Sticky session shuru mein kyun off rehti hai?
----
-Sticky ek user ko ek target pe chipkata hai. Aksar app ko yeh nahi chahiye. Pehle stateless health seekho. Sample sticky on nahi karta, aur koi session count measure nahi karta. Idle timeout bhi docs ka default hai. Use tab badalna jab app lambi request sach mein rakhti ho.
-:::

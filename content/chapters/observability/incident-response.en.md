@@ -2,253 +2,184 @@
 title: "Incident response"
 slug: incident-response
 section: observability
-code: none
-description: "An incident is detect, mitigate, resolve, and communicate. Write an impact number only when you measured it."
-tags: [incident, severity, mitigate, comms]
+template: concept
+code: java
+description: "Severity levels, incident command roles, mitigate-first discipline, and communication cadence."
+tags: [incident, severity, command, mitigate]
 ---
 
-## Introduction
+## Why it matters
 
-An incident is any period when a service degrades for users and the engineering team steps in to restore it. Incident response revolves around four core jobs: detect, mitigate, resolve, and communicate. Mitigating means giving users quick relief right away, while investigating the full root cause comes later. This chapter uses static templates rather than a live Ola outage, and neither Jaeger nor a collector runs on this page.
+When checkout is down, five smart people debugging five theories in one chat is slower than one person coordinating. Incident response is the discipline that turns chaos into roles, a timeline, and user recovery first. Where you'll see this in a real job: your first SEV2, where declaring early and mitigating before root-causing is what senior engineers actually judge.
 
-In our sample template, the incident name is `demo-checkout-slow`, the status is `template`, and the `impact` field reminds you to write only what you actually measured. No customer count, rupee loss, or downtime duration is included here, and `sev2` is simply a lesson label matching the runbook.
+## Definition
 
-## 1. Four jobs
+An **incident** is an unplanned disruption to users that needs a coordinated response. **Incident response** is that coordination: declare, assign severity and roles, mitigate, communicate, resolve, and learn. Example: error ratio hits 8% on checkout, you declare a SEV2, roll back the deploy, and users recover before anyone knows the exact bug.
 
-### 1.1 Detect and mitigate
+## How it works
 
-Detection starts from an alert, a user report, or a dashboard anomaly, whereas mitigation can be a rollback, a feature flag toggle, or a traffic shift. Our sample uses a rollback from the runbook so users are not left waiting while engineers hunt for the root cause. Remember that on-call is a rotating role rather than a specific person's private phone number.
+### Declare early, set severity by impact
 
-Resolution means the mitigation is holding steady and the system has returned to normal. Mitigation and resolution are distinct steps: mitigation is the immediate bandage, while resolution confirms that the bandage is working. Afterward, a postmortem captures lessons without blame, and you should never invent an impact number.
+Declaring is cheap; late declaring is expensive. Severity is set by user impact and scope, not by how interesting the bug is, and it can be raised or lowered as facts arrive. A burn-rate page is a natural trigger: for a 99.9% SLO, burning at 14.4× for an hour spends 2% of the 30-day budget, which is incident territory, while a slow 3× burn is a ticket until impact grows. When unsure between two severities, pick the higher one; downgrading later costs nothing, but missing responders costs minutes.
 
-### 1.2 Communicate
+### Command roles
 
-Typical incident roles include `incident-lead`, `comms`, and `operator`: the lead sets priorities, comms writes status updates without guessing numbers, and the operator executes the runbook. Our sample lists those three role names rather than real people, and every value remains an illustrative example rather than a live outage.
+The **incident commander (IC)** owns coordination: severity, priorities, who does what, when to escalate, when to declare resolved. The IC does not debug hands-on; that separation is the point. **Operations** responders do the technical work: mitigation, diagnosis, fixes. **Communications** owns updates to users, support, and leadership on a fixed cadence, so responders are not interrupted by "any update?" The **scribe** keeps the timeline: timestamps of detection, declaration, each action, and each decision. Small incidents merge roles, but the IC role should still be named out loud, and handover of IC on long incidents is explicit, with a summary, not a silent disappearance.
 
-In every status update, state clearly what you know and what you do not know yet. Never write "10,000 users affected" until you have measured it—which is exactly what the template's `impact` instruction reinforces.
+### Mitigate first, root cause second
 
-## 2. Severity
+The goal order is fixed: stop user harm, then understand. Rollback, traffic shift, feature-flag off, load shedding, and failover are mitigations that need no root cause. Debugging while users burn budget is a common failure of smart teams. Every action is announced in the incident channel before or as it happens, with its expected effect, so two people do not apply opposite fixes. Resolution means the user-facing metric recovered and stayed healthy for a defined window, not that someone believes the fix worked.
 
-### 2.1 Label
+### Communication cadence
 
-`sev2` serves as the starting severity label, and you can upgrade or downgrade it during the incident if user impact changes—just document the change openly rather than altering it silently. Because the sample status is `template`, it does not represent an active incident, and you should never put secrets, phone numbers, or customer payloads into spans or incident notes.
+Updates go out on a clock, not when there is good news. A SEV1 might update every 30 minutes internally and on a status page, a SEV2 hourly; the exact cadence is a team policy, but silence is never the policy. Each update states impact, what is being done, and when the next update comes. Say what is known, what is unknown, and do not promise a fix time you do not control. After resolution, the timeline and decisions feed the postmortem, which is why the scribe role matters.
 
-Do not derive severity from another company's metrics like Ola trip counts; base your severity on your own measured user impact.
+### Trade-offs
 
-### 2.2 Timeline
+| Row | SEV1 | SEV2 | SEV3 | SEV4 |
+| --- | --- | --- | --- | --- |
+| User impact | Core flow down for most users | Major flow degraded or partial outage | Minor flow or small user group | Cosmetic or internal only |
+| Response | Page IC and responders now | Page primary, IC named | Working-hours response | Ticket queue |
+| Comms | Status page, frequent updates | Internal updates, support informed | Team channel note | Ticket comment |
+| Example | Checkout errors at 40% | Checkout errors at 8% | One report export failing | Wrong label on admin page |
+| Common pitfall | Declaring late to avoid attention | No IC because it feels small | Treating it as no incident at all | Paging people for trivia |
 
-In an incident timeline, record timestamps alongside verified facts—such as when the alert fired or when the rollback started—without turning guesses into facts. Because no real incident occurred here, the sample omits a timeline, which you will fill in during your own run.
+Pick severity by measured user impact; when torn between two levels, declare the higher and downgrade with evidence.
 
-Always include the timezone (such as UTC for consistency) so engineers across locations do not misread log timestamps.
+### Failure modes and mitigations
 
-## 3. During
+**Nobody declares.** Everyone assumes someone else is handling it while impact grows. Mitigation: anyone can declare, declaring is praised, and burn-rate pages auto-open an incident channel.
 
-### 3.1 One channel
+**IC debugging hands-on.** Coordination stops because the coordinator is in a terminal. Mitigation: IC delegates technical work and keeps the timeline, priorities, and comms moving.
 
-Keep all incident coordination in a single dedicated incident channel, because decisions made in private DMs get lost and confuse responders. The sample omits a channel name since that belongs to your team's workspace.
+**Root-cause rabbit hole.** An hour of diagnosis while a rollback would mitigate in minutes. Mitigation: mitigation options are listed first in the runbook, and the IC asks "what stops the harm?" before "why did it break?"
 
-Keep pasted command output brief in your incident notes, and never dump full customer records or PII into the incident log.
+**Silent comms.** Support and users hear nothing and flood responders. Mitigation: named comms role, fixed update cadence, next-update time in every message.
 
-### 3.2 Mitigation ideas
+**Premature all-clear.** The metric dips once and the incident closes, then errors return. Mitigation: resolution requires the metric healthy for a defined window, plus a watch period.
 
-Toggling an existing feature flag is often the lowest-risk mitigation, whereas a rollback works when no flag exists and a traffic shift helps when you have a healthy secondary region. Since this sample has no secondary region, it uses a rollback.
+**Conflicting fixes.** Two responders change the same system in opposite directions. Mitigation: announce actions in the channel, IC approves wide-blast-radius changes.
 
-Do not mark an incident as resolved the second you apply a mitigation; keep watching your dashboards and logs for several minutes to confirm stability before closing.
+## Example
 
-## 4. Read the template
+Guess the outputs first. The first program classifies severity from impact; the second reads an incident clock.
 
-### 4.1 Fields
-
-The JSON template defines `name`, `severity`, `status: "template"`, an `impact` reminder, and the three `roles`. The example output confirms this is not an active incident and that no impact or rupee loss was measured.
-
-Treat `demo-checkout-slow` purely as a placeholder rather than a real incident or a slow Ola trip, and substitute your own incident name when an actual event occurs.
-
-### 4.2 After
-
-Once the incident is closed, the team writes a blameless postmortem—which is why the template leaves `impact` empty until you have verified numbers.
-
-Just as importantly, give the on-call engineer time to rest after a stressful page instead of piling new project work onto them the next morning.
-
-## 5. Commands and config
-
-These samples are real commands and real config shapes. The output under them is example output. This site does not start Docker, Kubernetes, Jenkins, or AWS while it builds.
-
-### 5.1 The file
-
-This incident template is a real shape. There is no trace count, outage cost, or private phone number here. This site does not start Jaeger or a collector.
-
-```json incident.json
-{
-  "name": "demo-checkout-slow",
-  "severity": "sev2",
-  "status": "template",
-  "impact": "write what you measured, do not invent a number",
-  "roles": ["incident-lead", "comms", "operator"]
+```java SeverityDemo.java run
+// Severity from error ratio and share of users affected.
+public class SeverityDemo {
+    public static void main(String[] args) {
+        double errorPercent = 8.0;
+        double usersAffectedPercent = 60;
+        String severity;
+        if (errorPercent >= 25 && usersAffectedPercent >= 50) {
+            severity = "SEV1";
+        } else if (errorPercent >= 5) {
+            severity = "SEV2";
+        } else if (errorPercent >= 1) {
+            severity = "SEV3";
+        } else {
+            severity = "SEV4";
+        }
+        System.out.printf("errors=%.1f%% users=%.0f%%%n",
+            errorPercent, usersAffectedPercent);
+        System.out.println("severity=" + severity);
+        System.out.println("action=declare, name IC, mitigate first");
+    }
 }
 ```
 
-Example output, not run in CI:
+**Expected output** (hand-traced; the build runs this program)
 
 ```output
-status template
-severity sev2 lesson label
-impact not measured
-not an active incident
+errors=8.0% users=60%
+severity=SEV2
+action=declare, name IC, mitigate first
 ```
 
-### 5.2 What you type next
+```java IncidentClockDemo.java run
+// Detection, declaration, mitigation, resolution in minutes.
+public class IncidentClockDemo {
+    public static void main(String[] args) {
+        int detectedAt = 12;    // minutes after impact began
+        int declaredAt = 15;
+        int mitigatedAt = 38;
+        int resolvedAt = 55;
+        System.out.println("time to detect=" + detectedAt + " min");
+        System.out.println("detect to declare="
+            + (declaredAt - detectedAt) + " min");
+        System.out.println("declare to mitigate="
+            + (mitigatedAt - declaredAt) + " min");
+        System.out.println("total impact=" + resolvedAt + " min");
+    }
+}
+```
 
-When you have the tool installed, run the command yourself and compare. If a name in the example is demo, replace it with your own resource name. Do not copy a secret into the file.
+**Expected output** (hand-traced; the build runs this program)
 
-## Speak it
+```output
+time to detect=12 min
+detect to declare=3 min
+declare to mitigate=23 min
+total impact=55 min
+```
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Dry run: 8% errors is below the 25% SEV1 line but above the 5% SEV2 line, so this is a SEV2 even with 60% of users affected; impact, not effort, sets the level. On the clock, detection took 12 minutes, declaration 3 more, and mitigation landed 23 minutes after declaration, for 55 minutes of total impact. The improvement targets write themselves: faster detection, and a runbook that shortens declare-to-mitigate.
 
-:::speak
-voice: en-US
-line: Mitigate first. Find the root cause after the user is safe. | Use this at the start of an incident.
-line: Write an impact number only after you measure it. | Use this in status updates.
-line: sev2 here is a label, not a customer count. | Use this about severity.
-line: This template is not an active incident. | Use this about the sample.
-line: Keep one incident channel, not a private DM. | Use this about comms.
-line: This is not a live Ola outage. | Use this about the company box.
-:::
+## Common mistakes
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+- Waiting for certainty before declaring, while user impact and budget burn grow.
+- Setting severity by how hard the bug looks instead of measured user impact.
+- The incident commander debugging hands-on while coordination and comms stall.
+- Chasing root cause before mitigation such as rollback or traffic shift.
+- No fixed comms cadence, so stakeholders interrupt responders for updates.
+- Declaring resolved on one good data point instead of a healthy window.
 
 ## Summary
 
-- **1. Four jobs.** Detect comes from an alert, a user report, or a dashboard. Mitigate can be a rollback, a feature flag, or a traffic shift. The sample rollback comes from the runbook. Do not make the user wait while you hunt the root cause. On-call is a role, not a person's private number. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
-- **2. Severity.** sev2 is the starting label. During the incident you can change it if impact changes. Write the change. Do not change it quietly. The sample status is template, not an active incident. Do not put a secret, a phone number, or a customer body in a span.
-- **3. During.** Keep one incident channel. A decision gets lost in a private DM. The sample does not give a channel name. That is your workspace. On-call is a role, not a person's private number.
-- **4. Read the template.** The JSON has a name, a severity, status template, an impact instruction, and three roles. The example output says it is not an active incident and impact was not measured. There are no rupees.
-- **5. Edge.** A flag can be the lowest harm.
+- **Declare early.** Anyone can declare; when torn between severities, pick the higher and downgrade with evidence.
+- **Severity is impact.** Eight percent checkout errors is a SEV2 in this policy; forty percent for most users is a SEV1.
+- **Roles separate doing from coordinating.** IC coordinates, operations mitigates, comms updates on a clock, scribe keeps the timeline.
+- **Mitigate before root cause.** Rollback and traffic shift stop harm first; understanding follows.
+- **Measure the clock.** Twelve minutes to detect and 23 from declare to mitigate are the numbers a postmortem improves.
 
-## Practice Questions
+Next, the postmortems chapter turns this timeline into fixes that prevent a repeat.
 
-1. What is the difference between mitigate and resolve?
+## Practice
 
-:::answer
-**Answer:** Mitigate is quick relief. Resolve is confirmation that it is enough.
-
-1. Root cause comes later.
-2. The user should not wait.
-3. Rollback is one mitigation.
-
-**Edges:** A flag can be the lowest harm.
-:::
-
-2. Why is the impact field a blank instruction?
+1. Checkout errors reach 30% and 80% of users are affected. Using the severity rules in the example program, what severity is this, and what are the first three actions?
 
 :::answer
-**Answer:** A number only when you measured it.
-
-1. Do not write 10000.
-2. There are no rupees.
-3. There is no Ola trip count.
-
-**Edges:** The status is template.
+Errors at 30% cross the 25% line with 80% of users affected, so it is a SEV1. First actions: declare and name an incident commander, start mitigation such as rollback or traffic shift, and send the first status update with impact and next-update time.
 :::
 
-3. What are the three roles?
+2. Impact begins at minute 0, detection at minute 20, declaration at minute 35, mitigation at minute 50. What are time to detect, detect-to-declare, and declare-to-mitigate, and which gap is most concerning?
 
 :::answer
-**Answer:** Lead, comms, and operator.
-
-1. No names.
-2. Comms does not write a guess.
-3. The operator runs the runbook.
-
-**Edges:** Keep one channel.
+Time to detect is 20 minutes, detect-to-declare is 15 minutes, and declare-to-mitigate is 15 minutes. The 15-minute declaration gap is most concerning because the team already knew and still did not coordinate; declaring should take minutes, not a quarter hour.
 :::
 
-4. Can sev2 change?
-
-:::answer
-**Answer:** Yes, if impact changes, and you write it.
-
-1. Not quietly.
-2. This is not an active incident.
-3. The label is routing.
-
-**Edges:** There is no user count here.
-:::
-
-5. Where does a guess go in the timeline?
-
-:::answer
-**Answer:** Separate, not mixed with facts.
-
-1. Write time and fact.
-2. UTC is fine.
-3. There is no exact stamp here.
-
-**Edges:** No incident happened.
-:::
-
-6. Why not a DM?
-
-:::answer
-**Answer:** The decision gets lost.
-
-1. One channel.
-2. Do not paste PII.
-3. Keep output short.
-
-**Edges:** No customer dump.
-:::
-
-## Assignment
-
-On paper, write an incident template: name demo-login-slow, severity sev3, status template, impact write what you measured. Write the three roles. Do not write a user count or a rupee amount. Write one line that mitigation comes first and root cause later.
-
-## Q&A
+## Interview Q&A
 
 :::qa
-What are the four jobs in an incident?
+Walk me through your incident response.
 ---
-Detect, mitigate, resolve, and communicate. Mitigate gives the user quick relief. The root cause comes later.
-
-This is not a live Ola outage. It is a template.
+Say: "I declare early, set severity by user impact, and name an incident commander who coordinates rather than debugs. Operations mitigates first, such as rollback, while comms updates stakeholders on a fixed cadence and a scribe keeps the timeline. Resolution needs the metric healthy for a defined window."
 :::
 
 :::qa
-When do you write an impact number?
+How do you set severity?
 ---
-When you have measured it. The template says write what you measured. Do not invent 10000 users or a rupee loss.
-
-sev2 is a label, not a count.
+Say: "By measured user impact and scope, not by bug difficulty. In our policy eight percent checkout errors was a SEV2 and forty percent for most users a SEV1. When torn between two levels I declare the higher and downgrade with evidence, since missing responders costs more than extra ones."
 :::
 
 :::qa
-What does comms not write?
+Why mitigate before finding root cause?
 ---
-A guess. Write what is known and what is not. The operator runs the runbook. The lead sets priority.
-
-There are roles, not names.
+Say: "Because users and error budget keep burning while we debug. Rollback, traffic shift, or a feature flag stops harm without needing the full explanation. Once the metric recovers and stays healthy, we diagnose with logs and traces and feed the timeline into a postmortem."
 :::
 
 :::qa
-Why is rollback not always the mitigation?
+What does the incident commander actually do?
 ---
-A feature flag can do less harm if it already exists. A traffic shift needs another region. The sample has no region, so it writes rollback.
-
-A database rollback is different.
+Say: "The IC owns severity, priorities, role assignment, escalation, and the decision to declare resolved. They do not debug hands-on, because coordination stops when the coordinator is in a terminal. On long incidents the IC hands over explicitly with a summary."
 :::
-
-:::qa
-Why not turn a timeline guess into a fact?
----
-The postmortem would learn the wrong thing later. Write the guess separately. There is no exact timestamp here because no incident happened.
-
-Write UTC on your own run.
-:::
-
-:::qa
-Why not resolve immediately?
----
-After mitigation, watch for some minutes. You choose how many. There is no number here. Resolve is confirmation, not the bandage.
-
-Then the postmortem and rest.
-:::
-

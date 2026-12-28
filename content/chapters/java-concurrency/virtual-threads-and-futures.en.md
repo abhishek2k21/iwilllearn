@@ -14,6 +14,8 @@ A platform thread wraps an operating-system thread, so dedicating one to every b
 
 ## Definition
 
+Picture a desk where many files wait for replies. A file sits on the desk only while someone is actively working on it; while it waits for a reply, it goes back on the shelf and another file takes the desk.
+
 A **virtual thread** is a lightweight `Thread` that the JVM runs on a platform thread—called a **carrier**—only when it has CPU work to do. When the virtual thread hits blocking I/O, it **unmounts** so the carrier can run another virtual thread, and **mounts** again when the I/O finishes. In Java 21, a virtual thread **pins** to its carrier inside a `synchronized` block, native method, or foreign function, holding that carrier until the block exits without making the program incorrect. For example, on a virtual-thread executor, `isVirtual()` returns `true` and `future.get()` of `40 + 60` returns `100`.
 
 ## How it works
@@ -41,6 +43,24 @@ You can pass a virtual-thread executor to `supplyAsync`, though `NextScore` keep
 | Common pitfall | One thread for every blocked request | A long block inside `synchronized` in Java 21 |
 
 Which one should you pick? Use a virtual thread when you have a large number of blocking calls. Use a platform thread or a small pool for a CPU loop. When the result should feed the next calculation, use a `CompletableFuture`, and `join` before the print.
+
+### When a stage fails: exceptionally, handle, whenComplete
+
+A failed stage skips the normal `thenApply` steps and carries its exception to the end, where `join()` rethrows it wrapped in `CompletionException`. Three methods deal with that. `exceptionally(fn)` runs only on failure and supplies a fallback value, so the chain continues normally after it. `handle(fn)` runs either way and receives both the value and the exception, one of which is `null`, so it can turn failure into a value or success into something else. `whenComplete(fn)` also runs either way but only observes, for logging or cleanup; it passes the original value or exception through unchanged, unless the observer itself throws on a successful stage.
+
+Two pool pitfalls follow. First, `supplyAsync` without an executor uses the common pool, whose parallelism is about one less than the core count and which is shared with parallel streams; a long blocking call there starves unrelated work, so pass your own executor, often a virtual-thread one, for blocking stages. Second, `thenApply` may run on the thread that completed the previous stage, while `thenApplyAsync` always submits to a pool, so never assume which thread a plain `thenApply` runs on. And `exceptionally` that silently returns a default hides outages; log inside it before falling back.
+
+| | exceptionally | handle | whenComplete |
+| --- | --- | --- | --- |
+| What it is | Fallback on failure only | One function for both outcomes | Observer for both outcomes |
+| Syntax | `.exceptionally(ex -> 25)` | `.handle((v, ex) -> ...)` | `.whenComplete((v, ex) -> ...)` |
+| When to use | A default value is correct | Success and failure both transform | Logging or cleanup only |
+| Speed or memory | Runs only when needed | Runs always | Runs always, result unchanged |
+| Common pitfall | Swallowing the error silently | Forgetting one argument is null | Trying to change the result |
+
+Which one should you pick? `exceptionally` for a fallback, `handle` when both paths produce the next value, `whenComplete` only to watch. None of them replaces `join()` at the end.
+
+Structured concurrency, where a scope owns its child tasks and cancels them together, was a **preview** feature in Java 21 under JEP 453: it needed `--enable-preview` and its API could still change, so do not teach or depend on it as a final Java 21 API. The thread-per-request style above, one virtual thread per blocking request with ordinary blocking code, is the final, supported part.
 
 ## Example
 
@@ -96,6 +116,32 @@ public class NextScore {
 
 The common pool runs the supplier and the function. `join` holds `main`. The print is `100`, not `40`. `40` is the input of the next step, not a line. Remove `join` and the daemon pool does not hold the process once `main` finishes.
 
+The supplier throws, so the fallback runs. Guess the line.
+
+```java FutureFallback.java run
+import java.util.concurrent.CompletableFuture;
+public class FutureFallback {
+    public static void main(String[] args) {
+        // the failure becomes 25, then 15 is added
+        int score = CompletableFuture.supplyAsync(() -> {
+                throw new IllegalStateException("down");
+            })
+            .exceptionally(ex -> 25)
+            .thenApply(n -> n + 15)
+            .join();
+        System.out.println(score);
+    }
+}
+```
+
+**Expected output**
+
+```output
+40
+```
+
+The `IllegalStateException` skips straight to `exceptionally`, which returns `25`. The chain is healthy again, so `thenApply` adds `15` and `join` returns `40`. Without `exceptionally`, `join` would throw `CompletionException` and nothing would print.
+
 Try it yourself. Remove `join` from `NextScore` and leave the print off the chain. What happens to the line?
 
 :::answer
@@ -108,7 +154,10 @@ Try it yourself. Remove `join` from `NextScore` and leave the print off the chai
 - Leaving a long blocking call inside `synchronized` in Java 21. The carrier stays pinned.
 - Reading pinning as a wrong answer. The program can still be correct. The limit is scalability.
 - Removing `join` or `get`. The caller races the stage, and a daemon pool can exit first.
-- Treating a virtual thread as a holiday from happens-before. `join`, locks, and `volatile` still apply.
+
+- Blocking for a long time inside `supplyAsync` with no executor. That parks a common-pool thread shared with everything else.
+
+- Treating structured concurrency as final in Java 21. It was preview under JEP 453 and needed `--enable-preview`.
 
 ## Summary
 
@@ -122,16 +171,16 @@ The next course is NoSQL, Redis and Kafka. There the data leaves this JVM's heap
 
 ## Practice
 
-1. Why is the first line of `VirtualScore` `true`, and why does `100` not arrive before it?
+1. A chain runs `supplyAsync(() -> 18).thenApply(n -> n * 2).exceptionally(ex -> 5).join()`. What prints, and does `exceptionally` run?
 
 :::answer
-The task calls `isVirtual` on the thread the virtual-thread executor started. The same call on `main` is `false`. The task returns `40 + 60`. `get` waits for that return, so `100` prints after `true`. Close then waits for the executor.
+`36` prints, because 18 times 2 is 36 and nothing failed. `exceptionally` does not run at all; it only runs when an earlier stage completes with an exception.
 :::
 
-2. Why does `NextScore` not print `40`?
+2. A virtual thread holds a `synchronized` block while calling a database that takes 2 seconds, on Java 21. The answer is correct, so what exactly is lost, and name two fixes.
 
 :::answer
-`40` is the supplier's result. `thenApply` adds `60` to it. `join` returns `100` for the whole chain, and `main` prints that. `40` is a value in the middle, not a line. Remove `join` and the daemon pool will not wait for the print.
+Scalability is lost: the virtual thread pins its carrier for those 2 seconds, so that carrier cannot run other virtual threads meanwhile. Move the database call outside the `synchronized` block, or guard the block with a `ReentrantLock`, which does not pin in Java 21.
 :::
 
 ## Interview Q&A
@@ -159,3 +208,11 @@ Why does a virtual thread not replace a lock or a join?
 ---
 It is a cheap worker, not a new memory-order rule. The happens-before of `start` and `join` is the same. `synchronized` and `volatile` are the same. A `CompletableFuture` connects a result to the next calculation. The two tools do not cancel each other. Put the print after the wait that builds the value.
 :::
+
+:::qa
+What is the difference between exceptionally, handle, and whenComplete?
+---
+`exceptionally` runs only on failure and supplies a fallback value. `handle` runs either way with the value and the exception, one of them null, and produces the next value. `whenComplete` only observes for logging or cleanup and passes the original result through. In `FutureFallback` the fallback `25` lets the chain finish at `40`.
+:::
+
+Say it in the interview: "Virtual threads make blocking thread-per-request code cheap again, but they do not speed up CPU work, and in Java 21 a long block inside `synchronized` pins the carrier. `CompletableFuture` chains stages, `exceptionally` supplies a fallback, and `join` waits, throwing `CompletionException` where `get` throws checked `ExecutionException`."

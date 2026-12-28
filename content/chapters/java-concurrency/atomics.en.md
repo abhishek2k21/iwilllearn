@@ -14,6 +14,8 @@ template: concept
 
 ## Definition
 
+Picture a board with one number on it. You ask the clerk: change it only if it still shows the number I just read. That one request is the whole idea.
+
 An **atomic update** means a variable's new value either lands completely or does not land at all—a half-finished update is never visible. In English, the underlying hardware operation is called **compare-and-set (CAS)**. `AtomicInteger` wraps an `int` and updates it with CAS: calling `addAndGet(50)` keeps retrying until it replaces the value it just read with that value plus `50`. For example, if the value is already `100`, a call to `compareAndSet(0, 50)` that still expects `0` returns `false` and leaves `100` untouched.
 
 ## How it works
@@ -36,15 +38,23 @@ Two separate `AtomicInteger` objects do not form a single atomic transaction: up
 
 `get()` reads the latest value, while `addAndGet()` returns the updated value after that thread's own increment. `AtomicAdds` ignores the individual return values and calls `get()` after both `join()` calls so it prints the combined total of `100`. `compareAndSet(expect, update)` returns `true` and stores `update` when the current value matches `expect`, or returns `false` and leaves the slot unchanged when it does not.
 
-| | volatile | AtomicInteger |
-| --- | --- | --- |
-| What it is | Publishing one read or one write | A compare-and-set on one variable |
-| Syntax | `volatile int ready` | `score.addAndGet(50)` |
-| When to use | One writer sets a flag and a reader loads it | Many threads update one counter |
-| Speed or memory | One variable, no loop | An internal retry when a swap loses |
-| Common pitfall | Treating `++` on a `volatile` as atomic | Treating two atomics as one transaction |
+| | volatile | AtomicInteger | synchronized |
+| --- | --- | --- | --- |
+| What it is | Publishing one read or one write | CAS on one variable | A monitor guarding a block |
+| Syntax | `volatile int ready` | `score.addAndGet(50)` | `synchronized (lock) { ... }` |
+| When to use | One writer sets a flag, others read | Many threads update one counter | Several fields must change together |
+| Speed or memory | One variable, no loop | Retry loop when a swap loses | Threads block and wait for the monitor |
+| Common pitfall | Treating `++` as atomic | Treating two atomics as one transaction | Holding it during slow work |
 
-Which one should you pick? Use `volatile` when you only need to publish a flag. Use `AtomicInteger` when many threads add to one counter. Each one does not do the other job.
+Which one should you pick? `volatile` to publish a flag, `AtomicInteger` for one shared counter, and `synchronized` when several fields must change as one unit. None of the three does the other two jobs.
+
+### The ABA problem: same value, different history
+
+CAS only checks the current value. If a value goes A, then B, then back to A, a waiting CAS that expected A succeeds and never learns that anything happened in between. That is the **ABA problem**. For a plain counter it is usually harmless, because only the number matters. It bites when the value is a reference: a node can be removed, changed, and put back, and the old CAS then writes over a structure that is no longer the one it read.
+
+`AtomicStampedReference` fixes this by pairing the reference with an `int` stamp. Its `compareAndSet(expectedRef, newRef, expectedStamp, newStamp)` succeeds only when both match, and every successful change moves the stamp, so A with stamp 0 is not A with stamp 2. `AtomicMarkableReference` is the smaller cousin: one boolean mark instead of a stamp, enough when you only need "touched or not".
+
+Two failure modes remain. Under heavy contention many threads retry the same CAS, so CPU is spent spinning instead of working; for a hot counter that only needs an approximate total, `LongAdder` spreads updates over cells and `sum()` adds them, but that sum is not one atomic snapshot. And CAS gives no fairness: an unlucky thread can lose many rounds in a row, which a lock queue would prevent.
 
 ## Example
 
@@ -100,6 +110,33 @@ false
 
 `true` means the expect matched and `100` was stored. `false` means the slot is no longer `0`. The failed call does not write `50`. The third line is `100`. This file is one thread, so the order is fixed. A retry would read the new value and call again. The sample does not hide the failure.
 
+The value returns to `A`, but the stamp has moved. Guess the three lines.
+
+```java StampedCas.java run
+import java.util.concurrent.atomic.AtomicStampedReference;
+public class StampedCas {
+    public static void main(String[] args) {
+        // A -> B -> A, but the stamp moved 0 -> 1 -> 2
+        AtomicStampedReference<String> ref = new AtomicStampedReference<>("A", 0);
+        ref.compareAndSet("A", "B", 0, 1);
+        ref.compareAndSet("B", "A", 1, 2);
+        System.out.println(ref.compareAndSet("A", "C", 0, 3));
+        System.out.println(ref.getReference());
+        System.out.println(ref.getStamp());
+    }
+}
+```
+
+**Expected output**
+
+```output
+false
+A
+2
+```
+
+The last `compareAndSet` expects `A` with stamp `0`. The reference matches, the stamp does not, so it prints `false` and `C` is not stored. A plain `AtomicReference` would have said `true` here. The stamp is what remembers the round trip.
+
 Try it yourself. Change the second call in `CasScore` to `compareAndSet(100, 50)`. What replaces `false`, and what does the last `get` return?
 
 :::answer
@@ -114,6 +151,8 @@ The second line becomes `true`. The expect `100` now matches the slot, so the up
 - Skipping `join` after `addAndGet` and printing `get` too early on the caller.
 - Treating the return of `addAndGet` as the final total. It is the value after that call, not the end of both threads.
 
+- Trusting a CAS on a reference that can return to its old value. That is ABA; add a stamp when the history matters.
+
 ## Summary
 
 - **One step.** `addAndGet` replaces the value it saw with the new value, and it repeats until the swap wins.
@@ -126,16 +165,16 @@ The next chapter is ExecutorService. There a pool accepts a task, and a `Future`
 
 ## Practice
 
-1. Why does `AtomicAdds` print `100` even when both threads can see `0`?
+1. Three threads call `addAndGet(30)`, `addAndGet(40)`, and `addAndGet(-10)` on an `AtomicInteger` that starts at `0`. After all three joins, what does `get()` print, and why does the order not matter?
 
 :::answer
-`addAndGet` is a compare-and-set. Only one thread can turn `0` into `50`. The other swap fails, that thread reads `50`, and it writes `100`. Both joins happen before `get`. The total does not depend on which swap wins first.
+`60`, because 30 + 40 - 10 = 60. Each call retries until its own delta lands exactly once, so no update is lost and none is counted twice. The joins make sure all three finished before the print.
 :::
 
-2. Why is the second line of `CasScore` `false`, and why is the third line not `50`?
+2. A reference holds `"X"` with stamp `5`. Another thread changes it to `"Y"` with stamp `6`, then back to `"X"` with stamp `7`. Your `compareAndSet("X", "Z", 5, 8)` runs now. What does it return, and what is stored?
 
 :::answer
-The first call has already turned `0` into `100`. The second call expects `0` again, so it does not match and returns `false`. The failed call does not store `50`. `get()` returns `100`.
+It returns `false` and stores nothing. The reference is `"X"` again, but the stamp is `7`, not the expected `5`. Without the stamp this ABA round trip would have looked like no change at all.
 :::
 
 ## Interview Q&A
@@ -163,3 +202,11 @@ Why is updating two AtomicInteger objects not atomic?
 ---
 Each object changes its own value in a separate step. The first update can be visible while the second is still old. When both numbers are one story, build one object and swap its reference in one step. The sample in this chapter is one counter.
 :::
+
+:::qa
+What is the ABA problem, and how does a stamp fix it?
+---
+A value changes from A to B and back to A, so a CAS expecting A succeeds without knowing anything happened. `AtomicStampedReference` pairs the value with a stamp that moves on every change, so A with an old stamp no longer matches. In `StampedCas` the value is `A` again but the stamp is `2`, so the stale CAS prints `false`.
+:::
+
+Say it in the interview: "CAS retries until the value I read is still there. `volatile` only publishes, it does not make `++` atomic. If a reference can come back to its old value, I add a stamp so ABA cannot fool the swap."

@@ -44,6 +44,12 @@ Jab tak upar `USER` na aa jaaye, har `RUN` root se chalti hai—isliye pehle `CO
 
 `nginx` ko foreground mein rakhna padta hai warna woh background mein chala jaata hai aur container exit ho jaata hai, jabki `java -jar` pehle se foreground mein chalta hai. Logs ko container ke andar file mein likhne ke bajay stdout par bhejein taaki `docker logs` unhe dikha sake. Dockerfile ko Git mein rakhein, image ko nahi—`docker save` ki tar file transfer ke liye hoti hai, source of truth ke liye nahi kyunki usme diff nahi dikhta.
 
+### ARG, ENV, aur build secrets
+
+`ARG` build-time value hoti hai, jaise `ARG VERSION=1` jise `--build-arg VERSION=2` se pass karte hain. Container chalne par woh maujood nahi hoti, lekin uski value image history mein dikh sakti hai, isliye `ARG` se diya password secret nahi, leak hai. `ENV` image mein rehti hai aur `docker inspect` aur history mein dikhti hai. Jo token sirf build ke time chahiye, uske liye BuildKit secret mount use karo, `RUN --mount=type=secret,id=maven_token ...`, jo secret ko sirf us ek `RUN` ko deta hai bina layer mein likhe. Runtime secrets `docker run -e` ya platform ke secret store mein rakho, `ARG` ya `ENV` mein kabhi nahi.
+
+PID 1 ka ek doosra kaam bhi hai: zombie child processes ko saaf karna. Java PID 1 bankar `SIGTERM` ko shutdown hooks se sambhal leta hai, lekin agar tumhara app aise child processes banata hai jo parent ke baad bhi bache rehte hain, to `docker run --init` chalao (ya `tini` ko entrypoint banao) taaki chhota init signal forward kare aur zombies saaf kare. `HEALTHCHECK` line, jaise `HEALTHCHECK CMD curl -f http://localhost:8080/health || exit 1`, Docker ko container ko `healthy` ya `unhealthy` mark karne deti hai; yeh sirf status batati hai, khud kuch restart nahi karti.
+
 | | Shell form | Exec form |
 | --- | --- | --- |
 | Kya hai | Command string, shell beech mein | JSON array, app seedha start |
@@ -73,6 +79,8 @@ Dot context hai. `-t` naam deta hai.
 ```bash build-api.sh
 docker build -t demo-api:1 .
 ```
+
+Neeche ka output sample hai.
 
 ```output
 Successfully tagged demo-api:1

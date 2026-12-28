@@ -44,6 +44,12 @@ The example assumes public dependencies and avoids tokens in the Dockerfile. Kee
 
 Running `docker history demo-api:1` on the final image should show `COPY app.jar` and `USER`, with no `mvn` step. The final size will still be non-zero because the JRE itself has weight, but the compiler is completely gone; stick with Debian-based Temurin until you have tested a smaller base. If `COPY` fails because the jar is missing, confirm the output path with `--target build` first, and never leave an entrypoint override on a production run.
 
+### JRE or distroless, and the size saving
+
+Sample numbers: if the build stage is `700MB` with the JDK, Maven, source, and cache, and the final stage is a `190MB` JRE plus the `18MB` jar, the shipped image is `208MB`. The saving is `700 - 208 = 492MB`, about 70 percent, and none of it comes from deleting files in a later layer; those layers simply never enter the final image.
+
+A distroless final image goes further: it holds the runtime and your jar, but no shell, no package manager, and no `useradd`. That removes tools an attacker could use, but you also lose `docker exec ... sh` debugging, so you rely on logs and `inspect`. With distroless you set a numeric `USER 10001` because there is no user database to create a name in. Pick the plain JRE image while learning, because the shell helps you debug; pick distroless when the team accepts log-only debugging. Alpine is small too, but it uses musl libc instead of glibc, so test your Java app on it before shipping.
+
 | | Single-stage JDK | Multi-stage final |
 | --- | --- | --- |
 | What it is | One `FROM`, and the compiler stays in the final image | A separate build stage, and the final image is only the runtime |
@@ -62,6 +68,9 @@ There are two `FROM` lines. Maven does not enter the final image. `skipTests` is
 FROM eclipse-temurin:21-jdk AS build
 WORKDIR /src
 COPY pom.xml pom.xml
+COPY mvnw mvnw
+COPY .mvn .mvn
+RUN ./mvnw -q dependency:go-offline
 COPY src src
 RUN ./mvnw -q -DskipTests package
 FROM eclipse-temurin:21-jre
@@ -78,6 +87,8 @@ Final history should not show `mvn`. The sizes are examples.
 ```bash history-final.sh
 docker history demo-api:1
 ```
+
+The output below is a sample.
 
 ```output
 IMAGE          CREATED BY                                      SIZE

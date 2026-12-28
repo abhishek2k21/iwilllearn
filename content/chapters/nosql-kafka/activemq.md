@@ -12,7 +12,11 @@ template: concept
 
 Agar ek hi queue par do workers lage hon, to `fee` message unmein se sirf ek ko milna chahiye, warna bill do baar ban sakta hai. Wahin `open` jaisa message har us consumer ko milna chahiye jo send se pehle subscribe kar chuka ho. Interviews mein queue aur topic ke beech ka farak aksar JMS ke naam se poocha jaata hai. Asli kaam mein `desk.billing` har message ek worker ko deta hai, jabki `desk.status` har connected subscriber ko `open` ki ek copy bhejta hai.
 
+Asli job mein: purane enterprise Java systems mein orders ke liye JMS queues aur status broadcasts ke liye topics, aksar Spring ke `JmsTemplate` ke through.
+
 ## Definition
+
+Do counters socho. Parcel counter par ek parcel sirf ek insaan ko jaata hai. Announcement counter par wahan khade sab log wahi announcement sunte hain, aur baad mein aane wala use miss kar deta hai. JMS queue parcel counter hai aur JMS topic announcement hai.
 
 ActiveMQ ek JMS message broker hai. Queue har message ko sirf ek consumer tak pahunchata hai (point-to-point), jabki topic har message ki copy un sabhi consumers ko deta hai jo pehle se subscribe kar chuke hain (publish-subscribe). Interviews mein ab bhi JMS bola jaata hai, halanki naya package naam Jakarta Messaging hai; is chapter ka client classic `javax.jms` calls dikhata hai.
 
@@ -56,6 +60,28 @@ Kaam ek consumer ko dena ho to queue chunein, aur har pehle se jude listener ko 
 
 Is page par broker start nahi hota.
 
+### ActiveMQ Classic aur ActiveMQ Artemis alag hain
+
+Do alag brokers ActiveMQ naam share karte hain. ActiveMQ Classic is chapter wala purana broker hai: port 61616 par OpenWire protocol, `javax.jms` client, aur default message store KahaDB. ActiveMQ Artemis naya, alag broker hai (asal mein HornetQ): uska apna tez journal, core protocol ke saath AMQP, MQTT aur OpenWire support, aur ek address model jahan address par anycast routing wali queues hoti hain (ek consumer, queue ki tarah) ya multicast routing hoti hai (har subscription ko copy, topic ki tarah). Naya development Artemis par hota hai, lekin Classic systems purani jobs mein ab bhi aam hain, aur interviewers aksar sirf "ActiveMQ" kehte hain jab matlab Classic JMS hota hai. Saaf batao ki aap kis ki baat kar rahe ho.
+
+### Persistence: delivery mode aur store dono
+
+Queue ka message late consumer ke liye rakhna broker restart ke baad tabhi kaam karta hai jab message persistent ho. JMS mein `DeliveryMode.PERSISTENT` (producers ka default) broker ko kehta hai ki send acknowledge karne se pehle message apne store mein likhe, Classic par KahaDB mein; `NON_PERSISTENT` messages memory mein rehte hain aur restart par gayab ho sakte hain, speed ke badle. Store ka hisaab kisi bhi disk ki tarah lagao: 2 KB ke 50,000 waiting messages kam se kam 100 MB payload hain, aur KahaDB journal aur index files iske upar overhead jodti hain. Store bhar jaaye to producers block ya fail hote hain, isliye sirf queue depth nahi, store usage bhi dekho.
+
+Durable subscriptions late-topic wali problem fix karti hain: client ID aur subscription name ke saath `createDurableSubscriber` broker ko us subscriber ko yaad rakhne aur uske offline rehte topic messages rokne ko kehta hai. Keemat yeh hai ki bhooli hui durable subscription hamesha messages jama karti rehti hai, isliye subscriber retire ho to jaan-boojh kar unsubscribe karo.
+
+### Ack modes aur redelivery
+
+`AUTO_ACKNOWLEDGE` `receive` ke return hote hi ack kar deta hai, jisse processing crash ho to kaam kho sakta hai. `CLIENT_ACKNOWLEDGE` processing ke baad ack karne deta hai, aur transacted session receives aur sends ko ek saath commit karta hai. Message baar-baar fail ho to broker use redelivery limit tak redeliver karta hai aur phir dead-letter queue mein bhej deta hai (Classic par default `ActiveMQ.DLQ`), taaki ek poison message queue ko hamesha na roke. Prefetch yahan bhi zaroori hai: broker consumers ko prefetch limit tak messages push karta hai, isliye ek slow consumer kai messages rok sakta hai jabki baaki khaali baithe hain.
+
+### Failure modes aur unke fix
+
+| Failure | Kya hota hai | Fix |
+| --- | --- | --- |
+| Non-persistent messages, broker restart | Waiting messages gayab ho jaate hain | Jo kaam survive karna chahiye, uske liye `PERSISTENT` delivery |
+| Topic subscriber offline, durable nahi | Beech mein bheje saare messages miss ho jaate hain | Stable client ID ke saath durable subscription |
+| Bhooli hui durable subscription | Messages jama hokar store bhar dete hain | Retire hue subscribers ko unsubscribe karo; store usage dekho |
+| Poison message | Bina rukhe redelivery queue ko rok deti hai | Redelivery limit aur dead-letter queue |
 ## Example
 
 Queue `desk.billing` par ek `fee` jaata hai. `receive` `fee` dikhayega ya doosri copy bhi banegi, yeh pehle guess karo.
@@ -158,16 +184,16 @@ Yeh course yahin khatam hota hai, aur DevOps path par agla course Git, Linux and
 
 ## Practice
 
-1. `desk.billing` par ek `fee` send ho aur ek consumer `receive` kare. Print kya hai, aur doosra consumer wahi body kyun nahi paata?
+1. Ek producer queue par `NON_PERSISTENT` delivery se 200 order messages bhejta hai, koi consumer nahi chal raha, aur broker restart ho jaata hai. Baad mein consumers ko kya milega, aur kaunsa ek change ise fix karega?
 
 :::answer
-Print `fee` hai. Queue is message ko ek consumer ko deta hai. Doosra consumer usi delivery ki copy nahi dekhta. Do consumers ko dono ko `fee` dena bill ko do baar chala sakta hai. Topic par copy tab banti hai jab destination topic ho aur subscriber pehle se juda ho.
+Unhe kuch bhi nahi mil sakta: non-persistent messages memory mein rehte hain aur restart par gayab ho sakte hain, chahe queue khud bachi rahe. `DeliveryMode.PERSISTENT` se bhejne par broker acknowledge karne se pehle unhe KahaDB mein likhta hai, isliye woh restart ke baad bhi bache rehte hain.
 :::
 
-2. Topic par `second` consumer send ke baad bane to `open` use kyun nahi milta?
+2. Ek reporting service status topic ko subscribe karti hai, ek ghante offline rehti hai, aur updates miss nahi kar sakti. Use kis subscription type ki zaroorat hai, aur isse kaunsa naya risk banta hai?
 
 :::answer
-Topic message un consumers ko jaata hai jo send se pehle subscribe kar chuke hon. Baad mein bana consumer us purane `open` ke liye line mein nahi hai. Durable subscription is chapter mein banti nahi hai. Dono lines `open` tab hain jab `first` aur `second` dono `createConsumer` send se pehle call ho chuka ho.
+Use stable client ID aur subscription name ke saath durable subscription chahiye, taaki broker uske offline rehte topic messages roke rakhe. Naya risk jama hona hai: service kabhi wapas na aaye aur koi use unsubscribe na kare, to ruke hue messages store bharte rehte hain.
 :::
 
 ## Interview Q&A
@@ -195,3 +221,5 @@ Do consumers topic par open kyun dono paate hain?
 ---
 Dono `createConsumer` send se pehle topic `desk.status` par lagte hain. Producer `open` bhejta hai. Topic har subscribed consumer ko copy deta hai, isliye dono `receive` `open` laute hain. Queue hota to ek hi consumer body leta. Jo consumer send ke baad subscribe kare, use yeh purana `open` nahi milta.
 :::
+
+**Interview mein aise bolo:** "JMS queue ek consumer ko deti hai; topic har current subscriber ko copy deti hai, aur durable subscriptions offline walon ko yaad rakhti hain." "ActiveMQ Classic KahaDB use karta hai; Artemis anycast aur multicast addresses wala naya broker hai." 

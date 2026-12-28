@@ -10,9 +10,13 @@ template: concept
 
 ## Why it matters
 
-Two machines can split billing work so they never process the same event twice, while analytics still needs to read those exact same events independently. Inside a single consumer group, each partition belongs to one member at a time, preventing duplicate writes. A second group maintains its own offset and can read the topic from the beginning. Interviewers frequently ask about consumer group IDs and rebalancing, and in production you will see separate group names like `billing` and `analytics` reading from the same topic.
+Two machines can split billing work so they normally do not process the same event twice, while analytics still needs to read those exact same events independently. Inside a single consumer group, each partition belongs to one member at a time, which prevents duplicate writes in steady state, though a crash before commit can still redeliver. A second group maintains its own offset and can read the topic from the beginning. Interviewers frequently ask about consumer group IDs and rebalancing, and in production you will see separate group names like `billing` and `analytics` reading from the same topic.
+
+Where you'll see this in a real job: `billing` and `analytics` groups on the same orders topic, each scaled by adding members up to the partition count.
 
 ## Definition
+
+Think of one team sharing one pile of files: each file goes to exactly one team member, so nobody does the same file twice. A second team gets its own copy of the pile and works at its own speed. A consumer group is that team, and partitions are the files.
 
 A consumer group is a shared name used by a set of consumers to coordinate reading a topic. Within a group, partitions are divided among members so that each partition is read by only one member at a time, whereas a separate group reads the same topic using its own independent offset. When a member leaves or joins, a rebalance reassigns those partitions among the active members.
 
@@ -46,6 +50,24 @@ Which one should you pick? Workers sharing one job belong in the same group, whi
 
 Keep your group ID stable rather than renaming `billing` to `billing-2` every day, which resets offsets to the start and can replay old payments. Create a new group intentionally only for a distinct job like `analytics`, and never run more consumers than partitions—a third member on a two-partition topic sits idle while still triggering rebalances. Monitor lag on a dashboard: growing lag points to a slow or dead member, whereas a lag of `0` paired with late business data points to the producer or clock rather than the consumer. Remember that `CURRENT-OFFSET` in `describe` is a log cursor, not a business total—offset `2` means two messages were committed, not a balance of `2`, so always read the event payload when counting money. The cursor advances only on commit, and until that commit completes, a message can be redelivered, which we cover next.
 
+### Eager versus cooperative rebalance
+
+A rebalance is not free. With an eager assignor (such as `RangeAssignor`), every member gives up all its partitions first, processing pauses across the group, and then partitions are handed out again; this stop-the-world pause is why frequent rebalances hurt. With the cooperative assignor (`CooperativeStickyAssignor`), only the partitions that must move are revoked, in a second round, so members keep processing the partitions they retain. Cooperative rebalancing needs all members on a client that supports it, and mixing assignors in one group can fail the rebalance. Static membership (`group.instance.id`) also helps: a member that restarts quickly keeps its partitions instead of triggering a rebalance, as long as it returns within `session.timeout.ms`.
+
+Two timers cause surprise rebalances. If heartbeats stop for longer than `session.timeout.ms`, the broker declares the member dead. If one `poll` batch takes longer than `max.poll.interval.ms` to process, the member is removed even though the process is alive, its partitions move, and the same records can be processed twice. Keep batch processing well under that interval, or lower `max.poll.records`.
+
+### Lag is a rate problem, not just a number
+
+Lag is end offset minus committed offset. The committed offset is the next offset to read, so a committed offset of 850 with an end offset of 1,000 means lag 150 and the next record read is 850. Whether lag matters depends on rates: if lag is 9,000, consumers process 1,000 per second, and producers add 700 per second, the group gains only 300 per second and needs about 30 seconds to catch up. If producers add 1,200 per second instead, lag grows forever no matter how healthy each consumer looks. Alert on lag growth and time-to-catch-up, not on one lag value.
+
+### Failure modes and fixes
+
+| Failure | What happens | Mitigation |
+| --- | --- | --- |
+| Slow batch exceeds `max.poll.interval.ms` | Member is evicted, partitions move, records repeat | Smaller `max.poll.records`, faster processing, or a larger interval with care |
+| Deploy restarts all members at once | Repeated eager rebalances pause the whole group | Rolling deploys, cooperative assignor, static membership |
+| More members than partitions | Extra members idle but still join rebalances | Cap members at the partition count; raise partitions if you need more parallelism |
+| Group ID renamed by accident | New group starts from `auto.offset.reset`, replaying or skipping history | Treat group IDs as production config; review changes like schema changes |
 ## Example
 
 Guess first: does analytics use billing's offset?
@@ -100,16 +122,16 @@ The next chapter is Three kinds of delivery, where a commit first can lose a mes
 
 ## Practice
 
-1. Why are both partitions on `member-a` in the describe output?
+1. A group has lag 12,000. Consumers process 900 messages per second in total and producers add 600 per second. How long until the group catches up, assuming rates stay constant?
 
 :::answer
-The second member is not in the group. A rebalance gave partition 0 and 1 to the remaining member. Lag 0 means that member is at the end. Analytics does not appear in this group's table.
+The group gains 900 - 600 = 300 messages per second. Catching up 12,000 messages takes 12,000 / 300 = 40 seconds. If producers rose above 900 per second, lag would grow instead of shrinking.
 :::
 
-2. Why are billing and analytics not one group?
+2. A topic has 12 partitions and you run 15 consumers in one group. How many consumers can receive partitions, and what do the rest do?
 
 :::answer
-One group splits one job. Analytics needs the same events from the start, not from billing's offset. A different group id keeps a different offset. Inside one group, analytics would take billing's slice instead of reading beside it.
+At most 12 consumers receive partitions, because one partition goes to one member at a time. The other 3 stay idle in the group and still take part in rebalances. To use them, raise the partition count or run fewer members.
 :::
 
 ## Interview Q&A
@@ -137,3 +159,5 @@ What is the difference between subscribe and assign?
 ---
 subscribe joins the group and a rebalance hands out partitions. assign is you choosing the partition yourself, and the group rebalance does not run. The console consumer takes the subscribe path. group.id belongs with that subscribe.
 :::
+
+**Say it in the interview:** "Inside one group each partition has one owner; a second group is a second job with its own offsets." "Cooperative rebalancing revokes only moving partitions, while eager rebalancing pauses everyone." 

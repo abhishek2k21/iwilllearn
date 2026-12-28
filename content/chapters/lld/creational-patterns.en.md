@@ -56,6 +56,47 @@ Both the factory mapping and the builder defaults live in one place. Callers nev
 
 Pick a factory when the name changes the class. Pick a builder when one class has optional parts. Use both together only when the meal type comes from a name and that type also has many optional parts.
 
+### Singleton, and when the pattern is the problem
+
+A singleton allows only one object of a class and hands that same object to every caller. That fits a truly single resource, and it misleads everywhere else, because the shared object is global state in a class costume. Watch the counter below: the second `get` does not make a new counter, so a change through one reference is visible through the other. In tests, one test's leftover count becomes the next test's starting count, and the order of tests starts to matter.
+
+```java OneCounter.java run
+class Counter {
+    private static final Counter ONE = new Counter();
+    int count;
+
+    private Counter() {
+    }
+
+    static Counter get() {
+        return ONE;
+    }
+}
+
+public class OneCounter {
+    public static void main(String[] args) {
+        // Both references hold the same object, so both see count 2.
+        Counter first = Counter.get();
+        Counter second = Counter.get();
+        first.count++;
+        second.count++;
+        System.out.println(first.count);
+    }
+}
+```
+
+**Expected output**
+
+```output
+2
+```
+
+When not to use these patterns:
+
+- One meal type and one caller: `new VegPlate()` in the caller is shorter and clearer than a factory that only ever returns that class. The factory earns its place when the type is chosen by a name at runtime or the creation rule is shared.
+- Two required fields and no optional ones: a constructor says it all. A builder for that class is boilerplate that can also forget to validate, so `build()` should refuse a missing required part instead of returning a half-made object.
+- A singleton for a service you want to fake in tests: pass the object through a constructor instead, like the desk in the ISP and DIP chapter. One shared instance created by `main` gives the same single object without hiding it from tests.
+
 ## Example
 
 The caller asks for `veg`, `egg`, and `soup`. What are the three lines? Guess them before the output.
@@ -192,10 +233,10 @@ The next chapter is Adapter and decorator, where a new call is added without edi
 
 ## Practice
 
-1. What object does `MealMaker.make("soup")` return, and who writes `refused soup`?
+1. What does `MealMaker.make("egg").plate()` print, and what does `make("fish")` return?
 
 :::answer
-The factory returns `null`. `"soup"` is neither `"egg"` nor `"veg"`. `MealDesk`'s `main` checks `missing == null` and prints `refused soup`. The factory does not return those words. A second caller that calls `plate()` on `null` will crash. That call is not in this file.
+`egg thali`, because the factory matches `"egg"` and builds an `EggPlate`. `make("fish")` returns `null`, because no branch matches, so a caller must check before calling `plate()` or it crashes. That unchecked `null` is the factory's weak spot in this sample.
 :::
 
 2. Why are there two `BurgerMaker` objects? What happens if one maker sets mint and then you `build` a version with no sauce on that same maker?
@@ -229,3 +270,5 @@ Why does build not return a copy?
 ---
 `BurgerMaker` holds one `BurgerStack`, and the setters write that object. `build` returns the same reference. If you change sauce after `build`, the burger you already hold changes too. The sample does not do that. It builds two separate `new BurgerMaker()` calls, so `sesame bean mint` and `sesame bean none` are two objects. A copy would mean `build` fills a new stack. This file does not make that copy.
 :::
+
+**Say it in the interview:** A factory chooses the class from a name and a builder fills optional parts, but both are overkill when one plain `new` says it all.

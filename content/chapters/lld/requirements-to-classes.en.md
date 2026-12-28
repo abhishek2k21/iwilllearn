@@ -52,6 +52,30 @@ You only split two verbs into separate classes when their reasons to change diff
 
 Pick a class when there is a field. Pick a method when there is work. Skip a word that is only manner. Do not build a box for `quickly`.
 
+### A noun can still be only a field
+
+Not every noun earns a class. Ask three questions. Does it have its own identity, like an order id that two orders never share? Does it live and change on its own, like a payment that moves from pending to done? Does it carry rules, like a price that needs tax and discount checks? A yes points to a class. Plain `40` for a price answers no to all three today, so it stays a field on `PlateItem`. If tax rules arrive later, that is the day price may become a class. Building it today, for a rule nobody asked for, is over-engineering.
+
+The sketch below matches the code in this chapter. Read the numbers on the line as how many objects can sit on that end.
+
+```text
++----------------+ 1        1 +----------------+
+|   FoodTicket   |------------|   PlateItem    |
+|----------------|            |----------------|
+| id             |            | name           |
+| plate          |            | price          |
+|----------------|            |----------------|
+| line()         |            |                |
++----------------+            +----------------+
+```
+
+Failure modes to watch for:
+
+- One `OrderManager` class holds the customer, the payment, the kitchen, and the receipt. Every change opens the same file and can break an unrelated job. Split it by the data each job owns.
+- Classes that hold only fields and getters, with all the work in one service class, are the opposite trap. The rule for cancelling an order then lives far from the order data it checks. Keep a rule near the data it guards.
+- A vague noun like `account` or `system` hides two meanings. Ask which data it holds before naming a class after it. If nobody can list its fields, it is not a class yet.
+- Modelling next year's features now, like loyalty points nobody requested, adds fields every test must fill. Write the requirement you have. YAGNI keeps the first design small enough to change.
+
 ## Example
 
 Which of the four words falls into class, method, or skip? Guess the four lines before the output.
@@ -160,10 +184,10 @@ The next chapter is Parking lot, where one spot holds one plate or stays empty.
 
 ## Practice
 
-1. What does `kind("fast")` return, and why is there no class for that word?
+1. What does `new FoodTicket(9, new PlateItem("poha", 35)).line()` print, and which word in the requirement owned the price?
 
 :::answer
-`skip`. `fast` is on neither list. Like `quickly`, it only says the manner. It has no id, name, or price. A class appears when the word owns data. A method appears when the word is work such as `place`, `add`, or `cancel`. `fast` is neither.
+`order 9 poha 35`. The id is 9, the dish name is poha, and the price 35 is a field on `PlateItem`, because the dish owns its name and price together. The price alone still has no identity or rule, so it does not become its own class.
 :::
 
 2. What does `new FoodTicket(7, new PlateItem("dosa", 50)).line()` print?
@@ -197,3 +221,5 @@ Why does the first file not build an object?
 ---
 `NounPick` only gives a label: class, method, or skip. `new` on a wrong label builds the wrong box. `quickly` is a skip, so it has no `new`. `DeskOrder` does `new` once the nouns are settled: the plate has a name and a price, and the ticket has an id. The print `order 12 idli 40` is the proof of those fields.
 :::
+
+**Say it in the interview:** A noun with identity, its own life, or rules becomes a class; a plain value like a price stays a field until rules arrive.

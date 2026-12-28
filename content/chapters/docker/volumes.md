@@ -22,7 +22,7 @@ Ek chhota example dekhein: `docker run -v pgdata:/var/lib/postgresql/data postgr
 
 ### Writable layer data kyun nahi bachaati
 
-Agar aap Postgres container ke andar bina volume lagaye koi table banate hain, to woh sirf container ki writable layer mein rehti hai. `docker rm` ke baad woh table gayab ho jaati hai aur agla container khali data directory ke saath start hota hai. Backup lene ya container delete karne se pehle hamesha confirm karein ki data volume par hai: `docker inspect` ke `Mounts` array mein type, source, destination, aur naam dikhta hai, aur khali list ka matlab hai ki koi volume attach nahi hai. Database container par kabhi `--rm` mat lagaiye, kyunki `--rm` exit hote hi writable layer ko hata deta hai.
+Agar aap bina kisi volume ke container ke andar table banate hain, to woh sirf writable layer mein rehti hai aur `docker rm` use le jaata hai. Postgres tricky case hai, jo neeche samjhaya hai: uski image `VOLUME` declare karti hai, isliye Docker chup-chaap anonymous volume use kar leta hai. Backup lene ya container delete karne se pehle hamesha confirm karein ki data volume par hai: `docker inspect` ke `Mounts` array mein type, source, destination, aur naam dikhta hai, aur khali list ka matlab hai ki koi volume attach nahi hai. Database container par kabhi `--rm` mat lagaiye, kyunki `--rm` exit hote hi writable layer ko hata deta hai.
 
 Image mein `COPY` ki hui file volume nahi hoti—woh image layer ka hissa hoti hai, isliye har naye container mein wahi original file wapas aati hai aur runtime changes sirf us container ki layer mein rehte hain. Mount lagane par image ka woh path chhup jaata hai, siwaye tab jab volume bilkul khali ho aur image usme initial files copy kare. Postgres mein log aksar yahan surprise hote hain: pehli start par yeh khali volume ko data files se bhar deta hai, aur baad ki starts par purani volume files padhta hai, image ki fresh copy nahi.
 
@@ -43,6 +43,12 @@ Bind mount host ke ek folder ko seedha container ke path se jod deta hai: `docke
 Bind mount host ki permissions use karta hai (agar container root file banaye to host par bhi root owner ho sakta hai). Config files ke liye `:ro` (read-only) theek hai, par database directory par `:ro` kabhi mat lagayein. `tmpfs` sirf memory mein rehta hai aur restart par gayab ho jaata hai, isliye database ke liye galat hai.
 
 Compose file mein service ke andar `volumes` list hoti hai aur file ke neeche `volumes: pgdata` declare hota hai. `docker compose down` sirf containers rok kar hatata hai aur volume ko bachaye rakhta hai, jabki `docker compose down -v` volumes ko bhi delete kar deta hai. Isliye pehle bina `-v` ke `down` chalayein, aur `-v` sirf tab pass karein jab aapko sach mein clean reset chahiye. Compose file ko Git mein rakhein, data files ko nahi—named volume waise bhi Git ke bahar rehta hai.
+
+### tmpfs memory hai, storage nahi
+
+`--tmpfs /tmp` memory par bana folder mount karta hai. Yeh tez hai aur disk par nishan nahi chhodta, isliye scratch files aur thodi der ke secrets ke liye sahi hai. Trade-off saaf hai: data container ki memory limit mein gina jaata hai, aur container rukte hi woh gayab ho jaata hai. Database ya uploads kabhi tmpfs par mat rakho. Jo data bachaana hai uske liye named volume choose karo, jo files host par edit karni hain unke liye bind mount, aur tmpfs sirf us data ke liye jo khone par koi dukh na ho.
+
+Ek common shortcut ki correction: official Postgres image apni data directory ke liye `VOLUME` declare karti hai, isliye bina `-v` ke bhi Docker chup-chaap ek anonymous volume bana deta hai. Tumhari tables `docker rm` ke baad us bhoole hue hash-naam wale volume mein bachi reh sakti hain, lekin agle container ko naya anonymous volume milta hai aur woh khaali dikhta hai. Yeh data zor se khone se bhi bura hai, kyunki purana data disk bharta rehta hai aur app ko kuch dikhta nahi. Volume ko hamesha naam do taaki agla container jaan-boojh kar wahi volume mount kare.
 
 | | Named volume | Bind mount |
 | --- | --- | --- |
@@ -76,6 +82,8 @@ Naam ke aage project prefix lag sakta hai. Yeh company disk ka path nahi hai.
 ```bash volume-ls.sh
 docker volume ls
 ```
+
+Neeche ka output sample hai.
 
 ```output
 DRIVER    VOLUME NAME

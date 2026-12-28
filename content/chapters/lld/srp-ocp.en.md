@@ -46,6 +46,57 @@ Of course, any child class must also behave safely when a caller holds the paren
 
 When a new rule or a new lane arrives, choose a new class, because the old file stays closed and one reason stays in one place.
 
+### Before and after, same output
+
+The violation and the fix print the same lines. That is the point: SRP is about which file you open next month, not about today's output. Before, one class checks the amount and formats the receipt, so a receipt redesign can break the amount rule in the same edit. After, each job has its own class.
+
+```java SrpBeforeAfter.java run
+class BillGod {
+    String make(int amount) {
+        if (amount <= 0) {
+            return "reject";
+        }
+        return "ok order-9 " + amount;
+    }
+}
+
+class AmountGate {
+    String check(int amount) {
+        return amount <= 0 ? "reject" : "ok";
+    }
+}
+
+class ReceiptLine {
+    String line(int amount) {
+        return "order-9 " + amount;
+    }
+}
+
+public class SrpBeforeAfter {
+    public static void main(String[] args) {
+        // Same output. Only the split class keeps one job per file.
+        System.out.println(new BillGod().make(0));
+        AmountGate gate = new AmountGate();
+        System.out.println(gate.check(0));
+        System.out.println(gate.check(50) + " " + new ReceiptLine().line(50));
+    }
+}
+```
+
+**Expected output**
+
+```output
+reject
+reject
+ok order-9 50
+```
+
+Failure modes and honest limits:
+
+- Splitting until every method is its own class is also a cost. A reader now jumps between five files to follow one payment. Split where reasons to change differ, not by counting lines.
+- OCP does not mean never editing old code. A bug fix edits the old class. OCP is about new behaviour arriving as a new class instead of a new branch.
+- A `switch` over a set that truly never grows, like the seven days of a week, is often clearer than seven classes. Add the lane classes when lanes actually keep arriving. Building the extension point before the second case exists is YAGNI territory.
+
 ## Example
 
 What will amount `0` hear from the gate, and which full line will amount `100` build with the receipt? Guess both lines before the output.
@@ -153,10 +204,10 @@ The next chapter is LSP, where a caller who holds the parent type should not be 
 
 ## Practice
 
-1. What does `AmountGate.check(-5)` return, and why does `ReceiptLine` not run in this question?
+1. What does `AmountGate.check(1)` return, and what line do the two split classes make together for order-7 at amount 1?
 
 :::answer
-The return is `reject`. `-5 <= 0` is true, so the `ok` branch never runs. The receipt is a separate class and is not used on this call. The format code is not part of the validation's rejection. The zero rule stays in the gate.
+`ok`, because 1 is greater than 0, so the reject branch does not run. Together they make `ok order-7 1`: the gate gives `ok`, the receipt gives `order-7 1`, and the caller joins them with a space. Neither class does the other's job.
 :::
 
 2. If you write `if (lane is card)` inside `run`, what gets edited for a new upi lane?
@@ -190,3 +241,5 @@ Why is a switch arm a worse design than a new class?
 ---
 Every new lane opens the old method. The `case` joins that same file, so the card test runs again with that edit. A new class writes only its own `quote`. `run` and `CardLane` stay as they were. `upi 100` comes from the new class, not from a new arm of the switch.
 :::
+
+**Say it in the interview:** One class should change for one reason, and a new lane should arrive as a new class, not as a new branch in old code.

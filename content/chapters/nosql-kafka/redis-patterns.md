@@ -14,6 +14,8 @@ Card ki fee database mein rehti hai, aur har request par wahi row padhne se data
 
 ## Definition
 
+Ek analogy se shuru karte hain: dukaan ke counter par rate-list lagi hai taaki har graahak ko godown na jaana pade, ek hi chaabi se taala khulta hai taaki do log ek saath andar na ghusein, aur gate par guard gin kar log andar bhejta hai. Cache rate-list hai, lock chaabi hai, aur rate limit gate ka guard hai.
+
 *Cache-aside* mein aap pehle cache check karte hain, miss hone par database se padhte hain, aur phir cache ko bhar dete hain. *Lock* ek aisi key hai jo sirf tab set hoti hai jab woh pehle se maujood na ho. *Rate limit* yeh tay karta hai ki ek time window mein kitni calls allow hain.
 
 Chhote example se samjhein: `GET card:1` `nil` deta hai, database `Meera` aur `40` laata hai, `SET card:1 Meera|40 EX 30` us copy ko save karta hai, aur doosri `GET` wahi cached copy lauta deti hai.
@@ -50,6 +52,22 @@ Kaun sa chunein? Reads ke liye cache-aside, ek writer ke liye lock, aur burst ro
 
 Teenon patterns alag key prefixes ke saath ek hi Redis par chal sakte hain: `card:1` cache ke liye, `lock:card:1` lock ke liye, aur `rate:user:7` counter ke liye. Jab poori value ek saath padhni ho to `Meera|40` string theek hai, jabki profile ke ek-ek field badalne ke liye hash chunein (jaisa pichhle chapter mein tha). Lock ki value `1` ke bajay ek unique token rakhein taaki aap sirf apna lock delete karein, aur rate-limit key har user ke hisaab se alag rakhein taaki ek bura client sabka login band na kar de. Production mein lock release karte waqt token check aur `DEL` ko ek Lua script mein run karte hain taaki beech mein lock expire hone par kisi aur ka lock na delete ho.
 
+::::diagram
+title: Cache-aside ka flow
+caption: Pehli GET card:1 nil laati hai, isliye app database se Meera aur 40 padh kar SET EX 30 se copy bharta hai. Doosri GET wahi copy laati hai aur database ko nahi chhooti.
+lane: app | GET card:1 | nil, miss
+lane: app | database row Meera 40 | SET card:1 EX 30
+lane: app | GET card:1 | Meera|40, hit
+:::
+
+### Failure modes aur bachaav
+
+Cache stampede: ek mashhoor key expire hui aur usi second 1,000 requests miss dekh kar database par toot padi. Bachaav teen hain: expiry mein thoda random jitter jodo taaki saari keys ek saath na marein, ek request ko lock dekar baakiyon ko purani copy ya thoda wait do, ya expiry se pehle hi copy taaza kar do. Ulta failure hai cache penetration: jo cheez database mein hai hi nahi, uski har request database tak jaati hai; bachaav hai "nahi hai" wala jawab bhi chhote TTL ke saath cache karna. Aur avalanche mein bahut saari keys ek saath expire hoti hain — jitter wahi ilaaj hai.
+
+Rate limit ka hisab bhi dekho: fixed window mein had 100 per minute ho to koi 0:59 par 100 aur 1:00 par aur 100 bhej sakta hai — 2 second mein 200, yani had ka do guna. Yeh chalega ya nahi, yeh product ka faisla hai; sakht had chahiye to sliding window socho. Ek aur chhupa failure: `INCR` ke baad app gir gaya aur `EXPIRE` kabhi laga hi nahi, to rate key hamesha zinda rahegi aur user hamesha band rahega. Bachaav hai dono ko ek Lua script mein atomic chalana.
+
+Lock par imaandaari zaroori hai. Ek Redis par `SET NX PX` aam kaam ke liye theek hai, par Redlock jaise multi-node lock par lambi behes hai: ghadi ka farak, process ka lamba pause (jaise GC pause), aur network partition lock ko jhootha bana sakte hain — lock expire ho gaya, doosra andar aa gaya, aur pehla jaag kar bhi likh raha hai. Bachaav hai fencing token: har lock ke saath badhta hua number do, aur database purane number wali write ko mana kar de. Paise jaise kaam mein lock ko akela sach mat maano; database ki constraint ya transaction bhi rakho.
+
 ## Example
 
 Pehle socho: pehli GET nil hai ya value.
@@ -82,7 +100,17 @@ Pehli GET nil hai, miss. SET copy bharta hai. Doosri GET Meera|40 hai, hit. Pehl
 
 Java client wahi do calls karta hai.
 
+```xml
+<dependency>
+  <groupId>redis.clients</groupId>
+  <artifactId>jedis</artifactId>
+  <version>5.1.0</version>
+</dependency>
+```
+
 ```java
+import redis.clients.jedis.Jedis;
+
 try (Jedis jedis = new Jedis("localhost", 6379)) {
     jedis.setex("card:1", 30, "Meera|40");
     String value = jedis.get("card:1");
@@ -117,16 +145,16 @@ Agla chapter Topic ek log hai, jahan message padhne par nahi mit-ta aur offset 0
 
 ## Practice
 
-1. Do `SET lock:card:1 token NX PX 5000` chalenge. Doosra jawab kya hai?
+1. Ek product page ki cache key expire hote hi database par 500 requests ek saath aa gayin. Is failure ka naam kya hai aur do bachaav batao.
 
 :::answer
-nil. Pehli command key banati hai aur OK deti hai. Doosri NX fail hoti hai, kyunki key maujood hai. nil ka matlab busy hai. PX 5000 ke baad key khud mit-ti hai.
+Cache stampede. Bachaav: expiry mein random jitter jodo taaki keys alag-alag samay par marein, aur ek request ko lock dekar database se bharne do jabki baaki purani copy ya chhota wait lein. Expiry se pehle copy taaza karna teesra bachaav hai.
 :::
 
-2. Rate key par har INCR ke saath EXPIRE kyun nahi lagate?
+2. Rate limit 60 per minute hai, fixed window mein. Koi user 2 second mein sabse zyada kitni requests bhej sakta hai, aur kaise?
 
 :::answer
-Har INCR window ko phir se 60 second kar deta hai. Ginti badhti rehti hai aur key kabhi marti nahi. EXPIRE sirf pehli call par lagao, jab key nayi bani ho. Tab window sach mein khatam hoti hai.
+120. Window ke aakhri second mein 60, phir nayi window ke pehle second mein aur 60. Fixed window kinare par do guna burst deta hai. Sakht had chahiye to sliding window lo.
 :::
 
 ## Interview Q&A
@@ -154,3 +182,5 @@ Jedis aur redis-cli ka rishta kya hai?
 ---
 Dono ek hi server se baat karte hain. setex("card:1", 30, "Meera|40") wahi hai jo SET card:1 Meera|40 EX 30 hai. get wahi GET hai. CLI se seekho, phir wahi command client mein likho.
 :::
+
+**Interview mein bolo:** "Cache-aside mein pehle GET, miss par database, phir SET with expiry; stampede se bachne ke liye jitter aur ek bharne wala lock rakhta hoon, aur distributed lock ko akela sach nahi maanta — fencing token aur database constraint bhi rakhta hoon, kyunki pause aur ghadi ka farak lock ko jhootha bana sakta hai."

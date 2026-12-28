@@ -16,13 +16,13 @@ Agar pod `Pending` mein ho aur aap seedha `kubectl exec` chala do, to command fa
 
 **`kubectl` debugging** ek step-by-step tareeka hai jisse pata chalta hai ki pod traffic serve kyun nahi kar raha. Sabse pehle `current-context` aur namespace check karo, phir `get pods` ka status dekho, phir `describe` ke events padho, aur phir `logs` (ya CrashLoop hone par `logs --previous`) dekho. `exec` sirf tab chalao jab pod `Running` ho, `port-forward` ko ek local tunnel ki tarah use karo, aur API `Forbidden` bole to `auth can-i` chalao.
 
-Ek chhota example dekho: `kubectl describe pod demo-web` ke events mein pehli warning aksar asli wajah hoti hai (`demo-web` yahan sirf ek sample pod hai, kisi company ka incident nahi).
+Ek chhota example dekho: `kubectl describe pod demo-web` ke events mein pehli warning aksar asli wajah hoti hai.
 
 ## How it works
 
 ### Context, phir status word
 
-`kubectl config current-context` ek line mein aapka active cluster dikhata hai—galat cluster par hone par aapko lag sakta hai ki pod delete ho gaya hai, jabki woh kahin aur chal raha hota hai. `kubectl config set-context --current --namespace=default` chalane se default namespace set ho jaata hai taaki har command mein `-n` na likhna pade (`get ns` se namespaces ki list dikhti hai, aur sample mein `default` use kiya hai).
+`kubectl config current-context` ek line mein aapka active cluster dikhata hai—galat cluster par hone par aapko lag sakta hai ki pod delete ho gaya hai, jabki woh kahin aur chal raha hota hai. `kubectl config set-context --current --namespace=default` chalane se default namespace set ho jaata hai taaki har command mein `-n` na likhna pade (`get ns` se namespaces ki list dikhti hai, aur yahan `default` use kiya hai).
 
 `kubectl get pods` jo status word dikhata hai, usse agla command decide hota hai: `Pending` ka matlab hai scheduling ya resource ki kami, `ContainerCreating` ka matlab image pull ya start chal raha hai, `ImagePullBackOff` ka matlab image nahi mili, aur `CrashLoopBackOff` ka matlab process start hoke baar-baar mar raha hai. Agar `Running` ke saath `READY 0/1` dikhe to readiness probe fail ho rahi hai, aur `1/1` ke baad bhi client fail ho to Service ya Ingress check karo—har case mein `exec` mat chalao.
 
@@ -38,9 +38,25 @@ Ek chhota example dekho: `kubectl describe pod demo-web` ke events mein pehli wa
 
 `kubectl port-forward svc/demo-web 8080:80` aapke laptop ke port `8080` ko Service ke port `80` se jodta hai. Yeh Ingress nahi balki ek temporary local tunnel hai—band karte hi yeh local URL kaam karna band kar deta hai, aur production traffic is raste se nahi aata. Yeh tab kaam aata hai jab cluster DNS laptop par na ho aur aap `/ready` test karna chaaho.
 
-Jab API `Forbidden` kahe, to sabse pehle `kubectl auth can-i get pods` chala kar `yes` ya `no` dekho (`no` ka matlab hai ki aapke role mein woh permission nahi hai, halanki pehle `current-context` bhi verify kar lena chahiye). Hamare sample mein `pod-reader` Role sirf `pods` aur `pods/log` par `get` aur `list` allow karta hai, `delete` nahi.
+Jab API `Forbidden` kahe, to sabse pehle `kubectl auth can-i get pods` chala kar `yes` ya `no` dekho (`no` ka matlab hai ki aapke role mein woh permission nahi hai, halanki pehle `current-context` bhi verify kar lena chahiye). Yahan `pod-reader` Role sirf `pods` aur `pods/log` par `get` aur `list` allow karta hai, `delete` nahi.
 
-Debugging ke dauran kabhi `kubectl get secret -o yaml` mat chalao, kyunki `describe` jahan data chhupa deta hai wahin `get -o yaml` base64 value dikha deta hai—na to logs mein token dhundho aur na hi use chat mein bhejo (`kubectl` is sample mein live nahi chal raha, isliye neeche ke outputs sirf examples hain).
+Debugging ke dauran kabhi `kubectl get secret -o yaml` mat chalao, kyunki `describe` jahan data chhupa deta hai wahin `get -o yaml` base64 value dikha deta hai—na to logs mein token dhundho aur na hi use chat mein bhejo.
+
+### RBAC: Role, ClusterRole, aur ServiceAccount
+
+Permission teen hisson mein banti hai. **Role** ek namespace ke andar verbs deta hai, jaise `pods` pe `get` aur `list`. **ClusterRole** poore cluster mein kaam karta hai, aur nodes jaise cluster-level cheezon ke liye wahi chahiye. **RoleBinding** kisi user, group, ya ServiceAccount ko woh Role deta hai; bina binding ke Role akela kuch nahi karta. Pod apni pehchan ke liye **ServiceAccount** use karta hai, isliye pod ko API call karni ho to use utna hi access do jitna kaam hai. Yahi least privilege hai: roz ke kaam ke liye `cluster-admin` mat do, kyunki woh har namespace mein sab kuch kar sakta hai, Secret padhna bhi.
+
+Kisi aur ki permission check karni ho to `kubectl auth can-i get pods --as=system:serviceaccount:default:demo-web` chalao. Yeh bina us pehchan se login kiye jawab deta hai. Aur yaad rakho: secrets pe `list` milna matlab saare Secret padh sakna, isliye woh verb sabse soch kar do.
+
+### Status dekh kar pehla command
+
+- `Pending`: `describe` ke events. `insufficient cpu` matlab request fit nahi hui; `FailedScheduling` ke saath taint ka naam bhi aa sakta hai.
+- `ImagePullBackOff`: `describe` ke events mein registry ka error. Tag, naam, ya image pull secret check karo.
+- `CrashLoopBackOff`: `logs --previous`, aur `describe` mein `Last State` dekho. Wahan `OOMKilled` aur exit code `137` mile to memory limit ki dikkat hai, app ke code ki nahi.
+- `Running` lekin `READY 0/1`: readiness probe fail ho raha hai. Events mein probe ka message padho.
+- `Running 1/1` lekin client fail: Service endpoints, selector, aur Ingress backend dekho. Pod ke logs yahan jawab nahi denge.
+
+Do command aur kaam ke hain. `kubectl top pods` asal CPU aur memory use dikhata hai, jab metrics-server ho; request se zyada use dikhe to HPA aur limit dono sochne padte hain. `kubectl get events --sort-by=.lastTimestamp` namespace ke events time ke order mein deta hai, jo kai pods ek saath girne par kaam aata hai. Image mein shell hi na ho to `kubectl debug` ek ephemeral debug container jod sakta hai, bina pod ko restart kiye; yeh aakhri raasta hai, pehla nahi.
 
 | | logs | logs --previous |
 | --- | --- | --- |
@@ -54,7 +70,7 @@ CrashLoop pe pehle `--previous` padho, kyunki current container ki line crash se
 
 ## Example
 
-Order context se shuru hota hai, phir events. Role sirf pods padhne deti hai. Sample namespace `default` hai. kubectl yahan nahi chal raha. Ise kisi company ke cluster pe mat chalana.
+Order context se shuru hota hai, phir status, phir events. Neeche ka Role sirf pods padhne deta hai, namespace `default` mein. Neeche ke dono outputs sample hain, kisi live cluster ke nahi.
 
 ```yaml pod-reader.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -73,6 +89,24 @@ rules:
       - list
 ```
 
+Role akela kuch nahi karta; yeh RoleBinding use `demo-web` ServiceAccount ko deti hai. Ab woh pehchan pods padh sakti hai, delete nahi kar sakti.
+
+```yaml pod-reader-binding.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pod-reader-binding
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: demo-web
+    namespace: default
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io
+```
+
 Pending pod ka pehla event kya kahega, yeh pehle guess karo.
 
 ```output
@@ -80,7 +114,7 @@ Events:
   Warning  FailedScheduling  0/1 nodes are available: insufficient cpu
 ```
 
-`insufficient cpu` request fit nahi hui. Image pull is event mein nahi hai. Node ka naam sample nahi, kyunki schedule hua hi nahi. `worker-1` yahan mat assume karo.
+`insufficient cpu` ka matlab hai ki request kisi node pe fit nahi hui. Image pull is event mein hai hi nahi, kyunki schedule hi nahi hua.
 
 Crash ke baad previous log alag hota hai.
 
@@ -89,7 +123,7 @@ current:
 previous: process exited on startup
 ```
 
-`current` khali hai. `previous` reason dikhata hai. `auth can-i get pods` is sample role pe `yes` hai. `delete` pe `no` hoga, kyunki verb list mein nahi hai. Dono lines example hain.
+`current` khaali hai aur `previous` wajah dikhata hai. Is Role ke saath `auth can-i get pods` ka jawab `yes` hoga aur `delete` ka `no`, kyunki woh verb list mein nahi hai.
 
 Khud try karo. Running `1/1` aur client fail ho to logs se pehle kya dekho ge?
 
@@ -105,28 +139,29 @@ Pod Ready hai to process jawab de raha hai. Aage Service endpoints, selector, au
 - `port-forward` ko Ingress samajhna. Tunnel band hote hi URL mar jaata hai.
 - `get secret -o yaml` debug ke dauran chap dena. Base64 value mil jaati hai. Use chat mein mat daalo.
 
+- Roz ke kaam ke liye `cluster-admin` le lena. Woh har namespace mein Secret bhi padh sakta hai; utna hi access rakho jitna kaam hai.
 ## Summary
 
 - **Order.** Context aur namespace pehle. Phir `get` ka status word. Phir `describe` ke events.
 - **Events.** Pehli warning aksar reason hoti hai. `get` sirf Pending kehta hai, event cpu ya image kehta hai.
 - **Logs.** Current stdout aaj ki line hai. `--previous` pichhli dead instance hai. RESTARTS `0` pe previous nahi milta.
 - **Tunnel.** `port-forward` laptop ko Service se jodta hai. Yeh production path nahi hai.
-- **RBAC.** Forbidden pe `auth can-i` chalao. Sample role `get` aur `list` deti hai, `delete` nahi. Secret yaml mat chapo.
+- **RBAC.** Forbidden pe `auth can-i` chalao. Role ek namespace mein, ClusterRole poore cluster mein kaam karta hai. Secret YAML mat chhaapo.
 
 Agle course CI/CD mein pipeline yahi kubectl checks release pe chalati hai.
 
 ## Practice
 
-1. RESTARTS `4` hai aur current log khali hai. Agli command kaun si hai, aur `--previous` kab fail hota hai?
+1. Pod `CrashLoopBackOff` mein hai, `RESTARTS` 6 hai, aur current logs khaali hain. `describe` ke `Last State` mein `OOMKilled` aur exit code `137` hai. Wajah kya hai, aur pehla fix kya hoga?
 
 :::answer
-`kubectl logs POD --previous` pichhli instance ka stdout dikhata hai. Current container abhi start hua hai, isliye uski file khali ho sakti hai. Crash ki line purani instance mein hoti hai. `--previous` tab fail hota hai jab RESTARTS `0` ho, kyunki koi purani instance hai hi nahi. Pehle RESTARTS dekho.
+Yeh memory limit ki dikkat hai: process ne limit cross ki, kernel ne use maar diya, aur exit code `137` aaya. Current logs khaali hain kyunki naya container abhi start hua hai; purani wajah `logs --previous` mein milegi. Fix se pehle asal memory use naapo: leak hai to woh theek karo, warna memory request aur limit dono badhao.
 :::
 
-2. API Forbidden de. Context theek ho to `can-i` `no` ka matlab kya hai?
+2. Ek pod ko sirf apne namespace ke pods padhne hain. Role lagega ya ClusterRole, aur saath mein kya chahiye?
 
 :::answer
-`kubectl auth can-i get pods` role check karta hai. `no` ka matlab is user ke paas woh verb nahi hai. Sample Role `pod-reader` `get` aur `list` deti hai, `pods` aur `pods/log` pe. `delete` usme nahi hai, isliye delete `no` hoga. Galat context bhi ajeeb error de sakta hai, isliye context pehle confirm karo. Secret get is debug ka step nahi hai.
+Role lagega, kyunki kaam ek namespace ke andar hai. Saath mein RoleBinding chahiye jo woh Role pod ke ServiceAccount ko de; bina binding ke Role akela kuch nahi karta. ClusterRole poore cluster mein access deta hai, jo yahan zaroorat se zyada hai. Yahi least privilege hai.
 :::
 
 ## Interview Q&A
@@ -134,23 +169,23 @@ Agle course CI/CD mein pipeline yahi kubectl checks release pe chalati hai.
 :::qa
 Debug ka order kya hai?
 ---
-Pehle `current-context` aur namespace dekho. Phir `get pods` ka status word. Phir `describe` events, pehli warning ke saath. Phir `logs`, aur CrashLoop pe `logs --previous`. `exec` tab jab container Running ho. `port-forward` local check ke liye hai. Forbidden pe `auth can-i` chalao. Pending pod pe exec mat chalao. kubectl is sample mein live nahi chal raha.
+Pehle `current-context` aur namespace, phir `get pods` ka status word, phir `describe` ke events mein pehli warning. Uske baad `logs`, aur CrashLoop pe `logs --previous`. `exec` sirf Running container pe chalao, aur `Forbidden` pe `auth can-i` dekho.
 :::
 
 :::qa
 `logs` aur `logs --previous` mein kya farq hai?
 ---
-`logs` chal rahe container ka stdout hai. CrashLoop mein woh file khali ya chhoti ho sakti hai, kyunki naya container abhi utha hai. `--previous` pichhli dead instance ka stdout hai, jahan crash ki line hoti hai. RESTARTS `0` ho to previous nahi milta. Deployment ke latest pod ke liye `logs deploy/demo-web` chal sakta hai. Secret wali line ko copy mat karo.
+`logs` chal rahe container ka stdout hai. CrashLoop mein woh khaali ya chhota hota hai kyunki naya container abhi aaya hai, jabki `--previous` pichhle mare hue instance ka stdout hai, jahan crash ki line hoti hai. `RESTARTS` 0 ho to previous hota hi nahi.
 :::
 
 :::qa
-FailedScheduling aur ImagePullBackOff alag kaise pakden?
+Role aur ClusterRole mein kya farq hai?
 ---
-`describe` events reason dete hain. FailedScheduling aur `insufficient cpu` ka matlab request node pe fit nahi hui. Image pull abhi shuru hi nahi hua. ImagePullBackOff ka matlab registry ya tag ne image nahi di. ContainerCreating beech ka start hai. Running `0/1` probe hai, schedule nahi. Status word se agla command choose karo, har baar exec nahi.
+Role ek namespace ke andar verbs deta hai, aur ClusterRole poore cluster mein kaam karta hai. Dono ko kisi user ya ServiceAccount se jodne ke liye binding chahiye. Roz ke kaam mein sabse chhota access do; `cluster-admin` har namespace mein Secret bhi padh sakta hai.
 :::
 
 :::qa
-`port-forward` aur RBAC debug mein kya karte hain?
+`Pending` aur `CrashLoopBackOff` ko alag kaise pehchanoge?
 ---
-`kubectl port-forward svc/demo-web 8080:80` laptop ke port ko Service se jodta hai. Yeh Ingress nahi hai. Tunnel band hote hi URL mar jaata hai. Cluster DNS laptop pe na ho to `/ready` dekhne ka yeh lab path hai. `auth can-i` `yes` ya `no` deta hai. Forbidden ka matlab aksar missing verb hai. Sample role pods padh sakti hai, delete nahi. Secret ki yaml is order mein nahi aati.
+`Pending` mein pod schedule hi nahi hua, isliye `describe` events mein `insufficient cpu` jaisi wajah milegi aur logs honge hi nahi. `CrashLoopBackOff` mein process start hoke marta hai, isliye wajah `logs --previous` aur `Last State` mein milegi. Status word hi batata hai ki pehla command kaun sa ho.
 :::

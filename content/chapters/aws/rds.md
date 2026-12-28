@@ -50,9 +50,19 @@ RDS choose karo jab aap SQL likhna chahte ho aur host ka patch roz ka kaam nahi 
 
 Is template mein identifier, engine, class, storage, username, `PubliclyAccessible`, aur `ManageMasterUserPassword` shamil hain, jabki password, account ID, aur endpoint bahar rakhe gaye hain. Apne test ke hisaab se identifier aur class badlo, `PubliclyAccessible` ko `false` hi rakho, aur practice ke baad instance ko stop ya delete karna mat bhoolna.
 
+### Multi-AZ read replica nahi hai
+
+Yeh dono har interview mein mix hote hain, isliye inhe saaf alag rakho. **Multi-AZ** doosre Availability Zone mein synchronous standby rakhta hai. Writes dono par commit hote hain, standby **readable nahi** hota, aur agar primary ya uska AZ fail ho jaaye to RDS khud standby par failover kar deta hai, aam taur par ek-do minute mein, wahi endpoint rakhte hue. Aap doosri instance ke paise dete ho, isliye instance cost lagbhag double assume karo: jo class $0.017 per hour assume ki woh single-AZ mein lagbhag $12.41 per month hai aur Multi-AZ ke saath lagbhag $24.82 (current pricing check karna). Yeh paisa availability khareedta hai, speed nahi.
+
+**Read replica** iska ulta tool hai. Replication asynchronous hai, isliye replica primary se peeche reh sakta hai — apni hi write ko replica se padho to purana data dikh sakta hai. Badle mein replica readable hota hai, isliye reporting queries aur read-heavy traffic primary se hat jaata hai, aur disaster ke waqt replica ko standalone database promote kiya ja sakta hai, uske lag ko sweekar karke. Multi-AZ tab chuno jab sawaal ho "yeh AZ mar jaaye to kya"; read replica tab jab sawaal ho "reads primary ko kuchal rahe hain". Production aksar dono chalata hai.
+
+Backups tasveer poori karte hain. Automated backups retention window ke andar point-in-time restore dete hain, lekin restore ek **nayi** instance naye endpoint ke saath banata hai, isliye aapki app config badalni padegi — yeh usi database par undo button nahi hai. Zaroorat padne se pehle ek restore test karo; bina test kiya backup ummeed hai, plan nahi.
+
+**Asli job mein:** aap database ko private subnets mein rakhoge, sirf app tier ke security group ko port 5432 tak pahunchne doge, aur design review mein failover aur replica lag ka farak samjhaoge.
+
 ## Example
 
-Neeche ki create request password field nahi rakhti. Identifier placeholder hai. Account id gayab hai.
+Neeche ki create request `demo-orders-db` naam ki chhoti PostgreSQL instance banati hai. `PubliclyAccessible` `false` hai, aur password field hai hi nahi: `ManageMasterUserPassword` RDS ko master password Secrets Manager mein rakhne deta hai.
 
 ```json create-db.json
 {
@@ -66,77 +76,77 @@ Neeche ki create request password field nahi rakhti. Identifier placeholder hai.
 }
 ```
 
-Pehle andaaza lagao ki password output mein dikhega ya nahi.
+Use CLI se banao. Asli account mein aap apne VPC se DB subnet group aur security group bhi doge; woh IDs aapke account ki hain, isliye yahan invent nahi ki gayi.
 
-```output
-shape accepted
-identifier demo-orders-db
-password field absent
-no account id
+```sh
+aws rds create-db-instance --cli-input-json file://create-db.json \
+  --query 'DBInstance.{Id:DBInstanceIdentifier,Status:DBInstanceStatus,Public:PubliclyAccessible}'
 ```
 
-Output shape dikhata hai. Identifier placeholder hai. Password field absent hai. Account id nahi hai. Yeh site ne database create nahi kiya.
+Pehle result ka andaaza lagao, phir sample output padho. Neeche ka output create response ke shape ka sample hai.
 
-Khud try karo. `PubliclyAccessible` false kyun rehta hai?
+```output
+{"Id": "demo-orders-db", "Status": "creating", "Public": false}
+```
+
+`Status: creating` ka matlab hai instance abhi provision ho raha hai; endpoint tab aata hai jab woh `available` ho jaaye. `Public: false` pakka karta hai ki public IP nahi hai — sirf aapka VPC us tak pahunch sakta hai, aur security group decide karta hai ki kaun sa tier connect karega.
+
+Khud try karo: reports checkout writes ko slow kar rahi hain. Multi-AZ, read replica, ya dono — aur kyun?
 
 :::answer
-False database ko internet pe direct nahi kholta. App network ke andar se judti hai. True sirf isliye mat karna ki laptop se connect easy lage. Is sample mein security group id nahi hai, kyunki woh id account ke andar banti hai. Password phir bhi JSON mein nahi likhte.
+Read replica. Reports reads hain, isliye unhe readable replica par bhejo aur writes primary par rakho. Multi-AZ madad nahi karega: uska standby readable nahi hota. Yeh sweekar karo ki report data primary se thoda peeche ho sakta hai, jo reports aam taur par jhel leti hain.
 :::
 
 ## Common mistakes
 
-- `MasterUserPassword` JSON mein likh dena. Woh git history mein chala jaata hai.
-- `PubliclyAccessible` true kar dena taaki laptop se seedha connect ho.
-- `demo-orders-db` ko production database samajhna. Yeh placeholder naam hai.
-- Endpoint ya account id invent kar dena. Dono create ke baad bante hain, yahan nahi.
-- Practice instance ko delete karte waqt snapshot bhool jaana. Data chala jaata hai.
+- `PubliclyAccessible: true` kar dena taaki laptop seedha connect ho jaaye. Uski jagah bastion, VPN, ya Session Manager tunnel use karo.
+- `MasterUserPassword` ko JSON ya Git mein likh dena. RDS ko use Secrets Manager mein manage karne do, ya interactively daalo.
+- Multi-AZ standby se padhne ki ummeed rakhna. Woh synchronous hai aur readable nahi; readable copies read replicas hain.
+- Apni hi write ko read replica se padh kar lag ko bug kehna. Replication asynchronous hai; read-after-write ko primary par bhejo.
+- Bina final snapshot ke instance delete kar dena, ya restore kabhi test na karna. Dono sabse bure waqt par pata chalte hain.
+- Practice instance chalta chhod dena. Woh EC2 ki tarah per hour bill banata hai, aur Multi-AZ instance cost lagbhag double kar deta hai.
 
 ## Summary
 
-- **Managed.** Aap SQL likhte ho. AWS host patch karta hai. Yeh EC2 jaisa roz ka SSH nahi hai.
-- **Engine.** Sample postgres hai. Class `db.t3.micro` aur storage `20` lesson choices hain.
-- **Password.** Field absent hai. `ManageMasterUserPassword` true use Secrets Manager mein rakhta hai.
-- **Private.** `PubliclyAccessible` false hai. Security group id account ke andar banti hai.
-- **Name.** `demo-orders-db` placeholder hai. Endpoint is file mein nahi hai.
+- **Managed.** Aap engine chunte ho aur SQL likhte ho; AWS host provision karta hai, patch karta hai, aur automated backups chalata hai.
+- **Private.** `PubliclyAccessible: false`, private subnets, aur tight security group database ko internet se door rakhte hain.
+- **Password.** Files mein password nahi: RDS use Secrets Manager mein manage karta hai.
+- **Multi-AZ.** Synchronous standby, readable nahi, automatic failover — lagbhag double instance cost par availability khareedta hai.
+- **Read replicas.** Asynchronous aur readable, lag ke saath — yeh read scale khareedte hain, failover nahi.
 
-Agle chapter IAM mein aap principal, action, aur least privilege padhoge.
+Agle chapter IAM mein aap decide karoge ki kaun si AWS action kaun, aur kis par, chala sakta hai.
 
 ## Practice
 
-1. Password JSON mein kyun nahi hai?
+1. Checkout writes ko AZ failure jhelna hai, aur ek dashboard order totals padhta hai jo kuch seconds purane ho sakte hain. Kaun se features on karoge, aur har ek kya bachata hai?
 
 :::answer
-`ManageMasterUserPassword` true password ko Secrets Manager mein rakhta hai. JSON mein likhoge to git history use pakad leti hai. `demo_admin` sirf username hai. Agar feature account mein na dikhe to password console mein daalna, repo mein nahi. Logs mein password print mat karna.
+Checkout ke liye Multi-AZ: primary ka AZ fail ho to synchronous standby khud sambhal leta hai, wahi endpoint rakhte hue. Dashboard ke liye read replica: reads primary se hat jaate hain, aur totals ke liye kuch seconds ka replica lag chalega. Ek doosre ki jagah nahi leta.
 :::
 
-2. `AllocatedStorage` 20 measured size kyun nahi hai?
+2. Assume karo aapki instance class $0.04 per hour hai. Single-AZ mein monthly instance cost kya hai, aur Multi-AZ ke saath? 730 hours use karo.
 
 :::answer
-Yeh lesson choice hai, kisi database ka measured size nahi. Production size apne data se aani chahiye. Class `db.t3.micro` bhi test ke liye chhota class hai. Running RDS bill banata hai, isliye practice ke baad band ya delete karna. Yeh page instance create nahi karti.
+Single-AZ: 0.04 × 730 = $29.20 per month. Multi-AZ doosri instance chalata hai, isliye lagbhag double: storage aur backups se pehle lagbhag $58.40 per month. Yeh doubling automatic failover ki keemat hai, extra read capacity ki nahi.
 :::
 
 ## Interview Q&A
 
 :::qa
-RDS aur EC2 pe khud ka database alag kyun hain?
+Multi-AZ aur read replica mein farak?
 ---
-RDS pe aap engine chunte ho, jaise postgres, aur SQL likhte ho. Host ka patch AWS karta hai. EC2 pe aap operating system aur engine dono sambhalte ho. Sample mein PubliclyAccessible false hai aur password JSON mein nahi hai. ManageMasterUserPassword true secret ko Secrets Manager mein rakhta hai. Account id aur endpoint is file mein nahi hain.
+Multi-AZ doosre AZ mein synchronous standby rakhta hai jo readable nahi hota aur failure par khud sambhal leta hai — yeh availability khareedta hai. Read replica asynchronously replicate karta hai, readable hota hai, aur peeche reh sakta hai — yeh read scale khareedta hai. Dono alag problems solve karte hain aur production aksar dono chalata hai.
 :::
 
 :::qa
-demo_admin password kyun nahi hai?
+RDS database ko internet se door kaise rakhte ho?
 ---
-Yeh MasterUsername hai, placeholder username. Password field sample mein hai hi nahi. ManageMasterUserPassword true AWS ko password Secrets Manager mein rakhne ko kehta hai. JSON mein password likhna git leak hai. Connection string bhi public repo mein mat commit karna. Logs mein password print mat karna.
+PubliclyAccessible false, private subnets, aur security group jo database port sirf app tier ke group se accept kare. Insaan ki access ke liye bastion ya tunnel use karte hain, public database port kabhi nahi.
 :::
 
 :::qa
-PubliclyAccessible false ka matlab kya hai?
+Automated backup restore karne par kya hota hai?
 ---
-Database internet pe direct open nahi hota. App ko network ke andar se jodna chahiye. Laptop se easy connect ke liye true mat karna. Is sample mein security group id nahi hai, kyunki woh id account ke andar banti hai. Port field bhi nahi hai. Public flag aur password pehle seekho.
+RDS ek nayi instance naye endpoint ke saath banata hai, retention window ke andar aapke chune point in time par restored. App config ko naye endpoint ki taraf point karna padta hai, isliye incident se pehle restore test karte hain.
 :::
 
-:::qa
-demo-orders-db ko delete karte waqt kya dhyan rakho?
----
-Yeh placeholder naam hai, production database nahi. Delete pe data chala jaata hai agar final snapshot na lo. Practice instance ko clearly demo naam do, taaki real aur practice mix na hon. Backup retention sample mein likhi nahi, taaki number docs se padho. Yeh page koi database create nahi karti, isliye example output endpoint nahi dikhata.
-:::

@@ -2,253 +2,184 @@
 title: "Incident response"
 slug: incident-response
 section: observability
-code: none
-description: "Incident detect, mitigate, resolve, communicate hai. Impact number tab likho jab measure ho."
-tags: [incident, severity, mitigate, comms]
+template: concept
+code: java
+description: "Severity levels, incident command roles, pehle mitigate karne ki discipline, aur communication cadence."
+tags: [incident, severity, command, mitigate]
 ---
 
-## Introduction
+## Why it matters
 
-Incident woh waqt hota hai jab users ko service mein dikkat aati hai aur engineering team use theek karne mein lagti hai. Ismein char main kaam hote hain: detect, mitigate, resolve, aur communicate. Mitigate ka matlab hai user ko turant raahat dena, jabki poora root cause baad mein dhoonda jata hai. Yahan Ola ka koi live outage nahi hai, aur is page par Jaeger ya collector start nahi hota.
+Jab checkout down ho toh ek chat mein paanch samajhdar logon ka paanch theories debug karna ek insaan ke coordinate karne se slow hota hai. Incident response woh discipline hai jo chaos ko roles, timeline aur pehle user recovery mein badalti hai. Asli job mein: aapka pehla SEV2, jahan jaldi declare karna aur root cause se pehle mitigate karna hi woh hai jo senior engineers asal mein judge karte hain.
 
-Sample template mein incident ka naam `demo-checkout-slow` hai, status `template` hai, aur `impact` field yaad dilata hai ki sirf wahi likho jo aapne sach mein measure kiya ho. Yahan koi customer count, rupee loss, ya downtime minutes nahi diye gaye hain, aur `sev2` sirf runbook se match karne wala ek lesson label hai.
+## Definition
 
-## 1. Four jobs
+**Incident** users ke liye ek unplanned disruption hai jise coordinated response chahiye. **Incident response** wahi coordination hai: declare karo, severity aur roles tay karo, mitigate karo, communicate karo, resolve karo, aur seekho. Example: checkout par error ratio 8% ho jata hai, aap SEV2 declare karte ho, deploy rollback karte ho, aur users recover ho jate hain isse pehle ki koi exact bug jaane.
 
-### 1.1 Detect and mitigate
+## How it works
 
-Detection alert, user report, ya dashboard par anomaly se hoti hai, jabki mitigation rollback, feature flag toggle, ya traffic shift ho sakti hai. Hamara sample runbook se rollback leta hai taaki root cause dhoondte waqt users ko intezar na karna pade. Yaad rakho ki on-call ek role hai, kisi ka private phone number nahi.
+### Jaldi declare karo, severity impact se set karo
 
-Resolve ka matlab hai ki mitigation stable ho chuki hai aur system normal par wapas aa gaya hai. Mitigate aur resolve alag steps hain: mitigate turant lagaya gaya bandage hai, aur resolve is baat ki confirmation hai ki bandage kaam kar raha hai. Iske baad postmortem seekhne ke liye likha jata hai, blame ke liye nahi.
+Declare karna sasta hai; der se declare karna mehnga hai. Severity user impact aur scope se set hoti hai, isse nahi ki bug kitna interesting hai, aur facts aane par use badhaya ya ghataaya ja sakta hai. Burn-rate page ek natural trigger hai: 99.9% SLO ke liye ek ghante tak 14.4× burn 30 din budget ka 2% kharch karta hai, jo incident ki jagah hai, jabki slow 3× burn impact badhne tak ticket hai. Jab do severities ke beech unsure ho toh zyada wali chuno; baad mein downgrade karne ki koi keemat nahi, lekin responders miss karne ki keemat minutes hai.
 
-### 1.2 Communicate
+### Command roles
 
-Incident ke teen common roles hain: `incident-lead`, `comms`, aur `operator`. Lead priority set karta hai, comms bina andaze lagaye status update likhta hai, aur operator runbook chalata hai. Sample mein sirf yeh roles diye gaye hain, kisi insaan ka naam nahi.
+**Incident commander (IC)** coordination ka owner hota hai: severity, priorities, kaun kya karega, kab escalate karna hai, kab resolved declare karna hai. IC haathon se debug nahi karta; yahi alagav point hai. **Operations** responders technical kaam karte hain: mitigation, diagnosis, fixes. **Communications** users, support aur leadership ko fixed cadence par updates deta hai, taaki responders ko "koi update?" se roka na jaye. **Scribe** timeline rakhta hai: detection, declaration, har action aur har decision ke timestamps. Chhote incidents mein roles merge ho jate hain, lekin IC role phir bhi zor se named hona chahiye, aur lambe incidents mein IC ka handover summary ke saath explicit hota hai, chup-chaap gayab hona nahi.
 
-Har status update mein saaf likho ki aapko kya pata hai aur kya abhi check ho raha hai. Bina measure kiye "10,000 users affected" mat likhna—template ka `impact` field yahi yaad dilata hai.
+### Pehle mitigate, root cause dusra
 
-## 2. Severity
+Goal ka order fixed hai: user harm roko, phir samjho. Rollback, traffic shift, feature-flag off, load shedding aur failover woh mitigations hain jinhe root cause nahi chahiye. Users ke budget jalte rehte hue debug karna samajhdar teams ki aam failure hai. Har action incident channel mein pehle ya hote hue announce hota hai, uske expected effect ke saath, taaki do log ulte fixes na lagayein. Resolution matlab user-facing metric recover hua aur tay window tak healthy raha, yeh nahi ki kisi ko lagta hai fix kaam kar gaya.
 
-### 2.1 Label
+### Communication cadence
 
-`sev2` shuruat ka severity label hai, aur incident ke dauran agar user impact badle to aap ise update kar sakte ho—bas badlav ko openly note karo, chupke se nahi. Kyunki sample status `template` hai, isliye yeh koi active incident nahi hai, aur spans ya notes mein secrets, phone numbers, ya customer data kabhi mat daalna.
+Updates clock par jate hain, achhi khabar hone par nahi. SEV1 har 30 minute mein internally aur status page par update kar sakta hai, SEV2 har ghante; exact cadence team policy hai, lekin chuppi kabhi policy nahi hai. Har update impact batata hai, kya kiya ja raha hai, aur agla update kab aayega. Jo pata hai woh kaho, jo nahi pata woh bhi, aur fix ka woh time promise mat karo jo tumhare control mein nahi hai. Resolution ke baad timeline aur decisions postmortem mein jate hain, isiliye scribe role matter karta hai.
 
-Apna severity level Ola ke trip count jaisi kisi aur company ke data se mat banao; use hamesha apne measured user impact par base karo.
+### Trade-offs
 
-### 2.2 Timeline
+| Row | SEV1 | SEV2 | SEV3 | SEV4 |
+| --- | --- | --- | --- | --- |
+| User impact | Core flow zyada users ke liye down | Major flow degraded ya partial outage | Minor flow ya chhota user group | Sirf cosmetic ya internal |
+| Response | IC aur responders ko abhi page karo | Primary ko page karo, IC named | Working-hours response | Ticket queue |
+| Comms | Status page, baar-baar updates | Internal updates, support ko pata ho | Team channel note | Ticket comment |
+| Example | Checkout errors 40% par | Checkout errors 8% par | Ek report export fail ho raha hai | Admin page par galat label |
+| Aam galti | Dhyaan se bachne ke liye der se declare karna | Chhota lagne par koi IC nahi | Use incident hi na samajhna | Chhoti baat par logon ko page karna |
 
-Timeline mein exact time ke saath verified facts likho—jaise alert kab aaya ya rollback kab shuru hua—kisi andaze ko fact mat banao. Kyunki yahan koi real incident nahi hua, sample mein timeline nahi di gayi hai.
+Severity naape hue user impact se chuno; jab do levels ke beech atke ho toh zyada wala declare karo aur evidence se downgrade karo.
 
-Hamesha clock ka timezone (jaise UTC) zaroor likho taaki alag-alag jagah ke log timestamps se confuse na hon.
+### Failure modes aur mitigations
 
-## 3. During
+**Koi declare nahi karta.** Har koi samajhta hai koi aur handle kar raha hai jabki impact badh raha hai. Mitigation: koi bhi declare kar sakta hai, declare karne ki tareef hoti hai, aur burn-rate pages khud incident channel kholte hain.
 
-### 3.1 One channel
+**IC haathon se debug karta hai.** Coordination ruk jata hai kyunki coordinator terminal mein hai. Mitigation: IC technical kaam delegate karta hai aur timeline, priorities aur comms chalata rehta hai.
 
-Poori coordination ek dedicated incident channel mein rakho, kyunki private DMs mein liye gaye faisle kho jaate hain. Sample mein channel ka naam nahi diya gaya hai kyunki woh aapka apna workspace hota hai.
+**Root-cause ka khargosh-bil.** Ek ghante ki diagnosis jabki rollback minutes mein mitigate kar deta. Mitigation: runbook mein mitigation options pehle list hote hain, aur IC "harm kya rokega?" pehle poochta hai, "kyun toota?" baad mein.
 
-Incident notes mein command output chhota rakho aur kabhi bhi poora customer dump ya PII incident log mein paste mat karo.
+**Chup comms.** Support aur users ko kuch sunai nahi deta aur woh responders ko bhar dete hain. Mitigation: named comms role, fixed update cadence, har message mein agle update ka time.
 
-### 3.2 Mitigation ideas
+**Jaldi all-clear.** Metric ek baar girta hai aur incident band ho jata hai, phir errors wapas aa jate hain. Mitigation: resolution ke liye metric tay window tak healthy chahiye, saath mein watch period.
 
-Agar pehle se feature flag maujood ho, to use band karna sabse kam risk wali mitigation hoti hai; warna rollback kiya jata hai ya dusra region hone par traffic shift karte hain. Is sample mein koi dusra region nahi hai, isliye rollback likha gaya hai.
+**Ulte fixes.** Do responders ek hi system ko ulti dishaon mein badalte hain. Mitigation: actions channel mein announce karo, IC wide-blast-radius changes approve karta hai.
 
-Mitigation apply karte hi turant `resolve` mat likho; pehle kuch minute dashboards aur logs watch karo taaki confirm ho jaye ki sab stable hai.
+## Example
 
-## 4. Read the template
+Pehle outputs guess karo. Pehla program impact se severity classify karta hai; dusra incident clock padhta hai.
 
-### 4.1 Fields
-
-JSON template mein `name`, `severity`, `status: "template"`, `impact` instruction, aur teen `roles` diye gaye hain. Example output confirm karta hai ki yeh active incident nahi hai aur koi impact ya rupee loss measure nahi hua.
-
-`demo-checkout-slow` ko ek placeholder samjho, Ola ki slow trip ya asli incident nahi—jab aapka asli incident ho tab apna naam daalein.
-
-### 4.2 After
-
-Incident close hone ke baad blameless postmortem likha jata hai, aur isliye template mein `impact` field tab tak khali chhoda jata hai jab tak aap numbers verify na kar lein.
-
-Incident ke baad on-call engineer ko rest dena bhi zaroori hai; agli hi subah unpar naya project mat daal dena.
-
-## 5. Commands aur config
-
-Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.
-
-### 5.1 File
-
-Yeh incident template asli shape hai. Koi trace count, outage cost, ya private phone number yahan nahi hai. Yeh site Jaeger ya collector start nahi karti.
-
-```json incident.json
-{
-  "name": "demo-checkout-slow",
-  "severity": "sev2",
-  "status": "template",
-  "impact": "write what you measured, do not invent a number",
-  "roles": ["incident-lead", "comms", "operator"]
+```java SeverityDemo.java run
+// Severity from error ratio and share of users affected.
+public class SeverityDemo {
+    public static void main(String[] args) {
+        double errorPercent = 8.0;
+        double usersAffectedPercent = 60;
+        String severity;
+        if (errorPercent >= 25 && usersAffectedPercent >= 50) {
+            severity = "SEV1";
+        } else if (errorPercent >= 5) {
+            severity = "SEV2";
+        } else if (errorPercent >= 1) {
+            severity = "SEV3";
+        } else {
+            severity = "SEV4";
+        }
+        System.out.printf("errors=%.1f%% users=%.0f%%%n",
+            errorPercent, usersAffectedPercent);
+        System.out.println("severity=" + severity);
+        System.out.println("action=declare, name IC, mitigate first");
+    }
 }
 ```
 
-Example output, CI mein nahi chalta:
+**Expected output** (hand-traced; build is program ko chalata hai)
 
 ```output
-status template
-severity sev2 lesson label
-impact not measured
-not an active incident
+errors=8.0% users=60%
+severity=SEV2
+action=declare, name IC, mitigate first
 ```
 
-### 5.2 Aap agla kya type karte ho
+```java IncidentClockDemo.java run
+// Detection, declaration, mitigation, resolution in minutes.
+public class IncidentClockDemo {
+    public static void main(String[] args) {
+        int detectedAt = 12;    // minutes after impact began
+        int declaredAt = 15;
+        int mitigatedAt = 38;
+        int resolvedAt = 55;
+        System.out.println("time to detect=" + detectedAt + " min");
+        System.out.println("detect to declare="
+            + (declaredAt - detectedAt) + " min");
+        System.out.println("declare to mitigate="
+            + (mitigatedAt - declaredAt) + " min");
+        System.out.println("total impact=" + resolvedAt + " min");
+    }
+}
+```
 
-Jab tool install ho, command khud chalao aur compare karo. Example mein naam demo ho to apna resource naam laga dena. Secret ko file mein copy mat karna.
+**Expected output** (hand-traced; build is program ko chalata hai)
 
-## Speak it
+```output
+time to detect=12 min
+detect to declare=3 min
+declare to mitigate=23 min
+total impact=55 min
+```
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Dry run: 8% errors 25% SEV1 line se neeche hai lekin 5% SEV2 line se upar hai, isliye 60% users affected hone par bhi yeh SEV2 hai; level impact tay karta hai, mehnat nahi. Clock par detection mein 12 minute lage, declaration mein 3 aur, aur mitigation declaration ke 23 minute baad aaya, kul 55 minute impact ke saath. Sudhaar ke targets khud likh jate hain: tez detection, aur ek runbook jo declare-to-mitigate ko chhota kare.
 
-:::speak
-voice: en-US
-line: Mitigate first. Find the root cause after the user is safe. | Pehle mitigate. Root cause tab jab user safe ho.
-line: Write an impact number only after you measure it. | Impact ka number tab likho jab measure kar lo.
-line: sev2 here is a label, not a customer count. | sev2 yahan label hai, customer count nahi.
-line: This template is not an active incident. | Yeh template active incident nahi hai.
-line: Keep one incident channel, not a private DM. | Ek incident channel rakho, private DM nahi.
-line: This is not a live Ola outage. | Yeh Ola ka live outage nahi hai.
-:::
+## Common mistakes
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+- Pakka hone ka intezaar karke declare karna, jabki user impact aur budget burn badh raha hai.
+- Severity bug kitna mushkil dikhta hai isse set karna, naape hue user impact se nahi.
+- Incident commander ka haathon se debug karna jabki coordination aur comms ruke hain.
+- Rollback ya traffic shift jaise mitigation se pehle root cause ke peeche bhaagna.
+- Koi fixed comms cadence nahi, isliye stakeholders updates ke liye responders ko rokte hain.
+- Healthy window ki jagah ek achhe data point par resolved declare karna.
 
 ## Summary
 
-- **1. Four jobs.** Detect alert, user report, ya dashboard se hota hai. Mitigate rollback, feature flag, ya traffic shift ho sakta hai. Sample rollback runbook se aata hai. Root cause dhoondte hue user ko wait mat karao. On-call role hai, kisi insaan ka private number nahi. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.
-- **2. Severity.** sev2 shuruat ka label hai. Incident ke dauran use badal sakte ho agar impact badle. Badlav likho, chupke se mat badlo. Sample status template hai, active incident nahi. Secret, phone number, ya customer body span mein mat daalna.
-- **3. During.** Ek incident channel rakho. Private DM se faisla kho jaata hai. Sample channel name nahi deta. Aapka workspace hai. Aage badhne se pehle placeholder aur asli value ka farak yaad rakho.
-- **4. Read the template.** JSON name, severity, status template, impact instruction, aur teen roles. Example output kehta hai not an active incident, impact not measured. Koi rupee nahi.
-- **5. Edge.** Flag sabse kam nuksan ho sakta hai.
+- **Jaldi declare karo.** Koi bhi declare kar sakta hai; severities ke beech atke ho toh zyada wali chuno aur evidence se downgrade karo.
+- **Severity impact hai.** Is policy mein aath percent checkout errors SEV2 hai; zyada users ke liye chaalis percent SEV1 hai.
+- **Roles karne ko coordinate karne se alag rakhte hain.** IC coordinate karta hai, operations mitigate karta hai, comms clock par update karta hai, scribe timeline rakhta hai.
+- **Root cause se pehle mitigate karo.** Rollback aur traffic shift pehle harm rokte hain; samajh baad mein aati hai.
+- **Clock naapo.** Detect karne ke baarah minute aur declare se mitigate tak 23 woh numbers hain jinhe postmortem sudhaarta hai.
 
-## Practice Questions
+Aage postmortems chapter is timeline ko un fixes mein badlega jo repeat rokte hain.
 
-1. Mitigate aur resolve?
+## Practice
 
-:::answer
-**Jawab:** Mitigate jaldi raahat. Resolve confirm ki kaafi hai.
-
-1. Root cause baad mein.
-2. User wait na kare.
-3. Rollback ek mitigate hai.
-
-**Edges:** Flag sabse kam nuksan ho sakta hai.
-:::
-
-2. Impact field kyun blank instruction?
+1. Checkout errors 30% ho jate hain aur 80% users affected hain. Example program ke severity rules se yeh kaunsi severity hai, aur pehle teen actions kya hain?
 
 :::answer
-**Jawab:** Number tab jab measure ho.
-
-1. 10000 mat likho.
-2. Rupee nahi hai.
-3. Ola trip count nahi.
-
-**Edges:** Status template hai.
+Errors 30% par 25% line paar karte hain aur 80% users affected hain, isliye yeh SEV1 hai. Pehle actions: declare karo aur incident commander named karo, rollback ya traffic shift jaise mitigation shuru karo, aur impact aur agle update ke time ke saath pehla status update bhejo.
 :::
 
-3. Teen roles kaun?
+2. Impact minute 0 par shuru hota hai, detection minute 20 par, declaration minute 35 par, mitigation minute 50 par. Time to detect, detect-to-declare aur declare-to-mitigate kitna hai, aur kaunsa gap sabse chinta wala hai?
 
 :::answer
-**Jawab:** Lead, comms, operator.
-
-1. Naam nahi.
-2. Comms andaza nahi likhta.
-3. Operator runbook chalata hai.
-
-**Edges:** Ek channel rakho.
+Time to detect 20 minute hai, detect-to-declare 15 minute hai, aur declare-to-mitigate 15 minute hai. 15 minute ka declaration gap sabse chinta wala hai kyunki team ko pata tha phir bhi coordinate nahi kiya; declare karne mein minutes lagne chahiye, pandrah minute nahi.
 :::
 
-4. sev2 change ho sakta hai?
-
-:::answer
-**Jawab:** Haan, agar impact badle, likh kar.
-
-1. Chupke se nahi.
-2. Active incident nahi hai.
-3. Label routing hai.
-
-**Edges:** User count yahan nahi.
-:::
-
-5. Timeline mein guess?
-
-:::answer
-**Jawab:** Alag, fact ke saath mix nahi.
-
-1. Time aur fact likho.
-2. UTC theek hai.
-3. Exact stamp yahan nahi.
-
-**Edges:** Koi incident hua nahi.
-:::
-
-6. DM kyun nahi?
-
-:::answer
-**Jawab:** Faisla kho jaata hai.
-
-1. Ek channel.
-2. PII mat paste karo.
-3. Chhota output.
-
-**Edges:** Customer dump nahi.
-:::
-
-## Assignment
-
-Paper pe incident template likho: name demo-login-slow, severity sev3, status template, impact write what you measured. Teen roles likho. Koi user count ya rupee mat likhna. Ek line likho mitigate pehle, root cause baad.
-
-## Q&A
+## Interview Q&A
 
 :::qa
-Incident ke char kaam?
+Apna incident response samjhao.
 ---
-Detect, mitigate, resolve, communicate. Mitigate user ko jaldi raahat deta hai. Root cause baad mein.
-
-Ola ka live outage nahi hai. Template hai.
+Say: "Main jaldi declare karta hoon, severity user impact se set karta hoon, aur ek incident commander named karta hoon jo debug karne ki jagah coordinate karta hai. Operations pehle mitigate karta hai, jaise rollback, jabki comms stakeholders ko fixed cadence par update karta hai aur scribe timeline rakhta hai. Resolution ke liye metric tay window tak healthy chahiye."
 :::
 
 :::qa
-Impact number kab likhein?
+Severity kaise set karte ho?
 ---
-Jab measure kar lo. Template kehta hai write what you measured. 10000 users ya rupee loss invent mat karo.
-
-sev2 label hai, count nahi.
+Say: "Naape hue user impact aur scope se, bug ki mushkil se nahi. Hamari policy mein aath percent checkout errors SEV2 tha aur zyada users ke liye chaalis percent SEV1. Jab do levels ke beech atka hoon toh zyada wala declare karta hoon aur evidence se downgrade karta hoon, kyunki responders miss karna extra responders se mehnga hai."
 :::
 
 :::qa
-Comms kya nahi likhta?
+Root cause dhoondhne se pehle mitigate kyun?
 ---
-Andaza. Jo pata hai aur jo nahi, woh likho. Operator runbook chalata hai. Lead priority kehta hai.
-
-Naam nahi, roles hain.
+Say: "Kyunki jab hum debug karte hain tab users aur error budget jalte rehte hain. Rollback, traffic shift ya feature flag bina poori wajah jaane harm rok deta hai. Jab metric recover ho jaye aur healthy rahe, tab hum logs aur traces se diagnose karte hain aur timeline ko postmortem mein daalte hain."
 :::
 
 :::qa
-Rollback hi mitigate kyun nahi hamesha?
+Incident commander asal mein karta kya hai?
 ---
-Feature flag kam nuksan ho sakta hai agar pehle se ho. Traffic shift doosra region maangta hai. Sample mein region nahi, isliye rollback likha hai.
-
-Database rollback alag hai.
+Say: "IC severity, priorities, role assignment, escalation aur resolved declare karne ke decision ka owner hota hai. Woh haathon se debug nahi karta, kyunki jab coordinator terminal mein hota hai toh coordination ruk jata hai. Lambe incidents mein IC summary ke saath saaf taur par handover karta hai."
 :::
-
-:::qa
-Timeline guess ko fact kyun nahi banate?
----
-Baad mein postmortem galat seekhega. Guess alag likho. Exact timestamp yahan nahi hai kyunki incident hua nahi.
-
-UTC timezone likh dena apni run mein.
-:::
-
-:::qa
-Resolve turant kyun nahi?
----
-Mitigate ke baad kuch minute dekho. Kitne minute aap choose karo. Yahan number nahi. Resolve confirm hai, bandaaz nahi.
-
-Phir postmortem aur rest.
-:::
-

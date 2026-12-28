@@ -14,6 +14,8 @@ Card fees live in the database, and hitting that row on every request quickly ov
 
 ## Definition
 
+Start with an analogy: a rate-list hangs at the shop counter so every customer need not walk to the warehouse, one key opens the lock so two people do not enter together, and a guard at the gate counts people in. The cache is the rate-list, the lock is the key, and the rate limit is the gate guard.
+
 *Cache-aside* reads the cache first, queries the database on a miss, and populates the cache for subsequent reads. A *lock* is a key set only when it does not already exist, ensuring mutual exclusion across processes. A *rate limit* caps how many requests are allowed within a time window.
 
 For example, `GET card:1` returns `nil`, the database returns `Meera` and `40`, `SET card:1 Meera|40 EX 30` caches the entry, and the second `GET` serves that cached copy.
@@ -50,6 +52,22 @@ Which one should you pick? Use cache-aside for frequent reads, a lock for coordi
 
 All three patterns can share one Redis instance under distinct key prefixes—`card:1` for cache, `lock:card:1` for the lock, and `rate:user:7` for the counter—without colliding. Storing `Meera|40` as a string works when you always read the whole value, whereas updating individual profile fields calls for a hash (covered in the previous chapter). Always use a unique token rather than `1` as the lock value so you only delete your own lock, and scope rate-limit keys per user rather than globally so one noisy client cannot lock out everyone else.
 
+::::diagram
+title: The cache-aside flow
+caption: The first GET card:1 returns nil, so the app reads Meera and 40 from the database and fills the copy with SET EX 30. The second GET returns that copy without touching the database.
+lane: app | GET card:1 | nil, miss
+lane: app | database row Meera 40 | SET card:1 EX 30
+lane: app | GET card:1 | Meera|40, hit
+:::
+
+### Failure modes and mitigations
+
+Cache stampede: a popular key expires and in the same second 1,000 requests see a miss and crash into the database. Three mitigations: add random jitter to expiries so keys do not all die together, give one request a lock to refill while others serve the stale copy or wait briefly, or refresh the copy before it expires. The opposite failure is cache penetration: requests for something that does not exist reach the database every time; cache the "not found" answer too, with a short TTL. In an avalanche many keys expire at once — jitter is the same cure.
+
+Do the rate-limit math too: with a fixed window of 100 per minute, someone can send 100 at 0:59 and 100 more at 1:00 — 200 in 2 seconds, double the limit. Whether that is acceptable is a product decision; for a strict limit, consider a sliding window. One hidden failure: the app crashes after `INCR` and `EXPIRE` never runs, so the rate key lives forever and the user stays blocked. Run both atomically in one Lua script.
+
+Be honest about locks. `SET NX PX` on one Redis is fine for ordinary work, but multi-node locks like Redlock have a long debate behind them: clock differences, a long process pause such as a GC pause, and network partitions can make a lock lie — the lock expired, a second holder entered, and the first wakes up still writing. The mitigation is a fencing token: hand out a rising number with each lock and have the database reject writes carrying an old number. For money-like work, never treat the lock as the only truth; keep a database constraint or transaction as well.
+
 ## Example
 
 Guess first: is the first GET nil or a value?
@@ -82,7 +100,17 @@ The first GET is nil, a miss. SET fills the copy. The second GET is Meera|40, a 
 
 The Java client makes the same two calls.
 
+```xml
+<dependency>
+  <groupId>redis.clients</groupId>
+  <artifactId>jedis</artifactId>
+  <version>5.1.0</version>
+</dependency>
+```
+
 ```java
+import redis.clients.jedis.Jedis;
+
 try (Jedis jedis = new Jedis("localhost", 6379)) {
     jedis.setex("card:1", 30, "Meera|40");
     String value = jedis.get("card:1");
@@ -117,16 +145,16 @@ The next chapter is A topic is a log, where a read does not delete the message a
 
 ## Practice
 
-1. Two `SET lock:card:1 token NX PX 5000` commands run. What is the second answer?
+1. The moment a product page's cache key expired, 500 requests hit the database together. Name this failure and give two mitigations.
 
 :::answer
-nil. The first command creates the key and returns OK. The second NX fails, because the key exists. nil means busy. After PX 5000 the key deletes itself.
+Cache stampede. Mitigations: add random jitter to expiries so keys die at different times, and let one request hold a lock and refill from the database while others serve the stale copy or wait briefly. Refreshing before expiry is a third mitigation.
 :::
 
-2. Why do you not set EXPIRE on every INCR of the rate key?
+2. The rate limit is 60 per minute in a fixed window. What is the most requests a user can send in 2 seconds, and how?
 
 :::answer
-Every INCR would reset the window to 60 seconds. The count would keep growing and the key would never die. Set EXPIRE only on the first call, when the key is new. Then the window really ends.
+120. Sixty in the last second of one window, then sixty more in the first second of the next. A fixed window allows a double burst at the edge. For a strict limit, use a sliding window.
 :::
 
 ## Interview Q&A
@@ -154,3 +182,5 @@ How are Jedis and redis-cli related?
 ---
 They talk to the same server. setex("card:1", 30, "Meera|40") is SET card:1 Meera|40 EX 30. get is GET. Learn the command in the CLI, then write that same command in the client.
 :::
+
+**Say it like this:** "Cache-aside is GET first, database on miss, then SET with expiry; I guard against stampede with jitter and a single refill lock, and I never treat a distributed lock as the only truth — I add a fencing token and a database constraint, because pauses and clock drift can make a lock lie."

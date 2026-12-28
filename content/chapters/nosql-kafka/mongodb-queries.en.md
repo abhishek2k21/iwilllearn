@@ -14,6 +14,8 @@ Suppose a collection holds a hundred orders, and the screen needs only the `Pune
 
 ## Definition
 
+Start with an analogy: in a library you first pick the shelf, then find the book from the list on that shelf, then open only the pages you need. The filter is the shelf, the index is the list outside it, and the projection is the pages you actually read. Three different jobs; none does another's work.
+
 A *filter* is the query object that selects which documents to return, while a *projection* specifies which fields of those documents to include or exclude. For instance, `{ city: "Pune" }` is a filter and `{ name: 1, price: 1, _id: 0 }` is a projection. An *index* is an ordered structure on a field so the filter does not have to scan the entire collection.
 
 For example, querying Pune orders returns only `name` and `price`, omitting `chef` as well as `_id` because the projection sets `_id` to `0`.
@@ -47,6 +49,14 @@ Remember that `explain` shows the execution plan for that specific query rather 
 Which one should you pick? Narrow documents with a filter, trim fields with a projection, and index the filters you run every day.
 
 A daily list screen combines all three: first filter by `city` to exclude Delhi, then project out internal fields like `chef`, and finally add an index so querying a hundred documents touches only the matching Pune rows. Run `explain("executionStats")` before each release—if you spot `COLLSCAN`, the index is missing or the filter does not use it. In an `aggregate` pipeline, placing `$match` first lets it use the same index, whereas putting `$group` ahead of it prevents index usage, so always filter early before grouping. Also lock your projection in automated tests by asserting the exact list of expected response keys (not just HTTP status codes) so no extra debug, internal, or sensitive field ever leaks to the client later when someone adds a new property to the collection or updates a document schema during a future release in production. When you also sort Pune orders by price, a compound index like `{ city: 1, price: 1 }` lets MongoDB filter and return sorted results without an extra in-memory sort stage, keeping latency predictable as the collection grows.
+
+### Failure modes and mitigations
+
+The first failure is a compound index in the wrong order. Remember the ESR rule: *Equality* fields first, then the *Sort* field, then the *Range* field. For `city = "Pune"`, sorting by `price`, and `createdAt > yesterday`, the index is `{ city: 1, price: 1, createdAt: 1 }`. Put the range before the sort and the sort no longer comes from the index, so MongoDB sorts separately.
+
+The second failure is indexing every field. Each index makes every write costlier, because an insert updates all indexes, and indexes eat RAM. Index only the daily questions, and prove it with `explain`: `totalDocsExamined` should sit close to the result count. In the example above, 2 of 3 documents match Pune, so with an index examined is near 2 and without one it is 3 — in a real collection that same gap is 2 versus 100,000.
+
+The third failure is deep pagination with `skip`: for page 5,000, MongoDB counts and discards everything before it. The mitigation is range pagination — continue from the last value of the previous page, such as `price > lastPrice`. Aggregation follows the same thinking: `$match` first so the index applies, then `$group`, `$sort`, `$limit`, and finally `$project` for only the needed fields. Put `$match` in the middle and the pipeline lifts all the data first.
 
 ## Example
 
@@ -93,7 +103,7 @@ db.orders.aggregate([
 [ { _id: "Pune", total: 110 } ]
 ```
 
-Find returns only Pune. Delhi's meals stay out. The projection drops the chef. Aggregate shows the sum of 40 and 70, which is 110. An earlier lesson used a different list that summed to 250. The rows inserted here are 40 and 70, so the total is 110.
+Find returns only Pune. Delhi's meals stay out. The projection drops the chef. Aggregate shows the sum of 40 and 70, which is 110, because those are the two inserted Pune rows.
 
 Try it yourself. Drop `{ city: "Pune" }` and keep the same projection. What does the client get?
 
@@ -121,16 +131,16 @@ The next chapter is Redis types, where string, list, hash, set, and sorted set a
 
 ## Practice
 
-1. Which fields does the client get from the Pune orders?
+1. Nagpur orders are needed in rising `price` order, only those after yesterday. What index does the ESR rule give?
 
 :::answer
-name and price. idli at 40 and dosa at 70. The chef does not come back, because that field is not in the projection. _id does not come back either, because it was set to 0. Delhi's meals stay out, because the filter is city Pune.
+Equality first `city`, then Sort `price`, then Range `createdAt`: `{ city: 1, price: 1, createdAt: 1 }`. The filter uses `city` and `createdAt`, and the sort comes from index order with no separate sort step.
 :::
 
-2. What does `COLLSCAN` mean in `explain`?
+2. A list screen is very slow at page 2,000 because it uses `skip`. What is the fix?
 
 :::answer
-The plan did not use an index. MongoDB read every document in the collection. After createIndex on city, the same find can show IXSCAN, and totalDocsExamined stays close to the Pune orders.
+Use range pagination: remember the last sort value of the previous page and continue with a condition like `price > lastPrice`, backed by an index. `skip` counts and discards from the start every time, so deeper pages do more work.
 :::
 
 ## Interview Q&A
@@ -158,3 +168,5 @@ When are find and aggregate different?
 ---
 Find returns documents, after the projection. Aggregate is a pipeline that does math. $match is the filter. $group uses $sum to build a total. A list screen uses find. A total uses aggregate.
 :::
+
+**Say it like this:** "The filter picks documents, the projection picks fields, and the index makes that filter direct — for compound indexes I follow ESR: equality first, then sort, then range, and I verify with `totalDocsExamined` in `explain`."

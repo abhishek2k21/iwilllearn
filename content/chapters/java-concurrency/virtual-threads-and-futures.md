@@ -14,6 +14,8 @@ Platform thread ek operating-system thread ka wrapper hota hai, isliye har block
 
 ## Definition
 
+Ek desk socho jahan kai files replies ka wait karti hain. File desk par tabhi rehti hai jab koi uspar sach mein kaam kar raha ho; reply ka wait karte time woh shelf par wapas chali jati hai aur doosri file desk le leti hai.
+
 **Virtual thread** ek halka `Thread` hai jise JVM ek platform thread—jise **carrier** kehte hain—par tabhi chalata hai jab uske paas CPU ka kaam ho. Blocking I/O aane par virtual thread **unmount** ho jaata hai taaki carrier kisi aur virtual thread ko chala sake, aur I/O poora hone par wapas **mount** ho jaata hai. Java 21 mein `synchronized` block, native method, ya foreign function ke andar virtual thread apne carrier par **pin** ho jaata hai, yani us block ke khatam hone tak carrier ko nahi chhodta (program galat nahi hota, bas scalability rukti hai). Chhota example: virtual-thread executor par `isVirtual()` `true` deta hai, aur `40 + 60` ka `get()` `100` lautaata hai.
 
 ## How it works
@@ -41,6 +43,24 @@ Aap chaho to `supplyAsync` ko virtual-thread executor bhi de sakte ho, halanki y
 | Common pitfall | Har blocked request pe ek thread | Java 21 mein `synchronized` ke andar lamba block |
 
 Kaun sa chunoon? Blocking calls ki badi sankhya ho to virtual thread. CPU loop ho to platform thread ya chhota pool. Result ko agli calculation se jodna ho to `CompletableFuture`, aur print se pehle `join`.
+
+### Stage fail ho to: exceptionally, handle, whenComplete
+
+Fail hui stage normal `thenApply` steps ko chhod deti hai aur apni exception ko aakhir tak le jati hai, jahan `join()` use `CompletionException` mein lapet kar phir deta hai. Teen methods isse nipat-te hain. `exceptionally(fn)` sirf failure par chalta hai aur ek fallback value deta hai, isliye chain uske baad normal chalti hai. `handle(fn)` dono haal mein chalta hai aur value aur exception dono pata hai, jinmein se ek `null` hota hai, isliye woh failure ko value mein ya success ko kuch aur mein badal sakta hai. `whenComplete(fn)` bhi dono haal mein chalta hai lekin sirf dekhta hai, logging ya cleanup ke liye; woh original value ya exception ko bina badle aage bhej deta hai, jab tak ki observer khud successful stage par exception na de de.
+
+Isse do pool wale jaal nikalte hain. Pehla, bina executor wala `supplyAsync` common pool use karta hai, jiski parallelism cores se lagbhag ek kam hoti hai aur jo parallel streams ke saath shared hai; wahan lamba blocking call doosre kaam ko bhooka rakhta hai, isliye blocking stages ke liye apna executor do, aksar virtual-thread wala. Doosra, `thenApply` usi thread par chal sakta hai jisne pichli stage poori ki, jabki `thenApplyAsync` hamesha pool ko submit karta hai, isliye plain `thenApply` kis thread par chalega yeh kabhi mat maano. Aur chupchaap default return karne wala `exceptionally` outages ko chhupa deta hai; fallback se pehle uske andar log karo.
+
+| | exceptionally | handle | whenComplete |
+| --- | --- | --- | --- |
+| Kya hai | Sirf failure par fallback | Dono outcomes ke liye ek function | Dono outcomes ka observer |
+| Syntax | `.exceptionally(ex -> 25)` | `.handle((v, ex) -> ...)` | `.whenComplete((v, ex) -> ...)` |
+| Kab use karo | Default value sahi ho | Success aur failure dono badlein | Sirf logging ya cleanup |
+| Speed ya memory | Sirf zaroorat par chalta hai | Hamesha chalta hai | Hamesha chalta hai, result nahi badalta |
+| Common pitfall | Error ko chupchaap nigal lena | Ek argument null hai, bhool jana | Result badalne ki koshish karna |
+
+Kaun sa chunoon? Fallback ke liye `exceptionally`, dono raaste agla value dein to `handle`, sirf dekhna ho to `whenComplete`. Inmein se koi bhi aakhir mein `join()` ki jagah nahi leta.
+
+Structured concurrency, jisme ek scope apne child tasks ka malik hota hai aur unhe ek saath cancel karta hai, Java 21 mein JEP 453 ke tehat ek **preview** feature tha: use `--enable-preview` chahiye tha aur uski API abhi badal sakti thi, isliye use final Java 21 API samajh kar na padhao na uspar nirbhar raho. Upar wala thread-per-request style, har blocking request ke liye ek virtual thread aur aam blocking code, hi final aur supported hissa hai.
 
 ## Example
 
@@ -96,6 +116,32 @@ public class NextScore {
 
 Common pool supplier aur function chalata hai. `join` `main` ko rokta hai. Print `100` hai, `40` nahi. `40` agli step ka input hai, line nahi. `join` hataoge to daemon pool `main` ke khatam hote hi process ko nahi rokta.
 
+Supplier exception deta hai, isliye fallback chalta hai. Line guess karo.
+
+```java FutureFallback.java run
+import java.util.concurrent.CompletableFuture;
+public class FutureFallback {
+    public static void main(String[] args) {
+        // the failure becomes 25, then 15 is added
+        int score = CompletableFuture.supplyAsync(() -> {
+                throw new IllegalStateException("down");
+            })
+            .exceptionally(ex -> 25)
+            .thenApply(n -> n + 15)
+            .join();
+        System.out.println(score);
+    }
+}
+```
+
+**Expected output**
+
+```output
+40
+```
+
+`IllegalStateException` seedha `exceptionally` tak jati hai, jo `25` return karta hai. Chain phir sehatmand hai, isliye `thenApply` `15` jodta hai aur `join` `40` deta hai. `exceptionally` na hota to `join` `CompletionException` deta aur kuch print nahi hota.
+
 Khud try karo. `NextScore` se `join` hata do aur `System.out.println` ko chain ke bina chhod do. Line ka kya banta hai?
 
 :::answer
@@ -108,7 +154,10 @@ Khud try karo. `NextScore` se `join` hata do aur `System.out.println` ko chain k
 - Java 21 mein `synchronized` ke andar lambi blocking call chhodna. Carrier pin ho jata hai.
 - Pinning ko galat jawab padhna. Program sahi reh sakta hai. Seemaa scalability pe hai.
 - `join` ya `get` hata dena. Caller stage se race karta hai, aur daemon pool pehle exit kar sakta hai.
-- Virtual thread ko happens-before ki chhutti samajhna. `join`, lock, aur `volatile` ab bhi lagu hain.
+
+- Bina executor wale `supplyAsync` ke andar lambi der block karna. Yeh us common-pool thread ko rok deta hai jo sabke saath shared hai.
+
+- Structured concurrency ko Java 21 mein final samajhna. Yeh JEP 453 ke tehat preview tha aur use `--enable-preview` chahiye tha.
 
 ## Summary
 
@@ -122,16 +171,16 @@ Agla course NoSQL, Redis and Kafka hai. Wahan data is JVM ki heap se bahar, stor
 
 ## Practice
 
-1. `VirtualScore` pehli line `true` kyun hai, aur doosri `100` usse pehle kyun nahi aati?
+1. Ek chain `supplyAsync(() -> 18).thenApply(n -> n * 2).exceptionally(ex -> 5).join()` chalti hai. Kya print hoga, aur kya `exceptionally` chalega?
 
 :::answer
-Task `isVirtual` us thread pe call karti hai jise virtual-thread executor ne start kiya. `main` pe yahi call `false` hoti. Task `40 + 60` return karti hai. `get` us return ka wait karta hai, isliye `100` `true` ke baad print hota hai. Close phir executor ka wait karta hai.
+`36` print hoga, kyunki 18 guna 2 barabar 36 hai aur kuch fail nahi hua. `exceptionally` bilkul nahi chalega; woh sirf tab chalta hai jab koi pehle wali stage exception ke saath poori ho.
 :::
 
-2. `NextScore` `40` print kyun nahi karta?
+2. Java 21 par ek virtual thread `synchronized` block pakde hue database ko call karti hai jisme 2 seconds lagte hain. Jawab sahi aata hai, to asal mein khota kya hai, aur do fix batao.
 
 :::answer
-`40` supplier ka result hai. `thenApply` usme `60` jodta hai. `join` poori chain ka `100` deta hai, aur `main` wahi print karta hai. `40` beech ki value hai, line nahi. `join` hataoge to daemon pool print ka wait nahi karega.
+Scalability khoti hai: virtual thread un 2 seconds ke liye apne carrier ko pin kar deti hai, isliye woh carrier us beech doosri virtual threads nahi chala sakta. Database call ko `synchronized` block ke bahar le jao, ya block ko `ReentrantLock` se guard karo, jo Java 21 mein pin nahi karta.
 :::
 
 ## Interview Q&A
@@ -159,3 +208,11 @@ Virtual thread lock aur join ki jagah kyun nahi leta?
 ---
 Yeh sasta worker hai, memory order ka naya rule nahi. `start` aur `join` ka happens-before wahi hai. `synchronized` aur `volatile` wahi hain. `CompletableFuture` result ko agli calculation se jodta hai. Dono tools ek doosre ko cancel nahi karte. Print us wait ke baad rakho jo value banata hai.
 :::
+
+:::qa
+exceptionally, handle, aur whenComplete mein kya farak hai?
+---
+`exceptionally` sirf failure par chalta hai aur fallback value deta hai. `handle` dono haal mein value aur exception ke saath chalta hai, jinmein se ek null hota hai, aur agla value banata hai. `whenComplete` sirf logging ya cleanup ke liye dekhta hai aur original result ko aage bhej deta hai. `FutureFallback` mein fallback `25` chain ko `40` par khatam hone deta hai.
+:::
+
+Interview mein aise bolo: "Virtual threads blocking thread-per-request code ko phir sasta bana dete hain, lekin CPU kaam ko tez nahi karte, aur Java 21 mein `synchronized` ke andar lamba block carrier ko pin kar deta hai. `CompletableFuture` stages ko jodta hai, `exceptionally` fallback deta hai, aur `join` wait karta hai, jahan `get` checked `ExecutionException` deta hai wahan `CompletionException` dekar."

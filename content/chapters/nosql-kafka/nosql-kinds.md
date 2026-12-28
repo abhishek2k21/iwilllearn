@@ -14,6 +14,8 @@ Har tarah ka data relational tables aur joins mein aasani se nahi baithta. Login
 
 ## Definition
 
+Ek analogy se shuru karte hain: almari mein kapde teh karke rakhna, khaane ki thali ek saath sajana, aur doston ka jaal — teeno alag sajawat hain kyunki nikaalne ka tareeka alag hai. Database mein bhi pehle yeh tay hota hai ki data kis sawal se nikaaloge, use *access pattern* kehte hain. Shape usi sawal ke hisaab se banti hai, product ka naam sabse baad mein aata hai.
+
 NoSQL ka matlab hai aise data models jo har sawal ko table join mein baandhne ke bajay access pattern ke hisaab se data rakhte hain. Iske chaar common shapes hain: *document*, *key-value*, *wide-column*, aur *graph*. Document ek JSON jaisa record hai (jaise menu aur uski prices), key-value ek key ko ek value se jodta hai (jaise session ID se user ID), wide-column ek partition key ke neeche ordered rows rakhta hai, aur graph nodes aur edges ko store karta hai.
 
 Chhote example se samjhein: `{ "name": "thali", "price": 180 }` ek document hai, jabki `session:s1` se `user42` ek key-value entry hai.
@@ -47,6 +49,14 @@ Graph database relationships dikhane ke liye nodes aur edges rakhta hai—sawal 
 | Common pitfall | Shared fact copy kar dena | Value ke andar search | Join maangna | Menu ko graph bana dena |
 
 Kaun sa chunoon? Jo sawal roz chalta hai, uski shape lo. Product ka naam us shape ke baad aata hai.
+
+### Failure modes aur bachaav
+
+Access pattern pehle na likhna sabse badi galti hai. Table ya collection pehle bana liya, sawal baad mein aaya, to har read poori list scan karti hai. Hisab dekho: 1,00,000 sessions mein se ek dhoondhna scan mein 1,00,000 records padhta hai, jabki `GET session:s1` seedha ek key par jaata hai. Bachaav simple hai: pehle roz wale 3-4 sawal aur unki command likho, phir shape chuno.
+
+Har shape ka apna failure hai. Document mein shared fact copy karne se rename par sau jagah likhna padta hai; bachaav reference hai, jo agle chapters mein hai. Key-value mein value ke andar search maangna scan ban jaata hai; bachaav hai ki search wala sawal document ya table ko do — haan, kuch key-value stores search ke alag module dete hain, par woh core `GET` ka kaam nahi hai. Wide-column mein join wala sawal har node se poochta hai; bachaav hai har roz wale sawal ke liye alag table banana, kyunki yahan table query ke hisaab se banti hai. Graph mein bina limit ke traversal phat sakta hai: har node ke 10 dost hon to 3 kadam mein 10 x 10 x 10 = 1,000 nodes aa jaate hain. Bachaav hai depth aur result par limit lagana.
+
+Ek aur sach: NoSQL ka matlab "schema nahi hai" nahi hota. Schema code aur data ki shape mein chhupa hota hai. Galat shape ka data ek baar likh gaya to use badalna har purane record ko chhoota hai, isliye pehla design sawal se banta hai.
 
 ## Example
 
@@ -141,16 +151,16 @@ Agla chapter Document aur embed hai, jahan chhota menu document ke andar rahega 
 
 ## Practice
 
-1. Ek login session aur ek restaurant menu hai. Dono ke liye kaun si shape loge, aur command kya hogi?
+1. Ek OTP sirf 5 minute zinda rehta hai aur phone number se milta hai. Ek blog post title, body aur tags ke saath ek screen par khulta hai. Dono ki shape aur command batao.
 
 :::answer
-Session key-value hai. `SET session:s1 user42` aur `GET session:s1`. Menu document hai. `insertOne` menu array ke saath, aur `findOne` us `_id` se. Session ko menu wale collection mein mat daalo.
+OTP key-value hai: `SET otp:98765 482913 EX 300`, phir `GET otp:98765`. Ek key, ek value, aur expiry khud saaf karti hai. Blog post document hai: ek `findOne` title, body aur tags ek saath laata hai. OTP ko document banana ek key ke liye poora query bojh hai.
 :::
 
-2. `city = Pune` wali saari keys key-value store se kyun nahi nikalni chahiye?
+2. "Mere doston ke dost jo Pune mein hain" — yeh sawal kis shape mein seedha hai, aur bina limit ke kya bigad sakta hai?
 
 :::answer
-Key-value store key se value tak jaata hai. Value ke andar city dhoondhna uska kaam nahi hai. Aap har key padhoge. Shehar se dhoondhna ho to document ya table lo, jahan city ek field ho aur index ho.
+Graph mein, kyunki sawal rishte par chalta hai: dost se dost tak edge follow hota hai. Bina limit ke har kadam nodes ko guna kar deta hai — 10 doston wale 3 kadam 1,000 nodes tak ja sakte hain. Depth aur result dono par limit lagao.
 :::
 
 ## Interview Q&A
@@ -178,3 +188,5 @@ Graph kab loge, aur kab nahi?
 ---
 Jab sawal rishte ka ho, jaise kaun si customer ne kaun sa order kiya. MATCH edge follow karti hai. Menu ki price ke liye graph mat kholo. Woh ek document ya table ka sawal hai. Graph tab mehnga padta hai jab aap sirf ek record padhna chahte ho.
 :::
+
+**Interview mein bolo:** "Main pehle access pattern likhta hoon, phir shape chunta hoon — document ek screen ke record ke liye, key-value ek key lookup ke liye, wide-column ek key ke neeche ordered rows ke liye, aur graph rishte wale sawal ke liye."

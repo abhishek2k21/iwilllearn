@@ -52,6 +52,14 @@ Fare ke numbers ko trip aur plan dono jagah mat rakho, aur na hi `drop` ke andar
 
 Ek jawab chahiye to strategy chuno. Sabko khabar deni ho to observer chuno. Dono owner ko switch se bachate hain, lekin slot aur list alag hain.
 
+### Yeh do patterns kahan fail hote hain
+
+Observer ka ek chup-chaap failure hai: pehla listener throw kare, to loop ruk jaata hai aur uske baad wale listeners ko event kabhi milta hi nahi. Sample mein throw karne wala inbox banner ko chup chhod dega, aur `drop` exception ko aise batayega jaise poora drop fail ho gaya ho. Jaan-boojh kar faisla karo: ya to ek kharab listener poora event fail kare, ya har listener par catch karke likho ki kaun fail hua. Exception ko chup-chaap nigalna sabse bura hai, kyunki event delivered lagta hai jab woh hua hi nahi.
+
+Listeners leak bhi karte hain. Har `subscribe` listener object ko list mein zinda rakhta hai, isliye jo screen subscribe karke kabhi unsubscribe nahi karti woh memory mein rehti hai aur woh events paati rehti hai jo woh ab dikhati hi nahi. Lambi umar wale catalogs ko unsubscribe ka rasta chahiye, ya aise listeners chahiye jinki umar catalog jitni hi ho. Duplicate subscribe iska chhota bhai hai: wahi listener do baar judne par do baar print karta hai, isliye add par rok lagao agar aapke case mein yeh bug hoga.
+
+Kab na use karein: do fare rules jo kabhi badalte nahi aur ek jagah chune jaate hain, woh saada `if` reh sakte hain, aur unke liye strategy classes sirf rasm hain. Strategy tab keemat deti hai jab plans aate rahein ya plan runtime par badalna pade. Observer tab keemat deta hai jab listeners aate-jaate rahein. Agar wahi do listeners hamesha usi order mein call hote hain, to do seedhi calls use list aur loop se zyada saaf kehti hain. Jo extensibility kabhi use hi na ho woh sirf padhne ke liye zyada code hai.
+
 ## Example
 
 Wahi trip, 4 km. Bike plan ke baad auto plan. Dono lines kya hongi? Output se pehle guess karo.
@@ -188,10 +196,10 @@ Agla chapter Requirement se classes hai, jahan sentence ke nouns class bante hai
 
 ## Practice
 
-1. `TripQuote` auto plan pe hai aur aap `setPlan` ke bina `quote(4)` phir se call karte ho. Doosri line ab bhi `52` kyun hai?
+1. Trip bike plan par hai aur aap `quote(6)` karte ho, phir `setPlan(new AutoPlan())` karke `quote(6)` phir karte ho. Do numbers kya hain?
 
 :::answer
-`plan` field `AutoPlan` pe hi hai. `quote` `plan.cost(4)` call karta hai, jo `20 + 8 * 4` hai. Bike wala `30` tab aata jab object `BikePlan` ho. Trip ke paas apna `10` ya `20` nahi hai. Jo plan last `setPlan` ya constructor ne diya, wahi chalta hai.
+Pehle `40`, `10 + 5 * 6` se, phir `68`, `20 + 8 * 6` se. Trip object aur distance kabhi badle hi nahi. Sirf slot ke andar ka plan object badla, isliye wahi `quote` call doosra formula chala gayi.
 :::
 
 2. Banner ko inbox se pehle subscribe karoge to print ka order kya hoga, aur `drop` kyun nahi badlega?
@@ -225,3 +233,5 @@ Strategy aur observer mein slot aur list ka farak kya hai?
 ---
 Strategy ek collaborator rakhti hai aur use replace karti hai. Trip ko ek fare number chahiye, isliye `quote` ek `cost` call hai. Observer kai collaborators rakhta hai aur sabko wahi id deta hai. `onDrop` `void` hai, koi return collect nahi hota. Fare ke liye list rakhoge to chunna padega kaun sa plan chale. Ek hi listener rakhoge to doosra subscriber kabhi nahi sunega.
 :::
+
+**Interview mein bolo:** Strategy ek jawab ke liye ek plan badalti hai, aur observer kai listeners ko khabar deta hai, lekin throw karne wala ya leak hua listener sabke liye event tod sakta hai.

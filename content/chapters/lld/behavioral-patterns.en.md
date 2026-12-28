@@ -52,6 +52,14 @@ Never duplicate fare constants in both the trip and the plan, and never replace 
 
 Pick a strategy when you need one answer. Pick an observer when you must notify everyone. Both keep a switch out of the owner, and the slot and the list are different.
 
+### Where these two patterns fail
+
+Observer has a quiet failure: if the first listener throws, the loop stops and the listeners after it never hear the event. In the sample, an inbox that throws would leave the banner silent, and `drop` would report the exception as if the whole drop failed. Decide on purpose: either let one bad listener fail the event, or catch per listener and record which one failed. Silently swallowing the exception is the worst choice, because the event looks delivered when it was not.
+
+Listeners also leak. Every `subscribe` keeps the listener object alive in the list, so a screen that subscribes and never unsubscribes stays in memory and keeps receiving events it no longer shows. Long-lived catalogs need an unsubscribe path, or listeners tied to the same lifetime as the catalog. Duplicate subscribes are the smaller cousin: the same listener added twice prints twice, so guard the add if that would be a bug in your case.
+
+When not to use them: two fare rules that never change and are chosen in one place can stay a plain `if`, and strategy classes for them are ceremony. Strategy pays when plans keep arriving or the plan must swap at runtime. Observer pays when listeners come and go. If the same two listeners are always called in the same order, two direct calls say that more plainly than a list and a loop. Extensibility you never use is just more code to read.
+
 ## Example
 
 The same trip, 4 km. The bike plan, then the auto plan. What are the two lines? Guess them before the output.
@@ -188,10 +196,10 @@ The next chapter is From a requirement to classes, where nouns in a sentence bec
 
 ## Practice
 
-1. `TripQuote` is on the auto plan and you call `quote(4)` again without `setPlan`. Why is the second line still `52`?
+1. The trip is on the bike plan and you call `quote(6)`, then `setPlan(new AutoPlan())` and `quote(6)` again. What are the two numbers?
 
 :::answer
-The `plan` field is still an `AutoPlan`. `quote` calls `plan.cost(4)`, which is `20 + 8 * 4`. The bike `30` arrives only when the object is a `BikePlan`. The trip has no `10` or `20` of its own. Whichever plan the constructor or the last `setPlan` stored is the one that runs.
+`40` first, from `10 + 5 * 6`, then `68`, from `20 + 8 * 6`. The trip object and the distance never changed. Only the plan object inside the slot changed, so the same `quote` call ran a different formula.
 :::
 
 2. If you subscribe the banner before the inbox, what is the print order, and why does `drop` not change?
@@ -225,3 +233,5 @@ What is the difference between the slot and the list?
 ---
 A strategy holds one collaborator and replaces it. The trip needs one fare number, so `quote` is one `cost` call. An observer holds many collaborators and gives all of them the same id. `onDrop` is `void`, and no return is collected. A list for the fare would force a choice of which plan runs. A single listener would mean the second subscriber never hears the drop.
 :::
+
+**Say it in the interview:** Strategy swaps one plan for one answer, and observer notifies many listeners, but a throwing or leaked listener can break the event for everyone.

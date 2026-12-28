@@ -46,6 +46,61 @@ Iska fix yeh hai ki child bhi bike aur cab ki tarah ek number return kare. Zyada
 
 Parent type par number chahiye ho to child se number lo, kyunki alag price allowed hai aur throw caller ko todta hai.
 
+### Square aur rectangle, mashhoor break
+
+Maths mein square ek rectangle hota hai, isliye `Square extends Rectangle` sahi lagta hai. Caller ko dekho. Woh width `5` rakhta hai, phir height `4`, aur area `20` expect karta hai, kyunki `Rectangle` yehi promise karta hai. `Square` dono setters ko override karke dono sides barabar rakhta hai, isliye doosri call width bhi badal deti hai, aur area `16` aata hai. Na exception, na compile error, sirf galat number. Yehi chup-chaap wala surprise LSP break hai.
+
+```java SquareBreak.java run
+class Rectangle {
+    int width;
+    int height;
+
+    void setWidth(int width) {
+        this.width = width;
+    }
+
+    void setHeight(int height) {
+        this.height = height;
+    }
+
+    int area() {
+        return width * height;
+    }
+}
+
+class Square extends Rectangle {
+    @Override
+    void setWidth(int width) {
+        this.width = width;
+        this.height = width;
+    }
+
+    @Override
+    void setHeight(int height) {
+        this.width = height;
+        this.height = height;
+    }
+}
+
+public class SquareBreak {
+    public static void main(String[] args) {
+        // Caller Rectangle rakhta hai aur 5 * 4 expect karta hai. Square 16 deta hai.
+        Rectangle shape = new Square();
+        shape.setWidth(5);
+        shape.setHeight(4);
+        System.out.println("expected 20 got " + shape.area());
+    }
+}
+```
+
+**Expected output**
+
+```output
+expected 20 got 16
+```
+
+Do rules is break ko naam dete hain. Precondition woh hai jo caller ko dena padta hai: child parent se zyada nahi maang sakta, isliye agar `Ride.fare` `0` km leta hai to `0` par throw karne wala child precondition ko sakht kar raha hai. Postcondition woh hai jo method wapas promise karta hai: child kam promise nahi kar sakta, isliye agar parent ka fare kabhi negative nahi hota to `-10` dene wala child postcondition ko kamzor kar raha hai. Shapes ka fix setters ya inheritance hatana hai: dono ko `area()` wale `Shape` interface ko implement karao, ya rectangle ko immutable banao taaki width aur height constructor mein ek baar set hon. Jab child parent ke promise se ladta rahe, to composition ya shared interface aam taur par imaandaar shape hota hai.
+
 ## Example
 
 Chaar kilometre par bike aur cab kya denge? Dono numbers output se pehle guess karo.
@@ -157,10 +212,10 @@ Agla chapter ISP and DIP hai, jahan chhota `PayPort` sirf `pay` rakhta hai aur c
 
 ## Practice
 
-1. `Ride bike = new Bike()` par `fare(4)` kya hai, aur parent ka `10 * km` kyun nahi chalta?
+1. `Ride bike = new Bike()` par `fare(7)` aur `Ride cab = new Cab()` par `fare(7)` kya hai, aur dono break kyun nahi hain?
 
 :::answer
-`20`. Object `Bike` hai, isliye `5 * 4` chalta hai. Variable ka type `Ride` call ki body nahi chunta. `@Override` parent ke signature par child ki body lagata hai. Number milta hai, isliye caller surprise nahi hota. Cab isi tarah `60` deta hai.
+Bike `5 * 7` se `35` deti hai aur cab `15 * 7` se `105` deti hai. Dono break nahi hain kyunki dono `int` fare deti hain, aur parent ne yehi promise kiya tha. Price alag ho sakti hai; jawab ki kism nahi badal sakti.
 :::
 
 2. `BrokenCab` parent type par `fare` kyun break hai, jabki cab `60` break nahi hai?
@@ -194,3 +249,5 @@ Override galat ho to kaun si body chalti hai?
 ---
 `@Override` compiler se naam aur arguments parent se milwata hai. Spelling alag ho to nayi method ban jaati hai aur parent wali `10 * km` chalti rehti hai. Caller child ka formula soch kar parent ka `40` paa leta hai. Is sample mein bike aur cab par `@Override` hai, isliye `20` aur `60` child ki body se aate hain.
 :::
+
+**Interview mein bolo:** Child ko parent ka promise nibhana padta hai: woh caller se zyada nahi maang sakta aur kam wapas promise nahi kar sakta, isliye square mutable rectangle ko tod deta hai.

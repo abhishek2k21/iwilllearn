@@ -14,6 +14,8 @@ template: concept
 
 ## Definition
 
+Ek register socho jisme har key ka apna page hai. Do clerk do alag pages par ek saath likh sakte hain, aur jo clerk ek page badalta hai woh sirf usi page ko lock karta hai, poore register ko nahi.
+
 `ConcurrentHashMap` ek aisa map hai jisme kai threads ek saath padh aur likh sakti hain, bina poore map ko lock kiye. English mein iski reads ko **weakly consistent** kehte hain, yani kisi key ko padhne par us key ka latest completed update dikhta hai. `merge()` ek key par lookup, insert, aur update ko ek single atomic step bana deta hai. Chhota example: key `"math"` par `50` ko do baar merge karne par `get()` `100` deta hai, jabki `null` value daalne par `NullPointerException` aata hai.
 
 ## How it works
@@ -45,6 +47,24 @@ Dhyan rahe ki yeh atomicity ek key tak seemit hai, do keys par ek saath nahi: ai
 | Common pitfall | Do threads ka `put` | `containsKey` ke baad alag `put` |
 
 Kaun sa chunoon? Ek hi thread likhe to `HashMap`. Do threads ek key badlen to `ConcurrentHashMap`, aur compound step `merge` ya `putIfAbsent` se.
+
+### compute: atomic hai, lekin function chhota rakho
+
+`compute(key, fn)` aur `computeIfAbsent(key, fn)` ek key ka read, decision, aur write ek atomic step mein karte hain, isliye do threads ek hi absent key ke liye dono value nahi bana sakti. Function se `null` return karne par entry hat jati hai, ya absent ho to kuch store nahi hota. Dhyaan yeh rahe ki function tab chalta hai jab us key ka bin locked hota hai: slow function usi bin ki doosri keys ke updates ko rok deta hai, aur function ke andar se usi map par `compute` call karne se `IllegalStateException` aa sakta hai ya kaam atak sakta hai. Function chhota rakho, aur uske andar usi map ko kabhi update mat karo.
+
+### CopyOnWriteArrayList: write par kharcha, read muft
+
+`CopyOnWriteArrayList` list wala bhai hai. Har `add` ya `remove` poori internal array copy karta hai, isliye write mein O(n) time aur ek nayi array lagti hai, jabki reads par koi lock nahi lagta. Iska iterator usi array ka sachcha snapshot hota hai jisse woh shuru hua tha, jo upar wale weakly consistent iterator se zyada pakka hai, aur yeh kabhi `ConcurrentModificationException` nahi deta. Yeh sauda un lists ke liye sahi hai jo padhi bahut jati hain aur badalti kam hain, jaise registered listeners. Badi list mein baar-baar writes hon to yeh galat chunav hai, kyunki har write sab kuch copy karegi.
+
+| | ConcurrentHashMap iterator | CopyOnWriteArrayList iterator |
+| --- | --- | --- |
+| Kya hai | Weakly consistent view | Shuru wali array ka snapshot |
+| Syntax | `marks.keySet().iterator()` | `marks.iterator()` |
+| Kab use karo | Iteration ke beech updates chal sakte hon | Iteration ko ek fixed state dekhna ho |
+| Speed ya memory | Koi copy nahi, update dikhe ya na dikhe | Write array copy karta hai, O(n) |
+| Common pitfall | Use snapshot samajh lena | Badi list par baar-baar writes |
+
+Kaun sa chunoon? Kai writers wala map ho to `ConcurrentHashMap`; list likhne se kahin zyada padhi jati ho to `CopyOnWriteArrayList`. Copy ka kharcha hi snapshot ki keemat hai.
 
 ## Example
 
@@ -107,6 +127,37 @@ null rejected
 
 Pehli return `null` hai, matlab pehle koi value nahi thi. `String.valueOf` word `null` print karta hai. Doosri call stored `100` lautati hai, isliye `50` ignore hota hai. `lab` pe null put map ko badalta nahi. Aakhri line `math` padhti hai aur `100` print karti hai. Yeh file ek thread pe hai, isliye returns order mein hain.
 
+Iterator shuru hota hai, phir `30` add hota hai. Teen lines guess karo.
+
+```java CowSnapshot.java run
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public class CowSnapshot {
+    public static void main(String[] args) {
+        // the iterator keeps the array it started with
+        CopyOnWriteArrayList<Integer> marks = new CopyOnWriteArrayList<>();
+        marks.add(10);
+        marks.add(20);
+        Iterator<Integer> it = marks.iterator();
+        marks.add(30);
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+        System.out.println(marks);
+    }
+}
+```
+
+**Expected output**
+
+```output
+10
+20
+[10, 20, 30]
+```
+
+Iterator ke paas purani array hai jisme `10` aur `20` hain, isliye loop mein `30` kabhi nahi aata. List khud badal chuki hai, jo aakhri line dikhati hai. Yeh jama hua view hi woh snapshot hai jiski keemat `add` par copy karke di gayi thi.
+
 Khud try karo. Do threads `if (!marks.containsKey("math")) marks.put("math", 50)` likhen. `ConcurrentHashMap` hone se kya yeh pair safe ho jata hai?
 
 :::answer
@@ -119,7 +170,10 @@ Safe nahi hota. Dono threads key ko absent dekh sakti hain, phir dono `put` kar 
 - `containsKey` check karke phir `put` call karna. Woh pair is map pe bhi race hai.
 - Iterator ko snapshot kehna. Update beech mein dikhe ya na dikhe, aur exception nahi aati.
 - `null` value store karne ki koshish. `NullPointerException` aati hai, `HashMap` ki tarah nahi.
-- Do keys ke do `merge` ko ek atomic kahani kehna. Boundary ek key hai.
+
+- `compute` function ke andar slow kaam karna, ya usi map ko update karna. Jab tak woh chalta hai, bin locked rehta hai.
+
+- Baar-baar writes ke liye `CopyOnWriteArrayList` use karna. Har write poori array copy karti hai.
 
 ## Summary
 
@@ -133,16 +187,16 @@ Agla chapter Deadlock aur livelock hai. Wahan waits ka circle ek lock order se t
 
 ## Practice
 
-1. `MergeScores` `100` kyun print karta hai, chahe kaun si thread pehle merge kare?
+1. Do threads `"science"` mein merge karti hain: ek `30` merge karti hai, doosri `40`, phir teesri `-5`, sab `Integer::sum` ke saath. Joins ke baad `get("science")` kya return karega?
 
 :::answer
-Pehla `merge` `math` absent paata hai aur `50` rakhta hai. Doosra usi key pe `50` jodta hai aur `100` rakhta hai. Ek key ka `merge` atomic hai, isliye dono `50` ek doosri ko nahi mitate. Dono `join` `get` se pehle hain.
+`65`, kyunki 30 + 40 - 5 = 65. Pehla merge `30` store karta hai, aur baad ka har merge usi ek key par current value mein atomic roop se jodta hai, isliye order jo bhi ho koi delta nahi khota.
 :::
 
-2. `PutIfAbsent` ki teesri line `stored` kyun nahi hai?
+2. Ek `CopyOnWriteArrayList` mein `[5, 15]` hai. Iterator banta hai, phir `25` add hota hai, phir iterator poora padha jata hai. Iterator kya print karega, aur list baad mein kya hogi?
 
 :::answer
-`put("lab", null)` `NullPointerException` throw karta hai. Catch `null rejected` print karta hai. Map null value nahi rakhti. `math` pe `100` pada rehta hai, isliye aakhri line `100` hai. Doosra `putIfAbsent` ne `50` se replace kiya hi nahi.
+Iterator sirf `5` aur `15` print karega, kyunki uske paas add se pehle wali snapshot array hai. List khud `[5, 15, 25]` hai. Add ne woh array badalne ki jagah copy banayi jise iterator dekh raha hai.
 :::
 
 ## Interview Q&A
@@ -170,3 +224,11 @@ Iterator snapshot kyun nahi hai?
 ---
 Iterator `ConcurrentModificationException` nahi throw karta. Jo update iteration ke dauran ho, woh dikhe ya na dikhe. Ise weakly consistent kehte hain. `size` bhi beech ki state ho sakti hai jab doosri threads likh rahi hon. Sample ek key `get` karta hai, `join` ke baad.
 :::
+
+:::qa
+CopyOnWriteArrayList kab sahi chunav hai, aur kab jaal hai?
+---
+Yeh us list ke liye hai jo lagatar padhi jati hai aur kabhi-kabhi likhi jati hai, jaise listener list, kyunki reads par lock nahi lagta aur iterator ko stable snapshot milta hai. Writes baar-baar hon ya list badi ho to yeh jaal hai, kyunki har write poori array copy karti hai. `CowSnapshot` snapshot dikhata hai: `30` add hone ke baad bhi iterator `10` aur `20` print karta hai.
+:::
+
+Interview mein aise bolo: "`ConcurrentHashMap` `merge` ya `compute` se ek key ka update atomic banata hai, null reject karta hai taaki `null` ka matlab absent ho, aur iska iterator weakly consistent hai, snapshot nahi. Read-heavy list ke liye main iski jagah `CopyOnWriteArrayList` ki copy cost dunga."

@@ -22,7 +22,7 @@ For example, running `docker run -v pgdata:/var/lib/postgresql/data postgres:16`
 
 ### Why the layer is not the data
 
-If you create a table inside a Postgres container without attaching a volume, that table lives only in the container's writable layer. Once you run `docker rm`, the table is gone and the next container starts with an empty data directory. Always confirm data lives on a volume before taking backups or deleting containers: the `Mounts` array in `docker inspect` shows the mount type, source, destination, and name, and an empty list means no volume is attached. Never pass `--rm` on a database container, because `--rm` deletes the writable layer as soon as the container exits.
+If you create a table inside a container with no volume at all, that table lives only in the container's writable layer, and `docker rm` takes it away. Postgres is the tricky case, explained below: its image declares a `VOLUME`, so Docker silently uses an anonymous volume instead. Always confirm data lives on a volume before taking backups or deleting containers: the `Mounts` array in `docker inspect` shows the mount type, source, destination, and name, and an empty list means no volume is attached. Never pass `--rm` on a database container, because `--rm` deletes the writable layer as soon as the container exits.
 
 A file `COPY`'d into an image is not a volume either—it is part of an image layer, so every new container starts with that original file, while runtime edits stay isolated inside that container's writable layer. Mounting a volume hides whatever was at that path in the image, except when an empty volume is initialized with files from the image. Postgres catches many beginners off guard here: on its very first start, it populates the empty volume, and every subsequent start reads those existing files from the volume instead of re-copying from the image.
 
@@ -43,6 +43,12 @@ A bind mount attaches a host folder directly to a container path: `docker run -v
 Using `:ro` (read-only) works well for config files, though you should never put `:ro` on a database directory. Meanwhile, `tmpfs` stores data in memory only and disappears on restart, making it unsuitable for a database.
 
 In a Compose file, each service lists its `volumes`, and the top-level `volumes:` section declares `pgdata`. Running `docker compose down` stops and removes the containers while keeping the volume intact, whereas `docker compose down -v` deletes the volumes as well. Always run `down` without `-v` first, and pass `-v` only when you intentionally want a clean reset. Commit the Compose file to Git, never the database files—and a named volume already lives outside your Git repository.
+
+### tmpfs is memory, not storage
+
+`--tmpfs /tmp` mounts a memory-backed folder. It is fast and it leaves no disk trace, which suits scratch files and short-lived secrets. The trade-off is hard: the data counts against the container's memory limit, and it is gone when the container stops. Never put a database or uploads on tmpfs. Pick a named volume for data that must survive, a bind mount for files you edit on the host, and tmpfs only for data you are happy to lose.
+
+One correction to a common shortcut: the official Postgres image declares a `VOLUME` for its data directory, so even without `-v` Docker quietly creates an anonymous volume. Your tables may survive `docker rm` in that forgotten hash-named volume, but the next container gets a fresh anonymous volume and looks empty. That is worse than losing data loudly, because the old data still fills disk while the app sees none of it. Always name the volume so the next container mounts the same one on purpose.
 
 | | Named volume | Bind mount |
 | --- | --- | --- |
@@ -76,6 +82,8 @@ A project prefix can sit in front of the name. This is not a company disk path.
 ```bash volume-ls.sh
 docker volume ls
 ```
+
+The output below is a sample.
 
 ```output
 DRIVER    VOLUME NAME

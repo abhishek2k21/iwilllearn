@@ -56,6 +56,47 @@ Factory ki mapping ek jagah rehti hai aur builder ka default ek jagah. Caller ka
 
 Naam class badalta ho to factory chuno. Ek hi class ke optional parts hon to builder chuno. Dono ek saath tab jab meal ka type bhi naam se aaye aur us type ke andar kai optional parts hon.
 
+### Singleton, aur jab pattern hi problem hai
+
+Singleton ek class ka sirf ek object banne deta hai aur wahi object har caller ko deta hai. Yeh sach mein ek hi resource par sahi baithta hai, aur baaki jagah dhokha deta hai, kyunki shared object class ke bhesh mein global state hota hai. Neeche wale counter ko dekho: doosra `get` naya counter nahi banata, isliye ek reference se kiya badlaav doosre se bhi dikhta hai. Tests mein ek test ka bacha hua count agle test ka shuru ka count ban jaata hai, aur tests ka order matter karne lagta hai.
+
+```java OneCounter.java run
+class Counter {
+    private static final Counter ONE = new Counter();
+    int count;
+
+    private Counter() {
+    }
+
+    static Counter get() {
+        return ONE;
+    }
+}
+
+public class OneCounter {
+    public static void main(String[] args) {
+        // Dono references wahi object rakhte hain, isliye dono ko count 2 dikhta hai.
+        Counter first = Counter.get();
+        Counter second = Counter.get();
+        first.count++;
+        second.count++;
+        System.out.println(first.count);
+    }
+}
+```
+
+**Expected output**
+
+```output
+2
+```
+
+Yeh patterns kab na use karein:
+
+- Ek meal type aur ek caller ho, to caller mein `new VegPlate()` us factory se chhota aur saaf hai jo hamesha wahi class deti hai. Factory apni jagah tab kamaati hai jab type runtime par naam se chuna jaaye ya banane ka rule shared ho.
+- Do required fields hon aur optional koi na ho, to constructor sab keh deta hai. Us class ke liye builder boilerplate hai jo validate karna bhi bhool sakta hai, isliye `build()` ko aadha bana object dene ke badle missing required part par mana karna chahiye.
+- Jis service ko tests mein fake karna ho uske liye singleton mat banao: object ko constructor se pass karo, jaise ISP aur DIP chapter mein desk ko milta hai. `main` ka banaya ek shared instance wahi ek object deta hai bina use tests se chhupaye.
+
 ## Example
 
 Caller `veg`, `egg`, aur `soup` maangta hai. Teeno lines kya hongi? Output se pehle guess karo.
@@ -192,10 +233,10 @@ Agla chapter Adapter aur decorator hai, jahan purani class ko edit kiye bina nay
 
 ## Practice
 
-1. `MealMaker.make("soup")` object kya deta hai, aur `refused soup` likhta kaun hai?
+1. `MealMaker.make("egg").plate()` kya print karta hai, aur `make("fish")` kya return karta hai?
 
 :::answer
-Factory `null` deti hai. `"soup"` na `"egg"` hai na `"veg"`. `MealDesk` ka `main` `missing == null` dekhta hai aur `refused soup` print karta hai. Factory woh shabd return nahi karti. Doosra caller jo `null` pe `plate()` call kare, crash karega. Is file mein woh call nahi hai.
+`egg thali`, kyunki factory `"egg"` se milti hai aur `EggPlate` banati hai. `make("fish")` `null` deta hai, kyunki koi branch nahi milti, isliye caller ko `plate()` se pehle jaanchna padega warna crash hoga. Yeh bina jaancha `null` is sample mein factory ki kamzor jagah hai.
 :::
 
 2. Do `BurgerMaker` kyun hain? Ek maker pe pehle mint, phir bina sauce wala `build`, kya karega?
@@ -229,3 +270,5 @@ build copy kyun nahi deta?
 ---
 `BurgerMaker` ek `BurgerStack` rakhta hai aur setters usi ko likhte hain. `build` wahi reference return karta hai. `build` ke baad sauce badloge to pehle se pakda hua burger bhi badlega. Sample yeh nahi karta. Woh do alag `new BurgerMaker()` banata hai, isliye `sesame bean mint` aur `sesame bean none` do objects hain. Copy chahiye ho to `build` naya stack bhare. Yeh file woh copy nahi karti.
 :::
+
+**Interview mein bolo:** Factory naam se class chunti hai aur builder optional parts bharta hai, lekin dono hadd se zyada hain jab ek saada `new` sab keh de.

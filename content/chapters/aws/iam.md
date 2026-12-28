@@ -54,9 +54,19 @@ Machine ke liye role choose karo, kyunki temporary credentials lambi access key 
 
 Agar baad mein objects padhne ki zaroorat pade, to list statement ko kholne ki jagah ek alag statement mein `s3:GetObject` likho aur `Resource` ko us specific bucket ke ARN (`arn:aws:s3:::your-bucket/*`) tak limit rakho. `Version` `2012-10-17` IAM policy language ka version batata hai, aur account IDs ya real bucket names template se bahar hi rakhe jaate hain.
 
+### Request ka faisla asal mein kaise hota hai
+
+Har call policy evaluation se guzarti hai, aur order important hai. Kahin bhi **explicit `Deny`** ho to woh har `Allow` ko hara deta hai, isliye deny statement aapka sabse strong tool hai. Agar koi statement action ko allow hi nahi karti, to result **implicit deny** hota hai — chuppi ka matlab hai na. Sirf explicit `Allow`, jiske khilaaf koi explicit `Deny` na ho, call ko aage jaane deta hai.
+
+Yahan do policy families milti hain. **Identity policy** user, group, ya role pe attach hoti hai aur kehti hai ki woh identity kya kar sakti hai. **Resource policy** resource par hi baithti hai, jaise S3 bucket policy, aur andar `Principal` ka naam likhti hai jise woh allow ya deny karti hai. Ek hi account ke andar ek taraf ka allow kaafi ho sakta hai; do accounts ke beech dono taraf se allow chahiye. Do aur layers sirf permission ki hadd bandhti hain, deti kuch nahi: **permission boundary** user ya role ki maximum hadd tay karti hai, aur AWS Organizations ki **SCP** (service control policy) poore account ki hadd bandh deti hai. Admin policy bhi in haddo ke paar nahi ja sakti.
+
+Isliye least privilege ek aadat hai, naara nahi. Sabse chhoti action list se shuru karo jo kaam kare, jahan API maane wahan `Resource` ko ek bucket ya table tak seemit rakho, aur tabhi bada karo jab asal call fail ho. Policy kisi pe attach karne se pehle IAM Policy Simulator ya `simulate-principal-policy` se test kar lo.
+
+**Asli job mein:** aap `AccessDenied` error ko policy padh kar debug karoge, explicit deny dhoondhoge, aur poochoge ki allow identity par hai, resource par hai, ya kahin bhi nahi.
+
 ## Example
 
-Neeche ki identity policy sirf buckets list karne deti hai. User ARN nahi hai. Account id gayab hai.
+Neeche ki identity policy sirf buckets list karne deti hai. Isme `Principal` nahi hai, kyunki yeh identity par attach hoti hai.
 
 ```json list-buckets.json
 {
@@ -72,77 +82,91 @@ Neeche ki identity policy sirf buckets list karne deti hai. User ARN nahi hai. A
 }
 ```
 
-Pehle andaaza lagao ki GetObject allowed hoga ya nahi.
+Pehle policy banao, phir demo user par do actions simulate karo. ARN mein account ID `123456789012` clearly-sample placeholder hai, asli account nahi.
 
-```output
-shape accepted
-Allow s3:ListAllMyBuckets
-GetObject absent
-no account id
+```sh
+aws iam create-policy --policy-name ListBucketsOnly \
+  --policy-document file://list-buckets.json
+aws iam simulate-principal-policy \
+  --policy-source-arn arn:aws:iam::123456789012:user/demo-reader \
+  --action-names s3:ListAllMyBuckets s3:GetObject
 ```
 
-Output ek action allow dikhata hai. `GetObject` absent hai. Account id nahi hai. Yeh site ne policy simulator nahi chalaya.
+Pehle result ka andaaza lagao, phir sample output padho. Neeche ka output simulator response ke shape ka sample hai.
 
-Khud try karo. `Resource` `*` is policy mein S3 admin kyun nahi hai?
+```output
+{
+  "EvaluationResults": [
+    {"EvalActionName": "s3:ListAllMyBuckets", "EvalDecision": "allowed"},
+    {"EvalActionName": "s3:GetObject", "EvalDecision": "implicitDeny"}
+  ]
+}
+```
+
+Line by line padho: `s3:ListAllMyBuckets` `allowed` hai kyunki policy use naam se kehti hai. `s3:GetObject` `implicitDeny` hai kyunki koi statement use allow nahi karti — kisi ne deny likha hi nahi, phir bhi call fail hoti hai. Chuppi matlab na, yahi poora lesson hai.
+
+Khud try karo: aap ek doosra statement jod do jisme `Effect: Deny` aur `Action: s3:ListAllMyBuckets` hai. Ab simulator kya kahega?
 
 :::answer
-Action array mein sirf `s3:ListAllMyBuckets` hai. Yeh list account ke buckets ki hai, isliye resource star maangti hai. `GetObject`, `PutObject`, aur `DeleteBucket` nahi hain. Star tab admin banta hai jab action bhi star ho. Yahan action ek string hai.
+Dono actions fail honge. `s3:ListAllMyBuckets` `explicitDeny` ban jayega, kyunki explicit deny pehle statement ke allow ko hara deta hai. `s3:GetObject` `implicitDeny` hi rahega. File mein statements ka order isse nahi badalta.
 :::
 
 ## Common mistakes
 
-- Action star aur Resource star wali admin policy seekhne ke liye bana dena.
-- `GetObject` list wali statement mein jod dena, jab object padhna zaroori hi nahi.
-- User ARN mein account id invent kar dena. Sample mein ARN hai hi nahi.
-- Access key ko policy file ya git mein rakh dena. Key sirf ek baar dikhti hai.
-- Root user se roz ka deploy kar dena. Chhota user ya role use karo.
+- Seekhne ke liye `"Action": "*"` aur `"Resource": "*"` attach kar dena. Yeh full admin hai, aur key leak ho to account usi ka ho jaata hai.
+- Yeh ummeed rakhna ki `Allow` explicit `Deny` ko hara dega. Kabhi nahi; deny hamesha jeet-ta hai.
+- Identity policy ke andar `Principal` likh dena, ya bucket policy mein use chhod dena. Har family ka apna shape hai.
+- EC2 server ya Lambda function mein lambi access key chipka dena. Machine ko temporary credentials wala role do.
+- Access key ko Git mein commit kar dena. Secret sirf ek baar dikhta hai; password manager mein rakho aur leak ho to rotate karo.
+- Root user se roz ka deploy karna. Root par MFA lagao, use alag rakho, aur scoped user ya role se kaam karo.
 
 ## Summary
 
-- **IAM.** Principal, action, aur resource decide karte hain ki call ho sakti hai ya nahi.
-- **Allow.** Sample sirf `s3:ListAllMyBuckets` allow karta hai. `GetObject` absent hai.
-- **Star.** Resource star is list ke liye hai. Action star ke bina yeh admin nahi hai.
-- **Role.** Machine ke liye role temporary credentials deta hai. Lambi key mat chipkao.
-- **Root.** Roz ke kaam se door rakho. Is sample mein user ARN nahi hai.
+- **Evaluation.** Explicit deny jeet-ta hai, chuppi implicit deny hai, aur sirf saaf allow call ko aage jaane deta hai.
+- **Do families.** Identity policy user aur role par lagti hai; resource policy resource par baithti hai aur principal ka naam likhti hai.
+- **Hadd.** Permission boundary aur SCP sirf maximum hadd bandhte hain; khud kuch dete nahi.
+- **Least privilege.** Sabse chhoti action list se shuru karo, resource seemit rakho, aur asal failure par hi bada karo.
+- **Machine ke liye role.** EC2 aur Lambda ko temporary credentials wala role milta hai, copy ki hui access key kabhi nahi.
 
-Agle chapter VPC mein aap private network, CIDR, aur security group padhoge.
+Agle chapter VPC mein aap woh private network banaoge jiske andar yeh identities chalti hain.
 
 ## Practice
 
-1. Is policy se object read kyun nahi hota?
+1. Ek role `arn:aws:s3:::demo-orders/*` par `s3:GetObject` allow karta hai, lekin bucket policy office IP range ke bahar sab ke liye `s3:GetObject` deny karti hai. Request ghar se aati hai. Allowed ya denied, aur kyun?
 
 :::answer
-Action array mein sirf `s3:ListAllMyBuckets` hai. `GetObject` likha hi nahi hai. List buckets ka matlab account ke bucket naam dekhna hai, object ke bytes padhna nahi. Object padhna ho to alag statement mein `s3:GetObject` likho aur resource ko us bucket ARN pe tight karo. List wali line ko mat kholna.
+Denied. Bucket policy explicit deny hai, aur explicit deny identity policy ke allow ko hara deta hai. Fix yeh hai ki allowed network se aao ya bucket policy jaan-boojh kar badlo — role mein aur allow jodna fix nahi hai.
 :::
 
-2. Identity policy aur bucket policy mein principal ka farak kya hai?
+2. Ek naye Lambda function ko sirf logs likhne hain aur `orders` naam ki ek DynamoDB table padhni hai. Woh action list likho jisse aap shuru karoge.
 
 :::answer
-Identity policy user ya role pe attach hoti hai, isliye principal JSON ke andar nahi hota. Resource policy, jaise S3 wali, principal andar likhti hai. Sample identity policy hai. Dono ko mix mat karna. Account id is file mein nahi hai, isliye sample mein user ARN bhi nahi hai.
+Function ke log group par `logs:CreateLogStream` aur `logs:PutLogEvents` se shuru karo, saath mein `orders` table ke ARN tak seemit `dynamodb:GetItem` aur `dynamodb:Query`. Na `dynamodb:*`, na jahan API table ARN maane wahan `Resource: "*"`. Action tabhi jodo jab asal call AccessDenied de.
 :::
 
 ## Interview Q&A
 
 :::qa
-Least privilege ko is sample se kaise dikhao ge?
+IAM kaise decide karta hai ki call allowed hai ya nahi?
 ---
-Policy sirf s3:ListAllMyBuckets allow karti hai. GetObject, PutObject, aur DeleteBucket nahi hain. Resource star isliye hai kyunki list action kisi ek bucket ki nahi, account ke buckets ki list hai. Action limited hai, isliye star admin nahi hai. Admin policy, action star aur resource star, demo user ko mat dena. Woh delete aur data dono khol deti hai.
+Kahin bhi explicit deny ho to woh har allow ko hara deta hai. Agar kuch bhi action ko allow nahi karta, to woh implicit deny hai, matlab chuppi ka matlab na hai. Sirf explicit allow, jiske khilaaf deny na ho, call ko aage jaane deta hai.
 :::
 
 :::qa
-IAM user aur role kab chunte ho?
+Identity policy aur resource policy mein farak kya hai?
 ---
-Insaan ke liye IAM user hota hai. EC2 ya Lambda ke liye role chunte hain, kyunki role temporary credentials deta hai. Lambi access key machine pe chipkana leak ka risk hai. Wahi chhoti policy role pe bhi lag sakti hai. Group se ek policy kai users pe lagti hai, taaki har user pe alag copy update bhool na jaaye.
+Identity policy user, group, ya role par attach hoti hai aur kehti hai ki woh identity kya kar sakti hai. Resource policy resource par, jaise bucket par, baithti hai aur principal ka naam likhti hai. Do accounts ke beech dono taraf se allow chahiye.
 :::
 
 :::qa
-Access key file mein kyun nahi likhte?
+Machine ko access key ki jagah role kyun milta hai?
 ---
-Key secret hai. IAM user banane ke baad woh sirf ek baar dikhti hai. Use password manager mein rakho, git mein nahi. Sample mein AccessKey field hai hi nahi. User ARN bhi nahi hai, kyunki ARN account id ke bina poora nahi banta aur woh id account ke andar banti hai. Policy sirf action aur resource dikhati hai.
+Role short-lived temporary credentials deta hai jo khud rotate hote hain, isliye server par koi lamba secret nahi baithta. Git ya disk image se leak hui key tab tak chalti hai jab tak koi notice na kare; role credential khud expire ho jaata hai.
 :::
 
 :::qa
-Root user roz kyun nahi chalta?
+Permission boundary aur SCP kya karte hain?
 ---
-Root poore account ka malik hota hai. Roz ka deploy usse karna bill, delete, aur data sab us ek login pe rakh deta hai. MFA laga ke root ko alag rakho. Roz ka kaam chhote user ya role se karo. Sample JSON MFA enable nahi karta. Woh console ka alag step hai. Root password is lesson mein nahi hai.
+Yeh identity ya poore account ki maximum permission ki hadd bandhte hain, aur khud kuch dete nahi. Admin policy bhi hadd ke paar nahi ja sakti, aur isi se platform team account owner ko kuch kaam karne se rok-ti hai.
 :::
+

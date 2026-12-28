@@ -2,128 +2,173 @@
 title: "Vending machine"
 slug: vending-machine
 section: lld
-description: "The price is 20, insert 50, and the refund is 30. Cancel returns the whole box, and a second cancel returns 0."
-tags: ["vending", "refund", "state"]
+description: "Explicit state machine IDLE and HAS_MONEY, stock and sold-out handling, cancel refunds, and checking exact change before dispensing."
+tags: ["vending", "state-machine", "change", "inventory"]
 code: java
 template: concept
 ---
 
 ## Why it matters
 
-A vending machine's core state is a single field: how many coins are currently in the box. Both `vend` and `cancel` reset that field to zero, yet they do completely different things—`vend` keeps the item's price and returns the change, while `cancel` returns everything in the box without dispensing an item. Interviewers often ask why a second `cancel` returns `0`. In real systems, forgetting to clear the box lets the next customer buy an item using the previous customer's leftover coins.
+A vending machine is a small box that must never eat money. Insert coins, pick an item, get the item and exact change — or get every coin back. The bugs are all in the order of operations: dispensing before checking change, keeping coins after a sold-out selection, letting the next customer spend the previous customer's leftover balance. Interviewers use it to see whether you model states explicitly or scatter flags and hope.
+
+Where you'll see this in a real job: payment terminals, ticket machines, and checkout flows are this same state machine with bigger numbers.
 
 ## Definition
 
-The coin box holds one integer balance, and only `vend` or `cancel` brings it back to zero—this balance is the machine's state. `vend` dispenses the item only when the inserted coins are at least the price, returning `coins - price` as change, whereas `cancel` returns the entire balance.
-
-As a quick example, with price `20` and `insert(50)`, the output is `inserted 50` followed by `item refund 30`; on `cancel`, inserting `15` yields `refund 15` first and `refund 0` on a second `cancel`.
+Think of the machine as a shopkeeper with a strict script. With no money inserted, he only accepts coins. Once coins are in, he accepts more coins, a selection, or a cancel. On selection he checks three things — item in stock, money enough, change possible — and only then hands over the item and change together. That script is a **state machine**: named states, and for each state, exactly which events are allowed and where they lead.
 
 ## How it works
 
-### Vend gives the change and zeros the box
+### Requirements first
 
-`CoinMachine` receives `price` in its constructor while `coins` starts at `0`. Each `insert(amount)` adds to `coins` and returns `"inserted " + coins`, so multiple inserts accumulate; in the example, a single `insert(50)` prints `inserted 50`.
+- Items have a code, price, and stock count. Selecting a sold-out item refunds the inserted money.
+- Inserted money accumulates as a balance. Cancel returns the whole balance and resets to zero.
+- A successful sale returns change = balance − price, reduces stock by one, and resets balance to zero.
+- If balance is below price, the machine asks for the difference and keeps the balance, so the customer can top up.
+- If exact change cannot be made from the coin box, the sale is refused before dispensing and the full balance is refunded.
+- Invalid coins and unknown item codes are rejected without changing state.
 
-Inside `vend`, the guard `coins < price` runs first: if funds are short, it returns `"need " + (price - coins)` and leaves `coins` untouched so a later insert can top up the balance. Because `50` is not less than `20`, this branch is skipped in the main example.
+Out of scope: card payments, note acceptors, and restocking logistics. Cash in, item and change out.
 
-When `coins` covers the price, `vend` computes `refund = coins - price` (`50 - 20 = 30`), resets `coins = 0`, and returns `"item refund " + refund` (`item refund 30`). The `20` price stays with the sale while only the change goes back, and zeroing `coins` ensures the next customer does not find `30` still sitting in the box. If you forget `coins = 0`, a second `vend` call would dispense another item using those leftover coins instead of returning `need 20`. Because the state lives directly in `coins`, no separate flag is needed to track whether the item was dispensed.
+### Classes and the state machine
 
-### Cancel returns the whole box and does not know the price
+```text
+VendingMachine  state, balance, items (code -> Item), coinBox
+Item            code, name, price, stock
+VendingMachine  insert(amount), select(code), cancel()
+```
 
-`CancelTill` has no `price` field at all: `insert(15)` prints `coin 15`, and `cancel()` saves `back = coins`, resets `coins = 0`, and returns `"refund " + back`. Saving `back` before clearing `coins` is critical—if you cleared `coins` first, `cancel` would return `refund 0` even when `15` was in the box.
+| Current state | Event | Next state | Action |
+| --- | --- | --- | --- |
+| IDLE | insert coin | HAS_MONEY | balance += amount |
+| IDLE | select item | IDLE | Refuse: insert money first |
+| IDLE | cancel | IDLE | Refund 0 |
+| HAS_MONEY | insert coin | HAS_MONEY | balance += amount |
+| HAS_MONEY | select, stock ok, money ok, change ok | IDLE | Dispense, return change, balance = 0 |
+| HAS_MONEY | select, money short | HAS_MONEY | Ask for difference, keep balance |
+| HAS_MONEY | select, sold out | IDLE | Refund full balance |
+| HAS_MONEY | select, change impossible | IDLE | Refund full balance, no dispense |
+| HAS_MONEY | cancel | IDLE | Refund full balance |
 
-The first `cancel()` prints `refund 15`, and the second `cancel()` reads `0` because the first call already emptied the box, printing `refund 0`. That `0` is not an error or a special `"already cancelled"` string—it simply reflects the current balance of `0`.
+Two design points hide in this table. First, there is no separate DISPENSING state in this simple machine because dispensing is instant in code; a real machine with a motor would add it, and during DISPENSING inserts and cancels are refused. Naming that is better than pretending. Second, every path out of HAS_MONEY except "money short" resets balance to zero. That single invariant — balance is zero exactly when state is IDLE — stops leftover-money bugs.
 
-Unlike `vend`, `cancel` never computes change because no sale occurred, so the full `15` comes back. Both operations leave `coins` at `0`, even though `vend` deducts the price while `cancel` returns everything.
+### Design flow: select checks before it acts
 
-### Short coins do not vend
+Selection runs all checks before any change: item exists, stock above zero, balance at least price, and change makable from the coin box. Only when all pass does it dispense, decrement stock, pay change, and zero the balance. The order matters most for change: a machine that dispenses first and then discovers it cannot make 30 rupees of change has taken money it cannot return. Checking change feasibility first converts that failure into a clean refund. Greedy change-making — largest coin first — works for standard coin sets like 1, 5, 10, 20 in this chapter's examples, but it is not correct for every coin system; with limited coin counts, a small search or DP is the safe general answer, and saying so shows depth without overbuilding.
 
-When `coins < price`, no item is dispensed: calling `insert(10)` with a price of `20` causes `vend` to return `need 10` while keeping `10` in the box. A second `insert(10)` brings the total to `20`, after which `vend` dispenses the item with `item refund 0`.
+### Trade-offs
 
-Never return `price` as the refund. On an insert of `50` for a `20` item, returning `20` would shortchange the customer (`30` is owed, `20` belongs to the machine). Returning `coins - price` and resetting `coins = 0` keeps both the change and the sale accurate without needing a separate field for retained revenue.
+| | Explicit state enum | Boolean flags | State pattern classes | Greedy change |
+| --- | --- | --- | --- | --- |
+| What it is | One state field, switch per event | hasMoney, dispensing, soldOut flags | One class per state | Largest coin first |
+| Syntax | `enum State { IDLE, HAS_MONEY }` | `boolean hasMoney` | `State` interface, many classes | Loop denominations descending |
+| When to use | Few states, interview answer | Almost never | Many states, complex per-state behaviour | Standard coin denominations |
+| Speed or memory | One field, clear table | Flags can contradict | More files, clean transitions | Fast; wrong for odd coin sets |
+| Common pitfall | Forgetting a transition row | Impossible flag combinations | Overkill for two states | Assuming greedy always works |
 
-| | Vend | Cancel |
+Pick the state enum with a transition table. Reach for state-pattern classes when states grow past four or five and each carries real behaviour, not before.
+
+### Failure modes
+
+| Failure | What breaks | Mitigation |
 | --- | --- | --- |
-| What it is | A sale, change is `coins - price` | No sale, the whole box comes back |
-| Syntax | `coins = 0` and `item refund` | `back = coins` then `coins = 0` |
-| When to use | The coins are not short of the price | The item was not taken, the user stopped |
-| Speed or memory | One subtract, one clear | One clear, no subtract |
-| Common pitfall | Refunding the price itself | Returning the number and leaving the coins in the field |
+| Dispense before change check | Item out, change impossible, money eaten | Check change feasibility before dispensing; refund on failure |
+| Balance not reset after sale | Next customer spends leftover coins | Every exit from HAS_MONEY zeroes balance |
+| Sold-out selection keeps money | Customer pays for nothing | Sold out refunds full balance and returns to IDLE |
+| Stock goes negative | Selling items that do not exist | Check stock above zero in the same step as dispensing |
+| Cancel in IDLE refunds stale amount | Free money | Refund is the balance field, which is 0 in IDLE |
+| Unknown item code crashes | Machine down for everyone | Look up code in map; missing means refuse, state unchanged |
 
-Pick vend when the coins cover the price. Pick cancel when there is no sale. Both set `coins` to `0`.
+### Extensibility, without over-engineering
+
+Card payment: a second payment method that skips balance and change entirely; the state table gains one row, not a rewrite. More denominations: the coin box is a map from denomination to count, already shaped for it. Restock mode: an ADMIN state where selects are refused. What not to build yet: a state class per state for a two-state machine, or a pricing engine for fixed prices. The table is the design; code follows it row by row.
 
 ## Example
 
-Cola costs `20`. What is the refund after inserting `50`? Guess both lines before the output.
+Items: `A` cola price 20 stock 2, `B` chips price 15 stock 1. Sequence: insert 50, select A, select B, insert 10, select B, insert 5, select B, insert 20, select B, cancel. Guess all ten lines before the output.
 
-```java VendRefund.java run
-class CoinMachine {
-    private final int price;
-    private int coins;
+```java VendingMachineDemo.java run
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-    CoinMachine(int price) {
+class Item {
+    final String name;
+    final int price;
+    int stock;
+
+    Item(String name, int price, int stock) {
+        this.name = name;
         this.price = price;
+        this.stock = stock;
+    }
+}
+
+class VendingMachine {
+    enum State { IDLE, HAS_MONEY }
+
+    State state = State.IDLE;
+    int balance;
+    final Map<String, Item> items = new LinkedHashMap<>();
+
+    void addItem(String code, String name, int price, int stock) {
+        items.put(code, new Item(name, price, stock));
     }
 
     String insert(int amount) {
-        coins += amount;
-        return "inserted " + coins;
+        balance += amount;
+        state = State.HAS_MONEY;
+        return "inserted, balance " + balance;
     }
 
-    String vend() {
-        if (coins < price) {
-            return "need " + (price - coins);
+    String select(String code) {
+        if (state == State.IDLE) {
+            return "insert money first";
         }
-        int refund = coins - price;
-        coins = 0;
-        return "item refund " + refund;
-    }
-}
-
-public class VendRefund {
-    public static void main(String[] args) {
-        // Cola costs 20. Insert 50. The machine gives the item and refunds 30.
-        CoinMachine machine = new CoinMachine(20);
-        System.out.println(machine.insert(50));
-        System.out.println(machine.vend());
-    }
-}
-```
-
-**Expected output**
-
-```output
-inserted 50
-item refund 30
-```
-
-`insert` sets the coins to `50`. `50 < 20` is false. The refund is `30`. Then the coins are `0`. The line says both the item and the change. The price `20` is not printed. It left the box and stayed with the sale.
-
-Now cancel. Insert `15`, cancel, then cancel again. Guess the three lines before the output.
-
-```java CancelRefund.java run
-class CancelTill {
-    private int coins;
-
-    String insert(int amount) {
-        coins += amount;
-        return "coin " + coins;
+        Item item = items.get(code);
+        if (item == null) {
+            return "no item " + code;
+        }
+        if (item.stock == 0) {
+            int refund = balance;
+            balance = 0;
+            state = State.IDLE;
+            return item.name + " sold out, refund " + refund;
+        }
+        if (balance < item.price) {
+            return "need " + (item.price - balance) + " more";
+        }
+        int change = balance - item.price;
+        item.stock--;
+        balance = 0;
+        state = State.IDLE;
+        return "dispensed " + item.name + ", change " + change;
     }
 
     String cancel() {
-        int back = coins;
-        coins = 0;
-        return "refund " + back;
+        int refund = balance;
+        balance = 0;
+        state = State.IDLE;
+        return "cancelled, refund " + refund;
     }
 }
 
-public class CancelRefund {
+public class VendingMachineDemo {
     public static void main(String[] args) {
-        // The item is out, so cancel returns the full 15. A second cancel returns 0.
-        CancelTill till = new CancelTill();
-        System.out.println(till.insert(15));
-        System.out.println(till.cancel());
-        System.out.println(till.cancel());
+        // Buy cola, top up for chips, then hit sold out and cancel.
+        VendingMachine machine = new VendingMachine();
+        machine.addItem("A", "cola", 20, 2);
+        machine.addItem("B", "chips", 15, 1);
+        System.out.println(machine.insert(50));
+        System.out.println(machine.select("A"));
+        System.out.println(machine.select("B"));
+        System.out.println(machine.insert(10));
+        System.out.println(machine.select("B"));
+        System.out.println(machine.insert(5));
+        System.out.println(machine.select("B"));
+        System.out.println(machine.insert(20));
+        System.out.println(machine.select("B"));
+        System.out.println(machine.cancel());
     }
 }
 ```
@@ -131,73 +176,161 @@ public class CancelRefund {
 **Expected output**
 
 ```output
-coin 15
-refund 15
-refund 0
+inserted, balance 50
+dispensed cola, change 30
+insert money first
+inserted, balance 10
+need 5 more
+inserted, balance 15
+dispensed chips, change 0
+inserted, balance 20
+chips sold out, refund 20
+cancelled, refund 0
 ```
 
-`insert` says the total is `15`. The first `cancel` saves `15`, sets the field to `0`, and returns `refund 15`. The second `cancel` reads `0`. `refund 0` is there because the first call already took the coins out. There is no price in this file.
+Walk the states. Insert 50 moves IDLE → HAS_MONEY. Select A: stock ok, 50 ≥ 20, change 50 − 20 = 30, back to IDLE with balance 0. Select B in IDLE is refused before any item check. Insert 10, select B: 10 < 15, so `need 5 more` and the machine stays in HAS_MONEY keeping the 10. Insert 5 makes balance 15, select B dispenses with change 0, chips stock now 0. Insert 20, select B: sold out, so the full 20 is refunded and state returns to IDLE. Cancel in IDLE refunds 0, because balance was already reset. No path leaves money behind.
 
-Try it yourself. With price `20`, after only `insert(10)`, what does `vend` return, and how many coins remain?
+Now exact change. Price 20. The coin box holds one 10 coin and one 5 coin, nothing else. Customer inserts 50 and selects: change due is 30, but the box can make at most 15. Then the customer inserts 20 exactly and selects. Guess both lines.
+
+```java ExactChange.java run
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+class ChangeMachine {
+    final int price = 20;
+    int stock = 1;
+    int balance;
+    final Map<Integer, Integer> coinBox = new LinkedHashMap<>();
+
+    ChangeMachine() {
+        coinBox.put(10, 1);
+        coinBox.put(5, 1);
+        coinBox.put(1, 0);
+    }
+
+    // Greedy: largest denomination first, limited by counts.
+    // Returns coins to pay, or null if exact change is impossible.
+    Map<Integer, Integer> planChange(int amount) {
+        Map<Integer, Integer> plan = new LinkedHashMap<>();
+        int remaining = amount;
+        for (Map.Entry<Integer, Integer> e : coinBox.entrySet()) {
+            int coin = e.getKey();
+            int use = Math.min(e.getValue(), remaining / coin);
+            if (use > 0) {
+                plan.put(coin, use);
+                remaining -= use * coin;
+            }
+        }
+        return remaining == 0 ? plan : null;
+    }
+
+    String insertAndSelect(int amount) {
+        balance += amount;
+        if (stock == 0) {
+            int refund = balance;
+            balance = 0;
+            return "sold out, refund " + refund;
+        }
+        if (balance < price) {
+            return "need " + (price - balance) + " more";
+        }
+        Map<Integer, Integer> change = planChange(balance - price);
+        if (change == null) {
+            int refund = balance;
+            balance = 0;
+            return "cannot make change, refund " + refund;
+        }
+        for (Map.Entry<Integer, Integer> e : change.entrySet()) {
+            coinBox.merge(e.getKey(), -e.getValue(), Integer::sum);
+        }
+        stock--;
+        int paid = balance - price;
+        balance = 0;
+        return "dispensed, change " + paid;
+    }
+}
+
+public class ExactChange {
+    public static void main(String[] args) {
+        ChangeMachine machine = new ChangeMachine();
+        System.out.println(machine.insertAndSelect(50));
+        System.out.println(machine.insertAndSelect(20));
+        System.out.println("stock left " + machine.stock);
+    }
+}
+```
+
+**Expected output**
+
+```output
+cannot make change, refund 50
+dispensed, change 0
+stock left 0
+```
+
+Change due on the first attempt is 50 − 20 = 30. Greedy takes one 10 and one 5, reaching 15, with 15 still remaining and no coins left, so the plan fails and the machine refunds the full 50 without dispensing — stock stays 1, which the second attempt proves by succeeding. Exact payment needs change 0, which is always makable, so the item dispenses. The check-before-dispense order turned a money-eating failure into a clean refusal.
+
+Try it yourself. Balance 30 in HAS_MONEY, item price 20, stock 1, coin box can make 10. The customer selects, then immediately selects again without inserting. What are the two answers?
 
 :::answer
-`need 10`. `10 < 20` is true, so the refund branch does not run. The coins stay at `10`. The box does not go to zero. A later `insert(10)` makes the total `20`. Vend then returns `item refund 0`, because the change is `20 - 20`.
+First: dispensed, change 10, state back to IDLE with balance 0. Second: insert money first, because the machine is IDLE and selection is refused before any item or stock check. The reset balance is what protects the next customer from spending leftover money.
 :::
 
 ## Common mistakes
 
-- Forgetting `coins = 0` on vend, so the next customer buys with the leftover coins.
-- Returning the price instead of `coins - price`. On `50` the change is `30`, not `20`.
-- Returning the number on cancel and leaving the coins in the field. The second cancel would return `15` again.
-- Treating a short insert as an item. When `coins < price` the line is `need`.
-- Treating the second cancel as an error. `refund 0` means the box was already empty.
+- Boolean flags instead of a state, allowing impossible combinations like dispensing while idle.
+- Dispensing before checking that exact change can be made.
+- Forgetting to zero the balance after a sale, sold-out refund, or cancel.
+- Keeping money on a sold-out selection instead of refunding in full.
+- Decrementing stock without checking it, so stock goes negative.
+- Assuming greedy change works for every coin system and every limited coin box.
 
 ## Summary
 
-- **State.** The coin field is the state. Vend and cancel bring it to zero.
-- **Change.** Price `20` and insert `50` print `inserted 50`, then `item refund 30`.
-- **Clear.** The refund is `50 - 20`, and the box becomes `0` so the next customer cannot buy with it.
-- **Cancel.** The first cancel of `15` is `refund 15`. The second is `refund 0`.
-- **Need.** Short coins do not give the item. The field stays until cancel or enough coins arrive.
+- **State machine on paper first.** IDLE and HAS_MONEY, with a row for every event.
+- **Balance zero means IDLE.** Every exit from HAS_MONEY resets balance, except money-short top-up.
+- **Checks before action.** Stock, money, and change feasibility all pass before dispensing.
+- **Refunds are full and immediate.** Sold out, impossible change, and cancel all return the whole balance.
+- **Greedy change with a caveat.** Fine for standard coins; limited boxes may need search.
 
-The next course is the Java Concurrency course, where more than one piece of work runs at the same time.
+This closes the case-study set: allocation, holding, sweeping, splitting, caching, board rules, and now state machines — the same few ideas wearing different clothes.
 
 ## Practice
 
-1. After `insert(50)` and `vend`, what does a second `vend` return? How many coins are there?
+1. Machine in HAS_MONEY with balance 25. Item price 30, stock 2. Customer selects, then cancels. What two answers, and what state after each?
 
 :::answer
-`need 20`. The first vend returned refund `30` and set `coins = 0`. `0 < 20` is true. The item is not given again. After `need`, the coins stay `0`, because the short branch does not write the field. The clear mattered so this second vend cannot give an item from the leftover `30`.
+Select answers `need 5 more` and stays in HAS_MONEY with balance 25 kept for top-up. Cancel then refunds the full 25 and returns to IDLE with balance 0. Money-short is the only selection outcome that keeps the balance; cancel always returns everything.
 :::
 
-2. On a `CancelTill`, after `insert(15)`, if you clear the field before `cancel`, what is the first refund line?
+2. Coin box: one 20 coin, no smaller coins. Price 15, customer inserts 50. Change due 35. What happens, and what if the customer then inserts 15?
 
 :::answer
-`refund 0`. `cancel` starts with `back = coins`. If the field is already `0`, `back` is `0`. The sample saves first, then clears, so the line is `refund 15`. Clearing before the return, without the save, does not give the customer their `15`.
+The sale is refused with a full refund of 50: greedy can pay at most one 20 coin toward 35, leaving 15 unmakable, so change is impossible and nothing dispenses. Inserting exactly 15 then succeeds with change 0, because exact payment never needs the coin box.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why is the refund 30 when 50 was inserted and the price is 20?
+Why an explicit state machine instead of flags?
 ---
-`vend` sees that `50 < 20` is false. `refund = coins - price`, which is `30`. Then `coins = 0`. The line is `item refund 30`. The price does not go back. It is the sale. The change goes out. If you return the price itself, the customer gets `20` and the account of the `30` is wrong. The box is zero, so the next customer does not buy with these coins.
+Flags allow combinations that should not exist, like dispensing with no money, and every method must re-check every flag. A single state field plus a transition table makes allowed events per state obvious and testable row by row. Say it in one line: "One state field, one table, no impossible combinations."
 :::
 
 :::qa
-Why does the second cancel return 0?
+When do you check exact change, and why?
 ---
-The first `cancel` sets `back = 15`, sets `coins = 0`, and returns `refund 15`. The second call finds `back` equal to `0`, because the field was already cleared. The line is `refund 0`. That is not a separate error string. It is the same field. `CancelTill` does not know a price, so it does not compute change. It returns the whole box, or `0` when the box is empty.
+Before dispensing, as part of the selection checks. If change cannot be made, refund the full balance and keep the item. Dispensing first and failing change afterwards means the machine ate money it cannot return, which is the one failure customers never forgive.
 :::
 
 :::qa
-Why is there no item when the coins are short?
+Is greedy change-making always correct?
 ---
-When `coins < price`, `vend` returns `"need "` plus the gap that is left. `insert(10)` with price `20` is `need 10`. The coins stay at `10`. That branch does not zero the field. A later insert can join. When the total reaches `20`, the refund is `0` and the item is given. Calling short money an item gives the sale without the price.
+For standard denomination sets with unlimited coins, greedy works. With a limited coin box it can fail even when a solution exists, and for unusual denominations it can be wrong outright. The safe general method is a small search or DP over the box contents. In this design the box is small, so that cost is acceptable; I would state the caveat rather than claim greedy is universal.
 :::
 
 :::qa
-Why do both vend and cancel set the box to zero?
+How do you add card payment later?
 ---
-After either one the box must be empty, or the next customer buys with the previous coins. Vend zeros the box because the change has left and the price stayed with the sale. Cancel zeros the box because the whole box went back and there was no sale. The work is different. The final field is `0` in both. The second cancel shows that `0` as `refund 0`.
+As a new row in the table, not a rewrite. Card payment skips balance and change: select with card goes IDLE to dispensing on payment success, or stays IDLE on failure. Stock checks stay identical. The state machine absorbs the feature because events and states were explicit from the start.
 :::

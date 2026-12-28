@@ -2,128 +2,173 @@
 title: "Vending machine"
 slug: vending-machine
 section: lld
-description: "Price 20 hai, 50 daalo, refund 30. Cancel poora box lautata hai, aur doosra cancel 0 lautata hai."
-tags: ["vending", "refund", "state"]
+description: "Saaf state machine IDLE aur HAS_MONEY, stock aur sold-out handling, cancel refund, aur dispense se pehle exact change check."
+tags: ["vending", "state-machine", "change", "inventory"]
 code: java
 template: concept
 ---
 
 ## Why it matters
 
-Vending machine ka core state ek hi field hai: box mein kitne coins hain. `vend` aur `cancel` dono is field ko zero par le aate hain, lekin dono ka kaam bilkul alag hai—`vend` item ki price rakhkar bacha hua change lautata hai, jabki `cancel` bina item diye poora box wapas kar deta hai. Interviewer aksar poochta hai ki doosra `cancel` `0` kyun return karta hai. Asli job mein agar box clear karna bhool jaayein, to agla customer pichhle customer ke bache hue coins se item kharid lega.
+Vending machine ek chhota box hai jise paisa kabhi nahi khana chahiye. Coin daalo, item chuno, item aur exact change pao — ya har coin wapas pao. Bug sab operation ke order mein hain: change check karne se pehle dispense karna, sold-out selection ke baad coin rakh lena, agle customer ko pichhle customer ke bache balance se kharidne dena. Interviewer isse dekhta hai ki aap state saaf model karte ho ya flag bikher ke ummeed karte ho.
+
+Asli job mein: payment terminal, ticket machine, aur checkout flow yahi state machine hain bade number ke saath.
 
 ## Definition
 
-Coin box ek integer balance hai, aur sirf `vend` ya `cancel` hi use zero par laate hain—English mein is number ko machine state kehte hain. `vend` tabhi item deta hai jab coins price se kam na hon aur `coins - price` change lautata hai, jabki `cancel` box mein rakha poora paisa wapas kar deta hai.
-
-Chhota example: price `20` aur `insert(50)` par `inserted 50` aur phir `item refund 30` print hota hai; `cancel` wale example mein `15` daalne par pehla refund `15` aur doosra `0` aata hai.
+Machine ko sakht script wala dukaan-daar samjho. Bina paisa daale woh sirf coin leta hai. Coin andar jaayein to woh aur coin, selection, ya cancel leta hai. Selection pe woh teen cheezein check karta hai — item stock mein hai, paisa kaafi hai, change mumkin hai — aur tabhi item aur change ek saath deta hai. Wahi script **state machine** hai: naam wali state, aur har state ke liye exactly kaun se event allowed hain aur woh kahan le jaate hain.
 
 ## How it works
 
-### Vend change deta hai aur box zero karta hai
+### Pehle requirements
 
-`CoinMachine` constructor se `price` leta hai aur `coins` `0` se shuru hota hai. `insert(amount)` `coins += amount` karke `"inserted " + coins` return karta hai, isliye ek se zyada inserts aapas mein jud jaate hain; sample ek baar `50` daalta hai, jisse `inserted 50` print hota hai.
+- Item ka code, price, aur stock count hai. Sold-out item chunna daala paisa refund karta hai.
+- Daala paisa balance banke judta hai. Cancel poora balance lautata hai aur zero pe reset karta hai.
+- Safal bikri change = balance − price lautati hai, stock ek kam karti hai, aur balance zero pe reset karti hai.
+- Balance price se kam ho to machine farak maangti hai aur balance rakhti hai, taaki customer top up kar sake.
+- Coin box se exact change na ban sake to bikri dispense se pehle mana hoti hai aur poora balance refund hota hai.
+- Galat coin aur unknown item code state badle bina mana hote hain.
 
-`vend` sabse pehle `coins < price` check karta hai: agar paise kam hain, to yeh `"need " + (price - coins)` return karta hai aur `coins` ko waisa hi chhod deta hai taaki agla insert usi total mein jud sake. Kyunki `50`, `20` se chhota nahi hai, sample mein yeh branch nahi chalti.
+Scope se bahar: card payment, note acceptor, aur restock ki logistics. Cash andar, item aur change bahar.
 
-Jab coins kaafi hote hain, tab `refund = coins - price` (`50 - 20 = 30`) nikalta hai, `coins = 0` set hota hai, aur `"item refund " + refund` (`item refund 30`) return hota hai. Price `20` sale mein reh jaata hai aur sirf change bahar jaata hai, aur `coins` ko zero karne se agle customer ko `30` pehle se pade hue nahi milte. Agar aap `coins = 0` bhool jaayein, to doosra `vend` `need 20` dene ke bajaye unhi bache hue coins se ek aur item de dega. Kyunki state seedha `coins` mein hai, kisi alag flag ki zaroorat nahi padti.
+### Classes aur state machine
 
-### Cancel poora box deta hai, price nahi jaanta
+```text
+VendingMachine  state, balance, items (code -> Item), coinBox
+Item            code, name, price, stock
+VendingMachine  insert(amount), select(code), cancel()
+```
 
-`CancelTill` mein `price` field hi nahi hai: `insert(15)` par `coin 15` print hota hai, aur `cancel()` pehle `back = coins` save karta hai, phir `coins = 0` karta hai, aur `"refund " + back` return karta hai. Clear karne se pehle `back` save karna zaroori hai—agar pehle `coins = 0` kar doge, to box mein `15` hone ke bawajood refund `0` milega.
+| Current state | Event | Next state | Action |
+| --- | --- | --- | --- |
+| IDLE | coin daalo | HAS_MONEY | balance += amount |
+| IDLE | item chuno | IDLE | Mana: pehle paisa daalo |
+| IDLE | cancel | IDLE | Refund 0 |
+| HAS_MONEY | coin daalo | HAS_MONEY | balance += amount |
+| HAS_MONEY | select, stock theek, paisa theek, change theek | IDLE | Dispense, change lautao, balance = 0 |
+| HAS_MONEY | select, paisa kam | HAS_MONEY | Farak maango, balance rakho |
+| HAS_MONEY | select, sold out | IDLE | Poora balance refund |
+| HAS_MONEY | select, change namumkin | IDLE | Poora balance refund, no dispense |
+| HAS_MONEY | cancel | IDLE | Poora balance refund |
 
-Pehla `cancel()` `refund 15` print karta hai, aur doosra `cancel()` `0` padhta hai kyunki pehli call box khaali kar chuki hai, isliye `refund 0` print hota hai. Yeh `0` koi error ya `"already cancelled"` message nahi hai—yeh bas `coins` field ki current value `0` dikhata hai.
+Is table mein do design baatein chhupi hain. Pehli, is simple machine mein alag DISPENSING state nahi hai kyunki code mein dispensing turant hai; motor wali asli machine woh jodegi, aur DISPENSING ke dauraan insert aur cancel mana honge. Yeh bolna dikhawa karne se behtar hai. Doosri, "paisa kam" ke alawa HAS_MONEY se bahar ka har raasta balance zero pe reset karta hai. Wahi ek invariant — balance exactly tab zero hai jab state IDLE hai — bache paise wale bug rokta hai.
 
-`vend` ke ulta, `cancel` koi change nahi nikalta kyunki sale hui hi nahi, isliye poore `15` wapas jaate hain. Dono operations `coins` ko `0` par chhodte hain, bhale hi beech ka hisaab alag ho.
+### Design flow: select pehle check karta hai, phir karta hai
 
-### Kam coins vend nahi karte
+Selection koi badlaav se pehle saare check chalata hai: item hai, stock zero se upar hai, balance kam se kam price hai, aur change coin box se ban sakta hai. Jab sab pass hon tabhi woh dispense karta hai, stock ghataata hai, change deta hai, aur balance zero karta hai. Order change ke liye sabse zyada matter karta hai: jo machine pehle dispense karke phir dhoondhti hai ki woh 30 rupye change nahi bana sakti, usne woh paisa liya jo woh lauta nahi sakti. Change ki sambhavna pehle check karna us failure ko saaf refund mein badal deta hai. Greedy change banana — sabse bada coin pehle — is chapter ke example jaise standard coin set 1, 5, 10, 20 ke liye kaam karta hai, lekin har coin system ke liye sahi nahi hai; limited coin count ke saath chhoti search ya DP surakshit aam jawab hai, aur yeh bolna bina overbuild kiye gehrai dikhata hai.
 
-`coins < price` hone par koi item nahi milta: price `20` par `insert(10)` karne se `vend` `need 10` return karta hai aur `10` box mein hi rehta hai. Agla `insert(10)` total ko `20` kar dega, jiske baad `vend` item aur `item refund 0` dega.
+### Trade-offs
 
-Kabhi bhi `price` ko refund mat banao: `50` daalne par `20` lautana galat hai kyunki customer ko `30` wapas chahiye aur machine ko `20` rakhne hain. Code `coins - price` return karke box ko `0` kar deta hai, isliye sale is baat se hi pata chal jaati hai ki refund sirf bacha hua change hai, poora insert kiya gaya paisa nahi.
+| | Saaf state enum | Boolean flag | State pattern class | Greedy change |
+| --- | --- | --- | --- | --- |
+| Kya hai | Ek state field, har event pe switch | hasMoney, dispensing, soldOut flag | Har state ki ek class | Sabse bada coin pehle |
+| Syntax | `enum State { IDLE, HAS_MONEY }` | `boolean hasMoney` | `State` interface, kai class | Denomination ulta order loop |
+| Kab use karein | Kam state, interview jawab | Lagbhag kabhi nahi | Kai state, har state ka jatil behaviour | Standard coin denomination |
+| Speed ya memory | Ek field, saaf table | Flag ek doosre se takra sakte hain | Zyada file, saaf transition | Tez; ajeeb coin set ke liye galat |
+| Aam galti | Ek transition row bhoolna | Namumkin flag combination | Do state ke liye overkill | Maan lena greedy hamesha kaam karta hai |
 
-| | Vend | Cancel |
+Transition table ke saath state enum chuno. State-pattern class tab lo jab state chaar-paanch se badhein aur har ek asli behaviour rakhe, usse pehle nahi.
+
+### Failure modes
+
+| Failure | Kya toot-ta hai | Bachav |
 | --- | --- | --- |
-| Kya hai | Sale, change `coins - price` | Sale nahi, poora box wapas |
-| Syntax | `coins = 0` aur `item refund` | `back = coins` phir `coins = 0` |
-| Kab use karo | Coins price se kam na hon | Item nahi liya, user ruk gaya |
-| Speed ya memory | Ek subtract, ek clear | Ek clear, subtract nahi |
-| Common pitfall | Price ko hi refund kar dena | Number dekar field mein coins chhod dena |
+| Change check se pehle dispense | Item bahar, change namumkin, paisa khaya gaya | Dispense se pehle change ki sambhavna check karo; failure pe refund |
+| Bikri ke baad balance reset nahi | Agla customer bache coin kharch karta hai | HAS_MONEY se har bahar jaana balance zero karta hai |
+| Sold-out selection paisa rakhta hai | Customer kuch na milne ke liye deta hai | Sold out poora balance refund karke IDLE pe laut-ta hai |
+| Stock negative jaata hai | Jo item hai hi nahi woh bechna | Dispensing wale step mein stock zero se upar check karo |
+| IDLE mein cancel purani amount refund | Muft paisa | Refund balance field hai, jo IDLE mein 0 hai |
+| Unknown item code crash | Machine sabke liye band | Code map mein dekho; na mile matlab mana, state bina badlaav |
 
-Coins price cover karein to vend chuno. Sale na ho to cancel chuno. Dono `coins` ko `0` karte hain.
+### Extensibility, bina over-engineering ke
+
+Card payment: doosra payment tareeka jo balance aur change poori tarah chhod deta hai; state table ko ek row milti hai, rewrite nahi. Zyada denomination: coin box denomination se count ka map hai, pehle se uske liye bana hua. Restock mode: ek ADMIN state jahan select mana hain. Abhi kya nahi banana: do-state machine ke liye har state ki class, ya fixed price ke liye pricing engine. Table hi design hai; code uske peeche row by row chalta hai.
 
 ## Example
 
-Cola `20` ka hai. `50` daalne pe refund kitna hai? Dono lines output se pehle guess karo.
+Item: `A` cola price 20 stock 2, `B` chips price 15 stock 1. Sequence: insert 50, select A, select B, insert 10, select B, insert 5, select B, insert 20, select B, cancel. Output se pehle saari das line guess karo.
 
-```java VendRefund.java run
-class CoinMachine {
-    private final int price;
-    private int coins;
+```java VendingMachineDemo.java run
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-    CoinMachine(int price) {
+class Item {
+    final String name;
+    final int price;
+    int stock;
+
+    Item(String name, int price, int stock) {
+        this.name = name;
         this.price = price;
+        this.stock = stock;
+    }
+}
+
+class VendingMachine {
+    enum State { IDLE, HAS_MONEY }
+
+    State state = State.IDLE;
+    int balance;
+    final Map<String, Item> items = new LinkedHashMap<>();
+
+    void addItem(String code, String name, int price, int stock) {
+        items.put(code, new Item(name, price, stock));
     }
 
     String insert(int amount) {
-        coins += amount;
-        return "inserted " + coins;
+        balance += amount;
+        state = State.HAS_MONEY;
+        return "inserted, balance " + balance;
     }
 
-    String vend() {
-        if (coins < price) {
-            return "need " + (price - coins);
+    String select(String code) {
+        if (state == State.IDLE) {
+            return "insert money first";
         }
-        int refund = coins - price;
-        coins = 0;
-        return "item refund " + refund;
-    }
-}
-
-public class VendRefund {
-    public static void main(String[] args) {
-        // Cola costs 20. Insert 50. The machine gives the item and refunds 30.
-        CoinMachine machine = new CoinMachine(20);
-        System.out.println(machine.insert(50));
-        System.out.println(machine.vend());
-    }
-}
-```
-
-**Expected output**
-
-```output
-inserted 50
-item refund 30
-```
-
-`insert` coins ko `50` karta hai. `50 < 20` false hai. Refund `30` hai. Phir coins `0` hain. Line item aur change dono bolti hai. Price `20` print nahi hota. Woh box se kat kar sale mein reh jaata hai.
-
-Ab cancel. `15` daalo, cancel karo, phir dubara cancel. Teen lines output se pehle guess karo.
-
-```java CancelRefund.java run
-class CancelTill {
-    private int coins;
-
-    String insert(int amount) {
-        coins += amount;
-        return "coin " + coins;
+        Item item = items.get(code);
+        if (item == null) {
+            return "no item " + code;
+        }
+        if (item.stock == 0) {
+            int refund = balance;
+            balance = 0;
+            state = State.IDLE;
+            return item.name + " sold out, refund " + refund;
+        }
+        if (balance < item.price) {
+            return "need " + (item.price - balance) + " more";
+        }
+        int change = balance - item.price;
+        item.stock--;
+        balance = 0;
+        state = State.IDLE;
+        return "dispensed " + item.name + ", change " + change;
     }
 
     String cancel() {
-        int back = coins;
-        coins = 0;
-        return "refund " + back;
+        int refund = balance;
+        balance = 0;
+        state = State.IDLE;
+        return "cancelled, refund " + refund;
     }
 }
 
-public class CancelRefund {
+public class VendingMachineDemo {
     public static void main(String[] args) {
-        // The item is out, so cancel returns the full 15. A second cancel returns 0.
-        CancelTill till = new CancelTill();
-        System.out.println(till.insert(15));
-        System.out.println(till.cancel());
-        System.out.println(till.cancel());
+        // Buy cola, top up for chips, then hit sold out and cancel.
+        VendingMachine machine = new VendingMachine();
+        machine.addItem("A", "cola", 20, 2);
+        machine.addItem("B", "chips", 15, 1);
+        System.out.println(machine.insert(50));
+        System.out.println(machine.select("A"));
+        System.out.println(machine.select("B"));
+        System.out.println(machine.insert(10));
+        System.out.println(machine.select("B"));
+        System.out.println(machine.insert(5));
+        System.out.println(machine.select("B"));
+        System.out.println(machine.insert(20));
+        System.out.println(machine.select("B"));
+        System.out.println(machine.cancel());
     }
 }
 ```
@@ -131,73 +176,161 @@ public class CancelRefund {
 **Expected output**
 
 ```output
-coin 15
-refund 15
-refund 0
+inserted, balance 50
+dispensed cola, change 30
+insert money first
+inserted, balance 10
+need 5 more
+inserted, balance 15
+dispensed chips, change 0
+inserted, balance 20
+chips sold out, refund 20
+cancelled, refund 0
 ```
 
-`insert` total `15` bolta hai. Pehla `cancel` `15` save karta hai, field `0` karta hai, `refund 15` deta hai. Doosra `cancel` `0` padhta hai. `refund 0` isliye hai kyunki pehli call coins nikal chuki thi. Price is file mein hai hi nahi.
+State pe chalo. Insert 50 IDLE → HAS_MONEY le jaata hai. Select A: stock theek, 50 ≥ 20, change 50 − 20 = 30, balance 0 ke saath IDLE pe wapas. IDLE mein select B koi item check se pehle mana hota hai. Insert 10, select B: 10 < 15, isliye `need 5 more` aur machine 10 rakhe HAS_MONEY mein rehti hai. Insert 5 balance 15 karta hai, select B change 0 ke saath dispense karta hai, chips stock ab 0 hai. Insert 20, select B: sold out, isliye poora 20 refund hota hai aur state IDLE pe laut-ti hai. IDLE mein cancel 0 refund karta hai, kyunki balance pehle se reset tha. Koi raasta paisa peeche nahi chhodta.
 
-Khud try karo. Price `20` pe sirf `insert(10)` ke baad `vend` kya return karega, aur coins kitne rehengen?
+Ab exact change. Price 20. Coin box mein ek 10 ka coin aur ek 5 ka coin hai, aur kuch nahi. Customer 50 daal ke select karta hai: change 30 banta hai, lekin box zyada se zyada 15 bana sakta hai. Phir customer exactly 20 daal ke select karta hai. Dono line guess karo.
+
+```java ExactChange.java run
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+class ChangeMachine {
+    final int price = 20;
+    int stock = 1;
+    int balance;
+    final Map<Integer, Integer> coinBox = new LinkedHashMap<>();
+
+    ChangeMachine() {
+        coinBox.put(10, 1);
+        coinBox.put(5, 1);
+        coinBox.put(1, 0);
+    }
+
+    // Greedy: largest denomination first, limited by counts.
+    // Returns coins to pay, or null if exact change is impossible.
+    Map<Integer, Integer> planChange(int amount) {
+        Map<Integer, Integer> plan = new LinkedHashMap<>();
+        int remaining = amount;
+        for (Map.Entry<Integer, Integer> e : coinBox.entrySet()) {
+            int coin = e.getKey();
+            int use = Math.min(e.getValue(), remaining / coin);
+            if (use > 0) {
+                plan.put(coin, use);
+                remaining -= use * coin;
+            }
+        }
+        return remaining == 0 ? plan : null;
+    }
+
+    String insertAndSelect(int amount) {
+        balance += amount;
+        if (stock == 0) {
+            int refund = balance;
+            balance = 0;
+            return "sold out, refund " + refund;
+        }
+        if (balance < price) {
+            return "need " + (price - balance) + " more";
+        }
+        Map<Integer, Integer> change = planChange(balance - price);
+        if (change == null) {
+            int refund = balance;
+            balance = 0;
+            return "cannot make change, refund " + refund;
+        }
+        for (Map.Entry<Integer, Integer> e : change.entrySet()) {
+            coinBox.merge(e.getKey(), -e.getValue(), Integer::sum);
+        }
+        stock--;
+        int paid = balance - price;
+        balance = 0;
+        return "dispensed, change " + paid;
+    }
+}
+
+public class ExactChange {
+    public static void main(String[] args) {
+        ChangeMachine machine = new ChangeMachine();
+        System.out.println(machine.insertAndSelect(50));
+        System.out.println(machine.insertAndSelect(20));
+        System.out.println("stock left " + machine.stock);
+    }
+}
+```
+
+**Expected output**
+
+```output
+cannot make change, refund 50
+dispensed, change 0
+stock left 0
+```
+
+Pehli koshish pe change 50 − 20 = 30 banta hai. Greedy ek 10 aur ek 5 leta hai, 15 tak pahunchta hai, 15 bacha rehta hai aur coin khatm, isliye plan fail hota hai aur machine bina dispense kiye poora 50 refund karti hai — stock 1 rehta hai, jo doosri koshish safal hoke saabit karti hai. Exact payment ko change 0 chahiye, jo hamesha ban sakta hai, isliye item dispense hota hai. Check-before-dispense order ne paisa khane wale failure ko saaf mana mein badal diya.
+
+Khud try karo. HAS_MONEY mein balance 30, item price 20, stock 1, coin box 10 bana sakta hai. Customer select karta hai, phir bina daale turant phir select karta hai. Do jawab kya hain?
 
 :::answer
-`need 10`. `10 < 20` true hai, isliye refund branch nahi chalti. Coins `10` pe rehte hain. Box zero nahi hota. Agla `insert(10)` total `20` karega. Tab vend `item refund 0` dega, kyunki change `20 - 20` hai.
+Pehla: dispensed, change 10, state balance 0 ke saath IDLE pe wapas. Doosra: insert money first, kyunki machine IDLE hai aur selection koi item ya stock check se pehle mana hota hai. Reset balance hi agle customer ko bacha paisa kharch karne se bachata hai.
 :::
 
 ## Common mistakes
 
-- Vend pe `coins = 0` bhoolna, taaki agla customer bache hue paise se kharid le.
-- Refund mein `coins - price` ki jagah price lautana. `50` pe change `30` hai, `20` nahi.
-- Cancel pe number return karke coins field mein chhod dena. Doosra cancel phir `15` dega.
-- Kam insert ko item maan lena. `coins < price` pe line `need` hai.
-- Doosre cancel ko error banana. `refund 0` ka matlab box pehle se khaali hai.
+- State ki jagah boolean flag, namumkin combination allow karna jaise idle hote hue dispensing.
+- Exact change ban sakta hai ya nahi check karne se pehle dispense karna.
+- Bikri, sold-out refund, ya cancel ke baad balance zero karna bhoolna.
+- Sold-out selection pe paisa rakhna, poora refund karne ki jagah.
+- Stock check kiye bina ghataana, taaki stock negative jaaye.
+- Maan lena greedy change har coin system aur har limited coin box ke liye kaam karta hai.
 
 ## Summary
 
-- **State.** Coin field hi state hai. Vend aur cancel use zero pe laate hain.
-- **Change.** Price `20` aur insert `50` pe pehli line `inserted 50` hai, phir `item refund 30`.
-- **Clear.** Refund `50 - 20` hai, aur box `0` ho jaata hai taaki agla customer na kharid le.
-- **Cancel.** `15` ka pehla cancel `refund 15` hai. Doosra `refund 0` hai.
-- **Need.** Kam coins item nahi dete. Field tab tak rehti hai jab tak cancel ya kaafi coin na aaye.
+- **Pehle kagaz pe state machine.** IDLE aur HAS_MONEY, har event ke liye ek row.
+- **Balance zero matlab IDLE.** HAS_MONEY se har bahar jaana balance reset karta hai, paisa-kam top-up ke alawa.
+- **Action se pehle check.** Stock, paisa, aur change ki sambhavna, sab dispense se pehle pass hote hain.
+- **Refund poora aur turant.** Sold out, namumkin change, aur cancel sab poora balance lautate hain.
+- **Caveat ke saath greedy change.** Standard coin ke liye theek; limited box ko search lag sakti hai.
 
-Agla course Java Concurrency hai, jahan ek se zyada kaam ek saath chalega.
+Yeh case-study set band karta hai: allocation, holding, sweeping, splitting, caching, board rule, aur ab state machine — wahi kuch idea alag kapdon mein.
 
 ## Practice
 
-1. `insert(50)` aur `vend` ke baad dubara `vend` kya return karega? Coins kitne hain?
+1. Machine HAS_MONEY mein balance 25 ke saath hai. Item price 30, stock 2. Customer select karta hai, phir cancel karta hai. Do jawab kya hain, aur har ek ke baad state kya hai?
 
 :::answer
-`need 20`. Pehle vend ne refund `30` diya aur `coins = 0` kiya. `0 < 20` true hai. Item dobara nahi milta. `need` ke baad bhi coins `0` rehte hain, kyunki kam wali branch field nahi likhti. Box clear isliye zaroori tha taaki yeh doosra vend bache hue `30` se item na de.
+Select `need 5 more` jawab deta hai aur top-up ke liye balance 25 rakhe HAS_MONEY mein rehta hai. Cancel phir poora 25 refund karke balance 0 ke saath IDLE pe laut-ta hai. Paisa-kam ekmatra selection result hai jo balance rakhta hai; cancel hamesha sab lautata hai.
 :::
 
-2. `CancelTill` pe `insert(15)` ke baad `cancel` se pehle field clear kar doge to pehli refund line kya hogi?
+2. Coin box: ek 20 ka coin, chhota coin koi nahi. Price 15, customer 50 daalta hai. Change 35 banta hai. Kya hota hai, aur customer phir 15 daale to?
 
 :::answer
-`refund 0`. `cancel` pehle `back = coins` karta hai. Field pehle se `0` ho to `back` `0` hai. Sample pehle save karta hai, phir clear karta hai, isliye `refund 15` hai. Clear ko return se pehle karna, save ke bina, customer ko uske `15` nahi deta.
+Bikri 50 ke poore refund ke saath mana hoti hai: greedy 35 ki taraf zyada se zyada ek 20 ka coin de sakta hai, 15 ban-na-mumkin chhod ke, isliye change namumkin hai aur kuch dispense nahi hota. Exactly 15 daalna phir change 0 ke saath safal hota hai, kyunki exact payment ko coin box kabhi nahi chahiye.
 :::
 
 ## Interview Q&A
 
 :::qa
-50 insert aur price 20 pe refund 30 kyun hai?
+Flag ki jagah saaf state machine kyun?
 ---
-`vend` dekhta hai `50 < 20` false hai. `refund = coins - price` hai, matlab `30`. Phir `coins = 0`. Line `item refund 30` hai. Price wapas nahi jaata. Woh sale hai. Change bahar jaata hai. Agar price hi return karo, customer ko `20` milenge aur `30` ka hisaab galat ho jaayega. Box zero hai, isliye agla customer in coins se nahi kharidta.
+Flag woh combination allow karte hain jo hone hi nahi chahiye, jaise bina paise dispensing, aur har method ko har flag dobara check karna padta hai. Ek state field plus transition table har state ke allowed event saaf aur row by row testable banata hai. Ek line mein bolo: "Ek state field, ek table, namumkin combination nahi."
 :::
 
 :::qa
-Doosra cancel 0 kyun deta hai?
+Exact change kab check karte ho, aur kyun?
 ---
-Pehla `cancel` `back = 15` karta hai, `coins = 0` karta hai, aur `refund 15` return karta hai. Doosri call `back` ko `0` paati hai, kyunki field pehle hi clear ho chuka. Line `refund 0` hai. Yeh alag error string nahi hai. Yeh wahi field hai. CancelTill price nahi jaanta, isliye woh change nahi nikalta. Woh poora box lautata hai, ya `0` jab box khaali ho.
+Dispense se pehle, selection check ke hisse ke roop mein. Change na ban sake to poora balance refund karo aur item rakho. Pehle dispense karke baad mein change fail karna matlab machine ne woh paisa khaya jo woh lauta nahi sakti, jo ek failure hai jise customer kabhi maaf nahi karta.
 :::
 
 :::qa
-Kam coins pe item kyun nahi milta?
+Kya greedy change banana hamesha sahi hai?
 ---
-`coins < price` pe `vend` `"need "` aur bacha hua farak return karta hai. `insert(10)` price `20` pe `need 10` hai. Coins `10` pe rehte hain. Branch field ko zero nahi karti. Agla insert jud sakta hai. `20` poora hone pe refund `0` hoga aur item milega. Kam paise ko item kehna sale ko bina price ke de deta.
+Unlimited coin wale standard denomination set ke liye greedy kaam karta hai. Limited coin box ke saath woh tab bhi fail ho sakta hai jab hal hai, aur ajeeb denomination ke liye woh seedha galat ho sakta hai. Surakshit aam tareeka box ke content pe chhoti search ya DP hai. Is design mein box chhota hai, isliye woh keemat chalegi; main greedy ko universal bolne ki jagah caveat bolunga.
 :::
 
 :::qa
-Vend aur cancel dono zero kyun karte hain?
+Baad mein card payment kaise jodoge?
 ---
-Dono ke baad box khali hona chahiye, warna agla customer pichhle coins se kharid lega. Vend zero isliye karta hai kyunki change nikal chuka aur price sale mein reh gaya. Cancel zero isliye karta hai kyunki poora box wapas ja chuka, sale hui hi nahi. Kaam alag hai. Aakhri field dono mein `0` hai. Doosra cancel us `0` ko `refund 0` karke dikhata hai.
+Table mein nayi row ke roop mein, rewrite ke roop mein nahi. Card payment balance aur change chhod deta hai: card ke saath select payment safal hone pe IDLE se dispensing jaata hai, ya failure pe IDLE rehta hai. Stock check wahi rehte hain. State machine feature ko sokh leta hai kyunki event aur state shuru se saaf the.
 :::

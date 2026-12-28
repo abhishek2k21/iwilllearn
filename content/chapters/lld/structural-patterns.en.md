@@ -52,6 +52,14 @@ In both cases, the rule lives in one dedicated class—`100` inside the adapter 
 
 Pick an adapter when the unit changes. Pick a decorator when the method stays and only a fee is added. Do not extend the shirt just to wrap it.
 
+### Where these two patterns fail
+
+An adapter that converts units can quietly lose money. `pay(99)` above returns `rupees 0`, so 99 paise vanish unless some other code records the remainder. In a real payment that is a bug, not a rounding choice. The fix is to decide the rule on purpose: keep paise as the stored unit end to end, or round by a written rule and record the difference. An adapter should translate the call, not silently change the amount.
+
+A decorator stack can also mislead. Order matters when one layer is a percentage: wrap first and then add ten percent gives `(800 + 40) * 110 / 100`, which is `924`. Ten percent first and then the wrap gives `800 * 110 / 100 + 40`, which is `920`. Same two layers, different totals, so the wrapping order is part of the price rule and belongs in one place, not scattered across callers. Deep stacks are also harder to debug, because the price is built by five objects and no single line shows the total. Keep the stack shallow and name each layer in the label, like `shirt+wrap` does.
+
+When not to use them: if you own both sides of the call, changing the old method to accept paise is usually simpler than keeping an adapter forever. And if only one extra fee will ever exist and it never combines with others, a plain field or a second method can be clearer than a wrapper class. The pattern pays when combinations or foreign interfaces are real, not imagined.
+
 ## Example
 
 What will `250` paise and `99` paise become through the adapter? Guess both lines before the output.
@@ -180,10 +188,10 @@ The next chapter is Strategy and observer, where a fare plan is swapped and one 
 
 ## Practice
 
-1. What does `pay(150)` return, and where did the remainder go?
+1. What does `pay(275)` return, how much is dropped, and what does `pay(100)` return?
 
 :::answer
-`rupees 1`. `150 / 100` in integer division is `1`. The remainder `50` is dropped. The till receives `1`, not `150`. The line is `rupees 1`. `rupees 2` happens when the paise are `200` or more, as with `250`.
+`rupees 2`. Integer division gives `275 / 100` as `2` and drops the remainder `75` paise. `pay(100)` returns `rupees 1` with nothing dropped, because 100 paise is exactly one rupee.
 :::
 
 2. If you make `WrapFee` a subclass of `PlainShirt`, where does a second wrap, an express fee, get stuck?
@@ -217,3 +225,5 @@ What is the interface difference between an adapter and a decorator?
 ---
 An adapter gives the caller a new method. `PaisePay.pay` and `LegacyTill.collectRupees` are not the same signature. A decorator does not change the caller's method. The plain shirt and the wrap both offer `price` and `label`. Change the unit with an adapter. Add a fee on the same calls with a decorator. Neither one edits the old class.
 :::
+
+**Say it in the interview:** An adapter changes the interface and must not silently change the amount, while a decorator keeps the interface and layers behaviour in a chosen order.

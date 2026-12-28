@@ -46,9 +46,21 @@ Choose a security group first, because the daily port rule is written there and 
 
 AWS generates the VPC ID (`vpc-...`) when you create the network, after which you add subnets, route tables, and security groups that open only the required application ports. The sample stops at the VPC CIDR so the core network boundary stays clear.
 
+### Route tables decide what public means
+
+A subnet is not public because of a checkbox. It is public because its **route table** sends `0.0.0.0/0` to an **Internet Gateway (IGW)**, and private because no such route exists. Every route table also has an implicit `local` route for the VPC CIDR, so subnets inside one VPC can always reach each other at the network layer; security groups then decide which ports actually connect. A subnet lives in exactly one Availability Zone, so a design that must survive one AZ failure needs subnets in at least two AZs.
+
+Private subnets often still need outbound internet for patches and API calls. A **NAT gateway** in a public subnet gives them outbound-only access: connections can start inside, but nothing outside can start one in. NAT is the classic cost trap. Assume rates of $0.045 per hour plus $0.045 per GB processed (check current pricing for your region): one NAT gateway left running costs 0.045 × 730 ≈ $32.85 a month before any data, and 100 GB through it adds 100 × 0.045 = $4.50. One NAT per AZ is the highly available pattern, so three AZs means about $98.55 a month in hourly charges alone; a single shared NAT is cheaper but becomes a single point of failure and pulls traffic across AZs, which itself is billed per GB. For S3 and DynamoDB, a **gateway VPC endpoint** avoids NAT entirely and has no hourly charge, which is why it is usually the first fix.
+
+### Failure modes worth naming
+
+If the NAT gateway's AZ goes down, private subnets routing through it lose outbound access even though their own AZ is healthy — that is the argument for AZ-local NAT. If you open SSH or a database port to `0.0.0.0/0` in a security group, the whole internet can try that port; scope the source to your IP or to another security group, for example letting the database accept 5432 only from the app tier's group. And if two VPCs share a CIDR range, you cannot peer them later without renumbering, so pick non-overlapping ranges on day one.
+
+**Where you'll see this in a real job:** you will place load balancers in public subnets, app servers and databases in private ones, and explain a surprise NAT bill line by line.
+
 ## Example
 
-The request below shows the VPC CIDR and a name tag. There is no subnet id. The account id is absent.
+The request below creates a VPC with CIDR `10.0.0.0/16` and a name tag. That range is a standard private example block, not any company's network.
 
 ```json create-vpc.json
 {
@@ -64,77 +76,82 @@ The request below shows the VPC CIDR and a name tag. There is no subnet id. The 
 }
 ```
 
-Guess whether the output contains a subnet id.
+After creating it, read the route table back. The IDs with `demo` in them are clearly-sample placeholders; real IDs are generated inside your account.
 
-```output
-shape accepted
-CidrBlock 10.0.0.0/16
-name demo-vpc
-no subnet id and no account id
+```sh
+aws ec2 create-vpc --cli-input-json file://create-vpc.json
+aws ec2 describe-route-tables \
+  --filters Name=vpc-id,Values=vpc-0demo1234567890a \
+  --query 'RouteTables[].Routes[].{Dest:DestinationCidrBlock,Target:GatewayId}'
 ```
 
-The output shows the CIDR and the name. There is no subnet id. There is no account id. `10.0.0.0/16` is an example range, not a company's network. This site did not create a VPC.
+First guess the result, then read the sample output. The output below is a sample of the route list shape.
 
-Try it yourself. What is the route difference between a public subnet and a private subnet?
+```output
+[
+  {"Dest": "10.0.0.0/16", "Target": "local"},
+  {"Dest": "0.0.0.0/0", "Target": "igw-0demo1234567890a"}
+]
+```
+
+Two routes matter. `10.0.0.0/16` to `local` means traffic inside the VPC stays inside. `0.0.0.0/0` to the IGW is what makes a subnet using this table public. Delete that second route and the same subnet becomes private — nothing else changes.
+
+Try it yourself: a private subnet needs to download OS patches. Which route do you add, and where does the NAT gateway itself live?
 
 :::answer
-A public subnet's route table has a route toward an internet gateway. A private subnet does not have that route. Keep the database private. Put the web tier in public only when traffic from outside is required. The sample JSON does not create a subnet. Do not give SSH `0.0.0.0/0`.
+Add `0.0.0.0/0` pointing to a NAT gateway, not to the IGW. The NAT gateway lives in a public subnet, because it needs the IGW route to reach the internet. Inbound connections from outside still cannot start, which is the point of private.
 :::
 
 ## Common mistakes
 
-- Treating `10.0.0.0/16` as a company's real network. It is an example range.
-- Copying the same CIDR into two projects, then struggling with overlap when you join them.
-- Giving SSH `0.0.0.0/0`. The whole internet can try that port.
-- Inventing a `subnet-` or `sg-` id. Those are created inside an account.
-- Setting the tag `ResourceType` to instance. The tag does not land on the VPC.
+- Opening SSH (22) or a database port to `0.0.0.0/0`. Scope the source to your IP or to the app tier's security group.
+- Calling a subnet private while its route table still sends `0.0.0.0/0` to the IGW. The route table decides, not the name tag.
+- Leaving a NAT gateway running after practice. At an assumed $0.045/hour it is about $32.85 a month even with zero traffic.
+- Using one shared NAT for every AZ without naming the trade-off: cheaper, but one AZ failure cuts outbound access for all.
+- Copying the same CIDR into every project. Overlapping ranges cannot be peered later without renumbering.
+- Writing return-traffic rules for a security group, or forgetting them in a NACL. Security groups are stateful; NACLs are stateless and need both directions, including ephemeral ports.
 
 ## Summary
 
-- **VPC.** It is your private network inside AWS. The sample CIDR `10.0.0.0/16` is an example.
-- **Subnet.** A public one has an internet route. A private one does not. Keep the database private.
-- **Group.** A security group names a port and a source. Do not give SSH to the world.
-- **ACL.** It is an extra filter on the subnet. Return traffic may need its own allow.
-- **Ids.** A subnet id, a group id, and an account id are not in this file.
+- **VPC.** Your private network inside AWS; `10.0.0.0/16` here is an example range with 65,536 addresses.
+- **Public vs private.** The route table decides: `0.0.0.0/0` to an IGW is public, no IGW route is private.
+- **NAT cost.** Outbound-only access for private subnets, billed hourly plus per GB; AZ-local NAT is the HA pattern.
+- **Security group vs NACL.** Groups are stateful and attach to instances; NACLs are stateless and guard whole subnets.
+- **Plan CIDRs.** Non-overlapping ranges on day one keep peering possible later.
 
-In the next chapter, Load balancer, you will read a target group and `/health`.
+Next chapter, load balancer: you will put one front door in the public subnets and keep the targets behind it.
 
 ## Practice
 
-1. Why is `10.0.0.0/16` not a company network?
+1. Your VPC is `10.0.0.0/16`. You need four subnets across two AZs: public and private in each. Give each subnet a `/24` CIDR and say how many addresses each has.
 
 :::answer
-It is an example of a private address that appears in courses and docs. It is not a company's real range. You can keep your own range different. Overlap between two VPCs makes joining them later hard, so do not leave the same copy in two projects without a reason. No network is created from the sample.
+One clean split: public-a `10.0.1.0/24`, private-a `10.0.2.0/24`, public-b `10.0.3.0/24`, private-b `10.0.4.0/24`. A `/24` has 256 addresses, of which AWS reserves 5 per subnet, leaving 251 usable. The exact numbers can differ; what matters is no overlap and both AZs covered.
 :::
 
-2. Why not give SSH to the world on a security group?
+2. A private app server must read from S3 all day, and the NAT bill is the biggest line. Name two fixes and the trade-off of each.
 
 :::answer
-`0.0.0.0/0` makes the whole internet the source. If SSH is open there, anyone can try it. Give the source only the address you actually log in from. The sample JSON has no security group at all. Do not invent a group id. Learn the security group first, and the network ACL later.
+First, add a gateway VPC endpoint for S3: S3 traffic then skips NAT, and the endpoint has no hourly charge. Second, check whether one NAT per AZ is really needed for this workload; dropping to one shared NAT cuts the hourly cost but makes that AZ a single point of failure and adds cross-AZ data charges.
 :::
 
 ## Interview Q&A
 
 :::qa
-How would you explain a VPC in one answer?
+What makes a subnet public or private?
 ---
-A VPC is the private network you define inside AWS. You write a CIDR range, in the sample 10.0.0.0/16, which is an example, not a company's network. A subnet is a piece of it. A public subnet has a route to an internet gateway. A private one does not. The database stays private. A subnet id, a security group id, and an account id are not in this file.
+Its route table. A public subnet routes 0.0.0.0/0 to an Internet Gateway; a private subnet has no IGW route. The name tag means nothing — only the route decides.
 :::
 
 :::qa
-Why are a security group and a network ACL different?
+Security group versus network ACL?
 ---
-A security group sits on an instance or a database. You write a port and a source, and return traffic is allowed on its own. A network ACL sits on the subnet and is stateless, so return traffic may need a separate allow. A beginner learns the security group first. Giving SSH 0.0.0.0/0 is a common mistake. The sample has neither id.
+A security group attaches to an instance and is stateful, so return traffic is allowed automatically and you write allow rules only. A NACL guards a whole subnet, is stateless, and needs numbered allow or deny rules in both directions, including ephemeral ports.
 :::
 
 :::qa
-Why is an internet gateway not enough on its own?
+Why is NAT gateway a cost trap?
 ---
-The gateway joins the VPC to the internet, but without a route table the traffic does not go. A public subnet has that route. You do not put that route in a private subnet. A NAT lets a private subnet go out without letting traffic in, and it costs money. This page does not start a NAT. The sample JSON does not create a gateway either.
+It charges per hour plus per GB processed, so an idle one still bills — at an assumed $0.045 an hour, about $32.85 a month. One per AZ is the highly available pattern, which multiplies that, so teams use gateway endpoints for S3 and DynamoDB to skip NAT where they can.
 :::
 
-:::qa
-Why not write a fake subnet id?
----
-A subnet id starts with subnet- and is created inside an account. Inventing one is like inventing an account id. The sample keeps only the CIDR and the name demo-vpc. The example output has no subnet id. When your id arrives, do not write it into this lesson. The tag ResourceType must be vpc, not instance.
-:::

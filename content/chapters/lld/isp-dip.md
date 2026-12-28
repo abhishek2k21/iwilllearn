@@ -48,6 +48,60 @@ Field `private final` hai, isliye `main` ne constructor mein jo port diya, `char
 
 Lane badal sakti ho to `PayPort` chuno, kyunki desk ka source same rehta hai aur interface par sirf `pay` rehta hai.
 
+### Fat interface, pehle aur baad mein
+
+Pehle ek interface `pay` aur `refund` dono rakhta hai. Wallet lane refund kar hi nahi sakti, isliye woh ek body likhti hai jo `unsupported` return karti hai. Woh body compile ho jaati hai, aur yehi jaal hai: interface par bharosa karne wala caller `refund` call karta hai aur use compile error ke badle runtime par mana milta hai. Baad mein `PayPort` sirf `pay` rakhta hai, aur refund apne chhote interface par rehta hai jise sirf refund wali lanes implement karti hain.
+
+```java FatPort.java run
+interface FatPay {
+    String pay(int amount);
+    String refund(int amount);
+}
+
+class WalletFat implements FatPay {
+    public String pay(int amount) {
+        return "wallet " + amount;
+    }
+
+    public String refund(int amount) {
+        return "unsupported";
+    }
+}
+
+interface PayOnly {
+    String pay(int amount);
+}
+
+class WalletLane implements PayOnly {
+    public String pay(int amount) {
+        return "wallet " + amount;
+    }
+}
+
+public class FatPort {
+    public static void main(String[] args) {
+        // Fat interface nakli refund majboor karta hai. Chhota port sirf pay maangta hai.
+        FatPay fat = new WalletFat();
+        System.out.println(fat.refund(70));
+        PayOnly small = new WalletLane();
+        System.out.println(small.pay(70));
+    }
+}
+```
+
+**Expected output**
+
+```output
+unsupported
+wallet 70
+```
+
+Failure modes aur imaandaar limits yeh hain:
+
+- `null` port ke saath DIP constructor se nikal jaata hai aur baad mein `charge` ke andar crash karta hai, wiring ki galti se bahut door. Constructor mein `null` jaancho taaki failure us caller ki taraf ishara kare jisne wiring ki thi.
+- Jis dependency ki sirf ek hi implementation kabhi hogi, aur jo tests mein kabhi fake bhi nahi hoti, uske liye interface sirf rasm hai. Concrete class par depend karo jab tak doosri implementation ya test double sach na ho.
+- Interfaces ko hadd se zyada baantne se har method ka ek interface banta hai aur constructor mein chhah ports aa jaate hain. Woh methods ek saath rakho jinhe wahi caller use karta hai. ISP is baare mein hai ki caller un methods par depend na kare jinhe woh kabhi call nahi karta, sabse chhote interface ke baare mein nahi.
+
 ## Example
 
 Card lane aur wallet lane `charge(100)` kya bolenge? Dono lines output se pehle guess karo.
@@ -174,10 +228,10 @@ Agla chapter UML hai, jahan class ka box naam, field, aur method dikhata hai.
 
 ## Practice
 
-1. `CheckoutDesk` ke andar `if (port card hai)` likhoge to nayi lane par kya edit hoga?
+1. Desk `new CheckoutDesk(new WalletLane())` se bani hai. `charge(250)` kya return karta hai, aur lane card hoti to desk mein kya badalta?
 
 :::answer
-Desk ki file khulegi, kyunki naya shabd us `if` mein judna padega. `PayPort` wale design mein nayi lane ek nayi class hai jo `pay` implement karti hai. `main` use constructor mein deta hai. `charge` waisa hi rehta hai, sirf `port.pay(amount)`. Desk lane ka naam nahi seekhti.
+`wallet 250`, kyunki `charge` `port.pay(250)` return karta hai aur wallet lane apna label aage jodti hai. Card ke liye desk mein kuch nahi badlega: `main` `new CardLane()` pass karega aur wahi `charge` `card 250` dega.
 :::
 
 2. Wallet refund na kare aur `PayPort` par `refund` ho, to compile kya maangega?
@@ -211,3 +265,5 @@ Refund alag interface par kyun jaata hai?
 ---
 Checkout refund call nahi karti. Use `PayPort` par rakhoge to `CardLane` aur `WalletLane` dono ko method likhna padega. Wallet refund na karti ho tab bhi compile use maangega. Doosra interface un lanes ke liye hai jo refund karti hain. Jo sirf pay karti hai, woh chhote `PayPort` par rehti hai.
 :::
+
+**Interview mein bolo:** Interface utna hi rakho jitna caller call karta hai, aur implementation bahar se pass karo taaki desk kabhi concrete lane ka naam na le.

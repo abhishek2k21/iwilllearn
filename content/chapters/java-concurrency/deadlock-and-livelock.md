@@ -14,6 +14,8 @@ Jab do threads do locks ko ulte order mein leti hain, to dono ek doosre ka intez
 
 ## Definition
 
+Ek one-lane bridge par do trucks socho, dono aadhe paar pahunche hue. Na koi aage badh sakta hai, na koi peeche hatne ko taiyaar hai. Locks bhi aise hi deadlock karte hain jab har thread woh pakde ho jo doosre ko chahiye.
+
 **Deadlock** waits ka ek aisa circle hai jisme har thread woh lock hold karti hai jo agli thread ko chahiye, aur koi bhi `unlock` nahi chal paata kyunki har thread agle lock ki call par ruki hai—English mein ise **circular wait** kehte hain. Ek fixed order (hamesha pehle `first`, phir `second`) is circle ko tod deta hai kyunki koi bhi thread baad wala lock pakad kar pehle wale lock ka intezaar nahi karti. Chhota example: dono threads yahi order follow karke `50` jodti hain, aur `join()` ke baad `100` print hota hai.
 
 ## How it works
@@ -36,15 +38,21 @@ Nested `synchronized` blocks ant mein ulte order mein release hote hain: pehle `
 
 **Starvation** teesri problem hai, jahan ek thread runnable ya waiting rehti hai jabki baaki threads baar-baar usse pehle lock le leti hain; fair `ReentrantLock` is starvation ko kam karne mein madad karta hai. Seedhe shabdon mein: deadlock hamesha ka wait hai, livelock bina progress ke hilna-dulna hai, aur starvation ek thread ka peechhe chhoot jaana hai jabki baaki aage badh rahi hon.
 
-| | Deadlock | Livelock |
-| --- | --- | --- |
-| Kya hai | Waits ka circle, koi unlock nahi | Threads hatt-ti rehti hain, step hota nahi |
-| Syntax | Ulta `synchronized` nest | Dono flags hamesha yield |
-| Kab use karo | Ise chalao mat, order same rakho | Ek baar hat kar ruk jao |
-| Speed ya memory | Threads park, `join` nahi laut-ta | Core vyast, kaam khatam nahi |
-| Common pitfall | Do objects ka order JDK pe chhodna | Bina ruke polite retry |
+| | Deadlock | Livelock | Starvation |
+| --- | --- | --- | --- |
+| Kya hai | Waits ka circle, koi unlock nahi chalta | Threads hat-ti rehti hain | Ek thread lock haarti rehti hai |
+| Syntax | Ulta `synchronized` nest | Dono flags hamesha yield karein | Unfair lock, busy contenders |
+| Kab use karo | Kabhi nahi; ek lock order rakho | Ek baar hato, backoff ke saath | Fair lock ise kam kar sakta hai |
+| Speed ya memory | Threads parked, `join` wapas nahi aata | Core busy, progress nahi | Baaki aage badhte hain, ek rukti hai |
+| Common pitfall | Lock order kismat par chhodna | Bina rukne wala polite retry | Wait ka matlab fairness maan lena |
 
 Kaun sa chunoon? Do locks hon to har thread pehle `first`, phir `second`. Hatna ho to ek baar hat kar flag false karo, taaki `done` aa sake.
+
+### Asli code mein deadlock dhoondhna aur todna
+
+Atke hue process ka ilaaj andaze se nahi, jaanch se hota hai. `jstack` ka thread dump har thread ko, uske pakde hue lock ko, aur jis lock ka woh wait kar rahi hai use dikhata hai, isliye circle naam ke saath dikh jata hai. Code mein `ThreadMXBean.findDeadlockedThreads()` un threads ki ids deta hai jo monitor ya ownable-synchronizer cycle mein hain, jinhe health check log kar sakta hai. Dono tools kuch theek nahi karte; woh bas batate hain ki kaun se do orders takraye.
+
+Rokne ke ek se zyada tareeke hain. Locks ko kisi stable key se order karo, jaise account id, taaki ulte direction ke transfers bhi ek hi sequence mein lock karein. Ids barabar ho sakti hon to us tie ke liye alag rule chahiye, kyunki identity hash codes ke unique hone ki guarantee nahi hoti. Ya timeout ke saath `tryLock` use karo: doosra lock na mile to pehla chhodo, thodi random der ruko, aur phir try karo. Random hissa zaroori hai, kyunki ek hi taal mein retry karne wali do threads bilkul upar wala livelock hai. Lock ka scope chhota rakhna bhi madad karta hai: lock pakde hue woh code kabhi mat chalao jo aapke control mein nahi hai, jaise koi listener, kyunki woh apne locks lene ki koshish kar sakta hai.
 
 ## Example
 
@@ -111,6 +119,50 @@ done
 
 `asides` `1` hota hai aur `aYields` false ho jata hai. Agli line `done` hai. Yeh do threads nahi hain. Yeh woh kahani hai jisme ghumta hua yield hata diya gaya hai. Flags true chhod kar loop lagana livelock hota. File use chalti nahi.
 
+Do transfers ulte directions mein chalte hain, 30 ek taraf aur 10 wapas. Dono lines guess karo.
+
+```java OrderedTransfer.java run
+public class OrderedTransfer {
+    static class Account {
+        final int id;
+        int balance;
+        Account(int id, int balance) { this.id = id; this.balance = balance; }
+    }
+    static void transfer(Account from, Account to, int amount) {
+        Account first = from.id < to.id ? from : to;
+        Account second = first == from ? to : from;
+        synchronized (first) {
+            synchronized (second) {
+                from.balance -= amount;
+                to.balance += amount;
+            }
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        // both directions lock the lower id first
+        Account a = new Account(1, 100);
+        Account b = new Account(2, 100);
+        Thread t1 = new Thread(() -> transfer(a, b, 30));
+        Thread t2 = new Thread(() -> transfer(b, a, 10));
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println(a.balance);
+        System.out.println(b.balance);
+    }
+}
+```
+
+**Expected output**
+
+```output
+80
+120
+```
+
+Dono calls account `1` ko account `2` se pehle lock karti hain, chahe paisa ulte directions mein jaye, isliye circle ban hi nahi sakta. Balances 100 - 30 + 10 = 80 aur 100 + 30 - 10 = 120 hain, chahe pehle koi bhi transfer chale.
+
 Khud try karo. `add` ki ek copy `second` ke andar `first` lock kare, aur doosri copy purana order rakhe. `join` ka kya hota hai?
 
 :::answer
@@ -123,7 +175,10 @@ Woh deadlock ho sakta hai. Ek thread `second` hold karke `first` ka wait kare, d
 - Yeh maan lena ki JDK aapke do objects ka order bana dega. Order aap likhte ho.
 - Livelock ko deadlock kehna. Deadlock park karta hai. Livelock chalta rehta hai aur khatam nahi hota.
 - Bina bound ke polite retry. Flag hamesha true ho to aside rukta nahi.
-- Sirf ek thread ka order theek rakhna. Doosri method ulta nest kare to circle phir ban sakta hai.
+
+- Lock pakde hue listener ya woh code chalana jo aapke control mein nahi hai. Woh aise lock ki taraf haath badha sakta hai jo aapko dikhai nahi deta.
+
+- `tryLock` ko turant aur doosri thread ki taal mein retry karna. Timeout aur random backoff lagao, warna deadlock livelock ban jata hai.
 
 ## Summary
 
@@ -137,16 +192,16 @@ Agla chapter Virtual threads aur CompletableFuture hai. Wahan sasta worker block
 
 ## Practice
 
-1. `SameLockOrder` `100` kyun print karta hai, aur ulta order file mein kyun nahi hai?
+1. Account `1` mein `200` hai aur account `2` mein `50`. Ek thread `1` se `2` ko 70 transfer karti hai; doosri `2` se `1` ko 20. Dono chhoti id ko pehle lock karti hain. Aakhri balances kya honge, aur deadlock kyun nahi ho sakta?
 
 :::answer
-Dono threads pehle `first` lock karti hain, phir `second`, aur `50` jodti hain. Koi `second` pakad kar `first` ka wait nahi karti, isliye circle banta nahi. Dono `join` print se pehle hain. Ulta nest deadlock ho sakta hai, isliye woh run nahi hota.
+Account `1` 200 - 70 + 20 = 150 par khatam hoga aur account `2` 50 + 70 - 20 = 100 par. Dono threads lock `1` ko lock `2` se pehle leti hain, isliye haarne wali bina kuch pakde wait karti hai aur circle nahi banta.
 :::
 
-2. `PoliteOnce` `aside 1` ke baad `done` kyun print karta hai?
+2. Do threads `tryLock` use karti hain: har ek ek lock leti hai, doosre par fail hoti hai, chhodti hai, aur bilkul ek jitni fixed der baad retry karti hai. Kaam kabhi khatam nahi hota, lekin dono threads chal rahi hain. Failure ka naam batao aur fix do.
 
 :::answer
-Dono flags shuru mein true hain, isliye ek aside gina jata hai aur `aYields` false ho jata hai. Agli line `done` hai. Loop nahi hai. Flags true reh kar wahi check ghumta to `done` aata nahi. Woh livelock yahan chalta nahi.
+Yeh livelock hai: progress ke bina harkat, kyunki retries ek hi taal mein rehti hain. Fix random backoff hai, ya isse behtar, ek global lock order taaki retry ki zaroorat hi na pade.
 :::
 
 ## Interview Q&A
@@ -174,3 +229,11 @@ tryLock deadlock kyun hata sakta hai aur livelock kyun bana sakta hai?
 ---
 `tryLock` doosri lock na de to pehli chhod sakta hai, isliye hold-and-wait toot-ta hai. Dono threads baar-baar chhod dein aur dubara try karen to kaam aage nahi badhta. Woh livelock hai. Is chapter ka sample fixed order rakhta hai aur woh retry loop nahi chalata.
 :::
+
+:::qa
+Chalte hue process mein deadlock kaise dhoondhte ho?
+---
+`jstack` se thread dump lo aur padho ki har thread kaun sa lock pakde hai aur kis ka wait kar rahi hai; cycle naam ke saath dikh jata hai. Code mein `ThreadMXBean.findDeadlockedThreads()` cycle wali threads ki ids deta hai jinhe health check log kar sakta hai. Phir wajah theek karo, aam taur par har jagah ek lock order laga kar.
+:::
+
+Interview mein aise bolo: "Deadlock ko mutual exclusion, hold-and-wait, no preemption, aur circular wait chahiye; ek global lock order circle ko tod deta hai. Livelock progress ke bina chalta rehta hai, isliye retries ko random backoff chahiye. Live deadlock main thread dump se dhoondhta hoon, andaze se nahi."

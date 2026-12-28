@@ -2,248 +2,161 @@
 title: Jaeger
 slug: jaeger
 section: observability
+template: concept
 code: none
-description: "Jaeger is a UI that shows traces. There is no trace count here, and the UI does not start."
-tags: [jaeger, tracing, ui, spans]
+description: "Jaeger architecture, sampling strategies, storage sizing math, and reading a trace's critical path."
+tags: [jaeger, tracing, sampling, storage]
 ---
 
-## Introduction
+## Why it matters
 
-Jaeger stores distributed traces and visualizes them as a span tree in a web UI, allowing you to look up a trace ID and see exactly which span was slow. You can explore the official [Jaeger docs](https://www.jaegertracing.io/docs/) for deployment details; note that the Google card is just a homepage reference, and this page does not start Jaeger or a collector.
+OpenTelemetry produces spans, but spans in a log file help nobody at 3 a.m. You need to search "slow checkout traces in the last hour" and see the span tree. That is Jaeger's job. Where you'll see this in a real job: after an alert fires, you open Jaeger, filter by service and error tag, and find which downstream span owns the latency.
 
-Because Jaeger is not running here, no trace throughput such as "10,000 traces per second" is claimed. Similarly, `trace-demo-1` is purely a placeholder that is not stored in any UI, and since the debug exporter from the previous chapter does not persist traces, Jaeger requires a dedicated exporter. Never put secrets, phone numbers, or customer payloads inside a span.
+## Definition
 
-## 1. What you look at
+**Jaeger** is an open-source distributed tracing backend: it receives spans, stores them, and serves a UI and API to search traces and draw the span tree. Example: you search service `checkout`, operation `POST /checkout`, minimum duration 500 ms, and open a trace whose `payment` span takes 640 ms of the 900 ms total.
 
-### 1.1 Tree
+## How it works
 
-In the Jaeger UI, the root span represents the incoming request, while child spans represent downstream database calls or service hops, and a long horizontal bar highlights a slow span. Our sample has no bar lengths because no trace was rendered—only the tree concept is shown.
+### Architecture: collector, query, storage
 
-Name each span after the operation it performs (such as `GET /checkout` or `db query`); if every span were simply named `request`, the tree would be useless.
+Applications send spans, usually OTLP to an OpenTelemetry Collector, which forwards them to Jaeger's collector. The collector validates and writes spans to storage. The query service reads storage and serves the UI. For local learning, one all-in-one container runs collector, query, and in-memory storage together; that memory storage loses everything on restart and is not a production setup. In production, separate the pieces so ingestion and querying scale independently, and put Kafka between collector and storage when traffic spikes would otherwise drop spans.
 
-### 1.2 Search
+Storage choices shape cost and operations. In-memory or Badger suits a laptop or small single-node setup. Cassandra suits very high write volume. Elasticsearch or OpenSearch gives rich tag search but costs more per span to index. Retention is a policy you set, commonly days to a few weeks, because trace volume grows linearly with traffic and sampling rate.
 
-Searching by a trace ID opens a single trace, while searching by service name lists recent traces. Here, that list is empty—and we do not even write a count of `0`—because the UI never ran. Never mistake a blank screen for zero traffic when the backend is not running.
+### Storage sizing math
 
-Searching for `trace-demo-1` will not return anything because it was never captured; your own local runs will generate real trace IDs that belong in your environment rather than this static lesson.
+Size it before you deploy. Suppose tail sampling keeps 100 traces per second, each trace averages 12 spans, and a stored span with indexes costs about 1 KB. That is 100 × 12 × 1 KB = 1.2 MB per second, about 104 GB per day, and roughly 726 GB for 7 days of retention, before replication. Double the sampling rate and you double the disk. This is why sampling and retention are budget decisions, not afterthoughts, and why keeping 100% of traces at high volume is rarely affordable.
 
-## 2. How data gets there
+### Sampling strategies
 
-### 2.1 Export
+Jaeger can also control sampling centrally: services poll the collector for a strategy. **Constant** samples all or nothing, fine for a laptop. **Probabilistic** keeps a fixed fraction, such as 0.01, decided at the head. **Rate limiting** caps traces per second per service, which protects storage when traffic spikes, though a busy service then samples a smaller fraction. **Adaptive** sampling adjusts per-operation probabilities toward a target traces-per-second, so rare operations are sampled more than hot ones. Remember the limit from the previous chapter: all of these are head decisions, made before the outcome is known, so rare errors can still be sampled away. Pair them with collector tail sampling when error traces must survive.
 
-Your application sends OTLP telemetry to the OpenTelemetry Collector, which then forwards traces to Jaeger via a Jaeger-compatible exporter. Because our sample collector used only the `debug` exporter, the Jaeger UI stays empty until you configure that export pipeline.
+### Reading a trace: critical path and clock skew
 
-Jaeger `all-in-one` is handy for local learning, whereas production deployments separate storage into dedicated backends. Check port numbers in the official documentation rather than copying static lesson notes as live ports.
+In the span tree, the longest span is not always the problem. Look at the **critical path**: the chain of spans that determines total duration. A 640 ms payment span inside a 900 ms checkout matters; a 600 ms span running in parallel with a 700 ms sibling may add nothing to the total. Gaps between a parent starting and its first child starting are often queueing, connection-pool waits, or serialization, not downstream work. Also expect **clock skew**: spans come from machines whose clocks differ by milliseconds, so a child can appear to start before its parent. Jaeger adjusts for skew in display, but tiny negative gaps are clock noise, not time travel. Span tags and events on the slow span usually name the cause: a retry, a lock wait, a slow query.
 
-### 2.2 Compare to logs
+Jaeger's Service Performance Monitoring derives RED-style metrics (rate, errors, duration) from spans, handy for spotting which operation degraded. Treat those as sampled estimates, not exact counts, when sampling is below 100%.
 
-Logs tell you *what* happened, while traces show *where* the time went—you need both during an outage. Jaeger alone will not display a detailed error message if you never recorded it in your logs or span events.
+### Trade-offs
 
-Metrics show aggregate rates across many requests, whereas a trace zooms in on a single request. When you have live data, Jaeger lets you inspect the exact slow request behind a tail-latency spike.
+| Row | In-memory / Badger | Cassandra | Elasticsearch / OpenSearch |
+| --- | --- | --- | --- |
+| What it is | Local or single-node storage | Distributed wide-column store | Search index over spans |
+| Best for | Learning, tiny deployments | Very high span write volume | Rich tag and text search |
+| Weakness | Data lost or node-bound | Operating a cluster is real work | Highest cost per span indexed |
+| Retention control | Restart or disk size | TTL per table | Index lifecycle policies |
+| Common pitfall | Shipping all-in-one to production | Under-provisioned disk and compaction | Indexing every tag, exploding cost |
 
-## 3. Reading a tree without numbers
+Pick in-memory only to learn; pick Cassandra when write volume dominates, and Elasticsearch or OpenSearch when tag search matters more than storage cost.
 
-### 3.1 Question
+### Failure modes and mitigations
 
-When reading a trace tree, ask one central question: *which span holds the time?* If the root span is long and its child spans are short, the application code itself is slow; if a child span is long, that downstream dependency is the bottleneck.
+**All-in-one in production.** The container restarts and every trace is gone, usually mid-incident. Mitigation: separate collector and query, use durable storage, and alert on ingestion drops.
 
-No millisecond figure such as `240 ms` appears here, because real durations belong to your own local runs.
+**Sampling hides the bug.** Probabilistic 1% head sampling keeps almost none of a rare failure. Mitigation: tail sampling in the collector for errors and slow traces, or adaptive sampling so rare operations get a higher rate.
 
-### 3.2 Errors on spans
+**Storage fills up.** Retention was set by hope, not math, and the disk fills during a traffic spike. Mitigation: compute GB per day from traces per second, spans per trace, and span size, then set retention and rate limits from that number.
 
-A span's status can be marked with an error flag, making it easy to filter for failed requests in the UI. Keep the full stack trace or error message in your logs and attach only a concise error status to the span—never dump full request bodies onto spans.
+**Tag cardinality makes search costly.** Indexing raw user ids or full URLs as tags bloats the index. Mitigation: bounded tag values such as route templates and status codes; identifiers stay searchable by trace id, not by index.
 
-The Google card is not a screenshot of their production traces; it simply illustrates that large engineering teams inspect individual requests through a tracing UI.
+**Clock skew misread as causality.** A child appears to start 30 ms before its parent and the team chases a phantom. Mitigation: keep NTP healthy, and read small offsets as skew, focusing on the critical path instead.
 
-## 4. What this page shows
+## Example
 
-### 4.1 Not a screenshot
+Run Jaeger all-in-one locally, then point the OpenTelemetry Collector exporter at it. This page does not start Jaeger; the output is a sample of the search result shape.
 
-We intentionally avoid attaching a static screenshot because it would show invented counts or durations that were never measured. Understand the span tree structure from text first, and keep your own screenshots when you run Jaeger locally.
-
-The example output states honestly that the UI did not start and `trace-demo-1` was not stored, with no fake trace list.
-
-### 4.2 Next human steps
-
-Inspecting a trace is just one step in incident debugging—not the whole incident. On-call rotations, runbooks, and postmortems come next, and Jaeger alone does not decide when to page someone.
-
-When you test this locally, read the `all-in-one` setup in the docs, send a single demo request, and inspect the resulting tree before writing any latency report.
-
-## 5. Commands and config
-
-These samples are real commands and real config shapes. The output under them is example output. This site does not start Docker, Kubernetes, Jenkins, or AWS while it builds.
-
-### 5.1 The file
-
-This Jaeger UI note is a real shape. There is no trace count, outage cost, or private phone number here. This site does not start Jaeger or a collector.
-
-```text jaeger.txt
-ui: not started
-stored traces: not claimed
-placeholder: trace-demo-1
+```sh
+# Local learning only: UI on 16686, OTLP gRPC on 4317.
+docker run --rm --name jaeger \
+  -e COLLECTOR_OTLP_ENABLED=true \
+  -p 16686:16686 -p 4317:4317 \
+  jaegertracing/all-in-one:latest
 ```
 
-Example output, not run in CI:
+A remote sampling strategy the collector can serve to services:
+
+```json
+{
+  "default_strategy": {
+    "type": "probabilistic",
+    "param": 0.01
+  },
+  "service_strategies": [
+    {
+      "service": "checkout",
+      "type": "ratelimiting",
+      "param": 50
+    }
+  ]
+}
+```
+
+Sample search result shape from the UI:
 
 ```output
-UI not started
-trace-demo-1 not stored
-no trace count
+service=checkout operation=POST /checkout traces=3
+slowest trace duration_ms=900 spans=12 errors=1
+longest span payment.charge duration_ms=640
 ```
 
-### 5.2 What you type next
+Dry run: the strategy says sample 1% by default, but `checkout` is rate-limited to 50 traces per second, so a traffic spike cannot flood storage from that service. In the UI you filter `checkout`, minimum duration 500 ms, and open the 900 ms trace. The critical path runs through `payment.charge` at 640 ms, so you read that span's tags and events next, not the parallel cache span. If no error trace appears, suspect head sampling before suspecting the service.
 
-When you have the tool installed, run the command yourself and compare. If a name in the example is demo, replace it with your own resource name. Do not copy a secret into the file.
+## Common mistakes
 
-## Speak it
-
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
-
-:::speak
-voice: en-US
-line: Jaeger shows a span tree. This page did not start it. | Use this about the UI.
-line: trace-demo-1 was not captured. | Use this about the placeholder.
-line: A blank UI is not zero traffic. | Use this when the screen is empty.
-line: Ask which span holds the time. | Use this when a tree exists.
-line: Keep the full error text in the log. | Use this with traces.
-line: Do not invent a millisecond for the lesson. | Use this about durations.
-:::
-
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+- Running the all-in-one image with in-memory storage in production and losing traces on restart.
+- Setting retention without the storage math, then filling the disk during an incident.
+- Expecting a 1% head sample to contain the one failing request you are debugging.
+- Reading the longest span instead of the critical path, and blaming parallel work.
+- Treating small clock-skew offsets as real ordering bugs.
+- Indexing high-cardinality tags like raw user ids and paying for it in the index.
 
 ## Summary
 
-- **1. What you look at.** In the UI the root span is the request and the children are a database or the next service. A long bar is a slow span. The sample has no bar length, because no trace was rendered. The idea is the tree. First say the difference between a span and a trace, then read the file.
-- **2. How data gets there.** The app sends OTLP to the collector. The collector can send to Jaeger with a Jaeger exporter. The sample collector was debug only, not a Jaeger exporter. The UI stays empty until you change the export. A postmortem is for learning, not blame. Do not invent an impact number. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
-- **3. Reading a tree without numbers.** The question is: which span holds the time. If the root is long and the child is short, the app itself is slow. If the child is long, that dependency is slow. Ask this when a tree is visible. There is no tree here.
-- **4. What this page shows.** We are not attaching a screenshot, because it could contain a count or a duration we did not measure. Understand the tree from text. When you run Jaeger, keep the screenshot as yours. A postmortem is for learning, not blame. Do not invent an impact number.
-- **5. Edge.** The Jaeger exporter was not in the sample.
+- **Jaeger stores and serves traces.** Collector writes spans, query serves search and the span tree; all-in-one is for learning.
+- **Storage is arithmetic.** 100 traces per second × 12 spans × 1 KB is about 104 GB a day, so sampling and retention are budget choices.
+- **Strategies are head decisions.** Constant, probabilistic, rate-limiting, and adaptive sampling decide before the outcome; tail sampling protects error traces.
+- **Read the critical path.** The chain that sets total duration matters, and small negative gaps are usually clock skew.
+- **Search needs bounded tags.** Route templates and status codes search well; raw ids bloat the index.
 
-## Practice Questions
+Next, the on-call chapter covers who gets paged when these traces show a real problem.
 
-1. What does Jaeger show?
+## Practice
 
-:::answer
-**Answer:** A span tree, by trace id.
-
-1. A long bar is a slow span.
-2. There is no bar length here.
-3. The UI did not start.
-
-**Edges:** No screenshot was attached.
-:::
-
-2. Will trace-demo-1 be found?
+1. Tail sampling keeps 250 traces per second. Each trace averages 8 spans and a stored span costs about 1 KB. Roughly how much storage per day, and for 14 days of retention before replication?
 
 :::answer
-**Answer:** No. It was not captured.
-
-1. Your run's id will differ.
-2. Do not paste it here.
-3. The debug exporter does not store.
-
-**Edges:** The Jaeger exporter was not in the sample.
+250 × 8 × 1 KB = 2 MB per second. Per day that is 2 × 86,400 = 172,800 MB, about 173 GB. Fourteen days is about 173 × 14 = 2,422 GB, roughly 2.4 TB before replication and index overhead.
 :::
 
-3. Is a blank UI zero traffic?
+2. A service does 2,000 requests per second with probabilistic sampling at 0.005. A bug affects 0.1% of requests. About how many traces of the bug are stored per minute?
 
 :::answer
-**Answer:** No, when the UI never started.
-
-1. A count of 0 is not written either.
-2. Export is required first.
-3. All-in-one is local.
-
-**Edges:** Read ports from the docs.
+Bug requests are 2,000 × 0.001 = 2 per second. Sampling keeps 0.5% of them, so 2 × 0.005 = 0.01 per second, about 0.6 per minute. Most minutes have no stored trace of the bug; tail sampling on errors would keep all 2 per second.
 :::
 
-4. Why both a log and a trace?
-
-:::answer
-**Answer:** The log says what happened. The trace says where time went.
-
-1. Error text stays in the log.
-2. Join on the same id.
-3. Metrics show a rate.
-
-**Edges:** There was no p99 here.
-:::
-
-5. Why is there no 240 ms?
-
-:::answer
-**Answer:** It will belong to your run, not a lesson fact.
-
-1. There is no tree here.
-2. The question is which span.
-3. Do not invent the number.
-
-**Edges:** If the root is long, the app is slow.
-:::
-
-6. Does Jaeger decide the page?
-
-:::answer
-**Answer:** No. It is one step.
-
-1. On-call comes next.
-2. The runbook comes next.
-3. Do not write a count report.
-
-**Edges:** There is no screenshot of Google traces.
-:::
-
-## Assignment
-
-On paper, write the Jaeger tree question: is the root long or the child. Call the trace id trace-demo-2 and write that it is a placeholder. Do not write a millisecond or a trace count. Write one line about why you want both a log and a trace.
-
-## Q&A
+## Interview Q&A
 
 :::qa
-What is Jaeger?
+How does Jaeger fit with OpenTelemetry?
 ---
-A UI for traces that shows a span tree. You search by id. This page does not start the UI and does not give a count.
-
-It is not Google's backend. The homepage is the example.
+Say: "OpenTelemetry is the standard and toolkit that produces and propagates spans, usually through a collector. Jaeger is one backend that stores those spans and serves search and the trace UI. Because the format is standard, I can swap the backend without changing application code."
 :::
 
 :::qa
-Why is the debug exporter not Jaeger?
+How do you size trace storage?
 ---
-Debug logs and does not store. Jaeger needs a separate export. That exporter was not in the sample, so the UI stays empty.
-
-All-in-one is for local learning. We are not starting it.
+Say: "I multiply traces kept per second by spans per trace by stored span size. A hundred traces a second, twelve spans each, one kilobyte a span is about a hundred gigabytes a day. Sampling rate and retention days then become explicit budget decisions, with replication on top."
 :::
 
 :::qa
-What does a blank screen mean?
+Which sampling strategy do you choose?
 ---
-The UI might never have started, or the export might be missing. Do not call it zero traffic. We do not even write a count of 0.
-
-trace-demo-1 is not present.
+Say: "Probabilistic head sampling is simple but drops rare errors at the same rate as healthy traffic. Rate limiting protects storage during spikes, and adaptive sampling gives rare operations a fairer share. When error traces must survive, I add tail sampling in the collector on error and latency policies."
 :::
 
 :::qa
-What do you ask a tree?
+How do you read a slow trace?
 ---
-Which span holds the time. A long root means the app is slow. A long child means the dependency is slow. There is no tree here.
-
-The milliseconds will belong to your run. Do not invent a number such as 240.
+Say: "I follow the critical path, the chain of spans that sets the total duration, not just the longest span, since parallel work may add nothing. Gaps before a child starts suggest queueing or pool waits. Small negative offsets are clock skew, and the slow span's tags and events usually name the cause."
 :::
-
-:::qa
-Why is Jaeger incomplete without logs?
----
-The full error text lives in the log. The trace shows time. The same id joins them.
-
-Metrics show a rate, not one request.
-:::
-
-:::qa
-What does this page's output not claim?
----
-No trace count, no stored trace-demo-1, and no screenshot. UI not started is the honest line.
-
-Do not paste your id here.
-:::
-

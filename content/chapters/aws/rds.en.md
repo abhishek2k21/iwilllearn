@@ -50,9 +50,19 @@ Choose RDS when you want to write SQL and do not want a host patch as daily work
 
 The template includes the identifier, engine, instance class, storage, master username, `PubliclyAccessible`, and `ManageMasterUserPassword`, while omitting the password, account ID, and endpoint. Change the identifier and instance class to match your test, keep `PubliclyAccessible` set to `false`, and treat the `20` GiB size as a starting example.
 
+### Multi-AZ is not a read replica
+
+These two get mixed up in every interview, so separate them cleanly. **Multi-AZ** keeps a synchronous standby in another Availability Zone. Writes commit on both, the standby is **not readable**, and if the primary or its AZ fails, RDS fails over to the standby automatically, usually within a minute or two, keeping the same endpoint. You pay for a second instance, so assume the instance cost roughly doubles: a class assumed at $0.017 per hour is about $12.41 a month single-AZ and about $24.82 with Multi-AZ (check current pricing). That money buys availability, not speed.
+
+A **read replica** is the opposite tool. Replication is asynchronous, so the replica can lag behind the primary — read your own write from a replica and you may see stale data. In exchange the replica is readable, so reporting queries and read-heavy traffic move off the primary, and a replica can be promoted to a standalone database during a disaster, accepting whatever lag it had. Pick Multi-AZ when the question is "what if this AZ dies"; pick read replicas when the question is "reads are crushing the primary". Production often runs both.
+
+Backups complete the picture. Automated backups give point-in-time restore within the retention window, but restoring creates a **new** instance with a new endpoint, so your app config must change — it is not an undo button on the same database. Test a restore before you need one; an untested backup is a hope, not a plan.
+
+**Where you'll see this in a real job:** you will keep the database in private subnets, let only the app tier's security group reach port 5432, and explain failover versus replica lag in design reviews.
+
 ## Example
 
-The create request below has no password field. The identifier is a placeholder. The account id is absent.
+The create request below makes a small PostgreSQL instance named `demo-orders-db`. `PubliclyAccessible` is `false`, and there is no password field: `ManageMasterUserPassword` lets RDS keep the master password in Secrets Manager.
 
 ```json create-db.json
 {
@@ -66,77 +76,77 @@ The create request below has no password field. The identifier is a placeholder.
 }
 ```
 
-Guess whether a password appears in the output.
+Create it with the CLI. In a real account you would also pass a DB subnet group and security group from your VPC; those IDs belong to your account, so they are not invented here.
 
-```output
-shape accepted
-identifier demo-orders-db
-password field absent
-no account id
+```sh
+aws rds create-db-instance --cli-input-json file://create-db.json \
+  --query 'DBInstance.{Id:DBInstanceIdentifier,Status:DBInstanceStatus,Public:PubliclyAccessible}'
 ```
 
-The output shows the shape. The identifier is a placeholder. The password field is absent. There is no account id. This site did not create a database.
+First guess the result, then read the sample output. The output below is a sample of the create response shape.
 
-Try it yourself. Why does `PubliclyAccessible` stay false?
+```output
+{"Id": "demo-orders-db", "Status": "creating", "Public": false}
+```
+
+`Status: creating` means the instance is still provisioning; the endpoint appears once it is `available`. `Public: false` confirms no public IP — only your VPC can reach it, and the security group decides which tier may connect.
+
+Try it yourself: reports are slowing down checkout writes. Multi-AZ, read replica, or both — and why?
 
 :::answer
-False does not open the database directly on the internet. The app connects from inside the network. Do not set true just because a laptop connection feels easy. A security group id is not invented here. The password is still not written in the JSON.
+A read replica. Reports are reads, so move them to a readable replica and keep writes on the primary. Multi-AZ would not help: its standby is not readable. Accept that report data may lag the primary by a little, which reports usually tolerate.
 :::
 
 ## Common mistakes
 
-- Writing `MasterUserPassword` in the JSON. It lands in git history.
-- Setting `PubliclyAccessible` to true so a laptop can connect directly.
-- Treating `demo-orders-db` as a production database. It is a placeholder name.
-- Inventing an endpoint or an account id. Both appear after create, not here.
-- Forgetting a snapshot when you delete a practice instance. The data goes away.
+- Setting `PubliclyAccessible: true` so your laptop can connect directly. Use a bastion, VPN, or Session Manager tunnel instead.
+- Writing `MasterUserPassword` into JSON or Git. Let RDS manage it in Secrets Manager, or enter it interactively.
+- Expecting to read from a Multi-AZ standby. It is synchronous and not readable; readable copies are read replicas.
+- Reading your own write from a read replica and calling the lag a bug. Replication is asynchronous; route read-after-write to the primary.
+- Deleting an instance without a final snapshot, or never testing a restore. Both are discovered at the worst moment.
+- Leaving a practice instance running. It bills by the hour like EC2, and Multi-AZ roughly doubles the instance cost.
 
 ## Summary
 
-- **Managed.** You write SQL. AWS patches the host. This is not daily SSH like EC2.
-- **Engine.** The sample is postgres. Class `db.t3.micro` and storage `20` are lesson choices.
-- **Password.** The field is absent. `ManageMasterUserPassword` true keeps it in Secrets Manager.
-- **Private.** `PubliclyAccessible` is false. A security group id is not invented.
-- **Name.** `demo-orders-db` is a placeholder. The endpoint is not in this file.
+- **Managed.** You pick the engine and write SQL; AWS provisions the host, patches it, and runs automated backups.
+- **Private.** `PubliclyAccessible: false` plus private subnets and a tight security group keep the database off the internet.
+- **Password.** No password in files: RDS manages it in Secrets Manager.
+- **Multi-AZ.** Synchronous standby, not readable, automatic failover — it buys availability at roughly double instance cost.
+- **Read replicas.** Asynchronous and readable, with lag — they buy read scale, not failover.
 
-In the next chapter, IAM, you will read a principal, an action, and least privilege.
+Next chapter, IAM: you will decide exactly who may call which AWS action, and on what.
 
 ## Practice
 
-1. Why is the password absent from the JSON?
+1. Checkout writes must survive an AZ failure, and a dashboard reads order totals that may be a few seconds stale. Which features do you enable, and what does each one protect?
 
 :::answer
-`ManageMasterUserPassword` true keeps the password in Secrets Manager. Write it in the JSON and git history keeps it. `demo_admin` is only a username. If the account does not show the feature, enter the password in the console, not in the repo. Do not print the password in logs.
+Multi-AZ for checkout: the synchronous standby takes over automatically if the primary's AZ fails, with the same endpoint. A read replica for the dashboard: reads move off the primary, and a few seconds of replica lag is acceptable for totals. Neither replaces the other.
 :::
 
-2. Why is `AllocatedStorage` 20 not a measured size?
+2. Assume your instance class costs $0.04 per hour. What is the monthly instance cost single-AZ, and with Multi-AZ? Use 730 hours.
 
 :::answer
-It is a lesson choice, not the measured size of a database. A production size should come from your own data. The class `db.t3.micro` is also a small class for a test. A running RDS costs money, so stop or delete it after practice. This page does not create an instance.
+Single-AZ: 0.04 × 730 = $29.20 a month. Multi-AZ runs a second instance, so roughly double: about $58.40 a month, before storage and backups. That doubling is the price of automatic failover, not of extra read capacity.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why is RDS different from a database on your own EC2?
+Multi-AZ versus read replica?
 ---
-On RDS you choose an engine, such as postgres, and write SQL. AWS patches the host. On EC2 you handle both the operating system and the engine. In the sample, PubliclyAccessible is false and the password is not in the JSON. ManageMasterUserPassword true keeps the secret in Secrets Manager. The account id and the endpoint are not in this file.
+Multi-AZ keeps a synchronous standby in another AZ that is not readable and takes over automatically on failure — it buys availability. A read replica replicates asynchronously, is readable, and can lag — it buys read scale. They solve different problems and production often runs both.
 :::
 
 :::qa
-Why is demo_admin not a password?
+How do you keep an RDS database off the internet?
 ---
-It is MasterUsername, a placeholder username. The password field is not in the sample at all. ManageMasterUserPassword true tells AWS to keep the password in Secrets Manager. Writing a password in the JSON is a git leak. Do not commit a connection string to a public repo either. Do not print the password in logs.
+PubliclyAccessible false, private subnets, and a security group that accepts the database port only from the app tier's group. For human access you use a bastion or tunnel, never a public database port.
 :::
 
 :::qa
-What does PubliclyAccessible false mean?
+What happens when you restore an automated backup?
 ---
-The database is not opened directly on the internet. The app should connect from inside the network. Do not set true just for an easy laptop connection. A security group id is not in this JSON, because it is created inside an account and The sample does not include one. There is no port field either. Learn the public flag and the password first.
+RDS creates a new instance with a new endpoint, restored to the point in time you chose within the retention window. Your app config must point at the new endpoint, which is why you test restores before an incident.
 :::
 
-:::qa
-What should you watch when deleting demo-orders-db?
----
-It is a placeholder name, not a production database. On delete the data goes away if you do not take a final snapshot. Give a practice instance a clearly demo name, so real and practice do not get mixed. Backup retention is not written in the sample, so read the number from the docs. This page does not create a database, so the example output shows no endpoint.
-:::

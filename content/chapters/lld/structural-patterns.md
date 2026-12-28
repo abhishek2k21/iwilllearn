@@ -52,6 +52,14 @@ Adapter ke andar conversion `100` par aur decorator ke andar extra fee `40` par 
 
 Unit badalti ho to adapter chuno. Method same rahe aur sirf fee jude to decorator chuno. Shirt ko wrap ke liye extend mat karo.
 
+### Yeh do patterns kahan fail hote hain
+
+Units badalne wala adapter chup-chaap paise kho sakta hai. Upar `pay(99)` `rupees 0` deta hai, isliye 99 paise gayab ho jaate hain jab tak koi doosra code remainder na likhe. Asli payment mein yeh bug hai, rounding ka faisla nahi. Fix yeh hai ki rule jaan-boojh kar chuno: paise ko hi stored unit rakho shuru se aakhir tak, ya likhe hue rule se round karo aur farq likh lo. Adapter ko call ka anuvaad karna chahiye, amount chup-chaap nahi badalna chahiye.
+
+Decorator ka stack bhi dhokha de sakta hai. Jab ek layer percentage ho to order matter karta hai: pehle wrap phir das percent jodne par `(800 + 40) * 110 / 100` banta hai, jo `924` hai. Pehle das percent phir wrap par `800 * 110 / 100 + 40` banta hai, jo `920` hai. Wahi do layers, alag totals, isliye wrap ka order price rule ka hissa hai aur ek jagah rehna chahiye, callers mein bikhra nahi. Gehra stack debug karna bhi mushkil hota hai, kyunki price paanch objects banate hain aur koi ek line total nahi dikhati. Stack ko halka rakho aur har layer ka naam label mein likho, jaise `shirt+wrap` karta hai.
+
+Kab na use karein: agar call ke dono side aapke apne hain, to purani method ko paise lene layak badalna aam taur par hamesha ke adapter se saaf hota hai. Aur agar sirf ek hi extra fee kabhi hogi aur woh doosron ke saath kabhi judti nahi, to saada field ya doosri method wrapper class se saaf ho sakti hai. Pattern tab keemat deta hai jab combinations ya doosri team ke interfaces sach hon, soche hue na hon.
+
 ## Example
 
 `250` paise aur `99` paise adapter se kya banenge? Dono lines output se pehle guess karo.
@@ -180,10 +188,10 @@ Agla chapter Strategy aur observer hai, jahan fare plan swap hota hai aur ek dro
 
 ## Practice
 
-1. `pay(150)` kya return karega, aur remainder kahan gaya?
+1. `pay(275)` kya return karega, kitna gir jaayega, aur `pay(100)` kya return karega?
 
 :::answer
-`rupees 1`. `150 / 100` integer division `1` hai. `50` remainder gir jaata hai. Till ko `1` milta hai, `150` nahi. Line `rupees 1` hai. `rupees 2` tab hota jab paise `200` ya usse zyada hote, `250` ki tarah.
+`rupees 2`. Integer division `275 / 100` ko `2` deta hai aur remainder `75` paise gira deta hai. `pay(100)` `rupees 1` deta hai aur kuch nahi girta, kyunki 100 paise bilkul ek rupee hota hai.
 :::
 
 2. `WrapFee` ko `PlainShirt` ka subclass bana doge to doosra wrap, express fee, code mein kahan phaslega?
@@ -217,3 +225,5 @@ Adapter aur decorator ka farak interface pe kya hai?
 ---
 Adapter caller ko naya method deta hai. `PaisePay.pay` aur `LegacyTill.collectRupees` same signature nahi hain. Decorator caller ka method nahi badalta. Plain shirt aur wrap dono `price` aur `label` dete hain. Unit badalni ho to adapter. Same calls pe fee jodni ho to decorator. Dono purani class ko edit nahi karte.
 :::
+
+**Interview mein bolo:** Adapter interface badalta hai aur amount chup-chaap nahi badalna chahiye, jabki decorator interface wahi rakhkar behaviour chune hue order mein jodta hai.

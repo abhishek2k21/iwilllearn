@@ -2,80 +2,92 @@
 title: "OpenTelemetry tracing"
 slug: otel-tracing
 section: observability
+template: concept
 code: none
-description: "Span ek timed operation hai. Trace us request ke saare spans ka set hai."
-tags: [opentelemetry, span, trace, observability]
+description: "Span, trace, W3C traceparent propagation, baggage ki limits, aur head vs tail sampling ka hisaab."
+tags: [opentelemetry, span, trace, sampling]
 ---
 
-## Introduction
+## Why it matters
 
-Span ek single timed operation hota hai jiska start aur end time hota hai—jaise ek HTTP call ya ek database query—jabki trace ek request ke dauran alag-alag services mein bane sabhi spans ka poora set hota hai. Details ke liye aap [traces](https://opentelemetry.io/docs/concepts/signals/traces/) docs dekh sakte ho; yahan Uber ka koi live trace nahi hai, aur is page par collector ya Jaeger start nahi hota.
+Ek checkout request paanch services se guzarta hai aur 900 ms leta hai. Metric sirf itna batata hai ki latency badh gayi hai, yeh nahi batata ki time kis hop mein gaya. Trace yeh bata sakta hai, lekin tabhi jab har service wahi trace id aage bhejti hai. Asli job mein: microservices incident mein pehla debugging step ek slow trace kholna hota hai aur lamba span dhoondhna hota hai.
 
-Trace ID ka idea correlation ID jaisa hi hai, bas spans ke liye—aur agar aap logs mein bhi wahi ID rakho to log aur trace seedha jud jaate hain. Sample mein `trace-demo-1` sirf ek placeholder hai, kuch capture nahi hua hai, aur collector config `debug` exporter par khatam hoti hai.
+## Definition
 
-## 1. Span and trace
+**OpenTelemetry (OTel)** telemetry banane ka ek vendor-neutral standard aur toolkit hai. **Span** ek timed operation hota hai, jaise `POST /checkout` ya ek database query. **Trace** ek request ke spans ka tree hota hai, jo ek trace id se juda hota hai. Example: 900 ms ke `checkout` span ke andar 640 ms ka `payment` child span hai, matlab pehle payment mein dekho.
 
-### 1.1 Span
+## How it works
 
-Har span ka naam uske operation ke hisaab se rakho, jaise `GET /checkout` ya `db query`, jahan duration end time minus start time hoti hai. Sample mein millisecond duration nahi diya gaya hai kyunki koi span record nahi hua, aur spans mein kabhi secrets, phone numbers, ya customer payloads mat daalna.
+### Span, log, ya metric: sawaal se chuno
 
-Ek parent span ke andar child spans ho sakte hain—jaise `checkout` span ke andar `payment` span—aur in sabka tree milkar ek trace banta hai. Yaad rakho ki ek akela span poori request ka safar nahi hota.
+Metric "kitna bura hai, kab se hai?" ka jawab saste aggregated numbers se deta hai. Log "is ek event mein kya hua?" ka jawab timestamp wale record se deta hai. Trace "kaunsa hop slow ya fail hua?" ka jawab ek request ke liye deta hai. Log ko metric ki tarah use karna, matlab error lines gin ke alert karna, slow aur kamzor hota hai. Trace ko metric ki tarah use karna fail hota hai kyunki sampling zyada traces gira deta hai. Structured log teeno ko jodta hai: har JSON log line mein `trace_id` aur `span_id` hota hai, isliye log se trace par aur span se uske logs par ja sakte ho. Yahi **correlation id** ka kaam hai, jo trace id khud kar deta hai.
 
-### 1.2 Trace
+### Context propagation: traceparent aur baggage
 
-`trace-demo-1` ko kabhi asli W3C trace ID mat samajhna; asli IDs lambi hexadecimal strings hoti hain jo live capture se banti hain, jabki yahan chhota placeholder rakha gaya hai taaki koi ise production data na maane.
+Services trace context W3C `traceparent` header mein bhejti hain:
 
-Agar aapke log ki `cid` aur trace ID same hon, to ek hi log line se poora trace khul jata hai; agar alag hon to dono ko haath se milana padta hai.
+`traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01`
 
-## 2. What not to put in a span
+Ise chaar hisso mein padho: version `00`, 32 hex digit ki trace id, 16 hex digit ki parent span id, aur flags `01`, jiska aakhri bit matlab hai "sampled". Dusri service apna span us parent ka child banati hai, phir apni span id aage bhejti hai. Propagation queue se bhi guzarna chahiye: header ko message metadata mein daalo, warna trace queue par ruk jayega aur consumer par ek naya orphan trace shuru ho jayega.
 
-### 2.1 Attributes
+**Baggage** dusra header hai jisme chhoti key-values request ke saath chalti hain, jaise tenant id. Teen baatein yaad rakho. Baggage secret nahi hai aur signed bhi nahi hai, isliye authorization ke liye is par kabhi bharosa mat karo aur isme token ya personal data mat daalo. Har baggage entry har downstream call mein bytes jodti hai, isliye ise bahut chhota rakho. Aur baggage span attributes mein khud copy nahi hota; jo dikhana hai woh jaan-boojh kar copy karna padta hai.
 
-Span attributes mein route aur HTTP status code rakhna safe hai, lekin customer body, card details, ya phone number kabhi mat rakho kyunki traces bhi logs ki tarah backups mein store hote hain.
+### Sampling: head vs tail
 
-Har span par raw `user_id` jaise high-cardinality attributes rakhne se trace storage aur indexing mehengi ho jati hai; zaroorat ho to `user_id` logs mein rakho aur span ka primary attribute route rakho.
+Har trace store karna aam taur par bahut mehnga padta hai, isliye sampling hoti hai. **Head sampling** pehli service par decide karta hai, result jaane bina: random 2% rakho. Yeh sasta aur simple hai, lekin andha hai: rare errors bhi wahi 2% par rehte hain jo healthy traffic ka hai. **Tail sampling** request khatam hone ke baad decide karta hai, aam taur par collector mein: saare error aur slow traces rakho, saath mein chhota healthy baseline. Yeh interesting traces rakhta hai, lekin decision tak spans buffer karne padte hain, jisme collector memory aur complexity lagti hai.
 
-### 2.2 Sampling later
+Hisaab dekho: 8,000 requests per second aur 0.25% error rate par errors 8,000 × 0.0025 = 20 per second hote hain. Head sampling 2% par 160 traces per second store karta hai lekin sirf 20 × 0.02 = 0.4 error traces per second. Tail sampling saare 20 errors aur 7,980 healthy requests ka 1% rakhta hai, matlab lagbhag 20 + 80 = 100 traces per second: volume kam, aur har failure maujood hai.
 
-Sampling ka matlab hai har request ka trace store karne ke bajaye sirf ek hissa store karna—head aur tail sampling aage ke topics hain. Hamara sample config `debug` exporter use karta hai, ismein koi `10%` sampling rate invent nahi kiya gaya hai.
+### Cardinality aur span attributes
 
-`debug` exporter local seekhne ke liye traces ko sirf console par log karta hai, store nahi karta. Production mein aap Jaeger ya kisi aur tracing backend ko export karoge, jo agle chapter mein aayega.
+Metric series label values ka ek combination hota hai, isliye labels multiply hote hain: 20 endpoints × 4 methods × 5 status classes = 400 series, aur 100,000 users wala `user_id` label ise 40,000,000 bana deta hai. Yahi **cardinality explosion** hai, aur yeh metrics system ko gira sakta hai. Span attributes alag tareeke se index hote hain aur zyada variety jhel lete hain, lekin wahi discipline search mein kaam aati hai: span name mein route template `GET /orders/{id}` use karo, id wala raw URL kabhi nahi. Secret, card number aur request body attributes se bahar rakho; traces logs ki tarah store aur backup hote hain.
 
-## 3. Collector
+### Trade-offs
 
-### 3.1 Receive and export
+| Row | Head sampling | Tail sampling |
+| --- | --- | --- |
+| Decision kab hota hai | Request shuru mein, result pata nahi | Khatam hone ke baad, result pata hai |
+| Error traces kitne rehte hain | Healthy jitna hi chhota percent | Policy se saare |
+| Cost kaisi hai | Lagbhag free, SDK mein decide hota hai | Collector spans buffer karta hai; memory aur tuning |
+| Failure ka risk | Incident wala trace store hi nahi hua | Load mein buffer overflow spans gira deta hai |
+| Aam galti | 1% head sample, phir bug ka trace nahi | Policy itni wide ki sab kuch reh jata hai |
 
-OpenTelemetry Collector mein receivers, exporters, aur pipelines hote hain. Hamara sample `0.0.0.0:4317` par OTLP gRPC sunta hai aur traces ko `debug` par bhejta hai, jahan `4317` standard OTLP port hai aur yahan koi live process bind nahi hua hai.
+Jab volume zyada ho aur errors important hon toh collector mein tail sampling chuno; jab volume kam ho ya simplicity jeete toh head sampling chuno, aur SDK support kare toh error-prone paths par rate badha do.
 
-`0.0.0.0` ka matlab sabhi network interfaces par sunna hai—laptop par theek hai, lekin production mein dhyan se bind karo. Kyunki `debug` sirf local hai, isliye sample mein TLS ya secrets nahi hain.
+### Failure modes aur mitigations
 
-### 3.2 Not started
+**Broken propagation.** Ek service `traceparent` aage nahi bhejti, isliye trace do aadhe traces mein toot jata hai. Mitigation: auto-instrumentation agent ya framework middleware use karo, queue metadata se propagate karo, aur ek poori journey end to end test karo.
 
-YAML mein do spaces ki indentation hai, koi tabs ya anchors nahi, aur example output confirm karta hai ki config ka shape valid hai lekin process start nahi hua. Binary install karne ke baad aap ise apni machine par chala sakte ho.
+**Async kaam context kho deta hai.** Thread pool ya `CompletableFuture` parent context ke bina kaam chalata hai aur orphan spans bante hain. Mitigation: context capture karke async task mein dobara attach karo; OTel Java executors ke liye context wrapping helpers deta hai.
 
-Aapke app ko collector ka endpoint dena hota hai jo is file ke receiver se match kare, halanki yahan app code nahi diya gaya hai taaki aap pehle pipeline samajh sakein.
+**Sampling incident ko gira deta hai.** 2% head sample 20 error traces per second mein se 0.4 rakhta hai. Mitigation: error aur latency policy par tail sampling, jaise upar hisaab kiya hai.
 
-## 4. Read the file
+**Baggage ka galat use.** Ek team session token baggage mein daal deti hai; ab woh har downstream service aur log mein leak hota hai. Mitigation: baggage keys allow-list karo, values chhoti rakho, aur baggage ko untrusted input samjho.
 
-### 4.1 Three blocks
+**Collector bottleneck ban jata hai.** Chhoti memory ke saath tail buffering incident spike ke time hi spans girata hai. Mitigation: buffer peak rate ke hisaab se size karo, decision wait set karo, aur collector ke apne dropped-span metrics par nazar rakho.
 
-Teeno top-level blocks padhein to `traces` pipeline `otlp` receiver ko `debug` exporter se jodti hai. Yeh naam upar wale definitions se bilkul match hone chahiye; typo hone par real environment mein pipeline start nahi hogi.
+## Example
 
-Metrics aur logs pipelines baad mein add ki ja sakti hain; yahan sirf `traces` rakha gaya hai taaki span aur trace ka concept saaf rahe, bina Uber ke kisi trace volume ka andaza lagaye.
+Ek manual span ka real OTel Java API code. Yeh page collector nahi chalata; neeche ka output span ki shape ka sample hai, captured trace nahi hai.
 
-### 4.2 Next UI
+```java
+// Manual span around a payment call (OpenTelemetry Java API).
+Span span = tracer.spanBuilder("payment.charge")
+        .setAttribute("payment.method", "card")
+        .startSpan();
+try (Scope scope = span.makeCurrent()) {
+    chargeCard(orderId);
+    span.setStatus(StatusCode.OK);
+} catch (RuntimeException e) {
+    span.recordException(e);
+    span.setStatus(StatusCode.ERROR);
+    throw e;
+} finally {
+    span.end(); // duration is end time minus start time
+}
+```
 
-Agle chapter mein hum Jaeger UI dekhenge jo traces ko visualize karta hai, bina kisi live trace count ke kyunki yahan UI start nahi hua hai.
-
-Jaeger mein `trace-demo-1` dhoondhne ki koshish mat karna kyunki woh capture hi nahi hua tha—aapke apne local run ki trace ID alag hogi.
-
-## 5. Commands aur config
-
-Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.
-
-### 5.1 File
-
-Yeh OpenTelemetry collector config asli shape hai. Koi trace count, outage cost, ya private phone number yahan nahi hai. Yeh site Jaeger ya collector start nahi karti.
+Collector spans OTLP par leta hai, tail sampling lagata hai, aur export karta hai. Sample config:
 
 ```yaml otel-collector.yaml
 receivers:
@@ -83,180 +95,95 @@ receivers:
     protocols:
       grpc:
         endpoint: "0.0.0.0:4317"
+processors:
+  tail_sampling:
+    decision_wait: 5s
+    policies:
+      - name: keep-errors
+        type: status_code
+        status_code: {status_codes: [ERROR]}
+      - name: keep-slow
+        type: latency
+        latency: {threshold_ms: 500}
+      - name: healthy-baseline
+        type: probabilistic
+        probabilistic: {sampling_percentage: 1}
 exporters:
-  debug:
-    verbosity: basic
+  otlp:
+    endpoint: "jaeger:4317"
+    tls: {insecure: true}
 service:
   pipelines:
     traces:
-      receivers:
-        - otlp
-      exporters:
-        - debug
+      receivers: [otlp]
+      processors: [tail_sampling]
+      exporters: [otlp]
 ```
 
-Example output, CI mein nahi chalta:
+Ek exported span ka sample result, sirf shape:
 
 ```output
-receiver otlp 4317
-exporter debug
-process not started
-trace-demo-1 is a placeholder
+trace_id=4bf92f3577b34da6a3ce929d0e0e4736 span=payment.charge
+duration_ms=640 status=OK payment.method=card
 ```
 
-### 5.2 Aap agla kya type karte ho
+Dry run: request flags `01` ke saath aata hai, matlab sampled hai. `checkout` span shuru hota hai, payment child span 900 ms ke parent ke andar 640 ms record karta hai, aur dono collector ko export hote hain. Duration 900 ms hai jo 500 ms latency policy ko paar karta hai, isliye tail sampling is trace ko rakhta hai chahe woh success tha. Ek fast healthy 40 ms trace sirf 1% baseline policy se match karta hai, isliye aam taur par gir jata hai. Yahi budget interesting traces par kharch hota hai.
 
-Jab tool install ho, command khud chalao aur compare karo. Example mein naam demo ho to apna resource naam laga dena. Secret ko file mein copy mat karna.
+## Common mistakes
 
-## Speak it
-
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
-
-:::speak
-voice: en-US
-line: A span is one timed operation. A trace is all of its spans. | Span ek timed operation hai. Trace uske saare spans hain.
-line: trace-demo-1 is a placeholder, not a captured id. | trace-demo-1 placeholder hai, captured id nahi.
-line: Do not put a customer body in a span. | Customer body span mein mat daalo.
-line: The debug exporter logs traces. It does not store them. | Debug exporter traces log karta hai. Store nahi karta.
-line: Port 4317 is a lesson port. | Port 4317 lesson port hai.
-line: This page did not start a collector. | Is page ne collector start nahi kiya.
-:::
-
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+- Span name mein raw id likhna, jaise `GET /orders/8841`, jisse har span name unique ho jata hai aur search bekaar ho jata hai.
+- Context ko queues aur async tasks mein propagate na karna, jisse ek journey orphan traces mein toot jati hai.
+- Token, personal data ya request body span attributes ya baggage mein daalna.
+- Chhote percent par head-sampling karke phir umeed karna ki rare failure ka trace milega.
+- Bina `trace_id` ke free-text logs, jisse incident mein logs aur traces jud nahi paate.
+- Baggage ko authorization decision ke liye trusted input samajhna.
 
 ## Summary
 
-- **1. Span and trace.** Span ka naam operation bataye, jaise GET /checkout ya db query. Duration end minus start hai. Sample mein duration number nahi hai, kyunki koi span record nahi hua. Naam seekho, millisecond baad mein. Secret, phone number, ya customer body span mein mat daalna. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.
-- **2. What not to put in a span.** Span attribute mein route aur status code rakh sakte ho. Customer body, card, ya phone mat rakhna. Trace bhi log ki tarah backup mein rehti hai. Uber ke rider data ka sample nahi hai. On-call role hai, kisi insaan ka private number nahi.
-- **3. Collector.** Collector receivers, exporters, aur pipelines rakhta hai. Sample OTLP grpc 0.0.0.0:4317 pe sunta hai aur debug pe bhejta hai. 4317 common OTLP port hai, lesson port. Koi process yahan bind nahi hui.
-- **4. Read the file.** Teen blocks padho. Pipeline receivers list otlp aur exporters list debug. Naam match hone chahiye. Galat naam pe pipeline start nahi hoti, lekin yahan start hogi hi nahi.
-- **5. Edge.** trace-demo-1 ko real W3C trace id mat samajhna.
+- **Span vs trace.** Span ek timed operation hai; trace ek trace id share karne wale spans ka tree hai.
+- **Propagation services ko jodta hai.** W3C `traceparent` header version, trace id, parent span id aur sampled flag HTTP aur queues ke paar le jata hai.
+- **Baggage chhota aur untrusted hai.** Yeh har jagah chalta hai, isliye secret nahi, authorization decision nahi, aur bahut chhota rakho.
+- **Tail sampling failures rakhta hai.** 8,000 requests per second par tail ne lagbhag 100 traces per second store kiye saare 20 errors ke saath; 2% head sampling ne 160 store kiye 0.4 errors ke saath.
+- **Signals ke kaam alag hain.** Metrics detect karte hain, traces hop batate hain, `trace_id` wale structured logs event samjhate hain.
 
-## Practice Questions
+Aage Jaeger chapter mein dekhenge ki yeh stored traces search aur read kaise hote hain.
 
-1. Span aur trace ka farak?
+## Practice
 
-:::answer
-**Jawab:** Span ek operation hai. Trace us request ke saare spans hain.
-
-1. Start aur end span ke hain.
-2. Parent child rakhta hai.
-3. Duration number yahan nahi.
-
-**Edges:** Ek span poora trace nahi.
-:::
-
-2. trace-demo-1 kya hai?
+1. Traffic 5,000 requests per second hai aur error rate 0.4% hai. Head sampling 5% rakhta hai. Kitne error traces per second store honge, aur tail sampling kitna store karega agar woh saare errors aur healthy traces ka 1% rakhta hai?
 
 :::answer
-**Jawab:** Placeholder, captured id nahi.
-
-1. W3C hex lamba hota hai.
-2. Jaeger mein mat dhoondho.
-3. Log cid same rakh sakte ho.
-
-**Edges:** Koi capture nahi hua.
+Errors 5,000 × 0.004 = 20 per second hain. Head sampling 20 × 0.05 = 1 error trace per second rakhta hai, kul 250 stored traces mein se. Tail sampling saare 20 errors aur 4,980 healthy requests ka 1%, lagbhag 50, rakhta hai, matlab takreeban 70 traces per second har failure ke saath.
 :::
 
-3. Span mein phone kyun nahi?
+2. Ek metric mein 15 endpoints, 3 methods aur 4 status classes hain. Ek teammate 200,000 orders per day wala `order_id` label jod deta hai. Pehle aur baad mein kitni series hongi, aur order-level detail kahan hona chahiye?
 
 :::answer
-**Jawab:** Trace backup mein rehti hai.
-
-1. Route aur status kaafi hain.
-2. User id cardinality badhati hai.
-3. Uber rider data nahi hai.
-
-**Edges:** Card bhi mat daalo.
+Pehle: 15 × 3 × 4 = 180 series. Baad mein: 180 × 200,000 = 36,000,000 series. Order detail logs aur span attributes mein hona chahiye, jahan ek order bina metric series multiply kiye dekha ja sakta hai.
 :::
 
-4. 4317 kya hai?
-
-:::answer
-**Jawab:** Common OTLP port, lesson port.
-
-1. Process bind nahi hua.
-2. 0.0.0.0 laptop pe sochna.
-3. Secret nahi hai.
-
-**Edges:** Debug store nahi karta.
-:::
-
-5. Sampling percent kyun nahi?
-
-:::answer
-**Jawab:** Config debug exporter hai, rate nahi.
-
-1. 10 percent invent hota.
-2. Head aur tail baad mein.
-3. Production export alag hai.
-
-**Edges:** Pehle pipeline samjho.
-:::
-
-6. Pipeline naam match kyun?
-
-:::answer
-**Jawab:** Receiver aur exporter ke naam same hone chahiye.
-
-1. Galat naam start nahi karta.
-2. Yahan start hoga hi nahi.
-3. Sirf traces hain.
-
-**Edges:** Metrics pipeline baad mein.
-:::
-
-## Assignment
-
-Paper pe span aur trace ka farak do lines mein likho. Phir ek chhota collector socho: OTLP 4317 aur debug exporter. trace-demo-9 ko placeholder kaho. Duration ya trace count mat likhna. Customer body attribute mat likhna.
-
-## Q&A
+## Interview Q&A
 
 :::qa
-Span aur trace ki definition?
+Span, trace, log aur metric mein kya farak hai?
 ---
-Span ek timed operation hai, start aur end ke saath. Trace us request ke saare spans ka set hai jab woh services ke beech chalti hai.
-
-trace-demo-1 placeholder hai. Koi duration capture nahi hua. Uber ka trace nahi hai.
+Say: "Span ek timed operation hai aur trace ek request ke spans ka tree hai. Metrics aggregated numbers hain jo batate hain ki haal kitna bura hai aur alerts chalate hain. Logs per-event records hain, aur trace id wale structured logs mujhe ek event se poore trace par le jate hain."
 :::
 
 :::qa
-Correlation id aur trace id?
+Context propagation kaise kaam karta hai, aur baggage kya hai?
 ---
-Dono request ka naam ho sakte hain. Same id se log aur trace milte hain. Alag id pe join haath se hota hai.
-
-Lesson mein same id better hai. Real hex id capture se aati hai.
+Say: "Services W3C traceparent header bhejti hain jisme trace id, parent span id aur sampled flag hota hai, queue metadata ke through bhi. Baggage request ke saath chhoti extra key-values le jata hai, lekin woh unsigned hai aur downstream dikhta hai, isliye main isme secret nahi daalta aur authorization ke liye is par bharosa nahi karta."
 :::
 
 :::qa
-Span attribute mein kya nahi?
+Head sampling ya tail sampling?
 ---
-Customer body, card, phone, aur raw user id har request pe. Route aur status theek hain. Trace backup mein rehti hai.
-
-High cardinality mehngi hoti hai.
+Say: "Head sampling result se pehle decide karta hai, isliye 2% sample rare errors ka bhi sirf 2% rakhta hai. Tail sampling collector mein khatam hone ke baad decide karta hai aur saare error aur slow traces chhote baseline ke saath rakhta hai. Isme collector buffering lagti hai, lekin 8,000 requests per second par isne kam traces store kiye aur har failure maujood tha."
 :::
 
 :::qa
-Debug exporter kya nahi karta?
+User_id har jagah kyun nahi daalte?
 ---
-Woh store nahi karta, sirf log karta hai. Sampling percent nahi hai. Production mein Jaeger jaisa backend aayega.
-
-10 percent rate invent nahi kiya gaya.
+Say: "Metric label ke roop mein yeh series multiply karta hai: 400 base series guna 100,000 users matlab chaar crore, jo metrics system ko gira sakta hai. Identifiers logs aur span attributes mein lookup ke liye hote hain, jabki metric labels endpoint, method aur status class jaise bounded dimensions rehte hain."
 :::
-
-:::qa
-4317 aur 0.0.0.0?
----
-4317 common OTLP port hai, lesson port. 0.0.0.0 saari interfaces hai, laptop pe sochna, production mein careful. Process bind nahi hui.
-
-Secret file mein nahi hai.
-:::
-
-:::qa
-Pipeline sirf traces kyun?
----
-Taaki span aur trace clear rahein. Metrics aur logs baad mein. Galat naam se pipeline nahi chalti, lekin yahan chalegi hi nahi.
-
-Uber ke volume ka number nahi hai.
-:::
-

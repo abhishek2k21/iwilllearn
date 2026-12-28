@@ -1,83 +1,146 @@
 ---
-title: "Booking one seat"
+title: "BookMyShow seat booking"
 slug: bookmyshow
 section: lld
-description: "A1 is booked in Neha's name. Ravi hears taken. A2 stays free, and B9 is not a seat at all."
-tags: ["booking", "seat", "hall"]
+description: "Seat states AVAILABLE, HELD, BOOKED: a hold with a TTL, expiry that frees the seat, and all-or-nothing holding of many seats without overselling."
+tags: ["booking", "seat", "hold", "ttl", "oversell"]
 code: java
 template: concept
 ---
 
 ## Why it matters
 
-A theatre seat follows the same rule as a parking spot: it is either free or holds a single booking. The extra constraint here is that an invalid seat code must never be created on the fly just by trying to book it. Interviewers often ask why the second caller gets `taken`, why the neighboring seat stays unchanged, and why `B9` returns `no seat`. In real systems, the hall owns the seat map and an unknown code never inserts a new seat.
+On a Friday evening, thousands of people tap the same seat in the same minute. The system must give that seat to exactly one of them, let that person pay in peace for a few minutes, and take the seat back if payment never comes. Sell it twice and two families arrive for one chair. Hold it forever and the hall looks full while seats sit empty. Interviewers check whether your design handles both failures, not just the happy booking.
+
+Where you'll see this in a real job: tickets, hotel rooms, and appointment slots all use this hold-then-confirm pattern.
 
 ## Definition
 
-Each seat is either free or booked under one person's name—the seat invariant. A second booking on the same seat returns `taken` without overwriting the existing holder, while any code missing from the hall map returns `no seat`.
-
-As a quick example, Neha books `A1`, Ravi receives `A1 taken`, `A2` stays `free`, and `B9` returns `no seat B9`.
+Think of a seat as a chair with a name card on it. Free chair: no card. When you tap the seat, your card goes on it for ten minutes — that is a **hold**, and the ten minutes are its **TTL** (time to live). Pay in time and the card becomes permanent: **booked**. Let the time run out and the card is removed: the seat is free again for the next person. One seat, one card, and the card always has an expiry time while payment is pending.
 
 ## How it works
 
-### A boolean only refuses, it does not store the name
+### Requirements first
 
-`MovieSeat` holds a `code` and a `booked` boolean initialized to `false`. Calling `book(user)` checks `booked` first: if true, it returns `code + " taken"`; if false, it sets `booked = true` and returns `code + " booked for " + user`. Notice that the user's name is never stored as a field—it only appears in that first return string.
+- A show has seats with codes like `A1`, `A2`. An unknown code like `B9` is refused; it never creates a seat.
+- A user holds one or more seats, pays, then confirms. Holding many seats is all-or-nothing: either every seat is held, or none is.
+- A hold expires after a fixed TTL, say 10 minutes. After expiry the seat can be held by someone else.
+- The same seat is never sold to two users, even when both tap at the same moment.
+- Only the holder can confirm the hold, and only before it expires.
 
-In `main`, `book("Neha")` prints `A1 booked for Neha`, and the subsequent `book("Ravi")` sees `booked == true` and prints `A1 taken`. Neither Ravi's nor Neha's name is saved on the object, because `booked` only tracks whether a second booking must be refused, not who owns the seat. Because this class has no unbook method to reset `booked` to `false`, any later booking on `A1` will continue to be refused.
+Out of scope: payment gateway internals, refunds, and seat recommendations. The payment result arrives as success or failure; this design reacts to it.
 
-### The map keeps free or a name in one value
+### Classes and the seat state machine
 
-`SmallHall` stores seats in a `LinkedHashMap` initialized with `"A1" -> "free"` and `"A2" -> "free"` (and no `"B9"`). Inside `book(code, user)`, it checks `containsKey(code)` first: if missing, it returns `"no seat " + code` without modifying the map; if present and the value is not `"free"`, it returns `code + " taken"`; otherwise it calls `seats.put(code, user)` and returns `code + " " + user`.
+```text
+Show     1 ---- * Seat
+Seat     code, state, holder, holdExpiryMinute
+Booking  user, seats, state (held / confirmed / expired)
+Show     hold(user, codes, now) -> held or refused
+         confirm(user, codes, now) -> booked or expired
+```
 
-Tracing `main`: `book("A1", "Neha")` updates `A1` to `"Neha"` and prints `A1 Neha`, so `row()` prints `A1=Neha A2=free`. Next, `book("B9", "Ravi")` hits the missing-key check and prints `no seat B9` without adding `B9` to the map, while `A2` remains `free`.
+The heart is the seat's state machine. Write it as a table before you write code:
 
-Using a single string value (`"free"` or the holder's name) avoids split state: separate `booked` and `name` fields can drift out of sync (`booked == true` with `name == null`), whereas one map entry is always either `"free"` or a person's name. `LinkedHashMap` preserves insertion order, and `row()` reads `"A1"` and `"A2"` directly by key so the output order is deterministic.
+| Current state | Event | Next state | Who may do it |
+| --- | --- | --- | --- |
+| AVAILABLE | hold | HELD | Any user |
+| HELD | confirm before expiry | BOOKED | Only the holder |
+| HELD | clock passes expiry | AVAILABLE | The system, lazily or by a sweeper |
+| HELD | hold by another user | HELD (unchanged) | Nobody; refused |
+| BOOKED | hold or confirm | BOOKED (unchanged) | Nobody; refused |
 
-### An unknown code is not a new seat
+Notice there is no direct AVAILABLE → BOOKED jump in this design. Every booking passes through HELD, because payment takes time and the seat must be protected during that time. Also notice expiry is an event like any other: a HELD seat whose expiry has passed is treated as AVAILABLE, whether a background job cleaned it or the next request notices it first. That second style is called lazy expiry, and the first program uses it: the check `now >= expiry` runs inside `hold` and `confirm`.
 
-Checking `containsKey` first keeps `no seat` and `taken` cleanly separated. `B9` is not `taken`—`taken` means a valid seat already has a booking, whereas `B9` never existed in the hall. Calling `put` on an unknown code would silently invent new seats, violating the invariant that the hall's seat list is fixed by the constructor.
+### Design flow: hold, pay, confirm
 
-Trying to book `A1` a second time on `SmallHall` would return `A1 taken` because `"free".equals("Neha")` is false. Together, `MovieSeat` isolates the boolean refusal while `SmallHall` models the neighbor seat and unknown-code check—in an interview, state both clearly: an already-booked seat returns `taken`, and an unknown code returns `no seat`.
+Hold first checks every requested seat: exists, and is AVAILABLE or an expired HELD. Only when all checks pass does it write the holder and expiry on all seats. Checking all before writing any is what makes the hold atomic in one program; the `synchronized` keyword makes sure two users do not interleave their checks and writes. Confirm then checks holder and expiry again, because time may have run out while payment was in progress. If confirm arrives late, it fails and the seats are released — the user paid for nothing, so the payment side must refund; naming that duty is part of the design.
 
-| | Boolean flag | Map value |
+### The oversell trap
+
+The classic bug: read seat as free, then write booked, as two separate steps. Two users both read free, both write, both get confirmation. The cure is the same as the parking lot: check-and-claim as one atomic step. In one Java program that is `synchronized`. Across many servers it is one conditional update in the database — update the seat only where its state is still AVAILABLE (or HELD with expiry in the past) — and then verify the number of rows changed equals the number of seats requested. If fewer rows changed, someone else won a seat; roll back the rest.
+
+### Trade-offs
+
+| | Hold with TTL | Book immediately, refund on failure | Pessimistic lock | Optimistic version check |
+| --- | --- | --- | --- | --- |
+| What it is | Reserve, pay, confirm | Sell first, undo later | Lock seat rows while deciding | Write only if version unchanged |
+| Syntax | state + expiry fields | booked flag + refund flow | `synchronized` / row lock | `WHERE version = ?` |
+| When to use | Payment takes minutes | Free or instant payment | One program, short critical section | Many servers, low clash rate |
+| Speed or memory | Seats blocked during TTL | Refund and anger on clash | Others wait | Retry on clash |
+| Common pitfall | TTL too long, hall looks full | Double-sold seat reaches the hall | Holding lock during payment | Forgetting to check rows changed |
+
+Pick hold-with-TTL and an atomic claim. Keep the lock only around check-and-write, never around the payment call; a lock held for minutes blocks everyone.
+
+### Failure modes
+
+| Failure | What breaks | Mitigation |
 | --- | --- | --- |
-| What it is | Booked or not, the name is not stored | `free` or the person's name |
-| Syntax | `booked = true` | `seats.put(code, user)` |
-| When to use | One seat only refuses a second book | The hall must show the name and the neighbour |
-| Speed or memory | One boolean | One lookup, one string |
-| Common pitfall | You cannot print the name later | A missing key gets a new seat `put` |
+| Two users hold the same seat | Oversell, two confirmations | Atomic check-and-claim; verify rows changed |
+| Hold never expires | Seat blocked forever, hall looks full | TTL on every hold; lazy expiry plus a sweeper job |
+| Confirm after expiry | Paid user has no seat | Confirm checks expiry; payment side refunds automatically |
+| Half of a group hold succeeds | Family split across the hall | Check all seats before writing any; roll back on any failure |
+| Unknown seat code `B9` | Phantom seat created | Look up in the show's seat map; missing means refuse |
+| Clock differs between servers | Hold expires early or late | Use one time source (database clock) for expiry checks |
 
-Pick the boolean when one seat only needs a refusal. Pick the map when the hall needs the name, the neighbour, and `no seat`. Do not `put` `B9`.
+### Extensibility, without over-engineering
+
+Different TTL for premium shows: pass TTL as a parameter, not a new class. Seat categories with prices: add a price field on `Seat`. Cancellation: BOOKED → AVAILABLE with a refund rule in one method. What not to build yet: a recommendation engine, dynamic pricing, or a queue of waiting users. Add a waitlist only when the product truly offers one.
 
 ## Example
 
-Neha books `A1`. What will Ravi hear on that same seat? Guess both lines before the output.
+Seat `A1`: Neha holds at minute 0 with a 10-minute TTL, Ravi tries at minute 2, Neha confirms at minute 5, Ravi tries again at minute 6. Seat `A2`: Ravi holds at minute 0 but confirms at minute 11, then Neha holds at minute 11. Guess all six lines before the output.
 
-```java BookSeat.java run
-class MovieSeat {
+```java SeatHold.java run
+class Seat {
     final String code;
-    boolean booked;
+    String state = "AVAILABLE"; // AVAILABLE, HELD, BOOKED
+    String holder;
+    int expiryMinute;
 
-    MovieSeat(String code) {
+    Seat(String code) {
         this.code = code;
     }
 
-    String book(String user) {
-        if (booked) {
+    synchronized String hold(String user, int now) {
+        if (state.equals("BOOKED")) {
             return code + " taken";
         }
-        booked = true;
-        return code + " booked for " + user;
+        if (state.equals("HELD") && now < expiryMinute) {
+            return code + " held by " + holder;
+        }
+        // AVAILABLE, or HELD but expired: claim it.
+        state = "HELD";
+        holder = user;
+        expiryMinute = now + 10;
+        return code + " held for " + user + " till " + expiryMinute;
+    }
+
+    synchronized String confirm(String user, int now) {
+        if (state.equals("HELD") && holder.equals(user) && now < expiryMinute) {
+            state = "BOOKED";
+            return code + " booked for " + user;
+        }
+        if (state.equals("HELD") && now >= expiryMinute) {
+            state = "AVAILABLE";
+            holder = null;
+            return code + " expired for " + user;
+        }
+        return code + " cannot confirm for " + user;
     }
 }
 
-public class BookSeat {
+public class SeatHold {
     public static void main(String[] args) {
-        // Book seat A1 for Neha. A second book on A1 is refused.
-        MovieSeat seat = new MovieSeat("A1");
-        System.out.println(seat.book("Neha"));
-        System.out.println(seat.book("Ravi"));
+        Seat a1 = new Seat("A1");
+        System.out.println(a1.hold("Neha", 0));
+        System.out.println(a1.hold("Ravi", 2));
+        System.out.println(a1.confirm("Neha", 5));
+        System.out.println(a1.hold("Ravi", 6));
+        Seat a2 = new Seat("A2");
+        System.out.println(a2.hold("Ravi", 0));
+        System.out.println(a2.confirm("Ravi", 11));
+        System.out.println(a2.hold("Neha", 11));
     }
 }
 ```
@@ -85,46 +148,63 @@ public class BookSeat {
 **Expected output**
 
 ```output
+A1 held for Neha till 10
+A1 held by Neha
 A1 booked for Neha
 A1 taken
+A2 held for Ravi till 10
+A2 expired for Ravi
+A2 held for Neha till 21
 ```
 
-The first call finds the flag false, sets it true, and the name Neha exists only in this string. The second call finds the flag true. The line is `A1 taken`. Ravi is not stored. The flag does not go back to false.
+Line by line: Neha's hold sets expiry 0 + 10 = 10. Ravi at minute 2 finds HELD and 2 < 10, so he is refused and nothing changes. Neha confirms at minute 5, before expiry, so the seat becomes BOOKED. Ravi at minute 6 now hears `taken`, a different refusal from `held by`, because booked is final. On `A2`, Ravi confirms at minute 11, but 11 >= 10, so the hold is expired, the seat returns to AVAILABLE, and Neha can hold it at once till 11 + 10 = 21.
 
-The hall has `A1` and `A2`. It does not have `B9`. What are the three lines? Guess them before the output.
+Now many seats at once. Neha holds `A1` and `A2`. Ravi asks for `A2` and `A3` together. Then Ravi asks for `A3` alone, and for `B9`. Guess the four lines, especially what happens to `A3` in Ravi's failed group request.
 
-```java OneSeat.java run
-class SmallHall {
-    private final java.util.Map<String, String> seats = new java.util.LinkedHashMap<>();
+```java HoldMany.java run
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-    SmallHall() {
-        seats.put("A1", "free");
-        seats.put("A2", "free");
+class Show {
+    final Map<String, String> holderBySeat = new LinkedHashMap<>();
+
+    void addSeat(String code) {
+        holderBySeat.put(code, null); // null means free
     }
 
-    String book(String code, String user) {
-        if (!seats.containsKey(code)) {
-            return "no seat " + code;
+    // All-or-nothing: check every seat first, then write every seat.
+    synchronized String holdAll(String user, String... codes) {
+        for (String code : codes) {
+            if (!holderBySeat.containsKey(code)) {
+                return "no seat " + code;
+            }
+            if (holderBySeat.get(code) != null) {
+                return code + " taken, nothing held for " + user;
+            }
         }
-        if (!"free".equals(seats.get(code))) {
-            return code + " taken";
+        for (String code : codes) {
+            holderBySeat.put(code, user);
         }
-        seats.put(code, user);
-        return code + " " + user;
+        return "held " + String.join(",", codes) + " for " + user;
     }
 
-    String row() {
-        return "A1=" + seats.get("A1") + " A2=" + seats.get("A2");
+    String status(String code) {
+        String holder = holderBySeat.get(code);
+        return code + " " + (holder == null ? "free" : "held by " + holder);
     }
 }
 
-public class OneSeat {
+public class HoldMany {
     public static void main(String[] args) {
-        // One seat is booked. The neighbour stays free. An unknown code is refused.
-        SmallHall hall = new SmallHall();
-        System.out.println(hall.book("A1", "Neha"));
-        System.out.println(hall.row());
-        System.out.println(hall.book("B9", "Ravi"));
+        Show show = new Show();
+        show.addSeat("A1");
+        show.addSeat("A2");
+        show.addSeat("A3");
+        System.out.println(show.holdAll("Neha", "A1", "A2"));
+        System.out.println(show.holdAll("Ravi", "A2", "A3"));
+        System.out.println(show.status("A3"));
+        System.out.println(show.holdAll("Ravi", "A3"));
+        System.out.println(show.holdAll("Ravi", "B9"));
     }
 }
 ```
@@ -132,73 +212,76 @@ public class OneSeat {
 **Expected output**
 
 ```output
-A1 Neha
-A1=Neha A2=free
+held A1,A2 for Neha
+A2 taken, nothing held for Ravi
+A3 free
+held A3 for Ravi
 no seat B9
 ```
 
-The value of `A1` was `free`, and now it is `Neha`. The return is `A1 Neha`. `row` does not touch `A2`, so it stays `free`. `B9` is not a key. The method does not put it. The line is `no seat B9`. The map size is still `2`.
+The second line is the whole lesson. Ravi's group request fails on `A2`, and because the check loop finishes before any write loop starts, `A3` was never touched — the third line proves it is still free. If the code wrote each seat as it checked it, Ravi would silently own `A3` from a failed request. Finally `B9` is refused as `no seat`, because the map lookup fails; trying to book a seat never creates it.
 
-Try it yourself. On the hall, `A1` is already Neha's. What does `book("A1", "Ravi")` return?
+Try it yourself. A seat is HELD for Neha till minute 10. At minute 10 exactly, Ravi tries to hold it. Held or refused, and which comparison decides?
 
 :::answer
-`A1 taken`. The value is `Neha`, not `"free"`. There is no `put`. Ravi does not become the holder of `A1`. `A2` does not change from this call. `no seat` happens when the key is missing. `A1` is not missing.
+Ravi gets the hold, till minute 20. The refusal condition is `now < expiryMinute`, and 10 < 10 is false, so the old hold counts as expired at its expiry minute. The boundary choice must be written down and tested, because "till 10" can be read two ways; this code reads it as "free from minute 10".
 :::
 
 ## Common mistakes
 
-- Replacing the name on the second book. `taken` leaves the old holder in place.
-- Calling `put` when `B9` is missing. A bad code becomes a new seat.
-- Keeping both a boolean and a name, which can drift apart. The map keeps one value.
-- Making `taken` and `no seat` the same word. One seat existed. The other never did.
-- Showing only the booked seat in `row`. The sample also says `A2=free`.
+- Reading "free" and writing "booked" as two steps, so two users both pass the read and oversell the seat.
+- Holding seats one by one in a group request, leaving a half-held group when a later seat fails.
+- No TTL on holds, so abandoned payments block seats forever.
+- Confirming without re-checking expiry and holder, so a late or wrong user books the seat.
+- Keeping the lock during the whole payment, blocking every other user for minutes.
+- Creating a seat when an unknown code is booked, instead of refusing it.
 
 ## Summary
 
-- **One seat.** On `MovieSeat` the first book sets the flag true. The second line is `A1 taken`.
-- **Name.** Neha exists only in the first return string. The boolean does not keep it later.
-- **Hall.** `A1` becomes `Neha`. `A2` stays `free`. The row is `A1=Neha A2=free`.
-- **Missing.** `B9` is `no seat B9`. `book` does not insert a new key.
-- **One value.** The map holds `free` or a name, so a flag and a name cannot drift apart.
+- **State machine first.** AVAILABLE → HELD → BOOKED, with HELD → AVAILABLE on expiry. No direct jump to BOOKED.
+- **TTL on every hold.** Ten minutes here; expiry is checked lazily inside hold and confirm.
+- **Atomic claim.** Check-and-write in one step, or one conditional update with rows-changed verified.
+- **All-or-nothing groups.** Check every seat before writing any seat.
+- **Refusals are answers.** `held by`, `taken`, `expired`, and `no seat` each tell the user what to do next.
 
-The next chapter is One lift, where a press outside the floor range is rejected.
+The next chapter is the elevator, where the moving part is not a seat but a cabin, and the queue of requests decides where it goes.
 
 ## Practice
 
-1. After Neha on a `MovieSeat`, how would you read the name back from the object? Why can you not?
+1. Seat `C1` is HELD for Asha till minute 15. Asha confirms at minute 15. Booked or expired? What if she confirms at minute 14?
 
 :::answer
-You cannot. `booked` is only true. `Neha` was never written into a field. It was in the first return string, and that string was not stored. The second call returns `A1 taken`, with no name. When you need the name, use the hall map, where the value of `A1` stays `Neha`.
+At minute 15 the confirm fails as expired, because the success condition needs `now < expiryMinute` and 15 < 15 is false. At minute 14, 14 < 15 is true and Asha is the holder, so the seat becomes BOOKED. One minute decides, which is why the boundary rule belongs in the requirements, not in a guess.
 :::
 
-2. On `SmallHall`, after `A1` is Neha, what does `book("A2", "Ravi")` do, and what is `row`?
+2. A show has seats `A1`, `A2`, `A3`, all free. Meera holds `A1`, `A2`, `A3` in one request. Kabir then asks for `A3`, `A1` in one request. What does Kabir hear, and what is held for him?
 
 :::answer
-The return is `A2 Ravi`. The value of `A2` was `free`, so `put` sets it to `Ravi`. `A1` stays `Neha`. `row` is `A1=Neha A2=Ravi`. This is not a missing code like `B9`. `A2` was in the constructor.
+He hears that `A3` is taken and nothing is held for him. The check loop hits `A3` first, finds Meera's hold, and returns before any write, so `A1` is not touched either. Nothing is held for Kabir; a group request never leaves a partial hold behind.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why is the second book taken?
+How do you stop the same seat being sold twice?
 ---
-`MovieSeat`'s `booked` becomes true on the first call. The second call, Ravi's, finds the flag true and returns `A1 taken`. `booked = true` is not on that branch. The name is not replaced, because there is no name field. On the hall the rule is the same: if the value is not `free`, the result is `taken`, and there is no `put`.
+The claim must be atomic. In one program, `synchronized` around check-and-write. Across servers, one conditional update that only changes seats still AVAILABLE or expired-HELD, then verify the rows changed equals the seats requested; otherwise roll back. Say it in one line: "Never read free and then write booked as two steps."
 :::
 
 :::qa
-Why is B9 not taken?
+Why hold with a TTL instead of booking directly?
 ---
-`taken` means the seat existed and someone already holds it. `B9` was never put in the constructor. `containsKey` is false, so the line is `no seat B9`. `book` does not `put` on that branch. Calling a missing code taken would turn a bad code into a real seat. The two refusals are different.
+Payment takes minutes, and during those minutes the seat must be protected from other buyers but not lost forever if payment fails. The hold gives the buyer a fair window, and the TTL returns abandoned seats to sale. Too long a TTL makes the hall look full; too short makes payment rushed. Ten minutes is a product choice, and I would state it as one.
 :::
 
 :::qa
-What is the difference between a boolean and a map value?
+A group wants four seats together. One is taken. What happens?
 ---
-A boolean only says booked or not. Neha's name is gone after the first string. The map value starts as `free` and becomes the person's name on book. `row` can print `A1=Neha A2=free`. Separate boolean and name fields can be true while the name is null. One value does not make that split.
+Nothing is held. I check all four seats first and write only when all four pass, inside one atomic step. A partial hold splits the group and blocks seats they may not even use. The user hears which seat failed and can pick again.
 :::
 
 :::qa
-Why does A2 stay free when A1 is booked?
+Payment succeeded but the hold expired before confirm. Now what?
 ---
-`book` puts only the key that arrived as the argument. `A1` becomes `Neha`. The value of `A2` stays `free`, because no call used that key. `row` reads the two keys separately. Booking one seat does not touch the neighbour. `B9` is not on this row, because that key was never created.
+Confirm must fail, because the seat may already belong to someone else; booking it anyway would oversell. The design owes the user an automatic refund and a clear message. I name this case in the design instead of pretending payment and confirm are one instant.
 :::

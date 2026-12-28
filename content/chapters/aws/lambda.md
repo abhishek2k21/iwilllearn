@@ -2,7 +2,7 @@
 title: "Lambda"
 slug: lambda
 section: aws
-description: "Lambda event pe function chalata hai. Timeout 10 aur memory 256 lesson choices hain. Role ARN nahi hai."
+description: "Lambda event pe function chalata hai. Timeout 10 aur memory 256 lesson choices hain. Role ARN sample placeholder hai."
 tags: ["lambda", "aws", "serverless"]
 code: none
 template: concept
@@ -52,9 +52,21 @@ Chhoti event call ke liye Lambda choose karo, kyunki aap server patch nahi karte
 
 Sample config mein `FunctionName`, `Runtime`, `Handler`, `Timeout`, aur `MemorySize` diye gaye hain, jabki `Role`, VPC config, aur `Environment` bahar rakhe gaye hain taaki aap pehle event-aur-limits model samajh sako. Real setup mein pehle ek chhota handler likho jo order ID log kare, phir logs-only role aur trigger attach karo, aur Lambda ko VPC mein tabhi daalo jab use kisi private database se connect hona ho.
 
+### Cold starts, concurrency, aur 15 minute ki deewaar
+
+Jab event aata hai aur koi warm environment khaali nahi hota, Lambda ek naya banata hai: woh aapka package download karta hai, runtime start karta hai, aur handler ke bahar ka init code chalata hai. Woh extra latency hi **cold start** hai. Chhote packages, kam dependencies, aur lazy loading use chhota rakhte hain; **provisioned concurrency** tay sankhya mein environments ko pre-warmed rakhta hai, events aayein ya na aayein steady hourly cost par.
+
+Concurrency matlab kitne environments ek saath chalte hain, aur woh shared hoti hai. Aapke account ki regional concurrency quota hoti hai — aksar default 1,000, lekin apni check karo, kyunki naye accounts kam se shuru ho sakte hain. Ek bhaagta hua function poori quota kha sakta hai aur account ke baaki har function ko throttle kar sakta hai. **Reserved concurrency** ek function ko cap karti hai aur use woh hissa guarantee karti hai; use noisy ya recursive functions par lagao taaki woh baakiyon ko bhooka na rakhein. Provisioned concurrency alag hai: woh pre-warm karti hai, reserved sirf limit aur guarantee karti hai.
+
+Limits design ko shape dete hain. Timeout zyada se zyada **15 minute** (900 seconds) hota hai, isliye lambe jobs queue-plus-worker design ya container task mein jaate hain, ek invocation mein nahi. 128 MB se 10 GB tak memory CPU ko bhi proportionally badhati hai, isliye CPU-bound function aksar zyada memory par tez aur per run sasta padta hai — measure karo, andaaza mat lagao. Jab SQS Lambda ko trigger kare, to queue ka **visibility timeout** function timeout ka kam se kam chhah guna rakho, taaki message dobara dikh kar do baar process na ho jab pehli koshish abhi chal rahi ho; aur handler ko idempotent rakho, kyunki retries phir bhi hote hain.
+
+Cost, assumed rates $0.20 per million requests aur $0.0000166667 per GB-second ke saath (current pricing check karna): 256 MB par 200 ms ki ek million runs 1,000,000 × 0.25 × 0.2 = 50,000 GB-seconds leti hain, lagbhag $0.83 aur requests ke $0.20 — kul lagbhag $1.03. Trap Lambda khud nahi hai; woh CloudWatch Logs ingestion hai assume kiye $0.50 per GB par, jahan har event ko poora log karna compute se zyada mehnga pad sakta hai.
+
+**Asli job mein:** aap API Gateway, S3, aur SQS triggers ko functions se jodoge, CloudWatch mein throttles aur duration dekhoge, aur poore events log kiye bina logs ko useful rakhoge.
+
 ## Example
 
-Neeche ki config function ka naam, runtime, handler, aur do limits dikhati hai. Role absent hai. Account id gayab hai.
+Neeche ki config `nodejs20.x` par `demo-order-hook` define karti hai, 10 second timeout aur 256 MB memory ke saath. Yeh numbers shuruaati bounds hain, measured production values nahi.
 
 ```json lambda.json
 {
@@ -66,78 +78,82 @@ Neeche ki config function ka naam, runtime, handler, aur do limits dikhati hai. 
 }
 ```
 
-Pehle andaaza lagao ki role output mein hoga ya nahi.
+Function ko execution role ke saath banao, phir demo event se invoke karo. Role ARN mein account ID `123456789012` clearly-sample placeholder hai.
 
-```output
-shape accepted
-function demo-order-hook
-role absent
-timeout 10 and memory 256 are lesson choices
-no account id
+```sh
+aws lambda create-function --cli-input-json file://lambda.json \
+  --role arn:aws:iam::123456789012:role/demo-order-hook-role \
+  --zip-file fileb://function.zip
+aws lambda invoke --function-name demo-order-hook \
+  --payload '{"orderId":"demo-1001"}' response.json
+cat response.json
 ```
 
-Output naam dikhata hai. Role absent hai. Timeout aur memory lesson choices hain. Account id nahi hai. Yeh site ne function invoke nahi kiya.
+Pehle result ka andaaza lagao, phir sample output padho. Neeche ka output invoke response ke shape ka sample hai.
 
-Khud try karo. Same order id doosri baar kyun charge nahi karni chahiye?
+```output
+{"StatusCode": 200, "ExecutedVersion": "$LATEST"}
+{"ok": true, "orderId": "demo-1001"}
+```
+
+`StatusCode: 200` ka matlab hai invoke call khud safal hui; doosri line woh hai jo handler ne return kiya. Handler error par bhi invoke API HTTP 200 deta hai `FunctionError` field ke saath, isliye sirf status code par bharosa karne ki jagah woh field check karo.
+
+Khud try karo: SQS-triggered function ka timeout 30 seconds hai aur queue ka visibility timeout bhi 30 seconds hai. Kya galat hoga?
 
 :::answer
-Kuch triggers event dubara bhejte hain jab function error de. Doosri run same input pe nuksan na kare. Is idea ko idempotent kehte hain. Sample code yeh nahi dikhata. Yahan koi payment call nahi hai. Demo naam hi rehne do.
+Slow run abhi process kar hi raha hoga jab message dobara visible ho jayega, isliye doosri invocation wahi message utha legi aur kaam do baar hoga. Visibility timeout function timeout ka kam se kam chhah guna rakho — yahan 180 seconds — aur jo retries phir bhi hon unke liye handler ko idempotent rakho.
 :::
 
 ## Common mistakes
 
-- Timeout `10` aur memory `256` ko production latency ka average samajhna. Yeh lesson choices hain.
-- Role ARN invent kar dena. Usme account id hoti hai, isliye field absent hai.
-- Token ki value environment variable mein rakh dena. Sample mein `Environment` block hai hi nahi.
-- Handler ka naam code se alag rakh dena. `index.handler` file aur export dono se match kare.
-- Event log mein poora personal data print kar dena. Demo event mein fake id rakho.
+- 30 minute ke job ko ek Lambda invocation design karna. Timeout 15 minute par rukta hai; kaam baanto ya container task use karo.
+- Recursive ya noisy function par reserved concurrency na rakhna. Woh account quota kha kar baaki sab ko throttle kar sakta hai.
+- SQS visibility timeout ko function timeout ke barabar rakhna. Messages processing ke beech dobara dikhte hain aur do baar handle hote hain; kam se kam chhah guna rakho.
+- Har run par poora event, personal data samet, log kar dena. IDs aur outcomes log karo; log ingestion compute se zyada mehnga pad sakta hai.
+- Yeh maan lena ki zyada memory hamesha zyada mehngi hai. CPU memory ke saath badhta hai, isliye tez run per invocation sasta pad sakta hai — dono measure karo.
+- Tokens ko environment variables mein rakhna ya role ko `*:*` dena. Secrets Manager aur least-privilege role use karo.
 
 ## Summary
 
-- **Event.** Function tab chalti hai jab event aaye. Aap server provision nahi karte.
-- **Handler.** `index.handler` file `index` aur export `handler` hai. Naam match karna chahiye.
-- **Limits.** Timeout `10` aur memory `256` lesson choices hain, measured latency nahi.
-- **Role.** ARN is file mein nahi hai. Permission sirf logs tak rakho jab tak aur kaam na ho.
-- **Retry.** Same input doosri baar nuksan na kare. Secret env mein mat rakho.
+- **Event-driven.** Code tab chalta hai jab event aaye; servers AWS sambhalta hai, handler aap likhte ho.
+- **Cold start.** Naya environment latency jodta hai; chhote packages madad karte hain, provisioned concurrency cost par pre-warm karti hai.
+- **Concurrency.** Account quota shared hai; reserved concurrency ek function ka hissa cap aur guarantee karti hai.
+- **Limits.** Timeout zyada se zyada 15 minute hai, aur memory CPU ko bhi badhati hai, isliye duration measure karke memory tune karo.
+- **Retries.** Queues dobara deliver karti hain, isliye handlers idempotent hone chahiye aur SQS visibility timeout function timeout ka kam se kam chhah guna hona chahiye.
 
-Agle course Agile, Scrum and Jira mein aap team ka kaam aur ticket ka flow padhoge.
+Agle course Agile, Scrum and Jira mein aap dekhoge ki team kaam kaise plan karti hai aur tickets kaise aage badhte hain.
 
 ## Practice
 
-1. Role ARN sample mein kyun nahi hai?
+1. Ek function mahine mein 2 million baar 512 MB par chalta hai, average 100 ms. $0.20 per million requests aur $0.0000166667 per GB-second assume karo. Monthly Lambda cost ka andaaza lagao.
 
 :::answer
-Role ARN mein account id hoti hai. Sample use nahi rakhta. Aap apna role banao, phir apna ARN lagao. Shuruat mein sirf logs ki permission kaafi hai. S3 read tab jodo jab object sach mein chahiye. Action star mat do. Sample `Role` field chhodta hai.
+GB-seconds: 2,000,000 × 0.5 × 0.1 = 100,000, cost 100,000 × 0.0000166667 ≈ $1.67. Requests: 2 × $0.20 = $0.40. Logs se pehle kul lagbhag $2.07 per month — isliye surprise aam taur par log volume hota hai, compute nahi.
 :::
 
-2. `index.handler` ka matlab kya hai?
+2. Ek function ka bug use loop mein khud ko invoke karata hai aur doosre functions throttle hone lagte hain. Turant wala cap aur design fix batao.
 
 :::answer
-`index` file ka naam hai. `handler` us file ka export hai. Config aur code ka naam match karna chahiye, warna invoke pe function nahi milti. Aap naam badal sakte ho, lekin dono jagah ek saath. Yahan koi JS file run nahi hoti. Yeh sirf config ka shape hai.
+Turant looping function par reserved concurrency kam set karo, ya use rokne ke liye zero, taaki account quota bacha rahe. Phir recursion khud theek karo aur throttles aur concurrent executions par alarm lagao taaki agla loop users ke notice karne se pehle aapko page kare.
 :::
 
 ## Interview Q&A
 
 :::qa
-Lambda EC2 se alag kyun hai?
+Cold start kya hai, aur use kam kaise karte ho?
 ---
-Lambda event aane pe function chalata hai. Aap server provision nahi karte, aur SSH nahi karte. AWS runtime deta hai, sample mein nodejs20.x. EC2 ek virtual machine hai jise aap start karte ho aur jo running rehne pe bill banati hai. Chhoti event call ke liye Lambda theek hai. Lambi process ke liye machine chahiye. Role ARN is file mein nahi hai.
+Jab koi warm environment khaali na ho, Lambda ek naya banata hai — package download karke aur init code chala kar — aur woh pehli request mein latency jod deta hai. Chhote packages aur kam dependencies madad karte hain, aur provisioned concurrency steady cost par environments ko pre-warmed rakhti hai.
 :::
 
 :::qa
-Timeout 10 aur memory 256 kya kehte hain?
+Reserved aur provisioned concurrency mein farak?
 ---
-Timeout 10 second is sample ki limit hai. Lambi job ke liye yeh kam ho sakta hai. MemorySize 256 MB bhi lesson choice hai, measured latency nahi. Lambda mein CPU memory ke saath badalta hai, lekin exact CPU percent yahan nahi likha. Apni run ke logs mein duration aayega. Us number ko course ka fact mat bana dena. Cold start ka millisecond bhi yahan measure nahi hua.
+Reserved concurrency ek function ko cap karti hai aur use account quota ka woh hissa guarantee karti hai, doosre functions ko usse bachate hue. Provisioned concurrency cold starts se bachne ke liye tay sankhya mein environments pre-warm karti hai, aur events aayein ya na aayein aap unke paise dete ho.
 :::
 
 :::qa
-Retry pe handler safe kyun hona chahiye?
+Kaun si limits Lambda design ko shape deti hain?
 ---
-Kuch triggers event dubara bhejte hain agar function error de. Same order id pe doosri baar charge nuksan karta hai. Is idea ko idempotent kehte hain: same input doosri run pe nuksan na kare. Sample code yeh nahi dikhata. Yahan koi payment call nahi hai. Demo event mein fake id rakho, real customer id se practice mat karna.
+Timeout 15 minute par rukta hai, memory 128 MB se 10 GB tak hoti hai CPU ke saath badhte hue, aur account concurrency shared regional quota hai. Lambe jobs queues aur workers mein jaate hain, aur SQS visibility timeout function timeout ka kam se kam chhah guna hona chahiye.
 :::
 
-:::qa
-Environment mein token kyun nahi rakhte?
----
-Token secret hai. Sample JSON mein Environment block hai hi nahi, taaki placeholder secret bhi na dikhe. stage=demo jaisa non-secret rakh sakte ho. Value secret manager ya parameter store se aani chahiye. Logs mein poora event mat print karna agar usme personal data ho. Role ko sirf logs ki permission do jab tak function aur kuch na kare.
-:::

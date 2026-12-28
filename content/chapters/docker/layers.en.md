@@ -38,9 +38,17 @@ Because the build cache lives on the local builder, the first build on a fresh m
 
 Suppose you run `RUN echo demo > /tmp/x` followed by a later `RUN rm /tmp/x`. Even though the file is gone in the final container, `docker history` still shows the first layer's size, and anyone who extracts the image layers can still read those bytes. Never write a secret in a `RUN` instruction, and always clean up package caches inside the same `RUN` that installed them so no extra layer holds the deleted files. A later `rm` only hides the file in an upper layer; storage is saved only when creation and deletion happen in the same layer. Multi-stage builds solve this for build artifacts by not copying earlier stage layers into the final image, and since squash is not enabled by default on every builder, same-layer cleanup is the reliable rule.
 
-Rebuilding an image does not update an already-running container—the build cache only speeds up builds, while old containers remain on their old layers until you start a new `docker run`. During local development, a bind mount can reflect live source edits without rebuilding, which is a runtime volume feature rather than the build cache. Rebuilding the same tag also leaves untagged old image IDs behind; `docker image prune` can clean those up when no container uses them, though it may also clear useful cache, so check `docker system df` before pruning blindly.
+Rebuilding an image does not update an already-running container—the build cache only speeds up builds, while old containers remain on their old layers until you start a new `docker run`. During local development, a bind mount can reflect live source edits without rebuilding, which is a runtime volume feature rather than the build cache. Rebuilding the same tag also leaves untagged old image IDs behind; `docker image prune` can clean those dangling leftovers up when no container uses them; check `docker system df` before pruning blindly.
 
 Keep one layer for dependencies, one layer for source code, and clean up caches in the same `RUN` that created them. Cramming everything into one giant `RUN` ruins caching because any small change forces the entire command to rerun.
+
+### Size math and prune safety
+
+Add layer sizes once, not per container. Sample numbers: base layers `170MB`, a dependency layer `90MB`, and the jar layer `18MB` make an image of about `278MB`. Two containers from that image share those `278MB`; if each writable layer grows by `5MB`, disk use is about `278 + 5 + 5 = 288MB`, not `2 x 278MB`. That is why `docker system df` can show less disk than the sum of `docker images` sizes: shared layers are counted once.
+
+Prune in the safe order. `docker image prune` removes only dangling images (untagged leftovers of a rebuild). `docker image prune -a` also removes tagged images no container uses, so the next run may need a fresh pull. `docker builder prune` clears build cache, not images. `docker volume prune` deletes unused volumes and can delete real data, so never run it as routine cleanup. Check `docker system df` first, then prune the one thing you meant.
+
+A BuildKit cache mount, `RUN --mount=type=cache,target=/root/.m2 ./mvnw package`, keeps the Maven cache between builds without putting it in a layer. It speeds rebuilds, but the cache lives on that builder, so a fresh CI machine starts cold.
 
 | | `COPY . .` first | Dependencies first |
 | --- | --- | --- |
@@ -59,6 +67,8 @@ The sizes are examples. A `0B` step is often `ENV` or `USER`. There is no secret
 ```bash image-history.sh
 docker history demo-api:1
 ```
+
+The output below is a sample.
 
 ```output
 IMAGE          CREATED        CREATED BY                                      SIZE
@@ -107,10 +117,10 @@ The next chapter, Volumes, covers a named volume and a bind mount.
 
 ## Practice
 
-1. Two containers share one image, so why does a file written in one stay invisible in the other?
+1. An image has base layers of `170MB`, a dependency layer of `90MB`, and a jar layer of `18MB`. Three containers run from it and each writable layer grows by `5MB`. About how much disk is used, and why does a file written in one container stay invisible in the others?
 
 :::answer
-They share the lower read-only layers. Each container has its own writable layer. The first write is copied up by copy-on-write. The base file does not change. `docker diff` shows that container's changes. A lot of writing fills the disk, because each container keeps its own copy. Do not keep a database in this layer.
+The image is `170 + 90 + 18 = 278MB`, shared once. Disk is about `278 + 5 + 5 + 5 = 293MB`, not `3 x 278MB`. They share the lower read-only layers. Each container has its own writable layer. The first write is copied up by copy-on-write. The base file does not change. `docker diff` shows that container's changes. A lot of writing fills the disk, because each container keeps its own copy. Do not keep a database in this layer.
 :::
 
 2. What should the `COPY` order be in a Java Dockerfile, and why?

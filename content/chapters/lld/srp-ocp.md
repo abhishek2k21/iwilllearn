@@ -46,6 +46,57 @@ Dhyan rahe ki jo caller parent type pakde use child class se koi surprise nahi m
 
 Naya rule ya nayi lane aaye to nayi class chuno, kyunki purani file band rehti hai aur ek wajah ek jagah rehti hai.
 
+### Pehle aur baad mein, output wahi
+
+Violation aur fix dono wahi lines print karte hain. Baat yehi hai: SRP is baare mein hai ki agle mahine kaun si file khulegi, aaj ke output ke baare mein nahi. Pehle ek class amount jaanchti hai aur receipt bhi banati hai, isliye receipt ka naya design usi edit mein amount ka rule tod sakta hai. Baad mein har job ki apni class hai.
+
+```java SrpBeforeAfter.java run
+class BillGod {
+    String make(int amount) {
+        if (amount <= 0) {
+            return "reject";
+        }
+        return "ok order-9 " + amount;
+    }
+}
+
+class AmountGate {
+    String check(int amount) {
+        return amount <= 0 ? "reject" : "ok";
+    }
+}
+
+class ReceiptLine {
+    String line(int amount) {
+        return "order-9 " + amount;
+    }
+}
+
+public class SrpBeforeAfter {
+    public static void main(String[] args) {
+        // Output wahi hai. Sirf baanti hui class har file mein ek job rakhti hai.
+        System.out.println(new BillGod().make(0));
+        AmountGate gate = new AmountGate();
+        System.out.println(gate.check(0));
+        System.out.println(gate.check(50) + " " + new ReceiptLine().line(50));
+    }
+}
+```
+
+**Expected output**
+
+```output
+reject
+reject
+ok order-9 50
+```
+
+Failure modes aur imaandaar limits yeh hain:
+
+- Itna baantna ki har method apni class ban jaaye, yeh bhi ek keemat hai. Padhne wala ab ek payment samajhne ke liye paanch files mein ghoomta hai. Wahan baanto jahan badalne ki wajah alag hai, lines gin kar nahi.
+- OCP ka matlab yeh nahi ki purana code kabhi edit na ho. Bug fix purani class ko hi edit karta hai. OCP is baare mein hai ki naya behaviour nayi branch ke badle nayi class bankar aaye.
+- Jo set sach mein kabhi badhta hi nahi, jaise hafte ke saat din, uspar `switch` aksar saat classes se zyada saaf hota hai. Lane classes tab banao jab lanes sach mein aati rahein. Doosra case aane se pehle extension point banana YAGNI ki jagah hai.
+
 ## Example
 
 Amount `0` gate se kya sunega, aur amount `100` receipt ke saath kaun si poori line banega? Output se pehle dono lines guess karo.
@@ -153,10 +204,10 @@ Agla chapter LSP hai, jahan parent type pakadne wale caller ko child surprise na
 
 ## Practice
 
-1. `AmountGate.check(-5)` kya return karta hai, aur `ReceiptLine` is sawal mein kyun nahi chalti?
+1. `AmountGate.check(1)` kya return karta hai, aur dono baanti hui classes order-7 aur amount 1 par milkar kaun si line banati hain?
 
 :::answer
-Return `reject` hai. `-5 <= 0` true hai, isliye `ok` branch chalti hi nahi. Receipt alag class hai aur is call mein use kiya hi nahi gaya. Format ka code validation ke rejection mein shamil nahi hai. Zero ka rule gate mein rehta hai.
+`ok`, kyunki 1, 0 se bada hai, isliye reject wali branch chalti hi nahi. Milkar woh `ok order-7 1` banati hain: gate `ok` deta hai, receipt `order-7 1` deti hai, aur caller unhe space se jodta hai. Koi class doosri ka kaam nahi karti.
 :::
 
 2. `run` ke andar `if (lane card hai)` likh doge to nayi upi lane par kya edit hoga?
@@ -190,3 +241,5 @@ Switch ki baah nayi class se bura design kyun hai?
 ---
 Har nayi lane purane method ko kholti hai. `case` usi file mein judta hai, isliye card wala test bhi us edit ke saath phir chalta hai. Nayi class sirf apna `quote` likhti hai. `run` aur `CardLane` waisi ki waisi rehti hain. `upi 100` nayi class se aata hai, switch ki nayi baah se nahi.
 :::
+
+**Interview mein bolo:** Ek class ek hi wajah se badalni chahiye, aur nayi lane nayi class bankar aani chahiye, purane code mein nayi branch bankar nahi.

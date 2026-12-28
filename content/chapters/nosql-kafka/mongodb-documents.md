@@ -14,6 +14,8 @@ Restaurant screen ko naam, menu, aur prices ek saath chahiye hote hain. Agar men
 
 ## Definition
 
+Ek analogy se shuru karte hain: thali ke saath papad usi plate mein aata hai kyunki woh sirf usi thali ka hai, par paani ka jug poori table share karti hai, isliye woh alag rakha hai. Embed papad hai, reference jug hai. Jo cheez sirf ek parent ki hai woh andar, jo sabki shared hai woh bahar id se judi.
+
 *Embed* ka matlab hai related data ko usi document ke andar rakhna, jabki *reference* ka matlab hai shared data ko alag document mein rakh kar ID se point karna. Annapurna ka menu (idli 40 aur dosa 70) embedded hai kyunki woh sirf usi restaurant ka hai, jabki shehar `pune` ek ID se referenced hai kyunki kai restaurants ek hi shehar share karte hain.
 
 Chhote example se samjhein: `menu` array restaurant document ke andar rehta hai, jabki `cityId` sirf `"pune"` rakhta hai aur shehar ka poora record `cities` collection mein hota hai.
@@ -49,6 +51,14 @@ MongoDB document ki size limit `16 MB` hoti hai. Do items wala chhota menu is ha
 Kaun sa chunein? Menu ko embed karein kyunki woh chhota hai aur sirf isi restaurant ka hai, aur city ko ID se reference karein kyunki kai restaurants use share karte hain.
 
 Screen ka code bhi isi split ko follow karta hai: restaurant page ek baar `findOne` chala kar menu array dikhata hai, aur shehar ke naam ke liye doosri query tabhi chalata hai jab header mein naam dikhana ho. Order history ko is document mein na rakhein—har naya order ek alag document hota hai jisme restaurant ID ka reference hota hai, aur lambi ingredients recipe bhi bahar hi rakhein taaki har read bhari na ho.
+
+### Failure modes aur bachaav
+
+Pehla failure hai unbounded array: har order ya comment usi document mein push karte raho, to document mota hota jaata hai. Hisab dekho: ek comment lagbhag 200 bytes ka ho to 1,00,000 comments 200 x 1,00,000 = 2,00,00,000 bytes, yani lagbhag 19 MB — 16 MB ki had se upar, aur write fail ho jaayega. Had se pehle hi har read poora bhari document uthayegi. Bachaav hai badi hoti list ko alag collection mein rakhna aur parent ki id se jodna; andar sirf chhota, bandha hua hissa rakho, jaise pehle 3 comments.
+
+Doosra failure hai reference ka orphan: MongoDB mein foreign key nahi hoti, isliye `cityId: "pune"` likh sakte ho jab `cities` mein woh document hai hi nahi, aur city delete karne par restaurant ka reference latka reh jaata hai. Bachaav code mein hai: likhte waqt check karo, ya delete ko roko, kyunki database khud nahi rokega.
+
+Teesra failure hai har jagah `$lookup` se join karna. Join mumkin hai, par woh mehnga hai aur roz ki screen par lage to design ka sanket hai ki kuch embed hona chahiye tha, ya ek chhota sa duplicate field, jaise `cityName` ki copy, jaan-boojh kar rakhna chahiye tha — copy ke saath rename ka kharcha samajh kar. MongoDB mein multi-document transaction bhi hai, par woh relational transaction jitna sasta aur aam nahi hai; design aisa rakho ki ek document ka update hi kaafi ho, kyunki ek document ka update atomic hota hai.
 
 ## Example
 
@@ -116,20 +126,20 @@ Ek. `cities` mein `_id: "pune"` ka `name` badalta hai. Restaurants ke paas sirf 
 - **Rename.** Shehar ka naam ek document badalta hai, sau nahi.
 - **Had.** 16 MB se pehle hi lambi history ko alag rakho.
 
-Agla chapter Filter aur projection hai, jahan Asha ke orders ka sum 250 banega aur chef client tak nahi jaayega.
+Agla chapter Filter aur projection hai, jahan Pune ke orders ka sum 110 banega aur chef client tak nahi jaayega.
 
 ## Practice
 
-1. Idli aur dosa kahan rehte hain, aur dosa ki price kaun si query se aati hai?
+1. Ek blog post par comments aate rehte hain, hazaaron tak ja sakte hain. Author ka naam kai posts mein aata hai. Kya embed karoge aur kya reference?
 
 :::answer
-Dono `restaurants` document `r1` ke `menu` array mein hain. `db.restaurants.findOne({ _id: "r1" })` poora document laati hai. Dosa ki price 70 usi array mein hai. Alag menu collection ki zaroorat nahi.
+Comments alag collection mein, har comment par `postId` ke saath, kyunki list bina had ke badhti hai aur post document 16 MB ki taraf badhega. Author reference hoga `authorId` se, kyunki naam kai posts share karte hain aur badalne par ek jagah badalna chahiye. Post ke andar sirf title, body aur tags embed rahenge.
 :::
 
-2. `cityId` kyun hai, `cityName` kyun nahi?
+2. Ek comment 200 bytes ka hai. Ek post par 50,000 comments embed karne se document kitna bada hoga, aur kya hoga?
 
 :::answer
-Shehar kai restaurants ka hai. Naam ek jagah `cities` mein rehta hai. `cityId` us document ko point karti hai. Naam copy karoge to rename sau likhai ban jaati hai.
+200 x 50,000 = 1,00,00,000 bytes, lagbhag 9.5 MB. Had 16 MB hai, isliye write abhi chalega, par har read 9.5 MB uthayegi aur list badhti rahi to had paar karke write fail hoga. Comments alag collection mein rakho.
 :::
 
 ## Interview Q&A
@@ -157,3 +167,5 @@ Rename par kaun sa design jeetta hai?
 ---
 Reference. cities mein ek name badalta hai. Restaurants ke paas sirf cityId rehti hai. Embed ya copy mein wahi naam har document mein hota, aur rename un sab ko likhta. Shared fact ke liye id rakho.
 :::
+
+**Interview mein bolo:** "Jo data chhota hai, sirf ek parent ka hai aur hamesha parent ke saath padha jaata hai, use main embed karta hoon; jo shared hai ya bina had ke badhta hai, use id se reference karta hoon, kyunki document ki had 16 MB hai."

@@ -2,253 +2,185 @@
 title: Postmortems
 slug: postmortems
 section: observability
-code: none
-description: "A postmortem is blameless. Write impact when a number was measured, and do not invent one."
-tags: [postmortem, blameless, incident, learning]
+template: concept
+code: java
+description: "Blameless postmortems, impact math, contributing factors, and action items that actually get done."
+tags: [postmortem, blameless, action-items, slo]
 ---
 
-## Introduction
+## Why it matters
 
-A postmortem is the written story of an incident created so that the next outage is easier to prevent or handle. Being blameless means focusing on system gaps rather than blaming an individual, as described in [postmortem culture](https://sre.google/workbook/postmortem-culture/). No real Netflix outage report appears here—this page uses static templates only.
+An incident that teaches nothing will repeat, usually at a worse time. The postmortem is where a bad night becomes a stronger system, but only if people tell the truth in it. Where you'll see this in a real job: after your first SEV2, writing the timeline and action items is how the team judges your engineering maturity.
 
-Our sample template (`demo checkout template`) instructs you to leave `impact` blank until you have a verified measurement, structures the timeline into `detect`, `mitigate`, and `resolve`, and gives each action item an owner, a date, and a check without inventing real dates or rupee losses.
+## Definition
 
-## 1. Blameless
+A **postmortem** is a written, **blameless** review of an incident: impact, timeline, contributing factors, what helped, and action items with owners and dates. Example: the checkout SEV2 postmortem records 55 minutes of impact, the deploy that triggered it, and an action item to add a burn-rate alert, owned by the checkout team, due in two weeks.
 
-### 1.1 Person and system
+## How it works
 
-If a postmortem says "X pressed the wrong button," engineers will hide mistakes instead of surfacing them. Instead, document which safeguard was missing—such as a peer review, a confirmation prompt, or a feature flag—which is why the template sets `blameless: true` without naming individuals.
+### Blameless means systems, not softness
 
-Blameless does not mean zero accountability: every action item is assigned to a role owner who is responsible for completing the fix. Hunting for a scapegoat is counterproductive and wastes time.
+Blameless does not mean nobody is accountable; it means the review assumes people acted reasonably with the information and tools they had, and asks why the system allowed one action to cause that much harm. "Engineer deployed bad config" becomes "config change reached production with no validation, no canary, and an alert that fired 12 minutes late." The first version teaches people to hide mistakes; the second produces three fixes. Accountability lives in the action items: named owner role, due date, and follow-up until done.
 
-### 1.2 What went well
+### Impact, measured not dramatized
 
-Do not document only what broke; also record what worked well—such as a rollback being easy to locate—so your team preserves good habits. Our sample omits minute counts because real timings come from your own incident logs.
+State impact in numbers a reader can verify: duration, error ratio, share of users, and error budget consumed. For a 99.9% SLO over 30 days, the budget is 0.1% of 43,200 minutes, which is 43.2 full-outage minutes. An incident with 8% errors for 55 minutes is equivalent to 55 × 0.08 = 4.4 full-outage minutes, about 10.2% of the monthly budget. That framing tells leadership exactly how much reliability was spent. If a number was not measured, say so plainly instead of inventing revenue loss.
 
-Every slow step in the timeline must be backed by a verified fact rather than a guess. If you do not have a confirmed fact, write `unknown`, and never paste secrets, phone numbers, or customer payloads into notes.
+### Timeline and contributing factors
 
-## 2. Timeline and impact
+The timeline comes from the scribe's notes, alerts, deploys, and chat logs, with timestamps in one time zone: impact start, detection, declaration, mitigation, resolution. Then list **contributing factors**, plural. Real incidents rarely have one root cause; they have a trigger plus missing defenses: the bad deploy, the absent canary, the slow alert, the runbook gap. "Five whys" can help start, but stop when answers turn into blame or into "human error", and instead ask what defense would have caught each factor. Also record what went well, such as a fast rollback, so those behaviors get repeated and funded.
 
-### 2.1 Three beats
+### Action items that get done
 
-The template lists three timeline stages (`detect`, `mitigate`, `resolve`) rather than timestamps, since real timestamps come from your incident notes—there is no `14:02 UTC` here because no outage occurred.
+Every action item needs four things: a specific change, an owner, a due date, and a priority tied to the risk it removes. "Improve monitoring" is a wish; "add multi-window burn-rate alert for checkout, owner checkout on-call lead, due 14 days" is an action item. Track them in the same system as other engineering work, review overdue items in a regular forum, and count completion rate. A postmortem whose actions quietly expire teaches the team that postmortems are theatre. Prefer fixes that remove a class of failure, such as config validation in CI, over one-off patches, and say explicitly which risks the team accepts instead of fixing.
 
-You can add intermediate events between those three beats, but the core progression should remain clear; simply writing "we fixed it" is never enough.
+### Trade-offs
 
-### 2.2 Impact blank
+| Row | Blameful review | Blameless review |
+| --- | --- | --- |
+| Central question | Who caused it? | Why did the system allow it? |
+| Typical finding | Engineer deployed bad config | No validation, no canary, slow alert |
+| Effect on honesty | People hide mistakes and near misses | People report early and fully |
+| Action items | Be more careful, retrain one person | Guardrails, alerts, runbook fixes with owners |
+| Common pitfall | Comforting, and the incident repeats | Drifting into no accountability at all |
 
-Only fill in affected users, downtime minutes, or revenue impact when those figures come directly from a dashboard or log query. The template leaves `impact` as a blank instruction, and no Netflix revenue loss is invented here.
+Pick blameless with teeth: no blame for the trigger, full accountability for the action items and their dates.
 
-If you do not have a measured figure, write `unknown` rather than guessing `0`, because `0` itself implies a measurement was taken.
+### Failure modes and mitigations
 
-## 3. Action items
+**Blame in disguise.** The document says blameless but names one engineer as the cause. Mitigation: describe actions and missing defenses, review language before publishing, and have a facilitator who was not the responder.
 
-### 3.1 Owner date check
+**Single root cause.** The review stops at the trigger and misses the missing canary and slow alert. Mitigation: require contributing factors in plural, one per defense layer that failed or was absent.
 
-Every action item needs three fields: who owns it (a role), when it is due (a target date), and how completion will be verified (a check). Without a verification check, action items quietly stall.
+**Invented impact.** Revenue or user numbers appear with no measurement behind them. Mitigation: report measured duration, error ratio, and budget consumed; label estimates as estimates.
 
-Limit a single postmortem to at most three concrete action items at the start; an overloaded list of ten items that nobody finishes turns into a lie, whereas one strong, completed fix actually improves reliability.
+**Action items expire silently.** Owners change teams, dates pass, nobody notices. Mitigation: track in the normal work system, review overdue items regularly, and report completion rate.
 
-### 3.2 Follow through
+**Postmortem written too late.** Two weeks later, memory has rewritten the timeline. Mitigation: draft within a few days while logs and memory agree, then review with responders.
 
-Never leave action items buried in an incident Slack channel—turn them into tracked tickets and review them regularly on your team's cadence.
+**Only failures reviewed.** Near misses, where a defense worked, teach nothing because no incident was declared. Mitigation: write short reviews for near misses too; they are free lessons.
 
-If an action item is later cancelled, document why rather than deleting it silently, because blameless culture depends on keeping the record honest.
+## Example
 
-## 4. Read the template
+Guess the outputs first. The first program converts incident impact into error budget; the second audits action-item ageing.
 
-### 4.1 Fields
+```java BudgetImpactDemo.java run
+// Incident impact as a share of the 30-day error budget.
+public class BudgetImpactDemo {
+    public static void main(String[] args) {
+        double slo = 0.999;              // 99.9% over 30 days
+        double windowMinutes = 30 * 24 * 60;
+        double budgetMinutes = (1.0 - slo) * windowMinutes;
+        double incidentMinutes = 55;
+        double errorRatio = 0.08;        // 8% of requests failed
+        double equivalentOutage = incidentMinutes * errorRatio;
+        double budgetPercent = 100.0 * equivalentOutage / budgetMinutes;
 
-The JSON template includes `title: "demo checkout template"`, `blameless: true`, an `impact` instruction, a three-item `timeline`, and a three-part `action_items` reminder. The example output confirms there is no revenue number or real calendar date.
-
-Do not connect this outline to a real Netflix outage; after your own incident, copy this structure and fill in the numbers you actually measured.
-
-### 4.2 Share
-
-Sharing postmortems internally helps other teams learn from your failure modes, and if you ever share externally, strip out all customer data and PII first.
-
-During the postmortem review meeting, walk through the timeline together without assigning blame, and keep the meeting concise and focused on system improvements.
-
-## 5. Commands and config
-
-These samples are real commands and real config shapes. The output under them is example output. This site does not start Docker, Kubernetes, Jenkins, or AWS while it builds.
-
-### 5.1 The file
-
-This postmortem template is a real shape. There is no trace count, outage cost, or private phone number here. This site does not start Jaeger or a collector.
-
-```json postmortem.json
-{
-  "title": "demo checkout template",
-  "blameless": true,
-  "impact": "leave blank until you have a measurement",
-  "timeline": ["detect", "mitigate", "resolve"],
-  "action_items": ["one owner", "one date", "one check"]
+        System.out.printf("budget=%.1f full-outage min%n", budgetMinutes);
+        System.out.printf("incident=%.1f equivalent min%n",
+            equivalentOutage);
+        System.out.printf("budget consumed=%.1f%%%n", budgetPercent);
+    }
 }
 ```
 
-Example output, not run in CI:
+**Expected output** (hand-traced; the build runs this program)
 
 ```output
-blameless true
-impact left blank
-no revenue number
-no real date
+budget=43.2 full-outage min
+incident=4.4 equivalent min
+budget consumed=10.2%
 ```
 
-### 5.2 What you type next
+```java ActionAgingDemo.java run
+// Which postmortem action items are overdue, and by how much?
+public class ActionAgingDemo {
+    public static void main(String[] args) {
+        int[] daysOverdue = {0, 6, 0, 21, 3};
+        int overdue = 0;
+        int worst = 0;
+        for (int days : daysOverdue) {
+            if (days > 0) {
+                overdue++;
+            }
+            if (days > worst) {
+                worst = days;
+            }
+        }
+        System.out.println("action items=" + daysOverdue.length);
+        System.out.println("overdue=" + overdue);
+        System.out.println("worst overdue=" + worst + " days");
+        System.out.println("escalate=" + (worst >= 14));
+    }
+}
+```
 
-When you have the tool installed, run the command yourself and compare. If a name in the example is demo, replace it with your own resource name. Do not copy a secret into the file.
+**Expected output** (hand-traced; the build runs this program)
 
-## Speak it
+```output
+action items=5
+overdue=3
+worst overdue=21 days
+escalate=true
+```
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Dry run: the 99.9% budget over 43,200 minutes is 43.2 full-outage minutes. Fifty-five minutes at 8% errors equals 4.4 full-outage minutes, which is 10.2% of the monthly budget in one incident; that sentence belongs in the impact section. The action audit finds 3 of 5 items overdue, worst 21 days, past the 14-day escalation line, so those owners get chased in the review forum, not in private messages.
 
-:::speak
-voice: en-US
-line: A postmortem looks at the missing guard, not the person. | Use this as the definition.
-line: Leave impact blank until you measure it. | Use this about numbers.
-line: An action item needs an owner, a date, and a check. | Use this about follow-up.
-line: Do not invent a revenue number. | Use this about impact.
-line: This template is not a Netflix outage report. | Use this about the company box.
-line: Unknown is honest when you have no number. | Use this instead of a fake zero.
-:::
+## Common mistakes
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+- Naming a person as the root cause instead of the missing defenses around the action.
+- Stopping at one root cause and missing the alert, canary, and runbook gaps.
+- Inventing revenue or user impact numbers that nobody measured.
+- Action items like "improve monitoring" with no owner, date, or specific change.
+- Writing the postmortem weeks later, after memory has edited the timeline.
+- Never reviewing overdue action items, so the same incident repeats.
 
 ## Summary
 
-- **1. Blameless.** If you write 'X pressed the wrong button', people will hide. Write which guard was missing, such as a review or a flag. The template sets blameless true. There is no name. A postmortem is for learning, not blame. Do not invent an impact number. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
-- **2. Timeline and impact.** The template gives three words, not timestamps. Timestamps will come from your incident notes. There is no 14:02 UTC here because no incident happened. First say the difference between a span and a trace, then read the file.
-- **3. Action items.** An action item has three things: who (a role), when (your date), and what the check is. Without a check the item never finishes. The sample has placeholder words, not a real calendar date. A postmortem is for learning, not blame. Do not invent an impact number.
-- **4. Read the template.** The JSON has title demo checkout template, blameless true, an impact instruction, a timeline of three words, and action items of three words. The example output says no revenue number and no real date.
-- **5. Edge.** Do not write the button sentence.
+- **Blameless with accountability.** No blame for the trigger; full ownership of action items and dates.
+- **Impact is measured.** Fifty-five minutes at 8% errors consumed 10.2% of a 99.9% monthly error budget.
+- **Contributing factors are plural.** Trigger plus missing defenses, one fix per layer that failed.
+- **Action items are specific.** Change, owner, due date, priority, tracked like normal engineering work.
+- **Overdue items escalate.** Three of five overdue, worst 21 days, is a review-forum problem, not a private chase.
 
-## Practice Questions
+Next, return to the monitoring chapters to build the alerts these postmortems keep asking for.
 
-1. What does blameless mean?
+## Practice
 
-:::answer
-**Answer:** Understand the system. Do not blame a person.
-
-1. Write the missing guard.
-2. Accountability is the action item.
-3. There is no name in the template.
-
-**Edges:** Do not write the button sentence.
-:::
-
-2. Why is impact blank?
+1. An SLO is 99.95% over 30 days. An incident causes 20% errors for 30 minutes. How many full-outage budget minutes exist, and what percent did the incident consume?
 
 :::answer
-**Answer:** Until there is a measurement.
-
-1. Zero is also a reading.
-2. Write unknown.
-3. No Netflix revenue.
-
-**Edges:** Write it when it comes from a dashboard.
+The window is 43,200 minutes and the allowed failure share is 0.05%, so the budget is 43,200 × 0.0005 = 21.6 full-outage minutes. The incident equals 30 × 0.20 = 6 equivalent minutes, which is 6 ÷ 21.6 ≈ 27.8% of the monthly budget.
 :::
 
-3. What are the three parts of an action item?
+2. Action items are overdue by 0, 2, 17, and 9 days. How many are overdue, what is the worst, and does a 14-day escalation rule trigger?
 
 :::answer
-**Answer:** Owner role, date, and a check.
-
-1. You will set the real date.
-2. Not more than three at the start.
-3. Without a check it does not finish.
-
-**Edges:** If cancelled, write why.
+Three of four items are overdue, the worst is 17 days, and 17 is at least 14, so escalation triggers. The 17-day item gets an owner update and a new committed date in the review forum.
 :::
 
-4. Why are there no timeline timestamps here?
-
-:::answer
-**Answer:** No incident happened.
-
-1. There are three words.
-2. 14:02 would be invented.
-3. They will come from your notes.
-
-**Edges:** Keep a guess as unknown.
-:::
-
-5. Why write what went well?
-
-:::answer
-**Answer:** So the good habit stays.
-
-1. There are no minutes in the sample.
-2. The slow part should be a fact.
-3. Write both.
-
-**Edges:** Only 'we fixed it' is not enough.
-:::
-
-6. What when you share outside?
-
-:::answer
-**Answer:** Remove PII.
-
-1. The template has no PII.
-2. Your write-up might have it.
-3. Keep the meeting short.
-
-**Edges:** No minute count is given.
-:::
-
-## Assignment
-
-On paper, write a postmortem template: title demo login template, blameless true, impact unknown, timeline detect mitigate resolve. Write one action item: owner demo-primary, date your-date, check a drill of the runbook. Do not write a rupee amount or a real timestamp.
-
-## Q&A
+## Interview Q&A
 
 :::qa
-Why write a postmortem?
+What does blameless mean in a postmortem?
 ---
-So the system is better next time. Blameless looks at the missing guard, not the person. This is not a Netflix report. It is a template.
-
-The docs are on postmortem culture.
+Say: "It means we assume people acted reasonably with what they knew, and ask why the system allowed one action to cause that harm. Instead of naming an engineer, we list missing defenses like validation, canary, and alerting. Accountability stays in owned, dated action items."
 :::
 
 :::qa
-Why not write a name?
+How do you quantify incident impact?
 ---
-People hide. Write the guard, such as a review or a flag. Accountability comes from the action item's owner role.
-
-The template has no name at all.
+Say: "With measured duration, error ratio, users affected, and error budget consumed. Fifty-five minutes at eight percent errors equals four point four full-outage minutes, about ten percent of a ninety-nine point nine monthly budget. If a number was not measured, I say so instead of inventing it."
 :::
 
 :::qa
-When is impact unknown?
+Why contributing factors instead of one root cause?
 ---
-When the number was not measured. Do not write zero until zero was measured. Do not invent revenue.
-
-Users, minutes, and money should come from a dashboard.
+Say: "Because incidents need a trigger plus missing defenses. The bad deploy mattered, but so did the absent canary, the twelve-minute detection, and the runbook gap. Each factor gets its own fix, which removes a class of failure instead of one instance."
 :::
 
 :::qa
-How does an action item get completed?
+How do you make action items actually happen?
 ---
-The check passes. A role owns it. The date is yours. Without a check the list becomes a lie.
-
-Do not put more than three at the start. Write a reason if you cancel.
+Say: "Each item is a specific change with an owner, due date, and priority, tracked in the normal work system. Overdue items are reviewed in a regular forum and escalated past a threshold like fourteen days. I also report completion rate, so postmortems do not become theatre."
 :::
-
-:::qa
-Why are timestamps not in the template?
----
-No incident happened, so 14:02 would be invented. There are three beats. Time will come from your notes.
-
-Do not turn a guess into a fact.
-:::
-
-:::qa
-What do you not do in the meeting?
----
-You do not assign blame. You read the timeline. There is no minute count here. You remove PII before sharing outside.
-
-The template is an outline. You fill it after you measure.
-:::
-

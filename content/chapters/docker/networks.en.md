@@ -44,6 +44,12 @@ Three common errors point to three different causes: "Could not resolve host" me
 
 Copying an IP from `inspect` breaks as soon as the container is recreated with a new IP. Instead, pass `API_BASE=http://api:8080` at runtime via `-e`—baking an IP into the image creates two bugs at once (an address in an image layer, and an unstable one). Even a restart policy does not guarantee a stable IP across recreates; the container name is the stable identifier. Remove `demo-net` with `docker network rm` only after all containers are detached, and never remove the default `bridge`.
 
+### Aliases, internal networks, and busy ports
+
+A container can also answer to a network alias, `docker network connect --alias db demo-net postgres-1`, so the app config keeps the stable name `db` even when the container name changes. In Compose, `internal: true` on a network removes its route to the outside: containers can still talk to each other, but that network alone cannot reach the internet, which is a good home for a database that only the api should reach. If the api also needs to call an outside service, attach it to a second, normal network as well.
+
+Failure mode: `docker run -p 8080:80` fails at once with "port is already allocated" when another container or host process holds `8080`. The fix is a different host port, `-p 8081:80`; the container port stays `80` because that is where the app listens. Check who holds it with `docker ps` before killing anything.
+
 | | User-defined bridge | Default bridge |
 | --- | --- | --- |
 | What it is | Your network, with DNS by name | Docker's old shared bridge |
@@ -64,10 +70,12 @@ docker run -d --name web --network demo-net -p 127.0.0.1:8080:80 nginx:1.27
 docker run -d --name api --network demo-net demo-api:1
 ```
 
+The output below is a sample.
+
 ```output
-demo-net
-web
-api
+9f2c1a4b8e7d6c5a4b3a291817161514131211100f0e0d0c0b0a090807060504
+a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90
+b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1
 ```
 
 This curl runs inside the `web` container. `localhost` would be wrong here. The name `api` is right. 

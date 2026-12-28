@@ -2,253 +2,185 @@
 title: Postmortems
 slug: postmortems
 section: observability
-code: none
-description: "Postmortem blameless hota hai. Impact tab likho jab number measure ho, invent nahi."
-tags: [postmortem, blameless, incident, learning]
+template: concept
+code: java
+description: "Blameless postmortems, impact ka hisaab, contributing factors, aur action items jo asal mein poore hote hain."
+tags: [postmortem, blameless, action-items, slo]
 ---
 
-## Introduction
+## Why it matters
 
-Postmortem kisi incident ke baad likhi gayi woh kahani hoti hai jisse agli baar system ko aur behtar banaya ja sake. Blameless hone ka matlab hai kisi ek insaan ko dosh dene ke bajaye system ki kamiyon ko samajhna, jiske baare mein aap [postmortem culture](https://sre.google/workbook/postmortem-culture/) mein padh sakte ho. Yahan Netflix ka koi asli outage report nahi hai—yeh sirf ek static template hai.
+Jo incident kuch nahi sikhata woh repeat hoga, aam taur par bure time par. Postmortem woh jagah hai jahan buri raat mazboot system banti hai, lekin tabhi jab log usme sach bolen. Asli job mein: aapke pehle SEV2 ke baad timeline aur action items likhna hi woh hai jisse team aapki engineering maturity judge karti hai.
 
-Hamara sample template (`demo checkout template`) kehta hai ki `impact` ko tab tak khali rakho jab tak aapke paas koi measured figure na ho, timeline ko `detect`, `mitigate`, aur `resolve` mein rakhta hai, aur action items ke liye bina kisi fake date ya rupee loss ke owner, date, aur check dikhata hai.
+## Definition
 
-## 1. Blameless
+**Postmortem** ek incident ki likhi hui, **blameless** review hai: impact, timeline, contributing factors, kya kaam aaya, aur owners aur dates ke saath action items. Example: checkout SEV2 postmortem 55 minute ka impact record karta hai, use trigger karne wala deploy, aur burn-rate alert jodne ka action item, jiska owner checkout team hai aur jo do hafte mein due hai.
 
-### 1.1 Person and system
+## How it works
 
-Agar postmortem mein likh diya jaye ki "X ne galat button daba diya," to log apni galtiyan chhupane lagenge. Iske bajaye yeh likho ki kaun sa safeguard missing tha—jaise peer review, confirmation prompt, ya feature flag—isliye template mein `blameless: true` rakha gaya hai aur kisi ka naam nahi likha gaya.
+### Blameless matlab systems, narmi nahi
 
-Blameless hone ka matlab yeh nahi ki accountability khatam ho jati hai: har action item ka ek role owner hota hai jo us kaam ko poora karne ke liye zimmedar hota hai. Kisi doshi ko dhoondhna sirf time barbaad karta hai.
+Blameless ka matlab yeh nahi ki koi accountable nahi hai; matlab yeh hai ki review maanta hai ki logon ne us jaankari aur tools ke saath samajhdari se kaam kiya jo unke paas the, aur poochta hai ki system ne ek action ko itna nuksaan kyun karne diya. "Engineer ne bad config deploy kiya" banta hai "config change bina validation, bina canary production pahuncha, aur alert 12 minute der se fire hua." Pehla version logon ko galtiyan chhupana sikhata hai; dusra teen fixes deta hai. Accountability action items mein rehti hai: named owner role, due date, aur poora hone tak follow-up.
 
-### 1.2 What went well
+### Impact, naapa hua na ki dramatized
 
-Postmortem mein sirf kharab cheezein hi mat likho; jo cheezein achhi chalin—jaise rollback jaldi mil gaya—unhe bhi likho taaki team ki achhi habits bani rahein. Sample mein minutes nahi diye gaye hain kyunki asli timings aapki incident notes se aayengi.
+Impact un numbers mein batao jinhe reader verify kar sake: duration, error ratio, users ka share, aur kharch hua error budget. 30 din ke 99.9% SLO ke liye budget 43,200 minutes ka 0.1% hai, jo 43.2 full-outage minutes hai. 55 minute tak 8% errors wala incident 55 × 0.08 = 4.4 full-outage minutes ke barabar hai, monthly budget ka lagbhag 10.2%. Yeh framing leadership ko bilkul batati hai ki kitni reliability kharch hui. Agar koi number naapa nahi gaya toh revenue loss invent karne ki jagah saaf kaho.
 
-Timeline mein har slow step guess nahi balki verified fact hona chahiye. Agar koi fact confirm na ho to `unknown` likho, aur notes mein kabhi secrets, phone numbers, ya customer data mat daalna.
+### Timeline aur contributing factors
 
-## 2. Timeline and impact
+Timeline scribe ke notes, alerts, deploys aur chat logs se aati hai, ek time zone mein timestamps ke saath: impact start, detection, declaration, mitigation, resolution. Phir **contributing factors** list karo, plural mein. Asal incidents ka aam taur par ek root cause nahi hota; unka ek trigger aur gayab defenses hote hain: bad deploy, gayab canary, slow alert, runbook ka gap. "Five whys" shuru karne mein madad kar sakta hai, lekin jab jawab blame ya "human error" mein badalne lagein toh ruk jao, aur iski jagah poochho ki kaunsa defense har factor ko pakadta. Yeh bhi record karo ki kya achha gaya, jaise tez rollback, taaki woh behaviors repeat hon aur unhe funding mile.
 
-### 2.1 Three beats
+### Action items jo poore hote hain
 
-Template mein timestamps ke bajaye teen stages (`detect`, `mitigate`, `resolve`) diye gaye hain, kyunki asli timestamps aapki incident notes se aayenge—yahan `14:02 UTC` jaisa koi time nahi hai kyunki koi outage hua hi nahi.
+Har action item ko chaar cheezein chahiye: ek specific change, ek owner, ek due date, aur woh risk jis se priority judi ho jise woh hatata hai. "Monitoring sudhaaro" ek ichha hai; "checkout ke liye multi-window burn-rate alert jodo, owner checkout on-call lead, due 14 din" ek action item hai. Unhe wahi system mein track karo jisme dusra engineering kaam hai, overdue items ko regular forum mein review karo, aur completion rate gino. Jis postmortem ke actions chup-chaap expire ho jayein woh team ko sikhata hai ki postmortems theatre hain. Un fixes ko pasand karo jo failure ki ek class hatate hain, jaise CI mein config validation, one-off patches ki jagah, aur saaf kaho ki kaunse risks team fix karne ki jagah accept karti hai.
 
-Aap in teeno ke beech ke steps bhi jod sakte ho, lekin yeh teen main stages saaf dikhne chahiye; sirf "humne fix kar diya" likh dena kaafi nahi hota.
+### Trade-offs
 
-### 2.2 Impact blank
+| Row | Blameful review | Blameless review |
+| --- | --- | --- |
+| Kendriya sawaal | Kisne kiya? | System ne kyun karne diya? |
+| Aam finding | Engineer ne bad config deploy kiya | Koi validation nahi, koi canary nahi, slow alert |
+| Sachchai par asar | Log galtiyan aur near misses chhupate hain | Log jaldi aur poora report karte hain |
+| Action items | Zyada dhyaan do, ek insaan ko retrain karo | Owners ke saath guardrails, alerts, runbook fixes |
+| Aam galti | Tasalli milti hai, aur incident repeat hota hai | Bilkul koi accountability na rehne ki taraf fisalna |
 
-Impact mein users, minutes, ya revenue tabhi likho jab woh numbers seedha dashboard ya log query se mile hon. Template mein `impact` ko blank instruction ke roop mein rakha gaya hai, aur yahan Netflix ka koi revenue loss invent nahi kiya gaya hai.
+Daanton wala blameless chuno: trigger ke liye koi blame nahi, action items aur unki dates ke liye poori accountability.
 
-Agar aapke paas koi measured number nahi hai to `unknown` likho, bina measure kiye `0` mat likhna kyunki `0` bhi ek measurement maana jata hai.
+### Failure modes aur mitigations
 
-## 3. Action items
+**Bhesh mein blame.** Document blameless kehta hai lekin ek engineer ko cause named karta hai. Mitigation: actions aur gayab defenses describe karo, publish karne se pehle language review karo, aur facilitator woh rakho jo responder nahi tha.
 
-### 3.1 Owner date check
+**Ek root cause.** Review trigger par ruk jata hai aur gayab canary aur slow alert miss kar deta hai. Mitigation: contributing factors plural mein maango, har defense layer ke liye ek jo fail hui ya gayab thi.
 
-Har action item mein teen cheezein honi chahiye: kaun karega (role), kab tak karega (target date), aur complete hone ki verification kaise hogi (check). Bina check ke action items adhure reh jaate hain.
+**Invent kiya impact.** Revenue ya user numbers bina kisi measurement ke aa jate hain. Mitigation: naapa duration, error ratio aur kharch budget report karo; estimates ko estimates label karo.
 
-Ek postmortem mein shuruat mein teen se zyada action items mat rakho; das items ki lambi list jo kabhi poori na ho woh bekaar hai, jabki ek solid aur poora hua fix sach mein reliability badhata hai.
+**Action items chup-chaap expire hote hain.** Owners team badal lete hain, dates guzar jati hain, koi notice nahi karta. Mitigation: normal work system mein track karo, overdue items regular review karo, aur completion rate report karo.
 
-### 3.2 Follow through
+**Postmortem bahut der se likha gaya.** Do hafte baad memory ne timeline dobara likh di hai. Mitigation: kuch din ke andar draft karo jab logs aur memory ek dusre se milte hon, phir responders ke saath review karo.
 
-Action items ko sirf incident channel mein chhod mat do—unka proper ticket banao aur team ke saath regular review karo.
+**Sirf failures review hote hain.** Near misses, jahan defense kaam kar gaya, kuch nahi sikhate kyunki koi incident declare nahi hua. Mitigation: near misses ke liye bhi chhoti reviews likho; woh muft ke sabak hain.
 
-Agar koi action item baad mein cancel ho jaye to chupke se delete karne ke bajaye uska reason likho, kyunki blameless culture tabhi bharosemand rehta hai jab record sachha ho.
+## Example
 
-## 4. Read the template
+Pehle outputs guess karo. Pehla program incident impact ko error budget mein badalta hai; dusra action-item ageing audit karta hai.
 
-### 4.1 Fields
+```java BudgetImpactDemo.java run
+// Incident impact as a share of the 30-day error budget.
+public class BudgetImpactDemo {
+    public static void main(String[] args) {
+        double slo = 0.999;              // 99.9% over 30 days
+        double windowMinutes = 30 * 24 * 60;
+        double budgetMinutes = (1.0 - slo) * windowMinutes;
+        double incidentMinutes = 55;
+        double errorRatio = 0.08;        // 8% of requests failed
+        double equivalentOutage = incidentMinutes * errorRatio;
+        double budgetPercent = 100.0 * equivalentOutage / budgetMinutes;
 
-JSON template mein `title: "demo checkout template"`, `blameless: true`, `impact` instruction, teen shabdon ki `timeline`, aur teen parts wala `action_items` hai. Example output confirm karta hai ki yahan koi revenue number ya asli calendar date nahi hai.
-
-Is outline ko kisi real Netflix outage se mat jodo; jab aapka apna incident ho tab ise copy karke apne measured numbers bharein.
-
-### 4.2 Share
-
-Postmortem ko team ke andar share karne se baaki log bhi seekh paate hain, aur agar kabhi bahar share karna ho to pehle saara customer data aur PII hata dein.
-
-Postmortem meeting mein milkar timeline padho, kisi ko blame mat karo, aur meeting ko chhota aur system improvements par focused rakho.
-
-## 5. Commands aur config
-
-Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.
-
-### 5.1 File
-
-Yeh postmortem template asli shape hai. Koi trace count, outage cost, ya private phone number yahan nahi hai. Yeh site Jaeger ya collector start nahi karti.
-
-```json postmortem.json
-{
-  "title": "demo checkout template",
-  "blameless": true,
-  "impact": "leave blank until you have a measurement",
-  "timeline": ["detect", "mitigate", "resolve"],
-  "action_items": ["one owner", "one date", "one check"]
+        System.out.printf("budget=%.1f full-outage min%n", budgetMinutes);
+        System.out.printf("incident=%.1f equivalent min%n",
+            equivalentOutage);
+        System.out.printf("budget consumed=%.1f%%%n", budgetPercent);
+    }
 }
 ```
 
-Example output, CI mein nahi chalta:
+**Expected output** (hand-traced; build is program ko chalata hai)
 
 ```output
-blameless true
-impact left blank
-no revenue number
-no real date
+budget=43.2 full-outage min
+incident=4.4 equivalent min
+budget consumed=10.2%
 ```
 
-### 5.2 Aap agla kya type karte ho
+```java ActionAgingDemo.java run
+// Which postmortem action items are overdue, and by how much?
+public class ActionAgingDemo {
+    public static void main(String[] args) {
+        int[] daysOverdue = {0, 6, 0, 21, 3};
+        int overdue = 0;
+        int worst = 0;
+        for (int days : daysOverdue) {
+            if (days > 0) {
+                overdue++;
+            }
+            if (days > worst) {
+                worst = days;
+            }
+        }
+        System.out.println("action items=" + daysOverdue.length);
+        System.out.println("overdue=" + overdue);
+        System.out.println("worst overdue=" + worst + " days");
+        System.out.println("escalate=" + (worst >= 14));
+    }
+}
+```
 
-Jab tool install ho, command khud chalao aur compare karo. Example mein naam demo ho to apna resource naam laga dena. Secret ko file mein copy mat karna.
+**Expected output** (hand-traced; build is program ko chalata hai)
 
-## Speak it
+```output
+action items=5
+overdue=3
+worst overdue=21 days
+escalate=true
+```
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Dry run: 43,200 minutes par 99.9% budget 43.2 full-outage minutes hai. 8% errors par pachpan minute 4.4 full-outage minutes ke barabar hai, jo monthly budget ka 10.2% hai ek incident mein; yahi line impact section mein jati hai. Action audit 5 items mein se 3 overdue paata hai, sabse bura 21 din, jo 14 din escalation line se paar hai, isliye un owners ko review forum mein chase kiya jata hai, private messages mein nahi.
 
-:::speak
-voice: en-US
-line: A postmortem looks at the missing guard, not the person. | Postmortem missing guard dekhta hai, insaan ko nahi.
-line: Leave impact blank until you measure it. | Impact tab tak khali chhodo jab tak measure na ho.
-line: An action item needs an owner, a date, and a check. | Action item ko owner, date, aur check chahiye.
-line: Do not invent a revenue number. | Revenue number invent mat karo.
-line: This template is not a Netflix outage report. | Yeh template Netflix ka outage report nahi hai.
-line: Unknown is honest when you have no number. | Jab number na ho to unknown sach hai.
-:::
+## Common mistakes
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+- Action ke aas-paas gayab defenses ki jagah ek insaan ko root cause named karna.
+- Ek root cause par rukna aur alert, canary aur runbook ke gaps miss karna.
+- Revenue ya user impact numbers invent karna jinhe kisi ne naapa nahi.
+- "Monitoring sudhaaro" jaise action items bina owner, date ya specific change ke.
+- Postmortem hafton baad likhna, jab memory timeline edit kar chuki ho.
+- Overdue action items kabhi review na karna, isliye wahi incident repeat hota hai.
 
 ## Summary
 
-- **1. Blameless.** Agar likho 'X ne galat button dabaya' to log chhupayenge. Likho kaun sa guard missing tha, jaise review ya flag. Template blameless true rakhta hai. Naam nahi hai. Postmortem blame nahi, seekhna hai. Impact ka number invent mat karna. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.
-- **2. Timeline and impact.** Template teen shabd deta hai, timestamps nahi. Timestamps aapki incident notes se aayenge. Yahan koi 14:02 UTC nahi hai kyunki koi incident nahi hua. Pehle span aur trace ka farak bolo, phir file padho. Aage badhne se pehle placeholder aur asli value ka farak yaad rakho.
-- **3. Action items.** Action item mein teen cheezein: kaun (role), kab (date aapki), aur check kya hai. Bina check ke item kabhi khatam nahi hota. Sample mein placeholder words hain, asli calendar date nahi. Postmortem blame nahi, seekhna hai. Impact ka number invent mat karna.
-- **4. Read the template.** JSON title demo checkout template, blameless true, impact instruction, timeline teen words, action_items teen words. Example output no revenue number, no real date.
-- **5. Edge.** Button wala sentence mat likho.
+- **Accountability ke saath blameless.** Trigger ke liye koi blame nahi; action items aur dates ki poori ownership.
+- **Impact naapa hota hai.** 8% errors par pachpan minute ne 99.9% monthly error budget ka 10.2% kharch kiya.
+- **Contributing factors plural hain.** Trigger aur gayab defenses, har fail hui layer ke liye ek fix.
+- **Action items specific hote hain.** Change, owner, due date, priority, normal engineering kaam ki tarah tracked.
+- **Overdue items escalate hote hain.** Paanch mein se teen overdue, sabse bura 21 din, review-forum ki problem hai, private chase nahi.
 
-## Practice Questions
+Aage monitoring chapters mein wapas jao un alerts ko banane jo yeh postmortems maangte rehte hain.
 
-1. Blameless ka matlab?
+## Practice
 
-:::answer
-**Jawab:** System samjho, insaan ko dosh mat do.
-
-1. Guard missing likho.
-2. Accountability action item se.
-3. Naam template mein nahi.
-
-**Edges:** Button wala sentence mat likho.
-:::
-
-2. Impact blank kyun?
+1. SLO 30 din par 99.95% hai. Ek incident 30 minute tak 20% errors karta hai. Kitne full-outage budget minutes hain, aur incident ne kitna percent kharch kiya?
 
 :::answer
-**Jawab:** Jab tak measurement na ho.
-
-1. Zero bhi reading hai.
-2. Unknown likho.
-3. Netflix revenue nahi.
-
-**Edges:** Dashboard se aaye tab likho.
+Window 43,200 minutes hai aur allowed failure share 0.05% hai, isliye budget 43,200 × 0.0005 = 21.6 full-outage minutes hai. Incident 30 × 0.20 = 6 equivalent minutes ke barabar hai, jo 6 ÷ 21.6 ≈ 27.8% monthly budget hai.
 :::
 
-3. Action item ke teen parts?
+2. Action items 0, 2, 17 aur 9 din overdue hain. Kitne overdue hain, sabse bura kitna hai, aur kya 14 din escalation rule trigger hota hai?
 
 :::answer
-**Jawab:** Owner role, date, check.
-
-1. Asli date aap doge.
-2. Teen se zyada shuru mein nahi.
-3. Bina check ke khatam nahi.
-
-**Edges:** Cancel ho to kyun likho.
+Chaar mein se teen items overdue hain, sabse bura 17 din hai, aur 17 kam se kam 14 hai, isliye escalation trigger hota hai. 17 din wale item ko review forum mein owner update aur nayi committed date milti hai.
 :::
 
-4. Timeline timestamps yahan kyun nahi?
-
-:::answer
-**Jawab:** Koi incident hua nahi.
-
-1. Teen words hain.
-2. 14:02 invent hota.
-3. Aapki notes se aayenge.
-
-**Edges:** Guess ko unknown rakho.
-:::
-
-5. What went well kyun?
-
-:::answer
-**Jawab:** Taaki achhi aadat rahe.
-
-1. Minutes sample mein nahi.
-2. Slow hissa fact ho.
-3. Dono likho.
-
-**Edges:** Sirf 'we fixed it' kaafi nahi.
-:::
-
-6. Bahar share karte waqt kya?
-
-:::answer
-**Jawab:** PII hatao.
-
-1. Template mein PII nahi.
-2. Aapki likhai mein ho sakti hai.
-3. Meeting chhoti rakho.
-
-**Edges:** Minute count nahi diya.
-:::
-
-## Assignment
-
-Paper pe postmortem template likho: title demo login template, blameless true, impact unknown, timeline detect mitigate resolve. Ek action item likho: owner demo-primary, date your-date, check a drill of the runbook. Koi rupee ya real timestamp mat likhna.
-
-## Q&A
+## Interview Q&A
 
 :::qa
-Postmortem kyun likhte hain?
+Postmortem mein blameless ka matlab kya hai?
 ---
-Taaki agli baar system better ho. Blameless insaan ko nahi, missing guard ko dekhta hai. Netflix ka report nahi hai, template hai.
-
-Docs postmortem culture pe hain.
+Say: "Matlab hum maante hain ki logon ne jo jaante the uske saath samajhdari se kaam kiya, aur poochte hain ki system ne ek action ko itna nuksaan kyun karne diya. Engineer ko named karne ki jagah hum validation, canary aur alerting jaise gayab defenses list karte hain. Accountability owned, dated action items mein rehti hai."
 :::
 
 :::qa
-Naam kyun nahi likhte?
+Incident impact kaise naapte ho?
 ---
-Log chhupate hain. Guard likho, jaise review ya flag. Accountability action item ke owner role se aati hai.
-
-Template mein naam hai hi nahi.
+Say: "Naape duration, error ratio, affected users aur kharch error budget se. Aath percent errors par pachpan minute chaar dashamlav chaar full-outage minutes ke barabar hai, ninety-nine point nine monthly budget ka lagbhag das percent. Agar koi number naapa nahi gaya toh main use invent karne ki jagah saaf kehta hoon."
 :::
 
 :::qa
-Impact unknown kab?
+Ek root cause ki jagah contributing factors kyun?
 ---
-Jab number measure na ho. Zero mat likho jab tak zero na napaa ho. Revenue invent mat karo.
-
-Users minutes money dashboard se aayein.
+Say: "Kyunki incidents ko trigger aur gayab defenses chahiye hote hain. Bad deploy matter karta tha, lekin gayab canary, baarah minute detection aur runbook gap bhi. Har factor ko apna fix milta hai, jo failure ki ek class hatata hai ek instance ki jagah."
 :::
 
 :::qa
-Action item complete kaise hota hai?
+Action items asal mein poore kaise karwate ho?
 ---
-Check pass ho. Owner role kare. Date aapki ho. Bina check ke list jhoot ho jaati hai.
-
-Teen se zyada shuru mein mat daalo. Cancel pe reason likho.
+Say: "Har item owner, due date aur priority ke saath specific change hota hai, normal work system mein tracked. Overdue items regular forum mein review hote hain aur chaudah din jaise threshold se paar escalate hote hain. Main completion rate bhi report karta hoon, taaki postmortems theatre na banein."
 :::
-
-:::qa
-Timestamps template mein kyun nahi?
----
-Incident hua nahi, 14:02 invent hota. Teen beats hain. Aapki notes se time aayega.
-
-Guess ko fact mat banao.
-:::
-
-:::qa
-Meeting mein kya nahi karte?
----
-Dosh nahi dete. Timeline padhte ho. Minute count yahan nahi. PII bahar share se pehle hataate ho.
-
-Template khaka hai, aap measure karke bharoge.
-:::
-

@@ -2,7 +2,7 @@
 title: "Lambda"
 slug: lambda
 section: aws
-description: "Lambda runs a function on an event. Timeout 10 and memory 256 are lesson choices. There is no role ARN."
+description: "Lambda runs a function on an event. Timeout 10 and memory 256 are lesson choices. The role ARN is a sample placeholder."
 tags: ["lambda", "aws", "serverless"]
 code: none
 template: concept
@@ -52,9 +52,21 @@ Choose Lambda for a small event call, because you do not patch a server, and you
 
 The sample config includes `FunctionName`, `Runtime`, `Handler`, `Timeout`, and `MemorySize`, while leaving out `Role`, VPC config, and `Environment` so you can focus on the core event-and-limits model. When building for real, start with a minimal handler that logs an order ID, attach a logs-only execution role, wire up your trigger, and add VPC networking only when the function needs access to a private database.
 
+### Cold starts, concurrency, and the 15-minute wall
+
+When an event arrives and no warm environment is free, Lambda creates one: it downloads your package, starts the runtime, and runs init code outside the handler. That extra latency is the **cold start**. Small packages, fewer dependencies, and lazy loading keep it short; **provisioned concurrency** keeps a set number of environments pre-warmed, at a steady hourly cost whether events come or not.
+
+Concurrency is how many environments run at once, and it is shared. Your account has a regional concurrency quota — often 1,000 by default, but check yours, because new accounts can start lower. One runaway function can eat the whole quota and throttle every other function in the account. **Reserved concurrency** caps a single function and guarantees it that share; set it on noisy or recursive functions so they cannot starve the rest. Provisioned concurrency is different: it pre-warms, reserved only limits and guarantees.
+
+Limits shape design. Timeout maxes out at **15 minutes** (900 seconds), so long jobs belong in a queue-plus-worker design or a container task, not one invocation. Memory from 128 MB to 10 GB also scales CPU proportionally, so a CPU-bound function often gets faster and cheaper per run at higher memory — measure, do not guess. When SQS triggers Lambda, set the queue's **visibility timeout** to at least six times the function timeout, so a message does not reappear and get processed twice while the first attempt is still running; and keep the handler idempotent, because retries still happen.
+
+Cost, with assumed rates of $0.20 per million requests and $0.0000166667 per GB-second (check current pricing): one million runs at 256 MB for 200 ms each use 1,000,000 × 0.25 × 0.2 = 50,000 GB-seconds, costing about $0.83 plus $0.20 in requests — roughly $1.03 total. The trap is not Lambda itself; it is CloudWatch Logs ingestion at an assumed $0.50 per GB, where logging every event in full can cost more than the compute.
+
+**Where you'll see this in a real job:** you will wire API Gateway, S3, and SQS triggers to functions, watch throttles and duration in CloudWatch, and keep logs useful without logging whole events.
+
 ## Example
 
-The config below shows the function name, the runtime, the handler, and two limits. The role is absent. The account id is absent.
+The config below defines `demo-order-hook` on `nodejs20.x` with a 10-second timeout and 256 MB of memory. Those numbers are starting bounds, not measured production values.
 
 ```json lambda.json
 {
@@ -66,78 +78,82 @@ The config below shows the function name, the runtime, the handler, and two limi
 }
 ```
 
-Guess whether a role appears in the output.
+Create the function with an execution role, then invoke it with a demo event. The account ID `123456789012` in the role ARN is a clearly-sample placeholder.
 
-```output
-shape accepted
-function demo-order-hook
-role absent
-timeout 10 and memory 256 are lesson choices
-no account id
+```sh
+aws lambda create-function --cli-input-json file://lambda.json \
+  --role arn:aws:iam::123456789012:role/demo-order-hook-role \
+  --zip-file fileb://function.zip
+aws lambda invoke --function-name demo-order-hook \
+  --payload '{"orderId":"demo-1001"}' response.json
+cat response.json
 ```
 
-The output shows the name. The role is absent. Timeout and memory are lesson choices. There is no account id. This site did not invoke a function.
+First guess the result, then read the sample output. The output below is a sample of the invoke response shape.
 
-Try it yourself. Why should the same order id not be charged a second time?
+```output
+{"StatusCode": 200, "ExecutedVersion": "$LATEST"}
+{"ok": true, "orderId": "demo-1001"}
+```
+
+`StatusCode: 200` means the invoke call itself succeeded; the second line is what the handler returned. A handler error still returns HTTP 200 from the invoke API with a `FunctionError` field, so check for that field instead of trusting the status code alone.
+
+Try it yourself: an SQS-triggered function has a 30-second timeout and the queue visibility timeout is 30 seconds. What goes wrong?
 
 :::answer
-Some triggers send the event again when the function returns an error. A second run should do no harm on the same input. This idea is called idempotent. The sample code does not show it. There is no payment call here. Leave the demo name as it is.
+A slow run is still processing when the message becomes visible again, so another invocation picks up the same message and the work happens twice. Set visibility timeout to at least six times the function timeout — 180 seconds here — and keep the handler idempotent for the retries that still occur.
 :::
 
 ## Common mistakes
 
-- Treating timeout `10` and memory `256` as an average of production latency. They are lesson choices.
-- Inventing a role ARN. It contains an account id, so the field is absent.
-- Putting a token value in an environment variable. The sample has no `Environment` block.
-- Letting the handler name differ from the code. `index.handler` must match both the file and the export.
-- Printing full personal data from the event into the log. Keep a fake id in a demo event.
+- Designing a 30-minute job as one Lambda invocation. Timeout caps at 15 minutes; split the work or use a container task.
+- No reserved concurrency on a recursive or noisy function. It can consume the account quota and throttle everything else.
+- SQS visibility timeout equal to the function timeout. Messages reappear mid-processing and get handled twice; use at least six times.
+- Logging the whole event, including personal data, on every run. Log IDs and outcomes; log ingestion can out-cost the compute.
+- Assuming more memory is always more expensive. CPU scales with memory, so a faster run can cost less per invocation — measure both.
+- Putting tokens in environment variables or giving the role `*:*`. Use Secrets Manager and a least-privilege role.
 
 ## Summary
 
-- **Event.** The function runs when an event arrives. You do not provision a server.
-- **Handler.** `index.handler` is the file `index` and the export `handler`. The names must match.
-- **Limits.** Timeout `10` and memory `256` are lesson choices, not a measured latency.
-- **Role.** An ARN is not in this file. Keep permission at logs until more work is required.
-- **Retry.** The same input should do no harm a second time. Do not keep a secret in env.
+- **Event-driven.** Code runs when an event arrives; AWS manages the servers, you write the handler.
+- **Cold start.** A fresh environment adds latency; small packages help, provisioned concurrency pre-warms at a cost.
+- **Concurrency.** The account quota is shared; reserved concurrency caps and guarantees one function's share.
+- **Limits.** Timeout maxes at 15 minutes, and memory also scales CPU, so tune memory by measuring duration.
+- **Retries.** Queues redeliver, so handlers must be idempotent and SQS visibility timeout should be at least six times the function timeout.
 
-In the next course, Agile, Scrum and Jira, you will read how a team works and how a ticket flows.
+Next course, Agile, Scrum and Jira: you will follow how a team plans work and moves tickets.
 
 ## Practice
 
-1. Why is a role ARN absent from the sample?
+1. A function runs 2 million times a month at 512 MB, averaging 100 ms. Assume $0.20 per million requests and $0.0000166667 per GB-second. Estimate the monthly Lambda cost.
 
 :::answer
-A role ARN contains an account id. The sample does not include one. Create your own role, then attach your own ARN. At the start, permission for logs is enough. Add S3 read when an object is truly required. Do not give action star. The sample leaves out the `Role` field.
+GB-seconds: 2,000,000 × 0.5 × 0.1 = 100,000, costing 100,000 × 0.0000166667 ≈ $1.67. Requests: 2 × $0.20 = $0.40. Total roughly $2.07 a month before logs — which is why log volume, not compute, is usually the surprise.
 :::
 
-2. What does `index.handler` mean?
+2. One function's bug makes it invoke itself in a loop and other functions start throttling. Name the immediate cap and the design fix.
 
 :::answer
-`index` is the file name. `handler` is the export in that file. The config and the code must match, or invoke does not find the function. You can change the name, but change both places together. No JS file runs here. This is only the shape of the config.
+Immediately set reserved concurrency low on the looping function, or to zero to stop it, so the account quota is protected. Then fix the recursion itself and add an alarm on throttles and concurrent executions so the next loop pages you before users notice.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why is Lambda different from EC2?
+What is a cold start, and how do you reduce it?
 ---
-Lambda runs a function when an event arrives. You do not provision a server, and you do not SSH. AWS provides the runtime, nodejs20.x in the sample. EC2 is a virtual machine you start, and it costs money while it runs. Lambda fits a small event call. A long process needs a machine. A role ARN is not in this file.
+When no warm environment is free, Lambda creates one — downloading the package and running init code — and that adds latency to the first request. Smaller packages and fewer dependencies help, and provisioned concurrency keeps environments pre-warmed at a steady cost.
 :::
 
 :::qa
-What do timeout 10 and memory 256 say?
+Reserved versus provisioned concurrency?
 ---
-Timeout 10 seconds is the limit in this sample. It can be short for a long job. MemorySize 256 MB is also a lesson choice, not a measured latency. On Lambda, CPU changes with memory, but an exact CPU percent is not written here. Your own run logs will show a duration. Do not turn that number into a course fact. A cold-start millisecond was not measured here either.
+Reserved concurrency caps one function and guarantees it that share of the account quota, protecting other functions from it. Provisioned concurrency pre-warms a set number of environments to avoid cold starts, and you pay for them whether events arrive or not.
 :::
 
 :::qa
-Why should the handler be safe on a retry?
+What limits shape Lambda design?
 ---
-Some triggers send the event again if the function returns an error. Charging the same order id a second time does harm. This idea is called idempotent: the same input does no harm on a second run. The sample code does not show it. There is no payment call here. Keep a fake id in a demo event, and do not practice with a real customer id.
+Timeout caps at 15 minutes, memory runs 128 MB to 10 GB with CPU scaling alongside, and account concurrency is a shared regional quota. Long jobs move to queues and workers, and SQS visibility timeout should be at least six times the function timeout.
 :::
 
-:::qa
-Why not keep a token in the environment?
----
-A token is a secret. The sample JSON has no Environment block, so even a placeholder secret does not appear. You can keep a non-secret such as stage=demo. The value should come from a secret manager or a parameter store. Do not print the whole event in logs if it holds personal data. Give the role only log permission until the function does more.
-:::

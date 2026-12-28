@@ -1,85 +1,152 @@
 ---
-title: "Saanp aur seedhi"
+title: "Snake and ladder"
 slug: snake-ladder
 section: lld
-description: "Square 14 token ko 7 bhejta hai. 8 pe koi jump nahi. 20 se aage ka roll token ko nahi hilata. Square 3 seedhi se 11 hai."
-tags: ["snake", "ladder", "board"]
+description: "Board jump map ke roop mein, testable game ke liye interface ke peeche dice, exact-roll win rule, aur cycle mana karne wali board validation."
+tags: ["snake", "ladder", "board", "dice"]
 code: java
 template: concept
 ---
 
 ## Why it matters
 
-Snake and Ladder ka board ek simple map hai, alag-alag `if` statements ki lambi chain nahi. Har square ya to kisi doosre square par jump karta hai ya wahin rehta hai, aur har turn par token roll jodkar check karta hai ki woh aakhri square ke paar na nikal jaaye, phir board se puchta hai ki aage kahan jaana hai. Interviewer aksar poochta hai ki saanp aur seedhi ke liye alag classes kyun nahi banayi gayin. Asli design mein link ki direction us number se decide hoti hai jo map mein store hai, kisi alag class type se nahi.
+Snake and Ladder bachchon ka game lagta hai, lekin yeh modelling ka saaf test hai: ek board, player, ek dice, aur rule jo har turn pe khade rehne chahiye. Trap chupchaap wale hain. Saanp jiski poonchh uske sar se upar hai, do jump jo gol ghumke ek doosre ka peechha karte hain, token jo 100 ke paar roll karke galti se jeet jaata hai — har ek design faisla hai jise interviewer kuredega. Board representation sahi kar lo to game loop kuch line ka ho jaata hai.
+
+Asli job mein: board game, workflow engine, aur state machine, sab ka yahi shape hai — ek position, ek move, aur rule jo position dobara likhte hain.
 
 ## Definition
 
-Board ek map hai jo ek square ko uske next square se jodta hai—English mein is link ko jump kehte hain. Agar square ke liye map mein entry hai to token wahan chala jaata hai, warna usi square par rehta hai; aur agar dice roll token ko aakhri square se aage le jaaye, to token bilkul nahi hilta.
-
-Chhota example: `14` ka jump `7` par hai, `8` ki koi entry nahi hai isliye woh `8` par hi rehta hai, aur `18` par `5` roll karne se `23` banta hai (jo `20` se bada hai), isliye token `18` par hi ruka rehta hai.
+Board ko number wale square pe bane shortcut aur slide ka map samjho. Seedhi ke pair pe utro to chadh jaate ho; saanp ke sar pe utro to phisal jaate ho. Code mein dono ek hi cheez hain: ek square se doosre square tak **jump**, start square se end square ke map mein rakha hua. Jis square ki map mein entry nahi woh plain zameen hai. Jump ki direction — seedhi ke liye upar, saanp ke liye neeche — number mein rehti hai, alag class mein nahi.
 
 ## How it works
 
-### Ek map, do dishaayein
+### Pehle requirements
 
-`SnakeBoard` ek `HashMap` mein head se tail ke jumps store karta hai: `snake(14, 7)` `put` karta hai, aur `land(square)` `jump.get(square)` call karta hai. Jab `get` `null` deta hai to `land` square khud return karta hai, aur entry milne par tail return karta hai—isliye `land(14)` `7` aur `land(8)` `8` aata hai (`8` koi error nahi, bas ek normal square hai).
+- 100 square ka board, 1 se 100 number. Player board se bahar 0 se shuru karte hain.
+- Do ya zyada player baari-baari ek dice roll karte hain, 1 se 6.
+- Jump start pe utarna token ko jump end pe le jaata hai. Chain wale jump tab tak resolve hote hain jab tak token plain square pe na ruke.
+- Exact roll jeet-ta hai: 97 se 5 ka roll token nahi hilata; 3 ka roll 100 pahunch ke jeet-ta hai. Yeh rule bolo, kyunki kuch house rule uski jagah bounce back karte hain.
+- Board khel se pehle validate hota hai: saanp neeche jaate hain, seedhi upar, koi jump board ke bahar shuru ya khatm nahi hota, aur jump cycle nahi bana sakte.
 
-Saanp aur seedhi dono bilkul wahi `put` use karte hain: `14` se `7` neeche ki taraf aur `3` se `11` upar ki taraf jaata hai, aur direction sirf stored numbers se pata chalti hai. Alag `Snake` aur `Ladder` classes banane par token ko check karna padta ki woh kis type par gira, jabki map use seedha next number de deta hai. Ek hi square par doosra `put` purani entry ko replace kar deta hai, isliye ek square par ek hi jump rehta hai.
+Scope se bahar: graphics, online multiplayer, aur six pe extra turn. Woh aakhiri wala turn model ho jaane pe ek line ka rule badlaav hai, aur use bolna dikhata hai ki aapne socha.
 
-Kyunki `HashMap` ka iteration order fixed nahi hota, yeh program poora map print nahi karta; balki `get` se ek-ek square puchta hai taaki har run mein output (`14 -> 7` aur `8 -> 8`) bilkul deterministic rahe.
+### Requirements se classes
 
-### End check jump se pehle
+```text
+Game    1 ---- 1 Board,  1 ---- * Player,  1 ---- 1 Dice
+Board   size, jumps (start -> end), resolve(square) -> resting square
+Player  name, position
+Dice    interface: roll() -> 1..6
+        RandomDice for play, FixedDice for tests
+Game    playTurn(player): roll, move, resolve jump, check win
+```
 
-`JumpPath.step` sabse pehle `raw = token + roll` nikalta hai. Agar `raw > 20` ho, to woh jump map dekhe bina turant `token` return kar deta hai—kyunki `20` aakhri square hai aur `23` board par hai hi nahi, isliye pehle `get(23)` karne se aise square ka jump lag sakta tha jahan token kabhi pahuncha hi nahi.
+Interface ke roop mein `Dice` woh extensibility point hai jo sabse zyada matter karta hai. Random dice game ko asli banata hai lekin untestable; scripted sequence lautane wala fixed dice har rule ko exact expected position ke saath testable banata hai. Game code dono ke beech nahi badalta. `Board.resolve` jump logic rakhta hai, chain samet, isliye `Game` kabhi map mein haath nahi daalta. `Player` bas naam aur position hai; Player ko move logic dena board rule ko player mein bikher dega.
 
-`raw > 20` check bilkul strict hai: `raw == 20` par token land kar sakta hai (aur agar `20` par entry ho to jump bhi lagega), jabki `18 + 5` `23` hone par `step(18, 5)` `18` return karta hai aur roll waste ho jaata hai—token na aage badhta hai aur na peeche jaata hai.
+### Design flow: ek turn
 
-Baaki do calls dekhein: `10 + 4` `14` hai jo `20` se kam hai, aur `get(14)` se `7` milta hai (`token 7`); `1 + 2` `3` hai, aur `get(3)` se `11` milta hai (`token 11`). Seedhi (`link(3, 11)`) aur saanp (`link(14, 7)`) dono ek hi `link` method se judte hain.
+Dice roll karo. Position mein jodo. Kul 100 ke paar jaaye to token rukta hai aur turn khatm hoti hai. Warna jump resolve karo: jab tak square jump start hai, uske end pe jao. Rukne wala square 100 hai to woh player jeet-ta hai aur game turn lena band kar deta hai. Phir agla player roll karta hai. Requirements ka har rule us flow mein exactly ek baar aata hai, yahi use test karna aasan banata hai: dice script karo, turn chalao, position milao.
 
-### Ek hop, doosra nahi
+### Validation: board samajhdaar hona chahiye
 
-`land` aur `step` sirf ek baar `get` call karte hain. Jab `14` par `7` milta hai, to token `7` par hi ruk jaata hai—bhale hi `7` par bhi koi entry kyun na ho, code `get(7)` dubara call nahi karta. Chain jump ke liye loop ya recursion lagana padta, jo yeh file jaan-bujh kar nahi karti; interview mein saaf kaho ki ek lookup ke baad rukna hai.
+Configuration se bane jump map mein bakwaas ho sakta hai, aur game loop ko use match ke beech mein nahi dhoondhna chahiye. Build time pe validate karo: saanp ka end uske start se neeche hona chahiye, seedhi ka end uske start se upar, dono sire 1..100 ke andar, koi jump 100 se shuru nahi ho sakta (jeetne wala square rukna chahiye), aur koi square do jump ka start nahi ho sakta. Nazuk wala cycle hai: seedhi 10 → 20 aur saanp 20 → 10 `resolve` ko infinite loop mein bhejta hai. Validation ke dauraan visited set ke saath har jump chain follow karke use pakdo, ya resolve step pe cap lagao aur zor se fail karo. Bure board ko startup pe saaf message ke saath mana karna game ke dauraan hang hone se behtar hai. Doosra program yeh check har jump pe accept ya reject lautate dikhata hai.
 
-`SnakeSlide` bina dice roll ke sirf `land` dikhata hai, jabki `TokenMove` roll jodkar `20` ki boundary check karta hai aur ek hop leta hai. Dono `HashMap` use karte hain—pehli file mein method ka naam `snake` hai aur doosri mein `link`, kyunki wahi method saanp aur seedhi dono ko `put` karta hai.
+### Trade-offs
 
-| | Jump square | Plain square |
+| | Jump map | Snake aur Ladder class | Test mein fixed dice | Har jagah random dice |
+| --- | --- | --- | --- | --- |
+| Kya hai | Ek map, direction number mein | Har jump type ki class | Scripted roll sequence | Game loop ke andar `Random` |
+| Syntax | `map.get(square)` | `instanceof` check | `Dice` interface, do impl | `new Random().nextInt(6) + 1` |
+| Kab use karein | Is game ke liye hamesha | Sirf jab type alag behave karein | Test aur demo | Asli khel |
+| Speed ya memory | Har jump pe O(1) lookup | Zyada class, wahi lookup | Exact expected output | Output har run badalta hai |
+| Aam galti | Validation nahi, cycle hang | Token code type ke hisaab se branch | Bhoolna ki woh sirf test hai | Untestable rule, flaky test |
+
+Jump map aur interface ke peeche dice chuno. Snake/Ladder class tab jodo jab bhavishya ka rule sach mein unhe alag rakhe, jaise ek baar use hone wali seedhi.
+
+### Failure modes
+
+| Failure | Kya toot-ta hai | Bachav |
 | --- | --- | --- |
-| Kya hai | Map next number rakhta hai | `get` `null` hai |
-| Syntax | `jump.put(14, 7)` | `return square` |
-| Kab use karo | Saanp ya seedhi ho | Square seedha land ho |
-| Speed ya memory | Ek entry, ek `get` | Ek `get`, koi extra object nahi |
-| Common pitfall | Doosri hop maan lena | `8` ko error samajhna |
+| Jump cycle 10 → 20 → 10 | `resolve` hamesha loop karta hai | Build time pe visited set se chain validate karo |
+| Saanp ka end start se upar | Slide chadhaai ban jaati hai, rule jhooth bolta hai | Har jump type ki direction validate karo |
+| 100 ke paar roll jeet-ta hai | Galat jeetne wala | Exact-roll rule: overshoot matlab no move |
+| 100 se shuru hota jump | Jeetne wala jeet ke phisal jaata hai | Final square se shuru jump mana karo |
+| Ek square se do jump | Rukne wala square ambiguous | Map ek entry rakhta hai; validation duplicate ko chupchaap overwrite ki jagah zor se mana karta hai |
+| Test mein random dice | Expected position har run badalti hai | Usi interface ke peeche fixed dice sequence |
 
-Entry ho to next number chuno. Entry na ho to square khud chuno. `20` ke paar roll pe map dekho hi mat.
+### Extensibility, bina over-engineering ke
+
+Bada board: size constructor value hai, jump configuration se aate hain. Zyada dice: roll kul lautata hai; turn flow bina badlaav. Six pe extra turn: `playTurn` mein ek shart. Skip-a-turn jaise special square: square se effect ka doosra map, usi loop mein resolve. Abhi kya nahi banana: square effect ke liye plugin system, ya saanp aur seedhi ke alag class hierarchy. Ek map aur ek interface is game ko uthate hain.
 
 ## Example
 
-`14` aur `8` kahan girenge? Dono lines output se pehle guess karo.
+Board jump: seedhi 4 → 14, seedhi 9 → 31, seedhi 20 → 38, saanp 17 → 7. Asha aur Bala fixed roll 4, 2, 6, 6, 6, 1 ke saath baari lete hain. Output se pehle har rukne wala square guess karo.
 
-```java SnakeSlide.java run
-class SnakeBoard {
-    private final java.util.Map<Integer, Integer> jump = new java.util.HashMap<>();
+```java SnakeLadderGame.java run
+import java.util.HashMap;
+import java.util.Map;
 
-    void snake(int head, int tail) {
-        jump.put(head, tail);
+interface Dice {
+    int roll();
+}
+
+class FixedDice implements Dice {
+    private final int[] rolls;
+    private int index;
+
+    FixedDice(int... rolls) {
+        this.rolls = rolls;
     }
 
-    int land(int square) {
-        Integer next = jump.get(square);
-        if (next == null) {
-            return square;
-        }
-        return next;
+    public int roll() {
+        return rolls[index++];
     }
 }
 
-public class SnakeSlide {
+class Board {
+    final int size = 100;
+    final Map<Integer, Integer> jumps = new HashMap<>();
+
+    void addJump(int from, int to) {
+        jumps.put(from, to);
+    }
+
+    int resolve(int square) {
+        while (jumps.containsKey(square)) {
+            square = jumps.get(square);
+        }
+        return square;
+    }
+}
+
+class Player {
+    final String name;
+    int position;
+
+    Player(String name) {
+        this.name = name;
+    }
+}
+
+public class SnakeLadderGame {
     public static void main(String[] args) {
-        // Snake head 14 sends the token back to 7. Square 8 has no snake.
-        SnakeBoard board = new SnakeBoard();
-        board.snake(14, 7);
-        System.out.println("14 -> " + board.land(14));
-        System.out.println("8 -> " + board.land(8));
+        Board board = new Board();
+        board.addJump(4, 14);   // ladder
+        board.addJump(9, 31);   // ladder
+        board.addJump(20, 38);  // ladder
+        board.addJump(17, 7);   // snake
+        Player[] players = {new Player("Asha"), new Player("Bala")};
+        Dice dice = new FixedDice(4, 2, 6, 6, 6, 1);
+        for (int turn = 0; turn < 6; turn++) {
+            Player player = players[turn % players.length];
+            int roll = dice.roll();
+            int target = player.position + roll;
+            if (target <= board.size) {
+                player.position = board.resolve(target);
+            }
+            System.out.println(player.name + " rolled " + roll
+                    + " -> " + player.position);
+        }
     }
 }
 ```
@@ -87,44 +154,88 @@ public class SnakeSlide {
 **Expected output**
 
 ```output
-14 -> 7
-8 -> 8
+Asha rolled 4 -> 14
+Bala rolled 2 -> 2
+Asha rolled 6 -> 38
+Bala rolled 6 -> 8
+Asha rolled 6 -> 44
+Bala rolled 1 -> 31
 ```
 
-`get(14)` `7` hai, isliye pehli line `14 -> 7` hai. `get(8)` `null` hai, isliye method square khud return karta hai. `8 -> 8` error nahi hai. Yeh file roll nahi jodti.
+Har line trace karo. Asha 0 + 4 = 4, seedhi se 14. Bala 0 + 2 = 2, plain. Asha 14 + 6 = 20, seedhi se 38. Bala 2 + 6 = 8, plain. Asha 38 + 6 = 44, plain. Bala 8 + 1 = 9, seedhi ka pair, 31 pe chadhta hai. Chhah turn mein teen seedhi, aur fixed dice ne har position chalne se pehle predictable bana di. Yahi predictability wajah hai ki dice interface ke peeche baithta hai.
 
-Ab teen rolls. `10` se `4`, `1` se `2`, `18` se `5`. Teen lines output se pehle guess karo.
+Ab validation aur exact-win rule. Jump diye gaye: saanp 17 → 7, saanp 10 → 25, seedhi 3 → 22, seedhi 30 → 12, 100 → 5 se jump, aur cycle joda 10 → 20 phir 20 → 10. Phir 97 pe token 5 roll karta hai, phir 3. Har accept ya reject aur dono position guess karo.
 
-```java TokenMove.java run
-class JumpPath {
-    private final java.util.Map<Integer, Integer> jump = new java.util.HashMap<>();
+```java BoardRules.java run
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
-    void link(int from, int to) {
-        jump.put(from, to);
+class BoardBuilder {
+    final int size = 100;
+    final Map<Integer, Integer> jumps = new HashMap<>();
+
+    String addSnake(int head, int tail) {
+        if (tail >= head) {
+            return "reject snake " + head + "->" + tail;
+        }
+        return addJump(head, tail, "snake");
     }
 
-    int step(int token, int roll) {
-        int raw = token + roll;
-        if (raw > 20) {
-            return token;
+    String addLadder(int foot, int top) {
+        if (top <= foot) {
+            return "reject ladder " + foot + "->" + top;
         }
-        Integer next = jump.get(raw);
-        if (next == null) {
-            return raw;
+        return addJump(foot, top, "ladder");
+    }
+
+    private String addJump(int from, int to, String kind) {
+        if (from < 1 || from >= size || to < 1 || to > size) {
+            return "reject " + kind + " " + from + "->" + to;
         }
-        return next;
+        if (jumps.containsKey(from)) {
+            return "reject duplicate start " + from;
+        }
+        // Cycle check: follow the chain from 'to' with the new jump added.
+        Map<Integer, Integer> trial = new HashMap<>(jumps);
+        trial.put(from, to);
+        Set<Integer> seen = new HashSet<>();
+        int square = from;
+        while (trial.containsKey(square)) {
+            if (!seen.add(square)) {
+                return "reject cycle at " + from;
+            }
+            square = trial.get(square);
+        }
+        jumps.put(from, to);
+        return "accept " + kind + " " + from + "->" + to;
+    }
+
+    int move(int position, int roll) {
+        int target = position + roll;
+        if (target > size) {
+            return position; // exact roll needed
+        }
+        while (jumps.containsKey(target)) {
+            target = jumps.get(target);
+        }
+        return target;
     }
 }
 
-public class TokenMove {
+public class BoardRules {
     public static void main(String[] args) {
-        // Roll 4 from 10 hits snake 14 and goes to 7. A roll past 20 stays put.
-        JumpPath path = new JumpPath();
-        path.link(14, 7);
-        path.link(3, 11);
-        System.out.println("token " + path.step(10, 4));
-        System.out.println("token " + path.step(1, 2));
-        System.out.println("token " + path.step(18, 5));
+        BoardBuilder board = new BoardBuilder();
+        System.out.println(board.addSnake(17, 7));
+        System.out.println(board.addSnake(10, 25));
+        System.out.println(board.addLadder(3, 22));
+        System.out.println(board.addLadder(30, 12));
+        System.out.println(board.addSnake(100, 5));
+        System.out.println(board.addLadder(10, 20));
+        System.out.println(board.addSnake(20, 10));
+        System.out.println("97 roll 5 -> " + board.move(97, 5));
+        System.out.println("97 roll 3 -> " + board.move(97, 3));
     }
 }
 ```
@@ -132,73 +243,80 @@ public class TokenMove {
 **Expected output**
 
 ```output
-token 7
-token 11
-token 18
+accept snake 17->7
+reject snake 10->25
+accept ladder 3->22
+reject ladder 30->12
+reject snake 100->5
+accept ladder 10->20
+reject cycle at 20
+97 roll 5 -> 97
+97 roll 3 -> 100
 ```
 
-`10 + 4` `14` hai, jump `7` hai. `1 + 2` `3` hai, jump `11` hai. `18 + 5` `23` hai, jo `20` se bada hai. Method `18` return karta hai. `get(23)` chalta hi nahi. Seedhi aur saanp dono `link` se aaye.
+Har mana apni wajah bolta hai. Saanp 10 → 25 upar jaata hai, isliye woh saanp nahi hai. Seedhi 30 → 12 neeche jaati hai, isliye woh seedhi nahi hai. 100 se jump mana hai kyunki jeetne wala square rukna chahiye. Seedhi 10 → 20 akeli theek hai, lekin saanp 20 → 10 jodna cycle band kar dega: resolve 10 → 20 → 10 hamesha bounce karega, isliye doosra jump mana hai aur board pehle ko rakhta hai. Aakhir mein exact-win rule: 97 + 5 = 102 100 ke paar jaata hai, isliye token 97 pe rukta hai; 97 + 3 = 100 jeet-ta hai.
 
-Khud try karo. `step(8, 2)` is path pe kya hai? `10` pe koi link nahi.
+Khud try karo. Board mein seedhi 28 → 84 aur saanp 87 → 24 hai. Token 22 pe 6 roll karta hai. Woh kahan rukta hai?
 
 :::answer
-`10`. `8 + 2` `10` hai. `10` `20` se bada nahi. `get(10)` `null` hai, isliye method `raw` return karta hai. Yeh plain land hai, `8 -> 8` jaisa. Jump tab hota jab `14` ya `3` pe gire.
+84. Roll 28 pe utarta hai, seedhi ka pair, isliye resolve token ko 84 pe le jaata hai. Square 84 plain hai — saanp ka sar 87 hai, 84 nahi — isliye token 84 pe rukta hai. Sirf utarne wala square aur jump end matter karte hain; paar kiye square kuch nahi karte.
 :::
 
 ## Common mistakes
 
-- Saanp aur seedhi ko do classes banana jinhe token ko type poochna pade.
-- `20` ke paar nikal kar phir jump lagana. `23` board pe hai hi nahi.
-- End check se pehle `get` karna. Token us square pe gaya hi nahi.
-- `8` ko missing error maan lena. Bina entry wala square wahi rehta hai.
-- `7` pe doosri jump maan lena. Yeh code ek `get` karta hai, chain nahi.
+- Alag Snake aur Ladder class token code mein branching ke saath, jab ek jump map dono uthata hai.
+- Board validation nahi, taaki cycle startup pe fail hone ki jagah game hang kare.
+- 100 ke paar roll ko jeetne dena, ya house rule bole bina bounce back karna.
+- Game loop ke andar random dice, har rule ko untestable banana.
+- Chain hon tab sirf ek jump resolve karna, token ko jump start pe chhodna.
+- Do jump ek start square share karein tab chupchaap overwrite.
 
 ## Summary
 
-- **Ek map.** Head se tail `put` hota hai. `14` `7` deta hai. `8` `8` rehta hai.
-- **Disha.** `3` se `11` upar hai aur `14` se `7` neeche. Dono `link` hain, alag class nahi.
-- **End pehle.** `raw > 20` pe token nahi hilta. `18 + 5` `23` hai, return `18` hai.
-- **Ek hop.** `10 + 4` `14` pe girta hai aur `7` pe rukta hai. `get(7)` nahi hota.
-- **Plain square.** `null` ka matlab error nahi. Matlab yahin raho.
+- **Board jump map hai.** Direction number mein rehti hai; plain square ki entry nahi hoti.
+- **Interface ke peeche dice.** Khel ke liye random, exact test ke liye fixed.
+- **Exact roll jeet-ta hai.** Overshoot matlab no move; rule zor se bolo.
+- **Build time pe validate karo.** Direction, bounds, duplicate, aur cycle khel se pehle mana.
+- **Chain resolve karo.** Jump tab tak follow karo jab tak token plain square pe na ruke.
 
-Agla chapter Vending machine hai, jahan coin box vend ya cancel se zero pe lautata hai.
+Agla chapter vending machine hai, jahan board state machine ban jaata hai aur paisa exactly wapas aana chahiye.
 
 ## Practice
 
-1. `step(16, 4)` kya return karega jab `20` pe koi link na ho?
+1. Board: saanp 54 → 34, seedhi 40 → 59. Token 48 pe 6 roll karta hai, phir agli turn phir 6 roll karta hai. Har roll ke baad woh kahan rukta hai?
 
 :::answer
-`20`. `16 + 4` `20` hai. `20 > 20` false hai, isliye token nahi rukta. `get(20)` `null` hai, isliye return `20` hai. `>` barabar ko bahar nahi maanta. `21` hota to token `16` pe rehta, kyunki `21 > 20` true hai aur map dekha nahi jaata.
+Pehla roll: 48 + 6 = 54, saanp ka sar, 34 pe phislo. Doosra roll: 34 + 6 = 40, seedhi ka pair, 59 pe chadho. Rukne wale square 34 phir 59 hain. Saanp aur seedhi wahi map lookup hain; sirf number alag hain.
 :::
 
-2. `snake(14, 7)` ke baad `snake(14, 3)` ho. `land(14)` kya hai?
+2. Board us order mein seedhi 5 → 25 aur saanp 25 → 5 deta hai. Kaun sa jump accept hota hai, kaun sa mana, aur ulta kyun nahi?
 
 :::answer
-`3`. Doosra `put` usi key pe pehli value ko replace kar deta hai. Map ek head pe ek tail rakhta hai. `7` gayab ho jaata hai. Sample aisa doosra put nahi karta. Ek head, ek next square. Doosri entry pehli ko mita deti hai.
+Seedhi pehle accept hoti hai; saanp phir cycle banke mana hota hai, kyunki saath mein woh 5 → 25 → 5 hamesha bounce karte hain. Order sirf isliye matter karta hai ki kaun rakha jaata hai: jo doosra aata hai woh cycle band karta hai aur mana hota hai. Board kabhi dono nahi rakhta.
 :::
 
 ## Interview Q&A
 
 :::qa
-Saanp aur seedhi alag class kyun nahi?
+Snake aur Ladder class ki jagah ek jump map kyun?
 ---
-Dono ek hi kaam hain: is square se us square. `14` se `7` neeche hai. `3` se `11` upar hai. `JumpPath.link` dono ko `put` karta hai. Token ko type nahi poochna padta. Woh `get` se next number leta hai, ya square khud. Alag class token ko yeh jaanne pe majboor karegi ki saanp hai ya seedhi. Map woh farak number mein rakhta hai.
+Dono wahi karte hain: token ko start square se end square le jaate hain. Direction pehle se number mein hai, isliye alag class bina naye behaviour ke branching jodti hain. Main unhe tab baantunga jab rule unhe alag rakhe, jaise ek baar wali seedhi. Ek line mein bolo: "Ek map, direction number mein."
 :::
 
 :::qa
-18 plus 5 token ko 18 pe kyun chhodta hai?
+Dice game test kaise karoge?
 ---
-`raw` `23` hai. Check `raw > 20` true hai, isliye method purana `token` return karta hai. `jump.get(23)` chalta hi nahi. Token us square pe gaya hi nahi, isliye wahan ka jump lagna jhoot hota. Roll barbaad hota hai. Token piche nahi jaata. `20` barabar hota to check fail hota aur land hota, kyunki operator `>` hai.
+Dice ko interface ke peeche rakho. Production random dice use karta hai; test fixed sequence use karte hain, isliye har turn ke baad position exact aur repeatable hain. Har rule — seedhi, saanp, overshoot, jeet — ko scripted test milta hai. Game loop ke andar randomness un test ko flaky bana degi.
 :::
 
 :::qa
-Square 8 error kyun nahi hai?
+Kaun si board validation chalate ho, aur kab?
 ---
-`land` `get` karta hai. `8` pe entry nahi hai, isliye `next` `null` hai aur method square khud return karta hai. Print `8 -> 8` hai. Missing key ka matlab normal land hai, crash nahi. Jump tab hai jab `put` ho, jaise `14` se `7`. Plain square board ka hissa hai.
+Build time pe, khel se pehle: saanp neeche jaate hain, seedhi upar, sire board ke andar, final square se koi jump nahi, duplicate start nahi, aur cycle nahi, visited set ke saath har chain follow karke check kiya hua. Bura board wajah ke saath startup pe fail hota hai, match ke beech hang hone ki jagah.
 :::
 
 :::qa
-14 se 7 ke baad 7 pe aur jump kyun nahi?
+100 ke paar roll — aapke design mein kya hota hai?
 ---
-`get(14)` ek baar hota hai aur `7` return hota hai. Method `7` pe dubara `get` nahi karta. Agar `7` pe bhi entry hoti, yeh file use follow nahi karti. Ek hop rule hai. Chain tab hoti jab return pe phir `land` call ho. Woh call yahan nahi hai. `token 7` aakhri square hai is roll ka.
+Token nahi hilta; jeetne ke liye exact roll chahiye. Kuch house rule extra step bounce back karte hain, woh bhi theek hai agar bola jaaye. Design ki baat yeh hai ki rule chuna gaya hai, requirements mein likha hai, aur test kiya gaya hai — code mein galti se dhoondha nahi gaya.
 :::

@@ -52,6 +52,30 @@ Ek hi class ke do verbs ko alag classes mein tab baanta jaata hai jab unke badal
 
 Field ho to class chuno. Kaam ho to method chuno. Sirf tarika ho to skip karo. `quickly` ke liye box mat banao.
 
+### Noun phir bhi sirf field ho sakta hai
+
+Har noun ko class nahi milti. Teen sawaal poochho. Kya uski apni pehchan hai, jaise order id jo do orders kabhi share nahi karte? Kya woh apne aap jeeta aur badalta hai, jaise payment jo pending se done hota hai? Kya uspar rules hain, jaise price jispar tax aur discount ki jaanch chahiye? Haan ka jawab class ki taraf ishara karta hai. Price ka saada `40` aaj teeno par na kehta hai, isliye woh `PlateItem` par field rehta hai. Kal tax ke rules aayein, to us din price class ban sakti hai. Aaj use banana, us rule ke liye jo kisi ne maanga hi nahi, over-engineering hai.
+
+Neeche ki sketch is chapter ke code se match karti hai. Line par likhe number padho ki us kinare par kitne objects aa sakte hain.
+
+```text
++----------------+ 1        1 +----------------+
+|   FoodTicket   |------------|   PlateItem    |
+|----------------|            |----------------|
+| id             |            | name           |
+| plate          |            | price          |
+|----------------|            |----------------|
+| line()         |            |                |
++----------------+            +----------------+
+```
+
+Dhyan dene wale failure modes yeh hain:
+
+- Ek `OrderManager` class customer, payment, kitchen, aur receipt sab rakhe, to har change wahi file kholta hai aur koi alag job toot sakti hai. Use us data ke hisaab se baanto jo har job rakhta hai.
+- Sirf fields aur getters wali classes, jinka saara kaam ek service class mein ho, iska ulta jaal hai. Order cancel karne ka rule phir us order data se door rehta hai jise woh jaanchta hai. Rule ko us data ke paas rakho jiski woh raksha karta hai.
+- `account` ya `system` jaisa dhundla noun do matlab chhupata hai. Uske naam par class banane se pehle poochho ki woh kaun sa data rakhta hai. Agar koi uske fields gin hi nahi sakta, to woh abhi class nahi hai.
+- Agle saal ki features abhi model karna, jaise loyalty points jo kisi ne maange hi nahi, aise fields jodta hai jo har test ko bharne padte hain. Jo requirement saamne hai wahi likho. YAGNI pehle design ko itna chhota rakhta hai ki woh badal sake.
+
 ## Example
 
 Chaar words class, method, ya skip mein kya girenge? Output se pehle char lines guess karo.
@@ -160,10 +184,10 @@ Agla chapter Parking lot hai, jahan ek spot ek plate rakhta hai ya khaali rehta 
 
 ## Practice
 
-1. `kind("fast")` kya return karega, aur us word ki class kyun nahi banti?
+1. `new FoodTicket(9, new PlateItem("poha", 35)).line()` kya print karta hai, aur requirement mein price ka malik kaun sa word tha?
 
 :::answer
-`skip`. `fast` na pehli list mein hai na doosri mein. Woh `quickly` ki tarah tarika batata hai. Uske paas id, naam, ya price nahi. Class tab banti hai jab word data own kare. Method tab banta hai jab word `place`, `add`, ya `cancel` jaisa kaam ho. `fast` dono nahi hai.
+`order 9 poha 35`. Id 9 hai, dish ka naam poha hai, aur price 35 `PlateItem` par field hai, kyunki dish apna naam aur price ek saath rakhti hai. Price akeli ke paas ab bhi na pehchan hai na rule, isliye woh apni class nahi banti.
 :::
 
 2. `new FoodTicket(7, new PlateItem("dosa", 50)).line()` kya print karega?
@@ -197,3 +221,5 @@ Pehli file object kyun nahi banati?
 ---
 `NounPick` sirf label deta hai: class, method, ya skip. Galat label pe `new` galat box banata. `quickly` skip hai, isliye uska `new` hai hi nahi. `DeskOrder` tab `new` karta hai jab nouns pakke hon: plate ke paas naam aur price, ticket ke paas id. Print `order 12 idli 40` un fields ka proof hai.
 :::
+
+**Interview mein bolo:** Jis noun ke paas pehchan, apni zindagi, ya rules hon woh class banta hai; price jaisi saada value field rehti hai jab tak rules na aayein.

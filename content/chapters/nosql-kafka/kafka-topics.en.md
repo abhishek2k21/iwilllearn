@@ -12,7 +12,11 @@ template: concept
 
 A Redis list deletes an item on `LPOP`, so when both billing and analytics need the same order event, one consumer popping it leaves the other empty-handed. A Kafka topic keeps messages after they are read, allowing multiple readers to replay the stream. Interviewers frequently ask about append-only logs, offsets, and replay, and in production events like `created` and `paid` sit in this log so any new consumer can read from the start.
 
+Where you'll see this in a real job: order, payment, and shipment events kept in one log so billing, search, and analytics can each replay them.
+
 ## Definition
+
+Think of a shared notebook where you only add lines at the end. Reading a line does not tear the page out, so the next reader sees the same line. A Kafka topic works the same way, and the line number is the offset.
 
 A topic is a named, append-only log where new messages are added only at the end and existing entries are never edited in place. Each message gets a sequential position called an offset starting at `0`, and consumers track their own offset as they move forward.
 
@@ -30,7 +34,7 @@ The producer only appends: each line typed into `kafka-console-producer.sh` beco
 
 Running `kafka-console-consumer.sh --from-beginning` starts at offset `0` and prints `created` then `paid` without deleting them, so a second consumer can run `--from-beginning` and read the exact same messages again. A Redis list's `LPOP` cannot do this because popping removes the item.
 
-The Java client follows the same model: `KafkaProducer.send` dispatches a `ProducerRecord`, and after `assign` or `subscribe`, `KafkaConsumer.poll` fetches records from the broker (unlike a local `list.get`), with `seek` letting you jump back to offset `0`. Durability is handled by the broker—with `acks=all`, the producer waits until the broker writes the message.
+The Java client follows the same model: `KafkaProducer.send` dispatches a `ProducerRecord`, and after `assign` or `subscribe`, `KafkaConsumer.poll` fetches records from the broker (unlike a local `list.get`), with `seek` letting you jump back to offset `0`. Durability is handled by the broker—with `acks=all`, the producer waits until the leader and the in-sync replicas have written the message (the delivery chapter does this math).
 
 | | Kafka topic | Redis list |
 | --- | --- | --- |
@@ -48,6 +52,24 @@ A producer flushes its internal buffer on `flush()` or `close()`; while the cons
 
 While the sample uses plain strings `created` and `paid` so offsets stay easy to follow, production messages typically carry JSON payloads containing fields like an order ID and amount so Java producers and Python consumers can share the same bytes before you introduce a formal schema. Keep in mind that the broker treats payloads as raw bytes and never validates JSON—malformed JSON only surfaces when a consumer parses it, so test your producer rather than relying on the broker. In this log, `created` sits at offset `0` and `paid` sits at offset `1` with no gaps unless log compaction is enabled, and every consumer reading from offset `0` sees those exact same records in the exact same order without deleting them for other services. You can replay the entire topic from offset `0` as many times as needed within the configured retention window, which is why new downstream services can backfill historical state safely without bothering the producer or pausing live traffic, and without risking lost events between services.
 
+### Retention and compaction: the log is not forever
+
+Reading does not delete a message, but retention does. With `cleanup.policy=delete` (the default) and `retention.ms` set to 7 days, segments older than 7 days are removed, so replay only reaches back 7 days. Size the disk before you promise replay: 1,000 messages per second at 1 KB each is about 1 MB per second, which is 86.4 GB per day for one copy. Seven days is about 605 GB, and a replication factor of 3 stores roughly 1.8 TB across the cluster. These are payload-only estimates; indexes and overhead add more.
+
+With `cleanup.policy=compact`, Kafka instead keeps at least the latest value for each key and removes older values for that key in the background. That suits a "current state per order" topic, not an event history, because intermediate states disappear. Compaction is not instant and does not renumber offsets, so a compacted partition can show offsets 5, 7, and 9 with gaps. A record with a `null` value is a tombstone: it marks the key for deletion, and the tombstone itself is removed after `delete.retention.ms`.
+
+### Schema registry: bytes need a contract
+
+The broker stores bytes and does not check your JSON. A schema registry stores the agreed shape (for example Avro or JSON Schema) and checks each new version against a compatibility rule before producers may use it. Backward compatibility means a consumer on the new schema can read data written with the old schema, so consumers upgrade first. Forward compatibility means a consumer on the old schema can read new data, so producers upgrade first. Full compatibility requires both. Adding a field with a default is usually backward compatible; removing a field that old readers require is not. The exact verdict depends on the format and defaults, so let the registry check it instead of guessing.
+
+### Failure modes and fixes
+
+| Failure | What happens | Mitigation |
+| --- | --- | --- |
+| Retention shorter than a consumer outage | The consumer returns to find its offset already deleted (`OffsetOutOfRange`) | Alert on lag, set retention above the longest expected outage, and choose `auto.offset.reset` deliberately |
+| Compaction on an event-history topic | Old events for a key vanish, so replay cannot rebuild history | Use `delete` for events; reserve `compact` for latest-state topics |
+| Producer sends malformed JSON | The broker accepts it; every consumer fails while parsing | Validate with a schema registry and test the producer contract |
+| Replay from 0 on a huge topic | A new consumer takes hours and loads the brokers | Replay in off-peak hours, add partitions or consumers, and monitor lag |
 ## Example
 
 Guess first: does the second consumer still see `created`?
@@ -114,16 +136,16 @@ The next chapter is Partition and offset, where each slice starts its offset at 
 
 ## Practice
 
-1. The producer sends `created` then `paid`. What does a new consumer with `--from-beginning` show?
+1. A compacted topic shows offsets 5, 7, and 9 for keys `order-31`, `order-32`, and `order-31` again. Why are offsets 6 and 8 missing, and which value wins for `order-31`?
 
 :::answer
-created, then paid. created is offset 0 and paid is offset 1. The consumer does not delete the message, so another new consumer sees the same two lines.
+Compaction removed older values and did not renumber the survivors, so gaps are normal. For `order-31` the value at offset 9 is the latest and wins over offset 5. Nothing was read-and-deleted; the cleaner removed superseded records in the background.
 :::
 
-2. Why does Redis `LPOP` not work here?
+2. A topic receives 500 messages per second of 2 KB each, keeps 3 days, and uses replication factor 3. Roughly how much disk does the cluster hold for payloads?
 
 :::answer
-LPOP deletes the item. Billing and analytics both need the same event. Pop lets the first reader take it and leaves the second hungry. A topic keeps the message when you read it.
+500 x 2 KB is about 1 MB per second, so one day is about 86.4 GB and 3 days about 259 GB for one copy. With replication factor 3 the cluster stores roughly 778 GB of payload, plus index and segment overhead.
 :::
 
 ## Interview Q&A
@@ -151,3 +173,5 @@ What is the difference between a list and a topic?
 ---
 LPOP deletes the item, so only one worker takes it. A topic keeps the message when you read it, so billing and analytics can both read. Use a list for a queue. Use a topic for two readers.
 :::
+
+**Say it in the interview:** "A topic is an append-only log; reading does not delete, so each consumer group replays at its own offset." "Retention or compaction, not reading, removes old records, and compaction keeps the latest value per key." 

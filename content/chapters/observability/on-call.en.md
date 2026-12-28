@@ -2,249 +2,174 @@
 title: On-call
 slug: on-call
 section: observability
-code: none
-description: "On-call is a role: primary and secondary. Nobody's private phone number is here."
-tags: [on-call, incident, roles, handoff]
+template: concept
+code: java
+description: "Primary and secondary roles, alert fatigue, toil limits, and paging on SLO burn rate instead of noise."
+tags: [on-call, alert-fatigue, toil, slo]
 ---
 
-## Introduction
+## Why it matters
 
-On-call defines who is responsible for answering production pages during a given shift: the primary responder takes the initial alert, and the secondary responder steps in if the primary does not answer. These are rotating roles rather than specific individuals—there is no Zerodha engineer roster here, and you should never put secrets or phone numbers into spans or lessons.
+A monitoring system that pages twenty times a night trains its humans to ignore it, including the one real page. On-call health is a system property, not a toughness contest. Where you'll see this in a real job: your first rotation, where the difference between a good and bad week is whether every page was actionable.
 
-A handoff happens at shift change, when the outgoing primary tells the incoming primary what issues are still open. Our sample omits phone numbers, personal emails, and live calendars, giving you a clean role template to adapt for your own team.
+## Definition
 
-## 1. Two roles
+**On-call** is a rotation where a named **primary** engineer is paged first for production problems, with a **secondary** as backup if the primary does not acknowledge. Example: the primary gets paged for a fast error-budget burn, acknowledges in five minutes, and pulls in the secondary when the incident grows.
 
-### 1.1 Primary
+## How it works
 
-The primary responder acknowledges the page right away so that a second person is not woken up for the same alert. Acknowledging ("ack") simply means you have seen the page—not that the issue is already fixed.
+### Roles, acknowledgement, escalation
 
-If the primary does not acknowledge within 15 minutes, the alert escalates to the secondary responder. Here, `15m` is simply a lesson choice rather than a company SLA, so choose an escalation window that fits your team.
+The primary owns the first response: acknowledge, assess severity, mitigate or escalate. The secondary covers missed acknowledgements, deep incidents, and breaks. Escalation is automatic and time-based: if the primary does not acknowledge within, say, 10 minutes, the page goes to the secondary, then to a manager or incident commander. Nobody should have to wonder who is responsible; the rotation, the escalation chain, and the handoff notes are written down. A good handoff lists open incidents, risky deploys, silenced alerts with expiry, and anything half-fixed. Follow-the-sun rotations across time zones reduce night pages, at the cost of more handoffs where context can drop.
 
-### 1.2 Secondary
+### Alert fatigue: page on symptoms, ticket the causes
 
-The secondary responder should not jump in and debug in parallel right away, because two people changing things simultaneously can make an outage worse. Until the primary asks for help, the secondary stays ready and reviews relevant docs or runbooks.
+**Alert fatigue** is what happens when most pages need no action: humans start acknowledging slowly, then ignoring. The fix is alert design, not discipline. Page only on user-facing symptoms that need action now, ideally error-budget burn rate: for a 99.9% SLO over 30 days, a burn of 14.4× for one hour spends 14.4 ÷ 720 = 2% of the monthly budget and deserves a page. Causes, such as one disk at 80% or a single host's CPU, become tickets for working hours unless they are already hurting users. Every alert needs a runbook link and a clear first action; an alert whose action is "wait and see" should not page anyone.
 
-Weekly rotation ("swap") ensures that no single engineer wakes up every night. Our sample does not name specific calendar weeks or holidays.
+Measure the load. If a week brings 14 pages and only 5 needed action, the actionable rate is 5 ÷ 14 ≈ 35.7%. That number, reviewed weekly, drives alert tuning: delete, demote to ticket, or fix the cause of the other 9.
 
-## 2. Handoff
+### Toil and its limit
 
-### 2.1 What to say
+**Toil** is manual, repetitive, automatable work with no lasting value: restarting a stuck job by hand, copying numbers into a report, manually clearing a queue. Some toil is unavoidable, but it must be capped, because toil eats the time that would remove toil. A common SRE guideline caps toil near 50% of an engineer's time; a healthy team aims far lower for on-call weeks. Track it like a budget: 9 toil hours in a 40-hour week is 22.5%, and the top toil item becomes next sprint's automation candidate. If pages plus toil leave no time to fix root causes, the rotation is understaffed or the system is under-engineered, and saying so with numbers is part of the job.
 
-A clear handoff note includes the alert name, its severity, and one concrete next step—never customer phone numbers or order lists. Our sample uses the role `checkout-primary`, which matches the owner field in the runbook.
+### Trade-offs
 
-Even when everything is quiet, explicitly write `nothing open` so the incoming primary knows you did not simply forget the handoff. `nothing open` is a valid status line rather than a count.
+| Row | Page (wake a human) | Ticket (working hours) | Log / dashboard only |
+| --- | --- | --- | --- |
+| Trigger | Fast SLO burn, users hurting now | Slow burn, cause found, capacity trend | Single errors, debug detail |
+| Response time | Minutes | Hours to days | Nobody, until investigated |
+| Cost of false alarm | Sleep, trust, fatigue | Queue noise | Almost none |
+| Example | 14.4× burn for 1 hour | Burn 3×, budget gone in 10 days | One retried request succeeded |
+| Common pitfall | Paging on CPU or log lines | Tickets nobody ever triages | Dashboard nobody looks at |
 
-### 2.2 Tools
+Pick the lowest level that still protects users: page on fast burn, ticket slow burn and causes, and let logs hold the rest.
 
-Keep your paging channel separate from casual team chat, and never run an active incident inside private DMs where decisions get lost. The sample leaves out specific channel names because those belong to your workspace.
+### Failure modes and mitigations
 
-Never paste anyone's mobile number into a lesson or Git repository; write the role name here and keep actual phone numbers in your team's private paging roster.
+**Alert fatigue.** Noise pages teach slow acknowledgement. Mitigation: weekly review of actionable rate, demote or delete non-actionable alerts, page on burn rate.
 
-## 3. Load
+**Single point of human failure.** One expert is always paged because only they know the system. Mitigation: secondary rotation, runbooks, and pairing so knowledge spreads before that person is on leave.
 
-### 3.1 Fair weeks
+**Toil spiral.** Manual fixes consume the week, so nothing gets automated, so next week has more manual fixes. Mitigation: cap and measure toil, and protect time for the top automation item.
 
-Never leave the same engineer as primary week after week; fair rotation keeps on-call sustainable. How many engineers you need in the rotation depends on your team size, and no headcount is prescribed here.
+**Silent alert.** A threshold was silenced during an incident and never re-enabled, so the next incident pages nobody. Mitigation: silences always expire, and handoff lists active silences.
 
-A "follow-the-sun" rotation hands night shifts to a sister team in another timezone when you have multi-region coverage. Our sample stops at two roles within a single team without inventing timezones.
+**Hero culture.** The same person stays up all night and is praised, hiding an understaffed rotation. Mitigation: compensate on-call, enforce rest after night incidents, and treat page load as a staffing signal.
 
-### 3.2 After the page
+## Example
 
-After handling a stressful page, the primary responder needs rest rather than being immediately assigned a heavy new feature the next morning. This is a practical health principle rather than a medical rule with a fixed hour count.
+Guess the outputs before reading them. The first program scores a week of pages; the second checks toil against a cap.
 
-Write a brief note of what happened so the postmortem has an accurate timeline, and only record impact numbers (such as affected users) after you have actually measured them.
+```java PageLoadDemo.java run
+// How many pages actually needed a human action?
+public class PageLoadDemo {
+    public static void main(String[] args) {
+        int pages = 14;
+        int actionable = 5;
+        double actionablePercent = 100.0 * actionable / pages;
+        double pagesPerDay = pages / 7.0;
 
-## 4. Read the roles
-
-### 4.1 Sample
-
-The example output lists only the roles (`primary`, `secondary`) and confirms there is no phone number stored here. Treat this as a role pattern to configure in your own paging tool rather than a live roster.
-
-Remember that `15m` is a lesson escalation choice rather than a company SLA or a Zerodha response metric.
-
-### 4.2 Next
-
-An on-call responder without a runbook is flying blind when a page arrives. The next chapter covers the first check and next mitigation step, using the same `checkout-primary` owner role.
-
-Later, the incident-response chapter ties in severity labels so on-call responders know how urgently to act.
-
-## 5. Commands and config
-
-These samples are real commands and real config shapes. The output under them is example output. This site does not start Docker, Kubernetes, Jenkins, or AWS while it builds.
-
-### 5.1 The file
-
-This on-call role note is a real shape. There is no trace count, outage cost, or private phone number here. This site does not start Jaeger or a collector.
-
-```text oncall.txt
-primary: checkout-primary
-secondary: checkout-secondary
-escalate_after: 15m lesson choice
-phone: not stored here
+        System.out.printf("pages per day=%.1f%n", pagesPerDay);
+        System.out.printf("actionable=%.1f%%%n", actionablePercent);
+        System.out.println("noise pages=" + (pages - actionable));
+        System.out.println("tune alerts=" + (actionablePercent < 50));
+    }
+}
 ```
 
-Example output, not run in CI:
+**Expected output** (hand-traced; the build runs this program)
 
 ```output
-roles only
-no phone number
-15m is a lesson choice
+pages per day=2.0
+actionable=35.7%
+noise pages=9
+tune alerts=true
 ```
 
-### 5.2 What you type next
+```java ToilDemo.java run
+// Toil share of the week against a 50% cap.
+public class ToilDemo {
+    public static void main(String[] args) {
+        double weekHours = 40;
+        double toilHours = 9;
+        double toilPercent = 100.0 * toilHours / weekHours;
+        double capHours = 0.50 * weekHours;
 
-When you have the tool installed, run the command yourself and compare. If a name in the example is demo, replace it with your own resource name. Do not copy a secret into the file.
+        System.out.printf("toil=%.1f%%%n", toilPercent);
+        System.out.printf("cap hours=%.1f%n", capHours);
+        System.out.printf("hours left for fixes=%.1f%n",
+            weekHours - toilHours);
+        System.out.println("over cap=" + (toilHours > capHours));
+    }
+}
+```
 
-## Speak it
+**Expected output** (hand-traced; the build runs this program)
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+```output
+toil=22.5%
+cap hours=20.0
+hours left for fixes=31.0
+over cap=false
+```
 
-:::speak
-voice: en-US
-line: Primary takes the page. Secondary is the backup. | Use this about roles.
-line: Ack means I saw it. It does not mean it is fixed. | Use this on a page.
-line: Fifteen minutes here is a lesson choice, not an SLA. | Use this about escalate.
-line: Write nothing open if nothing is open. | Use this at handoff.
-line: Do not put a phone number in the lesson. | Use this about privacy.
-line: There is no Zerodha engineer list here. | Use this about the company box.
-:::
+Dry run: 14 pages over 7 days is 2.0 pages a day, and 5 actionable of 14 is 35.7%, below the 50% line, so alert tuning is due: the 9 noise pages get deleted, demoted to tickets, or fixed at the cause. Toil is 9 of 40 hours, 22.5%, under the 20-hour cap, leaving 31 hours for real fixes. Both numbers go in the weekly review; neither is a judgement of the engineer.
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+## Common mistakes
+
+- Paging on causes like CPU or single log lines instead of user-facing burn rate.
+- Alerts with no runbook and no first action, so the page starts with guessing.
+- Silencing an alert without an expiry, then missing the next real incident.
+- Treating page load as a toughness test instead of a staffing and alert-quality signal.
+- Handoffs that skip open incidents, risky deploys, and active silences.
+- Letting toil grow uncapped until no time remains to automate it away.
 
 ## Summary
 
-- **1. Two roles.** Primary acknowledges the page so a second person does not wake on the same page. Ack is not the fix. The fix comes later. First say that you saw it. The output below is an example. Jaeger or a collector does not start here. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
-- **2. Handoff.** In the handoff note, write the alert name, the severity, and one next step. Do not write a customer's phone or an order list. The sample note uses roles: checkout-primary, which matches the runbook owner. This is an example, not a company's live trace or outage, so do not treat a number as a measurement.
-- **3. Load.** Do not make one person primary every week. Rotation is the idea of fairness. How many people you need depends on team size. No headcount is given here. The output below is an example. Jaeger or a collector does not start here.
-- **4. Read the roles.** The example output names the roles: primary, secondary, no phone number. This is not a roster file. You will fill roles in your own tool.
-- **5. Edge.** Do not run an incident in a private DM.
+- **Primary, secondary, escalation.** The primary acknowledges and acts, the secondary backs up, and unacknowledged pages escalate on a timer.
+- **Page on burn, ticket causes.** A 14.4× burn for an hour spends 2% of a 30-day budget and pages; slow burn and causes become tickets.
+- **Measure actionable rate.** Five actionable pages of 14 is 35.7%; the 9 noise pages are alert-tuning work.
+- **Cap toil.** Nine toil hours in 40 is 22.5%, under a 50% cap, and the top toil item is an automation candidate.
+- **Handoff is part of the system.** Open incidents, risky deploys, and expiring silences are written down every rotation.
 
-## Practice Questions
+Next, the runbooks chapter covers the document the primary opens when the page arrives.
 
-1. What is the difference between primary and secondary?
+## Practice
 
-:::answer
-**Answer:** Primary takes the first page. Secondary comes when primary does not pick up.
-
-1. Ack means seen, not fixed.
-2. 15m is a lesson.
-3. Do not debug in parallel.
-
-**Edges:** It is a role, not a name.
-:::
-
-2. What do you write in a handoff?
+1. A rotation week has 21 pages, of which 15 needed action. What is the actionable rate and pages per day, and is tuning the first priority?
 
 :::answer
-**Answer:** Alert name, severity, and one next step.
-
-1. Nothing open is valid.
-2. Do not write a phone.
-3. Do not write an order list.
-
-**Edges:** Do not run an incident in a private DM.
+Actionable rate is 15 ÷ 21 ≈ 71.4%, and pages per day is 21 ÷ 7 = 3.0. Alert quality is decent, so the first priority is page volume itself: 3 pages a day is heavy load, so look at root causes and staffing, then tune the 6 noise pages.
 :::
 
-3. What is 15 minutes?
+2. An engineer logs 26 toil hours in a 40-hour week. What percent is toil, and how many hours over a 50% cap?
 
 :::answer
-**Answer:** A lesson escalate choice, not an SLA.
-
-1. It is not a Zerodha time.
-2. Choose your own number.
-3. The role roster is private.
-
-**Edges:** No number in git.
+Toil is 26 ÷ 40 = 65%. The cap is 0.50 × 40 = 20 hours, so the week is 6 hours over cap, leaving only 14 hours for fixes. The top toil item should become protected automation work.
 :::
 
-4. Why not the same person every week?
-
-:::answer
-**Answer:** Rotation is fairness.
-
-1. No headcount is given.
-2. Follow-the-sun needs two teams.
-3. No time zone was invented.
-
-**Edges:** Rest is an idea, not a medical claim.
-:::
-
-5. What comes after a page?
-
-:::answer
-**Answer:** A short note, then rest.
-
-1. A user count only when measured.
-2. Nothing was measured here.
-3. The postmortem comes later.
-
-**Edges:** Do not assign a feature immediately.
-:::
-
-6. Who is checkout-primary?
-
-:::answer
-**Answer:** A role, not a person.
-
-1. It matches the runbook owner.
-2. The phone is not here.
-3. There is no Zerodha list.
-
-**Edges:** The next chapter is the runbook.
-:::
-
-## Assignment
-
-On paper, write two roles: primary and secondary. Set escalate to 10 minutes and write that 10 is a lesson choice. Write one handoff line: nothing open. Do not write a phone number or a real name. Do not write a Zerodha response time.
-
-## Q&A
+## Interview Q&A
 
 :::qa
-What is on-call?
+How do you fight alert fatigue?
 ---
-Who picks up the page this week, as a role. Primary is first, secondary is backup. Names and phones are not here.
-
-There is no Zerodha employee list. The homepage is the example.
+Say: "I page only on user-facing symptoms, ideally multi-window SLO burn rate, and send causes as tickets. Every alert links a runbook with a first action. I review the actionable rate weekly; five actionable pages of fourteen means nine alerts get deleted, demoted, or fixed."
 :::
 
 :::qa
-What is the difference between ack and fix?
+What is toil, and why cap it?
 ---
-Ack means the page was seen. The fix happens later. Ack stops a second person from waking on the same page.
-
-The 15 minute escalate is a lesson choice, not an SLA.
+Say: "Toil is manual, repetitive, automatable work with no lasting value. Uncapped, it eats the time needed to automate it away, so load grows every week. I measure it as a share of the week, cap it near fifty percent at most, and turn the top item into automation work."
 :::
 
 :::qa
-Why not leave the handoff empty?
+How does escalation work in your rotation?
 ---
-The next primary thinks the note was forgotten. Write nothing open. Do not write a customer phone or an order list.
-
-The channel is yours. Do not run an incident in a private DM.
+Say: "The primary acknowledges within minutes and owns first response. If there is no acknowledgement inside the timeout, the page escalates to the secondary automatically, then to an incident commander. Handoffs list open incidents, risky deploys, and silences with expiry, so context survives the rotation."
 :::
 
 :::qa
-Why rotation?
+When should an alert page instead of creating a ticket?
 ---
-So one person does not wake every night. No headcount is given here. Follow-the-sun needs two teams. The sample is one team.
-
-No time zone was invented.
+Say: "When users are hurting now and budget is burning fast, such as fourteen times the sustainable rate for an hour. Slow burn, capacity trends, and known causes become tickets for working hours. Paging on causes like CPU thresholds creates fatigue and the real page gets ignored."
 :::
-
-:::qa
-Why rest after a page?
----
-It is an idea about health, not a medical number. Do not assign a feature the next morning. Write a short note for the timeline.
-
-A user count only when you measured it.
-:::
-
-:::qa
-Why the role in git, not the number?
----
-A role can be a public lesson. A mobile number stays in a private roster. The sample says the phone is not stored.
-
-checkout-primary matches the runbook.
-:::
-

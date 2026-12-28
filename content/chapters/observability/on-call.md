@@ -2,249 +2,174 @@
 title: On-call
 slug: on-call
 section: observability
-code: none
-description: "On-call role hai: primary aur secondary. Kisi ka private phone number yahan nahi hai."
-tags: [on-call, incident, roles, handoff]
+template: concept
+code: java
+description: "Primary aur secondary roles, alert fatigue, toil ki limit, aur noise ki jagah SLO burn rate par page karna."
+tags: [on-call, alert-fatigue, toil, slo]
 ---
 
-## Introduction
+## Why it matters
 
-On-call ka matlab hai ki is shift mein production pages kaun handle karega: primary responder pehli call leta hai, aur agar primary jawab na de to secondary responder step in karta hai. Yeh rotating roles hain, kisi ek insaan ka naam nahi—yahan Zerodha ke engineers ki koi list nahi hai, aur lessons ya spans mein kabhi secrets ya phone numbers nahi daalte.
+Jo monitoring system ek raat mein bees baar page karta hai woh apne humans ko use ignore karna sikha deta hai, us ek asal page ko bhi. On-call ki sehat system ki property hai, toughness ka contest nahi. Asli job mein: aapki pehli rotation, jahan achhe aur bure hafte ka farak yahi hota hai ki har page actionable tha ya nahi.
 
-Shift badalte waqt handoff hota hai, jismein outgoing primary agle primary ko batata hai ki kaun se issues abhi open hain. Hamare sample mein koi phone number, personal email, ya live calendar nahi hai; bas ek saaf role template hai jise aap apni team ke hisaab se adapt kar sakte ho.
+## Definition
 
-## 1. Two roles
+**On-call** ek rotation hai jisme ek named **primary** engineer ko production problems ke liye pehle page jata hai, aur **secondary** backup hota hai agar primary acknowledge na kare. Example: primary ko fast error-budget burn ka page milta hai, woh paanch minute mein acknowledge karta hai, aur incident badhne par secondary ko bulata hai.
 
-### 1.1 Primary
+## How it works
 
-Primary responder alert aate hi page ko acknowledge karta hai taaki kisi doosre engineer ko usi alert par na jagaya jaye. Acknowledge ("ack") karne ka matlab sirf itna hai ki aapne alert dekh liya hai—yeh nahi ki issue fix ho gaya.
+### Roles, acknowledgement, escalation
 
-Agar primary 15 minute mein ack na kare, to alert secondary responder ko escalate ho jata hai. Yahan `15m` sirf seekhne ke liye ek choice hai, kisi company ka SLA nahi—apni team ke hisaab se sahi window choose karo.
+Primary pehle response ka owner hota hai: acknowledge karo, severity dekho, mitigate karo ya escalate karo. Secondary missed acknowledgements, gehre incidents aur breaks cover karta hai. Escalation automatic aur time-based hota hai: agar primary, maan lo, 10 minute mein acknowledge na kare toh page secondary ko jata hai, phir manager ya incident commander ko. Kisi ko yeh sochna nahi padna chahiye ki zimmedar kaun hai; rotation, escalation chain aur handoff notes likhe hote hain. Achha handoff open incidents, risky deploys, expiry ke saath silenced alerts, aur aadha-fixed kuch bhi list karta hai. Time zones ke paar follow-the-sun rotations raat ke pages kam karti hain, keemat zyada handoffs ki hai jahan context gir sakta hai.
 
-### 1.2 Secondary
+### Alert fatigue: symptoms par page, causes par ticket
 
-Secondary responder ko bina poochhe parallel mein debugging shuru nahi karni chahiye, kyunki ek saath do log system chhedenge to outage aur badh sakta hai. Jab tak primary madad na maange, secondary ready rahe aur relevant docs ya runbooks padhe.
+**Alert fatigue** tab hota hai jab zyada pages par koi action nahi chahiye hota: humans dheere acknowledge karne lagte hain, phir ignore karne lagte hain. Ilaaj alert design hai, discipline nahi. Sirf un user-facing symptoms par page karo jinpar abhi action chahiye, sabse achha error-budget burn rate par: 30 din ke 99.9% SLO ke liye ek ghante tak 14.4× burn monthly budget ka 14.4 ÷ 720 = 2% kharch karta hai aur page deserve karta hai. Causes, jaise ek disk 80% par ya ek host ka CPU, working hours ke tickets bante hain jab tak woh users ko pehle se hurt na kar rahe hon. Har alert ko runbook link aur saaf pehla action chahiye; jis alert ka action "wait and see" hai use kisi ko page nahi karna chahiye.
 
-Har hafte rotation ("swap") karne se ek hi engineer ko har raat nahi jagna padta. Sample mein kisi specific calendar week ya holiday ka zikr nahi hai.
+Load naapo. Agar ek hafte mein 14 pages aayein aur sirf 5 par action chahiye tha, toh actionable rate 5 ÷ 14 ≈ 35.7% hai. Yeh number, har hafte review karke, alert tuning chalata hai: baaki 9 ko delete karo, ticket par demote karo, ya unki wajah fix karo.
 
-## 2. Handoff
+### Toil aur uski limit
 
-### 2.1 What to say
+**Toil** manual, repetitive, automatable kaam hai jiska koi lasting value nahi hota: atki job ko haath se restart karna, numbers report mein copy karna, queue ko manually saaf karna. Kuch toil unavoidable hai, lekin is par cap hona chahiye, kyunki toil wahi time kha jata hai jo toil ko khatam karta. Ek aam SRE guideline toil ko engineer ke time ke lagbhag 50% par cap karti hai; healthy team on-call weeks ke liye isse bahut kam aim karti hai. Ise budget ki tarah track karo: 40 ghante ke hafte mein 9 toil ghante 22.5% hain, aur sabse bada toil item agle sprint ka automation candidate banta hai. Agar pages aur toil root causes fix karne ka time hi na chhodein toh rotation understaffed hai ya system under-engineered hai, aur numbers ke saath yeh kehna job ka hissa hai.
 
-Ek achhe handoff note mein alert ka naam, uski severity, aur ek clear next step likho—kabhi customer ka phone number ya order list mat likho. Hamare sample mein `checkout-primary` role diya gaya hai, jo runbook ke owner field se match karta hai.
+### Trade-offs
 
-Agar sab kuch shaant ho tab bhi `nothing open` zaroor likho, warna agla primary samajh sakta hai ki aap handoff note likhna bhool gaye. `nothing open` ek valid status line hai, koi count nahi.
+| Row | Page (human ko jagao) | Ticket (working hours) | Sirf log / dashboard |
+| --- | --- | --- | --- |
+| Trigger | Fast SLO burn, users abhi hurt ho rahe hain | Slow burn, cause mila, capacity trend | Single errors, debug detail |
+| Response time | Minutes | Ghante se din | Koi nahi, jab tak investigate na ho |
+| False alarm ki keemat | Neend, bharosa, fatigue | Queue ka noise | Lagbhag kuch nahi |
+| Example | 1 ghante tak 14.4× burn | Burn 3×, budget 10 din mein khatam | Ek retried request success ho gaya |
+| Aam galti | CPU ya log lines par page karna | Tickets jinhe koi triage nahi karta | Dashboard jise koi dekhta nahi |
 
-### 2.2 Tools
+Sabse neeche wala level chuno jo phir bhi users ko bachaye: fast burn par page, slow burn aur causes par ticket, aur baaki logs mein rehne do.
 
-Paging channel ko normal team chat se alag rakho, aur kabhi bhi private DM mein incident mat chalao kyunki wahan liye gaye faisle kho jaate hain. Sample mein channel ka naam nahi hai kyunki woh aapke workspace par depend karta hai.
+### Failure modes aur mitigations
 
-Is lesson ya Git repository mein kisi ka mobile number paste mat karo; yahan sirf role likho aur asli phone numbers apni team ke private paging roster mein rakho.
+**Alert fatigue.** Noise pages dheere acknowledgement sikhate hain. Mitigation: actionable rate ka weekly review, non-actionable alerts ko demote ya delete karo, burn rate par page karo.
 
-## 3. Load
+**Human ka single point of failure.** Ek expert ko hamesha page jata hai kyunki system sirf wahi jaanta hai. Mitigation: secondary rotation, runbooks, aur pairing taaki woh insaan chhutti par jaane se pehle knowledge phail jaye.
 
-### 3.1 Fair weeks
+**Toil spiral.** Manual fixes hafta kha jate hain, isliye kuch automate nahi hota, isliye agle hafte manual fixes aur badh jate hain. Mitigation: toil cap aur measure karo, aur sabse bade automation item ke liye time bachao.
 
-Ek hi engineer ko har hafte primary mat banao; fair rotation se on-call sustainable rehta hai. Rotation mein kitne log chahiye yeh team ki size par depend karta hai, aur yahan koi fixed headcount nahi diya gaya hai.
+**Silent alert.** Ek threshold incident mein silence hua aur kabhi re-enable nahi hua, isliye agla incident kisi ko page nahi karta. Mitigation: silences hamesha expire hon, aur handoff active silences list kare.
 
-Jab do alag timezones mein teams hon, to "follow-the-sun" model mein raat ki shift doosre timezone ki team sambhalti hai. Hamara sample ek hi team ke do roles tak seemit hai.
+**Hero culture.** Wahi insaan poori raat jagta hai aur tareef paata hai, jo understaffed rotation ko chhupata hai. Mitigation: on-call ka compensation do, raat ke incidents ke baad rest enforce karo, aur page load ko staffing signal samjho.
 
-### 3.2 After the page
+## Example
 
-Raat ko bada page handle karne ke baad primary ko rest chahiye—agli hi subah turant unpar naya heavy feature mat daal do. Yeh ek practical health principle hai, koi medical rule nahi.
+Output padhne se pehle guess karo. Pehla program ek hafte ke pages score karta hai; dusra toil ko cap se check karta hai.
 
-Jo kuch hua uska ek chhota note likh lo taaki postmortem mein sahi timeline mil sake, aur impacted users jaise numbers tabhi likho jab aapne unhe sach mein measure kiya ho.
+```java PageLoadDemo.java run
+// How many pages actually needed a human action?
+public class PageLoadDemo {
+    public static void main(String[] args) {
+        int pages = 14;
+        int actionable = 5;
+        double actionablePercent = 100.0 * actionable / pages;
+        double pagesPerDay = pages / 7.0;
 
-## 4. Read the roles
-
-### 4.1 Sample
-
-Example output sirf roles (`primary`, `secondary`) dikhata hai aur confirm karta hai ki yahan koi phone number stored nahi hai. Ise ek live roster ke bajaye apne paging tool mein configure karne ka pattern samjho.
-
-Yaad rakho ki `15m` escalation sirf ek lesson choice hai, kisi company ka SLA ya Zerodha ka response metric nahi.
-
-### 4.2 Next
-
-Bina runbook ke on-call engineer page aane par andhere mein rehta hai. Agle chapter mein hum pehla check aur next mitigation step dekhenge, jahan wahi `checkout-primary` owner role use hoga.
-
-Uske baad incident-response chapter severity labels ko jodega taaki on-call responders ko pata rahe ki kitni tezi se react karna hai.
-
-## 5. Commands aur config
-
-Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.
-
-### 5.1 File
-
-Yeh on-call role note asli shape hai. Koi trace count, outage cost, ya private phone number yahan nahi hai. Yeh site Jaeger ya collector start nahi karti.
-
-```text oncall.txt
-primary: checkout-primary
-secondary: checkout-secondary
-escalate_after: 15m lesson choice
-phone: not stored here
+        System.out.printf("pages per day=%.1f%n", pagesPerDay);
+        System.out.printf("actionable=%.1f%%%n", actionablePercent);
+        System.out.println("noise pages=" + (pages - actionable));
+        System.out.println("tune alerts=" + (actionablePercent < 50));
+    }
+}
 ```
 
-Example output, CI mein nahi chalta:
+**Expected output** (hand-traced; build is program ko chalata hai)
 
 ```output
-roles only
-no phone number
-15m is a lesson choice
+pages per day=2.0
+actionable=35.7%
+noise pages=9
+tune alerts=true
 ```
 
-### 5.2 Aap agla kya type karte ho
+```java ToilDemo.java run
+// Toil share of the week against a 50% cap.
+public class ToilDemo {
+    public static void main(String[] args) {
+        double weekHours = 40;
+        double toilHours = 9;
+        double toilPercent = 100.0 * toilHours / weekHours;
+        double capHours = 0.50 * weekHours;
 
-Jab tool install ho, command khud chalao aur compare karo. Example mein naam demo ho to apna resource naam laga dena. Secret ko file mein copy mat karna.
+        System.out.printf("toil=%.1f%%%n", toilPercent);
+        System.out.printf("cap hours=%.1f%n", capHours);
+        System.out.printf("hours left for fixes=%.1f%n",
+            weekHours - toilHours);
+        System.out.println("over cap=" + (toilHours > capHours));
+    }
+}
+```
 
-## Speak it
+**Expected output** (hand-traced; build is program ko chalata hai)
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+```output
+toil=22.5%
+cap hours=20.0
+hours left for fixes=31.0
+over cap=false
+```
 
-:::speak
-voice: en-US
-line: Primary takes the page. Secondary is the backup. | Primary page leti hai. Secondary backup hai.
-line: Ack means I saw it. It does not mean it is fixed. | Ack matlab maine dekha. Fix nahi.
-line: Fifteen minutes here is a lesson choice, not an SLA. | Pandrah minute yahan lesson choice hai, SLA nahi.
-line: Write nothing open if nothing is open. | Agar kuch open na ho to nothing open likho.
-line: Do not put a phone number in the lesson. | Phone number lesson mein mat daalo.
-line: There is no Zerodha engineer list here. | Yahan Zerodha ki engineer list nahi hai.
-:::
+Dry run: 7 din mein 14 pages matlab 2.0 pages per day, aur 14 mein se 5 actionable matlab 35.7%, jo 50% line se neeche hai, isliye alert tuning due hai: 9 noise pages delete honge, tickets par demote honge, ya cause par fix honge. Toil 40 ghante mein se 9 hai, 22.5%, jo 20 ghante cap se neeche hai, aur asal fixes ke liye 31 ghante bachte hain. Dono numbers weekly review mein jate hain; dono mein se koi engineer ka judgement nahi hai.
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+## Common mistakes
+
+- User-facing burn rate ki jagah CPU ya single log lines jaise causes par page karna.
+- Bina runbook aur bina pehle action ke alerts, jisse page guessing se shuru hota hai.
+- Bina expiry ke alert silence karna, phir agla asal incident miss karna.
+- Page load ko staffing aur alert-quality signal ki jagah toughness test samajhna.
+- Handoffs jo open incidents, risky deploys aur active silences chhod dein.
+- Toil ko bina cap ke badhne dena jab tak use automate karne ka time hi na bache.
 
 ## Summary
 
-- **1. Two roles.** Primary page ka acknowledgement deti hai taaki doosra insaan same page pe na jaage. Ack ka matlab fix nahi hai. Fix baad mein. Pehle bolo ki tumne dekha. Neeche ka output example hai. Jaeger ya collector yahan start nahi hota. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.
-- **2. Handoff.** Handoff note mein alert ka naam, severity, aur ek next step likho. Customer ka phone ya order list mat likho. Sample note roles use karta hai: checkout-primary, jo runbook ke owner se milta hai. Yeh example hai, kisi company ki live trace ya outage nahi, isliye number ko measurement mat samajhna.
-- **3. Load.** Ek insaan ko har hafte primary mat banao. Rotation fairness ka idea hai. Kitne log chahiye, yeh team size pe depend karta hai. Yahan headcount nahi diya gaya. Neeche ka output example hai. Jaeger ya collector yahan start nahi hota.
-- **4. Read the roles.** Example output roles kehta hai: primary, secondary, no phone number. Yeh roster file nahi hai. Aap apne tool mein roles bharoge.
-- **5. Edge.** Rest ka idea hai, medical claim nahi.
+- **Primary, secondary, escalation.** Primary acknowledge karke action leta hai, secondary backup hai, aur bina acknowledgement wale pages timer par escalate hote hain.
+- **Burn par page, causes par ticket.** Ek ghante tak 14.4× burn 30 din budget ka 2% kharch karta hai aur page karta hai; slow burn aur causes tickets bante hain.
+- **Actionable rate naapo.** 14 mein se paanch actionable pages 35.7% hai; 9 noise pages alert-tuning ka kaam hain.
+- **Toil par cap lagao.** 40 mein 9 toil ghante 22.5% hai, 50% cap se neeche, aur sabse bada toil item automation candidate hai.
+- **Handoff system ka hissa hai.** Open incidents, risky deploys aur expire hone wale silences har rotation mein likhe jate hain.
 
-## Practice Questions
+Aage runbooks chapter mein woh document dekhenge jo primary page aane par kholta hai.
 
-1. Primary aur secondary?
+## Practice
 
-:::answer
-**Jawab:** Primary pehli page. Secondary jab primary na uthaye.
-
-1. Ack matlab dekha, fix nahi.
-2. 15m lesson hai.
-3. Parallel debug mat karo.
-
-**Edges:** Naam nahi, role hai.
-:::
-
-2. Handoff mein kya likhein?
+1. Ek rotation week mein 21 pages hain, jinme se 15 par action chahiye tha. Actionable rate aur pages per day kitna hai, aur kya tuning pehli priority hai?
 
 :::answer
-**Jawab:** Alert naam, severity, ek next step.
-
-1. Nothing open valid hai.
-2. Phone mat likho.
-3. Order list mat likho.
-
-**Edges:** Private DM se incident nahi.
+Actionable rate 15 ÷ 21 ≈ 71.4% hai, aur pages per day 21 ÷ 7 = 3.0 hai. Alert quality theek hai, isliye pehli priority page volume khud hai: 3 pages per day bhaari load hai, isliye root causes aur staffing dekho, phir 6 noise pages tune karo.
 :::
 
-3. 15 minute kya hai?
+2. Ek engineer 40 ghante ke hafte mein 26 toil ghante log karta hai. Toil kitna percent hai, aur 50% cap se kitne ghante upar hai?
 
 :::answer
-**Jawab:** Lesson escalate choice, SLA nahi.
-
-1. Zerodha time nahi.
-2. Apna number choose karo.
-3. Role roster private hai.
-
-**Edges:** Git mein number nahi.
+Toil 26 ÷ 40 = 65% hai. Cap 0.50 × 40 = 20 ghante hai, isliye hafta cap se 6 ghante upar hai, aur fixes ke liye sirf 14 ghante bachte hain. Sabse bada toil item protected automation kaam banna chahiye.
 :::
 
-4. Har hafte same insaan kyun nahi?
-
-:::answer
-**Jawab:** Rotation fairness hai.
-
-1. Headcount nahi diya.
-2. Follow-the-sun do teams maangta hai.
-3. Time zone invent nahi.
-
-**Edges:** Rest ka idea hai, medical claim nahi.
-:::
-
-5. Page ke baad kya?
-
-:::answer
-**Jawab:** Chhota note, phir rest.
-
-1. Users ka number tab jab measure ho.
-2. Yahan measure nahi.
-3. Postmortem baad mein.
-
-**Edges:** Feature turant assign mat karo.
-:::
-
-6. checkout-primary kaun hai?
-
-:::answer
-**Jawab:** Role, insaan nahi.
-
-1. Runbook owner se milta hai.
-2. Phone yahan nahi.
-3. Zerodha list nahi.
-
-**Edges:** Agla chapter runbook hai.
-:::
-
-## Assignment
-
-Paper pe do roles likho: primary aur secondary. Escalate 10 minute rakho aur likho ki 10 lesson choice hai. Handoff ki ek line likho: nothing open. Koi phone number ya asli naam mat likhna. Zerodha ka response time mat likhna.
-
-## Q&A
+## Interview Q&A
 
 :::qa
-On-call kya hai?
+Alert fatigue se kaise ladte ho?
 ---
-Is hafte page kaun uthayega, role ke roop mein. Primary pehli, secondary backup. Naam aur phone yahan nahi hain.
-
-Zerodha ki employee list nahi hai. Homepage example hai.
+Say: "Main sirf user-facing symptoms par page karta hoon, sabse achha multi-window SLO burn rate par, aur causes ko tickets bhejta hoon. Har alert pehle action wale runbook se link hota hai. Main actionable rate har hafte review karta hoon; chaudah mein se paanch actionable pages matlab nau alerts delete, demote ya fix honge."
 :::
 
 :::qa
-Ack aur fix?
+Toil kya hai, aur is par cap kyun?
 ---
-Ack matlab page dekhi. Fix baad mein hota hai. Ack se doosra insaan same page pe nahi jaagta.
-
-15 minute escalate lesson choice hai, SLA nahi.
+Say: "Toil manual, repetitive, automatable kaam hai jiska koi lasting value nahi hota. Bina cap ke yeh wahi time kha jata hai jo use automate karne ke liye chahiye, isliye load har hafte badhta hai. Main ise hafte ke share ke roop mein naapta hoon, zyada se zyada lagbhag pachaas percent par cap karta hoon, aur sabse bade item ko automation kaam banata hoon."
 :::
 
 :::qa
-Handoff khali kyun nahi chhodte?
+Tumhari rotation mein escalation kaise kaam karta hai?
 ---
-Next primary sochti hai note bhool gaya. Nothing open likho. Customer phone ya order list mat likho.
-
-Channel aapka hai. Private DM se incident mat chalao.
+Say: "Primary minutes mein acknowledge karta hai aur pehle response ka owner hota hai. Agar timeout ke andar acknowledgement na mile toh page khud secondary ko escalate ho jata hai, phir incident commander ko. Handoffs open incidents, risky deploys aur expiry wale silences list karte hain, isliye context rotation ke paar bacha rehta hai."
 :::
 
 :::qa
-Rotation kyun?
+Alert ko ticket ki jagah page kab karna chahiye?
 ---
-Ek insaan har raat na jaage. Headcount yahan nahi diya. Follow-the-sun do teams maangta hai, sample ek team hai.
-
-Time zone invent nahi kiya.
+Say: "Jab users abhi hurt ho rahe hon aur budget tez jal raha ho, jaise ek ghante tak sustainable rate ka chaudah guna. Slow burn, capacity trends aur jaane hue causes working hours ke tickets bante hain. CPU thresholds jaise causes par page karna fatigue banata hai aur asal page ignore ho jata hai."
 :::
-
-:::qa
-Page ke baad rest kyun?
----
-Health ka idea hai, medical number nahi. Agli subah feature assign mat karo. Chhota note timeline ke liye likho.
-
-User count tab jab measure ho.
-:::
-
-:::qa
-Role git mein, number nahi kyun?
----
-Role public lesson ho sakta hai. Mobile number private roster mein rehta hai. Sample phone not stored kehta hai.
-
-checkout-primary runbook se milta hai.
-:::
-

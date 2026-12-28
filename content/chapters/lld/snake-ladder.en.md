@@ -2,84 +2,151 @@
 title: "Snake and ladder"
 slug: snake-ladder
 section: lld
-description: "Square 14 sends the token to 7. Square 8 has no jump. A roll past 20 does not move the token. Square 3 is a ladder to 11."
-tags: ["snake", "ladder", "board"]
+description: "Board as a jump map, dice behind an interface for testable games, exact-roll win rule, and board validation that rejects cycles."
+tags: ["snake", "ladder", "board", "dice"]
 code: java
 template: concept
 ---
 
 ## Why it matters
 
-A Snake and Ladder board is just a map, not a long chain of `if` statements. Every square either jumps to another square or stays put, and on each turn the token adds the roll, refuses to move past the final square, and checks the board for a jump. Interviewers often ask why snakes and ladders are not modeled as separate classes. In real designs, the direction of a link comes from the destination number stored in the map, not from a separate class hierarchy.
+Snake and Ladder looks like a children's game, but it is a clean test of modelling: a board, players, a dice, and rules that must hold on every turn. The traps are quiet ones. A snake whose tail is above its head, two jumps that chase each other in a circle, a token that rolls past 100 and wins by accident — each is a design decision the interviewer will probe. Get the board representation right and the game loop becomes a few lines.
+
+Where you'll see this in a real job: board games, workflow engines, and state machines all share this shape — a position, a move, and rules that rewrite the position.
 
 ## Definition
 
-A board is a map from a starting square to a destination square—called a jump. When a square has an entry in the map, the token moves there; otherwise it stays on that square, and if a roll would push it past the last square, the token does not move at all.
-
-As a quick example, `14` jumps to `7`, `8` has no entry so it stays `8`, and rolling `5` from `18` gives `23` (past `20`), so the token remains on `18`.
+Think of the board as a map of shortcuts and slides drawn over numbered squares. Land on the foot of a ladder and you climb; land on a snake's head and you slide. In code both are the same thing: a **jump** from one square to another, stored in a map from start square to end square. A square with no entry in the map is plain ground. The direction of the jump — up for a ladder, down for a snake — lives in the numbers, not in separate classes.
 
 ## How it works
 
-### One map, two directions
+### Requirements first
 
-`SnakeBoard` stores head-to-tail jumps in a `HashMap`: `snake(14, 7)` calls `put`, and `land(square)` calls `jump.get(square)`. When `get` returns `null`, `land` returns the square itself; otherwise it returns the destination, so `land(14)` is `7` and `land(8)` is `8` (a plain square, not an error).
+- Board of 100 squares, numbered 1 to 100. Players start off-board at 0.
+- Two or more players take turns rolling one dice, 1 to 6.
+- Landing on a jump start moves the token to the jump end. Chained jumps resolve until the token rests on a plain square.
+- Exact roll wins: from 97, a roll of 5 does not move the token; a roll of 3 reaches 100 and wins. State this rule, because some house rules bounce back instead.
+- The board is validated before play: snakes go down, ladders go up, no jump starts or ends outside the board, and jumps cannot form a cycle.
 
-Both snakes and ladders use the exact same `put`: `14 -> 7` goes down while `3 -> 11` goes up, with the direction encoded purely in the numbers rather than in separate classes. Creating separate `Snake` and `Ladder` classes would force the token to inspect which type it hit, whereas the map simply hands back the next square. Calling `put` twice on the same starting square overwrites the previous entry, so this board keeps at most one jump per square.
+Out of scope: graphics, online multiplayer, and extra-turn-on-six. That last one is a one-line rule change once turns are modelled, and naming it shows you thought about it.
 
-Because `HashMap` does not guarantee iteration order, the program never dumps the whole map; instead it queries individual squares with `get`, keeping the output (`14 -> 7` and `8 -> 8`) deterministic across runs.
+### Classes from the requirements
 
-### The end check comes before the jump
+```text
+Game    1 ---- 1 Board,  1 ---- * Player,  1 ---- 1 Dice
+Board   size, jumps (start -> end), resolve(square) -> resting square
+Player  name, position
+Dice    interface: roll() -> 1..6
+        RandomDice for play, FixedDice for tests
+Game    playTurn(player): roll, move, resolve jump, check win
+```
 
-`JumpPath.step` first computes `raw = token + roll`. If `raw > 20`, it returns `token` immediately without ever querying the jump map, because `20` is the final square and `23` is off the board—calling `get(23)` first would risk looking up a square the token never actually reached.
+`Dice` as an interface is the extensibility point that matters most. A random dice makes the game real but untestable; a fixed dice returning a scripted sequence makes every rule testable with exact expected positions. The game code does not change between the two. `Board.resolve` owns jump logic, including chains, so `Game` never reaches into the map. `Player` is just name and position; giving Player the move logic would scatter board rules across players.
 
-The `raw > 20` check is strict: `raw == 20` is allowed to land (and would trigger a jump if `20` had one), whereas `18 + 5` equals `23`, so `step(18, 5)` returns `18` and discards the roll without moving forward or backward.
+### Design flow: one turn
 
-Tracing the other two calls: `10 + 4` is `14`, which is within `20` and jumps via `get(14)` to `7` (`token 7`); `1 + 2` is `3`, which jumps via `get(3)` to `11` (`token 11`). Both the snake (`link(14, 7)`) and the ladder (`link(3, 11)`) use the exact same `link` method.
+Roll the dice. Add to position. If the sum passes 100, the token stays and the turn ends. Otherwise resolve jumps: while the square is a jump start, move to its end. If the resting square is 100, that player wins and the game stops accepting turns. Then the next player rolls. Every rule from the requirements appears exactly once in that flow, which is what makes it easy to test: script the dice, run turns, compare positions.
 
-### One hop, not a second
+### Validation: the board must be sane
 
-Both `land` and `step` call `get` at most once. When `14` maps to `7`, the token stops at `7` even if `7` itself had an entry in the map, because the code returns `next` rather than calling `get(next)` in a loop. Chaining multiple hops would require looping or recursing on `land`, which this board intentionally does not do.
+A jump map built from configuration can contain nonsense, and the game loop should not discover it mid-match. Validate at build time: a snake's end must be below its start, a ladder's end above its start, both ends inside 1..100, no jump may start at 100 (the winning square must rest), and no square may be the start of two jumps. The subtle one is cycles: ladder 10 → 20 with snake 20 → 10 sends `resolve` into an infinite loop. Detect it by following each jump chain with a visited set during validation, or cap resolve steps and fail loudly. Rejecting a bad board at startup with a clear message beats hanging during a game. The second program shows these checks returning accept or reject per jump.
 
-`SnakeSlide` demonstrates `land` on its own without dice rolls, while `TokenMove` adds the roll, checks the `20` boundary, and takes one hop. Both use a `HashMap`—the first names its method `snake`, and the second names it `link` because it handles both snakes and ladders via `put`.
+### Trade-offs
 
-| | Jump square | Plain square |
+| | Jump map | Snake and Ladder classes | Fixed dice in tests | Random dice everywhere |
+| --- | --- | --- | --- | --- |
+| What it is | One map, direction in numbers | Class per jump type | Scripted roll sequence | `Random` inside game loop |
+| Syntax | `map.get(square)` | `instanceof` checks | `Dice` interface, two impls | `new Random().nextInt(6) + 1` |
+| When to use | Always for this game | Only if types behave differently | Tests and demos | Real play |
+| Speed or memory | O(1) lookup per jump | More classes, same lookup | Exact expected output | Output changes every run |
+| Common pitfall | No validation, cycles hang | Token code branches per type | Forgetting it is test-only | Untestable rules, flaky tests |
+
+Pick the jump map and dice behind an interface. Add Snake/Ladder classes only if a future rule truly treats them differently, for example a ladder that can be used once.
+
+### Failure modes
+
+| Failure | What breaks | Mitigation |
 | --- | --- | --- |
-| What it is | The map stores the next number | `get` is `null` |
-| Syntax | `jump.put(14, 7)` | `return square` |
-| When to use | There is a snake or a ladder | The square is a direct land |
-| Speed or memory | One entry, one `get` | One `get`, no extra object |
-| Common pitfall | Assuming a second hop | Treating `8` as an error |
+| Jump cycle 10 → 20 → 10 | `resolve` loops forever | Validate chains with a visited set at build time |
+| Snake end above start | Slide becomes a climb, rules lie | Validate direction per jump type |
+| Roll past 100 wins | Wrong winner | Exact-roll rule: overshoot means no move |
+| Jump starting at 100 | Winner slides away after winning | Reject jumps starting at the final square |
+| Two jumps from one square | Ambiguous resting square | Map keeps one entry; validation rejects duplicates loudly instead of silent overwrite |
+| Random dice in tests | Expected positions change per run | Fixed dice sequence behind the same interface |
 
-Pick the next number when the entry exists. Pick the square itself when it does not. Do not consult the map for a roll past `20`.
+### Extensibility, without over-engineering
+
+Bigger board: size is a constructor value, jumps come from configuration. More dice: roll returns a sum; the turn flow is unchanged. Extra turn on six: one condition in `playTurn`. Special squares like skip-a-turn: a second map from square to effect, resolved in the same loop. What not to build yet: a plugin system for square effects, or separate class hierarchies for snakes and ladders. One map and one interface carry this game.
 
 ## Example
 
-Where will `14` and `8` land? Guess both lines before the output.
+Board jumps: ladder 4 → 14, ladder 9 → 31, ladder 20 → 38, snake 17 → 7. Asha and Bala alternate with fixed rolls 4, 2, 6, 6, 6, 1. Guess each resting square before the output.
 
-```java SnakeSlide.java run
-class SnakeBoard {
-    private final java.util.Map<Integer, Integer> jump = new java.util.HashMap<>();
+```java SnakeLadderGame.java run
+import java.util.HashMap;
+import java.util.Map;
 
-    void snake(int head, int tail) {
-        jump.put(head, tail);
+interface Dice {
+    int roll();
+}
+
+class FixedDice implements Dice {
+    private final int[] rolls;
+    private int index;
+
+    FixedDice(int... rolls) {
+        this.rolls = rolls;
     }
 
-    int land(int square) {
-        Integer next = jump.get(square);
-        if (next == null) {
-            return square;
-        }
-        return next;
+    public int roll() {
+        return rolls[index++];
     }
 }
 
-public class SnakeSlide {
+class Board {
+    final int size = 100;
+    final Map<Integer, Integer> jumps = new HashMap<>();
+
+    void addJump(int from, int to) {
+        jumps.put(from, to);
+    }
+
+    int resolve(int square) {
+        while (jumps.containsKey(square)) {
+            square = jumps.get(square);
+        }
+        return square;
+    }
+}
+
+class Player {
+    final String name;
+    int position;
+
+    Player(String name) {
+        this.name = name;
+    }
+}
+
+public class SnakeLadderGame {
     public static void main(String[] args) {
-        // Snake head 14 sends the token back to 7. Square 8 has no snake.
-        SnakeBoard board = new SnakeBoard();
-        board.snake(14, 7);
-        System.out.println("14 -> " + board.land(14));
-        System.out.println("8 -> " + board.land(8));
+        Board board = new Board();
+        board.addJump(4, 14);   // ladder
+        board.addJump(9, 31);   // ladder
+        board.addJump(20, 38);  // ladder
+        board.addJump(17, 7);   // snake
+        Player[] players = {new Player("Asha"), new Player("Bala")};
+        Dice dice = new FixedDice(4, 2, 6, 6, 6, 1);
+        for (int turn = 0; turn < 6; turn++) {
+            Player player = players[turn % players.length];
+            int roll = dice.roll();
+            int target = player.position + roll;
+            if (target <= board.size) {
+                player.position = board.resolve(target);
+            }
+            System.out.println(player.name + " rolled " + roll
+                    + " -> " + player.position);
+        }
     }
 }
 ```
@@ -87,44 +154,88 @@ public class SnakeSlide {
 **Expected output**
 
 ```output
-14 -> 7
-8 -> 8
+Asha rolled 4 -> 14
+Bala rolled 2 -> 2
+Asha rolled 6 -> 38
+Bala rolled 6 -> 8
+Asha rolled 6 -> 44
+Bala rolled 1 -> 31
 ```
 
-`get(14)` is `7`, so the first line is `14 -> 7`. `get(8)` is `null`, so the method returns the square itself. `8 -> 8` is not an error. This file does not add a roll.
+Trace every line. Asha 0 + 4 = 4, ladder to 14. Bala 0 + 2 = 2, plain. Asha 14 + 6 = 20, ladder to 38. Bala 2 + 6 = 8, plain. Asha 38 + 6 = 44, plain. Bala 8 + 1 = 9, ladder foot, climbs to 31. Three ladders in six turns, and the fixed dice made every position predictable before running. That predictability is exactly why the dice sits behind an interface.
 
-Now three rolls. `4` from `10`, `2` from `1`, `5` from `18`. Guess the three lines before the output.
+Now validation and the exact-win rule. Jumps offered: snake 17 → 7, snake 10 → 25, ladder 3 → 22, ladder 30 → 12, jump from 100 → 5, and a cycle pair 10 → 20 then 20 → 10. Then a token at 97 rolls 5, then 3. Guess each accept or reject and both positions.
 
-```java TokenMove.java run
-class JumpPath {
-    private final java.util.Map<Integer, Integer> jump = new java.util.HashMap<>();
+```java BoardRules.java run
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
-    void link(int from, int to) {
-        jump.put(from, to);
+class BoardBuilder {
+    final int size = 100;
+    final Map<Integer, Integer> jumps = new HashMap<>();
+
+    String addSnake(int head, int tail) {
+        if (tail >= head) {
+            return "reject snake " + head + "->" + tail;
+        }
+        return addJump(head, tail, "snake");
     }
 
-    int step(int token, int roll) {
-        int raw = token + roll;
-        if (raw > 20) {
-            return token;
+    String addLadder(int foot, int top) {
+        if (top <= foot) {
+            return "reject ladder " + foot + "->" + top;
         }
-        Integer next = jump.get(raw);
-        if (next == null) {
-            return raw;
+        return addJump(foot, top, "ladder");
+    }
+
+    private String addJump(int from, int to, String kind) {
+        if (from < 1 || from >= size || to < 1 || to > size) {
+            return "reject " + kind + " " + from + "->" + to;
         }
-        return next;
+        if (jumps.containsKey(from)) {
+            return "reject duplicate start " + from;
+        }
+        // Cycle check: follow the chain from 'to' with the new jump added.
+        Map<Integer, Integer> trial = new HashMap<>(jumps);
+        trial.put(from, to);
+        Set<Integer> seen = new HashSet<>();
+        int square = from;
+        while (trial.containsKey(square)) {
+            if (!seen.add(square)) {
+                return "reject cycle at " + from;
+            }
+            square = trial.get(square);
+        }
+        jumps.put(from, to);
+        return "accept " + kind + " " + from + "->" + to;
+    }
+
+    int move(int position, int roll) {
+        int target = position + roll;
+        if (target > size) {
+            return position; // exact roll needed
+        }
+        while (jumps.containsKey(target)) {
+            target = jumps.get(target);
+        }
+        return target;
     }
 }
 
-public class TokenMove {
+public class BoardRules {
     public static void main(String[] args) {
-        // Roll 4 from 10 hits snake 14 and goes to 7. A roll past 20 stays put.
-        JumpPath path = new JumpPath();
-        path.link(14, 7);
-        path.link(3, 11);
-        System.out.println("token " + path.step(10, 4));
-        System.out.println("token " + path.step(1, 2));
-        System.out.println("token " + path.step(18, 5));
+        BoardBuilder board = new BoardBuilder();
+        System.out.println(board.addSnake(17, 7));
+        System.out.println(board.addSnake(10, 25));
+        System.out.println(board.addLadder(3, 22));
+        System.out.println(board.addLadder(30, 12));
+        System.out.println(board.addSnake(100, 5));
+        System.out.println(board.addLadder(10, 20));
+        System.out.println(board.addSnake(20, 10));
+        System.out.println("97 roll 5 -> " + board.move(97, 5));
+        System.out.println("97 roll 3 -> " + board.move(97, 3));
     }
 }
 ```
@@ -132,73 +243,80 @@ public class TokenMove {
 **Expected output**
 
 ```output
-token 7
-token 11
-token 18
+accept snake 17->7
+reject snake 10->25
+accept ladder 3->22
+reject ladder 30->12
+reject snake 100->5
+accept ladder 10->20
+reject cycle at 20
+97 roll 5 -> 97
+97 roll 3 -> 100
 ```
 
-`10 + 4` is `14`, and the jump is `7`. `1 + 2` is `3`, and the jump is `11`. `18 + 5` is `23`, which is greater than `20`. The method returns `18`. `get(23)` does not run. The ladder and the snake both came from `link`.
+Each rejection names its reason. Snake 10 → 25 goes up, so it is not a snake. Ladder 30 → 12 goes down, so it is not a ladder. A jump from 100 is rejected because the winning square must rest. Ladder 10 → 20 is fine alone, but adding snake 20 → 10 would close a cycle: resolve would bounce 10 → 20 → 10 forever, so the second jump is rejected and the board keeps the first. Finally the exact-win rule: 97 + 5 = 102 passes 100, so the token stays at 97; 97 + 3 = 100 wins.
 
-Try it yourself. What is `step(8, 2)` on this path? There is no link on `10`.
+Try it yourself. Board has ladder 28 → 84 and snake 87 → 24. Token at 22 rolls 6. Where does it rest?
 
 :::answer
-`10`. `8 + 2` is `10`. `10` is not greater than `20`. `get(10)` is `null`, so the method returns `raw`. This is a plain land, like `8 -> 8`. A jump happens when the token lands on `14` or `3`.
+84. The roll lands on 28, the ladder foot, so resolve moves the token to 84. Square 84 is plain — the snake head is 87, not 84 — so the token rests at 84. Only the landing square and jump ends matter; squares passed over do nothing.
 :::
 
 ## Common mistakes
 
-- Building two classes, one snake and one ladder, so the token has to ask the type.
-- Passing `20` and then applying a jump. `23` is not on the board.
-- Calling `get` before the end check. The token never reached that square.
-- Treating `8` as a missing error. A square with no entry stays where it is.
-- Assuming a second jump on `7`. This code does one `get`, not a chain.
+- Separate Snake and Ladder classes with branching in the token code, when one jump map carries both.
+- No board validation, so a cycle hangs the game instead of failing at startup.
+- Letting a roll past 100 win, or bouncing back without stating the house rule.
+- Random dice inside the game loop, making every rule untestable.
+- Resolving only one jump when chains exist, leaving the token on a jump start.
+- Silent overwrite when two jumps share a start square.
 
 ## Summary
 
-- **One map.** A head puts a tail. `14` returns `7`. `8` stays `8`.
-- **Direction.** `3` to `11` is up and `14` to `7` is down. Both are `link`s, not separate classes.
-- **End first.** When `raw > 20` the token does not move. `18 + 5` is `23`, and the return is `18`.
-- **One hop.** `10 + 4` lands on `14` and stops at `7`. There is no `get(7)`.
-- **Plain square.** `null` does not mean an error. It means stay here.
+- **Board is a jump map.** Direction lives in the numbers; plain squares have no entry.
+- **Dice behind an interface.** Random for play, fixed for exact tests.
+- **Exact roll wins.** Overshoot means no move; state the rule out loud.
+- **Validate at build time.** Direction, bounds, duplicates, and cycles rejected before play.
+- **Resolve chains.** Follow jumps until the token rests on a plain square.
 
-The next chapter is Vending machine, where the coin box returns to zero through vend or through cancel.
+The next chapter is the vending machine, where the board becomes a state machine and money must come back exactly.
 
 ## Practice
 
-1. What does `step(16, 4)` return when `20` has no link?
+1. Board: snake 54 → 34, ladder 40 → 59. Token at 48 rolls 6, then next turn rolls 6 again. Where does it rest after each roll?
 
 :::answer
-`20`. `16 + 4` is `20`. `20 > 20` is false, so the token does not stay put. `get(20)` is `null`, so the return is `20`. `>` does not treat equality as outside. `21` would leave the token on `16`, because `21 > 20` is true and the map is not consulted.
+First roll: 48 + 6 = 54, snake head, slide to 34. Second roll: 34 + 6 = 40, ladder foot, climb to 59. Resting squares are 34 then 59. The snake and ladder are the same map lookup; only the numbers differ.
 :::
 
-2. After `snake(14, 7)`, a second `snake(14, 3)` runs. What is `land(14)`?
+2. A board offers ladder 5 → 25 and snake 25 → 5 in that order. Which jump is accepted, which rejected, and why not the reverse?
 
 :::answer
-`3`. The second `put` replaces the first value on that same key. The map keeps one tail for one head. `7` is gone. The sample does not do that second put. One head, one next square. A second entry erases the first.
+The ladder is accepted first; the snake is then rejected as a cycle, because together they bounce 5 → 25 → 5 forever. Order matters only for which one is kept: whichever arrives second closes the cycle and is refused. The board never holds both.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why are the snake and the ladder not different classes?
+Why one jump map instead of Snake and Ladder classes?
 ---
-Both do one job: from this square to that square. `14` to `7` is down. `3` to `11` is up. `JumpPath.link` puts both. The token does not ask the type. It takes the next number from `get`, or it keeps the square. A separate class would force the token to know whether it hit a snake or a ladder. The map keeps that difference in the number.
+Both do the same thing: move the token from a start square to an end square. The direction is already in the numbers, so separate classes add branching without new behaviour. I would split them only if a rule treated them differently, such as a one-time ladder. Say it in one line: "One map, direction in the numbers."
 :::
 
 :::qa
-Why does 18 plus 5 leave the token on 18?
+How do you test a dice game?
 ---
-`raw` is `23`. The check `raw > 20` is true, so the method returns the old `token`. `jump.get(23)` does not run. The token never reached that square, so a jump there would be a lie. The roll is lost. The token does not move backward. An exact `20` would fail the check and land, because the operator is `>`.
+Put the dice behind an interface. Production uses a random dice; tests use a fixed sequence, so positions after each turn are exact and repeatable. Every rule — ladder, snake, overshoot, win — gets a scripted test. Randomness inside the game loop would make those tests flaky.
 :::
 
 :::qa
-Why is square 8 not an error?
+What board validation do you run, and when?
 ---
-`land` calls `get`. There is no entry on `8`, so `next` is `null` and the method returns the square itself. The print is `8 -> 8`. A missing key means a normal land, not a crash. A jump exists when there was a `put`, such as `14` to `7`. A plain square is part of the board.
+At build time, before play: snakes go down, ladders go up, ends inside the board, no jump from the final square, no duplicate starts, and no cycles, checked by following each chain with a visited set. A bad board fails at startup with a reason instead of hanging mid-game.
 :::
 
 :::qa
-Why is there no further jump from 7 after 14 goes to 7?
+Roll past 100 — what happens in your design?
 ---
-`get(14)` happens once and returns `7`. The method does not call `get` again on `7`. If `7` also had an entry, this file would not follow it. The rule is one hop. A chain would mean calling `land` again on the return. That call is not here. `token 7` is the last square of this roll.
+The token does not move; an exact roll is required to win. Some house rules bounce back the extra steps, which is also fine if stated. The design point is that the rule is chosen, written in requirements, and tested — not discovered by accident in code.
 :::

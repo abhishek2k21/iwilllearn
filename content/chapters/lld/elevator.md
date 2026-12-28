@@ -1,81 +1,162 @@
 ---
-title: "Ek lift"
+title: "Elevator system"
 slug: elevator
 section: lld
-description: "Press 3 floor ko 0 se 3 le jaata hai. Press 9 reject hai aur floor nahi hilta. Direction up, down, ya stay hai."
-tags: ["elevator", "shaft", "direction"]
+description: "Request set pe SCAN direction algorithm, cabin state machine, aur hall call ko do lift mein se sasti wali ko dena."
+tags: ["elevator", "scan", "queue", "dispatch"]
 code: java
 template: concept
 ---
 
 ## Why it matters
 
-Elevator interview aksar bahut jaldi multi-lift scheduler par chala jaata hai, jabki pehle ek single shaft ke paas apna floor, legal range, aur direction hona zaroori hai. Agar `5` floor wali building mein `press` floor ko `9` set kar de, to baad ka saara schedule galat state par chalega. Interviewer aksar poochta hai ki reject hone ke baad lift kis floor par hai. Asli systems mein range check hamesha assignment se pehle hota hai, aur direction ko alag field mein store karne ke bajaye har call par compute kiya jaata hai.
+Jo lift request ko aane ke order mein serve karti hai woh zigzag karegi: floor 2 se 9, wapas 1, upar 8, jabki passenger apna floor guzarta dekhte rahenge. Asli lift ek direction mein sweep karti hai, raaste mein rukti hai, aur tabhi mudti hai jab aage kuch bacha na ho. Interviewer yahan do cheezein check karta hai: ek cabin ke liye direction algorithm, aur jab kai cabin ek hall call ka jawab de sakti hain to dispatch rule. Sweep sahi kar lo, baaki bookkeeping hai.
+
+Asli job mein: disk scheduling, delivery route, aur printer queue, sab isi wajah se kaam ko ek direction mein sweep karte hain.
 
 ## Definition
 
-Ek lift shaft sirf apni valid range ke andar ke floors par hi move karta hai—English mein is limit ko shaft range kehte hain. Is program mein range `0` se `5` inclusive hai; iske bahar ka koi bhi target `reject` return karta hai aur `floor` ko bilkul nahi chhuta.
-
-Chhota example: `press(3)` `from 0 to 3` deta hai, `press(9)` `reject 9` deta hai aur floor `3` par hi rehta hai, aur jab floor pehle se `1` ho tab `call(1)` `stay 1 1` deta hai, error nahi.
+Cabin ko floors ki seedhi sadak pe chalne wali bus samjho. Bus apni current direction mein chalti rehti hai aur jahan koi us taraf intezaar kar raha ho wahan rukti hai. Jab aage koi stop bacha nahi hota, tabhi woh mudti hai. Yahi **SCAN algorithm** hai: current direction ki har request serve karo, phir reverse karo. Request bas ek set mein pada floor number hai; cabin ki state uska current floor aur direction hai.
 
 ## How it works
 
-### Default floor 0 hai, aur check pehle hai
+### Pehle requirements
 
-`ShaftLift.floor` ek `int` instance field hai jise constructor set nahi karta. Java mein instance `int` automatically `0` se shuru hota hai (local variable ki tarah explicitly assign karna zaroori nahi hota), isliye pehli call bina `floor = 0` likhe `0` se shuru hoti hai.
+- Building mein floors `0` se `9` hain. Is range se bahar ki request mana hoti hai aur kuch nahi badalti.
+- Request do tarah ki: hall call (floor pe khada insaan upar ya neeche jaana chahta hai) aur cabin call (andar khada insaan floor dabata hai). Dono aakhir mein "floor X pe ruko" bante hain; hall call ke saath chahi hui direction bhi aati hai.
+- Ek cabin request ko sweep se serve karti hai, aane ke order se nahi.
+- Kai cabin hon to hall call us cabin ko jaati hai jo use sabse saste mein pahunch sake, direction gin ke, sirf distance nahi.
+- Cabin darwaze khule hone pe kabhi nahi hilti, aur maange floor ko paar karne se pehle wahan rukti hai.
 
-`press` ke andar sabse pehle `target < 0 || target > 5` check hota hai: agar true ho to yeh turant `"reject " + target` return kar deta hai aur `floor = target` nahi chalta; agar false ho to `from` purana floor save karta hai, `floor = target` update hota hai, aur `"from " + from + " to " + floor` return hota hai. Check pehle rakhne se illegal target kabhi `floor` ko kharab nahi kar sakta—agar aap pehle assign aur baad mein check karo, to `press(9)` floor ko `9` kar dega jabki line `reject` bolegi.
+Scope se bahar: weight limit, emergency mode, aur destination-dispatch panel. Naam lo, side mein rakho.
 
-`main` mein `press(3)` range ke andar hai, isliye `from 0 to 3` print hota hai aur floor `3` ban jaata hai. Uske baad `press(9)` reject branch mein jaakar `reject 9` print karta hai aur `floor` `3` par hi rehta hai. Kyunki check `< 0` aur `> 5` hai, `0` aur `5` dono valid hain, jabki `-1`, `6`, aur `9` reject hote hain.
+### Classes aur cabin state machine
 
-### Direction do numbers se nikalta hai
+```text
+Building  1 ---- * Elevator
+Elevator  floor, direction (UP / DOWN / IDLE), requests (set of floors)
+Request   floor, desired direction (for hall calls)
+Elevator  addRequest(floor), nextStop(), move()
+Dispatcher assign(hallCall) -> elevator
+```
 
-`CallLift.call` bhi pehle wahi range check karta hai, phir direction ko field banane ke bajaye ek local string mein nikalta hai: `target > floor` par `"up"`, `target < floor` par `"down"`, aur barabar hone par `"stay"`. Phir `from` save karke `floor = target` set hota hai aur `dir + " " + from + " " + floor` return hota hai.
-
-`main` ko trace karein: `0` se `call(4)` par `4 > 0` hone se `up 0 4` milta hai; phir `call(1)` par `1 < 4` hone se `down 4 1` milta hai; aur aakhir mein `call(1)` par dono barabar hone se `stay 1 1` milta hai. Jis floor par lift pehle se khadi hai wahi dabana koi error nahi hai—`stay` batata hai ki valid range ke andar zero movement hui, jabki `reject` ka matlab hai target `0..5` ke bahar tha.
-
-Direction ko field na banane se woh doosra conflicting fact nahi banta. Agar direction field hota aur reject path use update karna bhool jaata, to lift hile bina bhi `"up"` memory mein atka reh sakta tha. Har call par local string compute karne se sirf `floor` hi single source of truth rehta hai.
-
-### Ek shaft pehle, scheduler baad mein
-
-Do lifts, request queue, aur nearest-car logic tabhi kaam ke hain jab ek single shaft galat floor par na ja sake. Is chapter mein sirf ek object hai jiska state `floor` hai, valid range `0` se `5` hai, aur direction sirf output ke liye calculate hota hai.
-
-`PressFloor` direction ke bajaye `from` aur `to` dikhata hai, jabki `LiftCall` `up`, `down`, aur `stay` jodta hai. Dono mein range check bilkul same hai aur floor `0` se shuru hota hai—dono ko alag classes mein isliye rakha gaya hai taaki pehli file sirf reject dikhaye aur doosri direction.
-
-| | Range ke andar | Range ke bahar |
+| Current state | Event | Next state |
 | --- | --- | --- |
-| Kya hai | Floor naya target banta hai | Floor purana rehta hai |
-| Syntax | `floor = target`, phir from aur to | `"reject "` + target |
-| Kab use karo | `0` se `5`, `3` aur `4` samet | `9`, ya `0` se neeche |
-| Speed ya memory | Ek compare, ek assign | Ek compare, assign nahi |
-| Common pitfall | `stay` ko error maan lena | Pehle assign, phir check, floor `9` ho |
+| IDLE | Upar ki request | MOVING_UP |
+| IDLE | Neeche ki request | MOVING_DOWN |
+| MOVING_UP | Maange floor pe pahunche | DOORS_OPEN |
+| MOVING_DOWN | Maange floor pe pahunche | DOORS_OPEN |
+| DOORS_OPEN | Darwaze band, upar request bachi | MOVING_UP |
+| DOORS_OPEN | Darwaze band, sirf neeche request | MOVING_DOWN |
+| DOORS_OPEN | Darwaze band, koi request nahi | IDLE |
+| MOVING_UP | Upar koi request nahi, kuch neeche | MOVING_DOWN (sabse upar wali request pe reverse) |
 
-Check pass ho to assign karo. Check fail ho to `reject` do aur floor chhodo. Direction ko field mat banao.
+Do baatein matter karti hain. Pehli, direction state aur request se niklti hai, alag string mein store nahi hoti jo movement se alag baat bol sake. Doosri, request ka collection set hai, list nahi: paanch log floor 4 dabayein to ek stop hai, paanch nahi. Sorted set "upar ki sabse paas request" ko scan ki jagah seedha lookup bhi bana deta hai.
+
+### Design flow: SCAN sweep
+
+Request ko sorted set mein rakho. Agla stop chunne ke liye: upar ja rahe ho to current floor ke upar ki sabse chhoti maangi floor lo; koi na ho to direction reverse karo aur neeche ki sabse badi lo. Neeche jaane pe iska ulta karo. Cabin jahan ruke, woh floor set se hata do. Yahi poora algorithm hai, aur yeh pakka karta hai ki har request zyada se zyada ek poori sweep upar aur ek neeche mein serve ho jaaye, isliye koi hamesha intezaar nahi karta jabki cabin nayi request pehle serve karti rahe. Is fairness ko starvation-freedom kehte hain. Aane ka order bhi starvation-free hai, lekin woh zigzag karta hai; naive nearest-first woh scheme hai jo door wale floor ko bhukha rakh sakti hai, kyunki nayi paas wali call ki lagataar dhaar usse aage kudti reh sakti hai.
+
+Iska kareebi rishtedaar LOOK hai: sabse upar wali request pe reverse karo, top floor tak jaane ki jagah. Textbook SCAN aakhir tak jaata hai; LOOK pehle mud jaata hai. Pehla program LOOK-style reversal implement karta hai, jo zyadatar building asal mein karti hain, aur kaun sa implement kiya yeh bolna number dilata hai.
+
+### Dispatch: kaun si cabin jawab de?
+
+Sirf distance ek trap hai. Ek floor neeche wali cabin jo neeche ja rahi hai aur stop se bhari hai, woh chaar floor door wali cabin se bahut der se pahunchegi jo aapki taraf aa rahi hai. Simple cost model: cost distance hai, aur penalty jab cabin call wale floor se door ja rahi ho, kyunki use apni sweep khatm karke wapas aana hoga. Doosra program 6 floor ki penalty use karta hai. Asli system ise planned stop samet estimated arrival time se tune karte hain; shape — distance plus direction penalty — wahi hai jo interviewer sunna chahta hai. Har hall call exactly ek cabin ko do, taaki do cabin ek insaan ki taraf na daudein jabki doosra floor intezaar kare.
+
+### Trade-offs
+
+| | SCAN / LOOK sweep | Aane ka order (FIFO) | Sabse paas request pehle | Sirf distance dispatch |
+| --- | --- | --- | --- | --- |
+| Kya hai | Ek direction sweep, phir reverse | Dabane ke order mein serve | Hamesha sabse paas request pe jao | Sabse paas cabin call leti hai |
+| Syntax | Sorted set + direction | Queue | Min distance scan | Min `abs(floor - call)` |
+| Kab use karein | Normal building traffic | Ek user, testing | Bahut halka traffic | Sirf idle cabin |
+| Speed ya memory | Direction badlaav kam | Zigzag zyada | Door wale floor bhukhe reh sakte hain | Direction ignore karta hai |
+| Aam galti | Aage khaali ho to reverse bhoolna | Intezaar wale floor ko paar karna | Door wali request hamesha rukti hai | Door jaati cabin galat jeet-ti hai |
+
+Ek cabin ke liye LOOK aur dispatch ke liye distance-plus-penalty chuno. Dono simple hain, samjhane layak hain, aur bhukha rakhna mushkil hai.
+
+### Failure modes
+
+| Failure | Kya toot-ta hai | Bachav |
+| --- | --- | --- |
+| 0–9 building mein floor 12 ki request | Cabin us floor ki taraf jaati hai jo hai hi nahi | Entry pe range validate karo; mana karo aur kuch mat badlo |
+| List mein duplicate request | Cabin floor 4 pe paanch baar rukti hai | Request set mein rakho; ek floor, ek stop |
+| Direction movement se alag store | Cabin UP bolti hai jabki neeche serve kar rahi hai | Direction state aur pending request se nikalo |
+| Ek hall call do cabin ko | Ek floor intezaar karta hai jabki do cabin daudti hain | Dispatcher har call exactly ek cabin ko deta hai |
+| Darwaze khule hone pe cabin hilti hai | Safety failure | State machine mein DOORS_OPEN se MOVING ka raasta sirf darwaze-band hoke hai |
+| Lagataar load mein nearest-first | Door wala floor bhukha rehta hai | Sweep algorithm intezaar ko ek upar plus ek neeche pass mein baandhta hai |
+
+### Extensibility, bina over-engineering ke
+
+Floor chhodne wali express lift: har cabin ke allowed floor ka set, request ke time check ho. Hospital floor ke liye priority call: request pe ek flag jise sweep pehle check kare. Zyada cabin: dispatcher pehle se cabin pe loop karta hai; aur kuch nahi badalta. Abhi kya nahi banana: machine-learned traffic prediction. Tune ki hui penalty constant us model se behtar hai jise interview mein koi samjha na sake.
 
 ## Example
 
-Shaft `0` se shuru hota hai. `press(3)` aur `press(9)` kya bolenge? Dono lines output se pehle guess karo.
+Ek cabin floor 2 pe hai, upar ja rahi hai. Request floor 5, 1, 4, aur 9 pe intezaar kar rahi hain. Output se pehle stop ka order guess karo. Aane ka order 5, 1, 4, 9 hoga — sweep usse alag honi chahiye.
 
-```java PressFloor.java run
-class ShaftLift {
+```java ElevatorScan.java run
+import java.util.TreeSet;
+
+class Elevator {
     int floor;
+    int direction; // 1 up, -1 down
+    final TreeSet<Integer> requests = new TreeSet<>();
 
-    String press(int target) {
-        if (target < 0 || target > 5) {
-            return "reject " + target;
+    Elevator(int floor, int direction) {
+        this.floor = floor;
+        this.direction = direction;
+    }
+
+    void addRequest(int target) {
+        if (target < 0 || target > 9) {
+            System.out.println("reject " + target);
+            return;
         }
-        int from = floor;
-        floor = target;
-        return "from " + from + " to " + floor;
+        requests.add(target);
+    }
+
+    // LOOK: serve in current direction; reverse only when
+    // nothing is left ahead.
+    Integer nextStop() {
+        if (requests.isEmpty()) {
+            return null;
+        }
+        if (direction == 1) {
+            Integer up = requests.higher(floor);
+            if (up != null) {
+                return up;
+            }
+            direction = -1;
+            return requests.lower(floor);
+        }
+        Integer down = requests.lower(floor);
+        if (down != null) {
+            return down;
+        }
+        direction = 1;
+        return requests.higher(floor);
+    }
+
+    void run() {
+        Integer stop;
+        while ((stop = nextStop()) != null) {
+            floor = stop;
+            requests.remove(stop);
+            System.out.println("stop at " + floor);
+        }
+        System.out.println("idle at " + floor);
     }
 }
 
-public class PressFloor {
+public class ElevatorScan {
     public static void main(String[] args) {
-        // Press floor 3 from the ground. Floor 9 is outside this shaft.
-        ShaftLift lift = new ShaftLift();
-        System.out.println(lift.press(3));
-        System.out.println(lift.press(9));
+        Elevator lift = new Elevator(2, 1);
+        lift.addRequest(5);
+        lift.addRequest(1);
+        lift.addRequest(4);
+        lift.addRequest(9);
+        lift.addRequest(12);
+        lift.run();
     }
 }
 ```
@@ -83,36 +164,53 @@ public class PressFloor {
 **Expected output**
 
 ```output
-from 0 to 3
-reject 9
+reject 12
+stop at 4
+stop at 5
+stop at 9
+stop at 1
+idle at 1
 ```
 
-`3` range mein hai. `from` `0` hai, phir floor `3` hota hai. `9` `> 5` hai. Method return kar deta hai. `floor = target` chalta hi nahi. Floor `3` rehta hai, chahe doosri line sirf `reject 9` bole.
+Padho: floor 12 kuch hilne se pehle mana hota hai, aur cabin 2 pe rehti hai. 2 se upar jaate hue upar ki sabse paas request 4 hai, phir 5, phir 9. 9 pe upar kuch bacha nahi, isliye direction reverse hoti hai aur cabin neeche 1 pe aati hai. Kul safar 2→4→5→9→1 hai, matlab 2 + 1 + 4 + 8 = 15 floor. Aane ka order 5, 1, 4, 9 is chhote case mein 3 + 4 + 3 + 5 = 15 floor hi chalega, lekin ek ki jagah teen direction badlaav ke saath — aur har badlaav matlab darwaze, intezaar, aur pareshan passenger. Sweep ki jeet traffic ke saath badhti hai.
 
-Ab direction. `4`, phir `1`, phir wahi `1`. Teen lines output se pehle guess karo.
+Ab dispatch. Lift A floor 1 pe upar ja rahi hai. Lift B floor 9 pe neeche ja rahi hai. Cost distance hai, aur 6 extra agar lift call se door ja rahi ho. Call floor 4, 8, aur 0 se aati hain. Output se pehle har baar jeetne wali guess karo.
 
-```java LiftCall.java run
-class CallLift {
-    int floor;
+```java ElevatorDispatch.java run
+class Lift {
+    final String name;
+    final int floor;
+    final int direction; // 1 up, -1 down, 0 idle
 
-    String call(int target) {
-        if (target < 0 || target > 5) {
-            return "reject " + target;
-        }
-        String dir = target > floor ? "up" : target < floor ? "down" : "stay";
-        int from = floor;
-        floor = target;
-        return dir + " " + from + " " + floor;
+    Lift(String name, int floor, int direction) {
+        this.name = name;
+        this.floor = floor;
+        this.direction = direction;
+    }
+
+    int cost(int callFloor) {
+        int distance = Math.abs(floor - callFloor);
+        boolean movingAway = direction != 0
+                && (callFloor - floor) * direction < 0;
+        return movingAway ? distance + 6 : distance;
     }
 }
 
-public class LiftCall {
+public class ElevatorDispatch {
+    static void assign(Lift a, Lift b, int callFloor) {
+        int costA = a.cost(callFloor);
+        int costB = b.cost(callFloor);
+        String winner = costA <= costB ? a.name : b.name;
+        System.out.println("call " + callFloor + ": A cost " + costA
+                + ", B cost " + costB + " -> " + winner);
+    }
+
     public static void main(String[] args) {
-        // Up to 4, then down to 1. The same floor is a stay.
-        CallLift lift = new CallLift();
-        System.out.println(lift.call(4));
-        System.out.println(lift.call(1));
-        System.out.println(lift.call(1));
+        Lift a = new Lift("A", 1, 1);  // floor 1, moving up
+        Lift b = new Lift("B", 9, -1); // floor 9, moving down
+        assign(a, b, 4);
+        assign(a, b, 8);
+        assign(a, b, 0);
     }
 }
 ```
@@ -120,73 +218,74 @@ public class LiftCall {
 **Expected output**
 
 ```output
-up 0 4
-down 4 1
-stay 1 1
+call 4: A cost 3, B cost 5 -> A
+call 8: A cost 7, B cost 1 -> B
+call 0: A cost 7, B cost 9 -> A
 ```
 
-`4 > 0` hai, isliye `up`, phir floor `4`. `1 < 4` hai, isliye `down`, phir floor `1`. Teesri call same number hai. Na up, na down. `stay 1 1` hai. Yeh reject nahi hai. `1` range mein hai.
+Har cost check karo. Call 4: A 3 door hai aur uski taraf ja rahi hai, cost 3. B 5 door hai aur neeche uski taraf ja rahi hai, cost 5. A jeet-ti hai. Call 8: A 7 door hai, B 1 door hai, B jeet-ti hai. Call 0 dilchasp hai: A sirf 1 floor door hai lekin upar ja rahi hai, floor 0 se door, isliye cost 1 + 6 = 7 hai. B 9 door hai aur uski taraf ja rahi hai, cost 9. A phir bhi jeet-ti hai, lekin mushkil se — sirf distance kehta A meelon se jeet-ti hai, jo galat hai kyunki A ko upar jaana khatm karke wapas aana hoga. Penalty 6 ki jagah 10 hoti to B yeh call jeet-ti. Penalty ek tuning knob hai, aur yeh bolna hi imaandaar jawab hai.
 
-Khud try karo. Floor `3` hai aur `press(5)` ho. Line kya hogi, aur `press(9)` uske baad floor kya chhodega?
+Khud try karo. Cabin floor 6 pe neeche ja rahi hai, request 2, 8, aur 3 pe hain. Stop ka order kya hai?
 
 :::answer
-`from 3 to 5`. `5` `> 5` nahi hai, isliye assign hota hai. Uske baad `press(9)` `reject 9` hai. Assignment nahi hoti. Floor `5` rehta hai, `9` nahi banta. `5` top hai aur legal hai. `6` reject hota.
+3, 2, phir reverse aur 8. 6 se neeche jaate hue neeche ki sabse paas request 3 hai, phir 2. 2 pe neeche kuch bacha nahi, isliye direction upar reverse hoti hai aur cabin 8 ko sabse aakhir mein serve karti hai, chahe 8 reverse se pehle maanga gaya tha. Yahi sweep apna vaada nibhaati hai: pehle ek direction khatm karo.
 :::
 
 ## Common mistakes
 
-- `floor = target` check se pehle likhna, taaki `9` reject ke bawajood floor ban jaaye.
-- Direction ko field rakhna aur reject path pe use update karna bhoolna.
-- `stay` ko error maan lena. Same floor range ke andar hai.
-- `5` ko bahar maan lena. Check `> 5` hai, `>= 5` nahi.
-- Do lifts ka scheduler likhna jab ek shaft abhi `9` ko rokta nahi.
+- Request ko aane ke order mein serve karna, taaki cabin intezaar wale floor ke paar zigzag kare.
+- Request list mein rakhna, taaki floor 4 ke paanch press paanch stop ban jaayein.
+- Sirf distance se dispatch karna, yeh ignore karke ki paas wali cabin door ja rahi ho sakti hai.
+- Ek hall call har cabin ko deke unhe daudne dena.
+- Range se bahar ka floor le lena aur us floor ki taraf hilna jo hai hi nahi.
+- Direction alag string mein rakhna jo asal movement se alag baat bol sake.
 
 ## Summary
 
-- **Range.** Floor `0` se `5` hai. Instance `int` `0` se shuru hota hai.
-- **Press 3.** `from 0 to 3` floor ko `3` karta hai. `press(9)` `reject 9` hai aur floor `3` rehta hai.
-- **Check pehle.** Illegal branch `floor = target` chalti hi nahi.
-- **Direction.** `up`, `down`, aur `stay` do numbers se nikalte hain. Woh field nahi hain.
-- **Stay.** `call(1)` jab floor `1` ho `stay 1 1` hai. Yeh reject nahi hai.
+- **Sweep karo, zigzag nahi.** SCAN/LOOK ek direction poori serve karta hai, phir reverse karta hai.
+- **Request ka set.** Ek floor, ek stop, aur upar ki sabse paas seedha lookup hai.
+- **State machine.** IDLE, MOVING_UP, MOVING_DOWN, DOORS_OPEN; darwaze khule hone pe hilna nahi.
+- **Dispatch cost.** Distance plus door jaane ki penalty; ek call, ek cabin.
+- **Pehle validate karo.** Range se bahar ki request mana hoti hai aur kuch nahi badalti.
 
-Agla chapter Splitwise hai, jahan bill ka share aur remainder dono print hote hain.
+Agla chapter Splitwise hai, jahan hilne wali cheez paisa hai aur sweep is graph mein badal jaati hai ki kaun kiska kitna dena hai.
 
 ## Practice
 
-1. Nayi `ShaftLift` pe `press(0)` kya return karega? Floor pehle se `0` hai.
+1. Cabin floor 0 pe upar ja rahi hai, request 3, 3, 7, aur 2 pe hain. Kitne stop, aur kis order mein?
 
 :::answer
-`from 0 to 0`. `0` `< 0` nahi hai aur `> 5` nahi hai, isliye reject nahi. `from` `0` hai aur assign `0` hi likhta hai. Yeh stay jaisa same floor hai, lekin `PressFloor` shabd `stay` nahi bolta. Woh from aur to bolta hai. `LiftCall` isi case pe `stay 0 0` kehta.
+Teen stop: 2, 3, 7. Duplicate 3 set mein ek entry hai, isliye floor 3 ek baar rukta hai. 0 se upar jaate hue sweep pehle 2 leti hai, phir 3, phir 7, bina reverse ke kyunki har request upar hai.
 :::
 
-2. `call(6)` floor `1` pe kya karega, aur direction kyun nahi niklega?
+2. Lift A floor 5 pe upar ja rahi hai, lift B floor 5 pe idle hai. Call floor 4 se aati hai. Door jaane pe distance plus 6 use karke, kaun jeet-ti hai aur kitne se?
 
 :::answer
-`reject 6`. `6 > 5` hai, isliye method return kar deta hai. `dir` wali line uske baad hai, woh chalti hi nahi. Floor `1` rehta hai. Up, down, ya stay tab bante hain jab target range mein ho. Bahar ka number direction ka sawal hai hi nahi.
+B jeet-ti hai, cost 1, A ke 7 ke saamne. Dono 1 floor door hain, lekin A upar ja rahi hai, floor 4 se door, isliye A 1 + 6 = 7 deti hai. B idle hai, plain distance 1 deti hai, aur call le leti hai. Wahi distance, alag direction, alag jeetne wali.
 :::
 
 ## Interview Q&A
 
 :::qa
-Reject ke baad floor 3 pe kyun rehta hai?
+SCAN ek saans mein samjhao, aur LOOK kaise alag hai?
 ---
-`press(3)` floor ko `3` kar deta hai, kyunki `3` range mein hai. `press(9)` `target > 5` paata hai aur `"reject 9"` return karta hai. `floor = target` us if ke andar nahi hai. Agar assign pehle hota, floor `9` ban jaata aur reject jhoot hota. Building `5` pe khatam hai. Illegal target field ko chhuta nahi.
+Current direction mein chalte raho, raaste ki har maangi floor pe ruko, aur tabhi reverse karo jab aage kuch bacha na ho. Textbook SCAN reverse se pehle building ke aakhir tak jaata hai; LOOK sabse upar wali request pe reverse karta hai. Main LOOK implement karta hoon aur bolta bhi hoon. Dono haal mein intezaar ek sweep upar plus ek neeche mein bandha hai, isliye koi floor bhukha nahi rehta.
 :::
 
 :::qa
-Direction field kyun nahi hai?
+Hall call aur cabin call — kya design dono ko alag rakhta hai?
 ---
-Shabd is call ke do numbers se banta hai. `target > floor` up hai, `target < floor` down hai, warna stay. Woh local string hai. Method ke baad sirf `floor` bachta hai. Agar direction field ho, reject path use update karna bhool sakti hai aur shabd `up` reh jaata hai jab floor hila nahi. Ek fact, floor, do sources se behtar hai.
+Dono floor pe stop bante hain. Hall call ke saath woh direction bhi aati hai jo insaan chahta hai, jo dispatch ke liye aur yeh tay karne ke liye matter karti hai ki guzarti cabin ruke ya nahi. Insaan andar aa jaaye to uski cabin call set mein plain floor hai. Chahi direction main request pe rakhta hoon, cabin pe nahi.
 :::
 
 :::qa
-stay aur reject mein kya farak hai?
+Kai lift mein call kaise baantoge?
 ---
-`stay 1 1` ka matlab target range mein hai aur floor ke barabar hai. Assign hota hai, number wahi rehta hai. Yeh error nahi hai. `reject 9` ka matlab target `0` se `5` ke bahar hai. Assign hota hi nahi. User ne wahi floor dabaya jahan cabin hai, to stay. User ne building ke bahar ka floor dabaya, to reject.
+Estimated cost se, raw distance se nahi: distance plus penalty agar lift door ja rahi hai, aur bade model mein beech ke planned stop. Har call exactly ek lift ko jaati hai. Ek line mein bolo: "Direction alag ho to sabse paas sabse sasta nahi hota."
 :::
 
 :::qa
-0 aur 5 legal kyun hain, 9 kyun nahi?
+Cabin chal rahi ho tab request aaye to?
 ---
-Check `target < 0 || target > 5` hai. `0` aur `5` dono comparisons false hain, isliye andar jaate hain. `5` top floor hai, bahar nahi. `9` `> 5` hai, isliye reject. `-1` bhi reject hota, kyunki woh `0` se chhota hai. Sample `9` dikhata hai. Barabar wala end shamil hai, kyunki operator `>` hai, `>=` nahi.
+Woh set mein jud jaati hai, aur agla stop chunna updated set padhta hai. Naya floor current direction mein aage hai to cabin is sweep mein rukti hai; peeche hai to woh reverse ka intezaar karta hai. Na restart, na special case — yahi fayda hai har baar set se agla stop chunne ka, pehle se route fix karne ki jagah.
 :::

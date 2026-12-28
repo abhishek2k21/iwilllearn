@@ -14,6 +14,8 @@ template: concept
 
 ## Definition
 
+Ek board socho jisme ek number likha hai. Aap clerk se kehte ho: number tabhi badlo jab board par abhi bhi wahi number ho jo maine abhi padha tha. Bas yahi poora idea hai.
+
 **Atomic update** ka matlab hai kisi variable ki nayi value ya to poori tarah update ho jaye, ya bilkul na ho—beech ka aadha-adhoora state kabhi dikhai na de. English mein is step ko **compare-and-set (CAS)** kehte hain. `AtomicInteger` ek `int` rakhta hai aur use isi step se badalta hai: `addAndGet(50)` tab tak retry karta hai jab tak woh dekhi hui value ko `value + 50` se replace na kar de. Chhota example: agar value pehle se `100` ho aur `compareAndSet(0, 50)` abhi bhi `0` expect kare, to call `false` return karti hai aur `100` waisa hi rehta hai.
 
 ## How it works
@@ -36,15 +38,23 @@ Do alag `AtomicInteger` objects mil kar ek atomic transaction nahi bante: pehle 
 
 `get()` latest value deta hai, aur `addAndGet()` us thread ke increment ke baad ki nayi value return karta hai. Sample har thread ke return ko ignore karke dono `join()` ke baad `get()` print karta hai taaki dono updates jud kar `100` dikhein. `compareAndSet(expect, update)` tab `true` dekar `update` store karta hai jab current value `expect` se match kare; match na hone par `false` deta hai aur slot waisa hi rehta hai.
 
-| | volatile | AtomicInteger |
-| --- | --- | --- |
-| Kya hai | Ek read ya ek write ko publish karna | Ek variable ka compare-and-set |
-| Syntax | `volatile int ready` | `score.addAndGet(50)` |
-| Kab use karo | Ek writer flag likhe, reader use padhe | Kai threads ek counter badlen |
-| Speed ya memory | Ek variable, koi loop nahi | Fail pe andar retry |
-| Common pitfall | `volatile` pe `++` ko atomic maan lena | Do atomics ko ek transaction maan lena |
+| | volatile | AtomicInteger | synchronized |
+| --- | --- | --- | --- |
+| Kya hai | Ek read ya ek write ko publish karna | Ek variable ka CAS | Ek block ko guard karta monitor |
+| Syntax | `volatile int ready` | `score.addAndGet(50)` | `synchronized (lock) { ... }` |
+| Kab use karo | Ek writer flag likhe, baaki padhein | Kai threads ek counter badlen | Kai fields ek saath badalne hon |
+| Speed ya memory | Ek variable, koi loop nahi | Swap haare to retry loop | Threads monitor ke liye rukti hain |
+| Common pitfall | `++` ko atomic maan lena | Do atomics ko ek transaction maan lena | Slow kaam ke time lock pakde rehna |
 
-Kaun sa chunoon? Sirf flag publish karna ho to `volatile`. Shared counter ka add chahiye to `AtomicInteger`. Dono kaam ek doosre ki jagah nahi lete.
+Kaun sa chunoon? Flag publish karna ho to `volatile`, ek shared counter ho to `AtomicInteger`, aur kai fields ek saath badalne hon to `synchronized`. Teeno ek doosre ka kaam nahi karte.
+
+### ABA problem: value wahi, history alag
+
+CAS sirf current value check karta hai. Agar value A se B ho aur phir A par wapas aa jaye, to A expect karne wala CAS succeed ho jata hai aur use pata hi nahi chalta ki beech mein kuch hua tha. Yahi **ABA problem** hai. Plain counter mein yeh aam taur par nuksan nahi karta, kyunki wahan sirf number matter karta hai. Asli dikkat reference mein aati hai: ek node hat sakta hai, badal sakta hai, aur wapas aa sakta hai, aur purana CAS us structure par likh deta hai jo ab woh raha hi nahi jo usne padha tha.
+
+`AtomicStampedReference` isko reference ke saath ek `int` stamp jod kar theek karta hai. Iska `compareAndSet(expectedRef, newRef, expectedStamp, newStamp)` tabhi succeed hota hai jab dono match karein, aur har successful change stamp ko aage badha deta hai, isliye stamp `0` wala A aur stamp `2` wala A ek nahi hote. `AtomicMarkableReference` iska chhota bhai hai: stamp ki jagah ek boolean mark, jo tab kaafi hai jab sirf "chhua gaya ya nahi" jaanna ho.
+
+Do failure modes phir bhi bachte hain. Bahut zyada contention mein kai threads ek hi CAS ko retry karti rehti hain, to CPU kaam ki jagah spin mein kharch hota hai; aise hot counter ke liye jahan sirf lagbhag total chahiye, `LongAdder` updates ko alag cells mein baant deta hai aur `sum()` unhe jod deta hai, lekin woh sum ek atomic snapshot nahi hota. Aur CAS fairness bhi nahi deta: ek badkismat thread kai rounds lagatar haar sakti hai, jo lock ki queue rok deti hai.
 
 ## Example
 
@@ -100,6 +110,33 @@ false
 
 `true` ka matlab expect match hua aur `100` store hua. `false` ka matlab slot ab `0` nahi hai. Failed call `50` nahi likhti. Teesri line `100` hai. Yeh file ek thread pe hai, isliye order fixed hai. Retry chahiye to nayi value padho aur call dubara karo. Sample failure chhupata nahi.
 
+Value `A` par wapas aa gayi hai, lekin stamp aage badh chuka hai. Teen lines guess karo.
+
+```java StampedCas.java run
+import java.util.concurrent.atomic.AtomicStampedReference;
+public class StampedCas {
+    public static void main(String[] args) {
+        // A -> B -> A, but the stamp moved 0 -> 1 -> 2
+        AtomicStampedReference<String> ref = new AtomicStampedReference<>("A", 0);
+        ref.compareAndSet("A", "B", 0, 1);
+        ref.compareAndSet("B", "A", 1, 2);
+        System.out.println(ref.compareAndSet("A", "C", 0, 3));
+        System.out.println(ref.getReference());
+        System.out.println(ref.getStamp());
+    }
+}
+```
+
+**Expected output**
+
+```output
+false
+A
+2
+```
+
+Aakhri `compareAndSet` stamp `0` ke saath `A` expect karta hai. Reference match karta hai, stamp nahi karta, isliye `false` print hota hai aur `C` store nahi hota. Plain `AtomicReference` yahan `true` keh deta. Stamp hi woh cheez hai jo is round trip ko yaad rakhta hai.
+
 Khud try karo. `CasScore` ki doosri call `compareAndSet(100, 50)` ho. `false` ki jagah kya aayega, aur aakhri `get` kya hoga?
 
 :::answer
@@ -114,6 +151,8 @@ Doosri line `true` hogi. Expect `100` ab slot se milta hai, isliye update `50` s
 - `addAndGet` ke baad `join` chhod dena aur caller se jaldi `get` print karna.
 - `addAndGet` ki return value ko total samajhna. Woh us call ke baad ki value hai, dono threads ka end nahi.
 
+- Aise reference par CAS par bharosa karna jo apni purani value par wapas aa sakta hai. Yeh ABA hai; history matter kare to stamp lagao.
+
 ## Summary
 
 - **Ek step.** `addAndGet` dekhi hui value ko nayi value se tab tak badalta hai jab tak swap na jeete.
@@ -126,16 +165,16 @@ Agla chapter ExecutorService hai. Wahan pool task leta hai, aur `Future` result 
 
 ## Practice
 
-1. `AtomicAdds` `100` kyun print karta hai jab dono threads `0` dekh sakti hain?
+1. Teen threads `0` se shuru hue `AtomicInteger` par `addAndGet(30)`, `addAndGet(40)`, aur `addAndGet(-10)` call karti hain. Teeno joins ke baad `get()` kya print karega, aur order kyun matter nahi karta?
 
 :::answer
-`addAndGet` compare-and-set hai. Sirf ek thread `0` ko `50` bana pati hai. Doosri ka swap fail hota hai, woh `50` padhti hai, aur `100` likhti hai. Dono `join` `get` se pehle hain. Total is baat pe nahi tikta ki kaun pehle swap jeeti.
+`60`, kyunki 30 + 40 - 10 = 60. Har call tab tak retry karti hai jab tak uska delta exactly ek baar na lag jaye, isliye na koi update khota hai na do baar gina jata hai. Joins pakka karte hain ki print se pehle teeno khatam ho gayi hain.
 :::
 
-2. `CasScore` ki doosri line `false` kyun hai, aur teesri `50` kyun nahi?
+2. Ek reference mein stamp `5` ke saath `"X"` hai. Doosri thread use stamp `6` ke saath `"Y"` karti hai, phir stamp `7` ke saath wapas `"X"` kar deti hai. Ab aapka `compareAndSet("X", "Z", 5, 8)` chalta hai. Yeh kya return karega, aur kya store hoga?
 
 :::answer
-Pehli call `0` ko `100` kar chuki hai. Doosri call phir `0` expect karti hai, isliye match nahi hota aur `false` aata hai. Failed call `50` store nahi karti. `get()` `100` deta hai.
+Yeh `false` return karega aur kuch store nahi karega. Reference phir `"X"` hai, lekin stamp `7` hai, expected `5` nahi. Stamp ke bina yeh ABA round trip aisa lagta jaise kuch badla hi nahi.
 :::
 
 ## Interview Q&A
@@ -163,3 +202,11 @@ Do AtomicInteger ek saath update karna atomic kyun nahi hai?
 ---
 Har object apni value ko alag step mein badalta hai. Pehli update dikh sakti hai jab doosri abhi purani ho. Dono numbers ek kahani hon to ek object banao aur uska reference ek swap se badlo. Is chapter ka sample ek hi counter hai.
 :::
+
+:::qa
+ABA problem kya hai, aur stamp use kaise theek karta hai?
+---
+Value A se B hokar wapas A ho jati hai, to A expect karne wala CAS bina jaane succeed ho jata hai ki beech mein kuch hua tha. `AtomicStampedReference` value ke saath ek stamp jodta hai jo har change par aage badhta hai, isliye purane stamp wala A ab match nahi karta. `StampedCas` mein value phir `A` hai lekin stamp `2` hai, isliye purana CAS `false` print karta hai.
+:::
+
+Interview mein aise bolo: "CAS tab tak retry karta hai jab tak padhi hui value wahi na mile. `volatile` sirf publish karta hai, `++` ko atomic nahi banata. Reference purani value par wapas aa sakta ho to main stamp lagata hoon, taaki ABA swap ko dhokha na de sake."

@@ -44,6 +44,12 @@ Every `RUN` executes as root until a `USER` instruction appears above it, so pla
 
 Unlike `nginx`—which must be configured to stay in the foreground so the container does not exit—`java -jar` already runs in the foreground. Send logs to stdout rather than a container file so `docker logs` can capture them without needing a volume. Finally, commit your Dockerfile to Git, never the built image tar from `docker save`, which cannot show meaningful diffs.
 
+### ARG, ENV, and build secrets
+
+`ARG` is a build-time value, such as `ARG VERSION=1` passed with `--build-arg VERSION=2`. It is not present when the container runs, but its value can still appear in image history, so a password passed as `ARG` is a leak, not a secret. `ENV` stays in the image and is visible in `docker inspect` and history. For a token needed only during the build, use a BuildKit secret mount, `RUN --mount=type=secret,id=maven_token ...`, which exposes the secret to that one `RUN` without writing it into a layer. Runtime secrets belong in `docker run -e` or your platform's secret store, never in `ARG` or `ENV`.
+
+PID 1 has a second job: reaping zombie child processes. Java as PID 1 handles `SIGTERM` through shutdown hooks, but if your app spawns child processes that outlive their parent, run with `docker run --init` (or add `tini` as the entrypoint) so a tiny init forwards signals and reaps zombies. A `HEALTHCHECK` line, such as `HEALTHCHECK CMD curl -f http://localhost:8080/health || exit 1`, lets Docker mark the container `healthy` or `unhealthy`; it only reports status, it does not restart anything by itself.
+
 | | Shell form | Exec form |
 | --- | --- | --- |
 | What it is | A command string, with a shell in the middle | A JSON array, and the app starts directly |
@@ -73,6 +79,8 @@ The dot is the context. `-t` sets the name.
 ```bash build-api.sh
 docker build -t demo-api:1 .
 ```
+
+The output below is a sample.
 
 ```output
 Successfully tagged demo-api:1

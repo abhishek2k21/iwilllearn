@@ -46,9 +46,21 @@ Pehle security group choose karo, kyunki roz ka port rule usi pe likha jaata hai
 
 AWS mein network create karne par VPC ID (`vpc-...`) milti hai, jiske baad aap subnets, route tables, aur sirf zaroori app ports kholne wale security groups banate ho. Production setups mein high availability ke liye kam se kam do alag Availability Zones mein public aur private subnets banaye jaate hain. Yeh sample sirf VPC CIDR par rukta hai taaki core network boundary clear rahe.
 
+### Route table decide karta hai ki public kya hai
+
+Subnet kisi checkbox se public nahi hota. Woh public isliye hota hai kyunki uski **route table** `0.0.0.0/0` ko **Internet Gateway (IGW)** ki taraf bhejti hai, aur private isliye kyunki aisi route hai hi nahi. Har route table mein VPC CIDR ke liye ek implicit `local` route bhi hoti hai, isliye ek VPC ke subnets network layer par hamesha ek doosre tak pahunch sakte hain; phir security group decide karta hai ki kaun se ports asal mein connect honge. Ek subnet exactly ek Availability Zone mein rehta hai, isliye jo design ek AZ failure jhelna chahta hai use kam se kam do AZs mein subnets chahiye.
+
+Private subnets ko aksar patches aur API calls ke liye outbound internet phir bhi chahiye hota hai. Public subnet mein laga **NAT gateway** unhe outbound-only access deta hai: connection andar se shuru ho sakta hai, lekin bahar se koi connection andar shuru nahi kar sakta. NAT hi classic cost trap hai. Rate assume karo $0.045 per hour aur $0.045 per GB processed (apne region ki current pricing check karna): ek NAT gateway chalta chhod do to data se pehle hi 0.045 × 730 ≈ $32.85 per month lagta hai, aur usse guzra 100 GB aur 100 × 0.045 = $4.50 jod deta hai. Ek NAT per AZ highly available pattern hai, isliye teen AZs ka matlab sirf hourly charges mein lagbhag $98.55 per month; ek shared NAT sasta hai lekin single point of failure ban jaata hai aur traffic ko AZs ke paar kheenchta hai, jispar khud per-GB charge lagta hai. S3 aur DynamoDB ke liye **gateway VPC endpoint** NAT ko poori tarah bypass kar deta hai aur uska hourly charge nahi hota, isliye woh aam taur par pehla fix hota hai.
+
+### Failure modes jinka naam lena chahiye
+
+Agar NAT gateway ka AZ down ho jaaye, to usse route karne wale private subnets outbound access kho dete hain, chahe unka apna AZ healthy ho — yahi AZ-local NAT ke paksh mein argument hai. Agar aap security group mein SSH ya database port ko `0.0.0.0/0` par khol do, to poori internet us port ko try kar sakti hai; source ko apne IP tak ya kisi doosre security group tak seemit rakho, jaise database sirf app tier ke group se 5432 accept kare. Aur agar do VPCs ka CIDR range same ho, to baad mein bina renumber kiye unhe peer nahi kar sakte, isliye pehle din se non-overlapping ranges chuno.
+
+**Asli job mein:** aap load balancer ko public subnets mein, app server aur database ko private subnets mein rakhoge, aur achanak aaye NAT bill ko line by line samjhaoge.
+
 ## Example
 
-Neeche ki request VPC ka CIDR aur naam tag dikhati hai. Subnet id nahi hai. Account id gayab hai.
+Neeche ki request `10.0.0.0/16` CIDR aur naam tag ke saath VPC banati hai. Yeh range standard private example block hai, kisi company ka network nahi.
 
 ```json create-vpc.json
 {
@@ -64,77 +76,82 @@ Neeche ki request VPC ka CIDR aur naam tag dikhati hai. Subnet id nahi hai. Acco
 }
 ```
 
-Pehle andaaza lagao ki output mein subnet id hogi ya nahi.
+Banane ke baad route table wapas padho. Jin IDs mein `demo` hai woh clearly-sample placeholders hain; asli IDs aapke account ke andar banti hain.
 
-```output
-shape accepted
-CidrBlock 10.0.0.0/16
-name demo-vpc
-no subnet id and no account id
+```sh
+aws ec2 create-vpc --cli-input-json file://create-vpc.json
+aws ec2 describe-route-tables \
+  --filters Name=vpc-id,Values=vpc-0demo1234567890a \
+  --query 'RouteTables[].Routes[].{Dest:DestinationCidrBlock,Target:GatewayId}'
 ```
 
-Output CIDR aur naam dikhata hai. Subnet id nahi hai. Account id nahi hai. `10.0.0.0/16` example range hai, kisi company ka network nahi. Yeh site ne VPC create nahi kiya.
+Pehle result ka andaaza lagao, phir sample output padho. Neeche ka output route list ke shape ka sample hai.
 
-Khud try karo. Public subnet aur private subnet mein route ka kya farak hai?
+```output
+[
+  {"Dest": "10.0.0.0/16", "Target": "local"},
+  {"Dest": "0.0.0.0/0", "Target": "igw-0demo1234567890a"}
+]
+```
+
+Do routes important hain. `10.0.0.0/16` se `local` ka matlab hai VPC ke andar ka traffic andar hi rehta hai. `0.0.0.0/0` se IGW wali route hi is table ko use karne wale subnet ko public banati hai. Doosri route hata do to wahi subnet private ban jaata hai — aur kuch nahi badalta.
+
+Khud try karo: ek private subnet ko OS patches download karne hain. Kaun si route jodoge, aur NAT gateway khud kahan rehta hai?
 
 :::answer
-Public subnet ki route table mein internet gateway ki taraf route hota hai. Private subnet mein woh route nahi hota. Database private mein rakho. Web ko public tab rakho jab bahar se traffic chahiye. Sample JSON subnet create nahi karta. SSH ko `0.0.0.0/0` mat do.
+`0.0.0.0/0` ko NAT gateway ki taraf point karo, IGW ki taraf nahi. NAT gateway public subnet mein rehta hai, kyunki use internet tak pahunchne ke liye IGW route chahiye. Bahar se inbound connection phir bhi shuru nahi ho sakta, aur private ka maksad yahi hai.
 :::
 
 ## Common mistakes
 
-- `10.0.0.0/16` ko kisi company ka asal network samajhna. Yeh example range hai.
-- Do projects mein same CIDR copy kar dena, phir overlap se jodna mushkil ho jaata hai.
-- SSH ko `0.0.0.0/0` de dena. Poori internet us port ko try kar sakti hai.
-- `subnet-` ya `sg-` id invent kar dena. Woh account ke andar banti hain.
-- Tag ka `ResourceType` instance rakh dena. VPC pe tag nahi lagta.
+- SSH (22) ya database port ko `0.0.0.0/0` par khol dena. Source ko apne IP tak ya app tier ke security group tak seemit rakho.
+- Subnet ko private kehna jabki uski route table ab bhi `0.0.0.0/0` ko IGW bhejti hai. Route table decide karta hai, naam tag nahi.
+- Practice ke baad NAT gateway chalta chhod dena. Assume kiye $0.045/hour par woh zero traffic par bhi lagbhag $32.85 per month hai.
+- Har AZ ke liye ek shared NAT use karna bina trade-off ka naam liye: sasta hai, lekin ek AZ failure sabka outbound access kaat deta hai.
+- Har project mein same CIDR copy kar dena. Overlapping ranges baad mein bina renumber kiye peer nahi hote.
+- Security group ke liye return-traffic rule likhna, ya NACL mein use bhool jaana. Security group stateful hai; NACL stateless hai aur use dono directions chahiye, ephemeral ports samet.
 
 ## Summary
 
-- **VPC.** AWS ke andar aapka private network hai. Sample CIDR `10.0.0.0/16` example hai.
-- **Subnet.** Public mein internet route hota hai. Private mein nahi. Database private mein rakho.
-- **Group.** Security group port aur source kehta hai. SSH ko duniya mat do.
-- **ACL.** Subnet pe extra filter hai. Return traffic alag se likhna pad sakta hai.
-- **Ids.** Subnet id, group id, aur account id is file mein nahi hain.
+- **VPC.** AWS ke andar aapka private network; yahan `10.0.0.0/16` example range hai jisme 65,536 addresses hain.
+- **Public vs private.** Route table decide karta hai: `0.0.0.0/0` se IGW matlab public, IGW route nahi matlab private.
+- **NAT cost.** Private subnets ke liye outbound-only access, hourly aur per-GB dono charge; AZ-local NAT HA pattern hai.
+- **Security group vs NACL.** Group stateful hai aur instance par lagta hai; NACL stateless hai aur poore subnet ki rakhwali karta hai.
+- **CIDR plan karo.** Pehle din non-overlapping ranges rakhne se baad mein peering mumkin rehti hai.
 
-Agle chapter Load balancer mein aap target group aur `/health` padhoge.
+Agle chapter load balancer mein aap public subnets mein ek front door lagaoge aur targets ko uske peeche rakhoge.
 
 ## Practice
 
-1. `10.0.0.0/16` company network kyun nahi hai?
+1. Aapka VPC `10.0.0.0/16` hai. Aapko do AZs mein chaar subnets chahiye: har AZ mein public aur private. Har subnet ko `/24` CIDR do aur batao har ek mein kitne addresses hain.
 
 :::answer
-Yeh private address ka example hai jo courses aur docs mein chalta hai. Kisi company ka asal range nahi hai. Aap apna range alag rakh sakte ho. Do VPC ka overlap baad mein jodna mushkil karta hai, isliye do projects mein bina soch ke same copy mat chhodna. Sample se koi network create nahi hota.
+Ek saaf split: public-a `10.0.1.0/24`, private-a `10.0.2.0/24`, public-b `10.0.3.0/24`, private-b `10.0.4.0/24`. `/24` mein 256 addresses hote hain, jinme se AWS har subnet mein 5 reserve karta hai, isliye 251 usable bachte hain. Exact numbers alag ho sakte hain; important hai overlap na ho aur dono AZs cover hon.
 :::
 
-2. Security group pe SSH ko duniya kyun nahi dete?
+2. Ek private app server ko din bhar S3 se padhna hai, aur NAT bill sabse badi line hai. Do fixes batao aur har ek ka trade-off.
 
 :::answer
-`0.0.0.0/0` poori internet ko source bana deta hai. SSH uspe khul jaaye to koi bhi try kar sakta hai. Source ko sirf woh address do jahan se aap sach mein login karte ho. Sample JSON mein security group nahi hai, kyunki group id account ke andar banti hai. Pehle security group seekho, network ACL baad mein.
+Pehla, S3 ke liye gateway VPC endpoint jodo: S3 traffic phir NAT ko skip karta hai, aur endpoint ka hourly charge nahi hota. Doosra, check karo ki is workload ko sach mein ek NAT per AZ chahiye ya nahi; ek shared NAT par aane se hourly cost girta hai lekin woh AZ single point of failure ban jaata hai aur cross-AZ data charges jud jaate hain.
 :::
 
 ## Interview Q&A
 
 :::qa
-VPC ko ek answer mein kaise bolo ge?
+Subnet ko public ya private kya banata hai?
 ---
-VPC woh private network hai jo aap AWS ke andar define karte ho. CIDR range likhta hai, sample mein 10.0.0.0/16, jo example hai, kisi company ka network nahi. Subnet uska tukda hai. Public subnet mein internet gateway ki route hoti hai. Private mein nahi. Database private mein rehta hai. Subnet id, security group id, aur account id is file mein nahi hain.
+Uski route table. Public subnet 0.0.0.0/0 ko Internet Gateway ki taraf route karta hai; private subnet mein IGW route hoti hi nahi. Naam tag ka koi matlab nahi — sirf route decide karta hai.
 :::
 
 :::qa
-Security group aur network ACL alag kyun hain?
+Security group aur network ACL mein farak?
 ---
-Security group instance ya database pe lagta hai. Aap port aur source likhte ho, aur return traffic khud allow hota hai. Network ACL subnet pe hota hai aur stateless hai, isliye return traffic alag se allow karna pad sakta hai. Beginner pehle security group seekhta hai. SSH ko 0.0.0.0/0 dena common galti hai. Sample mein dono ki id nahi hai.
+Security group instance par lagta hai aur stateful hai, isliye return traffic khud allow ho jaata hai aur aap sirf allow rules likhte ho. NACL poore subnet ki rakhwali karta hai, stateless hai, aur use dono directions mein numbered allow ya deny rules chahiye, ephemeral ports samet.
 :::
 
 :::qa
-Internet gateway akela kyun kaafi nahi?
+NAT gateway cost trap kyun hai?
 ---
-Gateway VPC ko internet se jodta hai, lekin bina route table ke traffic jaata nahi. Public subnet mein woh route hota hai. Private subnet mein yeh route nahi daalte. NAT private subnet ko bahar nikalne deta hai bina andar aane diye, aur uske paise lagte hain. Yeh page NAT start nahi karti. Sample JSON gateway create bhi nahi karta.
+Woh per hour aur per GB processed dono charge karta hai, isliye idle NAT bhi bill banata hai — assume kiye $0.045 per hour par lagbhag $32.85 per month. Ek NAT per AZ highly available pattern hai, jo isse guna kar deta hai, isliye teams jahan ho sake S3 aur DynamoDB ke liye gateway endpoint use karke NAT skip karti hain.
 :::
 
-:::qa
-Fake subnet id kyun nahi likhte?
----
-Subnet id subnet- se shuru hoti hai aur account ke andar banti hai. Use invent karna account id invent karne jaisa hai. Sample sirf CIDR aur naam demo-vpc rakhta hai. Example output mein subnet id nahi hai. Jab aapki id aaye, use is lesson mein mat likhna. Tag ka ResourceType vpc hona chahiye, instance nahi.
-:::

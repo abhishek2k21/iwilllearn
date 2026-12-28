@@ -10,9 +10,11 @@ template: concept
 
 ## Why it matters
 
-Redis is a key-value store, yet the shape of the value determines which commands you can run. A counter uses `INCR`, a user profile uses `HSET`, a queue uses `LPUSH`, and a leaderboard score uses `ZADD`—running the wrong command, such as `GET` on a list, returns an error. Interviewers ask for the five core Redis types and a command for each, and in production you will see sessions as strings, profiles as hashes, and leaderboards as sorted sets.
+Redis is a key-value store, yet the shape of the value determines which commands you can run. A counter uses `INCR`, a user profile uses `HSET`, a queue uses `LPUSH`, and a leaderboard score uses `ZADD`—running the wrong command, such as `GET` on a list, returns an error. Interviewers ask for the six core Redis types and a command for each, and in production you will see sessions as strings, profiles as hashes, and leaderboards as sorted sets.
 
 ## Definition
+
+Start with an analogy: a coin in your pocket, compartments in a cupboard, people standing in a line, and a race result list — each arrangement follows its job. Redis values work the same way: counting means a string, fields mean a hash, a line means a list, and scores mean a sorted set.
 
 A Redis type defines the data structure stored under a key: *string*, *hash*, *list*, *set*, or *sorted set*. A string holds a single value such as a `visits` counter, a hash holds a small map of fields like `name` and `city` for `user:7`, a list pushes and pops from either end, and a sorted set orders unique members by a numeric score.
 
@@ -44,7 +46,24 @@ Calling `EXPIRE visits 60` gives the key a 60-second lifetime, and `TTL visits` 
 
 Which one should you pick? Use a string for a counter, a hash for a profile, a list for a queue, and a sorted set for a leaderboard—and run `TYPE key` whenever you need to inspect a key's type.
 
-Naming conventions like `visits`, `user:7`, `queue:orders`, and `scores` help you recognize each key's type, though Redis does not enforce types from key names—running `LPUSH` on a key created with `SET` still throws a wrong-type error until you `DEL` it. While Redis also offers streams and bitmaps for ordered event logs and bit arrays, these four types cover most daily screens. Note that `EXPIRE` removes keys on a schedule, whereas `maxmemory` eviction removes keys only when RAM fills up—use `EXPIRE` for sessions and configure eviction policies separately for caches, since mixing up the two leads to unexpected missing keys. In production, inspect keys incrementally with `SCAN` rather than running `KEYS *`, which blocks the single-threaded Redis event loop while scanning the entire keyspace and stalls other clients.
+Naming conventions like `visits`, `user:7`, `queue:orders`, and `scores` help you recognize each key's type, though Redis does not enforce types from key names—running `LPUSH` on a key created with `SET` still throws a wrong-type error until you `DEL` it. While Redis also offers streams and bitmaps for ordered event logs and bit arrays, these four types cover most daily screens. Note that `EXPIRE` removes keys on a schedule, whereas `maxmemory` eviction removes keys only when RAM fills up—use `EXPIRE` for sessions and configure eviction policies separately for caches, since mixing up the two leads to unexpected missing keys. In production, inspect keys incrementally with `SCAN` rather than running `KEYS *`, which blocks Redis's main command thread while scanning the entire keyspace and stalls other clients.
+
+::::diagram
+title: Key to type, type to command
+caption: Each key holds one type and the command must match that type. visits is a string so INCR works, queue:orders is a list so LPOP works, and GET there returns an error.
+lane: visits | string | INCR, GET
+lane: user:7 | hash | HSET, HGETALL
+lane: queue:orders | list | LPUSH, LPOP
+lane: scores | sorted set | ZADD, ZRANGE
+:::
+
+### Set, stream, and failure modes
+
+A set holds unique members without scores: `SADD tags:post1 java redis`, and `SISMEMBER tags:post1 java` answers `1`. A stream is an append-only log: `XADD events * action login` gives each entry an id, and consumer groups let several readers read from their own positions — unlike a list's `LPOP`, reading does not delete the entry. A queue that deletes is a list; a log that is re-read is a stream.
+
+Know the failure modes too. A big key: stuff 1,000,000 fields into one hash and reading or deleting it blocks the server for a long stretch, because commands run one after another. Split big collections across smaller keys and use cursor commands like `HSCAN`. A hot key: all traffic on one key overheats one node; spread copies across keys or add a local cache.
+
+When memory fills, the eviction policy decides what dies. `allkeys-lru` can evict any key that was used least recently — fine for a cache, but a session can vanish too. `volatile-ttl` evicts only keys that have an expiry, starting with those closest to dying. `noeviction` evicts nothing and errors on new writes — right when data must not vanish, but the app must handle the errors. For persistence, `RDB` takes periodic full snapshots: fast restart, but data after the last snapshot can be lost. `AOF` logs every write: less data loss, but a bigger file and slower restart. For a cache, light settings of either are fine; for a source of truth the math differs, and putting Redis there at all deserves thought.
 
 ## Example
 
@@ -128,24 +147,24 @@ The next chapter is Cache, lock, and rate, where the first read is a miss and th
 
 ## Practice
 
-1. After `SET visits 1`, two `INCR` calls run. What does `GET` return?
+1. A post's tags must be unique, and an activity feed must be re-read without being deleted. Which types do you pick, and what are the commands?
 
 :::answer
-"3". SET stores 1. The first INCR makes 2. The second INCR makes 3. GET returns that string. If two clients call INCR together, each call still adds one.
+Tags in a set: `SADD tags:post9 java redis`, checked with `SISMEMBER tags:post9 java`. The feed in a stream: `XADD feed:u5 * action liked`, read through a consumer group. A list's `LPOP` would delete the feed, so it is wrong here.
 :::
 
-2. After two `LPUSH` calls and one `LPOP`, which item comes back?
+2. Redis is only a cache and memory filled up. Do you pick `allkeys-lru` or `noeviction`, and what changes if sessions live on the same Redis?
 
 :::answer
-The item pushed later comes back first, because LPUSH pushes on the left and LPOP pops from the left. Push fee, then tax, and pop returns tax. fee stays in the list.
+Cache-only means `allkeys-lru`: least-used old keys die and refill from the database on the next miss. `noeviction` errors on new writes, a pointless block for a cache. If sessions share that Redis, `allkeys-lru` can evict a session; then consider `volatile-ttl` or move sessions to a separate Redis.
 :::
 
 ## Interview Q&A
 
 :::qa
-What are the five Redis types?
+What are the six Redis types?
 ---
-String, hash, list, set, and sorted set. A string is one value, and INCR runs on it. A hash holds fields, with HSET and HGETALL. A list becomes a queue with LPUSH and LPOP. A set keeps unique members. A sorted set keeps a score with ZADD and returns order with ZRANGE.
+String, hash, list, set, sorted set, and stream. A string is one value, and INCR runs on it. A hash holds fields, with HSET and HGETALL. A list becomes a queue with LPUSH and LPOP. A set keeps unique members. A sorted set keeps a score with ZADD and returns order with ZRANGE. A stream keeps a log with XADD and reading does not delete it.
 :::
 
 :::qa
@@ -165,3 +184,5 @@ What is the difference between a list and a log?
 ---
 LPOP deletes the item. The second client does not read that same item. A log, such as a Kafka topic, does not delete the message when you read it. You can read again from an offset. Use a list for a queue. Use a log when you need to read again.
 :::
+
+**Say it like this:** "The value's shape follows the question — counter a string, profile a hash, a deleting queue a list, unique members a set, leaderboard a sorted set, and a re-readable log a stream; I decide the eviction policy and RDB-versus-AOF trade-off before memory or a restart decides for me."

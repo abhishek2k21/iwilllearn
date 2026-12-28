@@ -50,9 +50,19 @@ You want both, but the work differs: the balancer sends traffic, and the ASG kee
 
 Build your AWS stack in order: first a VPC, then an EC2 instance, then a load balancer, and finally an Auto Scaling group. An ASG cannot boot instances without subnets, which is why the sample omits account-specific IDs while keeping the capacity structure clear.
 
+### Scaling policies and instance refresh
+
+Desired capacity is the number the group defends; policies move it. **Target tracking** is the usual choice: you name a metric and a target, such as average CPU at 50%, and AWS adjusts desired capacity to hold it there, like a thermostat. **Step scaling** reacts to alarm thresholds with fixed jumps, and **scheduled scaling** raises capacity before a known rush, such as a morning peak. Whatever the policy, min and max still bound it — max is your budget ceiling, so set it from cost, not hope: if one instance is assumed at $0.04 per hour, a max of 10 caps compute near 10 × 0.04 × 730 ≈ $292 a month, while a careless max of 100 caps it near $2,920.
+
+New instances need time: boot, pull code, warm caches. A **health check grace period** stops the group from killing instances that are still starting, and target tracking's warmup keeps fresh capacity from distorting the metric. Scale-in is the dangerous direction: the balancer should drain connections (deregistration delay) before the instance terminates, or in-flight requests die.
+
+When you change the launch template — a new AMI or app version — running instances do not change by themselves. An **instance refresh** rolls the fleet: it replaces instances in batches, keeping a minimum healthy percentage in service, so the fleet converges on the new template without downtime. Failure mode to know: if the new template is broken, refresh plus ELB health checks can cycle instances forever, launching and killing; watch the activity history and stop the refresh rather than letting it churn.
+
+**Where you'll see this in a real job:** you will set min, desired, and max from traffic and budget, roll new AMIs with instance refresh, and read scaling activity history when capacity misbehaves.
+
 ## Example
 
-The group below shows the three sizes and ELB health. There is no subnet id. The account id is absent.
+The group below keeps one instance, never below one and never above two, and trusts the load balancer's health check. Those numbers are lesson choices, not a measured load test.
 
 ```json asg.json
 {
@@ -64,77 +74,81 @@ The group below shows the three sizes and ELB health. There is no subnet id. The
 }
 ```
 
-Guess whether desired is larger than max.
+Create the group with a launch template and subnets in two AZs, then describe it. Subnet IDs containing `demo` are clearly-sample placeholders.
 
-```output
-shape accepted
-min 1 desired 1 max 2
-health ELB
-lesson choices, no account id
+```sh
+aws autoscaling create-auto-scaling-group --cli-input-json file://asg.json \
+  --launch-template LaunchTemplateName=demo-orders-lt,Version='$Latest' \
+  --vpc-zone-identifier subnet-0demo1234567890a,subnet-0demo1234567890b
+aws autoscaling describe-auto-scaling-groups \
+  --auto-scaling-group-names demo-orders-asg \
+  --query 'AutoScalingGroups[].{Min:MinSize,Desired:DesiredCapacity,Max:MaxSize,Instances:length(Instances)}'
 ```
 
-The output shows the three numbers. Health is ELB. These are lesson choices. There is no account id. This site did not create a group.
+First guess the result, then read the sample output. The output below is a sample of the describe response shape.
 
-Try it yourself. Why not write desired `3` and max `2`?
+```output
+[{"Min": 1, "Desired": 1, "Max": 2, "Instances": 1}]
+```
+
+`Min 1, Desired 1, Max 2` with one instance means the group is at its target. Kill that instance and the group launches a replacement to return to desired — that self-healing is the core behaviour, even before any scaling policy exists.
+
+Try it yourself: traffic doubles every morning at 9 and falls at night. Which policy fits, and what still protects the budget?
 
 :::answer
-Desired cannot be larger than max. Min should not be larger than desired. In the sample, `1`, `1`, and `2` follow that order. This is not the result of a load test. Max is small so a mistake does not open many machines.
+Scheduled scaling to raise desired capacity before 9, or target tracking on CPU or request count to react automatically; scheduled is calmer when the pattern is known. MaxSize still caps everything, so even a bad metric or a traffic spike cannot launch past the ceiling you set from cost.
 :::
 
 ## Common mistakes
 
-- Writing desired larger than max. The group does not accept the set.
-- Treating `1` and `2` as a measurement of a city's rush. They are lesson choices.
-- Inventing a CPU percent. The sample has no scaling policy at all.
-- Inventing a launch template id or a subnet id. Both are created inside an account.
-- Writing max `100` without knowing it. That is a budget cap, and a mistake builds a bill.
+- Setting `MaxSize` to 100 without doing the cost math. Max is a budget ceiling; a spike or bad metric will spend up to it.
+- Desired capacity outside the min–max range. The order `MinSize <= DesiredCapacity <= MaxSize` must hold.
+- No health check grace period, so slow-booting instances get killed and replaced in a loop.
+- Updating the launch template and expecting running instances to change. They do not; run an instance refresh.
+- Scale-in with no deregistration delay, killing in-flight requests. Let the balancer drain first.
+- One subnet in one AZ for the whole group. An AZ failure then takes the whole fleet; spread across at least two.
 
 ## Summary
 
-- **Count.** An ASG keeps instances near desired. Min is the floor, and max is the ceiling.
-- **Sample.** `1`, `1`, and `2` are lesson choices, not a measured load.
-- **Health.** `ELB` means a replace can follow the balancer's health.
-- **Order.** Min is less than or equal to desired, and desired is less than or equal to max.
-- **Absent.** A subnet id, a template id, and an account id are not in this file.
+- **Three numbers.** Min is the floor, desired is the defended target, max is the budget ceiling.
+- **Policies.** Target tracking holds a metric, step scaling jumps on alarms, scheduled scaling prepares for known rushes.
+- **Health.** ELB health checks replace broken instances; a grace period protects instances still booting.
+- **Instance refresh.** Template changes roll out in batches, keeping a minimum healthy share in service.
+- **Cost cap.** Max times instance price is your worst-case compute bill — compute it before you set it.
 
-In the next chapter, Lambda, you will read a function on an event, a timeout, and a config with no role.
+Next chapter, Lambda: you will run code on events with no instances to scale at all.
 
 ## Practice
 
-1. What does an ASG do that a load balancer does not?
+1. One instance handles about 200 requests per second at your CPU target, and peak traffic is 900 requests per second. Assume $0.04 per instance-hour. What desired capacity covers peak, and what is the monthly cost if that capacity ran all month?
 
 :::answer
-The balancer sends traffic to healthy targets. An ASG keeps the count of instances near the desired number. If an instance dies, the group can start a new one. The sample `HealthCheckType` is `ELB` so an unhealthy target can be replaced. The two jobs are different. One is not a substitute for the other.
+900 / 200 = 4.5, so 5 instances at peak. Running 5 all month costs 5 × 0.04 × 730 = $146. In practice target tracking scales down off-peak, so the real bill is lower; set max a little above 5, not at 100.
 :::
 
-2. How does max `2` relate to a budget?
+2. You publish a new AMI and update the launch template, but users still see the old app version an hour later. What did you miss?
 
 :::answer
-Max is the ceiling. The lesson uses `2` so a mistake does not open a hundred machines. In production, max is your budget cap. Do not write `100` without knowing it. This page does not start an instance. Desired `1` is enough for practice, and it is not a measured load.
+Running instances never pick up template changes by themselves. Start an instance refresh so the fleet is replaced in batches with the new template, keeping a minimum healthy percentage in service, and watch target health as new instances register.
 :::
 
 ## Interview Q&A
 
 :::qa
-What are the three numbers of an Auto Scaling group?
+What do min, desired, and max mean in an Auto Scaling group?
 ---
-MinSize is the floor, DesiredCapacity is the target, and MaxSize is the ceiling. In the sample they are 1, 1, and 2. These are lesson choices, not a measurement of a rush. Do not write desired above max, and min is not above desired. There is no scaling policy or CPU percent in this JSON, because thresholds come from your own traffic.
+Min is the floor the group never goes below, desired is the target count it defends by launching or terminating instances, and max is the ceiling it never exceeds. Max doubles as a budget cap, so you set it from cost math.
 :::
 
 :::qa
-What does HealthCheckType ELB say?
+How does target tracking scaling work?
 ---
-The group trusts the load balancer's health. If a target is unhealthy, the ASG can replace it. EC2 health is a different check. Replace means a new instance should come from the launch, not a hand fix over SSH. A launch template id is not in the sample, because an lt- id is created inside your account. The balancer should take the target out of traffic first, then terminate. Draining seconds are not written here.
+You pick a metric and a target value, like average CPU at 50 percent, and AWS adjusts desired capacity to hold the metric there, like a thermostat. Min and max still bound it, and warmup time keeps fresh instances from distorting the metric.
 :::
 
 :::qa
-Why is a subnet id absent from the sample?
+How do you roll a new AMI onto a running fleet?
 ---
-An ASG needs a subnet so an instance can boot, but a subnet id is created inside an account. VPCZoneIdentifier is absent on purpose. demo-orders-asg is a placeholder name. A launch template can live in a separate file too. The AMI should come from the catalog. The learning order is VPC, instance, balancer, then ASG. This file has no account id.
+Update the launch template, then start an instance refresh. It replaces instances in batches while keeping a minimum healthy percentage in service, so the fleet converges on the new template without downtime — and you watch health so a broken template does not cycle forever.
 :::
 
-:::qa
-Why are scale out and scale in different?
----
-Scale out adds a new instance when load rises. Scale in removes an instance when load falls. The sample has no policy, so this is not automatic. Understand the three numbers by hand first. During scale in a user may still be on that instance, so the balancer takes it out of traffic first. No request-per-second number was measured here.
-:::

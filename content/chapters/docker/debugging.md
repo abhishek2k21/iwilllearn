@@ -26,7 +26,7 @@ Ek chhota example dekhein: exit code `137` ke saath `OOMKilled: false` ka matlab
 
 Exit code `0` ka matlab process bina error ke khatam hua, jo tab bhi bug ho sakta hai jab aap server ko foreground mein chalte dekhna chahte the. Exit `1` application error hai, `137` (`128 + 9`) `SIGKILL` hai, aur `143` (`128 + 15`) `SIGTERM` hai—jo aksar tab aata hai jab `docker stop` ne container ko cleanly band kiya ho. Agar aapne stop nahi kiya aur `137` aaya, to `OOMKilled` flag aur logs ko saath padh kar faisla karein ki yeh OOM tha ya `kill -9`.
 
-`--restart unless-stopped` kabhi-kabaar hone wale crashes ke liye achha hai, lekin agar galat config ki wajah se process har second mar raha ho to yeh disk bhar deta hai. Aise loop ko rokne ke liye `docker update --restart no web` chalayein aur `State.RestartingCount` dekhein (badhta count loop batata hai, jabki `1` aapka apna restart ho sakta hai). Fix hamesha Dockerfile ya env mein karein, chalte container ke andar edit karke mat chhodein.
+`--restart unless-stopped` kabhi-kabaar hone wale crashes ke liye achha hai, lekin agar galat config ki wajah se process har second mar raha ho to yeh disk bhar deta hai. Aise loop ko rokne ke liye `docker update --restart no web` chalayein aur `docker inspect` mein `RestartCount` dekhein (`.RestartCount`, `State` ka field nahi) (badhta count loop batata hai, jabki `1` aapka apna restart ho sakta hai). Fix hamesha Dockerfile ya env mein karein, chalte container ke andar edit karke mat chhodein.
 
 ### Logs stdout par hone chahiye
 
@@ -39,6 +39,17 @@ Agar container `Exited` hai aur logs khali hain, to ya to process kuch print kiy
 `docker inspect web` ek lamba JSON deta hai, isliye `--format` se sirf `State` nikaalein. Memory limit badhane se pehle logs padhein, warna aap memory leak ko chhupa denge. Chalte container ke andar `docker exec -it web sh` se shell khol kar `ls`, `env`, ya `cat /proc/1/cmdline` check kar sakte hain (taaki confirm ho ki PID 1 `java -jar` hai, `/bin/sh -c` shell form nahi; distroless images mein `sh` nahi hota to wahan logs aur `inspect` hi raaste hain).
 
 Dhyan rahe ki `docker exec` mein kiya gaya koi bhi change sirf us container ki writable layer mein rehta hai aur agli image mein nahi jaata. Isliye `exec` ko sirf debugging ke liye rakhein, permanent fix Dockerfile ya env mein likhein, aur team ko poora JSON (jisme secrets ho sakte hain) bhejne ke bajay sirf exit code, `OOMKilled`, aur kaam ki log line share karein (yeh page Docker start nahi karta).
+
+### Restart policy soch kar choose karo
+
+| Policy | Behaviour | Kab choose karo |
+| --- | --- | --- |
+| `no` | Kabhi restart nahi (default) | Ek baar ka job ya demo |
+| `on-failure:3` | Sirf non-zero exit par restart, zyada se zyada 3 baar | Aisi flaky start jo zor se haar maan le |
+| `unless-stopped` | Crash aur daemon restart ke baad restart, jab tak tumne khud na roka ho | Ek host par lambi chalne wali service |
+| `always` | Manual stop ke baad bhi daemon restart par wapas aa jaata hai | Kabhi-kabhi; maintenance ke baad log chaunk jaate hain |
+
+`always` aur `unless-stopped` tab tak ek jaise lagte hain jab tak tum container haath se rok kar Docker restart na karo: `always` use wapas le aata hai, `unless-stopped` tumhare stop ki izzat karta hai. Restart policy galat config ka fix nahi hai; crash loop mein woh sirf error ko tez dohrata hai aur disk logs se bhar deta hai, isliye lambi chalne wale containers par `--log-opt max-size=10m --log-opt max-file=3` se log size cap karo. Jagah khaali karne ke liye kuch delete karne se pehle `docker system df` chalao; `docker container prune` stopped containers aur unke logs hata deta hai, aur `docker volume prune` data delete kar sakta hai, isliye dono hi pehla step nahi hain.
 
 | | `docker logs` | `docker inspect` |
 | --- | --- | --- |
@@ -60,6 +71,8 @@ docker logs --tail 20 web
 docker inspect web --format 'status={{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}}'
 ```
 
+Neeche ka output sample hai.
+
 ```output
 NAMES   STATUS
 web     Exited (137) 8 seconds ago
@@ -70,7 +83,7 @@ status=exited exit=137 oom=false
 Yeh tab chalta hai jab container running ho. `cmdline` mein `java` hona chahiye. `sh -c` dikhe to `ENTRYPOINT` shell form hai. 
 
 ```bash pid-one.sh
-docker exec web cat /proc/1/cmdline
+docker exec web sh -c 'tr "\0" " " < /proc/1/cmdline; echo'
 ```
 
 ```output

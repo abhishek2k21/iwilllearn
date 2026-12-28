@@ -12,7 +12,11 @@ template: concept
 
 Ek topic kai machines par chal sake, isliye use kai ordered hisson mein baanta jaata hai. Jab do hisse hon to sirf "offset 0" bolna adhoora hai, kyunki har hisse ka apna offset 0 hota hai. Agar ek hi order ke events alag-alag hisson mein chale jaayein to order toot jaata hai. Interviews mein key aur partition ke baare mein poocha jaata hai, aur asli kaam mein order ID ko key banaya jaata hai taaki `created` hamesha `paid` se pehle usi partition mein rahe.
 
+Asli job mein: orders topic par `orderId` ko key banate hain, taaki ek order ke events order mein rahein aur alag orders parallel chalein.
+
 ## Definition
+
+Chaar checkout counters socho, har counter ki apni queue hai aur token number 0 se shuru hota hai. Ek customer hamesha ek hi counter par jaata hai, isliye uske bills order mein rehte hain, lekin counters ke beech koi ek order nahi hota. Partitions aur keys bilkul aise hi kaam karte hain.
 
 Partition ek topic ka ordered hissa hai, aur har partition ka apna offset `0` se shuru hota hai. Key record par lagaya gaya woh naam hai jisse producer partition chunta hai taaki ek hi key ke saare records ek hi partition par rahein. Kafka ka default partitioner key ke bytes ko hash karta hai (Java ke `String.hashCode` se nahi) aur wahi key hamesha usi partition par jaati hai.
 
@@ -44,8 +48,28 @@ Bina key ke producer batches ko alag-alag partitions par baant deta hai, jisse `
 
 Kaun sa chunein? Order ID ko key banayein taaki us order ke saare events ek hi partition par rahein.
 
-Partition count shuru mein hi soch kar rakhein—chhote order topic ke liye 2 se 20 tak kaafi hote hain, aur count badalne se purani keys hil sakti hain isliye yeh roz karne wala kaam nahi hai. Agle chapter mein consumer group in partitions ko readers mein baantega, jabki yahan producer routing tay karta hai. Key hamesha stable rakhein: user ka naam badal sakta hai isliye use key na banayein, jabki order ID nahi badalti; `null` key sirf independent messages jaise alag-alag emails ke liye theek hai. Sample mein replication factor `1` hai taaki ek machine par chale, jabki production mein `3` rakha jaata hai taaki ek disk kharab hone par bhi copy bachi rahe—factor order nahi badalta. Dhyan rahe ki ek hi key par bhi agar kai threads bina lock ke `send` chalayein to woh khud order bigaad sakte hain, isliye sequence wale sends ek hi thread se rakhein taaki `created` hamesha `paid` se pehle aaye aur downstream readers ko sahi order mile.
+Partition count shuru mein hi soch kar rakhein—chhote order topic ke liye 2 se 20 tak kaafi hote hain, aur count badalne se purani keys hil sakti hain isliye yeh roz karne wala kaam nahi hai. Agle chapter mein consumer group in partitions ko readers mein baantega, jabki yahan producer routing tay karta hai. Key hamesha stable rakhein: user ka naam badal sakta hai isliye use key na banayein, jabki order ID nahi badalti; `null` key sirf independent messages jaise alag-alag emails ke liye theek hai. Sample mein replication factor `1` hai taaki ek machine par chale, jabki production mein `3` rakha jaata hai taaki ek disk kharab hone par bhi copy bachi rahe—factor order nahi badalta. Dhyan rahe ki ek hi key par bhi agar kai threads bina lock ke `send` chalayein to woh khud order bigaad sakte hain, isliye sequence wale sends ek hi thread se rakhein; retries par order banaye rakhne ke liye neeche wala idempotent producer bhi chahiye.
 
+### Hot partition: ek key ek slice ko overload kar sakti hai
+
+Ordering sirf ek partition ke andar hoti hai, aur key partition tay karti hai, isliye bahut popular key hot partition bana deti hai. Maan lo ek topic par 6 partitions mein 10,000 messages per second aate hain, lekin ek seller key akeli 6,000 per second bhejti hai. Us key ka partition 6,000 per second uthata hai, jabki bache hue 4,000 baaki 5 partitions mein bante hain, barabar bantein to lagbhag 800 har ek par. Hot partition lagbhag 7.5 guna zyada busy hai, aur uska consumer peeche reh jaata hai jabki baaki lagbhag khaali baithe hain. Partitions badhane se ek key nahi bantti: wahi key phir bhi ek hi partition par hash hoti hai. Fix yeh hain: zyada alag-alag values wali key chuno (seller ID ki jagah order ID), jab per-seller order zaroori na ho to `seller-7#3` jaisa salt lagao, ya hot tenant ko uska apna topic do. Har fix kuch ordering chhodta hai, isliye pehle tay karo ki kaunsa order ab bhi chahiye.
+
+### Partition count ek trade-off hai, free dial nahi
+
+Zyada partitions consumer parallelism ki ceiling badhate hain, kyunki ek partition group ke zyada se zyada ek consumer ko jaata hai. Lekin har partition brokers par files, indexes aur leader elections bhi hai, aur zyada partitions matlab slow rebalances aur zyada open connections. Shuruaat ka aam tareeka hai ki count apni parallelism ki zaroorat se tay karo: ek consumer lagbhag 2,000 messages per second sambhalta hai aur aapko 10,000 per second ki ummeed hai, to kam se kam 5 partitions chahiye, kuch headroom ke saath. Baad mein count badhana allowed hai, lekin purani keys naye partitions par ja sakti hain, jisse change ke aas-paas per-key order toot sakta hai; count ghatana supported nahi hai.
+
+### Retries order bigaad sakte hain, jab tak producer idempotent na ho
+
+Ek partition ke andar order wahi hai jis order mein records append hote hain. Producer batch A bhejta hai, woh timeout ho jaata hai, aur A ke retry se pehle batch B land kar jaata hai, to partition ka order ulta ho jaata hai. Idempotent producer (modern clients mein `acks=all` ke saath default on rehta hai) batches par producer ID aur sequence number lagata hai, isliye broker duplicates ko rok sakta hai aur `max.in.flight.requests.per.connection` 5 tak rakhne par bhi order bana rehta hai. Idempotence na ho aur order zaroori ho, to yeh setting 1 rakho aur kam throughput accept karo.
+
+### Failure modes aur unke fix
+
+| Failure | Kya hota hai | Fix |
+| --- | --- | --- |
+| Ek hot key | Ek partition aur uska consumer peeche rehta hai; baaki khaali baithe hain | Zyada alag values wali key, salting, ya hot tenant ke liye alag topic |
+| Ordered events par null key | Events partitions mein bikhar jaate hain; `paid` pehle padha ja sakta hai | Jin events ka sequence zaroori hai, un par hamesha key lagao |
+| Partition count bina soche badhaya | Purani keys move ho jaati hain; change ke aas-paas per-key order toot-ta hai | Count pehle se plan karo; badhana pade to ordering break ko accept karo ya pehle drain karo |
+| Idempotence ke bina retries | Retry wala batch baad wale batch ke peeche land karta hai | Idempotent producer on karo, ya max in-flight 1 rakho |
 ## Example
 
 Pehle socho: `order-12` ke do events ek partition par honge ya do par.
@@ -106,16 +130,16 @@ Agla chapter Consumer group hai, jahan kai readers partitions baantte hain aur d
 
 ## Practice
 
-1. `order-12:created` aur `order-12:paid` alag partitions par kyun nahi jaate?
+1. Ek topic mein 4 partitions hain aur 8,000 messages per second aate hain. Key `seller-9` akeli 5,000 per second bhejti hai; baaki barabar bante hain. Hot partition baaki har partition ke muqable kitna busy hai, aur count 8 karne se fix hoga kya?
 
 :::answer
-Dono ki key order-12 hai. Default partitioner usi key ko usi partition par bhejta hai, jab tak partition count na badle. List ke andar created pehle hai aur paid baad mein. order-9 ki key alag hai, isliye woh doosre partition par ja sakta hai.
+Hot partition 5,000 per second uthata hai. Bache hue 3,000 baaki 3 partitions mein bante hain, lagbhag 1,000 har ek par, isliye hot wala lagbhag 5 guna zyada busy hai. Count 8 karne se `seller-9` nahi bantti, kyunki ek key phir bhi ek hi partition par hash hoti hai. Key badlo, salt lagao, ya seller ko alag karo.
 :::
 
-2. `Math.abs(key.hashCode()) % 2` broker ka rule kyun nahi hai?
+2. Aap ek topic ko 6 se 12 partitions kar dete ho jab `order-77` ke events beech mein hain. Kya toot sakta hai, aur kya safe rehta hai?
 
 :::answer
-Java hashCode aur Kafka ka murmur2 alag numbers de sakte hain. Broker key ke bytes se partition chunta hai. Same key same partition deti hai. hashCode se nikalne wala number us wade ko tod sakta hai.
+Change ke baad `order-77` kisi aur partition par hash ho sakta hai, isliye uske naye events purane partition wale purane events se pehle padhe ja sakte hain; change ke aas-paas per-key order toot sakta hai. Har ek partition ke andar ka order safe rehta hai, aur purane records ke offsets wahi rehte hain.
 :::
 
 ## Interview Q&A
@@ -143,3 +167,5 @@ Do partitions ke beech order kyun nahi hai?
 ---
 Har partition ke andar likhne ka order padhne ka order hai. Do lists ke beech broker ek global time ka wada nahi karta. order-12 aur order-9 alag partitions par hon to unke events ko ek line mein mat maan lo.
 :::
+
+**Interview mein aise bolo:** "Kafka order ki guarantee sirf ek partition ke andar deta hai, isliye key wahi entity honi chahiye jiska order zaroori hai." "Hot key ek partition ko overload karti hai, aur partitions badhane se ek key kabhi nahi bantti." 

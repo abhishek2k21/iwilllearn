@@ -38,9 +38,17 @@ Kyunki build cache local builder par rehti hai, kisi nayi machine par pehli buil
 
 Maan lijiye aapne `RUN echo demo > /tmp/x` chalaya aur agli line mein `RUN rm /tmp/x` kar diya. Final container mein woh file nahi dikhegi, lekin `docker history` mein pehli layer ka size ab bhi dikhega aur koi bhi layers extract karke woh bytes padh sakta hai. Isliye `RUN` mein kabhi secret mat likhein, aur package cache ko bhi usi `RUN` mein `rm` karein jisme install hua tha taaki alag layer na bane. Baad ki `rm` sirf upar ki layer mein file ko hide karti hai; storage tabhi bachta hai jab creation aur deletion ek hi layer mein hon. Multi-stage builds mein purani stage ki layers final image mein copy hi nahi hotin, aur kyunki squash har builder par default nahi hota, same-layer cleanup sabse reliable tarika hai.
 
-Nayi image banane se purana chalta hua container update nahi hota—cache sirf build tez karti hai, jabki purane container ko update karne ke liye naya `docker run` chalana padta hai. Local development mein bind mount ke zariye aap code edits ko bina rebuild ke live dekh sakte hain, jo runtime volume hai na ki build cache. Same tag ko dubara build karne par purani image IDs untagged reh jaati hain; `docker image prune` unhe hata sakta hai jab koi container unhe use na kar raha ho, lekin saath mein kaam ki cache bhi saaf ho sakti hai, isliye prune karne se pehle `docker system df` zaroor check karein.
+Nayi image banane se purana chalta hua container update nahi hota—cache sirf build tez karti hai, jabki purane container ko update karne ke liye naya `docker run` chalana padta hai. Local development mein bind mount ke zariye aap code edits ko bina rebuild ke live dekh sakte hain, jo runtime volume hai na ki build cache. Same tag ko dubara build karne par purani image IDs untagged reh jaati hain; `docker image prune` un dangling leftovers ko hata sakta hai jab koi container unhe use na kar raha ho; prune karne se pehle `docker system df` zaroor check karein.
 
 Beech ka sahi tarika yeh hai: dependencies ke liye ek layer, source ke liye ek layer, aur cleanup usi `RUN` mein jahan install hua. Ek hi bade `RUN` mein sab kuch daal dene se cache bekaar ho jaata hai kyunki chhota sa change bhi poori command dubara chala deta hai.
+
+### Size ka hisaab aur prune ki safety
+
+Layer sizes ek baar jodo, har container ke liye nahi. Sample numbers lo: base layers `170MB`, dependency layer `90MB`, aur jar layer `18MB`, to image lagbhag `278MB` ki bani. Us image ke do containers woh `278MB` share karte hain; agar har writable layer `5MB` badh jaaye, to disk lagbhag `278 + 5 + 5 = 288MB` hogi, `2 x 278MB` nahi. Isi liye `docker system df` aksar `docker images` ke sizes ke total se kam dikhata hai: shared layers ek hi baar gini jaati hain.
+
+Prune safe order mein karo. `docker image prune` sirf dangling images hatata hai, matlab rebuild ke baad bachi untagged purani images. `docker image prune -a` woh tagged images bhi hata deta hai jinhe koi container use nahi kar raha, isliye agli baar fresh pull lag sakta hai. `docker builder prune` build cache saaf karta hai, images nahi. `docker volume prune` unused volumes delete kar deta hai aur asli data bhi ja sakta hai, isliye use roz ki safai ki tarah kabhi mat chalao. Pehle `docker system df` dekho, phir wahi ek cheez prune karo jo tumne sochi thi.
+
+BuildKit cache mount, `RUN --mount=type=cache,target=/root/.m2 ./mvnw package`, Maven cache ko builds ke beech rakhta hai bina use layer mein daale. Isse rebuild tez hota hai, lekin cache usi builder par rehti hai, isliye nayi CI machine cold start karegi.
 
 | | `COPY . .` pehle | Dependencies pehle |
 | --- | --- | --- |
@@ -59,6 +67,8 @@ Sizes example hain. `0B` wala step aksar `ENV` ya `USER` hota hai. Secret is out
 ```bash image-history.sh
 docker history demo-api:1
 ```
+
+Neeche ka output sample hai.
 
 ```output
 IMAGE          CREATED        CREATED BY                                      SIZE
@@ -107,10 +117,10 @@ Agle chapter Volumes mein aap named volume aur bind mount padhoge.
 
 ## Practice
 
-1. Do containers ek image share karte hain, phir bhi ek ki file doosre mein kyun nahi dikhti?
+1. Ek image mein base layers `170MB`, dependency layer `90MB`, aur jar layer `18MB` hai. Usse teen containers chalte hain aur har writable layer `5MB` badh jaati hai. Lagbhag kitni disk lagegi, aur ek container mein likhi file doosron mein kyun nahi dikhti?
 
 :::answer
-Woh neeche ki read-only layers share karte hain. Har container ki writable layer alag hoti hai. Pehli likhai copy-on-write se upar copy banati hai. Base file nahi badalti. `docker diff` us container ke changes dikhata hai. Bahut likhai har container ki copy bana kar disk bhar sakti hai. Database is layer mein mat rakho.
+Image `170 + 90 + 18 = 278MB` hai, aur woh ek baar share hoti hai. Disk lagbhag `278 + 5 + 5 + 5 = 293MB` lagegi, `3 x 278MB` nahi. Woh neeche ki read-only layers share karte hain. Har container ki writable layer alag hoti hai. Pehli likhai copy-on-write se upar copy banati hai. Base file nahi badalti. `docker diff` us container ke changes dikhata hai. Bahut likhai har container ki copy bana kar disk bhar sakti hai. Database is layer mein mat rakho.
 :::
 
 2. Java Dockerfile mein `COPY` ka order kya hona chahiye, aur kyun?

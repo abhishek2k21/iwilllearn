@@ -12,9 +12,13 @@ template: concept
 
 Consumer message padh kar payment likhta hai aur phir offset commit karta hai. Agar commit pehle ho jaaye aur process crash ho, to message kho jaata hai; aur agar kaam pehle ho aur commit se pehle crash aaye, to message dubara aa sakta hai—tab `pay-12` par paise dubara nahi katne chahiye. Interviews mein at-most-once, at-least-once, aur idempotent processing ke baare mein poocha jaata hai, aur asli kaam mein producer `acks=all` rakhta hai jabki consumer kaam poora hone ke baad hi `commitSync` call karta hai.
 
+Asli job mein: ek payment consumer pehle charge karta hai, baad mein commit karta hai, aur repeat hue payment ID ko ignore kar deta hai.
+
 ## Definition
 
-Delivery ka matlab hai ki kisi message ka asar kitni baar hota hai. *At-most-once* mein commit pehle hota hai, isliye crash hone par message kho sakta hai par dubara nahi aata; *at-least-once* mein kaam pehle hota hai, isliye message khota nahi par repeat ho sakta hai; aur *idempotent* effect ka matlab hai ki doosri delivery par koi naya kaam nahi hota.
+Ek courier socho jise signature chahiye. Parcel kholne se pehle sign kar do to samaan kho sakta hai; pehle kholo aur baad mein sign karo to courier do baar aa sakta hai. Delivery semantics wahi choice hai: offset kaam se pehle commit karo, ya kaam pehle karo aur repeat accept karo.
+
+Delivery ka matlab hai ki kisi message ka asar kitni baar hota hai. *At-most-once* mein commit pehle hota hai, isliye crash hone par message kho sakta hai par dubara nahi aata; *at-least-once* mein kaam pehle hota hai, isliye commit ka order use nahi khota, par woh repeat ho sakta hai aur retention use expire bhi kar sakta hai; aur *idempotent* effect ka matlab hai ki doosri delivery par koi naya kaam nahi hota.
 
 Chhote example se samjhein: pehli delivery `pay-12` ko likhti hai, jabki doosri delivery mein wahi ID pehle se milti hai aur ignore kar di jaati hai.
 
@@ -44,6 +48,26 @@ Kaun sa chunein? Payment par at-least-once rakhein aur payment ID se duplicate r
 
 Poore batch ke records likh jaane ke baad ek baar `commitSync` chalana theek rehta hai; har ek record par commit karne se broker par load badhta hai, halanki crash window chhota ho jaata hai. Yahan `poll` ka 200 ms timeout sirf sample ke liye hai—production mein yeh load ke hisaab se set hota hai. `seen` set ko database ki unique key jaise `payments(id primary key)` se badal dein, taaki doosri insert fail ho aur wahi duplicate ko rok de. Kafka aur database transaction ko ek saath jodna alag aur bhari design hai; is chapter ka niyam seedha hai: pehle ledger likhein, phir offset commit karein, aur key se duplicate rokein—ulta order message kho deta hai. Agar processing mein zyada time lage aur `max.poll.interval.ms` paar ho jaaye, to consumer group rebalance ho kar message doosre worker ko de sakta hai, isliye batches ko chhota rakhein.
 
+### acks, ISR aur min.insync.replicas: durability ka hisaab
+
+Har partition ka ek leader replica hota hai aur baaki follower replicas hote hain. Jo followers pakde hue hain, woh in-sync replicas yani ISR banate hain. Producer ki `acks` setting tay karti hai ki leader kis ka wait karega: `acks=0` kisi ka wait nahi karta, isliye broker ya network failure par message chup-chaap kho sakta hai. `acks=1` sirf leader ka wait karta hai; leader followers ke copy karne se pehle mar jaaye to bina us record wala naya leader chun liya ja sakta hai aur acknowledged message kho jaata hai. `acks=all` ISR mein maujood har replica ka wait karta hai.
+
+Aakhri baat zaroori hai. Replication factor 3 aur `min.insync.replicas=2` ho to `acks=all` wali write ko kam se kam 2 ISR copies chahiye: ek broker down ho to bhi writes chalti hain, lekin do brokers down hon to producer ko jhoothi success ke badle error milta hai. `min.insync.replicas=1` ho to followers ke ISR se bahar hone par `acks=all` akela leader par bhi succeed ho sakta hai, jo `acks=1` se mushkil se hi mazboot hai. Durability yeh jodi hai (`acks=all` aur `min.insync.replicas` kam se kam 2), akeli koi setting nahi. Money topics par unclean leader election bhi off rakho: out-of-sync follower ko leader banana availability wapas laata hai lekin acknowledged records gira sakta hai.
+
+### Exactly-once ki ek seema hai
+
+Kafka ka exactly-once asli hai lekin seemit hai. Idempotent producer producer ID aur per-partition sequence numbers se Kafka ke andar retry duplicates rokta hai. Transactions aur `isolation.level=read_committed` consume-process-produce loop ko atomic banate hain jab output aur offsets dono Kafka mein rehte hain. Koi bhi mechanism aapke database ko rollback nahi kar sakta, email ek baar nahi bhej sakta, ya card ek baar charge nahi kar sakta, kyunki woh systems Kafka transaction ke bahar hain. External system ke liye phir bhi stable ID par deduplication chahiye, jaisa is chapter mein dikhaya hai, ya outbox pattern chahiye: business row aur outbox row ek hi database transaction mein likho, phir outbox se publish karke sent mark karo, yeh accept karke ki publish repeat ho sakta hai aur consumers deduplicate karenge.
+
+Schema changes bhi delivery se judte hain: jo consumer naye schema version ko parse nahi kar sakta, woh fail hoga, commit nahi karega, aur wahi record hamesha redeliver hota rahega. Dead-letter topic aur schema registry ka compatibility check (topics chapter) us poison record ko atke hue partition ke badle ek alert bana deta hai.
+
+### Failure modes aur unke fix
+
+| Failure | Kya hota hai | Fix |
+| --- | --- | --- |
+| `acks=1` aur leader crash | Acknowledged record naye leader par gayab | `acks=all`, `min.insync.replicas=2` aur replication factor 3 |
+| Teen mein se do brokers down, min ISR 2 | Writes not-enough-replicas error se fail hoti hain | Yeh safe failure hai; alert lagao aur brokers wapas lao, minimum bina soche mat ghatao |
+| Database write ke baad, commit se pehle crash | Record redeliver hota hai aur charge repeat hota hai | Database primary key ya unique constraint par deduplicate karo |
+| Poison record jo kabhi parse nahi hota | Wahi offset hamesha retry hota hai, partition atak jaata hai | Schema checks, seemit retries, aur dead-letter topic |
 ## Example
 
 Pehle socho: auto commit true ho aur process beech mein gire to message bachega ya nahi.
@@ -66,6 +90,9 @@ for (ConsumerRecord<String, String> record : records) {
     String paymentId = record.key();
     if (seen.add(paymentId)) {
         ledger.charge(paymentId);
+        System.out.println("charged " + paymentId);
+    } else {
+        System.out.println("ignored " + paymentId);
     }
 }
 consumer.commitSync();
@@ -106,16 +133,16 @@ Agla chapter Store kaise chunen hai, jahan balance table mein jaata hai, menu do
 
 ## Practice
 
-1. `enable-auto-commit: false` aur `commitSync` loop ke baad hai. Crash charge ke baad ho. Message phir aata hai ya nahi?
+1. Ek topic ka replication factor 3 hai, `min.insync.replicas=2` hai, aur producers `acks=all` use karte hain. Do brokers down ho jaate hain. Writes succeed hongi, fail hongi, ya kamzor durability ke saath succeed hongi?
 
 :::answer
-Aata hai. Offset abhi commit nahi hua, isliye broker wahi record phir bhejta hai. seen ya database ki key pay-12 ko pehchaan leti hai aur doosri charge nahi karti. Bina us key ke paise do baar katte.
+Writes fail hongi. Sirf ek replica in-sync bacha hai, jo minimum 2 se kam hai, isliye producer ko jhoothi success ke badle not-enough-replicas error milta hai. Yahi is setting ka maksad hai: availability ke badle durability.
 :::
 
-2. `acks=all` kya wait karta hai?
+2. Aapki service PostgreSQL mein order row likhti hai aur Kafka par `order-created` publish karna hai. Process dono ke beech crash ho sakta hai. Fix design karo aur batao ki kaunsa duplicate phir bhi ho sakta hai.
 
 :::answer
-Producer tab tak return nahi karta jab tak leader aur replicas message likh na lein. acks=0 producer ko turant chhod deta hai aur message broker tak pahunche bina kho sakta hai. Payment topic par all rakho.
+Outbox pattern use karo: order row aur outbox row ek hi database transaction mein likho, phir ek publisher outbox row ko Kafka bhej kar sent mark kare. Bhejne ke baad aur mark karne se pehle crash ho to wahi event do baar publish ho sakta hai, isliye consumers order ID par deduplicate karte hain. Database write aur publish kabhi ek atomic step nahi bante.
 :::
 
 ## Interview Q&A
@@ -143,3 +170,5 @@ Kafka exactly once database ko kaise bachata hai?
 ---
 Sirf acks aur commit se database do baar nahi bachte. Aap payment id ko ledger ki key banate ho. Doosri delivery us key par ruk jaati hai. Kafka ka transaction feature alag sawal hai. Effect ki key tab bhi aapke database mein honi chahiye.
 :::
+
+**Interview mein aise bolo:** "At-least-once ke saath idempotent processing practical default hai; Kafka ka exactly-once Kafka-to-Kafka flows ko cover karta hai." "Durability ke liye acks=all ke saath min.insync.replicas kam se kam 2 chahiye." 

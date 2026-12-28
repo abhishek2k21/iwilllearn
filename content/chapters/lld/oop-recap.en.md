@@ -52,6 +52,50 @@ An interface cannot be instantiated on its own—`new RideKind()` will not compi
 
 Pick a private field when the number has a rule, because only `spend` can refuse. Pick a public field when the value has no refusal.
 
+### Composition is has-a, inheritance is is-a
+
+A car *has* an engine. A car is not an engine, so `Car extends Engine` is the wrong shape even if it compiles and reuses `start()`. Composition means the car holds an `Engine` field and calls it. That field can later hold a different engine object without changing the car's class, and the engine can be tested on its own. Inheritance fits when every child truly is the parent and can answer the parent's calls, like the rides answering `fare`. Prefer composition when you only want to reuse code, because a parent class also hands the child every public method, wanted or not.
+
+```java CarEngine.java run
+class Engine {
+    String start() {
+        return "engine on";
+    }
+}
+
+class Car {
+    private final Engine engine;
+
+    Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    String drive() {
+        return engine.start() + " car moves";
+    }
+}
+
+public class CarEngine {
+    public static void main(String[] args) {
+        // The car holds an engine. The car does not extend the engine.
+        Car car = new Car(new Engine());
+        System.out.println(car.drive());
+    }
+}
+```
+
+**Expected output**
+
+```output
+engine on car moves
+```
+
+Failure modes to watch for:
+
+- A getter returns the private list itself, so a caller can add or remove items and break the rule the field was hiding. Return a copy or an unmodifiable view instead.
+- A setter for every field makes `private` only decoration, because any caller can still put the object in a bad state. Expose actions like `spend`, not raw writes.
+- Making an interface for a class that will only ever have one implementation adds a file to jump through. Add the interface when a second implementation or a test double is actually needed, not before. That restraint is YAGNI: build for the change you have, not the change you imagine.
+
 ## Example
 
 The wallet starts at 100. After the first `spend(40)`, how many paise remain, and does the second `spend(80)` move the field to 20 or leave it at 60? Guess both lines before the output.
@@ -157,10 +201,10 @@ The next chapter is SRP and OCP. One class keeps one job, and a new rule is a ne
 
 ## Practice
 
-1. A `WalletBox` starts at 50. After `spend(20)`, what does `spend(40)` return, and what does the field hold?
+1. A `WalletBox` starts at 90. After `spend(35)`, what does `spend(60)` return, and what does the field hold?
 
 :::answer
-The first call returns `paid 30`, because 20 is less than 50 and 30 remains. The second call returns `blocked 30`. 40 is greater than 30, so the field stays at 30. `paid 10` would be wrong, because the assignment does not run on the refusal branch.
+The first call returns `paid 55`, because 90 minus 35 is 55. The second call returns `blocked 55`. 60 is greater than 55, so the field stays at 55. The refusal branch does not run the subtraction.
 :::
 
 2. The line is `RideKind ride = new CabRide();` and you call `ride.fare(4)`. What is the number, and why is it not the bike number?
@@ -194,3 +238,5 @@ What does a public balance break?
 ---
 Any class can set `paise` to 0 or to a negative number and skip `spend`. The compiler does not stop that, because a public field is visible outside the class. The printed line is then no longer the rule. It is only the number someone else wrote. A private field and one method close that door.
 :::
+
+**Say it in the interview:** Encapsulation keeps the balance private so only `spend` can change it, and composition means a car has an engine rather than extending one.

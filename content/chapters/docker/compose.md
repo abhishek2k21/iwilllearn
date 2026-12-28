@@ -32,13 +32,13 @@ Compose har resource ke aage project name ka prefix lagata hai, jo default mein 
 
 `depends_on` startup order set karta hai, service ki readiness nahi. `condition: service_started` sirf itna dekhta hai ki doosra container start ho gaya, yeh nahi ki uske andar ka process port par listen kar raha hai ya nahi. Database jaisi services ke liye `healthcheck` (test command, interval, retries) likhein aur `condition: service_healthy` use karein. Test command ka exit `0` healthy maana jaata hai aur lagataar non-zero exits unhealthy; bina test command ke `service_healthy` kabhi poora nahi hota. Healthcheck ke baad bhi apps mein apna connection retry logic hona chahiye taaki chhote startup gaps handle ho sakein.
 
-Kabhi bhi dependency cycle na banayein jahan `web` `api` par aur `api` `web` par depend kare, warna startup atak sakta hai—order ek taraf hona chahiye, aur agar dono ko ek doosre ki zaroorat ho to retry use karein. (Sample mein `api` `web` par sirf order dikhane ke liye depend karta hai; asli app mein `api` aksar database par depend karta hai.) Healthcheck lagane se pehle manual `curl` se port confirm karein, aur bahut tight interval rakh kar CPU waste na karein.
+Kabhi bhi dependency cycle na banayein jahan `web` `api` par aur `api` `web` par depend kare, warna startup atak sakta hai—order ek taraf hona chahiye, aur agar dono ko ek doosre ki zaroorat ho to retry use karein. Neeche ke example mein `api` healthcheck ke saath `db` par depend karta hai, aur `web` ko `api` ke baad sirf start order chahiye. Healthcheck lagane se pehle manual `curl` se port confirm karein, aur bahut tight interval rakh kar CPU waste na karein.
 
 `docker compose config` `up` chalane se pehle resolved YAML dikhata hai, aur `-f` flags ka order decide karta hai ki kaun si override file jeetegi. Dev file ports ko local rakh sakti hai aur base file se secrets alag rakh sakti hai (sample mein `${}` avoid kiya gaya hai taaki YAML seedha parse ho).
 
 ### up, down, aur ek host
 
-Bina `-d` ke `docker compose up` logs terminal mein dikhata hai aur Ctrl-C se stack ruk jaata hai, jabki `docker compose up -d` use background mein chalaata hai. Uske baad `docker compose ps` status dikhata hai, `docker compose logs api` sirf `api` ke logs dikhata hai, aur `-f` live follow karta hai (follow par Ctrl-C dabane se container nahi rukta). `down` containers aur network hata deta hai, par volume tab tak bana rehta hai jab tak `-v` na lagayein. Dubara `up` chalane par agar config same hai to purane containers reuse hote hain, aur config badalne par recreate hote hain.
+Bina `-d` ke `docker compose up` logs terminal mein dikhata hai aur Ctrl-C se stack ruk jaata hai, jabki `docker compose -p demo up -d` use background mein chalaata hai. Uske baad `docker compose ps` status dikhata hai, `docker compose logs api` sirf `api` ke logs dikhata hai, aur `-f` live follow karta hai (follow par Ctrl-C dabane se container nahi rukta). `down` containers aur network hata deta hai, par volume tab tak bana rehta hai jab tak `-v` na lagayein. Dubara `up` chalane par agar config same hai to purane containers reuse hote hain, aur config badalne par recreate hote hain.
 
 `docker compose pull` nayi images fetch karta hai, lekin chal rahe containers ko nahi badalta—unhe nayi image par recreate karne ke liye baad mein `up -d` chalana padta hai. Migration jaise one-off commands ke liye `up` ke bajay `docker compose run` use karein.
 
@@ -56,7 +56,7 @@ Agar port busy dikhe to koi doosra project same mapping use kar raha hai, jise a
 
 ## Example
 
-`web` loopback pe publish hai. `api` ka koi host port nahi. `APP_MODE` demo hai. Secret is file mein nahi hai.
+`web` loopback pe publish hai. `api` aur `db` ka koi host port nahi. Password gitignored `.env` file se aata hai, aur `${...:?}` password missing hone par Compose ko khaali password se start hone ke bajay turant fail kar deta hai. Yeh output sample hai; naamon mein project prefix laga hai.
 
 ```yaml compose.yaml
 services:
@@ -64,38 +64,64 @@ services:
     image: nginx:1.27
     ports:
       - "127.0.0.1:8080:80"
+    depends_on:
+      - api
     networks:
       - shop
   api:
     image: demo-api:1
+    restart: unless-stopped
     environment:
       APP_MODE: demo
+      DB_HOST: db
+      DB_PORT: "5432"
     depends_on:
-      - web
+      db:
+        condition: service_healthy
+    networks:
+      - shop
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - "pgdata:/var/lib/postgresql/data"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
     networks:
       - shop
 networks:
   shop:
+volumes:
+  pgdata:
 ```
 
-`depends_on` ki list yahan `service_started` jaisa order hai. Healthy alag `healthcheck` maangta hai.
+`web` short list form use karta hai, jo sirf start order hai. `api` long form mein `condition: service_healthy` use karta hai, isliye woh tab tak wait karta hai jab tak `db` ke andar `pg_isready` pass na ho jaaye. `restart: unless-stopped` crash ya Docker restart ke baad `api` ko wapas le aata hai, lekin manual stop ki izzat karta hai.
 
 ```bash compose-up.sh
 docker compose up -d
 ```
 
 ```output
-Network shop created
-Container web started
-Container api started
+ Network demo_shop  Created
+ Volume demo_pgdata  Created
+ Container demo-db-1  Healthy
+ Container demo-api-1  Started
+ Container demo-web-1  Started
 ```
 
-YAML do services aur ek network dikhati hai. Output lines example hain. Yeh page stack start nahi karti. Aapka naam project prefix ke saath alag ho sakta hai.
+YAML teen services, ek network, aur ek volume dikhati hai. Sample mein `Healthy` ka matlab hai ki `api` start hone se pehle `db` ka healthcheck pass ho gaya. Yeh page stack start nahi karti.
 
 Khud try karo. `depends_on` ready kyun nahi, aur `down` volume kyun chhodta hai?
 
 :::answer
-List form sirf itna kehti hai ki `web` ka container pehle start ho. Port sun raha hai ya nahi, healthcheck batata hai. `down` containers aur network hatata hai. Volume tab mitaata hai jab `-v` ho. Bina `-v` ke data rehta hai.
+List form sirf itna kehti hai ki doosra container pehle start ho. Port sun raha hai ya nahi, healthcheck batata hai, isliye `api` `db` par `service_healthy` ka wait karta hai. `down` containers aur network hatata hai. Volume tab mitaata hai jab `-v` ho. Bina `-v` ke data rehta hai.
 :::
 
 ## Common mistakes
@@ -118,10 +144,10 @@ Agle chapter Multi-stage Builds mein aap build stage aur final JRE padhoge.
 
 ## Practice
 
-1. `api` `web` ke start ke turant baad connection refused kyun de sakta hai?
+1. Ek teammate `db` se `healthcheck` hata deta hai lekin `condition: service_healthy` rehne deta hai. `up` par kya hoga, aur fix kya hai?
 
 :::answer
-`depends_on` ki list sirf itna kehti hai ki `web` ka container start ho chuka. Nginx process port sun raha hai ya nahi, yeh healthcheck batata hai. Bina test ke `service_healthy` nahi banta. App ko phir bhi retry chahiye. Pehle `docker compose logs web` padho. Phir curl se host port check karo. Refused ka matlab listener abhi nahi.
+`service_healthy` ke paas wait karne ko kuch nahi bachta: bina healthcheck ke `db` kabhi healthy nahi hota aur `api` start nahi hota. `pg_isready` healthcheck wapas lagao, ya condition ko `service_started` par le jaakar app ko connection retries do. Pehle `docker compose logs db` padho. Plain start ke baad `api` se refused ka matlab hai Postgres abhi sun nahi raha tha.
 :::
 
 2. `docker compose pull` ke baad purana container purani image kyun dikhata hai?
@@ -145,7 +171,7 @@ Service ek container ka description hai: image ya build, ports, env, networks. N
 ---
 `service_started` sirf itna hai ki container process start ho gaya. Woh port sun raha hai ya nahi, yeh healthcheck batata hai. `service_healthy` us check ka wait karta hai. Bina test ke healthy nahi banta. Test ka exit `0` healthy hai.
 
-App ko phir bhi retry chahiye. Cycle mat banao. Tight interval CPU khata hai. Pehle manual curl, phir healthcheck. Sample ki list order dikhati hai, ready nahi.
+App ko phir bhi retry chahiye. Cycle mat banao. Tight interval CPU khata hai. Pehle manual curl, phir healthcheck. Sample mein `web` ki list order dikhati hai, aur `api` healthcheck ka wait karta hai.
 :::
 
 :::qa

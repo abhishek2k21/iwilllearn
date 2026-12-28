@@ -12,7 +12,11 @@ template: concept
 
 Kafka keeps messages on a log so another consumer group can replay them later. By contrast, a billing message like `fee` belongs in a queue where one worker processes it and acknowledges delivery afterward—if the worker crashes before calling `basicAck`, the broker can redeliver the message to someone else. Interviewers ask you to separate exchanges, bindings, and acknowledgments, and in production a `direct` exchange routes the `billing` key to a queue while `basicAck` confirms completion.
 
+Where you'll see this in a real job: task queues for emails, invoices, and image jobs, where each job should run once and failed jobs need a dead-letter queue.
+
 ## Definition
+
+Think of a post office sorting desk. You do not put a letter straight into a worker's tray; the desk reads the address label and drops the letter into the matching tray. The exchange is that desk, the routing key is the label, and the queue is the tray.
 
 RabbitMQ is a message broker where producers publish to an *exchange*, *bindings* route messages by routing key into *queues*, and consumers read via `basicConsume`. When `autoAck` is `false`, a delivered message stays unacknowledged until the consumer calls `basicAck`.
 
@@ -22,7 +26,7 @@ For example, if a `direct` exchange `desk` has a queue `billing.q` bound with th
 
 ### The exchange routes, and the queue holds the message
 
-A producer never publishes straight to a queue by name alone; instead, it specifies an exchange and a routing key. Calling `exchangeDeclare("desk", "direct")` creates a direct exchange where the routing key must match the binding key exactly. Calling `queueDeclare("billing.q", true, false, false, null)` creates the queue: `true` makes it durable across broker restarts, the first `false` marks it non-exclusive so other connections can share it, and the second `false` disables auto-delete so it stays alive after the last consumer disconnects. `queueBind("billing.q", "desk", "billing")` links the queue so only messages with key `billing` arrive.
+A producer publishes to an exchange with a routing key, not straight to a queue. The one exception is the default exchange, where the routing key is the queue name; this chapter uses a named exchange so routing stays explicit. Calling `exchangeDeclare("desk", "direct")` creates a direct exchange where the routing key must match the binding key exactly. Calling `queueDeclare("billing.q", true, false, false, null)` creates the queue: `true` makes it durable across broker restarts, the first `false` marks it non-exclusive so other connections can share it, and the second `false` disables auto-delete so it stays alive after the last consumer disconnects. `queueBind("billing.q", "desk", "billing")` links the queue so only messages with key `billing` arrive.
 
 `basicPublish("desk", "billing", null, body)` sends the payload to `desk` with routing key `billing`, and the direct exchange forwards it to `billing.q`. A message published with key `tax` does not match that binding, so `billing.q` ignores it—and if no binding matches at all, the broker drops the message by default, which is why bindings must exist before publishing. Keep in mind that `fee` is the message body while `billing` is the routing key.
 
@@ -56,6 +60,38 @@ Pick `direct` for billing because the exact routing key `billing` matches that b
 
 This page does not start a broker.
 
+### Ack, nack, and the dead-letter exchange
+
+`basicAck` says the work is done. `basicNack(tag, false, true)` says it failed and asks for requeue, which is right for a brief database outage but dangerous for a poison message: a message that always crashes the worker is redelivered at once, crashes again, and loops forever, starving the queue. `basicNack(tag, false, false)` or `basicReject(tag, false)` drops it from this queue instead. With a dead-letter exchange configured (`x-dead-letter-exchange` on the queue), dropped, expired (TTL), or queue-length-overflow messages are republished to that exchange and land in a dead-letter queue where a human or a slow retry job can inspect them. A common pattern is bounded retries with delay queues, then the dead-letter queue, never an instant infinite requeue.
+
+Two publisher-side settings matter as much. Publisher confirms (`confirmSelect`) tell you the broker accepted the message; without them, a publish into a dead connection can vanish silently. The `mandatory` flag (with a return listener) tells you when a message was unroutable, instead of the default silent drop. Durability needs both halves: a durable queue and persistent messages (`deliveryMode=2`). A durable queue with transient messages survives a restart empty; persistent messages in a non-durable queue disappear with the queue.
+
+Prefetch (`basicQos`) caps unacknowledged messages per consumer. With prefetch 10 and 5 consumers, at most 50 messages are in flight; without a cap, one fast consumer can hoard the whole queue in its buffer while others idle, and a crash redelivers a huge pile at once.
+
+### Quorum queues, not classic mirrored queues
+
+For replicated queues, use quorum queues. A quorum queue replicates with the Raft protocol and needs a majority to accept writes: 3 replicas need 2 alive and tolerate 1 failure; 5 replicas need 3 and tolerate 2. Four replicas also need 3 and still tolerate only 1, so even counts buy nothing; use odd numbers. Classic mirrored queues (`ha-mode` policies) are deprecated and were removed in RabbitMQ 4.0, so do not design new systems on them. Quorum queues are always durable and replicated, which costs more per message than a classic queue; that is the trade for surviving a node loss without losing acknowledged messages, together with publisher confirms.
+
+### Kafka or RabbitMQ?
+
+| | Kafka | RabbitMQ |
+| --- | --- | --- |
+| What it is | Append-only log with offsets and replay | Broker that routes messages into queues |
+| Syntax | Topic, partition, consumer group | Exchange, binding, routing key, queue |
+| When to use | Event streams many readers replay | Tasks one worker runs, complex routing |
+| Speed or memory | High throughput; disk grows with retention | Lower per-message overhead for routing; messages leave after ack |
+| Common pitfall | Using it as a task queue with per-message retries | Expecting replay after ack; there is no offset to rewind |
+
+Pick Kafka when history and replay matter; pick RabbitMQ when routing, per-message ack or nack, priorities, or dead-letter handling matter.
+
+### Failure modes and fixes
+
+| Failure | What happens | Mitigation |
+| --- | --- | --- |
+| Poison message requeued instantly | Crash-redeliver loop blocks the queue | Bounded retries with delay, then dead-letter queue |
+| Publish without confirms | Message lost silently on a dead connection | Publisher confirms plus `mandatory` returns for unroutable messages |
+| Durable queue, transient messages | Restart returns an empty queue | Persistent delivery mode as well as a durable queue |
+| No prefetch limit | One consumer hoards messages; crash redelivers a pile | Set `basicQos` prefetch to a small number |
 ## Example
 
 The routing key is `billing` and `autoAck` is false. Guess whether the consumer will read the body and call `basicAck`, or leave the message unacked, before you read the result.
@@ -142,16 +178,16 @@ The next chapter is ActiveMQ, where a JMS queue gives a message to one consumer 
 
 ## Practice
 
-1. `autoAck` is false and the callback calls `basicAck(deliveryTag, false)`. When does the broker treat this delivery as acknowledged?
+1. A worker always crashes on message `invoice-404` because its amount field is missing, and the code calls `basicNack(tag, false, true)`. What happens to the queue, and what should the code do instead?
 
 :::answer
-After the `basicAck` call. The `false` on `basicConsume` turns auto-ack off, so the delivery is not acknowledged on its own. The second `false` acknowledges only this tag, not every tag before it. The body `fee` is safely removed only after this call has happened.
+The message is requeued and redelivered at once, crashes the worker again, and loops, so healthy messages behind it wait. Instead, retry a bounded number of times with delay for transient errors, then nack without requeue so the dead-letter exchange moves `invoice-404` to the dead-letter queue for inspection.
 :::
 
-2. Where does `fee` stay if the worker crashes before `basicAck`?
+2. A quorum queue has 4 replicas and one node is already down for maintenance. How many more node failures can it tolerate, and what replica count would you choose instead?
 
 :::answer
-The message stays unacknowledged. The broker does not treat it as gone. When the connection closes, it can deliver that `fee` again. That is not `poll()`, because no item was removed from a local list and deleted. The ack belongs after the work, not before the work.
+Four replicas need a majority of 3, so with one node down only 3 remain and it tolerates zero more failures. Choose an odd count: 3 replicas tolerate 1 failure, and 5 tolerate 2, so 5 is the count that actually buys more safety.
 :::
 
 ## Interview Q&A
@@ -179,3 +215,5 @@ Why should the binding exist before the publish?
 ---
 A direct exchange puts a message on a queue only when the routing key matches a binding. `queueBind` attaches the key `billing`, so `basicPublish` on that key carries `fee` to `billing.q`. Without the bind the message is unroutable and is dropped by default. The key `tax` does not match this binding.
 :::
+
+**Say it in the interview:** "Producers publish to an exchange; bindings and routing keys decide which queues get a copy." "Ack after the work, nack poison messages to a dead-letter queue, and use quorum queues for replication." 

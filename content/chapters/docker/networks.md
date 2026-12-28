@@ -44,6 +44,12 @@ Yeh teen errors teen alag problems batate hain: "Could not resolve host" ka matl
 
 Log aksar `inspect` se IP copy karke config mein daal dete hain, aur container recreate hote hi IP badalne par app toot jaati hai. Iske bajay runtime par `-e` se `API_BASE=http://api:8080` pass karein—IP ko image mein bake karne se do galtiyan ek saath hoti hain (layer mein hardcoded address, aur woh bhi unstable). Restart policy crash par container dubara chala sakti hai, par IP ko stable nahi banati; stable identifier sirf naam hai. Jab koi container attached na ho to `docker network rm demo-net` se network hata sakte hain, par default `bridge` ko kabhi delete mat karein.
 
+### Alias, internal network, aur busy port
+
+Container ek network alias se bhi jawab de sakta hai, `docker network connect --alias db demo-net postgres-1`, isliye container ka naam badalne par bhi app config mein stable naam `db` rehta hai. Compose mein kisi network par `internal: true` uska bahar ka raasta hata deta hai: containers aapas mein baat kar sakte hain, lekin woh network akela internet tak nahi pahunch sakta, jo us database ke liye achhi jagah hai jise sirf api ko pahunchna chahiye. Agar api ko bahar ki service bhi call karni hai, to use ek doosre normal network se bhi jodo.
+
+Failure mode: jab koi aur container ya host process `8080` pakde hue ho, to `docker run -p 8080:80` turant "port is already allocated" ke saath fail hota hai. Fix alag host port hai, `-p 8081:80`; container port `80` hi rehta hai kyunki app wahi sunta hai. Kuch kill karne se pehle `docker ps` se dekho ki port kisne pakda hai.
+
 | | User-defined bridge | Default bridge |
 | --- | --- | --- |
 | Kya hai | Aapka network, naam se DNS | Docker ka purana shared bridge |
@@ -64,10 +70,12 @@ docker run -d --name web --network demo-net -p 127.0.0.1:8080:80 nginx:1.27
 docker run -d --name api --network demo-net demo-api:1
 ```
 
+Neeche ka output sample hai.
+
 ```output
-demo-net
-web
-api
+9f2c1a4b8e7d6c5a4b3a291817161514131211100f0e0d0c0b0a090807060504
+a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90
+b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1
 ```
 
 Yeh curl `web` container ke andar chalta hai. `localhost` yahan galat hota. Naam `api` sahi hai. 

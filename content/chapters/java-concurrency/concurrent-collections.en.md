@@ -14,6 +14,8 @@ A `HashMap` is not built for concurrent `put()` calls from multiple threads: ent
 
 ## Definition
 
+Picture a register where every key has its own page. Two clerks can write on two different pages at once, and the clerk who changes one page locks only that page, not the whole register.
+
 A `ConcurrentHashMap` is a thread-safe map that multiple threads can read and write at the same time without locking the whole map. Its retrievals are **weakly consistent**, meaning a `get()` on a key reflects the most recent completed update for that key. Methods like `merge()` combine the lookup, insert, and update of a single key into one atomic step. For example, two `merge()` calls adding `50` to `"math"` result in `100` from `get()`, while passing a `null` value throws `NullPointerException`.
 
 ## How it works
@@ -45,6 +47,24 @@ An iterator over a `ConcurrentHashMap` never throws `ConcurrentModificationExcep
 | Common pitfall | `put` from two threads | A separate `put` after `containsKey` |
 
 Which one should you pick? Use a `HashMap` when one thread writes. Use a `ConcurrentHashMap` when two threads change one key, and do the compound step with `merge` or `putIfAbsent`.
+
+### compute: atomic, but keep the function short
+
+`compute(key, fn)` and `computeIfAbsent(key, fn)` do the read, the decision, and the write for one key as one atomic step, so two threads cannot both create a value for the same absent key. Returning `null` from the function removes the entry, or stores nothing if it was absent. The catch is that the function runs while that key's bin is locked: a slow function blocks other updates to keys in the same bin, and calling `compute` on the same map from inside the function can throw `IllegalStateException` or stall. Keep the function short, and never update the same map inside it.
+
+### CopyOnWriteArrayList: pay on write, read for free
+
+`CopyOnWriteArrayList` is the list cousin. Every `add` or `remove` copies the whole internal array, so a write costs O(n) time and a fresh array, while reads take no lock at all. Its iterator is a true snapshot of the array it started with, which is stronger than the weakly consistent iterator above, and it never throws `ConcurrentModificationException`. That trade suits read-heavy lists that change rarely, such as registered listeners. It is a poor fit for a large list with frequent writes, where every write copies everything.
+
+| | ConcurrentHashMap iterator | CopyOnWriteArrayList iterator |
+| --- | --- | --- |
+| What it is | Weakly consistent view | Snapshot of the starting array |
+| Syntax | `marks.keySet().iterator()` | `marks.iterator()` |
+| When to use | Updates during iteration are acceptable | Iteration must see one fixed state |
+| Speed or memory | No copy, updates may or may not appear | Write copies the array, O(n) |
+| Common pitfall | Treating it as a snapshot | Frequent writes on a big list |
+
+Which one should you pick? A map with many writers wants `ConcurrentHashMap`; a list read far more than it is written wants `CopyOnWriteArrayList`. The copy cost is the price of the snapshot.
 
 ## Example
 
@@ -107,6 +127,37 @@ null rejected
 
 The first return is `null`, which means there was no value yet. `String.valueOf` prints the word `null`. The second call returns the stored `100`, so `50` is ignored. The null put on `lab` does not change the map. The last line reads `math` and prints `100`. This file is one thread, so the returns stay in order.
 
+The iterator starts, then `30` is added. Guess the three lines.
+
+```java CowSnapshot.java run
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public class CowSnapshot {
+    public static void main(String[] args) {
+        // the iterator keeps the array it started with
+        CopyOnWriteArrayList<Integer> marks = new CopyOnWriteArrayList<>();
+        marks.add(10);
+        marks.add(20);
+        Iterator<Integer> it = marks.iterator();
+        marks.add(30);
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+        System.out.println(marks);
+    }
+}
+```
+
+**Expected output**
+
+```output
+10
+20
+[10, 20, 30]
+```
+
+The iterator holds the old array with `10` and `20`, so `30` never appears in the loop. The list itself did change, which the last line shows. That frozen view is the snapshot you paid for with the copy on `add`.
+
 Try it yourself. Two threads run `if (!marks.containsKey("math")) marks.put("math", 50)`. Does a `ConcurrentHashMap` make that pair safe?
 
 :::answer
@@ -119,7 +170,10 @@ It does not. Both threads can see the key as absent, then both can `put`. The se
 - Checking `containsKey` and then calling `put`. That pair is still a race on this map.
 - Calling the iterator a snapshot. An update in the middle may or may not appear, and there is no exception.
 - Trying to store a `null` value. You get `NullPointerException`, which a `HashMap` would not throw for a null value.
-- Calling two `merge` calls on two keys one atomic story. The boundary is one key.
+
+- Doing slow work, or updating the same map, inside a `compute` function. The bin stays locked while it runs.
+
+- Using `CopyOnWriteArrayList` for frequent writes. Every write copies the whole array.
 
 ## Summary
 
@@ -133,16 +187,16 @@ The next chapter is Deadlock and livelock. There a circle of waits breaks with o
 
 ## Practice
 
-1. Why does `MergeScores` print `100`, whichever thread merges first?
+1. Two threads merge into `"science"`: one merges `30`, the other merges `40`, then a third merges `-5`, all with `Integer::sum`. After the joins, what does `get("science")` return?
 
 :::answer
-The first `merge` finds `math` absent and stores `50`. The second adds `50` on that same key and stores `100`. `merge` on one key is atomic, so the two `50`s do not erase each other. Both joins happen before `get`.
+`65`, because 30 + 40 - 5 = 65. The first merge stores `30`, and each later merge adds to the current value atomically on that one key, so no delta is lost whatever the order.
 :::
 
-2. Why is the third line of `PutIfAbsent` not `stored`?
+2. A `CopyOnWriteArrayList` holds `[5, 15]`. An iterator is created, then `25` is added, then the iterator is drained. What does the iterator print, and what is the list afterwards?
 
 :::answer
-`put("lab", null)` throws `NullPointerException`. The catch prints `null rejected`. The map does not keep a null value. `math` still holds `100`, so the last line is `100`. The second `putIfAbsent` never replaced it with `50`.
+The iterator prints `5` and `15` only, because it holds the snapshot array from before the add. The list itself is `[5, 15, 25]`. The add copied the array instead of changing the one the iterator sees.
 :::
 
 ## Interview Q&A
@@ -170,3 +224,11 @@ Why is the iterator not a snapshot?
 ---
 The iterator does not throw `ConcurrentModificationException`. An update that happens during the iteration may or may not appear. That is called weakly consistent. `size` can also be a transient state while other threads are writing. The sample reads one key with `get`, after `join`.
 :::
+
+:::qa
+When is CopyOnWriteArrayList the right choice, and when is it a trap?
+---
+It fits a list that is read constantly and written rarely, like a listener list, because reads take no lock and iterators see a stable snapshot. It is a trap when writes are frequent or the list is large, because every write copies the whole array. `CowSnapshot` shows the snapshot: the iterator prints `10` and `20` even after `30` is added.
+:::
+
+Say it in the interview: "`ConcurrentHashMap` makes one key's update atomic with `merge` or `compute`, rejects nulls so `null` can mean absent, and its iterator is weakly consistent, not a snapshot. For a read-heavy list I would pay the copy cost of `CopyOnWriteArrayList` instead."

@@ -14,6 +14,8 @@ A single order touches a balance, a menu, a session, and events. Forcing all fou
 
 ## Definition
 
+Start with an analogy: a house has a safe, a fridge, a pocket, and a diary — money in the safe, food in the fridge, the ticket in your pocket, daily notes in the diary. Put everything in one box and either the money gets lost or the food rots. Choosing a store is the same: each fact in its right place, and the question decides the place.
+
 Choosing a store means writing the command for your daily question first, and picking the product name second. In data modeling, a balance update belongs in a row, a menu in a JSON document, a session in a key, and events in an append-only log. Even if one ID like `o1` appears across several shapes, there should be only one source of truth for each fact.
 
 For example, `SELECT balance FROM accounts WHERE id = 7` fetches the bill, `findOne` loads the menu, `GET session:s1` checks login, and a consumer reads `paid`.
@@ -47,6 +49,14 @@ Whenever a new feature arrives, write the question first: "Will multiple consume
 Which one should you pick? Write a separate question for each fact—there is no rule that one database must hold all four.
 
 A small app often needs just two stores: a relational table and Redis. Add a document store or a log only when menus grow complex or multiple consumers need the same events, rather than spinning up four products on day one. Every extra store adds backups, credentials, and on-call overhead. If `SELECT` and `GET` cover your needs, stop there. Cassandra enters the picture when many ordered rows sit under one key without joins (covered in the next chapter), and a graph database fits when your daily query is who connects to whom—neither of which applies to a simple menu and balance.
+
+### Failure modes and mitigations
+
+The sneakiest failure is the dual-write: you wrote the balance to the table, then forgot or crashed before sending the event to the log, and now two stores tell two truths. The mitigation is the outbox pattern — write the event into an outbox table inside the same transaction, and let a separate process relay it to the log. Never treat writing to two stores as atomic.
+
+The second failure is opening a new store per fact. Four stores mean four backups, four passwords, four on-calls. The math is simple: a small app usually needs just a table and Redis; add a third store only when its question is daily and the first two cannot answer it directly.
+
+DynamoDB fits this chapter because it is a managed store between key-value and document. It uses *single-table design*: many record types in one table, with partition-key and sort-key patterns answering different questions. A *GSI* (global secondary index) lets you ask by a different key, but it is eventually consistent and costs extra; an *LSI* (local secondary index) keeps the same partition key with a different sort, but must be decided when the table is created. The hot partition pain exists here too: if all traffic hits one key, that slice overheats while the rest of the table sits idle. For capacity, *on-demand* charges per request and absorbs spikes, while *provisioned* books capacity ahead — cheaper when traffic is stable, but spikes get throttled. All of this is the price of writing access patterns first: in DynamoDB, changing the question later is expensive.
 
 ## Example
 
@@ -112,16 +122,16 @@ The next chapter is Cassandra, where the partition key chooses the node and clus
 
 ## Practice
 
-1. Why are the balance and the session in different stores?
+1. In a food app, restaurant search filters by city and cuisine, and order status is polled every 5 seconds. What do you pick for search and for status, and why?
 
 :::answer
-A balance must not be wrong, so it uses the table behind SELECT. A session is one key and can die soon, so GET and EX fit. Redis eviction is loss for a balance. For a session, logging in again is enough.
+Search belongs on a document or table with an index, because the question filters on fields, not one key. Status is a key lookup, so a Redis key `order:o9:status` with `GET` and a short TTL is direct. The order table stays the source of truth; Redis holds only a copy.
 :::
 
-2. If `o1` is in both a document and a table, where do you read the bill?
+2. Your team wants to create the DynamoDB table first and think of questions later. What breaks, and when is a GSI the fix and when is it not?
 
 :::answer
-From the table. The document is for showing the menu. The source of the balance is the table. Read the bill from the document and you can show an old price. Keep one source for one fact.
+In DynamoDB the key design is the question; a wrong partition key turns queries into scans or a hot partition. A GSI can add one more question, but it is eventually consistent, costs money, and does not fix a hot partition. The real fix is writing access patterns first.
 :::
 
 ## Interview Q&A
@@ -149,3 +159,5 @@ If one id is in several shapes, which one is the source?
 ---
 Each fact has one source. The balance of o1 is the table. The menu is the document. A cache can be a copy. It is not the source. A log is a record of events, not a place for the balance. Read the bill from two places and you get two truths.
 :::
+
+**Say it like this:** "I write each fact's question separately — balance in a table because mistakes are costly, session in a key because it is small and short-lived — and I keep exactly one source of truth per fact."

@@ -44,6 +44,12 @@ Private repo ka password `ARG` se Dockerfile mein likhna history mein leak chhod
 
 `docker history demo-api:1` mein aapko `COPY app.jar` aur `USER` dikhna chahiye, `mvn` nahi. Size zero nahi hogi kyunki JRE khud badi hoti hai, lekin compiler ab gayab hai; jab tak aapne chhoti base test na ki ho, Debian-based Temurin hi rakhein (distroless mein shell nahi hota aur Alpine par musl ki wajah se Java kabhi-kabhi ajeeb fail kar sakta hai). Agar jar missing hai to `COPY` fail karega, isliye pehle `--target build` se path confirm karein aur production run par entrypoint override na chhodein (yeh page `docker build` nahi chalata).
 
+### JRE ya distroless, aur size ki bachat
+
+Sample numbers lo: agar build stage JDK, Maven, source, aur cache ke saath `700MB` hai, aur final stage `190MB` JRE plus `18MB` jar hai, to ship hone wali image `208MB` ki hogi. Bachat `700 - 208 = 492MB` hai, lagbhag 70 percent, aur yeh bachat baad ki layer mein file delete karne se nahi aati; woh layers final image mein aati hi nahi hain.
+
+Distroless final image ek kadam aur aage jaati hai: usme runtime aur tumhari jar hoti hai, lekin shell nahi, package manager nahi, aur `useradd` bhi nahi. Isse attacker ke kaam ke tools hat jaate hain, lekin tum `docker exec ... sh` wali debugging bhi kho dete ho, isliye logs aur `inspect` par nirbhar rehna padta hai. Distroless mein numeric `USER 10001` likhte hain kyunki wahan naam banane ke liye user database hi nahi hota. Seekhte time plain JRE image choose karo, kyunki shell debugging mein madad karta hai; distroless tab choose karo jab team sirf logs se debug karne ko taiyaar ho. Alpine bhi chhoti hai, lekin woh glibc ki jagah musl libc use karti hai, isliye ship karne se pehle apna Java app us par test karo.
+
 | | Single-stage JDK | Multi-stage final |
 | --- | --- | --- |
 | Kya hai | Ek `FROM`, compiler final mein | Build stage alag, final sirf runtime |
@@ -62,6 +68,9 @@ Do `FROM` hain. Final image mein Maven nahi aata. `skipTests` is example ki limi
 FROM eclipse-temurin:21-jdk AS build
 WORKDIR /src
 COPY pom.xml pom.xml
+COPY mvnw mvnw
+COPY .mvn .mvn
+RUN ./mvnw -q dependency:go-offline
 COPY src src
 RUN ./mvnw -q -DskipTests package
 FROM eclipse-temurin:21-jre
@@ -78,6 +87,8 @@ Final history mein `mvn` nahi hona chahiye. Sizes example hain.
 ```bash history-final.sh
 docker history demo-api:1
 ```
+
+Neeche ka output sample hai.
 
 ```output
 IMAGE          CREATED BY                                      SIZE

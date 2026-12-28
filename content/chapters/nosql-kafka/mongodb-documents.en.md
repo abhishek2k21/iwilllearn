@@ -14,6 +14,8 @@ A restaurant screen needs the restaurant name, menu, and prices all at once. Put
 
 ## Definition
 
+Start with an analogy: the papad comes on the same plate as the thali because it belongs to that thali alone, but the water jug is shared by the whole table, so it sits separately. Embedding is the papad; referencing is the jug. What belongs to one parent goes inside; what everyone shares stays outside, linked by id.
+
 *Embedding* stores a related piece of data directly inside the same document, while *referencing* keeps shared data in a separate document and points to it with an ID. Annapurna's menu (idli at 40 and dosa at 70) is embedded because it belongs to that restaurant alone, whereas the city `pune` is referenced by ID because many restaurants share it.
 
 For example, the `menu` array lives inside the restaurant document, while `cityId` stores only `"pune"` and the full city record sits in the `cities` collection.
@@ -49,6 +51,14 @@ The second argument to `findOne` is a projection—for instance, `{ "menu.price"
 Which one should you pick? Embed the menu because it is small and exclusive to this restaurant, and reference the city by ID because many restaurants share it.
 
 Your UI code mirrors that split: the restaurant page calls `findOne` once to render the menu list, and runs a second query for the city name only when the header needs to display it (skipping that extra query if the ID alone suffices). Keep unbounded order history out of the restaurant document by giving each order its own document with a `restaurantId` reference, and move long ingredient lists or recipes out too if the screen rarely loads them—keep the small price array inside and long, growing lists outside. Updating an embedded menu item uses a positional operator in `updateOne`, whereas renaming a referenced city updates one document in `cities` without touching any restaurant record, keeping writes fast and consistent across every screen.
+
+### Failure modes and mitigations
+
+The first failure is the unbounded array: keep pushing every order or comment into the same document and it grows fat. Do the math: at roughly 200 bytes per comment, 100,000 comments are 200 x 100,000 = 20,000,000 bytes, about 19 MB — past the 16 MB limit, and the write fails. Long before the limit, every read lifts the whole heavy document. The mitigation is to keep a growing list in its own collection linked by the parent id, and embed only a small bounded slice, such as the first 3 comments.
+
+The second failure is the orphaned reference: MongoDB has no foreign keys, so you can write `cityId: "pune"` when no such city document exists, and deleting a city leaves restaurant references dangling. The mitigation lives in code: check on write, or block the delete, because the database will not stop you.
+
+The third failure is joining everywhere with `$lookup`. Joins are possible, but they are expensive, and needing one on a daily screen signals that something should have been embedded, or a small field like `cityName` deliberately duplicated with the rename cost understood. MongoDB does have multi-document transactions, but they are neither as cheap nor as routine as relational ones; design so one document update is enough, because a single-document update is atomic.
 
 ## Example
 
@@ -116,20 +126,20 @@ One. The `name` of `_id: "pune"` in `cities` changes. Restaurants keep only `cit
 - **Rename.** The city name changes one document, not a hundred.
 - **Limit.** Move a long history out before you approach 16 MB.
 
-The next chapter is Filter and projection, where Asha's orders sum to 250 and the chef does not reach the client.
+The next chapter is Filter and projection, where Pune's orders sum to 110 and the chef does not reach the client.
 
 ## Practice
 
-1. Where do idli and dosa live, and which query returns the dosa price?
+1. A blog post keeps receiving comments, possibly thousands. The author's name appears on many posts. What do you embed and what do you reference?
 
 :::answer
-Both live in the `menu` array of restaurant `r1`. `db.restaurants.findOne({ _id: "r1" })` returns the whole document. The dosa price 70 is in that array. A separate menu collection is not needed.
+Comments go in their own collection, each with a `postId`, because the list grows without bound and would push the post document toward 16 MB. The author is a reference via `authorId`, because many posts share the name and a rename should change one place. Only title, body, and tags stay embedded in the post.
 :::
 
-2. Why is the field `cityId` and not `cityName`?
+2. One comment is 200 bytes. How big is a post document with 50,000 embedded comments, and what happens?
 
 :::answer
-The city belongs to many restaurants. The name lives once in `cities`. `cityId` points at that document. Copy the name and a rename becomes a hundred writes.
+200 x 50,000 = 10,000,000 bytes, about 9.5 MB. The limit is 16 MB, so the write still works, but every read lifts 9.5 MB and continued growth crosses the limit and fails writes. Keep comments in their own collection.
 :::
 
 ## Interview Q&A
@@ -157,3 +167,5 @@ Which design wins on a rename?
 ---
 Reference. One name changes in cities. Restaurants keep only cityId. With a copy, that name lives in every document, and the rename writes all of them. Keep an id for a shared fact.
 :::
+
+**Say it like this:** "I embed data that is small, belongs to one parent, and is always read with the parent; I reference by id what is shared or grows without bound, because a document is capped at 16 MB."

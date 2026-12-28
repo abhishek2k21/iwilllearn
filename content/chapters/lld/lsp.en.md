@@ -46,6 +46,61 @@ The fix is for every subclass to return a valid number, just like `Bike` and `Ca
 
 When the parent type should return a number, take a number from the child, because a different price is allowed and a throw breaks the caller.
 
+### Square and rectangle, the classic break
+
+A square is a rectangle in maths, so `Square extends Rectangle` looks right. Watch the caller. It sets width `5`, then height `4`, and expects area `20`, because that is what `Rectangle` promises. `Square` overrides both setters to keep both sides equal, so the second call also changes the width, and the area is `16`. No exception, no compile error, just a wrong number. That silent surprise is an LSP break.
+
+```java SquareBreak.java run
+class Rectangle {
+    int width;
+    int height;
+
+    void setWidth(int width) {
+        this.width = width;
+    }
+
+    void setHeight(int height) {
+        this.height = height;
+    }
+
+    int area() {
+        return width * height;
+    }
+}
+
+class Square extends Rectangle {
+    @Override
+    void setWidth(int width) {
+        this.width = width;
+        this.height = width;
+    }
+
+    @Override
+    void setHeight(int height) {
+        this.width = height;
+        this.height = height;
+    }
+}
+
+public class SquareBreak {
+    public static void main(String[] args) {
+        // The caller holds Rectangle and expects 5 * 4. The square answers 16.
+        Rectangle shape = new Square();
+        shape.setWidth(5);
+        shape.setHeight(4);
+        System.out.println("expected 20 got " + shape.area());
+    }
+}
+```
+
+**Expected output**
+
+```output
+expected 20 got 16
+```
+
+Two rules name the break. A precondition is what the caller must give: the child must not demand more than the parent, so if `Ride.fare` accepts `0` km, a child that throws on `0` has strengthened the precondition. A postcondition is what the method promises back: the child must not promise less, so if the parent fare is never negative, a child returning `-10` has weakened the postcondition. The fix for the shapes is to drop the setters or the inheritance: make both implement a `Shape` interface with `area()`, or make the rectangle immutable so width and height are set once in the constructor. When a child keeps fighting the parent's promise, composition or a shared interface is usually the honest shape.
+
 ## Example
 
 What will the bike and the cab return at four kilometres? Guess both numbers before the output.
@@ -157,10 +212,10 @@ The next chapter is ISP and DIP, where a small `PayPort` holds only `pay` and ch
 
 ## Practice
 
-1. What is `fare(4)` on `Ride bike = new Bike()`, and why does the parent's `10 * km` not run?
+1. What are `fare(7)` on `Ride bike = new Bike()` and on `Ride cab = new Cab()`, and why is neither a break?
 
 :::answer
-`20`. The object is `Bike`, so `5 * 4` runs. The variable's type `Ride` does not choose the body of the call. `@Override` puts the child's body on the parent's signature. A number arrives, so the caller is not surprised. The cab returns `60` the same way.
+The bike returns `35` from `5 * 7` and the cab returns `105` from `15 * 7`. Neither is a break because both return an `int` fare, which is all the parent promised. The price may differ; the kind of answer may not.
 :::
 
 2. Why is `BrokenCab` a break on the parent type, while a cab at `60` is not a break?
@@ -194,3 +249,5 @@ If override is wrong, which body runs?
 ---
 `@Override` makes the compiler match the name and the arguments to the parent. A different spelling creates a new method and the parent's `10 * km` keeps running. The caller expects the child's formula and receives the parent's `40`. In this sample `@Override` is on the bike and the cab, so `20` and `60` come from the child's body.
 :::
+
+**Say it in the interview:** A child must keep the parent's promise: it must not demand more from the caller or promise less back, which is why a square breaks a mutable rectangle.

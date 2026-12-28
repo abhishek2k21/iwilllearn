@@ -2,99 +2,177 @@
 title: "LRU cache"
 slug: lru-cache
 section: lld
-description: "Capacity 2 pe get 1 key ko recent banata hai, isliye put 3 key 2 nikalta hai. Miss nayi key insert nahi karta."
-tags: ["lru", "cache", "evict"]
+description: "O(1) get aur put ke liye HashMap plus doubly linked list, exact eviction trace, aur existing key update karne pe koi evict kyun nahi hona chahiye."
+tags: ["lru", "cache", "evict", "linked-list"]
 code: java
 template: concept
 ---
 
 ## Why it matters
 
-Agar koi cache bina soche-samjhe kisi bhi key ko nikaal de, to woh us key ko bhi hata sakta hai jise caller ne abhi-abhi padha hai. Least Recently Used (LRU) ka matlab hai ki `get` bhi utna hi use hai jitna `put`, isliye cache ko insertion order ke bajaye access order yaad rakhna padta hai. Interviewer aksar poochta hai ki `get` ke baad kaun si key evict hogi. Asli systems mein bhara hua cache sabse purani unused key ko hataata hai, aur missing `get` par cache ka size nahi badhta.
+Cache kuch garam item paas rakhta hai taaki slow store kam chhua jaaye. Woh full ho aur naya item aaye to kuch jaana hoga. Galat item nikala to agli request miss hogi, slow store pe jaayegi, aur cache kuch nahi kamayega. LRU — least recently used — shart lagata hai ki jo haal mein use hua woh jald phir use hoga. Yeh sabse zyada poochhe jaane wale design sawalon mein se hai kyunki naive version slow hai aur tez version ko do structure ek saath kaam karte chahiye.
+
+Asli job mein: database buffer pool, CDN edge, aur CPU cache, sab recency ya uske kareebi rishtedaar se evict karte hain.
 
 ## Definition
 
-LRU cache ek fixed-capacity store hai jo bhar jaane par sabse kam recently use hui key ko hata deta hai. Jo `get` kisi key ko dhoondh leta hai woh use most-recent end par le jaata hai, jabki missing key par `get` bina kuch insert kiye `miss` return karta hai.
-
-Chhota example: capacity `2` par `put 1`, `put 2`, `get 1`, aur `put 3` key `2` ko evict karta hai; capacity `1` par `get 9` `miss` deta hai aur size `0` hi rehta hai.
+Ek chhoti desk samjho jisme teen kitaabein aati hain. Jab bhi aap kitaab padhte ho, use pile ke upar wapas rakh dete ho. Chauthi kitaab aaye aur desk full ho to sabse neeche wali kitaab — jo sabse der se chhui nahi gayi — shelf pe wapas jaati hai. Wahi neeche wali kitaab **least recently used** entry hai. **Get** use gina jaata hai, bilkul **put** ki tarah, kyunki kitaab padhna hi use garam banata hai.
 
 ## How it works
 
-### Access order get ko use maanta hai
+### Pehle requirements
 
-`RecentBox` `new LinkedHashMap<>(16, 0.75f, true)` banata hai. Yahan `16` sirf shuru ki internal bucket capacity hai (cache ki limit nahi), `0.75f` resize ka load factor hai, aur teesra argument `true` default insertion order (`false`) ke bajaye access order enable karta hai. Access order mein har `get` aur `put` entry ko most-recent end par bhej deta hai, jisse iteration ki pehli key hamesha least-recent (eldest) rehti hai.
+- Fixed capacity, banate waqt chuni hui. Capacity 0 mana hai; jo cache kuch nahi rakhta woh bug hai, design nahi.
+- `get(key)` value ya saaf miss lautata hai, aur key ko most recent banata hai.
+- `put(key, value)` insert ya update karta hai, key ko promote karta hai, aur size capacity se badhe to least recent key evict karta hai.
+- Dono operation O(1) average time mein chalte hain. Victim dhoondhne ke liye poora cache scan nahi hota.
+- Existing key update karne pe kabhi koi evict nahi hota, cache full ho tab bhi nahi.
 
-`put` pehle `map.put` chalata hai: agar `map.size() <= cap` ho to woh `"put " + key` return karta hai; agar size `cap` se bada ho jaaye, to `keySet().iterator().next()` se sabse purani key nikaal kar `remove` karta hai aur `"put " + key + " evict " + eldest` return karta hai. Size check `put` ke baad rakhne se nayi key pehle recent end par safe ho jaati hai aur purani key bahar jaati hai—agar pehle evict karte, to galti se wahi key nikal sakti thi jise aap refresh kar rahe the.
+Scope se bahar: time se expiry (TTL), byte mein size, aur thread safety. Har ek neeche naam wali extension hai, chupchaap chhodi hui cheez nahi.
 
-`LruTrace` ko capacity `2` par trace karein: `put(1, "A")` aur `put(2, "B")` se order `1, 2` banta hai. Phir `get(1)` `"A"` return karke key `1` ko recent end par le jaata hai, jisse order `2, 1` ho jaata hai. Jab `put(3, "C")` size ko `3` karta hai, to eldest key `2` evict hoti hai (`put 3 evict 2`), isliye `get(2)` `miss` aur `get(3)` `C` deta hai. Agar access order `false` hota, to `get(1)` order nahi badalta aur `put(3, "C")` hot key `1` ko hi nikaal deta.
+### Classes: do structure kyun
 
-### Miss insert nahi karta
+```text
+LruCache  capacity, map (key -> node), head, tail
+Node      key, value, prev, next
+          head = least recent end, tail = most recent end
+get       map lookup, move node to tail
+put       map lookup or new node, move to tail, evict head if over capacity
+```
 
-`get` mein agar `map.get(key)` `null` de, to method bina `map.put` kiye turant `"miss"` return kar deta hai. Kyunki is sample ki values `"A"` se `"E"` hain (kabhi `null` nahi), `null` ka matlab saaf hai ki key maujood nahi hai. `LruMiss` (capacity `1`) mein khaali map par `get(9)` `miss` deta hai aur size `0` hi rehta hai, taaki galat ya missing keys cache ko na bharein.
+Koi ek structure kaafi nahi hai. `HashMap` key O(1) mein dhoondhta hai lekin order ke baare mein kuch nahi jaanta, isliye least recent key dhoondhna matlab sab scan karna: O(n). Linked list perfect order rakhti hai aur jaane hue node ko O(1) mein hata sakti hai, lekin key dhoondhna matlab list pe chalna: O(n). Saath mein woh ek doosre ki kamzori dhakte hain: map aapko node seedha deta hai, aur doubly linked list us node ko unlink karke chaar pointer theek karke tail pe dobara link karne deti hai, sab O(1). List doubly linked honi chahiye, kyunki unlink ko previous node chahiye; sirf `next` pointer hon to use dhoondhne ke liye scan karoge. Dummy head aur tail node dono sire ke special case hatate hain, isliye insert aur remove code ka teen ki jagah ek raasta hota hai.
 
-Uske baad `put(4, "D")` size `1` karta hai (jo `cap` ke barabar hai, isliye koi eviction nahi), aur `put(5, "E")` size `2` hone par `4` ko evict kar deta hai (`put 5 evict 4`). Capacity `1` hone se sirf ek recent key zinda rehti hai, isliye `get(4)` `miss` aur `get(5)` `E` deta hai.
+### Design flow: get aur put
 
-Java ka `LinkedHashMap` `removeEldestEntry` naam ka hook bhi deta hai jo `true` return karne par eldest entry khud delete kar deta hai, lekin yeh code use override nahi karta taaki `put` khud `oldest` nikaal kar `"put " + key + " evict " + oldest` string mein evicted key ka number dikha sake.
+`get`: node map mein dekho. Na mile matlab miss value lautao aur kuch mat badlo — miss ko insert nahi karna chahiye, warna fail hue lookup cache ko kachre se bhar denge. Mile matlab node unlink karo, tail pe most recent banke link karo, value lautao. `put`: key hai to uski value update karo aur tail pe le jao; size nahi badalta, koi evict nahi hota. Key nayi hai to tail pe node banao, map mein jodo, aur size ab capacity se badhe to head node evict karo: use list se hatao aur, khaaskar, map se bhi. Map se hatana bhoolna ghost key chhod deta hai jise `get` ab bhi dhoondh leta hai. Insert ke baad evict karo, pehle nahi, taaki naya node surakshit recent sire pe baithe aur victim sach mein least recent ho.
 
-### Update size nahi badhata
+Java yeh idea pehle se deta hai: access-order `true` wala `LinkedHashMap` aur override kiya `removeEldestEntry`. Asli code mein jab fit ho to wahi use karo. Interview mein haath se bana version banao jab poochha jaaye, kyunki sawal yahi test karta hai ki aap jaante ho woh kaam kyun karta hai. Imaandaari ki baat bhi note karo: HashMap operation O(1) average hain, guaranteed nahi; buri hash collision unhe gira sakti hai, aur "average" bolna hi sahi daava hai.
 
-Pehle se maujood key par `put` karne se uski value update hoti hai aur access order mein woh recent end par chali jaati hai, par `map.size()` nahi badhta—eviction sirf tab chalta hai jab koi nayi key size ko `cap` se paar le jaaye. Interview mein yeh farq saaf batao: full cache mein nayi key purani key ko evict karti hai, jabki purani key par dubara `put` sirf uski recency refresh karta hai.
+### Trade-offs
 
-Dhyan rahe ki `16` aur `0.75f` sirf `LinkedHashMap` ki internal growth settings hain; cache ki asli limit sirf `cap` field (`2` ya `1`) hai jise `put` check karta hai.
+| | HashMap + doubly linked list | LinkedHashMap access-order | Keys ki ArrayList | LFU (least frequently used) |
+| --- | --- | --- | --- | --- |
+| Kya hai | Haath se bana LRU | Library LRU | Victim ke liye scan hoti list | Sabse kam use count evict |
+| Syntax | Prev/next wala Node + map | `new LinkedHashMap<>(16, 0.75f, true)` | `list.remove(0)` | Har key ka count + bucket |
+| Kab use karein | Interview, custom rule | Asli Java code, plain LRU | Bahut chhoti capacity, sirf sikhana | Stable garam set, scan se bachav |
+| Speed ya memory | O(1) average get/put | O(1) average get/put | O(n) move aur search | Dhyaan se O(1), zyada memory |
+| Aam galti | Evict pe map se hatana bhoolna | Access-order flag false reh jaana | Promote mein poora shift | Purani popular item kabhi nahi jaati |
 
-| | Access order | Insertion order |
+Production code mein `LinkedHashMap` chuno aur jab design khud sawal ho to haath se bana version. LFU tab chuno jab ek baar ka scan kai key chhuke cache khaali kar de — LRU ki jaani kamzori, jise scan pollution kehte hain.
+
+### Failure modes
+
+| Failure | Kya toot-ta hai | Bachav |
 | --- | --- | --- |
-| Kya hai | `get` key ko recent end pe le jaata hai | `get` order nahi badalta |
-| Syntax | `LinkedHashMap<>(16, 0.75f, true)` | `new LinkedHashMap<>()` default |
-| Kab use karo | Padhi hui key bachani ho | Sirf insert ka order chahiye |
-| Speed ya memory | `get` expected constant, plus ek relink | `get` relink nahi karta |
-| Common pitfall | Sirf `put` ko use maan lena | Hot key evict ho jaaye kyunki woh pehle insert hui |
+| List se evict, map se nahi | Ghost key `get` se ab bhi milti hai | Dono structure se ek evict step mein hatao |
+| `get` promote nahi karta | Garam key agle mein evict | Har hit pe node tail pe le jao |
+| Existing key ka update evict karta hai | Full cache ek bekasoor key khota hai | Pehle existence check karo; update raasta kabhi evict nahi karta |
+| Miss placeholder insert karta hai | Kachra key cache bhar deti hain | Miss lautata hai aur kuch nahi badalta |
+| Capacity 0 ya negative | Har put khud ko evict karta hai ya crash | Constructor mein mana karo |
+| Do thread list aur map badalte hain | Bigde pointer, khoi entry | Synchronize karo, ya concurrent cache design; plain LRU yahan single-threaded hai |
 
-LRU ke liye access order chuno, kyunki `get(1)` key `1` bachata hai aur `put 3` key `2` nikalta hai. Insertion order us hot key ko hi gira deta.
+### Extensibility, bina over-engineering ke
+
+Har entry pe TTL: node pe expiry rakho, expired ko miss maano aur lazily hatao. Byte-size capacity: kul size ginno, budget ke neeche aane tak evict karo. Thread safety: pehle get/put ke aas-paas ek lock; striped lock tab jab contention naapa gaya ho. Abhi kya nahi banana: distributed cache. Woh hashing aur replication wala system-design sawal hai; yeh chapter woh single-machine core hai jispe woh banta hai.
 
 ## Example
 
-Capacity `2`. `put 1`, `put 2`, `get 1`, `put 3`. Kaun si key niklegi? Lines output se pehle guess karo.
+Capacity 3. Put 1, 2, 3. Get 1. Put 4. Get 2. Get 3. Put 5. Output se pehle har eviction aur least se most recent tak final order guess karo.
 
-```java LruTrace.java run
-class RecentBox {
-    private final int cap;
-    private final java.util.LinkedHashMap<Integer, String> map;
+```java LruCacheDemo.java run
+import java.util.HashMap;
+import java.util.Map;
 
-    RecentBox(int cap) {
-        this.cap = cap;
-        this.map = new java.util.LinkedHashMap<>(16, 0.75f, true);
+class LruCache {
+    static class Node {
+        int key;
+        String value;
+        Node prev;
+        Node next;
+
+        Node(int key, String value) {
+            this.key = key;
+            this.value = value;
+        }
+    }
+
+    final int capacity;
+    final Map<Integer, Node> map = new HashMap<>();
+    final Node head = new Node(-1, null); // dummy, least-recent side
+    final Node tail = new Node(-1, null); // dummy, most-recent side
+
+    LruCache(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("capacity must be positive");
+        }
+        this.capacity = capacity;
+        head.next = tail;
+        tail.prev = head;
+    }
+
+    private void unlink(Node node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    private void linkAtTail(Node node) {
+        node.prev = tail.prev;
+        node.next = tail;
+        tail.prev.next = node;
+        tail.prev = node;
     }
 
     String get(int key) {
-        String value = map.get(key);
-        if (value == null) {
+        Node node = map.get(key);
+        if (node == null) {
             return "miss";
         }
-        return value;
+        unlink(node);
+        linkAtTail(node);
+        return node.value;
     }
 
     String put(int key, String value) {
-        map.put(key, value);
-        if (map.size() <= cap) {
-            return "put " + key;
+        Node node = map.get(key);
+        if (node != null) {
+            node.value = value;
+            unlink(node);
+            linkAtTail(node);
+            return "put " + key + " updated";
         }
-        Integer oldest = map.keySet().iterator().next();
-        map.remove(oldest);
-        return "put " + key + " evict " + oldest;
+        node = new Node(key, value);
+        map.put(key, node);
+        linkAtTail(node);
+        if (map.size() > capacity) {
+            Node victim = head.next;
+            unlink(victim);
+            map.remove(victim.key);
+            return "put " + key + " evict " + victim.key;
+        }
+        return "put " + key;
+    }
+
+    String order() {
+        StringBuilder out = new StringBuilder("order LRU->MRU:");
+        for (Node n = head.next; n != tail; n = n.next) {
+            out.append(" ").append(n.key);
+        }
+        return out.toString();
     }
 }
 
-public class LruTrace {
+public class LruCacheDemo {
     public static void main(String[] args) {
-        // Capacity 2. get(1) makes key 1 recent, so put(3) evicts key 2.
-        RecentBox cache = new RecentBox(2);
+        LruCache cache = new LruCache(3);
         System.out.println(cache.put(1, "A"));
         System.out.println(cache.put(2, "B"));
-        System.out.println("get 1 " + cache.get(1));
         System.out.println(cache.put(3, "C"));
-        System.out.println("get 2 " + cache.get(2));
-        System.out.println("get 3 " + cache.get(3));
+        System.out.println("get 1 -> " + cache.get(1));
+        System.out.println(cache.put(4, "D"));
+        System.out.println("get 2 -> " + cache.get(2));
+        System.out.println("get 3 -> " + cache.get(3));
+        System.out.println(cache.put(5, "E"));
+        System.out.println(cache.order());
     }
 }
 ```
@@ -104,54 +182,48 @@ public class LruTrace {
 ```output
 put 1
 put 2
-get 1 A
-put 3 evict 2
-get 2 miss
-get 3 C
+put 3
+get 1 -> A
+put 4 evict 2
+get 2 -> miss
+get 3 -> C
+put 5 evict 1
+order LRU->MRU: 4 3 5
 ```
 
-`get 1` value `A` hai aur key `1` recent ho gayi. Eldest ab `2` hai. `put 3` use nikalta hai. `get 2` `miss` hai, kyunki key gayi. `get 3` `C` hai. `1` is run mein nahi nikli.
+Order trace karo, least se most recent. Teen put ke baad: 1, 2, 3. `get 1` 1 ko tail pe promote karta hai: 2, 3, 1. `put 4` size 4 ko capacity 3 se upar le jaata hai, isliye head victim 2 hai — 1 nahi, kyunki get ne use bacha liya. Order: 3, 1, 4. `get 2` miss hota hai aur kuch nahi badalta. `get 3` 3 ko promote karta hai: 1, 4, 3. `put 5` head evict karta hai, jo ab 1 hai. Final order 4, 3, 5. Har eviction ne woh key hatayi jo sabse der se chhui nahi gayi thi, get ko chhuna ginte hue.
 
-Ab capacity `1`. Pehle missing get, phir do puts. Lines output se pehle guess karo.
+Ab update raasta. Capacity 2: put 1, put 2, nayi value ke saath phir put 1, phir put 3, phir get 1 aur get 2. Guess karo kaun evict hota hai aur get 1 kya lautata hai.
 
-```java LruMiss.java run
-class TinyRecent {
-    private final int cap;
-    private final java.util.LinkedHashMap<Integer, String> map;
+```java LruUpdate.java run
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-    TinyRecent(int cap) {
-        this.cap = cap;
-        this.map = new java.util.LinkedHashMap<>(16, 0.75f, true);
+class RecentCache extends LinkedHashMap<Integer, String> {
+    final int capacity;
+
+    RecentCache(int capacity) {
+        super(16, 0.75f, true); // true = access order
+        this.capacity = capacity;
     }
 
-    String get(int key) {
-        String value = map.get(key);
-        if (value == null) {
-            return "miss";
-        }
-        return value;
-    }
-
-    String put(int key, String value) {
-        map.put(key, value);
-        if (map.size() <= cap) {
-            return "put " + key;
-        }
-        Integer oldest = map.keySet().iterator().next();
-        map.remove(oldest);
-        return "put " + key + " evict " + oldest;
+    @Override
+    protected boolean removeEldestEntry(Map.Entry<Integer, String> eldest) {
+        return size() > capacity;
     }
 }
 
-public class LruMiss {
+public class LruUpdate {
     public static void main(String[] args) {
-        // A miss does not insert. Capacity 1 evicts the older key on the next put.
-        TinyRecent cache = new TinyRecent(1);
-        System.out.println("get 9 " + cache.get(9));
-        System.out.println(cache.put(4, "D"));
-        System.out.println(cache.put(5, "E"));
-        System.out.println("get 4 " + cache.get(4));
-        System.out.println("get 5 " + cache.get(5));
+        RecentCache cache = new RecentCache(2);
+        cache.put(1, "A");
+        cache.put(2, "B");
+        cache.put(1, "A2");
+        System.out.println("after update size " + cache.size());
+        cache.put(3, "C");
+        System.out.println("get 1 -> " + cache.get(1));
+        System.out.println("get 2 -> " + cache.get(2));
+        System.out.println("get 3 -> " + cache.get(3));
     }
 }
 ```
@@ -159,75 +231,75 @@ public class LruMiss {
 **Expected output**
 
 ```output
-get 9 miss
-put 4
-put 5 evict 4
-get 4 miss
-get 5 E
+after update size 2
+get 1 -> A2
+get 2 -> null
+get 3 -> C
 ```
 
-`get 9` `put` nahi karta. Size `0` rehta hai. `put 4` box bharta hai. `put 5` size `2` karta hai aur `4` nikalta hai. `get 4` `miss` hai. `get 5` `E` hai. Ek slot mein nayi key purani ko hataati hai.
+Key 1 update karna size 2 rakhta hai aur 1 ko promote karta hai, isliye order 2, 1 ho jaata hai. `put 3` phir eldest, 2, ko evict karta hai. `get 1` nayi value `A2` lautata hai, saabit karke update laga; `get 2` `null` lautata hai, yahan map ka miss signal. Yeh usi design ka library version hai: access-order `true` `get` ko promote karata hai, aur `removeEldestEntry` size capacity paar kare to evict karta hai. Woh `true` `false` hota to order insertion order hota, `get` promote nahi karta, aur garam key evict ho sakti thi — classic ek-flag bug.
 
-Khud try karo. Capacity `2` pe `put 1`, `put 2`, bina `get` ke `put 3`. Kaun evict hoga?
+Khud try karo. Capacity 2: put 1, put 2, get 1, get 2, put 3. Kaun evict hota hai?
 
 :::answer
-Key `1`. `get` nahi hua, isliye order insert ka hai: `1` phir `2`. `put 3` eldest `1` nikalta hai. Sample mein `get 1` isliye key `2` nikalti hai. Bina us get ke hot key nahi banti, aur pehli key jaati hai.
+Key 1. Put ke baad order 1, 2 hai. `get 1` 1 ko promote karta hai: order 2, 1. `get 2` 2 ko promote karta hai: order 1, 2. Ab 1 phir least recent hai, isliye `put 3` 1 ko evict karta hai. Aakhiri chhuna jeet-ta hai; ek baar bach jaana key ko hamesha nahi bachata.
 :::
 
 ## Common mistakes
 
-- Access order `false` chhod dena, phir `get` ke baad bhi pehli insert hui key nikal jaati hai.
-- `get` ke miss pe key insert kar dena. `get 9` size `0` chhodta hai.
-- `16` ko capacity samajh lena. Haddi `cap` hai, `2` ya `1`.
-- Put se pehle eldest nikalna, taaki refresh ho rahi key khud bahar ja sake.
-- `null` value ko miss se alag na rakhna. Is sample ki values `A` se `E` hain, `null` nahi.
+- Sirf HashMap use karke victim ke liye scan karna, eviction ko O(n) banana.
+- Singly linked list, taaki node unlink karne ke liye uske previous node ka scan lage.
+- Bhoolna ki `get` ek use hai; garam key evict ho jaati hai.
+- Full cache mein existing key ke update pe evict karna.
+- Victim ko list se hatana lekin map se nahi, ghost key chhodna.
+- Guaranteed O(1) bolna; HashMap O(1) average deta hai, aur average shabd matter karta hai.
 
 ## Summary
 
-- **Access order.** `LinkedHashMap` ka teesra argument `true` hai. `get` key ko recent end pe le jaata hai.
-- **Capacity 2.** `get 1` ke baad `put 3` key `2` nikalta hai. `get 2` `miss` hai. `get 3` `C` hai.
-- **Miss.** `get 9` insert nahi karta. Size `0` rehta hai jab tak `put` na ho.
-- **Capacity 1.** `put 5` key `4` nikalta hai. `get 4` `miss` hai. `get 5` `E` hai.
-- **Eldest.** Put ke baad size `cap` se bada ho to iterator ki pehli key hata di jaati hai.
+- **Do structure.** HashMap node dhoondhta hai, doubly linked list use order deti hai; har ek doosre ke O(n) chhed ko dhakta hai.
+- **Get ek use hai.** Hit most recent pe promote hota hai; miss kuch nahi badalta.
+- **Update kabhi evict nahi karta.** Existing key: nayi value, promote, size bina badlaav.
+- **Dono se evict karo.** Head node ek hi step mein list aur map chhodta hai.
+- **Library hai.** `LinkedHashMap` access-order yahi design hai; jab design khud sawal ho to haath se banao.
 
-Agla chapter Snake and ladder hai, jahan square ya to jump karta hai ya wahi rehta hai.
+Agla chapter Snake and Ladder hai, jahan board jump ka map hai aur design sawal validation aur extensibility hain.
 
 ## Practice
 
-1. Capacity `2` pe order `put 1`, `get 1`, `put 2`, `put 3` ho. `put 3` kise nikalega?
+1. Capacity 3: put 1, put 2, put 3, nayi value ke saath put 2, put 4. Put 4 kisey evict karta hai, aur final order kya hai?
 
 :::answer
-Key `1`. `put 1` ke baad `get 1` use recent banata hai, phir `put 2` key `2` ko end pe lata hai. Order `1` phir `2` hai. `put 3` eldest `1` nikalta hai. Sample wala order alag tha: wahan `get 1` `put 2` ke baad tha, isliye `2` nikli. Order calls ka order hai.
+Key 1 evict hoti hai; final order LRU se MRU 3, 2, 4 hai. Teen put ke baad order 1, 2, 3 hai. 2 update karna use promote karta hai: 1, 3, 2, size ab bhi 3, koi evict nahi. `put 4` capacity paar karta hai aur head, 1, ko evict karta hai, 3, 2, 4 chhod ke.
 :::
 
-2. `get` missing key pe `put` kar de to `get 9` ke baad size kya hoga, aur yeh file kya karti hai?
+2. Capacity 1: put 7, get 7, put 8, get 7. Aakhiri get kya lautata hai, aur kyun?
 
 :::answer
-Agar miss insert kare, size `1` ho jaayega aur key `9` box mein aa jaayegi, bina value ke faisle ke. Yeh `get` `"miss"` return karta hai aur `map.put` nahi karta. Size `0` rehta hai. `put 4` pehli asli entry hai. Typo key cache nahi bharta.
+Miss (ya map version mein `null`). Capacity 1 ek entry rakhti hai; `put 8` 7 ko evict karta hai, ekmatra aur isliye least recent key. Pehle wala `get 7` 7 ko promote karta tha, lekin ek slot ke saath evict karne ke liye doosri key hai hi nahi.
 :::
 
 ## Interview Q&A
 
 :::qa
-put 3 key 2 kyun nikalta hai, key 1 kyun nahi?
+HashMap plus doubly linked list kyun? Ek structure kyun nahi?
 ---
-Map access order `true` se banta hai. `put 1` aur `put 2` ke baad eldest `1` hai. `get(1)` value `A` deta hai aur key `1` ko recent end pe le jaata hai, isliye order `2` phir `1` hai. `put(3, "C")` size `3` karta hai, aur `iterator().next()` `2` hai. Line `put 3 evict 2` hai. Access order false hota to woh get key `1` ko nahi hilata, aur key `1` nikalti.
+Map akela key O(1) average mein dhoondhta hai lekin least recent ko bina scan nahi dhoondh sakta. List akeli order rakhti hai lekin key dhoondhna chalna hai. Saath mein, map node seedha deta hai aur doubly linked list use unlink karke tail pe O(1) mein dobara link karti hai, kyunki prev aur next dono jaane hue hain. Ek line mein bolo: "Dhoondhne ke liye map, order ke liye list."
 :::
 
 :::qa
-Miss insert kyun nahi karta?
+Time complexity exactly kya hai?
 ---
-`get` `"miss"` tab return karta hai jab `map.get` `null` ho. Us branch pe `put` nahi hai. Khaali box pe `get 9` size `0` chhodta hai. Typo key cache nahi bharni chahiye. `put 4` pehli entry hai. Is sample ki values letters hain, `null` nahi, isliye map ka null ka matlab key gayab hai.
+Get aur put ke liye O(1) average, kyunki HashMap lookup average O(1) hai aur list pointer ka kaam constant hai. Worst case hash collision se girta hai. Main average bolta hoon, guaranteed nahi, aur dummy head aur tail ka zikr karta hoon jo sire ke case hatate hain.
 :::
 
 :::qa
-Constructor mein 16 kyun hai jab capacity 2 hai?
+LRU aur LFU — LRU kab haarta hai?
 ---
-`16` map ki shuru ki inner capacity hai, aur `0.75f` load factor hai jab map grow kare. Dono LRU ki hadd nahi hain. Hadd `cap` field hai. `put` `map.size()` ko `cap` se compare karta hai aur size bada ho to eldest hataata hai. Inner capacity `16` solah keys nahi rakhti. Pehli file ka box do keys rakhta hai.
+Jab ek baar ka scan kai key ek baar chhuta hai, LRU scan kachre se bhar jaata hai aur sach mein garam set evict kar deta hai; yahi scan pollution hai. LFU use count se evict karta hai aur scan se bachta hai, lekin purani popular item thandi hone ke baad bhi tiki reh sakti hai. LRU simple hai aur tez adapt karta hai; scan traffic jaana na ho to main wahi chunta hoon.
 :::
 
 :::qa
-Eldest ko put ke andar kyun nikalte ho, sirf removeEldestEntry se kyun nahi?
+Is cache ko thread-safe kaise banaoge?
 ---
-`removeEldestEntry` boolean return karta hai aur library eldest hataati hai. Is `put` ko string mein number chahiye, `"evict "` ke saath. `iterator().next()` ko `oldest` mein rakhna, phir `remove`, woh number deta hai. Nayi key abhi put hui hai, isliye recent end pe hai aur woh nahi nikalti. Check `put` ke baad chalta hai, jab size `cap + 1` ho sakta hai.
+Pehla version: get aur put ke aas-paas ek lock, kyunki list aur map ek saath badalne chahiye. Yeh access ko serial karta hai, jo theek ho sakta hai. Contention naapa jaaye aur chubhe to striped lock ya dhyaan wale order ke saath concurrent design pe jao. Interview mein main haath se lock-free pointer surgery nahi banaunga.
 :::

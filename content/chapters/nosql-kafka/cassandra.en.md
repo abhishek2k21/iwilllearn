@@ -14,6 +14,8 @@ Without a partition key, you cannot tell which node holds the events for `user42
 
 ## Definition
 
+Start with an analogy: in a big warehouse you first pick the section where your goods sit, then look at the boxes inside that section arranged by date. The partition key picks the warehouse section; clustering is the order of boxes inside it. Pick the wrong section and you walk the whole warehouse.
+
 Cassandra is a wide-column database. The partition key is the column (or columns) that decides which node stores a row, while clustering columns define the sort order of rows inside that same partition. Clustering does not order cells or columns within a row; instead, each row represents an event, so two events become two rows under the same `user_id`.
 
 For example, if `user42` has a login row and a later logout row in the same partition, `event_time DESC` keeps the logout row on top because the later timestamp is larger.
@@ -53,6 +55,14 @@ Finally, a delete does not immediately erase a row from disk. It writes a marker
 Make the lookup column the partition key and the sort column the clustering column, because the first picks the node and the second only orders the rows in that partition.
 
 This page does not start a Cassandra process.
+
+### Failure modes and mitigations
+
+The hot partition is the biggest failure: all traffic on one key, such as `country = "IN"` as partition key with crores of rows piling onto one node. Do the math: at 100 bytes per event, one user with 1,000,000 events makes a partition of 100 x 1,000,000 = 100,000,000 bytes, about 95 MB — far too big for one partition. The mitigation is bucketing the key, such as `((user_id, day), event_time)`, so each day's partition stays small. Keep partitions around a few MB and thousands of rows, not crores.
+
+Understand the consistency math too. With replication factor 3, a `QUORUM` write is confirmed on 2 copies and a `QUORUM` read asks 2 copies, so 2 + 2 = 4 > 3 and the read must meet at least one fresh copy. `ONE` gives no such guarantee: it can answer from a single stale copy. `LOCAL_QUORUM` is the same majority but only inside your datacenter, avoiding cross-city delay. `ALL` waits for every copy — one node down and the query fails.
+
+Be honest about scope: Cassandra has no joins, so each question gets its own table. Transactions are not relational either: a lightweight transaction inside one partition is possible but expensive, and there is no atomicity across partitions — `BATCH` does not give that guarantee; it only sends writes together. Remember the tombstone pain too: many deletes slow reads, because a read must look past markers for the real row, and compaction cannot drop a marker before `gc_grace_seconds`, or an old copy would resurrect the row. Writing `ALLOW FILTERING` usually signals the table was never designed for the question.
 
 ## Example
 
@@ -121,16 +131,16 @@ The next chapter is RabbitMQ, where an exchange routes to a queue and `basicAck`
 
 ## Practice
 
-1. `user42` has a login at `10:00` and a logout at `11:05`. Which row is first in a DESC result?
+1. `user77` has events: `view` at `09:15`, `buy` at `09:40`, `login` at `09:05`. The table's clustering order is `DESC`. What order does the result come in?
 
 :::answer
-The first row is logout, at `2026-12-09 11:05:00`. Clustering on `event_time DESC` keeps the larger time on top. Login was inserted first, but the smaller time stays below. Both rows share the partition key `user42`, so one node holds them.
+`buy` (09:40), then `view` (09:15), then `login` (09:05). Clustering puts the bigger `event_time` on top; insert order does not matter. All three rows sit in one partition, `user77`.
 :::
 
-2. What is the difference between ONE and QUORUM on a read?
+2. Replication factor is 3. The write used `ONE` and the read uses `QUORUM`. Is the read guaranteed the new value? Show the math.
 
 :::answer
-ONE returns after one replica answers, so it is fast and can be stale. QUORUM waits for a majority of the replicas, so the new data usually comes back and the wait is longer. The two differ when the replication factor is greater than one.
+No. The guarantee needs write copies + read copies > replication factor. Here 1 + 2 = 3, which is not greater than 3, so the read can answer from two stale copies. Make the write `QUORUM` too: 2 + 2 = 4 > 3, and the guarantee holds.
 :::
 
 ## Interview Q&A
@@ -158,3 +168,5 @@ How would you say ONE and QUORUM out loud?
 ---
 ONE returns when one replica answers. The read is fast, and that replica can hand back old data. QUORUM waits for a majority, so the answer is closer to the newly written data and the wait is longer. The difference matters when the partition has more than one copy.
 :::
+
+**Say it like this:** "The partition key picks the node and clustering orders rows inside that partition; I design tables around questions, keep partitions small, and do the consistency math — write quorum plus read quorum must exceed the replication factor for a guaranteed fresh read."

@@ -52,6 +52,31 @@ If the domain rule required every shopper to have at least one ticket, the diagr
 
 Pick an association when you need the ids, because an `int` cannot hold id `12` and id `13`. Pick a number field when the question is only the count and no id is required.
 
+### Arrows say who owns whom
+
+The line between two boxes is not one thing. A plain line is an association: one object holds a reference to another. A hollow diamond on the whole end is aggregation: the part can live without the whole, like a ticket that still exists if the shopper list is deleted. A filled diamond is composition: the part dies with the whole, like order lines that mean nothing without their order. An arrow with a hollow triangle points from child to parent for inheritance, so `Bike ----|> Ride` reads "bike is a ride". A dashed arrow is a dependency: the class only uses the other in a method, it does not store it.
+
+This diagram matches the `OrderLink` code below, field for field and method for method.
+
+```text
++----------------+ 1        0..* +----------------+
+|    Shopper     |----------------|  ShopTicket    |
+|----------------|                |----------------|
+| name           |                | id             |
+| tickets        |                |----------------|
+|----------------|                |                |
+| add(ticket)    |                +----------------+
+| summary()      |
++----------------+
+```
+
+Failure modes to watch for:
+
+- The diagram says composition but the code shares one ticket object between two shoppers. Deleting one shopper must not delete a shared ticket. Draw the diamond the code actually follows.
+- The triangle points the wrong way, from parent to child. The reader then thinks `Ride` extends `Bike`. The arrowhead always touches the parent.
+- Every getter and setter is drawn, so the box becomes a wall of text and the real link is lost. Draw the fields and the methods that change them. A diagram is a map, not a copy of the file.
+- The diagram is drawn once and never updated, so it slowly lies. When multiplicity or ownership changes in code, change the line in the same commit, or delete the diagram.
+
 ## Example
 
 What will the Cart box say in three lines? Guess the name, the field, and the method before the output.
@@ -162,10 +187,10 @@ The next chapter is Factory and builder, where an object is chosen by name and a
 
 ## Practice
 
-1. The diagram says `1` on the order end, and the code calls `shopper.add` a second time. Which one is lying?
+1. A shopper adds tickets 21, 22, and 23, and the orders end of the diagram says `0..*`. How many tickets does the summary report, and does the diagram still hold?
 
 :::answer
-The diagram is lying if the code holds two tickets. `1` means exactly one object. The second `add` makes the size `2`, which prints `Asha orders 2 ids 12,13`. The end should be `0..*`, because the list starts at zero and grows. Stopping the code after one add would be right only when the rule really is exactly one.
+Three tickets, with ids `21,22,23` in add order. The diagram holds, because `0..*` allows zero, three, or any larger count. It would break only if the end said `1` or `1..2`, since three is outside both.
 :::
 
 2. The field `itemCount` is `2`, and there is no link to the ids `12` and `13`. Why can the ids not be printed?
@@ -199,3 +224,5 @@ Where does Asha's line put the comma?
 ---
 `summary` appends the name, then ` orders `, then the size, then ` ids `. The loop writes each id. A comma is written when the index is greater than `0`. There is no comma before the first id `12`, and there is one comma between `12` and `13`. The print is `Asha orders 2 ids 12,13`. `ArrayList` keeps the order of `add`.
 :::
+
+**Say it in the interview:** The multiplicity on the line must match what the code allows, and the diamond says whether the part can live without the whole.

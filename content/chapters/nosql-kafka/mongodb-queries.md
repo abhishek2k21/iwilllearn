@@ -14,6 +14,8 @@ Maan lijiye collection mein sau orders hain aur screen ko sirf `Pune` ke orders 
 
 ## Definition
 
+Ek analogy se shuru karte hain: library mein pehle almari chunte ho, phir us almari ki list se kitaab, aur kitaab ke sirf woh panne kholte ho jo chahiye. Filter almari hai, index almari ke bahar lagi list hai, aur projection woh panne hain jo tum asal mein padhte ho. Teeno alag kaam hain, ek doosre ka kaam nahi karta.
+
 *Filter* woh query object hai jo batata hai ki kaun se documents chahiye, jabki *projection* yeh tay karta hai ki un documents ke kaun se fields laane hain. Jaise `{ city: "Pune" }` ek filter hai aur `{ name: 1, price: 1, _id: 0 }` ek projection hai. *Index* kisi field par bani ek ordered list hoti hai taaki filter ko poori collection scan na karni pade.
 
 Chhote example se samjhein: Pune ke orders mein sirf `name` aur `price` wapas aate hain, jabki `chef` aur `_id` (kyunki projection ne `_id: 0` kiya hai) nahi aate.
@@ -34,7 +36,7 @@ Dhyan rakhein ki `explain` us query ka execution plan dikhata hai na ki live pro
 
 ### Aggregate tab jab total chahiye
 
-`aggregate` ek multi-stage pipeline chalata hai: pehla stage `$match` documents ko filter karta hai aur `$group` total nikalta hai—Pune ke `40` aur `70` wale rows ka `$sum` `110` (ya alag dataset par 250) aata hai, jahan `_id: "$city"` grouping key hoti hai. `find` projection se fields chhaant-ta hai, jabki `aggregate` hisaab-kitaab karta hai.
+`aggregate` ek multi-stage pipeline chalata hai: pehla stage `$match` documents ko filter karta hai aur `$group` total nikalta hai—Pune ke `40` aur `70` wale rows ka `$sum` `110` aata hai, jahan `_id: "$city"` grouping key hoti hai. `find` projection se fields chhaant-ta hai, jabki `aggregate` hisaab-kitaab karta hai.
 
 | | Filter | Projection | Index |
 | --- | --- | --- | --- |
@@ -47,6 +49,14 @@ Dhyan rakhein ki `explain` us query ka execution plan dikhata hai na ki live pro
 Kaun sa chunein? Filter se documents chhaantein, projection se fields kam karein, aur roz chalne wale filter par index lagayein.
 
 Roz ki list screen yahi teen kaam karti hai: pehle `city` filter taaki Delhi bahar rahe, phir projection taaki `chef` jaisa internal field JSON mein na jaaye, aur phir index taaki sau documents mein se sirf matching Pune rows padhi jaayein. Har release se pehle `explain("executionStats")` chalayein—agar `COLLSCAN` dikhe to index missing hai ya filter uska use nahi kar raha. `aggregate` pipeline mein bhi `$match` ko sabse pehle rakhein taaki use index ka fayda mile; `$group` ko aage rakhne par index kaam nahi karta. Saath hi tests mein sirf status code nahi balki expected keys ki list lock karein taaki koi extra debug ya sensitive field galti se client tak na pahunche. Agar aap `city` ke saath `price` par sort bhi karte hain, to `{ city: 1, price: 1 }` jaisa compound index filter aur sort dono ko ek saath fast kar deta hai aur alag in-memory sort se bachata hai.
+
+### Failure modes aur bachaav
+
+Pehla failure hai galat order ka compound index. Yaad rakho ESR rule: pehle *Equality* wale fields, phir *Sort* wala field, phir *Range* wala field. Sawal `city = "Pune"`, `price` par sort, aur `createdAt > kal` ho to index `{ city: 1, price: 1, createdAt: 1 }` banta hai. Range ko sort se pehle rakh doge to sort index se nahi milega aur alag se sort karna padega.
+
+Doosra failure hai har field par index bana dena. Har index har write ko mehnga karta hai, kyunki insert par saare index update hote hain, aur index RAM bhi khaata hai. Bachaav hai sirf roz wale sawal par index, aur `explain` se saboot: `totalDocsExamined` result ke kareeb hona chahiye. Upar wale example mein 3 documents mein se Pune ke 2 mile, to index ke saath examined 2 ke kareeb hoga, bina index ke 3 — asli collection mein yahi farak 2 aur 1,00,000 ka hota hai.
+
+Teesra failure hai gehri pagination mein `skip`: page 5,000 ke liye MongoDB pehle ke saare documents gin kar chhodta hai. Bachaav hai range pagination — pichhle page ki aakhri value se aage badho, jaise `price > lastPrice`. Aggregation mein bhi yahi soch hai: `$match` sabse pehle taaki index lage, phir `$group`, `$sort`, `$limit`, aur aakhir mein `$project` se sirf chahiye wale fields. `$match` ko beech mein rakhoge to pipeline pehle saara data uthayegi.
 
 ## Example
 
@@ -93,7 +103,7 @@ db.orders.aggregate([
 [ { _id: "Pune", total: 110 } ]
 ```
 
-Find sirf Pune laata hai. Delhi ka meals nahi aata. Projection chef ko hata deti hai. Aggregate 40 aur 70 ka sum 110 dikhata hai. Pehle wale chapter ka 250 ek doosri list thi. Yahan inserted rows 40 aur 70 hain, isliye total 110 hai.
+Find sirf Pune laata hai. Delhi ka meals nahi aata. Projection chef ko hata deti hai. Aggregate 40 aur 70 ka sum 110 dikhata hai, kyunki inserted Pune rows yahi do hain.
 
 Khud try karo. `{ city: "Pune" }` hata do aur projection wahi rakho. Client ko kya milta hai?
 
@@ -121,16 +131,16 @@ Agla chapter Redis ke types hai, jahan string, list, hash, set, aur sorted set a
 
 ## Practice
 
-1. Pune ke orders mein se client ko kaun se fields milte hain?
+1. Nagpur ke orders `price` ke badhte order mein chahiye, aur sirf kal ke baad wale. ESR rule se index kya banega?
 
 :::answer
-name aur price. idli 40 aur dosa 70. chef nahi aata, kyunki projection mein woh field nahi hai. _id bhi nahi aata, kyunki use 0 kiya gaya hai. Delhi ka meals nahi aata, kyunki filter city Pune hai.
+Equality pehle `city`, phir Sort `price`, phir Range `createdAt`: `{ city: 1, price: 1, createdAt: 1 }`. Filter `city` aur `createdAt` par lagega, sort index ke order se milega, alag sort nahi lagega.
 :::
 
-2. `explain` mein `COLLSCAN` ka matlab kya hai?
+2. Ek list screen page 2,000 par bahut slow hai kyunki woh `skip` use karti hai. Fix kya hai?
 
 :::answer
-Plan ne index use nahi kiya. MongoDB ne collection ka har document padha. city par createIndex ke baad wahi find IXSCAN dikha sakta hai, aur totalDocsExamined Pune ke orders ke kareeb hota hai.
+Range pagination lo: pichhle page ki aakhri sort value yaad rakho aur `price > lastPrice` jaisi condition se aage badho, index ke saath. `skip` har baar shuru se gin kar chhodta hai, isliye page jitna gehra, kaam utna zyada.
 :::
 
 ## Interview Q&A
@@ -158,3 +168,5 @@ Find aur aggregate kab alag hain?
 ---
 Find documents lautata hai, projection ke baad. Aggregate pipeline hisaab karti hai. $match filter hai. $group $sum se total banata hai. List screen find use karti hai. Total aggregate use karti hai.
 :::
+
+**Interview mein bolo:** "Filter documents chunta hai, projection fields chunta hai, aur index us filter ko seedha karta hai — compound index mein main ESR rule rakhta hoon: pehle equality, phir sort, phir range, aur `explain` se `totalDocsExamined` check karta hoon."

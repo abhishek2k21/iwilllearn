@@ -2,249 +2,177 @@
 title: Runbooks
 slug: runbooks
 section: observability
-code: none
-description: "Runbook pehla check aur next step hai. Owner role hai, insaan ka naam nahi."
-tags: [runbook, incident, rollback, on-call]
+template: concept
+code: java
+description: "Runbook structure, RED aur USE first checks, rollback decisions, aur automation kahan rukna chahiye."
+tags: [runbook, incident, rollback, automation]
 ---
 
-## Introduction
+## Why it matters
 
-Runbook woh chhoti guide hoti hai jise on-call engineer page aate hi kholta hai, aur ismein ek clear first check aur ek next step hota hai. Hamare sample mein `first_check` ek trace ka error log dekhna hai aur `next` last demo change ko rollback karna hai. Yeh IRCTC ka koi internal runbook nahi hai, aur yahan Jaeger ya collector start nahi hota.
+Raat 3 baje kisi ko yaad se debugging plan nahi banana chahiye. Runbook page ko checklist mein badal deta hai: pehle checks, sambhav causes, mitigation steps, aur kab escalate karna hai. Asli job mein: aapke har alert ke saath runbook link hota hai, aur ek runbook likhna aksar naye engineer ka pehla production contribution hota hai.
 
-`owner` field mein kisi insaan ke naam ke bajaye `checkout-primary` role rakha gaya hai (jo on-call chapter se match karta hai), aur `severity: sev2` sirf ek lesson label hai, koi measured impact nahi. Is file mein koi secret, password, ya production host nahi hai.
+## Definition
 
-## 1. First check then next
+**Runbook** ek jaane hue failure ke liye chhoti, tested procedure hai: use kisne trigger kiya, pehle kya check karna hai, mitigate kaise karna hai, recovery verify kaise karni hai, aur kab escalate karna hai. Example: "checkout error burn" runbook RED checks se shuru hota hai, phir rollback decision aata hai agar errors deploy ke turant baad shuru hue hon.
 
-### 1.1 Order
+## How it works
 
-Pehla check trace ya error log par rakhne se aap bina soche-samjhe blind rollback karne se bachte ho, aur sirf ek next step rakhne se responder raat ko 3 baje bhi turant kaam kar pata hai—das steps ki lambi file page ke waqt koi nahi padhta.
+### Structure jo stress mein kaam kare
 
-Agar pehle check mein kuch aur hi dikhe to next step mat chalao; wahin ruk jao aur incident lead ko batao. Runbook ek guide hai, blind automation script nahi.
+Thake hue reader ke liye likho. Title symptom se rakho, component se nahi. Trigger batao, kaunsa alert aur kaunsa threshold, confirm karne wala user impact, aur exact commands ya dashboard links ke saath pehle teen checks. Phir mitigation steps order mein, har ek ke expected result aur undo ke saath. Aakhir mein verification, kaunsa metric kitni der recover rehna chahiye, role se escalation contacts, aur owner role ke saath last-tested date. Jo runbook kabhi test nahi hua woh draft hai; game days aur asal incidents mein hi use bharosa milta hai, aur har use ke baad jo galat tha use fix karna chahiye.
 
-### 1.2 Rollback
+### Pehle checks: RED, phir USE
 
-Rollback ka matlab hai aakhiri known-good change par wapas jaana, aur sample mein `rollback_the_last_demo_change` isliye likha hai taaki koi ise asli release na samjhe. Production mein hamesha usi artifact par rollback karo jo tests pass kar chuka ho.
+User impact se shuru karo **RED** se: **Rate** (requests per second), **Errors** (error ratio), **Duration** (p99 latency, average nahi). Agar 1,200 requests per second par 36 errors per second hain toh error ratio 3% hai, aur 500 ms threshold ke against p99 850 ms confirm karta hai ki users use mehsoos kar rahe hain. Phir resource dhoondho **USE** se: CPU, memory, disk aur connection pools ke liye **Utilization**, **Saturation** (queue depth, thread-pool waiters), **Errors**. Saturation aam taur par chhupa cause hota hai: full utilization wala pool jisme 240 requests queue mein hain, woh koi error aane se pehle hi latency samjha deta hai. RED batata hai ki action lena hai ya nahi; USE batata hai kahan.
 
-Database migration rollbacks kaafi risky hote hain isliye sample mein unhe chhod diya gaya hai; pehle app change rollback seekho aur kabhi bhi data-loss wala step bina warning ke runbook mein mat likho.
+### Mitigation aur rollback decision
 
-## 2. Owner is a role
+Root cause diagnose karne se pehle mitigate karo. Agar error ratio deploy ke kuch minutes ke andar 0.2% se 2.4% ho gaya toh rollback sabse tez mitigation hai aur ek test bhi hai: agar rollback ke baad errors gir jayein toh deploy implicated tha. Dusri standard mitigations: kharab zone se traffic hatana, non-critical load shed karna, saturate ho rahi limit badhana, ya fail over karna. Har step ko blast-radius note chahiye: woh kya tod sakta hai, aur use undo kaise karna hai. Verification mitigation ka hissa hai, baad ki soch nahi: wahi RED numbers dekho jinhone page trigger kiya, jab tak woh tay window tak healthy na rahein.
 
-### 2.1 Role
+### Automation ki limits
 
-Agar runbook ka owner kisi ek insaan ka naam ho, to uske chhutti par jaane par runbook update hona band ho jati hai. `checkout-primary` jaisa role rakhne se koi bhi current primary use maintain kar sakta hai.
+Mechanical ko automate karo, judgement humans par rakho. Automate karna safe hai: diagnostics ikattha karna, ek atke instance ko restart karna, preset bounds ke andar scale karna, links ke saath incident channel kholna. Approval ke saath automate karo: rollback, traffic shifts, limit changes, wide blast radius wala kuch bhi; runbook propose karta hai, human confirm karta hai. Kabhi poori tarah automate mat karo: data deletion, irreversible migrations, security controls band karna, ya woh decisions jo user harm ko cost se taulte hain. Automation ko apne guardrails bhi chahiye: dry-run mode, rate limits, usne kya kiya iska audit log, aur kill switch. Jo automation false alert par human ke rokne se tez action leta hai woh false alarm ko asal incident mein badal deta hai.
 
-Runbook ko Git mein rakho taaki har change ka review ho sake, aur uska link seedha alert message mein daalo taaki page aane par kisi wiki mein na dhoondhna pade. Runbooks ya spans mein kabhi secrets, phone numbers, ya customer data mat daalna.
+### Trade-offs
 
-### 2.2 Severity label
+| Row | Manual runbook | Approval ke saath automated | Poori tarah automated |
+| --- | --- | --- | --- |
+| Speed | Minutes, human par nirbhar | Ek confirmation ke baad seconds | Seconds, koi human nahi |
+| Kis ke liye best hai | Rare, judgement-bhaari failures | Rollback, traffic shift, failover | Diagnostics, single-instance restart |
+| Risk | Slow, thakaan mein steps chhoot jate hain | Approver rubber-stamp kar deta hai | False trigger asal nuksaan karta hai |
+| Guardrail chahiye | Checklists, expected results | Blast-radius note, undo step | Rate limit, audit log, kill switch |
+| Aam galti | Stale steps jo kisi ne test nahi kiye | Bina context dikhaye approval | Irreversible actions automate karna |
 
-Is lesson mein `sev2` ka matlab hai ki users ko dikkat ho rahi hai lekin poori site down nahi hai, halanki aapki team ka scale alag ho sakta hai. Sample mein user counts nahi hain kyunki yeh label sirf routing ke liye hai.
+Level blast radius aur reversibility se chuno: reversible aur narrow automate ho sakta hai, wide ya irreversible human decision rakhta hai.
 
-Apni severity ko IRCTC ke passenger count jaisi kisi aur company ke data se mat jodo; use hamesha apne service impact par rakho.
+### Failure modes aur mitigations
 
-## 3. Keep it short
+**Stale runbook.** Commands delete hue dashboard ya purane flag ki taraf ishara karte hain, aur yeh incident ke beech mein pata chalta hai. Mitigation: owner role, last-tested date, game-day drills, aur har use ke baad fix-it step.
 
-### 3.1 Length
+**Galat symptom ka runbook.** Alert naye cause se fire hota hai aur steps gumrah karte hain. Mitigation: impact checks se shuru karo jo symptom confirm karein, aur saaf branch rakho ki checks match na hon toh escalate karo.
 
-Lambi runbooks jaldi purani aur bekaar ho jati hain, isliye owning role ko har quarter ek baar runbook review karni chahiye. Sample mein koi date nahi hai—jab aap apni runbook banayein tab apni date daalein.
+**Automation false alert ko badha deta hai.** Auto-rollback kharab metric par trigger hota hai aur healthy deploy ko baar-baar rollback karta hai. Mitigation: wide actions ke liye approval, rate limits, aur drills mein test kiya kill switch.
 
-Runbook mein static screenshots ke bajaye live dashboards ya trace search ka link lagao, kyunki screenshots purane numbers chipka dete hain.
+**Bina verification ke mitigation.** Team rollback karti hai, jeet ghoshit karti hai, aur miss kar deti hai ki errors abhi bhi zyada hain. Mitigation: recovery metric aur window runbook mein tay karo, aur band karne se pehle use dekho.
 
-### 3.2 No secrets
+**Runbook mein secret.** Paste kiya token ya password git history mein hamesha rehta hai. Mitigation: secret store ko naam se reference karo, value kabhi nahi, aur jo paste hua use rotate karo.
 
-Git mein rakhi runbook mein kabhi production hostnames, API tokens, ya passwords mat likho. Yahan sirf safe action names rakho, aur agar koi sensitive command zaroori ho to use ek secure vault mein rakh kar runbook mein sirf uska naam likho.
+## Example
 
-## 4. Read the YAML
+Pehle outputs guess karo. Pehla program RED check chalata hai; dusra rollback decision leta hai.
 
-### 4.1 Keys
+```java RedCheckDemo.java run
+// RED first check: rate, errors, duration against thresholds.
+public class RedCheckDemo {
+    public static void main(String[] args) {
+        double ratePerSec = 1200;
+        double errorsPerSec = 36;
+        double p99Ms = 850;
+        double errorRatioPercent = 100.0 * errorsPerSec / ratePerSec;
+        boolean usersHurt = errorRatioPercent > 1.0 || p99Ms > 500;
 
-YAML mein do spaces ki indentation aur paanch keys hain: `title`, `owner`, `first_check`, `next`, aur `severity`, jise example output confirm karta hai aur batata hai ki yahan koi secret ya user count nahi hai.
-
-Yahan `checkout-5xx` sirf ek lesson title hai, IRCTC ke 5xx responses ka count nahi; practice karte waqt apna title `demo-` se shuru karo.
-
-### 4.2 Use it
-
-Drill ke dauran bina kisi real page ke runbook padh kar pehla check verify karo—isse broken dashboard links pehle hi pakad mein aa jaate hain.
-
-Aage incident-response chapter is runbook pattern ko severity ke saath jodta hai, lekin abhi ke liye is YAML ka structure samajhna kaafi hai.
-
-## 5. Commands aur config
-
-Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.
-
-### 5.1 File
-
-Yeh runbook YAML asli shape hai. Koi trace count, outage cost, ya private phone number yahan nahi hai. Yeh site Jaeger ya collector start nahi karti.
-
-```yaml runbook.yml
-title: checkout-5xx
-owner: checkout-primary
-first_check: error_log_for_one_trace
-next: rollback_the_last_demo_change
-severity: sev2
+        System.out.printf("error ratio=%.1f%%%n", errorRatioPercent);
+        System.out.printf("p99=%.0f ms%n", p99Ms);
+        System.out.println("users hurt=" + usersHurt);
+        System.out.println("next=check USE saturation");
+    }
+}
 ```
 
-Example output, CI mein nahi chalta:
+**Expected output** (hand-traced; build is program ko chalata hai)
 
 ```output
-owner checkout-primary
-first check error log
-next rollback demo change
-no secret and no user count
+error ratio=3.0%
+p99=850 ms
+users hurt=true
+next=check USE saturation
 ```
 
-### 5.2 Aap agla kya type karte ho
+```java RollbackDemo.java run
+// Errors jumped right after a deploy: roll back or dig deeper?
+public class RollbackDemo {
+    public static void main(String[] args) {
+        double errorBeforePercent = 0.2;
+        double errorAfterPercent = 2.4;
+        int minutesSinceDeploy = 8;
+        double jump = errorAfterPercent / errorBeforePercent;
+        boolean rollback = jump >= 5 && minutesSinceDeploy <= 30;
 
-Jab tool install ho, command khud chalao aur compare karo. Example mein naam demo ho to apna resource naam laga dena. Secret ko file mein copy mat karna.
+        System.out.printf("error jump=%.1fx%n", jump);
+        System.out.println("minutes since deploy=" + minutesSinceDeploy);
+        System.out.println("rollback=" + rollback);
+        System.out.println("verify=error ratio back under 0.5% for 10 min");
+    }
+}
+```
 
-## Speak it
+**Expected output** (hand-traced; build is program ko chalata hai)
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+```output
+error jump=12.0x
+minutes since deploy=8
+rollback=true
+verify=error ratio back under 0.5% for 10 min
+```
 
-:::speak
-voice: en-US
-line: A runbook has a first check and one next step. | Runbook mein pehla check aur ek next step hota hai.
-line: The owner is a role, not a person's name. | Owner role hai, insaan ka naam nahi.
-line: sev2 here is a label, not a user count. | sev2 yahan label hai, user count nahi.
-line: Do not put a token in the runbook. | Token runbook mein mat daalo.
-line: This is not an IRCTC internal document. | Yeh IRCTC ka internal document nahi hai.
-line: If the check does not match, stop. | Agar check match na kare to ruk jao.
-:::
+Dry run: 1,200 requests per second par 36 errors matlab 3.0% error ratio hai, aur p99 850 ms 500 ms threshold ko paar karta hai, isliye users hurt ho rahe hain aur runbook USE saturation checks par jata hai. Alag se, deploy ke 8 minute ke andar errors 2.4 ÷ 0.2 = 12 guna badh gaye, isliye runbook kehta hai pehle rollback karo, phir verify karo ki ratio 10 minute tak 0.5% se neeche rahe. Deploy kyun toota iski diagnosis users ke recover hone ke baad aati hai.
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+## Common mistakes
+
+- Runbook component se likhna symptom se nahi, jisse paged human use dhoondh nahi pata.
+- Bina expected result ke steps, jisse thaka reader bata nahi pata ki step kaam kiya ya nahi.
+- Ek ghante root cause debug karna jabki rollback minutes mein mitigate kar deta.
+- Bina approval ya kill switch ke irreversible ya wide-blast-radius actions automate karna.
+- Koi verification step nahi, isliye recovery ghoshit ho jati hai jabki errors abhi bhi zyada hain.
+- Secret store ko reference karne ki jagah secrets runbook mein paste karna.
 
 ## Summary
 
-- **1. First check then next.** Pehla check trace ya error log hai, taaki andhe rollback se bacho. Next step ek hi rakho. Das steps wali file page pe nahi padhi jaati. Sample do actions tak hai. Docs link isliye hai taaki aap naam khud check kar sako. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.
-- **2. Owner is a role.** Agar owner ek insaan ka naam ho to woh chhutti pe ho to runbook marr jaati hai. Role se koi bhi primary update kar sakti hai. Sample checkout-primary rakhta hai. Placeholder id ko real trace id mat samajhna. Is page ne koi collector start nahi kiya.
-- **3. Keep it short.** Lambi runbook purani ho jaati hai. Har quarter role se ek baar padhwao. Sample mein date nahi hai. Aap apni date lagana, yahan se copy mat karna.
-- **4. Read the YAML.** Paanch keys: title, owner, first_check, next, severity. Example output yahi padhta hai aur kehta hai no secret, no user count. YAML do spaces. Placeholder id ko real trace id mat samajhna. Is page ne koi collector start nahi kiya.
-- **5. Edge.** Production tab jab artifact ho.
+- **Symptom-first structure.** Trigger, impact check, pehle checks, undo ke saath mitigation, verification, escalation, owner, last-tested date.
+- **RED phir USE.** Rate, errors, duration user impact confirm karte hain; utilization, saturation, errors resource dhoondhte hain.
+- **Diagnose se pehle mitigate karo.** Deploy ke 8 minute baad 12× error jump matlab pehle rollback, 10 minute tak 0.5% se neeche verify karo.
+- **Automation judgement par rukta hai.** Diagnostics aur narrow restarts automatic ho sakte hain; rollback ko approval chahiye; irreversible actions manual rehte hain.
+- **Runbooks tested hain ya draft hain.** Game days aur post-incident fixes unhe sach rakhte hain.
 
-## Practice Questions
+Aage incident response chapter mein incident ko declare aur command karna dekhenge.
 
-1. Runbook mein pehli cheez?
+## Practice
 
-:::answer
-**Jawab:** Ek check, phir ek next step.
-
-1. Das steps nahi.
-2. Check fail ho to ruk jao.
-3. Script nahi hai.
-
-**Edges:** Blind rollback mat karo.
-:::
-
-2. Owner naam kyun nahi?
+1. Ek service 900 requests per second, 9 errors per second aur p99 420 ms dikhati hai. Thresholds 1% errors aur 500 ms p99 hain. Kya in checks se users hurt ho rahe hain, aur aage kya check karoge?
 
 :::answer
-**Jawab:** Chhutti pe runbook marr jaati hai.
-
-1. Role checkout-primary hai.
-2. Git mein rakho.
-3. Link alert mein ho.
-
-**Edges:** Wiki chhupi hoti hai.
+Error ratio 9 ÷ 900 = 1.0% hai, bilkul threshold par, aur p99 420 ms 500 ms se neeche hai. Users borderline hain, saaf hurt nahi ho rahe; trend dekho, badhti queue ke liye USE saturation check karo, aur mitigate karne se pehle dekho ki deploy abhi land hua hai ya nahi.
 :::
 
-3. sev2 users ka number hai?
+2. Deploy se pehle errors 0.4% the aur bees minute baad 1.2% hain. Rollback rule hai 30 minute ke andar kam se kam 5× jump. Kya rollback karoge, aur aur kya check karoge?
 
 :::answer
-**Jawab:** Nahi. Lesson label hai.
-
-1. IRCTC count nahi.
-2. Scale aapka ho sakta hai.
-3. Routing ke liye hai.
-
-**Edges:** Impact measure alag hai.
+Jump 1.2 ÷ 0.4 = 3× hai, 5× rule se neeche, isliye rule abhi rollback trigger nahi karta. Check karo ki rise abhi bhi badh raha hai ya nahi, woh deploy ke changes se match karta hai ya nahi, aur USE saturation dekho; agar burn rate page kare ya ratio badhta rahe toh phir bhi mitigate karo aur escalate karo.
 :::
 
-4. Rollback database kyun nahi?
-
-:::answer
-**Jawab:** Data loss alag hai. Pehle app change.
-
-1. Last demo change likha hai.
-2. Artifact wahi ho jo test ho.
-3. Warning ke bina data step nahi.
-
-**Edges:** Production tab jab artifact ho.
-:::
-
-5. Screenshot kyun nahi?
-
-:::answer
-**Jawab:** Purana number chipak jaata hai.
-
-1. Link rakho.
-2. Quarter mein padho.
-3. Date aap lagao.
-
-**Edges:** Sample mein date nahi.
-:::
-
-6. Token runbook mein kyun nahi?
-
-:::answer
-**Jawab:** Git mein chala jaayega.
-
-1. Action name kaafi hai.
-2. Command private store mein.
-3. Hostname bhi nahi.
-
-**Edges:** Drill se link test karo.
-:::
-
-## Assignment
-
-Paper pe runbook likho: title demo-slow, owner demo-primary, first_check one trace, next rollback last demo change, severity sev3. Likho ki sev3 lesson label hai aur user count mat likhna. Token mat likhna.
-
-## Q&A
+## Interview Q&A
 
 :::qa
-Runbook kya hai?
+Achha runbook kya banata hai?
 ---
-Page pe padhne ki chhoti file: pehla check aur ek next step. Owner role hai. Sample IRCTC ka internal doc nahi hai.
-
-Secret aur user count nahi hain.
+Say: "Woh symptom se titled hota hai aur thake reader ke liye likha hota hai: trigger, impact check, exact commands ke saath pehle checks, expected results aur undo ke saath mitigation steps, verification metric, aur role se escalation. Uska owner aur last-tested date hota hai, aur woh har use ke baad fix hota hai."
 :::
 
 :::qa
-Pehle check kyun?
+Runbook mein RED aur USE kaise use karte ho?
 ---
-Andha rollback galat change hata sakta hai. Check trace ya log dekhta hai. Agar check match na kare to ruko.
-
-Das steps page pe nahi padhe jaate.
+Say: "RED user impact confirm karta hai: rate, error ratio, aur p99 duration. Baarah sau requests per second par chhattis errors matlab teen percent, isliye users hurt ho rahe hain. Phir USE resource dhoondhta hai: utilization, queue depth jaisi saturation, aur errors, jisme saturation aam taur par latency pehle samjhati hai."
 :::
 
 :::qa
-sev2 impact kyun nahi?
+Runbook automation kahan rukta hai?
 ---
-Label routing ke liye hai. Users ka number measure hota hai, yahan nahi hua. IRCTC passenger count nahi hai.
-
-Aapka scale alag ho sakta hai.
+Say: "Main diagnostics aur narrow, reversible actions automate karta hoon jaise ek instance restart karna. Rollback ya traffic shift jaise wide actions ko blast radius dikha kar human approval chahiye. Irreversible actions manual rehte hain, aur saari automation ko rate limits, audit log aur kill switch milta hai."
 :::
 
 :::qa
-Owner role kyun?
+Debug karne ki jagah rollback kab karte ho?
 ---
-Naam chhutti pe file ko marr deta hai. checkout-primary on-call se milta hai. Git review deta hai.
-
-Wiki page ke waqt nahi milti.
+Say: "Jab deploy ke turant baad errors tez badhein, jaise aath minute mein baarah guna, toh rollback sabse tez mitigation hai aur cause ka test bhi hai. Main verify karta hoon ki error ratio recover ho aur healthy rahe, phir users ke safe hone ke baad deploy debug karta hoon."
 :::
-
-:::qa
-Command file mein kyun nahi?
----
-Token aur hostname git mein chale jayenge. Action name kaafi hai. Command private store mein ho sakti hai.
-
-Database rollback alag hai aur sample mein nahi.
-:::
-
-:::qa
-Drill kya check karta hai?
----
-Link tutta hai ya nahi, aur first check bol sakte ho ya nahi. Time yahan nahi diya. Real page ki zaroorat nahi drill ke liye.
-
-Screenshot ki jagah link rakho.
-:::
-

@@ -42,6 +42,10 @@ In `-p 8080:80`, the left side is the host port and the right side is the contai
 
 Because image layers can be pushed to a registry, a secret written during a `RUN` step can still be recovered from an older layer even if a later line deletes the file. Always pass secrets at runtime instead (a demo password in examples should just be a placeholder like `demo`). Likewise, avoid hardcoding host absolute paths, because the build context only includes the folder you pass to `docker build`. An image should contain code and runtime dependencies, never secrets.
 
+### Detached, interactive, and runtime env
+
+`docker run -d` runs the container in the background and prints the container ID, not the name. `docker run -it` attaches your terminal, which suits a shell or a one-off tool; a server usually runs detached and you read it with `docker logs`. `-e APP_MODE=demo` sets an environment variable only for that container, so the same image can run with different settings and no secret has to be baked into a layer. If `docker run -p 8080:80` fails with "port is already allocated", another process already holds host port `8080`: pick a free host port, such as `-p 8081:80`, instead of changing the container port the app listens on.
+
 | | Image | Container |
 | --- | --- | --- |
 | What it is | A read-only template of layers and start config | A running or stopped instance of that template |
@@ -59,6 +63,8 @@ Pick the image when you need the template, and the container when you need the p
 ```bash pull-nginx.sh
 docker pull nginx:1.27
 ```
+
+The output below is a sample.
 
 ```output
 1.27: Pulling from library/nginx

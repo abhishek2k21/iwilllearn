@@ -52,11 +52,21 @@ After practice, choose stop when you still need the disk, and terminate when the
 
 ### What the file leaves out
 
-Account IDs, passwords, real bucket names, and security group IDs are omitted so the template stays safe and reusable. Read the JSON from top to bottom—image, type, counts, and tag—and remember that the `shape accepted` output below only illustrates a valid request structure rather than a live AWS response.
+Account IDs, passwords, real bucket names, and security group IDs are omitted so the template stays safe and reusable. Read the JSON from top to bottom—image, type, counts, and tag—and remember that the IDs in the example are sample placeholders, not IDs from a real account.
+
+### Storage, identity, and the bill
+
+An instance boots from an AMI onto a root volume. With **EBS** volumes the disk lives separately from the machine, so stopping an EBS-backed instance keeps the disk (and its storage charge) while compute billing stops. **Instance store** is the opposite: fast local disk that disappears when the instance stops or terminates, so it suits caches and scratch data, never the only copy of anything. Terminate deletes the instance, and by default its root EBS volume goes with it; extra volumes survive only if their delete-on-termination flag says so.
+
+Give the instance an **IAM role**, never a copied access key. Code on the box then gets temporary credentials automatically, and you can tighten the role without touching the machine. The same care applies to user data startup scripts: they are visible through the API, so passwords and tokens do not belong in them.
+
+Cost is where beginners get hurt. Assume a `t3.micro` at $0.0104 per hour (check current pricing): left running all month that is 0.0104 × 730 ≈ $7.59 for a machine nobody is using, plus EBS storage, plus an idle Elastic IP at an assumed $0.005 per hour ≈ $3.65 a month for an address attached to nothing. Spot instances cut compute cost sharply in exchange for interruption when AWS needs the capacity back, which fits batch jobs that can restart and not a database. The pick rule: on-demand while learning, spot only for interruptible work, and stop or terminate practice machines the same day.
+
+**Where you'll see this in a real job:** you will launch instances from a launch template behind a load balancer, read their logs when health checks fail, and hunt idle machines in the bill.
 
 ## Example
 
-The request below is the shape of run-instances. There is no bucket here. The account id is absent. Match field names to the docs, and do not invent them from memory.
+The request below launches one `t3.micro` named `demo-web`. `ami-placeholder` is not a real AMI ID; take the real `ami-...` ID for your region from the catalog, because AMI IDs differ per region.
 
 ```json run-instances.json
 {
@@ -75,77 +85,80 @@ The request below is the shape of run-instances. There is no bucket here. The ac
 }
 ```
 
-Guess whether the output contains an instance id.
+Launch, then stop the practice machine when you are done. The instance ID with `demo` in it is a clearly-sample placeholder.
 
-```output
-shape accepted
-ImageId ami-placeholder
-InstanceType t3.micro
-no account id in file
+```sh
+aws ec2 run-instances --cli-input-json file://run-instances.json \
+  --query 'Instances[].{Id:InstanceId,State:State.Name,Type:InstanceType}'
+aws ec2 stop-instances --instance-ids i-0demo1234567890a
 ```
 
-The output shows the shape. `ami-placeholder` is not a real id. `t3.micro` is a lesson choice. The file has no account id. This site did not call AWS.
+First guess the result, then read the sample output. The output below is a sample of the launch response shape.
 
-Try it yourself. What is the difference for the disk between stop and terminate?
+```output
+[
+  {"Id": "i-0demo1234567890a", "State": "pending", "Type": "t3.micro"}
+]
+```
+
+The state starts as `pending` while the machine boots, then becomes `running` — and billing runs while it is running, used or not. `stop-instances` ends compute billing but keeps the EBS disk; terminate is the separate call that removes the instance.
+
+Try it yourself: your practice instance holds the only copy of a report on its root volume. Stop or terminate, and what survives?
 
 :::answer
-Stop turns the instance off and the disk often remains. Terminate removes the instance. Neither action is in this start JSON. A running instance costs money, so choose one action after practice. The sample did not start an instance.
+Stop it. Stopping keeps the EBS root volume, so the report survives and only storage charges continue. Terminate would delete the instance and, by default, the root volume with the report on it. Better still: copy the report to S3, then terminate without fear.
 :::
 
 ## Common mistakes
 
-- Running `ami-placeholder` as if it were a real AMI id. Take the id for your region from the catalog.
-- Inventing an account id or a security group id. Those are created inside an account.
-- Committing a private key to git. After download, the key stays with you.
-- Forgetting a running instance. The bill continues even when you are not using it.
-- Treating stop and terminate as the same action. Terminate removes the instance.
+- Copying an AMI ID from a tutorial in another region. AMI IDs are region-specific; use your region's catalog.
+- Forgetting a running practice instance. At an assumed $0.0104/hour a forgotten `t3.micro` is about $7.59 a month, and bigger types hurt more.
+- Putting a long-lived access key or a password in user data. Use an IAM role, and keep secrets in Secrets Manager.
+- Storing the only copy of data on instance store, or on a root volume you later terminate. EBS and S3 are the durable places.
+- Opening SSH to `0.0.0.0/0` in the security group. Scope it to your IP, or use Session Manager and skip the open port.
+- Treating stop and terminate as the same. Stop keeps the disk; terminate removes the instance and usually its root volume.
 
 ## Summary
 
-- **Instance.** EC2 is a virtual machine. You choose the image and the size.
-- **AMI.** It is a disk template. `ami-placeholder` is not a real id.
-- **Size.** `t3.micro` is a lesson choice, not a measured load. The count is 1.
-- **Tag.** `demo-web` is only a name. A security group id is not in this file.
-- **Bill.** Running costs money. Stop keeps the disk. Terminate removes the instance.
+- **Instance.** A virtual machine: AMI picks the disk image, instance type picks CPU and memory size.
+- **Storage.** EBS survives stop; instance store does not. Terminate deletes the instance and by default its root volume.
+- **Identity.** The instance gets an IAM role with temporary credentials, never a copied access key.
+- **Cost.** Running bills by the hour even when idle; idle Elastic IPs and forgotten volumes bill too.
+- **Single point of failure.** One instance alone is not production; a load balancer and Auto Scaling group come later.
 
-In the next chapter, S3, you will read a bucket, an object, and an HTTPS deny.
+Next chapter, S3: you will store files as objects instead of on a machine's disk.
 
 ## Practice
 
-1. Why is `ami-placeholder` not a catalog id?
+1. A batch job runs 3 hours a night, can restart from a checkpoint, and uses a machine assumed to cost $0.10/hour on-demand or $0.03/hour on Spot. What does each cost per 30-night month, and which do you pick?
 
 :::answer
-A real AMI id starts with `ami-` and lives in the catalog for a region. `ami-placeholder` is fake on purpose, so nobody copies this page and starts the wrong image. When the region changes, the id changes too. Take your id from the catalog, and do not write it back into this lesson.
+On-demand: 0.10 × 3 × 30 = $9.00 a month. Spot: 0.03 × 3 × 30 = $2.70 a month. Pick Spot, because the job checkpoints and can restart after an interruption; keep the checkpoint in S3 or EBS, not on instance store that vanishes with the machine.
 :::
 
-2. After practice, when do you choose stop, and when terminate?
+2. Your app server must read one S3 bucket and nothing else in AWS. How does it get permission, and what do you not do?
 
 :::answer
-Choose stop when the machine should be off and the disk should usually remain. Choose terminate when the demo instance should be removed. Neither field is in the start JSON. The running state costs money even when you do not log in. The sample did not start an instance, so no bill comes from this page.
+Attach an IAM role to the instance with a policy allowing only the needed S3 actions on that bucket's ARN. Do not create an access key and copy it onto the disk or into user data: it never expires on its own and leaks with any disk snapshot or Git commit.
 :::
 
 ## Interview Q&A
 
 :::qa
-How would you explain an EC2 instance in one answer?
+AMI versus instance type — what does each decide?
 ---
-EC2 is a virtual machine. You choose a disk with an AMI, choose CPU and memory with an instance type, and start one instance. In the sample, ImageId is ami-placeholder, which is not a real id, and the type t3.micro is a lesson choice. The account id, a security group id, and a private key are not in this file. A running instance costs money, so after practice you stop or terminate it.
+The AMI is the disk template the machine boots from, including the operating system. The instance type is the size: how much CPU and memory the machine gets. AMI IDs differ per region, so you pick them from your own region's catalog.
 :::
 
 :::qa
-Why are an AMI and an instance type different?
+Stop versus terminate?
 ---
-An AMI is a disk template, and it can hold an operating system. An instance type is the size, such as t3.micro. They are two choices. An AMI id changes with the region, so do not treat ami-placeholder as a catalog id. The type name can be real, but a production size should come from your own load. No load was measured here.
+Stop shuts the machine down and keeps its EBS volumes, so compute billing ends but storage charges continue. Terminate removes the instance and by default deletes its root volume, so anything only on that disk is gone.
 :::
 
 :::qa
-Why is the private key absent from the JSON?
+How should an EC2 instance call other AWS services?
 ---
-An SSH key is for login, but after download the private key stays with you. Committing it to git is a leak. The sample has no KeyName field, so a fake name does not look official. Do not make a password the daily login. Do not put a secret in user data either, because user data can show up in a log.
+Through an IAM role attached to the instance, which supplies temporary credentials that rotate automatically. You never copy a long-lived access key onto the machine, because it leaks with snapshots and never expires by itself.
 :::
 
-:::qa
-What is the difference between stop and terminate?
----
-Stop turns the instance off and the disk often remains. Terminate removes the instance. The JSON in this chapter is only the shape of a start request. Turning the instance off is a different API call. The running state costs money even when you are not using it. After practice, choose one action. This page did not start an instance, so the example output has no instance id.
-:::

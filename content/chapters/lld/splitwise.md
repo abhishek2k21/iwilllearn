@@ -1,80 +1,138 @@
 ---
-title: "Bill baantna"
+title: "Splitwise expense splitting"
 slug: splitwise
 section: lld
-description: "300 ko 3 logon mein share 100 hai, remainder 0. 100 ko 3 mein share 33 hai, remainder 1."
-tags: ["split", "bill", "remainder"]
+description: "Equal, exact, aur percent split paise mein remainder ke saath, balance hamesha zero sum, aur greedy debt simplification."
+tags: ["splitwise", "expense", "balance", "graph"]
 code: java
 template: concept
 ---
 
 ## Why it matters
 
-Jo bill split bacha hua ek rupaya chhupa de, woh hisaab galat kar deta hai—kyunki `100` ko `3` mein baantne par har kisi ko `33` dekar poora bill settle nahi ho sakta. Interviewer aksar poochta hai ki teen baar `33` `100` kyun nahi bante, kisne pay kiya, aur payer khud ko kyun nahi deta. Asli systems mein share aur remainder dono saaf dikhaye jaate hain, aur integer bills ko float se settle nahi kiya jaata.
+Chaar dost trip share karte hain. Ek hotel ka deta hai, doosra khane ka, teesra cab ka. Aakhir mein kisi ko har kisi ko chhoti-chhoti payment ke jaal mein nahi dena chahiye; app ko woh sabse kam payment batani chahiye jo sabko settle kar dein. Do cheezein chupchaap galat ho sakti hain: rounding mein khoya ek rupya, taaki share bill ke barabar na judein, aur settlement plan jisme zaroorat se zyada payment hon. Interviewer pehle arithmetic check karta hai, phir graph ki soch.
+
+Asli job mein: har ledger — wallet, refund, marketplace payout — ko wahi rule rakhna hota hai ki paisa andar barabar paisa bahar.
 
 ## Definition
 
-Ek equal integer split har insaan ka share aur bacha hua remainder dono batata hai: `share` `total / people` hota hai, `remainder` `total % people` hota hai, aur `share * people + remainder` hamesha wapas original total ke barabar aana chahiye.
-
-Chhota example: `300` ko `3` logon mein baantne par share `100` aur remainder `0` milta hai, jabki `100` ko `3` mein baantne par share `33` aur remainder `1` milta hai (kyunki teen baar `33` `99` hota hai, `100` nahi).
+Har insaan ke liye ek notebook page samjho. Asha chaar logon ke liye 1,200 deti hai to uske page pe +900 likha hai (use milna hai) aur har doosre page pe −300 hai (unhe dena hai). Yeh signed number **balance** hai: positive matlab group ko aapko dena hai, negative matlab aapko group ko dena hai. Saare balance hamesha exactly zero judte hain, kyunki har rupya jo kisi ko dena hai woh kisi ko milna bhi hai. Split share tay karta hai; simplification balance ko sabse kam payment mein badalta hai.
 
 ## How it works
 
-### Integer divide fraction nahi banata
+### Pehle requirements
 
-`ShareMath.split` sabse pehle `people <= 0` check karta hai aur zero ya negative log hone par `"no people"` return karke division-by-zero se bachata hai. Uske baad yeh `int` mein `share = total / people` aur `remainder = total % people` nikalta hai: `300` aur `3` ke liye share `100` aur remainder `0`, jabki `100` aur `3` ke liye share `33` aur remainder `1`. Java integer division mein decimal part truncate kar deta hai, isliye bacha hua hissa remainder mein aa jaata hai.
+- Expense jodo: kisne diya, kitna diya, aur kaun share karta hai.
+- Split type: equal, har insaan ke exact amount, aur har insaan ke percent. Share kul ke barabar judne chahiye, warna expense mana hota hai.
+- Paisa paise mein integer gina jaata hai, floating point mein kabhi nahi, isliye 100 rupye 10000 paise hain aur rounding mein kuch nahi khota.
+- Har insaan ka balance dikhao, aur kam payment wala settlement plan dikhao.
+- Dene wala bhi expense share karta hai jab tak alag na kaha jaaye; koi khud ko nahi deta.
 
-Dekho ki `33 + 33 + 33` `99` banta hai aur bacha hua `1` remainder hai, jisse `share * people + remainder` wapas `100` ho jaata hai. Agar aap remainder print na karein, to `100` ke bill ka hisaab `99` dikhega aur ek rupaya gayab ho jaayega. Yeh method remainder report karta hai par yeh decide nahi karta ki extra rupaya B dega ya C—woh tie-breaking rule alag policy hai.
+Scope se bahar: currency conversion, recurring bill, aur payment reminder. Ek group, ek currency.
 
-`double` (`100 / 3.0 = 33.333...`) use karne se paise seedhe settle nahi hote aur alag rounding rule lagana padta hai, jabki `int` arithmetic bache hue hisse ko ek saaf number ke roop mein dikhata hai.
+### Requirements se classes
 
-### Payer khud ko nahi deta
+```text
+Group    1 ---- * Expense,  1 ---- * User
+Expense  payer, amountPaise, shares (user -> paise)
+Split    strategy: equal / exact / percent -> shares
+Balance  user -> signed paise (derived from expenses)
+Settler  balances -> list of payments (from, to, paise)
+```
 
-`GroupBill.settle` zyada strict policy rakhta hai: agar `total % people != 0` ho to woh `"uneven " + total` kehkar mana kar deta hai, warna `"share " + (total / people)` return karta hai. `main` mein `settle(300, 3)` `share 100` print karta hai, aur uske baad teen fixed lines (`A paid 300`, `B owes A 100`, `C owes A 100`) dikhati hain ki A ne teen logon ke liye poore `300` diye.
+`Split` woh ek jagah hai jahan strategy pattern apni keemat vasoolta hai: aaj teen split type, kal shayad weight ke hisaab se share, aur chautha aane pe expense code nahi badalna chahiye. Balance expense se niklte hain, doosri copy banke store nahi hote jo behak sake; speed ke liye cache karo to bhi expense hi source of truth rehte hain. Expense final share paise mein record karta hai, isliye purane expense dobara padhne pe naye rule se rounding dobara nahi chalti.
 
-A khud ko `100` isliye nahi deta kyunki A ka apna `100` ka hissa us `300` mein pehle se shamil hai jo A ne bhara tha. B aur C dono A ko `100-100` dete hain (kul `200`), jo A ke apne `100` ke saath milkar wapas `300` ho jaata hai—A se dubara `100` lene par A do baar pay kar dega.
+### Design flow: expense se balance se payment
 
-Agar `settle(100, 3)` call hota to woh adhura share dene ke bajaye `"uneven 100"` return karta, jabki `ShareMath.split(100, 3)` `share 33` aur `remainder 1` dono deta hai. Yeh do alag policies hain—uneven bill ko rokna ya remainder dikhana—isliye interview mein saaf batao ki aap kaun si policy follow kar rahe ho.
+Expense jodna: chune hue split se share gino, check karo woh kul ke barabar judte hain, phir balance update karo — dene wala `amount − apna share` paata hai, har doosra insaan apna share khota hai. Barabar baat doosre tareeke se: dene wale ka balance += amount, aur dene wale samet har participant ka balance −= share. Dono ek hi result dete hain; doosra roop galat karna mushkil hai kyunki ek loop sabko sambhalta hai.
 
-### Log zero hon to divide mat karo
+Settlement bhesh mein graph problem hai. Har insaan ek node hai, har karz ek edge hai, aur humein kam edge chahiye jo har node ko zero kar dein. Greedy tareeka: baar-baar sabse bada creditor (sabse positive) aur sabse bada debtor (sabse negative) lo, dono amount mein se chhoti settle karo, aur dohrao. Har payment kam se kam ek insaan ko zero karti hai, isliye `n` logon ke saath zyada se zyada `n − 1` payment hoti hain. Interview mein imaandaar raho: greedy zyada se zyada `n − 1` deta hai, lekin sach mein minimum payment dhoondhna aam taur pe NP-hard hai (usme subset-sum chhupa hai), isliye asli app greedy ya aisi hi heuristic use karte hain. Greedy ko hamesha optimal bolna hi trap hai.
 
-Dono classes mein `people <= 0` sabse pehle check hota hai kyunki zero ya negative logon mein bill divide nahi ho sakta. `0` ke bajaye `"no people"` return karne se caller ko pata chalta hai ki dikkat zero log hone ki hai, na ki `0` rupaye ke bill ko `3` logon mein baantne ki (jahan share `0` aur remainder `0` ek valid split hota hai).
+### Split type aur remainder
 
-| | Poora divide | Bacha hua hissa |
+10000 paise ka equal split 3 logon mein: base share 3333, remainder 1 paisa. Extra paisa pehle insaan ko do: 3334, 3333, 3333, kul 10000. Remainder kisi ko uthana hoga; use chhupana ledger ko 9999 jodta hai aur zero-sum rule todta hai. Percent split ko ginne se pehle check karna chahiye ki percent 100 judte hain, aur percent share ko bhi wahi remainder ki dekhbhaal chahiye: har share gino, phir bache paise ek insaan ko do taaki kul mile. Exact split check karna sabse aasan hai: diye amount kul ke exactly barabar judne chahiye, warna expense mana karo aur kuch mat badlo.
+
+### Trade-offs
+
+| | Integer paise | Double rupye | Greedy settlement | Exact minimum payment |
+| --- | --- | --- | --- | --- |
+| Kya hai | Paisa poore paise mein | Paisa decimal fraction mein | Sabse bada creditor sabse bade debtor se milta hai | Saari grouping khojo |
+| Syntax | `long amountPaise` | `double amount` | Max/min balance loop | Subset-sum search |
+| Kab use karein | Hamesha, ledger ke liye | Sirf display | Asli app, koi bhi group size | Chhote group, offline |
+| Speed ya memory | Exact, tez | 0.1 + 0.2 exactly 0.3 nahi hai | Zyada se zyada n − 1 payment | Group size mein exponential |
+| Aam galti | Remainder paisa bhoolna | Share 99.999999 judte hain | Use hamesha optimal bolna | 20 doston pe timeout |
+
+Integer paise aur greedy settlement chuno, aur NP-hard wali baat interviewer ke poochhne se pehle bolo.
+
+### Failure modes
+
+| Failure | Kya toot-ta hai | Bachav |
 | --- | --- | --- |
-| Kya hai | Remainder `0` hai | Remainder `0` nahi hai |
-| Syntax | `settle` `share 100` deta hai | `split` share aur remainder deta hai |
-| Kab use karo | Bill logon mein poora divide ho | Kitab ko bacha rupaya dikhana ho |
-| Speed ya memory | Ek `/` aur ek `%` | Wahi do operators, leftover dikhta hai |
-| Common pitfall | A se dubara share maang lena | Remainder hata kar bill settled keh dena |
+| Share kul ke barabar nahi judte | Balance ab zero nahi judte | Save karne se pehle validate karo; mana karo aur kuch mat badlo |
+| Floating-point paisa | Paise aate aur gayab hote hain | Har jagah integer paise; sirf display ke liye format karo |
+| Dene wala galti se apne expense se bahar | Dene wale ko poora amount milna hai | Dene wala default se participant hai; sabke liye ek loop |
+| Percent split 90 judta hai | Bill ka 10 percent bina baante | Pehle check karo percent 100 judte hain |
+| Wahi expense do baar juda | Sabko do guna dena hai | Client ka banaya expense id; wahi id do baar jodna ignore hota hai |
+| Greedy ko optimal bola | Sawal ke neeche galat jawab | Bolo zyada se zyada n − 1 payment; asli minimum NP-hard hai |
 
-Bill poora divide ho to `settle` ka share chuno. Bacha dikhana ho to `split` chuno. Remainder ko print se mat girao.
+### Extensibility, bina over-engineering ke
+
+Naya split type: ek nayi `Split` strategy, expense code bina chhue. Kai currency: expense pe currency rakho aur currency ke hisaab se settle karo; chupchaap convert mat karo. Group ke andar group: group ke hisaab se balance, group ke hisaab se settle. Abhi kya nahi banana: graph database. Balance ka map aur ek loop problem settle kar dete hain; har jode ke beech edge wahi hai jise simplification hatata hai.
 
 ## Example
 
-A ne `300` diye. Teen log hain. Pehli line share kya hogi, aur B aur C kya denge? Output se pehle char lines guess karo.
+10000 paise ke teen split. 3 logon mein equal. Percent 50, 30, 20. Exact 4000 aur 6000, phir exact 4000 aur 5000. Chaaron line guess karo, khaaskar remainder paisa kahan jaata hai.
 
-```java SplitBill.java run
-class GroupBill {
-    String settle(int total, int people) {
-        if (people <= 0) {
-            return "no people";
+```java SplitTypes.java run
+public class SplitTypes {
+    // Equal, percent, and exact splits; shares must sum to the total.
+    static String equal(int totalPaise, int people) {
+        int base = totalPaise / people;
+        int remainder = totalPaise % people;
+        StringBuilder out = new StringBuilder("equal:");
+        for (int i = 0; i < people; i++) {
+            int share = base + (i < remainder ? 1 : 0);
+            out.append(" ").append(share);
         }
-        if (total % people != 0) {
-            return "uneven " + total;
-        }
-        return "share " + (total / people);
+        return out.toString();
     }
-}
 
-public class SplitBill {
+    static String percent(int totalPaise, int... percents) {
+        int sum = 0;
+        for (int p : percents) {
+            sum += p;
+        }
+        if (sum != 100) {
+            return "percent rejected: sums to " + sum;
+        }
+        StringBuilder out = new StringBuilder("percent:");
+        int given = 0;
+        for (int i = 0; i < percents.length; i++) {
+            int share = (i == percents.length - 1)
+                    ? totalPaise - given
+                    : totalPaise * percents[i] / 100;
+            given += share;
+            out.append(" ").append(share);
+        }
+        return out.toString();
+    }
+
+    static String exact(int totalPaise, int... shares) {
+        int sum = 0;
+        for (int s : shares) {
+            sum += s;
+        }
+        if (sum != totalPaise) {
+            return "exact rejected: shares sum to " + sum;
+        }
+        return "exact ok: " + shares[0] + " " + shares[1];
+    }
+
     public static void main(String[] args) {
-        // A paid 300. Three people share it equally, so B and C each owe A 100.
-        GroupBill bill = new GroupBill();
-        System.out.println(bill.settle(300, 3));
-        System.out.println("A paid 300");
-        System.out.println("B owes A 100");
-        System.out.println("C owes A 100");
+        System.out.println(equal(10000, 3));
+        System.out.println(percent(10000, 50, 30, 20));
+        System.out.println(exact(10000, 4000, 6000));
+        System.out.println(exact(10000, 4000, 5000));
     }
 }
 ```
@@ -82,31 +140,77 @@ public class SplitBill {
 **Expected output**
 
 ```output
-share 100
-A paid 300
-B owes A 100
-C owes A 100
+equal: 3334 3333 3333
+percent: 5000 3000 2000
+exact ok: 4000 6000
+exact rejected: shares sum to 9000
 ```
 
-`300 % 3` `0` hai, isliye uneven branch nahi chalti. `300 / 3` `100` hai. Agla teen print `main` ke fixed strings hain. A payer hai. B aur C har ek `100` denge. A ki owes line nahi hai.
+Kul check karo: 3334 + 3333 + 3333 = 10000, isliye remainder paisa gayab hone ki jagah pehle insaan ke paas hai. Percent share 5000 + 3000 + 2000 = 10000; aakhiri share kul minus pehle diye hue ke roop mein gina jaata hai, jo rounding ka bacha hua hissa sokh leta hai. Exact 4000 + 6000 = 10000 pass hota hai, jabki 4000 + 5000 = 9000 mana hota hai aur koi expense record nahi hota. Har raasta ya kul ke barabar judta hai ya mana karta hai.
 
-Ab do splits. `300` teen se, aur `100` teen se. Dono lines output se pehle guess karo.
+Ab balance aur settlement. Asha chaaron ke liye 1200 deti hai. Bala chaaron ke liye 800 deta hai. Chitra Asha aur Bala ke liye 400 deti hai. Amount yahan padhne ke liye rupye mein hain; code dono haal mein integer rakhta hai. Chaar balance aur settlement payment guess karo.
 
-```java ShareMath.java run
-public class ShareMath {
-    static String split(int total, int people) {
-        if (people <= 0) {
-            return "no people";
+```java SettleDebts.java run
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+class Ledger {
+    final Map<String, Integer> balance = new LinkedHashMap<>();
+
+    void addExpense(String payer, int amount, String... people) {
+        balance.merge(payer, amount, Integer::sum);
+        int share = amount / people.length;
+        int remainder = amount % people.length;
+        for (int i = 0; i < people.length; i++) {
+            int owed = share + (i < remainder ? 1 : 0);
+            balance.merge(people[i], -owed, Integer::sum);
         }
-        int share = total / people;
-        int remainder = total % people;
-        return "share " + share + " remainder " + remainder;
     }
 
+    void printBalances() {
+        for (Map.Entry<String, Integer> e : balance.entrySet()) {
+            System.out.println(e.getKey() + " balance " + e.getValue());
+        }
+    }
+
+    void settle() {
+        Map<String, Integer> work = new LinkedHashMap<>(balance);
+        int payments = 0;
+        while (true) {
+            String creditor = null;
+            String debtor = null;
+            for (Map.Entry<String, Integer> e : work.entrySet()) {
+                if (e.getValue() > 0 && (creditor == null
+                        || e.getValue() > work.get(creditor))) {
+                    creditor = e.getKey();
+                }
+                if (e.getValue() < 0 && (debtor == null
+                        || e.getValue() < work.get(debtor))) {
+                    debtor = e.getKey();
+                }
+            }
+            if (creditor == null || debtor == null) {
+                break;
+            }
+            int pay = Math.min(work.get(creditor), -work.get(debtor));
+            System.out.println(debtor + " pays " + creditor + " " + pay);
+            work.merge(creditor, -pay, Integer::sum);
+            work.merge(debtor, pay, Integer::sum);
+            payments++;
+        }
+        System.out.println("payments " + payments);
+    }
+}
+
+public class SettleDebts {
     public static void main(String[] args) {
-        // 300 divides by 3. 100 does not, so the remainder is the edge.
-        System.out.println(split(300, 3));
-        System.out.println(split(100, 3));
+        // Three expenses, then greedy settlement of the balances.
+        Ledger ledger = new Ledger();
+        ledger.addExpense("Asha", 1200, "Asha", "Bala", "Chitra", "Dev");
+        ledger.addExpense("Bala", 800, "Asha", "Bala", "Chitra", "Dev");
+        ledger.addExpense("Chitra", 400, "Asha", "Bala");
+        ledger.printBalances();
+        ledger.settle();
     }
 }
 ```
@@ -114,72 +218,78 @@ public class ShareMath {
 **Expected output**
 
 ```output
-share 100 remainder 0
-share 33 remainder 1
+Asha balance 500
+Bala balance 100
+Chitra balance -100
+Dev balance -500
+Dev pays Asha 500
+Chitra pays Bala 100
+payments 2
 ```
 
-Pehli line poori divide hoti hai. Doosri `100 / 3` `33` hai aur `100 % 3` `1` hai. `33` teen baar `99` hai. Bacha `1` remainder hai. Method yeh nahi kehta ki woh `1` kisko milega.
+Haath se verify karo. Expense 1: har ek ka share 300. Asha +1200 − 300 = +900; baaki −300. Expense 2: har ek ka share 200. Bala −300 + 800 − 200 = +300; Asha +700; Chitra −500; Dev −500. Expense 3: Asha aur Bala ka share 200. Chitra −500 + 400 = −100; Asha +500; Bala +100; Dev −500. Kul: 500 + 100 − 100 − 500 = 0, vaade ke mutaabiq. Greedy pehle sabse badi creditor Asha (+500) aur sabse bada debtor Dev (−500) chunta hai, aur chhoti amount 500 settle karta hai, dono ko ek saath zero karke. Phir Bala (+100) aur Chitra (−100) ek payment mein settle hote hain. Kul do payment, chaar logon ke n − 1 = 3 bound ke andar, aur kisi ne use nahi diya jiske saath usne kabhi expense share nahi kiya — Dev Asha ko deta hai chahe karz ka raasta kai expense se guzra ho. Yahi rerouting simplification ka poora matlab hai.
 
-Khud try karo. `split(100, 3)` ke numbers se `share * people + remainder` kya hai?
+Khud try karo. Balance: Meera +300, Kabir −100, Sana −200. Greedy payment kitni, aur kaun kisko deta hai?
 
 :::answer
-`33 * 3 + 1` `100` hai. Yahi total wapas aata hai. Sirf `33` teen baar `99` hai, isliye remainder chhupana bill ko ek rupaya chhota kar deta hai. Method insaan nahi chunta. Woh sirf `share 33 remainder 1` print karta hai.
+Do payment. Sabse badi creditor Meera (+300), sabse badi debtor Sana (−200): Sana Meera ko 200 deti hai, Meera +100 aur Kabir −100 bachta hai. Phir Kabir Meera ko 100 deta hai. Sab 2 payment mein zero hain, jo teen logon ke liye n − 1 ke barabar hai.
 :::
 
 ## Common mistakes
 
-- `double` se `33.33` ko settled rupaya keh dena. Yeh chapter `int` rakhta hai.
-- Remainder hata kar kehna ki bill poori bant gayi. `99` `100` nahi hai.
-- A se phir `100` lena jab A ne `300` pehle hi pay kar diya.
-- Extra rupaya kisi ko de dena bina yeh kahe ki aapne chuna. `ShareMath` chunta nahi.
-- `settle` se uneven bill ka adha share nikalna. Woh method `"uneven 100"` kehta hai.
+- Paise ke liye `double` use karna, taaki share 99.999999 judein aur ledger kabhi balance na ho.
+- Remainder paisa kisi insaan ko dene ki jagah gira dena.
+- Bhoolna ki dene wala bhi participant hai, taaki dene wale ko poora bill milna ho.
+- Exact ya percent split bina check kiye lena ki woh kul ya 100 judte hain.
+- Balance ko ekmatra record rakhna, audit ya undo ke liye koi expense nahi.
+- Bolna ki greedy settlement hamesha minimum payment deta hai.
 
 ## Summary
 
-- **Poora bill.** `300 / 3` share `100` hai. `300 % 3` remainder `0` hai.
-- **Kaun deta hai.** A ne `300` pay kiye. B aur C har ek A ko `100` dete hain. A khud ko nahi deta.
-- **Adhura bill.** `100 / 3` share `33` hai. Remainder `1` hai.
-- **Jod.** `33` teen baar `99` hai. Bacha rupaya remainder hai, chhupa hua hissa nahi.
-- **Do policies.** `settle` uneven ko mana karta hai. `split` share aur remainder dono dikhata hai.
+- **Integer paise.** Exact arithmetic; remainder paisa naam wale insaan ko jaata hai.
+- **Zero-sum balance.** Positive ko milna hai, negative ko dena hai, aur kul hamesha 0 hai.
+- **Split strategy ke roop mein.** Aaj equal, exact, percent; chautha type ek class badalta hai.
+- **Greedy settlement.** Sabse bada creditor sabse bade debtor se milta hai; zyada se zyada n − 1 payment.
+- **Imaandaar limit.** Asli minimum NP-hard hai; greedy practical jawab hai.
 
-Agla chapter LRU cache hai, jahan get bhi use hai aur bhara box sabse purani key nikalta hai.
+Agla chapter LRU cache hai, jahan graph gayab ho jaata hai aur linked list plus hash map ko constant time mein jawab dena hota hai.
 
 ## Practice
 
-1. `GroupBill.settle(100, 3)` kya return karega? `ShareMath.split(100, 3)` usi input pe kya karega?
+1. 10001 paise ka equal split 4 logon mein. Chaar share kya hain?
 
 :::answer
-`settle` `"uneven 100"` return karta hai, kyunki `100 % 3` `0` nahi hai. Woh share nahi deta. `split` `"share 33 remainder 1"` return karta hai. Dono `100` aur `3` dekhte hain. Ek policy settle rokti hai. Doosri bacha hua rupaya dikhati hai. `33` teen baar `99` hai.
+2501, 2500, 2500, 2500. Base share 10001 / 4 = 2500 hai, remainder 10001 % 4 = 1 hai, isliye pehla insaan ek extra paisa uthata hai. Kul check: 2501 + 2500 + 2500 + 2500 = 10001, poora kul.
 :::
 
-2. Log `0` hon aur total `300` ho. `split` kya return karta hai, aur divide kyun nahi hota?
+2. Paanch logon ke balance: +400, +100, −200, −200, −100. Greedy zyada se zyada kitni payment bana sakta hai, aur yahan kitni banata hai?
 
 :::answer
-`"no people"`. `people <= 0` pehle check hai. `300 / 0` chalta hi nahi, kyunki zero se divide exception hai. Share `0` iska matlab nahi hai. Share `0` tab hota jab bill `0` ho aur log `3` hon. Zero log invalid input hai, zero bill nahi.
+Zyada se zyada n − 1 = 4 payment. Yahan: sabse bada creditor +400 ek −200 debtor se milta hai, 200 do; phir +200 doosre −200 se milta hai, 200 do; phir +100 −100 se milta hai, 100 do. Kul 3 payment, bound ke andar, kyunki do payment ne do logon ko ek saath zero kiya.
 :::
 
 ## Interview Q&A
 
 :::qa
-100 ko 3 se divide karne pe 33 kyun kaafi nahi?
+Double rupye ki jagah integer paise kyun?
 ---
-Integer division `100 / 3` ko `33` banati hai. `100 % 3` `1` hai. `33 + 33 + 33` `99` hai, `100` nahi. Bacha rupaya remainder hai. `share * people + remainder` wapas total deta hai. Remainder hataoge to kitab ek rupaya chhoti dikhegi. `ShareMath` `share 33 remainder 1` print karta hai aur yeh nahi chunta ki extra rupaya kisko mile.
+Floating point zyadatar decimal fraction ko exactly nahi rakh sakta; 0.1 + 0.2 exactly 0.3 nahi hai. Ledger mein woh chhoti galtiyan woh rule todti hain ki balance zero judte hain. Integer paise exact hain, aur rupye mein format sirf dikhate waqt hota hai. Ek line mein bolo: "Paisa sabse chhoti unit mein, integer mein gina jaata hai."
 :::
 
 :::qa
-A khud ko 100 kyun nahi deta?
+Kya greedy debt simplification optimal hai?
 ---
-A ne poora `300` pay kar diya. Har insaan ka share `100` hai, aur A ka hissa us payment ke andar hai. B A ko `100` deta hai. C A ko `100` deta hai. `200` wapas plus A ka apna `100` wapas `300` hai. A se phir `100` loge to A do baar pay karega. Sample A ki owes line print nahi karta.
+Hamesha nahi. Greedy zyada se zyada n − 1 payment ki guarantee deta hai kyunki har payment kam se kam ek insaan ko zero karti hai. Asli minimum usse chhota ho sakta hai, aur use dhoondhna aam taur pe NP-hard hai kyunki usme subset-sum hai. Doston ke group ke liye greedy tez hai aur minimum ke paas hai; main optimality ka daava karne ki jagah exactly yahi bolunga.
 :::
 
 :::qa
-settle aur split ki policy alag kyun hai?
+Equal split mein remainder paisa kahan jaata hai?
 ---
-`GroupBill.settle` tab `"uneven "` plus total kehta hai jab remainder `0` na ho. Woh adha share return nahi karta. `300` aur `3` pe woh `share 100` deta hai. `ShareMath.split` hamesha share aur remainder dono print karta hai, `share 100 remainder 0` aur `share 33 remainder 1`. Ek method tab tak settle nahi karta jab tak bill na kate. Doosra bacha hua hissa dikhata hai.
+Ek naam wale insaan ko, likhe hue rule se: yahan pehla participant har bacha paisa paata hai. Share phir kul ke exactly barabar judte hain. Na-insaafi zyada se zyada kuch paise ki hai aur dikhti hai, jo us ledger se behtar hai jo chupchaap bill se kam judta hai.
 :::
 
 :::qa
-Float 33.33 kyun nahi?
+Balance store karein ya nikalein?
 ---
-`100 / 3.0` lambi fraction hai. Paise us fraction pe seedha settle nahi hote. Round ka rule alag faisla hai, aur yeh chapter use nahi chalata. `int` division remainder ko ek number bana kar dikhati hai. `1` gayab nahi hota. Kitab `share * people + remainder` se total check kar sakti hai. Float woh check chhupa deta hai.
+Expense se nikalo, jo source of truth aur audit trail hain. Speed ke liye balance cache karna theek hai, lekin tab cache expense se dobara banna chahiye. Dono kabhi alag baat bole to expense jeet-te hain.
 :::
