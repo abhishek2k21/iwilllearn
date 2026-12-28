@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="Networking: DNS, TCP, HTTP aur TLS — System Design" data-title-en="Networking: DNS, TCP, HTTP and TLS — System Design" data-desc-hi="Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag hissa kaat-ta hai." data-desc-en="Cold HTTPS costs DNS plus TCP plus TLS round trips before the first byte; keep-alive, HTTP/2 multiplexing, HTTP/3 over QUIC, and CDN anycast each cut a different part." data-chapter="true">
+<html lang="hi-Latn" data-title-hi="Networking: DNS, TCP, HTTP aur TLS — System Design" data-title-en="Networking: DNS, TCP, HTTP and TLS — System Design" data-desc-hi="Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag…" data-desc-en="Cold HTTPS costs DNS plus TCP plus TLS round trips before the first byte; keep-alive, HTTP/2 multiplexing, HTTP/3 over QUIC, and CDN anycast each cut a…" data-chapter="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,21 +24,23 @@
     })();
   </script>
   <title>Networking: DNS, TCP, HTTP aur TLS — System Design</title>
-  <meta name="description" content="Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag hissa kaat-ta hai.">
+  <meta name="description" content="Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag…">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/system-design/networking-http-tls/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="hi_IN">
+  <meta property="og:locale:alternate" content="en_IN">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Networking: DNS, TCP, HTTP aur TLS — System Design">
-  <meta property="og:description" content="Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag hissa kaat-ta hai.">
+  <meta property="og:description" content="Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag…">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/system-design/networking-http-tls/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Networking: DNS, TCP, HTTP aur TLS — System Design">
-  <meta name="twitter:description" content="Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag hissa kaat-ta hai.">
+  <meta name="twitter:description" content="Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag…">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Networking: DNS, TCP, HTTP aur TLS — System Design","description":"Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag hissa kaat-ta hai.","url":"https://abhishek2k21.github.io/iwilllearn/course/system-design/networking-http-tls/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Networking: DNS, TCP, HTTP aur TLS — System Design","description":"Cold HTTPS mein pehle byte se pehle DNS, TCP aur TLS ke round trips lagte hain; keep-alive, HTTP/2 multiplexing, QUIC par HTTP/3, aur CDN anycast har ek alag…","url":"https://abhishek2k21.github.io/iwilllearn/course/system-design/networking-http-tls/","mainEntityOfPage":"https://abhishek2k21.github.io/iwilllearn/course/system-design/networking-http-tls/","inLanguage":["hi-Latn","en"],"author":{"@type":"Person","name":"Abhishek Kumar"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abhishek2k21.github.io/iwilllearn/"},{"@type":"ListItem","position":2,"name":"Course","item":"https://abhishek2k21.github.io/iwilllearn/course/"},{"@type":"ListItem","position":3,"name":"System Design","item":"https://abhishek2k21.github.io/iwilllearn/course/system-design/"},{"@type":"ListItem","position":4,"name":"Networking: DNS, TCP, HTTP aur TLS","item":"https://abhishek2k21.github.io/iwilllearn/course/system-design/networking-http-tls/"}]}]}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
