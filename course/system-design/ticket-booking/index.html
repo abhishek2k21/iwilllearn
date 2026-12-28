@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=tickets">tickets</a> <a class="tag" href="../../../search/?tag=seat-hold">seat-hold</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=optimistic-locking">optimistic-locking</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-ttl-ke-saath-seat-holds">TTL ke saath seat holds</a></li><li><a href="#hi-queue-ki-fairness">Queue ki fairness</a></li><li><a href="#hi-payment-timeout-aur-hold-kholna">Payment timeout aur hold kholna</a></li><li><a href="#hi-hot-event-ka-takraav">Hot event ka takraav</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-ilaaj">Failure modes aur ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ticket booking tay seats ki daud hai. Do buyers aakhri seat ke liye paisa dein to ek ko refund aur gussa milega. Seats hamesha lock ki to chhode checkouts inventory rok denge. Asli job mein yeh concert, train, hotel aur flash sale mein dikhta hai.</p>
@@ -296,8 +298,10 @@ C failed: version 9, available 0</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=tickets">tickets</a> <a class="tag" href="../../../search/?tag=seat-hold">seat-hold</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=optimistic-locking">optimistic-locking</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-seat-holds-with-ttl">Seat holds with TTL</a></li><li><a href="#en-queue-fairness">Queue fairness</a></li><li><a href="#en-payment-timeout-and-releasing-the-hold">Payment timeout and releasing the hold</a></li><li><a href="#en-hot-event-contention">Hot event contention</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ticket booking is a race for a fixed number of seats. If two buyers both see the last seat as free and both pay, one of them gets a refund and an angry story instead of a ticket. If you lock seats forever while people decide, abandoned checkouts strand inventory that others would buy. Where you'll see this in a real job: concert and train booking, hotel rooms, and any limited stock sold under a flash-sale rush.</p>
@@ -491,6 +495,6 @@ C failed: version 9, available 0</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

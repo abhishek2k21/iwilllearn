@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=2pc">2pc</a> <a class="tag" href="../../../search/?tag=saga">saga</a> <a class="tag" href="../../../search/?tag=compensation">compensation</a> <a class="tag" href="../../../search/?tag=outbox">outbox</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-2pc-blocking-aur-in-doubt-transactions">2PC blocking aur in-doubt transactions</a></li><li><a href="#hi-saga-compensation-vs-rollback">Saga compensation vs rollback</a></li><li><a href="#hi-choreography-vs-orchestration">Choreography vs orchestration</a></li><li><a href="#hi-saga-mein-gayab-isolation">Saga mein gayab isolation</a></li><li><a href="#hi-outbox-link">Outbox link</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-compensation-kitni-baar-chalta-hai">Estimation: compensation kitni baar chalta hai</a></li><li><a href="#hi-code-mein-2pc-aur-in-doubt-window">Code mein 2PC aur in-doubt window</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Trip book karne mein payment service aur seat service ko sehmat hona padta hai: paisa kata, seat nahi, ya seat ruki, payment nahi — dono tooti states hain jo user dekh sakta hai. Ek database transaction do services par nahi fail sakta, isliye tumhe chunna padta hai ki sehmati kaise hogi.</p>
@@ -247,8 +249,10 @@ seat release not needed: seat was never created</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=2pc">2pc</a> <a class="tag" href="../../../search/?tag=saga">saga</a> <a class="tag" href="../../../search/?tag=compensation">compensation</a> <a class="tag" href="../../../search/?tag=outbox">outbox</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-2pc-blocking-and-in-doubt-transactions">2PC blocking and in-doubt transactions</a></li><li><a href="#en-saga-compensation-vs-rollback">Saga compensation vs rollback</a></li><li><a href="#en-choreography-vs-orchestration">Choreography vs orchestration</a></li><li><a href="#en-missing-isolation-in-sagas">Missing isolation in sagas</a></li><li><a href="#en-the-outbox-link">The outbox link</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-how-often-compensation-runs">Estimation: how often compensation runs</a></li><li><a href="#en-2pc-and-the-in-doubt-window-in-code">2PC and the in-doubt window in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Booking a trip needs a payment service and a seat service to agree: money taken with no seat, or a seat held with no payment, are both broken states a user can see. One database transaction cannot span two services, so you must choose how the agreement happens.</p>
@@ -393,6 +397,6 @@ seat release not needed: seat was never created</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

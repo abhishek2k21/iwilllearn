@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=mockito">mockito</a> <a class="tag" href="../../../search/?tag=mock">mock</a> <a class="tag" href="../../../search/?tag=verify">verify</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-extension-mock-ko-null-nahi-rehne-deti">Extension mock ko null nahi rehne deti</a></li><li><a href="#hi-when-jawab-rakhta-hai-verify-call-padhta-hai">when jawab rakhta hai, verify call padhta hai</a></li><li><a href="#hi-pom-do-libraries-jodta-hai">pom do libraries jodta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap tests mein asli mail server chalaoge, to har run pe asli emails jayengi aur fee network pe depend karegi; aur agar <code>Mailer</code> ko bina mock ke <code>null</code> chhod doge, to <code>fee()</code> call karte hi test crash ho jayega. Interviews mein <code>when</code> aur <code>verify</code> ka farq isliye poochha jaata hai kyunki asli job mein mail test <code>when</code> se fee <code>40</code> stub karta hai aur <code>verify</code> se <code>send(&quot;Meera&quot;)</code> call pakadta hai.</p>
@@ -205,8 +207,10 @@ verify send Meera: pass</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=mockito">mockito</a> <a class="tag" href="../../../search/?tag=mock">mock</a> <a class="tag" href="../../../search/?tag=verify">verify</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-extension-does-not-leave-the-mock-null">The extension does not leave the mock null</a></li><li><a href="#en-when-stores-an-answer-verify-reads-a-call">when stores an answer, verify reads a call</a></li><li><a href="#en-the-pom-joins-two-libraries">The pom joins two libraries</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If your tests hit a real mail server, every run can send actual emails and depend on network flakiness; leave <code>Mailer</code> uninitialized instead, and the test crashes immediately with a <code>NullPointerException</code> on <code>fee()</code>. Interviewers ask how <code>when</code> and <code>verify</code> differ because on a real team, a mail test stubs the fee (<code>40</code>) with <code>when</code> and asserts the outgoing call (<code>send(&quot;Meera&quot;)</code>) with <code>verify</code>.</p>
@@ -309,6 +313,6 @@ verify send Meera: pass</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

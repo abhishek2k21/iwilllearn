@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=rate-limit">rate-limit</a> <a class="tag" href="../../../search/?tag=redis">redis</a> <a class="tag" href="../../../search/?tag=distributed">distributed</a></li>
       </ul>
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design a distributed rate limiter for an API running on 20 instances. In 90 seconds: algorithm, where state lives, and what happens when that store is down.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We use token bucket in Redis so all instances share the count. Each request checks Redis and rejects if limit crossed. If Redis is down, we can allow requests so users are not blocked.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Token bucket state lives in Redis, updated atomically with a Lua script so 20 instances cannot race past the limit. On Redis failure I fail closed for payment endpoints and fail open with local buckets for reads \u2014 the choice depends on what abuse costs more than downtime.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-local-shared-ya-leased-trade-off">Local, shared ya leased: trade-off</a></li><li><a href="#hi-atomicity-race-aur-lua-wala-fix">Atomicity: race aur Lua wala fix</a></li><li><a href="#hi-clock-skew-abhi-kiski-ghadi-ka-hai">Clock skew: &quot;abhi&quot; kiski ghadi ka hai?</a></li><li><a href="#hi-hot-key-ek-caller-ek-shard">Hot key: ek caller, ek shard</a></li><li><a href="#hi-estimation-users-guna-counters">Estimation: users guna counters</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek building socho jiske chaar entry gate hain. Har guard apni private notebook rakhta hai aur ek hi visitor ko 10 baar andar aane deta hai. Visitor bas gate badal-badal kar 40 baar andar aa jaata hai. Chaaron gates par ek shared notebook ho, toh visitor 10 par ruk jaata hai. Yeh picture bilkul exact hai: algorithm se zyada matter karta hai ki counter kahan baitha hai.</p>
@@ -285,8 +307,30 @@ atomic allowed: 10, stored count: 10</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=rate-limit">rate-limit</a> <a class="tag" href="../../../search/?tag=redis">redis</a> <a class="tag" href="../../../search/?tag=distributed">distributed</a></li>
       </ul>
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design a distributed rate limiter for an API running on 20 instances. In 90 seconds: algorithm, where state lives, and what happens when that store is down.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We use token bucket in Redis so all instances share the count. Each request checks Redis and rejects if limit crossed. If Redis is down, we can allow requests so users are not blocked.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Token bucket state lives in Redis, updated atomically with a Lua script so 20 instances cannot race past the limit. On Redis failure I fail closed for payment endpoints and fail open with local buckets for reads \u2014 the choice depends on what abuse costs more than downtime.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-local-shared-or-leased-the-trade-off">Local, shared, or leased: the trade-off</a></li><li><a href="#en-atomicity-the-race-and-the-lua-fix">Atomicity: the race and the Lua fix</a></li><li><a href="#en-clock-skew-whose-now-is-it">Clock skew: whose &quot;now&quot; is it?</a></li><li><a href="#en-hot-key-one-caller-one-shard">Hot key: one caller, one shard</a></li><li><a href="#en-estimation-users-times-counters">Estimation: users times counters</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Picture a building with four entry gates. Each guard keeps a private notebook and lets the same visitor in 10 times. The visitor simply rotates gates and enters 40 times. One shared notebook at all four gates stops the visitor at 10. That picture is exact: the algorithm matters less than where the counter lives.</p>
@@ -469,6 +513,6 @@ atomic allowed: 10, stored count: 10</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

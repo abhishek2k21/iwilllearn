@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=test">test</a> <a class="tag" href="../../../search/?tag=method">method</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-test-runner-ko-method-dikhata-hai">@Test runner ko method dikhata hai</a></li><li><a href="#hi-doosra-test-pehle-wale-pe-nahi-tikta">Doosra test pehle wale pe nahi tikta</a></li><li><a href="#hi-pom-par-library-aati-hai">pom par library aati hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek hi test method mein do checks rakhne par pehla failure doosre ko chhupa deta hai, aur report mein sirf ek hi naam dikhta hai. Isse bhi bura, agar doosra test pehle test ke result pe tika ho to execution order badalte hi woh toot jaata hai. Interviews mein <code>@Test</code> ka kaam aur tests ki independence poochhi jaati hai, kyunki asli job mein refund aur fee checks ko alag methods mein rakhne se red line turant batati hai ki kaun sa rule toota.</p>
@@ -192,8 +194,10 @@ addsToFour: pass</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=test">test</a> <a class="tag" href="../../../search/?tag=method">method</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-test-shows-the-method-to-the-runner">@Test shows the method to the runner</a></li><li><a href="#en-the-second-test-does-not-stand-on-the-first">The second test does not stand on the first</a></li><li><a href="#en-the-library-arrives-through-the-pom">The library arrives through the pom</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Putting two checks inside one test method means the first failure hides the second, and the test report only gives you a single method name. Even worse, a second test that relies on a value left behind by the first test breaks the moment execution order changes. Interviewers ask what <code>@Test</code> marks and why tests must stay independent, because on a real team keeping a refund check and a fee check in separate methods ensures a red failure immediately names the exact rule that broke.</p>
@@ -283,6 +287,6 @@ addsToFour: pass</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=backoff">backoff</a> <a class="tag" href="../../../search/?tag=timeout">timeout</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-amplification-retries-multiply-hoti-hain">Amplification: retries multiply hoti hain</a></li><li><a href="#hi-full-jitter-ke-saath-exponential-backoff">Full jitter ke saath exponential backoff</a></li><li><a href="#hi-retry-budgets">Retry budgets</a></li><li><a href="#hi-retryable-aur-non-retryable-errors">Retryable aur non-retryable errors</a></li><li><a href="#hi-timeouts-aur-deadlines-retries-ke-saath-jodte-hain">Timeouts aur deadlines retries ke saath jodte hain</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-64-guna-worst-case">Estimation: 64 guna worst case</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Busy dost ka phone picture hai: line engaged ho toh har second redial bekaar hai, aur hazaar log ek saath redial karein toh exchange gir jaata hai. Services yahi karti hain: chhoti failure retries shuru karti hai, retries sangharsh karte server par load jodti hain, aur jhatka outage ban jaata hai — retry storm.</p>
@@ -238,8 +240,10 @@ total average wait=2550ms</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=backoff">backoff</a> <a class="tag" href="../../../search/?tag=timeout">timeout</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-amplification-retries-multiply">Amplification: retries multiply</a></li><li><a href="#en-exponential-backoff-with-full-jitter">Exponential backoff with full jitter</a></li><li><a href="#en-retry-budgets">Retry budgets</a></li><li><a href="#en-retryable-versus-non-retryable-errors">Retryable versus non-retryable errors</a></li><li><a href="#en-timeouts-and-deadlines-pair-with-retries">Timeouts and deadlines pair with retries</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-the-64-times-worst-case">Estimation: the 64-times worst case</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A busy friend's phone is the picture: if the line is engaged, redialling every second helps nobody, and if a thousand people redial in the same second, the exchange falls over. Services do exactly this to each other. A brief failure triggers retries, the retries add load to a struggling server, and the added load turns a blip into an outage — a retry storm.</p>
@@ -375,6 +379,6 @@ total average wait=2550ms</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

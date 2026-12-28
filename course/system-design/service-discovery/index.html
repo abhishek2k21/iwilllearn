@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=discovery">discovery</a> <a class="tag" href="../../../search/?tag=health">health</a> <a class="tag" href="../../../search/?tag=registry">registry</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-register-heartbeat-expire">Register, heartbeat, expire</a></li><li><a href="#hi-health-check-zinda-hona-aur-ready-hona-alag-hai">Health check: zinda hona aur ready hona alag hai</a></li><li><a href="#hi-client-side-aur-server-side-discovery">Client-side aur server-side discovery</a></li><li><a href="#hi-registry-jo-milengi-eureka-consul-etcd">Registry jo milengi: Eureka, Consul, etcd</a></li><li><a href="#hi-dns-woh-cache-jo-aapke-haath-mein-nahi">DNS: woh cache jo aapke haath mein nahi</a></li><li><a href="#hi-jab-registry-ya-network-fail-ho">Jab registry ya network fail ho</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-detection-aur-refresh-mil-kar-stale-khidki-hai">Estimation: detection aur refresh mil kar stale khidki hai</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Reception board ki picture rakho: naam se poochho, board aaj ka room bata deta hai. Kal room badle, board badal jaata hai, aap naam se hi poochte ho. Services ko bhi aisa board chahiye, kyunki instances start, stop aur crash hote rehte hain — kal ka copy IP aaj band machine ki taraf ishara kar sakta hai.</p>
@@ -254,8 +256,10 @@ dns window longer by=10s</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=discovery">discovery</a> <a class="tag" href="../../../search/?tag=health">health</a> <a class="tag" href="../../../search/?tag=registry">registry</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-register-heartbeat-expire">Register, heartbeat, expire</a></li><li><a href="#en-health-checks-alive-is-not-the-same-as-ready">Health checks: alive is not the same as ready</a></li><li><a href="#en-client-side-versus-server-side-discovery">Client-side versus server-side discovery</a></li><li><a href="#en-registries-you-will-meet-eureka-consul-etcd">Registries you will meet: Eureka, Consul, etcd</a></li><li><a href="#en-dns-is-discovery-with-a-cache-you-do-not-control">DNS is discovery with a cache you do not control</a></li><li><a href="#en-when-the-registry-or-network-fails">When the registry or network fails</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-detection-plus-refresh-is-your-stale-window">Estimation: detection plus refresh is your stale window</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Picture a reception board: you ask for a person by name, and it shows the room they sit in today. They move tomorrow, the board changes, you still ask by name. Services need that board, because instances start, stop, and crash, so yesterday's copied IP may point at a dead machine.</p>
@@ -407,6 +411,6 @@ dns window longer by=10s</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
