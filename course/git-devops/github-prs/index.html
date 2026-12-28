@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Git, Linux &amp; DevOps</a> · Chapter 6 of 12</p>
       <p class="lede">Pull request Git object nahi hai. Host review, checks, aur merge commit, squash, ya rebase merge rakhta hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=git">git</a> <a class="tag" href="../../../search/?tag=pull-request">pull-request</a> <a class="tag" href="../../../search/?tag=review">review</a> <a class="tag" href="../../../search/?tag=ci">ci</a></li>
@@ -160,7 +160,7 @@
 <p><code>git push -u origin feature/menu</code> pehli baar remote branch bana kar upstream set karta hai taaki agli baar sirf <code>git push</code> kaafi ho. Agar kisi aur ne pehle push kar diya ho to aapka push reject ho jaata hai—pehle fetch karein, rebase ya merge karein, aur phir push karein (force-push sirf personal branch par aur <code>--force-with-lease</code> ke saath karein). PR aksar <code>main</code> par jaata hai aur three-dot diff dikhata hai taaki <code>main</code> ki purani history ke bajay sirf feature ka kaam dikhe; ek topic ke liye ek branch aur ek hi PR rakhein.</p>
 <h3 id="hi-insaan-check-aur-protection"><a href="#hi-insaan-check-aur-protection" tabindex="-1">Insaan, check, aur protection</a></h3>
 <p>PR description batati hai ki problem kya thi, kya badla, aur test kaise hua—yeh host par rehti hai aur commit message ki jagah nahi leti. Reviewer kisi line par comment karta hai to naya commit push karne par purana comment outdated ho sakta hai, par <code>git commit</code> khud comment resolve nahi karta. Approval kisi insaan ki taraf se yes hota hai, aur kitne approvals chahiye yeh team ki policy par depend karta hai.</p>
-<p>CI har push ya PR update par automated script chalata hai. Green check ka matlab sirf itna hai ki job ki commands pass ho gayin, yeh product ke bug-free hone ka saboot nahi hai—isliye human review phir bhi zaroori hai. Branch protection host ki setting hai jo <code>main</code> par direct push, force push, aur merge ko tab tak rokti hai jab tak approvals aur checks poore na hon (local commit ban sakta hai par push reject hoga). Protection ko <code>--force</code> se todne ki koshish na karein; sample workflow sirf <code>echo demo</code> chalata hai aur is page par yeh job start nahi hoti.</p>
+<p>CI har push ya PR update par automated script chalata hai. Green check ka matlab sirf itna hai ki job ki commands pass ho gayin, yeh product ke bug-free hone ka saboot nahi hai—isliye human review phir bhi zaroori hai. Branch protection host ki setting hai jo <code>main</code> par direct push, force push, aur merge ko tab tak rokti hai jab tak approvals aur checks poore na hon (local commit ban sakta hai par push reject hoga). Woh gaps jaano jo interviewer poochta hai: repository admins classic branch protection ko bypass kar sakte hain jab tak &quot;do not allow bypassing&quot; enforce na ho, required status checks exact job naam se match hote hain isliye job ka naam badalte hi woh chup-chaap required nahi rehta, <code>CODEOWNERS</code> file owning team se review maang sakti hai, aur rulesets classic protection ki jagah lene wala naya tareeka hai. Protection ko <code>--force</code> se todne ki koshish na karein. Ek CI jaal: <code>pull_request</code> event par <code>actions/checkout</code> branch head nahi, PR ka base mein temporary merge commit (<code>refs/pull/N/merge</code>) checkout karta hai, isliye tests merged result par chalte hain; head SHA tabhi explicitly do jab sach mein unmerged code chahiye. sample workflow sirf <code>echo demo</code> chalata hai aur is page par yeh job start nahi hoti.</p>
 <h3 id="hi-teen-styles-aur-agli-branch"><a href="#hi-teen-styles-aur-agli-branch" tabindex="-1">Teen styles aur agli branch</a></h3>
 <p>Host ka merge button teen styles deta hai jinmein files aksar same rehti hain par history alag banti hai: <em>merge commit</em> do parents wala commit banata hai jisme feature line dikhti rehti hai; <em>squash</em> PR ki saari commits ko jod kar <code>main</code> par ek naya commit likhta hai (purani feature IDs nahi aatin); aur <em>rebase merge</em> feature commits ko naye IDs ke saath <code>main</code> ki tip par replay karta hai, bina merge commit ke.</p>
 <p>Squash ya rebase merge ke baad aapki local feature branch ki commit IDs <code>main</code> par nahi hotin, isliye usi purani branch par aur kaam karne se duplicate commits aa sakte hain—behtar hai use delete karein aur updated <code>main</code> se nayi branch banayein. Merge commit style mein local branch <code>-d</code> se aasani se delete ho jaati hai.</p>
@@ -184,7 +184,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: unit
         run: echo demo</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>unit
@@ -214,7 +214,7 @@ demo</code></pre></figure>
       <p class="kicker"><a href="../">Git, Linux &amp; DevOps</a> · Chapter 6 of 12</p>
       <p class="lede">A pull request is not a Git object. The host stores the review, the checks, and a merge commit, a squash, or a rebase merge.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=git">git</a> <a class="tag" href="../../../search/?tag=pull-request">pull-request</a> <a class="tag" href="../../../search/?tag=review">review</a> <a class="tag" href="../../../search/?tag=ci">ci</a></li>
@@ -253,7 +253,7 @@ demo</code></pre></figure>
 <p><code>git push -u origin feature/menu</code> creates the remote branch and sets upstream tracking so future pushes only need <code>git push</code>. If someone else pushed first, your push is rejected—fetch, rebase or merge, and then push (only force-push personal branches, and use <code>--force-with-lease</code>). Most PRs target <code>main</code> from a focused branch like <code>feature/menu</code>, showing a three-dot diff from the merge base to the head so unrelated <code>main</code> history stays out. Keep one topic per branch and PR so one issue never blocks unrelated work.</p>
 <h3 id="en-a-person-a-check-and-protection"><a href="#en-a-person-a-check-and-protection" tabindex="-1">A person, a check, and protection</a></h3>
 <p>The PR description explains the problem, the change, and how it was tested—it lives on the host and complements rather than replaces commit messages. Reviewers leave inline comments; pushing new commits updates or outdates those threads on the host, while <code>git commit</code> itself never resolves a comment. Approvals represent human sign-off, and how many are required is a team policy.</p>
-<p>CI runs automated checks on every push or PR update. A green check means the configured script passed, not that the software is bug-free—weak tests can still pass, so human review remains essential. Branch protection rules on the host block direct pushes, force pushes, and merges to <code>main</code> until required approvals and checks pass (you can still commit locally, though pushing directly to <code>main</code> will be rejected). Never try to bypass protection with <code>--force</code>. The sample workflow below simply runs <code>echo demo</code>, and this site does not execute CI jobs.</p>
+<p>CI runs automated checks on every push or PR update. A green check means the configured script passed, not that the software is bug-free—weak tests can still pass, so human review remains essential. Branch protection rules on the host block direct pushes, force pushes, and merges to <code>main</code> until required approvals and checks pass (you can still commit locally, though pushing directly to <code>main</code> will be rejected). Know the gaps an interviewer probes: repository admins can bypass classic branch protection unless &quot;do not allow bypassing&quot; is enforced, required status checks match by exact job name so renaming a job silently un-requires it, a <code>CODEOWNERS</code> file can demand review from the owning team, and rulesets are the newer mechanism replacing classic protection. Never try to bypass protection with <code>--force</code>. One CI trap: on a <code>pull_request</code> event, <code>actions/checkout</code> checks out the temporary merge commit of the PR into its base (<code>refs/pull/N/merge</code>), not the branch head, so tests run on the merged result; pass the head SHA explicitly only when you truly want the unmerged code. The sample workflow below simply runs <code>echo demo</code>, and this site does not execute CI jobs.</p>
 <h3 id="en-three-styles-and-the-next-branch"><a href="#en-three-styles-and-the-next-branch" tabindex="-1">Three styles and the next branch</a></h3>
 <p>The host merge button usually offers three strategies that produce the same final files with different commit histories: A <em>merge commit</em> creates a standard two-parent commit keeping the feature branch visible; a <em>squash</em> combines all PR commits into one new commit on <code>main</code> without keeping the small feature IDs; and a <em>rebase merge</em> replays each feature commit onto <code>main</code> with new IDs and no merge commit.</p>
 <p>Your choice dictates how you clean up locally. After a squash or rebase merge, your local feature branch's commit IDs are not on <code>main</code>, so continuing work on that old branch causes duplicate commits—delete it and start your next branch from an updated <code>main</code>. After a merge commit, <code>git branch -d</code> deletes the local branch cleanly.</p>
@@ -277,7 +277,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: unit
         run: echo demo</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>unit
