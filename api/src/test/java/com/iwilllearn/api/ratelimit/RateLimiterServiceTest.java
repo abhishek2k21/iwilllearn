@@ -113,4 +113,31 @@ class RateLimiterServiceTest {
         assertThat(properties.refillPerSecond()).isEqualTo(2.0);
         assertThat(properties.keyPrefix()).isEqualTo("ratelimit:");
     }
+
+    @Test
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    void failsOpenWhenRedisReplyIsNull() {
+        when(redis.execute(any(RedisScript.class), anyList(), any(), any(), any()))
+                .thenReturn(null);
+
+        RateLimitDecision decision = service.tryAcquire("user:abc");
+
+        assertThat(decision.allowed()).isTrue();
+        assertThat(decision.remaining()).isEqualTo(-1);
+        assertThat(decision.retryAfterSeconds()).isZero();
+    }
+
+    @Test
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    void failsOpenWhenRedisReplyIsTruncated() {
+        // Lua contract is {allowed, remaining, retryAfter}; anything shorter
+        // is a broken reply and must not turn into a denial or a crash.
+        when(redis.execute(any(RedisScript.class), anyList(), any(), any(), any()))
+                .thenReturn(List.of(1L, 59L));
+
+        RateLimitDecision decision = service.tryAcquire("user:abc");
+
+        assertThat(decision.allowed()).isTrue();
+        assertThat(decision.remaining()).isEqualTo(-1);
+    }
 }
