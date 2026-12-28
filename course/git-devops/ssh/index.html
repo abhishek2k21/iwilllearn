@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=ssh">ssh</a> <a class="tag" href="../../../search/?tag=keys">keys</a> <a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=bastion">bastion</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You must give a new server access to deploy, and SSH rejects your key. In 90 seconds: explain the key pair, where each half lives, and why file permissions matter.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">SSH uses public key on server and private key on our machine. If private key permission is too open, SSH rejects it for safety. We set chmod 600 on private key and it works.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The public key goes in the server authorized_keys; the private key never leaves my machine and proves identity by signing a challenge. SSH refuses a private key readable by others, so 600 is mandatory, and I use a separate key per server or deploy role so revoking one access does not lock me out everywhere.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-session-host-key-aur-password">Session, host key, aur password</a></li><li><a href="#hi-key-files-aur-mode">Key files aur mode</a></li><li><a href="#hi-config-aur-jump-host">Config aur jump host</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Password login mein har baar aapka password server tak jaata hai, jabki key login mein server ko private key kabhi nahi milti. Agar yeh farq clear na ho, to log private key ko chat mein paste kar dete hain ya <code>644</code> mode par chhod dete hain jisse SSH bina login kiye key ko reject kar deta hai. Interviews mein public vs private key, <code>700</code> vs <code>600</code>, aur jump host ke baare mein poocha jaata hai. Asli kaam mein aap bastion ke zariye private servers tak pahunchte hain aur private key aapke laptop par hi rehti hai—yeh chapter usi session ko samjhata hai.</p>
@@ -194,10 +214,30 @@ cat ~/demo/ssh-config-demo</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=ssh">ssh</a> <a class="tag" href="../../../search/?tag=keys">keys</a> <a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=bastion">bastion</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You must give a new server access to deploy, and SSH rejects your key. In 90 seconds: explain the key pair, where each half lives, and why file permissions matter.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">SSH uses public key on server and private key on our machine. If private key permission is too open, SSH rejects it for safety. We set chmod 600 on private key and it works.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The public key goes in the server authorized_keys; the private key never leaves my machine and proves identity by signing a challenge. SSH refuses a private key readable by others, so 600 is mandatory, and I use a separate key per server or deploy role so revoking one access does not lock me out everywhere.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-session-host-key-and-password">Session, host key, and password</a></li><li><a href="#en-key-files-and-the-mode">Key files and the mode</a></li><li><a href="#en-config-and-a-jump-host">Config and a jump host</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>With password login, your secret travels to the server on every connection; with key login, the private key never leaves your laptop. Missing that distinction leads to pasting a private key into chat or leaving it at mode <code>644</code>, which causes SSH to reject it silently. Interviewers ask about public versus private keys, <code>700</code> versus <code>600</code>, and jump hosts. In production, you reach private servers through a bastion while keeping your private key strictly on your own machine—this chapter walks through that session.</p>

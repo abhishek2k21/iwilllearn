@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=css">css</a> <a class="tag" href="../../../search/?tag=grid">grid</a> <a class="tag" href="../../../search/?tag=layout">layout</a> <a class="tag" href="../../../search/?tag=fr">fr</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A dashboard needs a sidebar, fluid content, and cards that reflow without media queries. In 90 seconds: how do grid tracks, fr units, minmax, and auto-fit solve this, and when is flex still better?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Grid defines rows and columns with tracks. fr unit shares available space, minmax sets minimum and maximum, and gap adds spacing between items.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Grid controls rows and columns together: fixed sidebar track, 1fr content, and repeat with auto-fit plus minmax so cards reflow by available width, no breakpoints needed. Gap replaces margin hacks. Flex remains better for one-dimensional rows like toolbars where content size should drive layout. Guard: a track with a large minimum can overflow small screens, so minmax lower bounds must respect the smallest viewport.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-tracks">1. Tracks</a><ol><li><a href="#hi-11-columns-define-karna">1.1 Columns define karna</a></li><li><a href="#hi-12-fr-aur-minmax">1.2 fr aur minmax</a></li></ol></li><li><a href="#hi-2-lines-aur-placement">2. Lines aur placement</a><ol><li><a href="#hi-21-line-numbers">2.1 Line numbers</a></li><li><a href="#hi-22-auto-placement">2.2 Auto placement</a></li></ol></li><li><a href="#hi-3-alignment">3. Alignment</a><ol><li><a href="#hi-31-items-aur-tracks">3.1 Items aur tracks</a></li><li><a href="#hi-32-cell-ke-andar-flex">3.2 Cell ke andar flex</a></li></ol></li><li><a href="#hi-4-grid-ya-flex">4. Grid ya flex</a><ol><li><a href="#hi-41-do-sawal">4.1 Do sawal</a></li><li><a href="#hi-42-chhoti-checklist">4.2 Chhoti checklist</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Grid do direction ka layout hai. Aap rows aur columns ek saath define karte ho. Flex ek line todta hai. Grid tracks banata hai jo agli row mein bhi seedhe rehte hain. Container pe <code>display: grid</code> hota hai. Direct children grid items hote hain. <code>grid-template-columns</code> columns ki list hai. <code>gap</code> tracks ke beech ki fixed doori hai, jo collapse nahi karti. Shows ka board isi se teen columns mein aa sakta hai.</p>
@@ -253,10 +273,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=css">css</a> <a class="tag" href="../../../search/?tag=grid">grid</a> <a class="tag" href="../../../search/?tag=layout">layout</a> <a class="tag" href="../../../search/?tag=fr">fr</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A dashboard needs a sidebar, fluid content, and cards that reflow without media queries. In 90 seconds: how do grid tracks, fr units, minmax, and auto-fit solve this, and when is flex still better?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Grid defines rows and columns with tracks. fr unit shares available space, minmax sets minimum and maximum, and gap adds spacing between items.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Grid controls rows and columns together: fixed sidebar track, 1fr content, and repeat with auto-fit plus minmax so cards reflow by available width, no breakpoints needed. Gap replaces margin hacks. Flex remains better for one-dimensional rows like toolbars where content size should drive layout. Guard: a track with a large minimum can overflow small screens, so minmax lower bounds must respect the smallest viewport.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-tracks">1. Tracks</a><ol><li><a href="#en-11-defining-columns">1.1 Defining columns</a></li><li><a href="#en-12-fr-and-minmax">1.2 fr and minmax</a></li></ol></li><li><a href="#en-2-lines-and-placement">2. Lines and placement</a><ol><li><a href="#en-21-line-numbers">2.1 Line numbers</a></li><li><a href="#en-22-auto-placement">2.2 Auto placement</a></li></ol></li><li><a href="#en-3-alignment">3. Alignment</a><ol><li><a href="#en-31-items-and-tracks">3.1 Items and tracks</a></li><li><a href="#en-32-flex-inside-a-cell">3.2 Flex inside a cell</a></li></ol></li><li><a href="#en-4-grid-or-flex">4. Grid or flex</a><ol><li><a href="#en-41-two-questions">4.1 Two questions</a></li><li><a href="#en-42-a-short-checklist">4.2 A short checklist</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Grid is layout in two directions. You define rows and columns together. Flex breaks one line. Grid makes tracks that stay straight on the next row too. display: grid goes on the container. Direct children become grid items. grid-template-columns is the list of columns. gap is the fixed distance between tracks, and it does not collapse. A board of shows can land in three columns this way.</p>

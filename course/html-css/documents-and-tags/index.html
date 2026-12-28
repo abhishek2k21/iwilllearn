@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=html">html</a> <a class="tag" href="../../../search/?tag=element">element</a> <a class="tag" href="../../../search/?tag=attribute">attribute</a> <a class="tag" href="../../../search/?tag=doctype">doctype</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A page renders in quirks mode, images lack alt, and unclosed tags nest the footer inside a section. In 90 seconds: what must a valid document skeleton contain and why does nesting matter?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">HTML document starts with doctype, html, head, and body. Tags open and close properly, attributes give extra info like src and alt for image.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Doctype triggers standards mode; head carries title, charset, and viewport; body carries content. Correct nesting matters because the parser repairs errors by guessing, and its guess moves elements, breaking layout and accessibility tree. Attributes like alt, lang, and href are part of meaning, not decoration. Guard: browsers never show HTML errors, so validation and testing catch what silent repair hides.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-page-ek-document-hai">1. Page ek document hai</a><ol><li><a href="#hi-11-element-kya-hota-hai">1.1 Element kya hota hai</a></li><li><a href="#hi-12-sabse-chhota-document">1.2 Sabse chhota document</a></li></ol></li><li><a href="#hi-2-tags-khulte-aur-band-hote-hain">2. Tags khulte aur band hote hain</a><ol><li><a href="#hi-21-start-tag-aur-end-tag">2.1 Start tag aur end tag</a></li><li><a href="#hi-22-parent-aur-child">2.2 Parent aur child</a></li></ol></li><li><a href="#hi-3-attribute-ek-fact-hai">3. Attribute ek fact hai</a><ol><li><a href="#hi-31-attribute-kya-hota-hai">3.1 Attribute kya hota hai</a></li><li><a href="#hi-32-jo-attributes-roz-aayenge">3.2 Jo attributes roz aayenge</a></li></ol></li><li><a href="#hi-4-browser-ek-tree-banata-hai">4. Browser ek tree banata hai</a><ol><li><a href="#hi-41-tags-se-tree-tak">4.1 Tags se tree tak</a></li><li><a href="#hi-42-tooti-nesting-ka-asar">4.2 Tooti nesting ka asar</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>HTML woh text hai jisme aap page ka matlab likhte ho, uska rang nahi. Element page ka ek tukda hota hai, jaise heading ya paragraph. Attribute us tukde par ek fact hota hai, jaise page ki language. Is chapter mein aap zero se ek chhota document banayenge. Aap dekhenge ki tags kaise khulte hain, kaise band hote hain, aur browser unse ek tree kyun banata hai. Koi purana page banana zaroori nahi hai.</p>
@@ -246,10 +266,30 @@ p {
       <ul class="meta">
         <li>17 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=html">html</a> <a class="tag" href="../../../search/?tag=element">element</a> <a class="tag" href="../../../search/?tag=attribute">attribute</a> <a class="tag" href="../../../search/?tag=doctype">doctype</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A page renders in quirks mode, images lack alt, and unclosed tags nest the footer inside a section. In 90 seconds: what must a valid document skeleton contain and why does nesting matter?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">HTML document starts with doctype, html, head, and body. Tags open and close properly, attributes give extra info like src and alt for image.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Doctype triggers standards mode; head carries title, charset, and viewport; body carries content. Correct nesting matters because the parser repairs errors by guessing, and its guess moves elements, breaking layout and accessibility tree. Attributes like alt, lang, and href are part of meaning, not decoration. Guard: browsers never show HTML errors, so validation and testing catch what silent repair hides.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-a-page-is-a-document">1. A page is a document</a><ol><li><a href="#en-11-what-an-element-is">1.1 What an element is</a></li><li><a href="#en-12-the-smallest-honest-document">1.2 The smallest honest document</a></li></ol></li><li><a href="#en-2-tags-open-and-close">2. Tags open and close</a><ol><li><a href="#en-21-start-tag-and-end-tag">2.1 Start tag and end tag</a></li><li><a href="#en-22-parents-and-children">2.2 Parents and children</a></li></ol></li><li><a href="#en-3-an-attribute-is-a-fact">3. An attribute is a fact</a><ol><li><a href="#en-31-what-an-attribute-is">3.1 What an attribute is</a></li><li><a href="#en-32-attributes-you-will-type-often">3.2 Attributes you will type often</a></li></ol></li><li><a href="#en-4-the-browser-builds-a-tree">4. The browser builds a tree</a><ol><li><a href="#en-41-from-tags-to-a-tree">4.1 From tags to a tree</a></li><li><a href="#en-42-what-broken-nesting-does">4.2 What broken nesting does</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>HTML is the text where you name what each part of a page means, not what color it is. An element is one piece of that page, such as a heading or a paragraph. An attribute is one fact written on that piece, such as the language of the page. In this chapter you will build a small document from zero. You will see how tags open, how they close, and why a browser turns them into a tree. You do not need an old page to start.</p>

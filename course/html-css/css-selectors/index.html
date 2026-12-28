@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=css">css</a> <a class="tag" href="../../../search/?tag=selector">selector</a> <a class="tag" href="../../../search/?tag=cascade">cascade</a> <a class="tag" href="../../../search/?tag=specificity">specificity</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Styles lose to unexpected rules, the team reaches for important, and specificity wars grow. In 90 seconds: how do cascade, specificity, and source order decide the winner, and how do you keep it manageable?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Selector chooses elements to style. ID is stronger than class, class stronger than tag, and later rule wins when specificity is equal.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Specificity ranks inline styles above ids, ids above classes, classes above elements; equal specificity falls to source order, and important overrides normal declarations. I keep specificity flat with single classes, avoid id selectors for styling, and reserve important for utilities. Trade-off: flat selectors need disciplined naming, but they make overrides predictable instead of an arms race nobody can unwind.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-selector-kya-hota-hai">1. Selector kya hota hai</a><ol><li><a href="#hi-11-rule-ke-hisse">1.1 Rule ke hisse</a></li><li><a href="#hi-12-kahan-likha-jata-hai">1.2 Kahan likha jata hai</a></li></ol></li><li><a href="#hi-2-type-class-aur-id">2. Type, class, aur id</a><ol><li><a href="#hi-21-type-selector">2.1 Type selector</a></li><li><a href="#hi-22-class-aur-id">2.2 class aur id</a></li></ol></li><li><a href="#hi-3-combinators">3. Combinators</a><ol><li><a href="#hi-31-descendant-aur-child">3.1 Descendant aur child</a></li><li><a href="#hi-32-pseudo-class">3.2 Pseudo-class</a></li></ol></li><li><a href="#hi-4-cascade-aur-specificity">4. Cascade aur specificity</a><ol><li><a href="#hi-41-cascade-winner-chunta-hai">4.1 Cascade winner chunta hai</a></li><li><a href="#hi-42-specificity-ek-tuple-hai">4.2 Specificity ek tuple hai</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>CSS woh language hai jo HTML elements ko dikhti hai, unka matlab nahi badalti. Ek selector batata hai kaun se elements pe rule lagega. Selector ka matlab hai pattern jo tree ke nodes se match karta hai. Is chapter mein aap type, class, aur id selectors seekhoge, phir cascade aur specificity. Cascade woh process hai jisse browser ek hi property ke kai rules mein se ek winner chunta hai. Specificity us winner ko tai karne ka ek hissa hai, poora cascade nahi.</p>
@@ -249,10 +269,30 @@ article p {
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=css">css</a> <a class="tag" href="../../../search/?tag=selector">selector</a> <a class="tag" href="../../../search/?tag=cascade">cascade</a> <a class="tag" href="../../../search/?tag=specificity">specificity</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Styles lose to unexpected rules, the team reaches for important, and specificity wars grow. In 90 seconds: how do cascade, specificity, and source order decide the winner, and how do you keep it manageable?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Selector chooses elements to style. ID is stronger than class, class stronger than tag, and later rule wins when specificity is equal.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Specificity ranks inline styles above ids, ids above classes, classes above elements; equal specificity falls to source order, and important overrides normal declarations. I keep specificity flat with single classes, avoid id selectors for styling, and reserve important for utilities. Trade-off: flat selectors need disciplined naming, but they make overrides predictable instead of an arms race nobody can unwind.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-what-a-selector-is">1. What a selector is</a><ol><li><a href="#en-11-parts-of-a-rule">1.1 Parts of a rule</a></li><li><a href="#en-12-where-the-css-lives">1.2 Where the CSS lives</a></li></ol></li><li><a href="#en-2-type-class-and-id">2. Type, class, and id</a><ol><li><a href="#en-21-the-type-selector">2.1 The type selector</a></li><li><a href="#en-22-class-and-id">2.2 class and id</a></li></ol></li><li><a href="#en-3-combinators">3. Combinators</a><ol><li><a href="#en-31-descendant-and-child">3.1 Descendant and child</a></li><li><a href="#en-32-pseudo-classes">3.2 Pseudo-classes</a></li></ol></li><li><a href="#en-4-cascade-and-specificity">4. Cascade and specificity</a><ol><li><a href="#en-41-the-cascade-picks-a-winner">4.1 The cascade picks a winner</a></li><li><a href="#en-42-specificity-is-a-tuple">4.2 Specificity is a tuple</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>CSS is the language that changes how HTML elements look. It does not change their meaning. A selector says which elements a rule applies to. A selector is a pattern that matches nodes in the tree. In this chapter you will learn type, class, and id selectors, then the cascade and specificity. The cascade is the process the browser uses to pick one winner when several rules set the same property. Specificity is one part of that choice, not the whole cascade.</p>

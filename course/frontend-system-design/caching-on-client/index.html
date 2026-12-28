@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=memory">memory</a> <a class="tag" href="../../../search/?tag=local-storage">local-storage</a> <a class="tag" href="../../../search/?tag=stale">stale</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your SPA refetches the same profile and catalogue on every route change, yet users sometimes see stale prices. In 90 seconds: what lives in memory, localStorage, or HTTP cache, and how do you bound staleness?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We will store API responses in localStorage so pages load fast. When data changes on server, user can refresh and get new data eventually.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I split by sensitivity and lifetime: server state in a query cache with a short staleTime, drafts in localStorage, and static assets in HTTP cache with hashed names. Prices get a TTL near 60 seconds plus revalidation on focus, while tokens never sit in localStorage because any XSS can read them. Trade-off is freshness versus requests, so each key carries its own TTL and an explicit invalidation on mutation.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-memory">1. Memory</a><ol><li><a href="#hi-11-teen-results">1.1 Teen results</a></li><li><a href="#hi-12-key">1.2 Key</a></li></ol></li><li><a href="#hi-2-kahan-rakhein">2. Kahan rakhein</a><ol><li><a href="#hi-21-local-ya-memory">2.1 Local ya memory</a></li><li><a href="#hi-22-logout">2.2 Logout</a></li></ol></li><li><a href="#hi-3-stale-dikhana">3. Stale dikhana</a><ol><li><a href="#hi-31-refresh">3.1 Refresh</a></li><li><a href="#hi-32-writes">3.2 Writes</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>A client cache woh idea hai jiska naam pehle lena chahiye. Client cache response ko browser mein rakhta hai taaki agla read network ko tab tak skip kar sake jab tak expire na ho. Swiggy menu time 5 pe hit:idli, time 10 pe stale, aur kabhi store na hue cart ke liye miss print karta hai. Draft local storage mein reh sakta hai. Token memory mein rehta hai. Password rejected hai. Stale-while-revalidate purana menu dikhata hai aur naya laata hai. Order post ko success bankar cache mat karo. Bolte waqt hit ko miss se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -253,10 +273,30 @@ rejected</code></pre></figure>
       <ul class="meta">
         <li>17 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=memory">memory</a> <a class="tag" href="../../../search/?tag=local-storage">local-storage</a> <a class="tag" href="../../../search/?tag=stale">stale</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your SPA refetches the same profile and catalogue on every route change, yet users sometimes see stale prices. In 90 seconds: what lives in memory, localStorage, or HTTP cache, and how do you bound staleness?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We will store API responses in localStorage so pages load fast. When data changes on server, user can refresh and get new data eventually.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I split by sensitivity and lifetime: server state in a query cache with a short staleTime, drafts in localStorage, and static assets in HTTP cache with hashed names. Prices get a TTL near 60 seconds plus revalidation on focus, while tokens never sit in localStorage because any XSS can read them. Trade-off is freshness versus requests, so each key carries its own TTL and an explicit invalidation on mutation.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-memory">1. Memory</a><ol><li><a href="#en-11-three-results">1.1 Three results</a></li><li><a href="#en-12-the-key">1.2 The key</a></li></ol></li><li><a href="#en-2-where-to-keep-it">2. Where to keep it</a><ol><li><a href="#en-21-local-or-memory">2.1 Local or memory</a></li><li><a href="#en-22-logout">2.2 Logout</a></li></ol></li><li><a href="#en-3-showing-stale">3. Showing stale</a><ol><li><a href="#en-31-refresh">3.1 Refresh</a></li><li><a href="#en-32-writes">3.2 Writes</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A client cache is the idea to name first. A client cache keeps a response in the browser so the next read can skip the network until it expires. A Swiggy menu prints hit:idli at time 5, stale at time 10, and miss for a cart that was never stored. A draft can sit in local storage. A token stays in memory. A password is rejected. Stale-while-revalidate shows the old menu and fetches a new one. Do not cache an order post as success. When you speak, keep a hit separate from a miss.</p>

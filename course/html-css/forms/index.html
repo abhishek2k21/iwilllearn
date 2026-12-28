@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=html">html</a> <a class="tag" href="../../../search/?tag=forms">forms</a> <a class="tag" href="../../../search/?tag=label">label</a> <a class="tag" href="../../../search/?tag=input">input</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A form submits empty fields, labels are not clickable, and mobile shows the wrong keyboard for email. In 90 seconds: how do label association, input types, name attributes, and native validation work together?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Form has label and input, label for attribute connects to input id. Required and type email give browser validation before submit happens.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Each label binds to its input with for and id, making the label clickable and giving the field its accessible name. Correct input types bring the right mobile keyboard and free validation, name attributes decide what actually submits, and required plus pattern catch basics before JavaScript. Trade-off: native validation bubbles are hard to style and localize, so serious forms layer custom messages while keeping native semantics.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-form-element">1. Form element</a><ol><li><a href="#hi-11-action-aur-method">1.1 action aur method</a></li><li><a href="#hi-12-name-submit-hota-hai">1.2 name submit hota hai</a></li></ol></li><li><a href="#hi-2-labels-aur-text">2. Labels aur text</a><ol><li><a href="#hi-21-label-input-se-juda-hai">2.1 Label input se juda hai</a></li><li><a href="#hi-22-ek-line-aur-kai-lines">2.2 Ek line aur kai lines</a></li></ol></li><li><a href="#hi-3-choices">3. Choices</a><ol><li><a href="#hi-31-radio-aur-checkbox">3.1 Radio aur checkbox</a></li><li><a href="#hi-32-select-aur-option">3.2 select aur option</a></li></ol></li><li><a href="#hi-4-submit-aur-checks">4. Submit aur checks</a><ol><li><a href="#hi-41-button-ka-type">4.1 Button ka type</a></li><li><a href="#hi-42-required-aur-limits">4.2 required aur limits</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Form woh jagah hai jahan visitor text aur choices bhejta hai. Ek bill pay karte waqt aap UPI id likhte ho aur amount chunte ho. Yeh words page pe sirf dikhte nahi, woh server tak jaate hain. Isliye har control ka naam hota hai. Bina naam ke browser ko pata nahi hota ki value kis key ke saath bhejni hai. Is chapter mein aap label, input, radio, aur submit button ko zero se jodoge.</p>
@@ -255,10 +275,30 @@ button {
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=html">html</a> <a class="tag" href="../../../search/?tag=forms">forms</a> <a class="tag" href="../../../search/?tag=label">label</a> <a class="tag" href="../../../search/?tag=input">input</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A form submits empty fields, labels are not clickable, and mobile shows the wrong keyboard for email. In 90 seconds: how do label association, input types, name attributes, and native validation work together?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Form has label and input, label for attribute connects to input id. Required and type email give browser validation before submit happens.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Each label binds to its input with for and id, making the label clickable and giving the field its accessible name. Correct input types bring the right mobile keyboard and free validation, name attributes decide what actually submits, and required plus pattern catch basics before JavaScript. Trade-off: native validation bubbles are hard to style and localize, so serious forms layer custom messages while keeping native semantics.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-form-element">1. The form element</a><ol><li><a href="#en-11-action-and-method">1.1 action and method</a></li><li><a href="#en-12-the-name-is-what-gets-submitted">1.2 The name is what gets submitted</a></li></ol></li><li><a href="#en-2-labels-and-text">2. Labels and text</a><ol><li><a href="#en-21-a-label-is-tied-to-the-input">2.1 A label is tied to the input</a></li><li><a href="#en-22-one-line-and-many-lines">2.2 One line and many lines</a></li></ol></li><li><a href="#en-3-choices">3. Choices</a><ol><li><a href="#en-31-radio-and-checkbox">3.1 Radio and checkbox</a></li><li><a href="#en-32-select-and-option">3.2 select and option</a></li></ol></li><li><a href="#en-4-submit-and-checks">4. Submit and checks</a><ol><li><a href="#en-41-the-button-type">4.1 The button type</a></li><li><a href="#en-42-required-and-limits">4.2 required and limits</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A form is the place where a visitor sends text and choices. When you pay a bill, you type a UPI id and choose an amount. Those words do not only sit on the page. They travel to a server. That is why every control has a name. Without a name, the browser does not know which key should carry the value. In this chapter you will connect a label, an input, a radio group, and a submit button from zero.</p>

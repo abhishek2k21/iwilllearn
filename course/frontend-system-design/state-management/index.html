@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=state">state</a> <a class="tag" href="../../../search/?tag=context">context</a> <a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=server">server</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your app has theme, cart, filters, form drafts, and server data scattered in one global store, and every keystroke re-renders the page. In 90 seconds: how do you decide where each piece of state lives?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We will keep everything in Redux or context so all components can access it easily. Then we use memo to stop extra re-renders where needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I classify first: server data belongs in a query cache, shareable filters in the URL, form drafts local to the form, and only truly global client state like theme or cart in a small store. Local state stays local because lifting everything makes every update broadcast widely. Trade-off: more homes means more concepts, but each has one owner and one invalidation story, and a keystroke then re-renders one component, not 200.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-kaun-rakhe">1. Kaun rakhe</a><ol><li><a href="#hi-11-teen-owners">1.1 Teen owners</a></li><li><a href="#hi-12-url">1.2 URL</a></li></ol></li><li><a href="#hi-2-server-ya-client">2. Server ya client</a><ol><li><a href="#hi-21-source">2.1 Source</a></li><li><a href="#hi-22-optimistic">2.2 Optimistic</a></li></ol></li><li><a href="#hi-3-ek-owner">3. Ek owner</a><ol><li><a href="#hi-31-disagree">3.1 Disagree</a></li><li><a href="#hi-32-derived">3.2 Derived</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>State ownership woh idea hai jiska naam pehle lena chahiye. State ownership ka matlab hai yeh decide karna ki value kahan rehti hai taaki har reader same cheez dekhe. Uber screen open panel ke liye local, pickup ke liye lifted, aur theme ke liye context print karti hai. Fare server state hai. Draft address client state hai. Secret rejected hai, state bankar store nahi. City URL mein reh sakti hai taaki refresh use rakhe. Panel flag ya token query mein mat daalo. Bolte waqt ek owner ko doosri copy se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -250,10 +270,30 @@ rejected</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=state">state</a> <a class="tag" href="../../../search/?tag=context">context</a> <a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=server">server</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your app has theme, cart, filters, form drafts, and server data scattered in one global store, and every keystroke re-renders the page. In 90 seconds: how do you decide where each piece of state lives?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We will keep everything in Redux or context so all components can access it easily. Then we use memo to stop extra re-renders where needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I classify first: server data belongs in a query cache, shareable filters in the URL, form drafts local to the form, and only truly global client state like theme or cart in a small store. Local state stays local because lifting everything makes every update broadcast widely. Trade-off: more homes means more concepts, but each has one owner and one invalidation story, and a keystroke then re-renders one component, not 200.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-who-holds-it">1. Who holds it</a><ol><li><a href="#en-11-three-owners">1.1 Three owners</a></li><li><a href="#en-12-the-url">1.2 The URL</a></li></ol></li><li><a href="#en-2-server-or-client">2. Server or client</a><ol><li><a href="#en-21-the-source">2.1 The source</a></li><li><a href="#en-22-optimistic">2.2 Optimistic</a></li></ol></li><li><a href="#en-3-one-owner">3. One owner</a><ol><li><a href="#en-31-disagree">3.1 Disagree</a></li><li><a href="#en-32-derived">3.2 Derived</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>State ownership is the idea to name first. State ownership means deciding which place holds a value so every reader sees the same thing. An Uber screen prints local for an open panel, lifted for pickup, and context for theme. The fare is server state. A draft address is client state. A secret is rejected, not stored as state. A city can live in the URL so a refresh keeps it. Do not put a panel flag or a token in the query. When you speak, keep one owner separate from a second copy.</p>

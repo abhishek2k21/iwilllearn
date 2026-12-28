@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=image">image</a> <a class="tag" href="../../../search/?tag=lazy">lazy</a> <a class="tag" href="../../../search/?tag=bundle">bundle</a> <a class="tag" href="../../../search/?tag=layout">layout</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your landing page ships a 2 MB hero image and 900 KB of JavaScript to mid-range phones. In 90 seconds: how do you cut image and bundle weight without hurting the first screen or layout stability?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We will compress images and lazy load everything below. For JavaScript we can remove unused libraries and minify the bundle more.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I serve responsive srcset sizes in modern formats, eager-load only the hero with fetchpriority high, lazy-load below-fold images, and reserve aspect-ratio boxes so CLS stays near zero. Routes and heavy widgets are code-split so the home route carries only its own chunks, with a budget like 200 KB gzipped enforced in CI. Trade-off: too many chunks add request overhead, so I split at route and modal boundaries, not per component.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-size">1. Size</a><ol><li><a href="#hi-11-teen-files">1.1 Teen files</a></li><li><a href="#hi-12-alt">1.2 Alt</a></li></ol></li><li><a href="#hi-2-kab-load-karein">2. Kab load karein</a><ol><li><a href="#hi-21-eager-ya-lazy">2.1 Eager ya lazy</a></li><li><a href="#hi-22-priority">2.2 Priority</a></li></ol></li><li><a href="#hi-3-layout-aur-bundle">3. Layout aur bundle</a><ol><li><a href="#hi-31-box">3.1 Box</a></li><li><a href="#hi-32-split">3.2 Split</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>The right file woh idea hai jiska naam pehle lena chahiye. Sahi file woh image hai jo screen width ke kareeb ho, jaldi tabhi load ho jab woh hero ho, aur jagah pehle se reserved ho taaki page na kude. Flipkart product teen lesson widths ke liye img-400, img-800, aur img-1600 print karta hai. Hero eager hai. Fold ke neeche ki image lazy hai. Doosre route ka code split hai, product page pe download nahi. Yeh widths lesson hain taaki check label print kar sake. Yeh publish hua CDN size nahi hai. Bolte waqt hero ko neeche ki image se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -250,10 +270,30 @@ split</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=image">image</a> <a class="tag" href="../../../search/?tag=lazy">lazy</a> <a class="tag" href="../../../search/?tag=bundle">bundle</a> <a class="tag" href="../../../search/?tag=layout">layout</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your landing page ships a 2 MB hero image and 900 KB of JavaScript to mid-range phones. In 90 seconds: how do you cut image and bundle weight without hurting the first screen or layout stability?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We will compress images and lazy load everything below. For JavaScript we can remove unused libraries and minify the bundle more.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I serve responsive srcset sizes in modern formats, eager-load only the hero with fetchpriority high, lazy-load below-fold images, and reserve aspect-ratio boxes so CLS stays near zero. Routes and heavy widgets are code-split so the home route carries only its own chunks, with a budget like 200 KB gzipped enforced in CI. Trade-off: too many chunks add request overhead, so I split at route and modal boundaries, not per component.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-size">1. Size</a><ol><li><a href="#en-11-three-files">1.1 Three files</a></li><li><a href="#en-12-alt">1.2 Alt</a></li></ol></li><li><a href="#en-2-when-to-load">2. When to load</a><ol><li><a href="#en-21-eager-or-lazy">2.1 Eager or lazy</a></li><li><a href="#en-22-priority">2.2 Priority</a></li></ol></li><li><a href="#en-3-layout-and-the-bundle">3. Layout and the bundle</a><ol><li><a href="#en-31-the-box">3.1 The box</a></li><li><a href="#en-32-the-split">3.2 The split</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>The right file is the idea to name first. The right file is an image near the screen width, loaded early only if it is the hero, with space reserved so the page does not jump. A Flipkart product prints img-400, img-800, and img-1600 for three lesson widths. The hero is eager. An image below the fold is lazy. Another route's code is split, not downloaded on the product page. These widths are a lesson so the check can print a label. They are not a published CDN size. When you speak, keep the hero separate from a below-fold image.</p>

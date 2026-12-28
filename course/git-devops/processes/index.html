@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=process">process</a> <a class="tag" href="../../../search/?tag=ps">ps</a> <a class="tag" href="../../../search/?tag=kill">kill</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A Java service ignores shutdown and deploys hang. In 90 seconds: explain PID, SIGTERM versus SIGKILL, and what a clean shutdown should do with in-flight requests.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Process is a running program with a PID. SIGTERM asks it to stop cleanly, SIGKILL force kills immediately. We should first send SIGTERM, wait some time, then SIGKILL if still running.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Each process has a PID; SIGTERM is a catchable request, so the app can stop accepting traffic, drain in-flight requests and close connections, while SIGKILL cannot be caught and risks corrupting state mid-write. Orchestrators send TERM, wait a grace period like 30 seconds, then KILL; if deploys hang, the app is ignoring TERM or draining forever.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-list-parent-aur-pid-1">List, parent, aur PID 1</a></li><li><a href="#hi-foreground-background-aur-signal">Foreground, background, aur signal</a></li><li><a href="#hi-zombie-orphan-aur-kaun-sa-process-aapka-hai">Zombie, orphan, aur kaun sa process aapka hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Galat PID par signal bhejne se kisi aur ka kaam band ho sakta hai, aur sabse pehle <code>kill -9</code> chalane se process apni files cleanly band nahi kar paata. Kyunki PIDs reuse hote hain, isliye sirf number dekhna kaafi nahi hota. Interviews mein <code>SIGTERM</code> aur <code>SIGKILL</code> ka farq, aur zombie wa orphan ka farq poocha jaata hai. Asli kaam mein aap pehle command ka naam check karte hain, phir <code>15</code> bhejte hain, aur kuch seconds baad hi <code>9</code> ke baare mein sochte hain—yeh chapter Linux ki process table ko samjhata hai.</p>
@@ -182,10 +202,30 @@ ps -p 4242 -o pid,stat,cmd</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=process">process</a> <a class="tag" href="../../../search/?tag=ps">ps</a> <a class="tag" href="../../../search/?tag=kill">kill</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A Java service ignores shutdown and deploys hang. In 90 seconds: explain PID, SIGTERM versus SIGKILL, and what a clean shutdown should do with in-flight requests.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Process is a running program with a PID. SIGTERM asks it to stop cleanly, SIGKILL force kills immediately. We should first send SIGTERM, wait some time, then SIGKILL if still running.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Each process has a PID; SIGTERM is a catchable request, so the app can stop accepting traffic, drain in-flight requests and close connections, while SIGKILL cannot be caught and risks corrupting state mid-write. Orchestrators send TERM, wait a grace period like 30 seconds, then KILL; if deploys hang, the app is ignoring TERM or draining forever.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-list-the-parent-and-pid-1">The list, the parent, and PID 1</a></li><li><a href="#en-foreground-background-and-the-signal">Foreground, background, and the signal</a></li><li><a href="#en-zombie-orphan-and-which-process-is-yours">Zombie, orphan, and which process is yours</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Sending a signal to the wrong PID can kill someone else's work, and reaching for <code>kill -9</code> first prevents a process from closing its files cleanly. Because PIDs are recycled, checking the number alone is never enough. Interviewers ask how <code>SIGTERM</code> differs from <code>SIGKILL</code> and how a zombie differs from an orphan. In production, you always verify the command name first, send <code>15</code>, wait a few seconds, and escalate to <code>9</code> only if needed—this chapter explains the Linux process table.</p>

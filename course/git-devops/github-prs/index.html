@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=git">git</a> <a class="tag" href="../../../search/?tag=pull-request">pull-request</a> <a class="tag" href="../../../search/?tag=review">review</a> <a class="tag" href="../../../search/?tag=ci">ci</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A PR has green checks but the reviewer still blocks it. In 90 seconds: what does a pull request actually store, and how do merge commit, squash and rebase merge differ?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Pull request is for code review on GitHub, it is not a Git object. Checks run, reviewer approves, then we merge. Squash makes one commit, merge commit keeps all commits with one extra commit.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A PR lives on the host, not in Git: it stores the review thread, checks and approval state around a branch comparison. Merge commit preserves full history, squash collapses to one clean commit but loses granularity, and rebase merge replays linearly; I squash small features, and green checks never replace a human reading the diff.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-push-alag-hai-request-alag">Push alag hai, request alag</a></li><li><a href="#hi-insaan-check-aur-protection">Insaan, check, aur protection</a></li><li><a href="#hi-teen-styles-aur-agli-branch">Teen styles aur agli branch</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>git push</code> sirf objects aur refs bhejta hai, woh code review nahi kholta. Agar yeh farq clear na ho, to aap <code>git log</code> mein pull request number dhoondhenge ya host ke merge button ko Git ka koi chhupa command samajh baithenge. Interviews mein poocha jaata hai ki pull request ek Git object hai ya nahi, aur squash history ko kaise badalta hai. Asli kaam mein protected branch tab tak direct push reject karti hai jab tak approval aur green CI check na mile—yeh chapter usi host-side workflow ko samjhata hai.</p>
@@ -192,10 +212,30 @@ demo</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=git">git</a> <a class="tag" href="../../../search/?tag=pull-request">pull-request</a> <a class="tag" href="../../../search/?tag=review">review</a> <a class="tag" href="../../../search/?tag=ci">ci</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A PR has green checks but the reviewer still blocks it. In 90 seconds: what does a pull request actually store, and how do merge commit, squash and rebase merge differ?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Pull request is for code review on GitHub, it is not a Git object. Checks run, reviewer approves, then we merge. Squash makes one commit, merge commit keeps all commits with one extra commit.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A PR lives on the host, not in Git: it stores the review thread, checks and approval state around a branch comparison. Merge commit preserves full history, squash collapses to one clean commit but loses granularity, and rebase merge replays linearly; I squash small features, and green checks never replace a human reading the diff.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-push-is-separate-from-the-request">A push is separate from the request</a></li><li><a href="#en-a-person-a-check-and-protection">A person, a check, and protection</a></li><li><a href="#en-three-styles-and-the-next-branch">Three styles and the next branch</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>git push</code> sends objects and branch refs, not a code review. If you miss that boundary, you end up searching <code>git log</code> for a pull request number or treating the host's merge button as a hidden Git command. Interviewers ask whether a pull request is a Git object and how squashing alters history. In production, protected branches reject direct pushes until approvals and green CI checks are in place—this chapter explains that host-side workflow.</p>

@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=css">css</a> <a class="tag" href="../../../search/?tag=box-model">box-model</a> <a class="tag" href="../../../search/?tag=margin">margin</a> <a class="tag" href="../../../search/?tag=padding">padding</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Two 50 percent columns with padding overflow their row, and vertical margins collapse unpredictably. In 90 seconds: explain content, padding, border, margin, and why border-box is the default fix?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Box has content, padding, border, and margin. With border-box, width includes padding and border, so layout calculation becomes easy and predictable.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Under content-box, declared width excludes padding and border, so two 50 percent columns plus padding exceed 100 percent and wrap. border-box includes padding and border in width, making percentage layouts predictable, which is why global resets set it. Adjacent vertical margins collapse to the larger one, not the sum. Guard: margins on children can collapse through a parent with no padding or border, shifting whole sections.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-char-layers">1. Char layers</a><ol><li><a href="#hi-11-andar-se-bahar">1.1 Andar se bahar</a></li><li><a href="#hi-12-width-ka-hisaab">1.2 Width ka hisaab</a></li></ol></li><li><a href="#hi-2-box-sizing">2. box-sizing</a><ol><li><a href="#hi-21-border-box">2.1 border-box</a></li><li><a href="#hi-22-kab-content-box-reh-jaaye">2.2 Kab content-box reh jaaye</a></li></ol></li><li><a href="#hi-3-margin-collapse">3. Margin collapse</a><ol><li><a href="#hi-31-bada-margin-rehta-hai">3.1 Bada margin rehta hai</a></li><li><a href="#hi-32-parent-aur-child">3.2 Parent aur child</a></li></ol></li><li><a href="#hi-4-display-aur-overflow">4. Display aur overflow</a><ol><li><a href="#hi-41-block-aur-inline">4.1 block aur inline</a></li><li><a href="#hi-42-overflow">4.2 overflow</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Har element ka ek box hota hai, chahe woh paragraph ho ya div. Box ke andar se bahar tak char layers hain: content, padding, border, aur margin. Content woh text ya bacche hain jo aapne likhe. Padding content aur border ke beech ka khali hissa hai, jo background ke andar aata hai. Border rekha hai. Margin bahar ka khali hissa hai, jo transparent hota hai aur doosre box se door rakhta hai. In char ko mix karoge to width ka hisaab galat ho jayega.</p>
@@ -250,10 +270,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=css">css</a> <a class="tag" href="../../../search/?tag=box-model">box-model</a> <a class="tag" href="../../../search/?tag=margin">margin</a> <a class="tag" href="../../../search/?tag=padding">padding</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Two 50 percent columns with padding overflow their row, and vertical margins collapse unpredictably. In 90 seconds: explain content, padding, border, margin, and why border-box is the default fix?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Box has content, padding, border, and margin. With border-box, width includes padding and border, so layout calculation becomes easy and predictable.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Under content-box, declared width excludes padding and border, so two 50 percent columns plus padding exceed 100 percent and wrap. border-box includes padding and border in width, making percentage layouts predictable, which is why global resets set it. Adjacent vertical margins collapse to the larger one, not the sum. Guard: margins on children can collapse through a parent with no padding or border, shifting whole sections.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-four-layers">1. Four layers</a><ol><li><a href="#en-11-inside-to-outside">1.1 Inside to outside</a></li><li><a href="#en-12-how-width-is-counted">1.2 How width is counted</a></li></ol></li><li><a href="#en-2-box-sizing">2. box-sizing</a><ol><li><a href="#en-21-border-box">2.1 border-box</a></li><li><a href="#en-22-when-content-box-stays">2.2 When content-box stays</a></li></ol></li><li><a href="#en-3-margin-collapse">3. Margin collapse</a><ol><li><a href="#en-31-the-larger-margin-remains">3.1 The larger margin remains</a></li><li><a href="#en-32-parent-and-child">3.2 Parent and child</a></li></ol></li><li><a href="#en-4-display-and-overflow">4. Display and overflow</a><ol><li><a href="#en-41-block-and-inline">4.1 block and inline</a></li><li><a href="#en-42-overflow">4.2 overflow</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Every element has a box, whether it is a paragraph or a div. From the inside out there are four layers: content, padding, border, and margin. Content is the text or the children you wrote. Padding is the empty space between the content and the border, and it sits inside the background. The border is the line. Margin is the empty space outside, and it is transparent. It keeps this box away from the next one. Mix these four up and the width math goes wrong.</p>

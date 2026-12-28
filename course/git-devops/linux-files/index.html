@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=files">files</a> <a class="tag" href="../../../search/?tag=inode">inode</a> <a class="tag" href="../../../search/?tag=find">find</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Disk is full but deleting a 10 GB log file freed nothing. In 90 seconds: explain paths, inodes and rm, and why the space is still held.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">In Linux, rm removes the file name from directory, inode holds actual data. If a process still has file open, space is not freed until process closes it. So we restart process or truncate file.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A directory entry is just a name pointing to an inode, which holds the data blocks and metadata; rm unlinks the name, and blocks free only when the link count hits zero and no process holds it open. A running process writing to a deleted log keeps the space, so I truncate in place or restart it.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-absolute-relative-dot-aur-tilde">Absolute, relative, dot, aur tilde</a></li><li><a href="#hi-copy-move-aur-remove">Copy, move, aur remove</a></li><li><a href="#hi-padhna-dhundhna-aur-inode">Padhna, dhundhna, aur inode</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Server par galat path dene se galat file khul jaati hai, aur <code>rm</code> kuch bhi trash bin mein nahi bhejta. Agar yeh clear na ho, to relative path doosri directory mein file bana dega ya khali variable root <code>/</code> ko chhu lega. Interviews mein absolute aur relative path, <code>find</code> aur <code>grep</code>, aur hard link aur symlink ka farq poocha jaata hai. Asli kaam mein kisi log ya config path ko maan lene ke bajay pehle <code>pwd</code> aur <code>ls</code> se confirm kiya jaata hai—yeh chapter disk ke filesystems ko samjhata hai.</p>
@@ -184,10 +204,30 @@ drwxr-xr-x 3 dev dev 4096 Dec  6 10:00 ..
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=files">files</a> <a class="tag" href="../../../search/?tag=inode">inode</a> <a class="tag" href="../../../search/?tag=find">find</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Disk is full but deleting a 10 GB log file freed nothing. In 90 seconds: explain paths, inodes and rm, and why the space is still held.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">In Linux, rm removes the file name from directory, inode holds actual data. If a process still has file open, space is not freed until process closes it. So we restart process or truncate file.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A directory entry is just a name pointing to an inode, which holds the data blocks and metadata; rm unlinks the name, and blocks free only when the link count hits zero and no process holds it open. A running process writing to a deleted log keeps the space, so I truncate in place or restart it.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-absolute-relative-dot-and-tilde">Absolute, relative, dot, and tilde</a></li><li><a href="#en-copy-move-and-remove">Copy, move, and remove</a></li><li><a href="#en-read-search-and-the-inode">Read, search, and the inode</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>On a server, a wrong path opens the wrong file, and <code>rm</code> never sends anything to a trash bin. Without a clear mental model, a relative path writes files into the wrong directory or an empty variable expands to <code>/</code>. Interviewers ask how absolute paths differ from relative ones, how <code>find</code> differs from <code>grep</code>, and how a hard link differs from a symlink. In production, you always verify a log or config path with <code>pwd</code> and <code>ls</code> first rather than guessing—this chapter covers files on disk, not Git objects.</p>

@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=a11y">a11y</a> <a class="tag" href="../../../search/?tag=focus">focus</a> <a class="tag" href="../../../search/?tag=label">label</a> <a class="tag" href="../../../search/?tag=keyboard">keyboard</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your checkout modal looks fine but screen-reader and keyboard users cannot complete payment. In 90 seconds: how do you design roles, names, focus order, and announcements so the flow works without a mouse?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We will add aria-labels everywhere and make sure tab works. Buttons will have text, and we will test with keyboard once before release.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I start with native elements so role and keyboard behavior come free, then give every control an accessible name and trap focus inside the modal, returning it to the opener on close. Status changes go to an aria-live region instead of moving focus. Trade-off: custom widgets cost far more than native ones, so I audit the full tab order and require zero keyboard traps before shipping.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-role-aur-naam">1. Role aur naam</a><ol><li><a href="#hi-11-button">1.1 Button</a></li><li><a href="#hi-12-label">1.2 Label</a></li></ol></li><li><a href="#hi-2-keyboard">2. Keyboard</a><ol><li><a href="#hi-21-order">2.1 Order</a></li><li><a href="#hi-22-ring">2.2 Ring</a></li></ol></li><li><a href="#hi-3-errors">3. Errors</a><ol><li><a href="#hi-31-text">3.1 Text</a></li><li><a href="#hi-32-keyboard-pehle">3.2 Keyboard pehle</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>The accessibility tree woh idea hai jiska naam pehle lena chahiye. Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Har node ka role, name, aur state hota hai. IRCTC search button:Search, khaali label ke liye nameless, aur div ke liye rejected print karta hai. Tab order sirf visible controls pe jaata hai. from, hidden, search se from,search banta hai. Error ko text chahiye, sirf red border nahi. Focus ring rehti hai taaki keyboard user position dekh sake. Bolte waqt role ko name se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -249,10 +269,30 @@ from,to,search</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=a11y">a11y</a> <a class="tag" href="../../../search/?tag=focus">focus</a> <a class="tag" href="../../../search/?tag=label">label</a> <a class="tag" href="../../../search/?tag=keyboard">keyboard</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your checkout modal looks fine but screen-reader and keyboard users cannot complete payment. In 90 seconds: how do you design roles, names, focus order, and announcements so the flow works without a mouse?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We will add aria-labels everywhere and make sure tab works. Buttons will have text, and we will test with keyboard once before release.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I start with native elements so role and keyboard behavior come free, then give every control an accessible name and trap focus inside the modal, returning it to the opener on close. Status changes go to an aria-live region instead of moving focus. Trade-off: custom widgets cost far more than native ones, so I audit the full tab order and require zero keyboard traps before shipping.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-role-and-name">1. Role and name</a><ol><li><a href="#en-11-a-button">1.1 A button</a></li><li><a href="#en-12-a-label">1.2 A label</a></li></ol></li><li><a href="#en-2-keyboard">2. Keyboard</a><ol><li><a href="#en-21-order">2.1 Order</a></li><li><a href="#en-22-the-ring">2.2 The ring</a></li></ol></li><li><a href="#en-3-errors">3. Errors</a><ol><li><a href="#en-31-text">3.1 Text</a></li><li><a href="#en-32-keyboard-first">3.2 Keyboard first</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>The accessibility tree is the idea to name first. The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Each node has a role, a name, and a state. An IRCTC search prints button:Search, nameless for an empty label, and rejected for a div. Tab order visits visible controls only. from, hidden, search becomes from,search. An error needs text, not only a red border. The focus ring stays so a keyboard user can see the position. When you speak, keep the role separate from the name.</p>
