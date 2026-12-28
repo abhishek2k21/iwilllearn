@@ -5,6 +5,7 @@ import { attachedOutput, javaJobsFrom, jsJobsFrom, publicTypeName, sectionBlocks
 import { ROOT } from "./config.mjs";
 import { parseBlocks, tableShapeErrors } from "./markdown.mjs";
 import { plainText, rel, wordCount } from "./renderer.mjs";
+import { validateCodeRefs } from "./code-ref.mjs";
 
 export const DIAGRAM_CHAPTERS = new Set([
   "dsa/arrays", "dsa/two-pointers", "dsa/sliding-window", "dsa/binary-search", "dsa/hashing",
@@ -615,6 +616,11 @@ export function validateChapter(file, blocks, codeKind, lang = "hi", template = 
     }
   }
   errors.push(...tableShapeErrors(blocks));
+  errors.push(...validateCodeRefs(blocks));
+  for (const block of blocks) {
+    if (block.type === "qa" && block.answer) errors.push(...validateCodeRefs(parseBlocks(block.answer)));
+    if (block.type === "answer" && block.text) errors.push(...validateCodeRefs(parseBlocks(block.text)));
+  }
   return errors;
 }
 

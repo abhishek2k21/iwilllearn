@@ -1,4 +1,5 @@
 // Extracted mechanically from build.mjs — no behaviour change.
+import { parseCodeRefSpec } from "./code-ref.mjs";
 
 export function esc(value) {
   return String(value)
@@ -53,6 +54,7 @@ export function isBlockStart(line) {
     line.trim() === ":::diagram" ||
     line.trim() === ":::speak" ||
     line.trim() === ":::answer" ||
+    line.trim().startsWith(":::code-ref ") ||
     /^#{1,4}\s+/.test(line) ||
     /^---+$/.test(line.trim()) ||
     /^\*\*\*+$/.test(line.trim()) ||
@@ -127,6 +129,17 @@ export function parseBlocks(markdown) {
       }
       if (i < lines.length) i += 1;
       blocks.push({ type: "code", lang, meta, text: buf.join("\n").replace(/\n$/, "") });
+      continue;
+    }
+
+    if (line.trim().startsWith(":::code-ref ")) {
+      const spec = line.trim().slice(":::code-ref ".length);
+      const parsed = parseCodeRefSpec(spec);
+      if (!parsed) {
+        throw new Error(`bad :::code-ref line: ${line.trim()} (want :::code-ref path#Lstart-Lend "anchor")`);
+      }
+      blocks.push({ type: "code-ref", ...parsed });
+      i += 1;
       continue;
     }
 

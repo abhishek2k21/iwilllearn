@@ -4,6 +4,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { ANALYTICS_CONFIG, COMMUNITY_URL, CONTENT, JAVA_KEYWORDS, MONTHS, ROOT, SITE_URL, SRC } from "./config.mjs";
 import { esc, parseBlocks, parseFrontMatter } from "./markdown.mjs";
+import { resolveCodeRef } from "./code-ref.mjs";
 
 export function safeHref(href) {
   const value = href.trim();
@@ -291,6 +292,16 @@ export function renderCode(block) {
   return `<figure class="${klass}"><figcaption>${title}<button type="button" data-copy>Copy</button></figcaption><pre><code>${highlighted}</code></pre></figure>`;
 }
 
+export function renderCodeRef(block) {
+  const resolved = resolveCodeRef(block);
+  if (resolved.error) throw new Error(resolved.error);
+  const { label } = codeCaption(resolved.lang, "");
+  const highlighted = resolved.lang === "java" ? highlightJava(resolved.text) : esc(resolved.text);
+  const range = resolved.start === resolved.end ? `L${resolved.start}` : `L${resolved.start}–L${resolved.end}`;
+  const title = `<a class="code__ref" href="${esc(resolved.url)}">${esc(block.path)}:${range}</a><span class="code__lang">${esc(label)}</span><span class="code__concept">Live code</span>`;
+  return `<figure class="code code--ref"><figcaption>${title}<button type="button" data-copy>Copy</button></figcaption><pre><code>${highlighted}</code></pre></figure>`;
+}
+
 export function renderCompany(block) {
   const url = /^https:\/\/[^\s]+$/.test(block.url || "")
     ? `<p class="company__link"><a href="${esc(block.url)}">${esc(block.url)}</a></p>`
@@ -492,6 +503,7 @@ export function renderBlocks(blocks, options = {}) {
       }
       if (block.type === "hr") return "<hr>";
       if (block.type === "code") return renderCode(block);
+      if (block.type === "code-ref") return renderCodeRef(block);
       if (block.type === "table") {
         const head = block.header
           .map((cell) =>
