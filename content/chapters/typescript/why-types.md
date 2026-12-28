@@ -27,22 +27,23 @@ Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Learner console messag
 
 ### 1.2 Runtime kya hai
 
-Tools se pehle picture ka naam lo. Naam Runtime hai. Runtime woh baad ka pal hai jab Node ya browser us JavaScript ko chalata hai jo build ne nikali hai. Swiggy ka total tab screen pe aata hai, aur buri value throw kar sakti hai ya galat rupee dikha sakti hai. Stack trace, printed line, ya badli hui screen is baat ka saboot hai ki runtime shuru ho chuka hai. Sample guard typeof use karta hai, jo runtime test hai, aur woh bachi hui branch print karta hai. Bolte waqt thrown error ko type mark se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam Runtime hai. Runtime woh baad ka pal hai jab Node ya browser us JavaScript ko chalata hai jo build ne nikali hai. Swiggy ka total tab screen pe aata hai, aur buri value throw kar sakti hai ya galat rupee dikha sakti hai. Stack trace, printed line, ya badli hui screen is baat ka saboot hai ki runtime shuru ho chuka hai. Sample mein value pe unknown annotation hai, aur guard typeof use karta hai, jo runtime test hai, aur woh bachi hui branch print karta hai. Bolte waqt thrown error ko type mark se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Log expect karte hain ki checker woh price pakad lega jo baad mein text field se aati hai. Checker ne source dekha tha, woh keystrokes nahi jo customer kal type karega. Boundary pe narrow karo. Field padho, type test karo, phir maths karo. Cart ka coupon box text deta hai, isliye fee ki maths use tab tak reject kare jab tak woh number na bane. Jo values bahar se aati hain unhe runtime narrowing chahiye, kyunki checker ne unhe kabhi nahi dekha.
 
-Yeh file plain Node hai. Guard number aur string ko alag branch mein bhejta hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asal TypeScript hai. price pe number aur priceText pe string annotation hai, value unknown hai, aur guard number aur string ko alag branch mein bhejta hai. Annotations checker ke liye hain aur run pe erase ho jaati hain, isliye print runtime result hai.
 
-```js KindBranch.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function kind(value) {
+```ts KindBranch.ts run
+// Annotations are for the checker and erase at runtime; unknown must be narrowed before use.
+function kind(value: unknown): string {
   if (typeof value === "number") return "narrowed:number:" + value;
   if (typeof value === "string") return "narrowed:string:" + value;
   return "rejected";
 }
-console.log(kind(199));
-console.log(kind("199"));
+const price: number = 199;
+const priceText: string = "199";
+console.log(kind(price));
+console.log(kind(priceText));
 console.log(kind(null));
 ```
 
@@ -64,16 +65,15 @@ Galat move likh lo, phir use badal do. Yeh isliye karo. Learner price + fee likh
 
 ### 2.2 Jodne se pehle narrow
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Narrowing hai. Narrowing woh check hai jo ek shape chhodta hai aur aage ki lines ke liye baaki shapes hata deta hai. Swiggy ka total function text 199 ke liye rejected deta hai, aur 219 tab deta hai jab dono inputs number hon. Printed word narrowed padho. Woh word saboot hai ki maths safe branch ke andar baithi thi. Agar parameter type number hota to checker galat call refuse karta. Sample wahi idea runtime test se dikhata hai. Bolte waqt rejected branch ko number branch se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Narrowing hai. Narrowing woh check hai jo ek shape chhodta hai aur aage ki lines ke liye baaki shapes hata deta hai. Swiggy ka total function text 199 ke liye rejected deta hai, aur 219 tab deta hai jab dono inputs number hon. Printed word narrowed padho. Woh word saboot hai ki maths safe branch ke andar baithi thi. Parameters unknown hain, isliye checker text call ko allow karta hai aur runtime guard use reject karta hai. Agar parameter type number hota to checker wahi call pehle hi refuse kar deta. Bolte waqt rejected branch ko number branch se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Jo guard hamesha true return kare, woh kuch narrow nahi karta. Branch ka structure safe dikhta hai, lekin dono shapes plus tak pahunch jaati hain. typeof ko string number se test karo, aur addition ko usi block ke andar rakho. Jo fee line if ke bahar ho woh concatenate karti rehti hai, chahe if ke andar wali line careful ho. Safe maths ko narrowed branch ke andar rehna chahiye, uske bagal mein nahi.
 
-Yeh file plain Node hai. Jod sirf tab hoti hai jab dono values number hon. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asal TypeScript hai. Dono parameters unknown hain, aur jod sirf tab hoti hai jab runtime guard dono ko number narrow kar de. Annotations run pe erase ho jaati hain, isliye print runtime result hai.
 
-```js PriceSum.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function total(price, fee) {
+```ts PriceSum.ts run
+// Boundary values arrive as unknown; addition runs only inside the narrowed branch.
+function total(price: unknown, fee: unknown): string {
   if (typeof price !== "number" || typeof fee !== "number") return "rejected";
   return "narrowed:" + (price + fee);
 }
@@ -216,7 +216,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Assignment
 
-Aaj ek chhoti file khud likho aur chalao. Ek function likho jo text price ko reject kare aur number price mein fee jod kar print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Swiggy ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
+Aaj ek chhoti TypeScript file khud likho aur chalao. Ek function likho jo text price ko reject kare aur number price mein fee jod kar print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Swiggy ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
 
 ## Q&A
 

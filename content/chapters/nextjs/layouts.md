@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A layout woh idea hai jiska naam pehle lena chahiye. Layout woh component hai jo child page ko wrap karta hai aur uske andar ke pages ke beech navigate karte waqt mounted rehta hai. Amazon shop header shop-header rehta hai jab child orders se order:9 ho jaata hai. Agar header har click pe flash kare, to woh har page mein copy tha, layout mein nahi. children prop current page ka slot hai. Yeh file us wrap ka concept-model hai, chalta hua Next server nahi. Bolte waqt layout ko page se alag rakho, kyunki yeh dono ek cheez nahi hote.
+A layout woh idea hai jiska naam pehle lena chahiye. Layout woh component hai jo child page ko wrap karta hai aur uske andar ke pages ke beech navigate karte waqt mounted rehta hai. Amazon shop header shop-header rehta hai jab child orders se order:9 ho jaata hai. Agar header har click pe flash kare, to woh har page mein copy tha, layout mein nahi. children prop current page ka slot hai. js fences us wrap ka concept-model hain; neeche ke tsx fences asli Next layout code hain, par CI unhe execute nahi karta. Bolte waqt layout ko page se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Header har page.js mein paste ho jaata hai taaki har route khatam dikhe. Copies drift karti hain, aur navigation header ko remount karke uski state mita deta hai. Header ko ek baar layout.js mein rakho aur children ko uske bagal mein render karo. Amazon ko logo list page aur detail page dono mein paste nahi karna chahiye. Layout pages ko wrap karta hai aur mounted rehta hai. Main header ko har page mein copy nahi karta.
 
@@ -56,6 +56,34 @@ Tools se pehle picture ka naam lo. Naam children hai. Layout children leta hai a
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Layout hardcoded orders list render karta hai aur children ignore karta hai. Detail route kabhi nahi dikhta, kyunki slot unused hai. children ko wahan render karo jahan page dikhna chahiye. Jo Amazon layout hamesha list dikhaye woh order 9 nahi khol sakta. Main layout mein children render karta hoon. Woh slot current page hai.
 
+Neeche wala tsx fence asli root layout hai — CI mein execute nahi hota, jabki upar wala js fence runnable model hai jiska output verify hota hai. Sirf root layout `html` aur `body` return karta hai, `metadata` yahin export hota hai, aur `children` woh slot hai jisme current page aata hai.
+
+```tsx app/layout.tsx
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export const metadata: Metadata = {
+  title: "Shop",
+  description: "Orders and account pages",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <a href="#main">Skip to content</a>
+        <header>
+          <Link href="/orders">Orders</Link>{" "}
+          <Link href="/account/orders">Account</Link>
+        </header>
+        <main id="main">{children}</main>
+      </body>
+    </html>
+  );
+}
+```
+
 ## 2. Nested
 
 ### 2.1 Do layers
@@ -81,6 +109,25 @@ console.log(nest("root", "account", "order:9"));
 ```output
 root>account>orders
 root>account>order:9
+```
+
+Nested layout asli code mein aisa dikhta hai: koi `html` ya `body` nahi, sirf section ka nav aur `children`. Root layout iske bahar mounted rehta hai, isliye header dobara nahi banta.
+
+```tsx app/account/layout.tsx
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export default function AccountLayout({ children }: { children: ReactNode }) {
+  return (
+    <section>
+      <nav aria-label="Account">
+        <Link href="/account/orders">My orders</Link>{" "}
+        <Link href="/account/settings">Settings</Link>
+      </nav>
+      {children}
+    </section>
+  );
+}
 ```
 
 ### 2.2 State kahan

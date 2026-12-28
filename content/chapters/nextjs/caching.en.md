@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A cache is the idea to name first. A cache stores a result for a time so the next request can reuse it instead of reading the source again. A Flipkart catalogue prints miss:menu-v1, then hit:menu-v1 while the ttl holds, then miss:menu-v2 after it expires. A hit can be slightly old. That is the trade for speed. Do not cache a cart or a token. revalidate is how long you accept that old copy. This file is a concept-model of the clock, not Next's full cache. When you speak, keep a hit separate from a miss.
+A cache is the idea to name first. A cache stores a result for a time so the next request can reuse it instead of reading the source again. A Flipkart catalogue prints miss:menu-v1, then hit:menu-v1 while the ttl holds, then miss:menu-v2 after it expires. A hit can be slightly old. That is the trade for speed. Do not cache a cart or a token. revalidate is how long you accept that old copy. The js files below are concept models of the clock, not Next's full cache; the tsx files are real Next.js code. When you speak, keep a hit separate from a miss.
 
 Retire this slip before it becomes a habit. The cart HTML is cached like the catalogue and shown to the next shopper. A shared cache does not know the cart belongs to one person unless you refuse to store it. Cache the public catalogue. Mark the cart as cache:no. Flipkart prints cache:yes for the catalogue and cache:no for the cart. I cache public pages. I do not cache a cart, a balance, or a token.
 
@@ -58,6 +58,55 @@ Give the picture a name before you touch the tools. The name is revalidate. reva
 
 Say the trap out loud so you can hear it. Every page sets revalidate to a huge number because it made the demo fast. The demo hid the cost: stale prices and stale stock. Set revalidate per page from how fast that data changes. A Flipkart stock count should refresh sooner than a help article. revalidate matches how fast the data changes. One giant number is not a default.
 
+The tsx fences in this chapter are real Next.js App Router code for your own project, but CI here does not run Next, so they are not executed or verified by the build. The js fences are the runnable concept models, and their printed output is checked. Version note: before Next.js 15, fetch and static GET route handlers were cached by default; from Next.js 15 neither is cached by default, so caching is opt-in — here with next.revalidate and next.tags on the catalogue fetch, while the per-user cart uses cache: "no-store".
+
+```tsx app/catalogue/page.tsx
+import { cookies } from "next/headers";
+
+type Product = { id: string; name: string; price: number };
+
+async function getCatalogue(): Promise<Product[]> {
+  // Public data: cache it for 60 seconds, tagged for early refresh.
+  const res = await fetch("https://api.example.com/products", {
+    next: { revalidate: 60, tags: ["catalogue"] },
+  });
+  if (!res.ok) throw new Error(`Catalogue failed: ${res.status}`);
+  return (await res.json()) as Product[];
+}
+
+async function getCartCount(): Promise<number> {
+  // Private per-user data: forward the cookie, never shared-cache it.
+  const cookieStore = await cookies();
+  const res = await fetch("https://api.example.com/cart/count", {
+    cache: "no-store",
+    headers: { Cookie: cookieStore.toString() },
+  });
+  if (!res.ok) return 0;
+  const data = (await res.json()) as { count: number };
+  return data.count;
+}
+
+export default async function CataloguePage() {
+  const [products, cartCount] = await Promise.all([
+    getCatalogue(),
+    getCartCount(),
+  ]);
+  return (
+    <main>
+      <h1>Catalogue</h1>
+      <p>Cart items: {cartCount}</p>
+      <ul>
+        {products.map((product) => (
+          <li key={product.id}>
+            {product.name} - Rs. {product.price}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
 ## 2. What not to cache
 
 ### 2.1 Private data
@@ -95,6 +144,33 @@ Start with the definition, then place it on a real screen. This definition is A 
 
 In review, hunt for this pattern first. Every product shares one tag, so one price edit rebuilds the entire catalogue at once. The group was too wide. Tag a section, such as shoes, or one product id. A Flipkart shoe price should not force every book page to miss. I revalidate a narrow tag when that data changes.
 
+When a price is saved, the server action drops that tag and path so the next catalogue read is fresh instead of waiting for the 60 seconds to end.
+
+```tsx app/catalogue/actions.ts
+"use server";
+
+import { revalidatePath, revalidateTag } from "next/cache";
+
+export async function updatePrice(formData: FormData) {
+  // Check the session and permission here before changing anything.
+  const id = String(formData.get("id") ?? "");
+  const price = Number(formData.get("price"));
+  if (!id || !Number.isFinite(price) || price <= 0) return;
+
+  const res = await fetch(`https://api.example.com/products/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ price }),
+  });
+  if (!res.ok) throw new Error(`Price update failed: ${res.status}`);
+
+  // Drop the tagged fetch entries and the page, so the next read
+  // is fresh instead of waiting for the 60 seconds to end.
+  revalidateTag("catalogue");
+  revalidatePath("/catalogue");
+}
+```
+
 ## 3. The router cache
 
 ### 3.1 In the browser
@@ -113,7 +189,7 @@ Say the trap out loud so you can hear it. The root layout reads the session cook
 
 ### 4.1 Three points
 
-One case you can retell is enough to show that you understand Three points. Say hit versus miss, say what you refuse to cache, and say how you revalidate. Flipkart's two files cover the clock and the yes or no. Do not quote a company hit rate. You do not have one. Mention the router cache only as the browser back button, separate from the server. When you speak, keep the server cache separate from the router cache.
+One case you can retell is enough to show that you understand Three points. Say hit versus miss, say what you refuse to cache, and say how you revalidate. Flipkart's two js model files cover the clock and the yes or no. Do not quote a company hit rate. You do not have one. Mention the router cache only as the browser back button, separate from the server. When you speak, keep the server cache separate from the router cache.
 
 Write the wrong move down, then replace it. The answer says we cache everything for speed. Everything includes the cart and the token. Name the public catalogue and the private cart. A Flipkart interview fails if the cart is cached to look fast. I cache public data for a chosen time. I do not cache private data.
 
@@ -144,7 +220,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **1. Hit and miss.** Time to live is the idea to name first. TTL is how long the stored body stays valid. Inside that window the call is a hit. After it, the call is a miss and runs the loader. Flipkart's menu is menu-v1 at time 0 and 5, and menu-v2 at time 11. expires is now plus ttl. A later now that is greater or equal should miss. The sample uses a Map. A real host may use a CDN or the framework cache. The clock idea is the same. When you speak, keep a hit separate from a miss.
 - **2. What not to cache.** One case you can retell is enough to show that you understand Public only. Cache a response that is the same for many people. Do not cache a cart, a balance, or a token. Flipkart prints cache:yes, cache:no, and rejected. If the HTML contains a person's name, it is probably not a shared cache entry. Cookies and authorisation headers usually make a page dynamic. When you speak, keep public separate from private.
 - **3. The router cache.** Router cache is the idea to name first. The router cache keeps a recent page in the browser so back and forward can feel instant. It is not the server CDN cache. A Flipkart shopper who opens a product and presses back can see the list from the router cache. A full refresh should still be allowed to hit the server. Do not rely on the router cache for a cart total. It can be stale in the tab. When you speak, keep the router cache separate from the server cache.
-- **4. How to say it.** One case you can retell is enough to show that you understand Three points. Say hit versus miss, say what you refuse to cache, and say how you revalidate. Flipkart's two files cover the clock and the yes or no. Do not quote a company hit rate. You do not have one. Mention the router cache only as the browser back button, separate from the server. When you speak, keep the server cache separate from the router cache.
+- **4. How to say it.** One case you can retell is enough to show that you understand Three points. Say hit versus miss, say what you refuse to cache, and say how you revalidate. Flipkart's two js model files cover the clock and the yes or no. Do not quote a company hit rate. You do not have one. Mention the router cache only as the browser back button, separate from the server. When you speak, keep the server cache separate from the router cache.
 - **5. Edge.** A hit can show the old menu until the ttl ends.
 
 ## Practice Questions

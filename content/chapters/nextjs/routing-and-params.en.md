@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-One case you can retell is enough to show that you understand params. params is the object of dynamic path segments for this page, such as id from the folder [id]. Since Next.js 15, params and searchParams arrive as Promises in a page, so you await them first and only then read params.id; the model below shows the object after that await. An IRCTC page prints train:12001 for a real id, and not-found when the id is blank or missing. searchParams is separate. It holds optional filters such as q, and the first value is the one you trim. The server page can read both and pass a string id into a client button. This file is a concept-model of that read. When you speak, keep params separate from searchParams.
+One case you can retell is enough to show that you understand params. params is the object of dynamic path segments for this page, such as id from the folder [id]. Since Next.js 15, params and searchParams arrive as Promises in a page, so you await them first and only then read params.id; the model below shows the object after that await. An IRCTC page prints train:12001 for a real id, and not-found when the id is blank or missing. searchParams is separate. It holds optional filters such as q, and the first value is the one you trim. The server page can read both and pass a string id into a client button. The js fences are a concept model of that read; the tsx fences below are real Next code, but CI does not execute them. When you speak, keep params separate from searchParams.
 
 Write the wrong move down, then replace it. The train number is read from a query only, so a shared link without the query opens the wrong page. Identity belongs in the path. A query is easy to drop. Keep 12001 in params.id and keep the station text in searchParams. IRCTC can share /train/12001?q=delhi as the train plus an optional station filter. The path id is the train. The query is an optional filter.
 
@@ -54,6 +54,40 @@ Give the picture a name before you touch the tools. The name is Pass the id. The
 
 Say the trap out loud so you can hear it. The client component imports params itself and the build complains. The server owns the request params. The client receives what you pass. Read on the server, pass a string prop. An IRCTC client button should not re-parse /train/12001. The server reads params.id and passes a string to the client.
 
+The tsx fence below is a real Next page — it is not executed in CI, while the js fence above is the runnable model. `params` is a Promise (Next 15), so `await` first, then `id`; in a real route the id is always a string segment, and a missing train gets the not-found screen from `notFound()`. `generateStaticParams` prebuilds only `12001`; other ids render on request.
+
+```tsx app/train/[id]/page.tsx
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+const TRAINS: Record<string, string> = {
+  "12001": "Shatabdi Express",
+};
+
+type Props = { params: Promise<{ id: string }> };
+
+export function generateStaticParams() {
+  return [{ id: "12001" }];
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  return { title: `Train ${id}` };
+}
+
+export default async function TrainPage({ params }: Props) {
+  const { id } = await params;
+  const name = TRAINS[id.trim()];
+  if (!name) notFound();
+  return (
+    <main>
+      <h1>Train {id}</h1>
+      <p>{name}</p>
+    </main>
+  );
+}
+```
+
 ## 2. The query
 
 ### 2.1 The first value
@@ -86,6 +120,49 @@ q:delhi
 q:delhi
 ```
 
+For the query, a real page also `await`s `searchParams` as a Promise, then runs the same first-value-and-trim logic as the model. This page is `/trains?q=delhi` — a filter, not the train's identity.
+
+```tsx app/trains/page.tsx
+const TRAINS = [
+  { id: "12001", name: "Shatabdi Express", to: "Delhi" },
+  { id: "12951", name: "Mumbai Rajdhani", to: "Mumbai" },
+];
+
+type Props = {
+  searchParams: Promise<{ q?: string | string[] }>;
+};
+
+export default async function TrainsPage({ searchParams }: Props) {
+  const { q } = await searchParams;
+  const query = (Array.isArray(q) ? q[0] ?? "" : q ?? "").trim().toLowerCase();
+  const results = TRAINS.filter(
+    (train) => !query || train.to.toLowerCase().includes(query),
+  );
+  return (
+    <main>
+      <h1>Trains</h1>
+      <form action="/trains" method="get">
+        <label>
+          Destination <input name="q" defaultValue={query} />
+        </label>
+        <button type="submit">Search</button>
+      </form>
+      {results.length === 0 ? (
+        <p>No trains match.</p>
+      ) : (
+        <ul>
+          {results.map((train) => (
+            <li key={train.id}>
+              {train.id} {train.name} to {train.to}
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
+}
+```
+
 ### 2.2 Filter versus train
 
 Start with the definition, then place it on a real screen. This definition is Two objects. params names the train. searchParams names optional filters. Removing the filter must not remove the train. IRCTC can show train 12001 with or without q=delhi. If clearing the search box changes the train id, the id was stored in the query by mistake. A date filter can sit beside q. It is still not the train id. When you speak, keep the train separate from the filter.
@@ -116,7 +193,7 @@ Write the wrong move down, then replace it. The answer says both objects are jus
 
 ### 4.2 The model
 
-Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in reads plain objects. Next fills params and searchParams from the request. CI does not run Next. TrainParams.js and TrainSearch.js print the IRCTC cases. 12001 is a lesson id, not a live train status. In the app, the same checks run on the real params object. When you speak, keep the model separate from the request.
+Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in reads plain objects. Next fills params and searchParams from the request. CI does not run Next, so the tsx fences are not executed and the js models give the verified output. TrainParams.js and TrainSearch.js print the IRCTC cases. 12001 is a lesson id, not a live train status. In the app, the same checks run on the real params object. When you speak, keep the model separate from the request.
 
 In review, hunt for this pattern first. The sample id is described as IRCTC's private train feed. It is a short lesson string. Say a booking page could read an id this way. IRCTC is the picture of a train number in the URL. The prints show a string id, a blank id, and a query. They are lesson labels.
 

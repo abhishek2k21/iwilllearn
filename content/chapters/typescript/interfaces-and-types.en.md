@@ -31,15 +31,23 @@ Give the picture a name before you touch the tools. The name is A type alias. A 
 
 Say the trap out loud so you can hear it. A ride and a reserve are forced into one interface that requires both km and slot. That is an and, not an or, so every trip looks like it must carry both facts. Make two shapes and a type alias for the union, then narrow on kind. A live ride prints kilometres, and a reservation prints a slot, which is what TripKind shows. If the value is one shape or another, I name a union with a type alias and narrow on a tag.
 
-This file is plain Node. A type alias can name a union, and the kind branch is what gets printed. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. Ride and Reserve are interfaces, the Trip type alias names their union, and the kind branch is what gets printed. Annotations erase at runtime, so the print is the runtime result.
 
-```js TripKind.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function trip(value) {
+```ts TripKind.ts run
+// Interfaces name each shape; a type alias names the union, and kind narrows it.
+interface Ride {
+  kind: "ride";
+  km: number;
+}
+interface Reserve {
+  kind: "reserve";
+  slot: string;
+}
+type Trip = Ride | Reserve;
+
+function trip(value: Trip): string {
   if (value.kind === "ride") return "narrowed:ride:" + value.km;
-  if (value.kind === "reserve") return "narrowed:reserve:" + value.slot;
-  return "rejected";
+  return "narrowed:reserve:" + value.slot;
 }
 console.log(trip({ kind: "ride", km: 4 }));
 console.log(trip({ kind: "reserve", slot: "18:00" }));
@@ -60,13 +68,18 @@ One case you can retell is enough to show that you understand An optional field.
 
 Write the wrong move down, then replace it. An empty string is shown as a phone number because it passed a loose truthy feeling. Empty text is still a string, so a test that only checks the type will accept a blank. Require a string and a length above zero before you treat the field as a dialable phone. The sample's condition rejects a blank phone the same way it rejects a missing one, by printing missing. Optional means it may be absent. A present string can still be empty, so I check the length.
 
-This file is plain Node. An optional phone prints only when it is a non-empty string. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. In the Rider interface, name is readonly and phone is optional, and a phone prints only when it is a non-empty string. Annotations erase at runtime, so the print is the runtime result.
 
-```js RiderCard.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function card(rider) {
-  const phone = typeof rider.phone === "string" && rider.phone.length > 0 ? rider.phone : "missing";
+```ts RiderCard.ts run
+// The question mark makes phone optional; typeof plus length narrows it before printing.
+interface Rider {
+  readonly name: string;
+  phone?: string;
+}
+
+function card(rider: Rider): string {
+  const phone: string =
+    typeof rider.phone === "string" && rider.phone.length > 0 ? rider.phone : "missing";
   return "narrowed:" + rider.name + ":" + phone;
 }
 console.log(card({ name: "Asha", phone: "90000" }));
@@ -214,7 +227,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Write one small file yourself today and run it. Build one rider object with a phone and one without, and print both. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Uber. It is your practice, so do not invent a private number.
+Write one small TypeScript file yourself today and run it. Build one rider object with a phone and one without, and print both. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Uber. It is your practice, so do not invent a private number.
 
 ## Q&A
 

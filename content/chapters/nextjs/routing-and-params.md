@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki params kya hai. params is page ke dynamic path segments ka object hai, jaise folder [id] se id. Next.js 15 se params aur searchParams page mein Promise bankar aate hain, isliye pehle unhe await karo aur tab params.id padho; neeche ka model us await ke baad ka object dikhata hai. IRCTC page asli id ke liye train:12001 print karti hai, aur not-found jab id khaali ya missing ho. searchParams alag hai. Woh optional filters rakhta hai jaise q, aur pehli value wahi hai jise aap trim karte ho. Server page dono padh sakti hai aur client button ko string id de sakti hai. Yeh file us read ka concept-model hai. Bolte waqt params ko searchParams se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki params kya hai. params is page ke dynamic path segments ka object hai, jaise folder [id] se id. Next.js 15 se params aur searchParams page mein Promise bankar aate hain, isliye pehle unhe await karo aur tab params.id padho; neeche ka model us await ke baad ka object dikhata hai. IRCTC page asli id ke liye train:12001 print karti hai, aur not-found jab id khaali ya missing ho. searchParams alag hai. Woh optional filters rakhta hai jaise q, aur pehli value wahi hai jise aap trim karte ho. Server page dono padh sakti hai aur client button ko string id de sakti hai. js fences us read ka concept-model hain; neeche ke tsx fences asli Next code hain, par CI unhe execute nahi karta. Bolte waqt params ko searchParams se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Train number sirf query se pada jaata hai, isliye bina query ka shared link galat page kholta hai. Identity path mein hoti hai. Query girna aasan hai. 12001 ko params.id mein rakho aur station text ko searchParams mein. IRCTC /train/12001?q=delhi share kar sakta hai, train plus optional station filter. Path id train hai. Query optional filter hai.
 
@@ -54,6 +54,40 @@ Tools se pehle picture ka naam lo. Naam Pass the id hai. Server page params padh
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Client component khud params import karta hai aur build shikayat karti hai. Server request params ka maalik hai. Client wahi leta hai jo aap pass karo. Server pe padho, string prop pass karo. IRCTC client button ko /train/12001 dobara parse nahi karna chahiye. Server params.id padhta hai aur client ko string deta hai.
 
+Neeche wala tsx fence asli Next page hai — CI mein execute nahi hota, jabki upar wala js fence runnable model hai. `params` Promise hai (Next 15), isliye pehle `await`, phir `id`; asli route mein id hamesha string segment hoti hai, aur train na mile to `notFound()` not-found screen deta hai. `generateStaticParams` sirf `12001` pehle se banata hai, baaki ids request pe render hoti hain.
+
+```tsx app/train/[id]/page.tsx
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+const TRAINS: Record<string, string> = {
+  "12001": "Shatabdi Express",
+};
+
+type Props = { params: Promise<{ id: string }> };
+
+export function generateStaticParams() {
+  return [{ id: "12001" }];
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  return { title: `Train ${id}` };
+}
+
+export default async function TrainPage({ params }: Props) {
+  const { id } = await params;
+  const name = TRAINS[id.trim()];
+  if (!name) notFound();
+  return (
+    <main>
+      <h1>Train {id}</h1>
+      <p>{name}</p>
+    </main>
+  );
+}
+```
+
 ## 2. Query
 
 ### 2.1 Pehli value
@@ -86,6 +120,49 @@ q:delhi
 q:delhi
 ```
 
+Query ke liye asli page `searchParams` ko bhi Promise ki tarah `await` karta hai, phir model wali hi pehli-value-trim logic chalata hai. Yeh page `/trains?q=delhi` hai — filter hai, train ki identity nahi.
+
+```tsx app/trains/page.tsx
+const TRAINS = [
+  { id: "12001", name: "Shatabdi Express", to: "Delhi" },
+  { id: "12951", name: "Mumbai Rajdhani", to: "Mumbai" },
+];
+
+type Props = {
+  searchParams: Promise<{ q?: string | string[] }>;
+};
+
+export default async function TrainsPage({ searchParams }: Props) {
+  const { q } = await searchParams;
+  const query = (Array.isArray(q) ? q[0] ?? "" : q ?? "").trim().toLowerCase();
+  const results = TRAINS.filter(
+    (train) => !query || train.to.toLowerCase().includes(query),
+  );
+  return (
+    <main>
+      <h1>Trains</h1>
+      <form action="/trains" method="get">
+        <label>
+          Destination <input name="q" defaultValue={query} />
+        </label>
+        <button type="submit">Search</button>
+      </form>
+      {results.length === 0 ? (
+        <p>No trains match.</p>
+      ) : (
+        <ul>
+          {results.map((train) => (
+            <li key={train.id}>
+              {train.id} {train.name} to {train.to}
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
+}
+```
+
 ### 2.2 Filter vs train
 
 Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Two objects hai. params train ka naam leta hai. searchParams optional filters ka naam leta hai. Filter hatane se train nahi hatni chahiye. IRCTC train 12001 q=delhi ke saath ya bina uske dikha sakta hai. Agar search box clear karne se train id badle, to id galti se query mein thi. Date filter q ke bagal mein baith sakta hai. Woh phir bhi train id nahi hai. Bolte waqt train ko filter se alag rakho, kyunki yeh dono ek cheez nahi hote.
@@ -116,7 +193,7 @@ Galat move likh lo, phir use badal do. Yeh isliye karo. Jawab kehta hai dono obj
 
 ### 4.2 Model
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in plain objects padhta hai. Next request se params aur searchParams bharta hai. CI Next nahi chalati. TrainParams.js aur TrainSearch.js IRCTC cases print karte hain. 12001 lesson id hai, live train status nahi. App mein wahi checks asli params object pe chalte hain. Bolte waqt model ko request se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in plain objects padhta hai. Next request se params aur searchParams bharta hai. CI Next nahi chalati, isliye tsx fences execute nahi hote aur js models hi verified output dete hain. TrainParams.js aur TrainSearch.js IRCTC cases print karte hain. 12001 lesson id hai, live train status nahi. App mein wahi checks asli params object pe chalte hain. Bolte waqt model ko request se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Sample id ko IRCTC ka private train feed bata diya jaata hai. Yeh chhoti lesson string hai. Kaho booking page id aise padh sakti hai. IRCTC URL mein train number ki picture hai. Prints string id, blank id, aur query dikhate hain. Woh lesson labels hain.
 

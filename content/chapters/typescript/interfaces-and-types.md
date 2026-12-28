@@ -31,15 +31,23 @@ Tools se pehle picture ka naam lo. Naam A type alias hai. Type alias ek aisa naa
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Ride aur reserve ko ek interface mein thoonss diya jaata hai jo km aur slot dono maange. Yeh and hai, or nahi, isliye har trip pe dono facts honi chahiye aisa lagta hai. Do shapes banao aur union ke liye type alias, phir kind pe narrow karo. Live ride kilometres print karti hai, aur reservation slot print karti hai, jo TripKind dikhata hai. Agar value ek shape ya doosri ho, to main type alias se union ka naam deta hoon aur tag pe narrow karta hoon.
 
-Yeh file plain Node hai. Type alias union ko naam de sakta hai, aur kind branch print hoti hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asal TypeScript hai. Ride aur Reserve interfaces hain, Trip type alias unki union ka naam hai, aur kind branch print hoti hai. Annotations run pe erase ho jaati hain, isliye print runtime result hai.
 
-```js TripKind.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function trip(value) {
+```ts TripKind.ts run
+// Interfaces name each shape; a type alias names the union, and kind narrows it.
+interface Ride {
+  kind: "ride";
+  km: number;
+}
+interface Reserve {
+  kind: "reserve";
+  slot: string;
+}
+type Trip = Ride | Reserve;
+
+function trip(value: Trip): string {
   if (value.kind === "ride") return "narrowed:ride:" + value.km;
-  if (value.kind === "reserve") return "narrowed:reserve:" + value.slot;
-  return "rejected";
+  return "narrowed:reserve:" + value.slot;
 }
 console.log(trip({ kind: "ride", km: 4 }));
 console.log(trip({ kind: "reserve", slot: "18:00" }));
@@ -60,13 +68,18 @@ Agar aap ek case dobara suna sako to samajh aa gaya hai ki An optional field kya
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Khaali string ko phone number dikha diya jaata hai kyunki woh loose tareeke se maujood lagi. Khaali text phir bhi string hai, isliye jo test sirf type dekhe woh blank ko accept kar lega. Field ko dialable phone maanne se pehle string aur zero se badi length dono maango. Sample ki condition blank phone ko bhi missing print karke reject karti hai, jaise missing phone ko. Optional ka matlab hai yeh gayab ho sakti hai. Jo string present ho woh khaali bhi ho sakti hai, isliye main length check karta hoon.
 
-Yeh file plain Node hai. Optional phone tabhi print hoti hai jab woh khaali string na ho. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asal TypeScript hai. Rider interface mein name readonly hai aur phone optional hai, aur phone tabhi print hoti hai jab woh khaali string na ho. Annotations run pe erase ho jaati hain, isliye print runtime result hai.
 
-```js RiderCard.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function card(rider) {
-  const phone = typeof rider.phone === "string" && rider.phone.length > 0 ? rider.phone : "missing";
+```ts RiderCard.ts run
+// The question mark makes phone optional; typeof plus length narrows it before printing.
+interface Rider {
+  readonly name: string;
+  phone?: string;
+}
+
+function card(rider: Rider): string {
+  const phone: string =
+    typeof rider.phone === "string" && rider.phone.length > 0 ? rider.phone : "missing";
   return "narrowed:" + rider.name + ":" + phone;
 }
 console.log(card({ name: "Asha", phone: "90000" }));
@@ -214,7 +227,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Assignment
 
-Aaj ek chhoti file khud likho aur chalao. Ek rider object banao jisme phone ho aur ek jisme na ho, aur dono ko print karo. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Uber ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
+Aaj ek chhoti TypeScript file khud likho aur chalao. Ek rider object banao jisme phone ho aur ek jisme na ho, aur dono ko print karo. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Uber ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
 
 ## Q&A
 

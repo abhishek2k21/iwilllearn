@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A deploy woh idea hai jiska naam pehle lena chahiye. Deploy built app ko host pe le jaana hai taaki log use khol sakein. Preview check host hai. Production woh host hai jo log use karte hain. Amazon shop build host:preview, host:production, aur khaali env ke liye rejected print karta hai. PAY_KEY jaisa secret server pe rehta hai. NEXT_PUBLIC_SITE browser mein padha ja sakta hai. Yeh file hosts aur names ka concept-model hai. Yeh asli site deploy nahi karti aur company ke traffic numbers invent nahi karti. Bolte waqt preview ko production se alag rakho, kyunki yeh dono ek cheez nahi hote.
+A deploy woh idea hai jiska naam pehle lena chahiye. Deploy built app ko host pe le jaana hai taaki log use khol sakein. Preview check host hai. Production woh host hai jo log use karte hain. Amazon shop build host:preview, host:production, aur khaali env ke liye rejected print karta hai. PAY_KEY jaisa secret server pe rehta hai. NEXT_PUBLIC_SITE browser mein padha ja sakta hai. Neeche js files hosts aur names ke concept models hain, aur tsx files asli Next.js code hain. Yeh chapter asli site deploy nahi karta aur company ke traffic numbers invent nahi karta. Bolte waqt preview ko production se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. PAY_KEY ka naam NEXT_PUBLIC_PAY_KEY rakh diya jaata hai taaki browser cards charge kar sake. Jo bhi public prefix ke saath hai woh client bundle mein jaata hai aur padha ja sakta hai. Key ko PAY_KEY bankar server pe rakho. Browser ko sirf public site name milta hai. Amazon ka sample client:NEXT_PUBLIC_SITE aur server:PAY_KEY print karta hai. Main secrets server pe rakhta hoon. Client bundle mein sirf public names rakhta hoon.
 
@@ -54,6 +54,20 @@ Tools se pehle picture ka naam lo. Naam Build and start hai. Build app ko output
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Team host ko uncommitted files se start karti hai kyunki branch build red thi. Baad mein koi us host ko dubara build nahi kar sakta. Red errors skip ho gaye. Build theek karo, phir woh output start karo jo build ne banaya. Amazon host ko built artifact serve karna chahiye, laptop folder nahi. Main green build ka output start karta hoon. Red ko start nahi karta.
 
+Is chapter ke tsx fences asli Next.js App Router code hain jo aap apne project mein rakh sakte ho, lekin yahan CI Next nahi chalati, isliye build inhe execute ya verify nahi karta. js fences runnable concept models hain, aur unka printed output check hota hai. Self-hosting ya Docker ke liye output: "standalone" build se chhota self-contained server banata hai; Vercel jaise managed platform ko iski zaroorat nahi hoti.
+
+```tsx next.config.ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  // Standalone output: a small self-contained server for
+  // self-hosting or Docker. Managed platforms do not need it.
+  output: "standalone",
+};
+
+export default nextConfig;
+```
+
 ## 2. Env
 
 ### 2.1 Public prefix
@@ -82,6 +96,48 @@ client:NEXT_PUBLIC_SITE
 server:PAY_KEY
 ```
 
+App mein metadata public env naam padhta hai, generateStaticParams build time pe jaane hue product slugs pre-render karta hai, aur params ko await karte hain kyunki Next.js 15 mein woh Promise hai.
+
+```tsx app/products/[slug]/page.tsx
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+// NEXT_PUBLIC_ names may reach the browser; secrets must not use it.
+export const metadata: Metadata = {
+  title: process.env.NEXT_PUBLIC_SITE ?? "Shop",
+  description: "Product page",
+};
+
+type Product = { slug: string; name: string; price: number };
+
+// Known slugs are pre-rendered at build time.
+export async function generateStaticParams() {
+  const res = await fetch("https://api.example.com/products");
+  if (!res.ok) throw new Error(`Products failed: ${res.status}`);
+  const products = (await res.json()) as Product[];
+  return products.map((product) => ({ slug: product.slug }));
+}
+
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const res = await fetch(`https://api.example.com/products/${slug}`);
+  if (res.status === 404) notFound();
+  if (!res.ok) throw new Error(`Product failed: ${res.status}`);
+  const product = (await res.json()) as Product;
+
+  return (
+    <main>
+      <h1>{product.name}</h1>
+      <p>Rs. {product.price}</p>
+    </main>
+  );
+}
+```
+
 ### 2.2 Git mein nahi
 
 Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Where values live hai. Names ki example commit karo. Asli values host pe set karo. Preview aur production alag ho sakte hain. Amazon ki PAY_KEY host setting hai, repo ki line nahi. Agar secret commit ho gaya, use rotate karo. Baad mein file delete karna history nahi mitata. Key ko chat, ticket, ya screenshot mein paste mat karo. Bolte waqt example file ko host env se alag rakho, kyunki yeh dono ek cheez nahi hote.
@@ -106,7 +162,7 @@ Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Team column delete karti h
 
 ### 4.1 Teen points
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Do hosts ka naam lo, kaho secret kahan rehta hai, aur kaho traffic health ka intezar karta hai. Amazon ki do files hosts aur env prefix dikhati hain. Company ka deploy count ya uptime quote mat karo. Yeh kaho ki rollback migration undo nahi karta. Bolte waqt health ko traffic se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Do hosts ka naam lo, kaho secret kahan rehta hai, aur kaho traffic health ka intezar karta hai. Amazon ki do js model files hosts aur env prefix dikhati hain. Company ka deploy count ya uptime quote mat karo. Yeh kaho ki rollback migration undo nahi karta. Bolte waqt health ko traffic se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Jawab kehta hai site live hai kyunki woh laptop pe chali. Laptop production host nahi hai aur uske paas host env nahi ho sakta. Kaho host pe build green hai, health ok hai, phir traffic move hota hai. Laptop pe Amazon page woh shop nahi hai jo customers kholte hain. Main green build sahi host pe bhejta hoon, secrets server pe, health ok hone ke baad.
 
@@ -137,7 +193,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **1. Do hosts.** Two hosts woh idea hai jiska naam pehle lena chahiye. Preview woh jagah hai jahan aap branch dekhte ho. Production woh jagah hai jahan customers hain. Khaali env host nahi hai. Amazon host:preview, host:production, aur rejected print karta hai. Preview URL ko asli shop link ki tarah share mat karo. Preview test keys use kar sakta hai. Production asli server key use karti hai, phir bhi browser mein nahi. Bolte waqt preview ko production se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **2. Env.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki NEXT_PUBLIC kya hai. Jo naam NEXT_PUBLIC se shuru hota hai woh browser bundle mein available hota hai. Baaki har env naam server pe rehta hai. Amazon client:NEXT_PUBLIC_SITE aur server:PAY_KEY print karta hai. Maan lo client bundle public hai. Yeh ummeed rakh kar key mat chhupao ki koi dekhega nahi. Server code PAY_KEY padh sakta hai. Client component nahi, jab tak aap galat prefix na laga do. Bolte waqt public naam ko server naam se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Health aur rollback.** A health route woh idea hai jiska naam pehle lena chahiye. Health route chhota ok tab return karti hai jab process ready ho. Traffic naya host tabhi leta hai. Amazon deploy purana host tab tak rakh sakta hai jab tak nayi health route ok na kahe. Body ok hai, orders ki list ya password nahi. Fail health check purana build rakhne ki wajah hai, use ignore karne ki nahi. Bolte waqt health ko shop page se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Do hosts ka naam lo, kaho secret kahan rehta hai, aur kaho traffic health ka intezar karta hai. Amazon ki do files hosts aur env prefix dikhati hain. Company ka deploy count ya uptime quote mat karo. Yeh kaho ki rollback migration undo nahi karta. Bolte waqt health ko traffic se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Do hosts ka naam lo, kaho secret kahan rehta hai, aur kaho traffic health ka intezar karta hai. Amazon ki do js model files hosts aur env prefix dikhati hain. Company ka deploy count ya uptime quote mat karo. Yeh kaho ki rollback migration undo nahi karta. Bolte waqt health ko traffic se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Preview URL ko public marketing link mat banao.
 
 ## Practice Questions

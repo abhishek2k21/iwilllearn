@@ -31,16 +31,21 @@ Tools se pehle picture ka naam lo. Naam A literal union hai. Literal union exact
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. pending branch woh reason field padh leti hai jo sirf failed shape ke paas hai. Teeno objects ek hi dimaghi bag mein the, isliye har field available lagi. id sirf tab padho jab kind paid ho, aur reason sirf tab jab kind failed ho. Sample ki pending line narrowed:pending print karti hai aur id ya reason ko chhuti nahi. Literal kind object ko narrow karti hai. Main sirf woh fields padhta hoon jo us kind ki hon.
 
-Yeh file plain Node hai. kind field branch chunti hai, aur print usi branch ka result hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asal TypeScript hai. PaymentResult ek discriminated union hai, kind field branch chunti hai, aur bachi hui value never pe jaati hai. Annotations run pe erase ho jaati hain, isliye print runtime result hai.
 
-```js StatusLabel.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function read(result) {
+```ts StatusLabel.ts run
+// A discriminated union: the kind literal selects the shape, and never proves exhaustiveness.
+type PaymentResult =
+  | { kind: "paid"; id: string }
+  | { kind: "failed"; reason: string }
+  | { kind: "pending" };
+
+function read(result: PaymentResult): string {
   if (result.kind === "paid") return "narrowed:paid:" + result.id;
   if (result.kind === "failed") return "narrowed:failed:" + result.reason;
   if (result.kind === "pending") return "narrowed:pending";
-  return "rejected";
+  const leftover: never = result;
+  return leftover;
 }
 console.log(read({ kind: "paid", id: "p9" }));
 console.log(read({ kind: "failed", reason: "bank" }));
@@ -69,15 +74,16 @@ Pehle definition rakho, phir use asli screen pe baithao. Yeh definition in narro
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. in ko number pe use kar diya jaata hai, ya result ignore karke field phir bhi padh li jaati hai. Test aur read alag ho gaye, isliye narrow us line ko cover nahi karta jise uski zaroorat hai. Confirm karo ki value object hai, in use karo, aur property read ko usi block mein rakho. Sample mein string cash reject hoti hai kyunki field padhne se pehle woh object tests pe fail hoti hai. Main in sirf objects pe use karta hoon, aur field true branch ke andar padhta hoon.
 
-Yeh file plain Node hai. typeof aur in operator alag shapes ko alag print dete hain. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asal TypeScript hai. PaymentInput union mein number, do object shapes, aur text hai, aur typeof aur in operator alag shapes ko alag print dete hain. Annotations run pe erase ho jaati hain, isliye print runtime result hai.
 
-```js PayShape.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function route(value) {
+```ts PayShape.ts run
+// typeof removes the number and the text; in then selects the object shape that has the field.
+type PaymentInput = number | { upi: string } | { last4: string } | string;
+
+function route(value: PaymentInput): string {
   if (typeof value === "number") return "narrowed:number:" + value;
-  if (value && typeof value === "object" && "upi" in value) return "narrowed:upi:" + value.upi;
-  if (value && typeof value === "object" && "last4" in value) return "narrowed:card:" + value.last4;
+  if (typeof value === "object" && "upi" in value) return "narrowed:upi:" + value.upi;
+  if (typeof value === "object" && "last4" in value) return "narrowed:card:" + value.last4;
   return "rejected";
 }
 console.log(route(80));
@@ -105,7 +111,7 @@ Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Do shapes status field
 
 ### 3.2 Bachi hui case
 
-Tools se pehle picture ka naam lo. Naam Exhaustiveness hai. Exhaustiveness ka matlab hai union ke har member ki branch ho, taaki bhooli hui status chupchap paar na ho. Jo PhonePe handler paid, failed, aur pending ka naam le, uske paas in teen literals ke liye koi quiet path nahi rehta. Dimagh mein chauthi status jodo, jaise refunded. Careful checker missing branch ko compile time pe mark karta hai. Runtime pe default branch unexpected value ko log kar sakti hai, kyunki network aisi literal bhej sakta hai jo aapne list hi nahi ki. Bolte waqt listed members ko bahar se surprise se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam Exhaustiveness hai. Exhaustiveness ka matlab hai union ke har member ki branch ho, taaki bhooli hui status chupchap paar na ho. Jo PhonePe handler paid, failed, aur pending ka naam le, uske paas in teen literals ke liye koi quiet path nahi rehta. Dimagh mein chauthi status jodo, jaise refunded. Careful checker missing branch ko compile time pe mark karta hai. Sample mein bachi hui value never pe assign hoti hai, isliye chauthi literal wahiin mark ho jayegi. Runtime pe default branch unexpected value ko log kar sakti hai, kyunki network aisi literal bhej sakta hai jo aapne list hi nahi ki. Bolte waqt listed members ko bahar se surprise se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Default branch success return kar deti hai taaki UI kabhi atki na dikhe. Quiet success nayi status ko chhupa deti hai, aur user paid dekhta hai jab payment kuch aur ho. Default ko dikhao. Use log karo, pending state dikhao, ya aisi error do jo UI samjha sake. Refunded payment agar nakli paid branch mein gire to user ko bolegi ki paisa settle ho gaya. Har known literal ko handle karo, aur unknown leftover ko success kehne ki jagah visible rakho.
 
@@ -223,7 +229,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Assignment
 
-Aaj ek chhoti file khud likho aur chalao. Ek function likho jo kind paid, failed, aur pending pe alag line print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh PhonePe ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
+Aaj ek chhoti TypeScript file khud likho aur chalao. Ek function likho jo kind paid, failed, aur pending pe alag line print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh PhonePe ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
 
 ## Q&A
 

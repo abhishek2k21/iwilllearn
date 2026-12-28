@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A cache woh idea hai jiska naam pehle lena chahiye. Cache result ko thodi der rakhta hai taaki agla request source ko dubara padhne ki jagah use reuse kar sake. Flipkart catalogue miss:menu-v1 print karta hai, phir ttl ke andar hit:menu-v1, aur expire ke baad miss:menu-v2. Hit thoda purana ho sakta hai. Yahi speed ka sauda hai. Cart ya token cache mat karo. revalidate yeh hai ki purani copy kitni der theek hai. Yeh file clock ka concept-model hai, Next ka poora cache nahi. Bolte waqt hit ko miss se alag rakho, kyunki yeh dono ek cheez nahi hote.
+A cache woh idea hai jiska naam pehle lena chahiye. Cache result ko thodi der rakhta hai taaki agla request source ko dubara padhne ki jagah use reuse kar sake. Flipkart catalogue miss:menu-v1 print karta hai, phir ttl ke andar hit:menu-v1, aur expire ke baad miss:menu-v2. Hit thoda purana ho sakta hai. Yahi speed ka sauda hai. Cart ya token cache mat karo. revalidate yeh hai ki purani copy kitni der theek hai. Neeche js files clock ke concept models hain, Next ka poora cache nahi; tsx files asli Next.js code hain. Bolte waqt hit ko miss se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Cart ka HTML catalogue ki tarah cache ho kar agle shopper ko dikh jaata hai. Shared cache nahi jaanta ki cart ek insaan ki hai jab tak aap use store karne se mana na karo. Public catalogue cache karo. Cart ko cache:no mark karo. Flipkart catalogue ke liye cache:yes aur cart ke liye cache:no print karta hai. Main public pages cache karta hoon. Cart, balance, ya token cache nahi karta.
 
@@ -58,6 +58,55 @@ Tools se pehle picture ka naam lo. Naam revalidate hai. revalidate woh seconds h
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Har page revalidate ko bahut bada number isliye set karti hai kyunki demo tez ho gaya. Demo ne cost chhupa di: purani prices aur purana stock. revalidate har page pe us hisaab se rakho jitni jaldi woh data badle. Flipkart stock count help article se jaldi refresh hona chahiye. revalidate us speed se milta hai jitni jaldi data badle. Ek bahut bada number default nahi hai.
 
+Is chapter ke tsx fences asli Next.js App Router code hain jo aap apne project mein rakh sakte ho, lekin yahan CI Next nahi chalati, isliye build inhe execute ya verify nahi karta. js fences runnable concept models hain, aur unka printed output check hota hai. Version note: Next.js 15 se pehle fetch aur static GET route handlers default mein cached hote the; Next.js 15 se dono default mein cached nahi hote, isliye caching opt-in hai — yahan catalogue fetch pe next.revalidate aur next.tags ke saath, jabki per-user cart cache: "no-store" use karta hai.
+
+```tsx app/catalogue/page.tsx
+import { cookies } from "next/headers";
+
+type Product = { id: string; name: string; price: number };
+
+async function getCatalogue(): Promise<Product[]> {
+  // Public data: cache it for 60 seconds, tagged for early refresh.
+  const res = await fetch("https://api.example.com/products", {
+    next: { revalidate: 60, tags: ["catalogue"] },
+  });
+  if (!res.ok) throw new Error(`Catalogue failed: ${res.status}`);
+  return (await res.json()) as Product[];
+}
+
+async function getCartCount(): Promise<number> {
+  // Private per-user data: forward the cookie, never shared-cache it.
+  const cookieStore = await cookies();
+  const res = await fetch("https://api.example.com/cart/count", {
+    cache: "no-store",
+    headers: { Cookie: cookieStore.toString() },
+  });
+  if (!res.ok) return 0;
+  const data = (await res.json()) as { count: number };
+  return data.count;
+}
+
+export default async function CataloguePage() {
+  const [products, cartCount] = await Promise.all([
+    getCatalogue(),
+    getCartCount(),
+  ]);
+  return (
+    <main>
+      <h1>Catalogue</h1>
+      <p>Cart items: {cartCount}</p>
+      <ul>
+        {products.map((product) => (
+          <li key={product.id}>
+            {product.name} - Rs. {product.price}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
 ## 2. Kya cache na karein
 
 ### 2.1 Private data
@@ -95,6 +144,33 @@ Pehle definition rakho, phir use asli screen pe baithao. Yeh definition A cache 
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Har product ek tag share karta hai, isliye ek price edit poora catalogue ek saath dubara banati hai. Group bahut chauda tha. Ek section ko tag karo, jaise shoes, ya ek product id. Flipkart shoe price ko har book page ko miss nahi karana chahiye. Jab woh data badle main narrow tag revalidate karta hoon.
 
+Jab price save ho, server action woh tag aur path gira deti hai taaki agla catalogue read 60 seconds khatam hone ka wait kiye bina fresh ho.
+
+```tsx app/catalogue/actions.ts
+"use server";
+
+import { revalidatePath, revalidateTag } from "next/cache";
+
+export async function updatePrice(formData: FormData) {
+  // Check the session and permission here before changing anything.
+  const id = String(formData.get("id") ?? "");
+  const price = Number(formData.get("price"));
+  if (!id || !Number.isFinite(price) || price <= 0) return;
+
+  const res = await fetch(`https://api.example.com/products/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ price }),
+  });
+  if (!res.ok) throw new Error(`Price update failed: ${res.status}`);
+
+  // Drop the tagged fetch entries and the page, so the next read
+  // is fresh instead of waiting for the 60 seconds to end.
+  revalidateTag("catalogue");
+  revalidatePath("/catalogue");
+}
+```
+
 ## 3. Router cache
 
 ### 3.1 Browser mein
@@ -113,7 +189,7 @@ Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Root layout session cookie
 
 ### 4.1 Teen points
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Hit versus miss kaho, kya cache nahi karoge woh kaho, aur revalidate kaise karoge woh kaho. Flipkart ki do files clock aur yes ya no cover karti hain. Company hit rate quote mat karo. Aapke paas nahi hai. Router cache ka zikr sirf browser back button ki tarah karo, server se alag. Bolte waqt server cache ko router cache se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Hit versus miss kaho, kya cache nahi karoge woh kaho, aur revalidate kaise karoge woh kaho. Flipkart ki do js model files clock aur yes ya no cover karti hain. Company hit rate quote mat karo. Aapke paas nahi hai. Router cache ka zikr sirf browser back button ki tarah karo, server se alag. Bolte waqt server cache ko router cache se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Jawab kehta hai hum speed ke liye sab cache karte hain. Sab mein cart aur token bhi aate hain. Public catalogue aur private cart ka naam lo. Flipkart interview fail ho jaati hai agar cart tez dikhne ke liye cache ho. Main public data ko chuni hui der ke liye cache karta hoon. Private data cache nahi karta.
 
@@ -144,7 +220,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **1. Hit aur miss.** Time to live woh idea hai jiska naam pehle lena chahiye. TTL yeh hai ki stored body kitni der valid rahe. Us window ke andar call hit hai. Uske baad call miss hai aur loader chalti hai. Flipkart ka menu time 0 aur 5 pe menu-v1 hai, aur time 11 pe menu-v2. expires now plus ttl hai. Jo baad ka now barabar ya bada ho use miss hona chahiye. Sample Map use karta hai. Asli host CDN ya framework cache use kar sakta hai. Clock ka idea wahi hai. Bolte waqt hit ko miss se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **2. Kya cache na karein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Public only kya hai. Woh response cache karo jo kai logon ke liye same ho. Cart, balance, ya token cache mat karo. Flipkart cache:yes, cache:no, aur rejected print karta hai. Agar HTML mein kisi ka naam ho, to woh shared cache entry nahi honi chahiye. Cookies aur authorisation headers page ko aksar dynamic bana dete hain. Bolte waqt public ko private se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Router cache.** Router cache woh idea hai jiska naam pehle lena chahiye. Router cache recent page ko browser mein rakhta hai taaki back aur forward instant lagen. Yeh server CDN cache nahi hai. Jo Flipkart shopper product khol kar back dabaye woh list router cache se dekh sakta hai. Poora refresh server ko hit karne de. Cart total ke liye router cache pe bharosa mat karo. Woh tab mein stale ho sakta hai. Bolte waqt router cache ko server cache se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Hit versus miss kaho, kya cache nahi karoge woh kaho, aur revalidate kaise karoge woh kaho. Flipkart ki do files clock aur yes ya no cover karti hain. Company hit rate quote mat karo. Aapke paas nahi hai. Router cache ka zikr sirf browser back button ki tarah karo, server se alag. Bolte waqt server cache ko router cache se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Hit versus miss kaho, kya cache nahi karoge woh kaho, aur revalidate kaise karoge woh kaho. Flipkart ki do js model files clock aur yes ya no cover karti hain. Company hit rate quote mat karo. Aapke paas nahi hai. Router cache ka zikr sirf browser back button ki tarah karo, server se alag. Bolte waqt server cache ko router cache se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Hit purana menu dikha sakta hai jab tak ttl khatam na ho.
 
 ## Practice Questions

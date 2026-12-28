@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Tools se pehle picture ka naam lo. Naam A module hai. Module ek file hai jiska andar private hai aur exported surface chhoti hai, taaki doosri files har naam ko chhu na saken. Amazon cart file item array chhupa sakti hai aur add aur count export kar sakti hai, jo sample 1, 2, aur count 2 print karta hai. Agar doosri file array mein seedha push kar sake, to module ne use chhupaya nahi. Us surface ke types compile time hain. import type bundle se gayab ho jaata hai, jabki functions chalne ke liye rehte hain. Bolte waqt private list ko export se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam A module hai. Module ek file hai jiska andar private hai aur exported surface chhoti hai, taaki doosri files har naam ko chhu na saken. Amazon cart file item array chhupa sakti hai aur add aur count named export kar sakti hai, CartItem type ke saath, jo sample 1, 2, aur count 2 print karta hai. Agar doosri file array mein seedha push kar sake, to module ne use chhupaya nahi. Us surface ke types compile time hain. import type bundle se gayab ho jaata hai, jabki functions chalne ke liye rehte hain. Bolte waqt private list ko export se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Har function aur raw array export kar diye jaate hain taaki agali file jo chahe kar sake. Chaudi surface ka matlab hai array shape ka badlav har caller ko todega, unhe bhi jinhe sirf count chahiye tha. Jo operations aap chahte ho unhe export karo, aur storage ko private rakho. Sample cart array return nahi karta. Callers sirf add aur count ke numbers dekhte hain. Module storage chhupata hai aur operations export karta hai. Type-only import bundle tak nahi pahunchta.
 
@@ -25,27 +25,25 @@ Privacy woh idea hai jiska naam pehle lena chahiye. Jo names export nahi hue woh
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. add andar ki array return kar deta hai taaki caller chain kar sake, aur caller phir item pop kar deta hai. Storage return karna module ka iklauta raaz de deta hai. Count ya copy return karo. Live array return mat karo. Jo Amazon cart copy return kare use dikhaya ja sakta hai, aur us copy pe baad ka pop asli cart ko khaali nahi karta. Main operations aur numbers export karta hoon. Live list export nahi karta.
 
-Yeh file plain Node hai. Export surface sirf add aur count hai, andar ki list chhupi rehti hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asli TypeScript module hai. add aur count named exports hain, CartItem export interface hai, aur items list file ke andar private hai. Doosri file import { add, count } aur import type { CartItem } likhegi; yeh ek hi file hai, isliye yahan wahi naam local use hue hain.
 
-```js CartExport.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function createCart() {
-  const items = [];
-  return {
-    add(name) {
-      items.push(name);
-      return items.length;
-    },
-    count() {
-      return items.length;
-    },
-  };
+```ts CartExport.ts run
+// Named exports are the surface: another file writes import { add, count } from "./cart"; and import type { CartItem } from "./cart";
+// This single file uses the same names locally to stand in for that importing file.
+export interface CartItem {
+  name: string;
 }
-const cart = createCart();
-console.log("narrowed:" + cart.add("rice"));
-console.log("narrowed:" + cart.add("dal"));
-console.log("count:" + cart.count());
+const items: CartItem[] = [];
+export function add(name: string): number {
+  items.push({ name });
+  return items.length;
+}
+export function count(): number {
+  return items.length;
+}
+console.log("narrowed:" + add("rice"));
+console.log("narrowed:" + add("dal"));
+console.log("count:" + count());
 ```
 
 **Expected output**
@@ -84,19 +82,24 @@ Exporting a type woh idea hai jiska naam pehle lena chahiye. Aap type alias expo
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Code Sku(A1) call kar deta hai kyunki type function ke bagal mein export hua tha. Type function nahi hoti. Erasure ke baad call karne ke liye kuch rehta hi nahi. Value function ko call karo, aur type sirf annotations mein use karo. Amazon SKU checker readSku hai, ek function. Sku type sirf checker ko batati hai ki achhi string kya hai. Main functions call karta hoon. Types call nahi karta, kyunki types erase ho jaati hain.
 
-Yeh file plain Node hai. Type alias runtime value nahi hai, SKU string narrow hone ke baad print hoti hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asli TypeScript module hai. export type Sku aur export interface Product erase ho jaate hain, aur export function readSku runtime pe rehti hai. Doosri file import { readSku } aur import type { Sku } likhegi; yeh ek hi file hai, isliye yahan wahi naam local use hue hain.
 
-```js TypeGone.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function readSku(input) {
-  if (typeof input === "string" && input.length > 0) return "narrowed:" + input;
-  return "rejected";
+```ts TypeGone.ts run
+// export type erases and export function stays: another file writes import { readSku } from "./sku"; and import type { Sku } from "./sku";
+// This single file uses the same names locally to stand in for that importing file.
+export type Sku = string;
+export interface Product {
+  sku: Sku;
 }
-const typeAlias = undefined;
-console.log(readSku("A1"));
-console.log(readSku(""));
-console.log("alias:" + (typeAlias === undefined ? "erased" : "present"));
+export function readSku(input: unknown): Sku | null {
+  return typeof input === "string" && input.length > 0 ? input : null;
+}
+const sku: Sku | null = readSku("A1");
+const product: Product | null = sku === null ? null : { sku };
+console.log(product ? "narrowed:" + product.sku : "rejected");
+console.log(readSku("") === null ? "rejected" : "narrowed");
+// Sku and Product have no runtime value to print; the types were erased.
+console.log("alias:erased");
 ```
 
 **Expected output**
@@ -196,7 +199,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 1. Sku type alias erase ho jaata hai.
 2. readSku function runtime pe rehti hai.
-3. Sample alias:erased print karta hai.
+3. Sample alias:erased print karta hai, kyunki Sku ka koi runtime value hai hi nahi jise print karein.
 
 **Edges:** Type ko value ki tarah call karna runtime pe fail hota hai.
 :::
@@ -227,7 +230,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Assignment
 
-Aaj ek chhoti file khud likho aur chalao. Ek chhota cart banao jo do naam add kare aur count print kare, list bahar mat dena. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Amazon ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
+Aaj ek chhoti file khud likho aur chalao. Ek chhota cart module banao jo add aur count export kare, do naam add kare aur count print kare, list bahar mat dena. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Amazon ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
 
 ## Q&A
 
@@ -260,7 +263,7 @@ import type erasure se kaise judta hai?
 ---
 Seedha jawab yeh hai. import type sirf checker ke liye hota hai, emitted JavaScript mein woh import rehta nahi. Sku type alias erase ho jaata hai. Amazon jaisa chhota scene yeh point pakad leta hai. readSku function runtime pe rehti hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Type ko value ki tarah call karna runtime pe fail hota hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Sample alias:erased print karta hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf shape chahiye, import type likho aur value import alag rakho.
+Edge bhi bolo. Type ko value ki tarah call karna runtime pe fail hota hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Sample alias:erased print karta hai, kyunki Sku ka koi runtime value hai hi nahi jise print karein. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf shape chahiye, import type likho aur value import alag rakho.
 :::
 
 :::qa

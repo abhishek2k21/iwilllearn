@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A layout is the idea to name first. A layout is a component that wraps a child page and stays mounted when you navigate between pages inside it. An Amazon shop header stays shop-header while the child changes from orders to order:9. If the header flashes on every click, it was copied into each page instead of living in a layout. The children prop is the slot for the current page. This file is a concept-model of that wrap, not a running Next server. When you speak, keep the layout separate from the page.
+A layout is the idea to name first. A layout is a component that wraps a child page and stays mounted when you navigate between pages inside it. An Amazon shop header stays shop-header while the child changes from orders to order:9. If the header flashes on every click, it was copied into each page instead of living in a layout. The children prop is the slot for the current page. The js fences are a concept model of that wrap; the tsx fences below are real Next layout code, but CI does not execute them. When you speak, keep the layout separate from the page.
 
 Retire this slip before it becomes a habit. The header is pasted into every page.js so each route looks finished. Copies drift, and navigation remounts the header and clears its state. Put the header in layout.js once and render children beside it. Amazon should not paste the logo into both the list page and the detail page. A layout wraps pages and stays mounted. I do not copy the header into every page.
 
@@ -56,6 +56,34 @@ Give the picture a name before you touch the tools. The name is children. The la
 
 Say the trap out loud so you can hear it. The layout renders a hardcoded orders list and ignores children. The detail route never appears, because the slot is unused. Render children where the page should show. An Amazon layout that always shows the list cannot open order 9. I render children in the layout. That slot is the current page.
 
+The tsx fence below is a real root layout — it is not executed in CI, while the js fence above is the runnable model whose output is verified. Only the root layout returns `html` and `body`, `metadata` is exported here, and `children` is the slot the current page arrives in.
+
+```tsx app/layout.tsx
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export const metadata: Metadata = {
+  title: "Shop",
+  description: "Orders and account pages",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <a href="#main">Skip to content</a>
+        <header>
+          <Link href="/orders">Orders</Link>{" "}
+          <Link href="/account/orders">Account</Link>
+        </header>
+        <main id="main">{children}</main>
+      </body>
+    </html>
+  );
+}
+```
+
 ## 2. Nested
 
 ### 2.1 Two layers
@@ -81,6 +109,25 @@ console.log(nest("root", "account", "order:9"));
 ```output
 root>account>orders
 root>account>order:9
+```
+
+A nested layout looks like this in real code: no `html` or `body`, only the section nav and `children`. The root layout stays mounted outside it, so the header is not rebuilt.
+
+```tsx app/account/layout.tsx
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export default function AccountLayout({ children }: { children: ReactNode }) {
+  return (
+    <section>
+      <nav aria-label="Account">
+        <Link href="/account/orders">My orders</Link>{" "}
+        <Link href="/account/settings">Settings</Link>
+      </nav>
+      {children}
+    </section>
+  );
+}
 ```
 
 ### 2.2 Where state lives

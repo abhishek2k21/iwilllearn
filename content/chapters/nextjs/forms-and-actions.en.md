@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Start with the definition, then place it on a real screen. This definition is A server action. A server action is a function that runs on the server when a form is submitted, so the secret stays off the client and the input is checked again. A Razorpay form prints empty:name, empty:amount for 0, and ok:Asha:50 when both fields are usable. A browser required attribute is not enough. The action trims and rejects empty or non-positive amounts. While it runs, show pending and disable the button. On ok, go to a receipt so refresh does not pay twice. This is a concept-model. When you speak, keep the action separate from the browser check.
+Start with the definition, then place it on a real screen. This definition is A server action. A server action is a function that runs on the server when a form is submitted, so the secret stays off the client and the input is checked again. A Razorpay form prints empty:name, empty:amount for 0, and ok:Asha:50 when both fields are usable. A browser required attribute is not enough. The action trims and rejects empty or non-positive amounts. While it runs, show pending and disable the button. On ok, go to a receipt so refresh does not pay twice. The js files below are concept models; the tsx files are real Next.js code. When you speak, keep the action separate from the browser check.
 
 In review, hunt for this pattern first. The payment key is imported into the client form so it can call the bank directly. Anyone who loads the page can read the client bundle. Post the form to a server action that holds the key. Razorpay's sample returns ok or empty without putting a key in the browser. The form posts to a server action. The secret stays on the server.
 
@@ -50,9 +50,51 @@ empty:amount
 ok:Asha:50
 ```
 
+The tsx fences in this chapter are real Next.js App Router code for your own project, but CI here does not run Next, so they are not executed or verified by the build. The js fences are the runnable concept models, and their printed output is checked. The real action receives FormData, validates by hand (no schema library), returns an error state the form can show, and on success revalidates /orders and redirects to the receipt.
+
+```tsx app/checkout/actions.ts
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+
+export type PayState = { error: string | null };
+
+export async function pay(
+  _prevState: PayState,
+  formData: FormData,
+): Promise<PayState> {
+  // Check the session and order ownership here, before charging.
+  const rawName = formData.get("name");
+  const rawAmount = formData.get("amount");
+  const name = typeof rawName === "string" ? rawName.trim() : "";
+  const amount = typeof rawAmount === "string" ? Number(rawAmount) : NaN;
+
+  // Manual validation on the server; browser checks are only UX.
+  if (!name) return { error: "Name is required." };
+  if (!Number.isFinite(amount) || amount <= 0) {
+    return { error: "Amount must be a positive number." };
+  }
+
+  const res = await fetch("https://api.example.com/payments", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      // PAY_KEY has no NEXT_PUBLIC_ prefix, so it stays on the server.
+      Authorization: `Bearer ${process.env.PAY_KEY}`,
+    },
+    body: JSON.stringify({ name, amount }),
+  });
+  if (!res.ok) return { error: "Payment failed. Please retry." };
+
+  revalidatePath("/orders");
+  redirect("/receipt");
+}
+```
+
 ### 1.2 The secret stays here
 
-Give the picture a name before you touch the tools. The name is Keep the key. The action can use a server-only key. The form posts fields, not the key. Razorpay ok:Asha:50 does not include a secret in the printed result. If the key appears in the client bundle, the action file was imported by a client component. Mark server-only modules so a client import fails the build. When you speak, keep the key separate from the fields.
+Give the picture a name before you touch the tools. The name is Keep the key. The action can use a server-only key. The form posts fields, not the key. Razorpay ok:Asha:50 does not include a secret in the printed result. If the key appears in the client bundle, a plain server module — not a 'use server' action file — was imported by a client component. Mark server-only modules so a client import fails the build. When you speak, keep the key separate from the fields.
 
 Say the trap out loud so you can hear it. A plain server module with the key is imported into a use client button for convenience. That does pull server code toward the browser and can leak or break the build. Importing a use server action file into a client component is different and supported: the client gets a reference, and the action body and its key stay on the server. A Razorpay button should submit fields, not bundle the key. The secret stays inside the server action. The form only posts fields.
 
@@ -88,6 +130,50 @@ error:retry
 ok
 ```
 
+On the client, useActionState holds that error state and useFormStatus reads pending from inside the form, so only the submit button disables.
+
+```tsx app/checkout/PayForm.tsx
+"use client";
+
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
+import { pay, type PayState } from "./actions";
+
+const initialState: PayState = { error: null };
+
+// useFormStatus must run in a child of the form it reads.
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={pending}>
+      {pending ? "Paying..." : "Pay"}
+    </button>
+  );
+}
+
+export function PayForm() {
+  const [state, formAction] = useActionState(pay, initialState);
+  return (
+    <form action={formAction}>
+      <label htmlFor="name">Name</label>
+      <input id="name" name="name" required />
+      <label htmlFor="amount">Amount</label>
+      <input
+        id="amount"
+        name="amount"
+        type="number"
+        min="1"
+        step="any"
+        inputMode="decimal"
+        required
+      />
+      {state.error ? <p role="alert">{state.error}</p> : null}
+      <SubmitButton />
+    </form>
+  );
+}
+```
+
 ### 2.2 A receipt
 
 Start with the definition, then place it on a real screen. This definition is Redirect after ok. After ok, redirect to a receipt page that is a GET, so refresh does not resubmit the payment. Razorpay ok:Asha:50 can become a receipt URL, not another post. On error, stay on the form and show error:retry so the user can fix the amount. This is the post-redirect-get pattern. The action posts. The receipt is a normal page. When you speak, keep the post separate from the receipt.
@@ -104,7 +190,7 @@ Retire this slip before it becomes a habit. The action charges the hidden order 
 
 ### 3.2 How to say it
 
-Give the picture a name before you touch the tools. The name is The sentence. The form posts to a server action, the action validates, pending blocks a second click, and ok redirects to a receipt. Razorpay's two files show the field checks and the three statuses. Mention that the key stays on the server. Mention a hidden id is checked, not trusted. When you speak, keep the action separate from the receipt.
+Give the picture a name before you touch the tools. The name is The sentence. The form posts to a server action, the action validates, pending blocks a second click, and ok redirects to a receipt. Razorpay's two js model files show the field checks and the three statuses. Mention that the key stays on the server. Mention a hidden id is checked, not trusted. When you speak, keep the action separate from the receipt.
 
 Say the trap out loud so you can hear it. The answer says the HTML form is enough security. The browser can be skipped. The action is the check that matters. Say the server validates, then pending, then the receipt. A Razorpay button without a server check can be forced to send amount 0. I validate on the server, show pending, and redirect to a receipt after ok.
 
@@ -118,7 +204,7 @@ Write the wrong move down, then replace it. The key is the user name, so two dif
 
 ### 4.2 The model
 
-Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in uses a Map with get. A real server action receives FormData. The checks are the same. PayAction.js and ActionStatus.js print the Razorpay lesson results. CI does not charge a card. The prints are labels. In the app, return the same empty and ok strings the form can render, then redirect on ok. When you speak, keep the model separate from a live charge.
+Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in uses a Map with get. A real server action receives FormData. The checks are the same. PayAction.js and ActionStatus.js print the Razorpay lesson results. CI does not charge a card. The prints are labels. In the app, return an error state the form can render, then redirect on ok. When you speak, keep the model separate from a live charge.
 
 In review, hunt for this pattern first. ok:Asha:50 is described as a real Razorpay payment id. It is a lesson label built from the name and the amount. Say the action could return ok after checks. Do not invent a payment. Razorpay is the picture of a pay form, not a quoted charge. The prints are lesson results for validation and status, not a live payment.
 

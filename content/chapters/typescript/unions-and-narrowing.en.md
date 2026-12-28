@@ -31,16 +31,21 @@ Give the picture a name before you touch the tools. The name is A literal union.
 
 Say the trap out loud so you can hear it. The pending branch still reads a reason field that only the failed shape has. All three objects were stored in one mental bag, so every field looked available. Read id only when kind is paid, and read reason only when kind is failed. The sample's pending line prints narrowed:pending and does not touch an id or a reason. A literal kind narrows the object. I only read the fields that belong to that kind.
 
-This file is plain Node. The kind field picks the branch, and the print is that branch's result. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. PaymentResult is a discriminated union, the kind field picks the branch, and the leftover value is assigned to never. Annotations erase at runtime, so the print is the runtime result.
 
-```js StatusLabel.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function read(result) {
+```ts StatusLabel.ts run
+// A discriminated union: the kind literal selects the shape, and never proves exhaustiveness.
+type PaymentResult =
+  | { kind: "paid"; id: string }
+  | { kind: "failed"; reason: string }
+  | { kind: "pending" };
+
+function read(result: PaymentResult): string {
   if (result.kind === "paid") return "narrowed:paid:" + result.id;
   if (result.kind === "failed") return "narrowed:failed:" + result.reason;
   if (result.kind === "pending") return "narrowed:pending";
-  return "rejected";
+  const leftover: never = result;
+  return leftover;
 }
 console.log(read({ kind: "paid", id: "p9" }));
 console.log(read({ kind: "failed", reason: "bank" }));
@@ -69,15 +74,16 @@ Start with the definition, then place it on a real screen. This definition is in
 
 In review, hunt for this pattern first. in is used on a number, or the result is ignored and the field is read anyway. The test and the read got separated, so the narrow does not cover the line that needs it. Confirm the value is an object, use in, and keep the property read inside that block. The string cash is rejected in the sample because it fails the object tests before any field is read. I use in only on objects, and I read the field inside the true branch.
 
-This file is plain Node. typeof and the in operator give different shapes different prints. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. The PaymentInput union holds a number, two object shapes, and text, and typeof and the in operator give different shapes different prints. Annotations erase at runtime, so the print is the runtime result.
 
-```js PayShape.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function route(value) {
+```ts PayShape.ts run
+// typeof removes the number and the text; in then selects the object shape that has the field.
+type PaymentInput = number | { upi: string } | { last4: string } | string;
+
+function route(value: PaymentInput): string {
   if (typeof value === "number") return "narrowed:number:" + value;
-  if (value && typeof value === "object" && "upi" in value) return "narrowed:upi:" + value.upi;
-  if (value && typeof value === "object" && "last4" in value) return "narrowed:card:" + value.last4;
+  if (typeof value === "object" && "upi" in value) return "narrowed:upi:" + value.upi;
+  if (typeof value === "object" && "last4" in value) return "narrowed:card:" + value.last4;
   return "rejected";
 }
 console.log(route(80));
@@ -105,7 +111,7 @@ Retire this slip before it becomes a habit. Two shapes share the field name stat
 
 ### 3.2 The leftover case
 
-Give the picture a name before you touch the tools. The name is Exhaustiveness. Exhaustiveness means every member of the union has a branch, so a forgotten status cannot pass in silence. A PhonePe handler that names paid, failed, and pending has no quiet path left for those three literals. Add a fourth status in your head, such as refunded. A careful checker marks the missing branch at compile time. At runtime a default branch can still log an unexpected value, because the network may send a literal you have never listed. When you speak, keep listed members separate from a surprise from outside.
+Give the picture a name before you touch the tools. The name is Exhaustiveness. Exhaustiveness means every member of the union has a branch, so a forgotten status cannot pass in silence. A PhonePe handler that names paid, failed, and pending has no quiet path left for those three literals. Add a fourth status in your head, such as refunded. A careful checker marks the missing branch at compile time. In the sample the leftover value is assigned to never, so a fourth literal would be marked right there. At runtime a default branch can still log an unexpected value, because the network may send a literal you have never listed. When you speak, keep listed members separate from a surprise from outside.
 
 Say the trap out loud so you can hear it. The default branch returns success so the UI never looks stuck. A quiet success hides a new status, and the user sees paid when the payment is something else. Make the default visible. Log it, show a pending state, or return an error the UI can explain. A refunded payment that falls into a fake paid branch would tell the user the money has settled. Handle every known literal, and make the unknown leftover visible instead of calling it success.
 
@@ -223,7 +229,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Write one small file yourself today and run it. Write a function that prints a different line for kind paid, failed, and pending. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from PhonePe. It is your practice, so do not invent a private number.
+Write one small TypeScript file yourself today and run it. Write a function that prints a different line for kind paid, failed, and pending. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from PhonePe. It is your practice, so do not invent a private number.
 
 ## Q&A
 

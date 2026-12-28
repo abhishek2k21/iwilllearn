@@ -296,6 +296,47 @@ async function main() {
     process.exit(0);
   }
 
+  // Zero-Lie badge data: per-chapter counts from the exact job lists the
+  // full CI build checks (deduped across hi/en above). tsx fences are real
+  // Next.js code CI never executes, so they count as concept-model.
+  {
+    const isConcept = (code) => /\/\/\s*concept-model\b/.test(code);
+    const byWhere = new Map();
+    const bump = (where, key) => {
+      if (!byWhere.has(where)) byWhere.set(where, {});
+      const entry = byWhere.get(where);
+      entry[key] = (entry[key] || 0) + 1;
+    };
+    for (const job of jobs) {
+      if (isConcept(job.code)) bump(job.where, "concept");
+      else if (job.run) bump(job.where, "java");
+      else bump(job.where, "javaCompiled");
+    }
+    for (const job of sqlJobs) bump(job.where, "sql");
+    for (const job of scriptJobs) {
+      if (isConcept(job.code)) bump(job.where, "concept");
+      else if (job.run) bump(job.where, job.lang === "ts" ? "ts" : "js");
+    }
+    for (const job of syntaxJobs) bump(job.where, job.kind);
+    for (const section of sections) {
+      for (const chapter of section.chapters) {
+        if (!chapter.written) continue;
+        const seenTsx = new Set();
+        const countTsx = (blocks) => {
+          for (const block of blocks || []) {
+            if (block.type === "code" && block.lang === "tsx" && !seenTsx.has(block.text)) {
+              seenTsx.add(block.text);
+              bump(chapter.where, "concept");
+            }
+          }
+        };
+        countTsx(chapter.blocks);
+        countTsx(chapter.enBlocks);
+        chapter.verified = byWhere.get(chapter.where) || {};
+      }
+    }
+  }
+
   cleanGenerated();
   fs.cpSync(SRC, path.join(ROOT, "assets"), { recursive: true });
 

@@ -25,17 +25,38 @@ Two shapes is the idea to name first. One shape has ok true and an id. The other
 
 Retire this slip before it becomes a habit. ok true is trusted even when id is missing, so the receipt prints undefined. The flag and the payload drifted apart, and one check was treated as both. Require the flag and the field together before you enter the success branch. A Razorpay receipt with no payment id is not a success, even if a sloppy flag says ok. Success needs ok true and a string id. One without the other is rejected.
 
-This file is plain Node. ok true with a string id is the success branch, and a decline is a different branch. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. Result is a discriminated union on ok, parseResult narrows unknown into that union, and Pick with satisfies checks the summary without widening it. ok true with a string id is the success branch, and a decline is a different branch.
 
-```js PayResult.js run
+```ts PayResult.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function take(value) {
-  if (value && value.ok === true && typeof value.id === "string") return "narrowed:ok:" + value.id;
-  if (value && value.ok === false && typeof value.message === "string") return "narrowed:error:" + value.message;
-  return "rejected";
+// Result is a discriminated union on ok. Pick keeps only id and status, and satisfies checks the summary without widening it.
+interface Payment {
+  id: string;
+  amount: number;
+  status: "paid" | "failed" | "pending";
+  note: string;
 }
-console.log(take({ ok: true, id: "pay_1" }));
+type PaymentSummary = Pick<Payment, "id" | "status">;
+type Result = { ok: true; id: string } | { ok: false; message: string };
+function parseResult(value: unknown): Result | null {
+  if (typeof value !== "object" || value === null) return null;
+  if ("ok" in value && value.ok === true && "id" in value && typeof value.id === "string") {
+    return { ok: true, id: value.id };
+  }
+  if ("ok" in value && value.ok === false && "message" in value && typeof value.message === "string") {
+    return { ok: false, message: value.message };
+  }
+  return null;
+}
+function describe(result: Result): string {
+  return result.ok ? "narrowed:ok:" + result.id : "narrowed:error:" + result.message;
+}
+function take(value: unknown): string {
+  const result: Result | null = parseResult(value);
+  return result === null ? "rejected" : describe(result);
+}
+const summary = { id: "pay_1", status: "paid" } satisfies PaymentSummary;
+console.log(take({ ok: true, id: summary.id }));
 console.log(take({ ok: false, message: "declined" }));
 console.log(take({ ok: true }));
 ```
@@ -58,27 +79,54 @@ Say the trap out loud so you can hear it. The catch block shows a generic someth
 
 ### 2.1 A type guard
 
-One case you can retell is enough to show that you understand A type guard. A type guard is a function whose true result tells the checker that the value matches a narrower shape. isPaid prints narrowed:pay_9 for a paid object and rejected for a bank decline in the Razorpay sample. After the if (isPaid(value)) block, id is safe. Before that if, id might not exist. In the sample the guard is a runtime boolean. In TypeScript the same function can be annotated so the checker narrows too. When you speak, keep the boolean separate from the narrower shape.
+One case you can retell is enough to show that you understand A type guard. A type guard is a function whose true result tells the checker that the value matches a narrower shape. isPaid prints narrowed:pay_9 for a paid object and rejected for a bank decline in the Razorpay sample. After the if (isPaid(value)) block, id is safe. Before that if, id might not exist. In the sample the guard is typed isPaid(value: unknown): value is Paid, so after true the checker narrows too and the runtime test proves the same shape. When you speak, keep the boolean separate from the narrower shape.
 
 Write the wrong move down, then replace it. The guard returns true whenever the value is an object, and the id is read anyway. A wide true does not prove ok or a string id, so the narrow is a lie. Check ok true and typeof id string inside the guard, and nothing weaker. A decline object is an object too, and the sample correctly rejects it. A guard must prove the shape I am about to use, not merely that something arrived.
 
-This file is plain Node. The guard narrows a paid object, and the copy does not change the old list. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. isPaid is a type predicate guard, STATUSES uses as const, and Partial, Omit, Record and Readonly derive shapes from Payment. The copy does not change the old readonly list.
 
-```js GuardCopy.js run
+```ts GuardCopy.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function isPaid(value) {
-  return Boolean(value) && typeof value === "object" && value.ok === true && typeof value.id === "string";
+// as const fixes the status literals. Partial, Omit, Record and Readonly derive shapes from Payment instead of retyping them.
+const STATUSES = ["paid", "failed", "pending"] as const;
+type Status = (typeof STATUSES)[number];
+interface Payment {
+  id: string;
+  status: Status;
+  amount: number;
+  note: string;
 }
-function copyItems(items, extra) {
+type PublicPayment = Omit<Payment, "note">;
+type PaymentPatch = Partial<Pick<Payment, "status" | "amount">>;
+const statusLabels: Record<Status, string> = {
+  paid: "Paid",
+  failed: "Failed",
+  pending: "Pending",
+};
+type Paid = { ok: true; id: string };
+type Result = Paid | { ok: false; message: string };
+function isPaid(value: unknown): value is Paid {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "ok" in value &&
+    value.ok === true &&
+    "id" in value &&
+    typeof value.id === "string"
+  );
+}
+function copyItems(items: readonly string[], extra: string): string[] {
   return items.concat([extra]);
 }
-const paid = { ok: true, id: "pay_9" };
-const declined = { ok: false, message: "bank" };
-console.log(isPaid(paid) ? "narrowed:" + paid.id : "rejected");
+const payment: Readonly<PublicPayment> = { id: "pay_9", status: "paid", amount: 100 };
+const patch: PaymentPatch = { status: payment.status };
+const paidInput: unknown = { ok: true, id: payment.id };
+const declined: Result = { ok: false, message: "bank" };
+console.log(isPaid(paidInput) ? "narrowed:" + paidInput.id : "rejected");
 console.log(isPaid(declined) ? "narrowed" : "rejected");
-const before = ["a"];
-const after = copyItems(before, "b");
+const before: readonly string[] = ["a"];
+const label: string = statusLabels[patch.status ?? "pending"];
+const after: string[] = copyItems(before, label === "Paid" ? "b" : "x");
 console.log(before.join(","));
 console.log(after.join(","));
 ```
@@ -108,7 +156,7 @@ Retire this slip before it becomes a habit. A long chain hides which step was mi
 
 ### 3.2 A record and literals
 
-Give the picture a name before you touch the tools. The name is A record. A record type maps a key to a value, and you still narrow a missing key before you treat the value as present; note the type alone may not include undefined for a missing key unless noUncheckedIndexedAccess is on, so the runtime check is doing real work. A Razorpay map from payment id to status can miss a key, and the screen should say unknown rather than crash. as const on a list of paid, failed, and pending keeps those exact strings instead of widening them to string. The list is a readonly tuple at runtime and a source of literal types at compile time. A runtime lookup still checks that the key exists. When you speak, keep the key separate from the literal.
+Give the picture a name before you touch the tools. The name is A record. A record type maps a key to a value, and you still narrow a missing key before you treat the value as present; note the type alone may not include undefined for a missing key unless noUncheckedIndexedAccess is on, so the runtime check is doing real work. A Razorpay map from payment id to status can miss a key, and the screen should say unknown rather than crash. as const on the sample STATUSES list keeps paid, failed, and pending as exact strings instead of widening them to string, and statusLabels: Record<Status, string> demands a label for every status. The list is a readonly tuple at runtime and a source of literal types at compile time. A runtime lookup still checks that the key exists. When you speak, keep the key separate from the literal.
 
 Say the trap out loud so you can hear it. The code reads map[id].message without checking the lookup, because the record felt total. A string key can be absent. The result is undefined, and the next field read throws. Save the lookup in a const, test it, then read the message. A Razorpay status screen should show unknown for a new id, not throw on message. A record does not promise every key. I narrow the lookup, and I keep status literals exact.
 
@@ -145,7 +193,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. A result.** Two shapes is the idea to name first. One shape has ok true and an id. The other has ok false and a message. A value is only one of them. The Razorpay sample prints narrowed:ok:pay_1, narrowed:error:declined, and rejected when ok is true but the id is missing. Read id only after ok is true and the id is a string. The third call shows why both checks matter. This is a discriminated union. The checker can narrow on ok at compile time, and the if does the same job at runtime. When you speak, keep success separate from a decline.
-- **2. A guard and a copy.** One case you can retell is enough to show that you understand A type guard. A type guard is a function whose true result tells the checker that the value matches a narrower shape. isPaid prints narrowed:pay_9 for a paid object and rejected for a bank decline in the Razorpay sample. After the if (isPaid(value)) block, id is safe. Before that if, id might not exist. In the sample the guard is a runtime boolean. In TypeScript the same function can be annotated so the checker narrows too. When you speak, keep the boolean separate from the narrower shape.
+- **2. A guard and a copy.** One case you can retell is enough to show that you understand A type guard. A type guard is a function whose true result tells the checker that the value matches a narrower shape. isPaid prints narrowed:pay_9 for a paid object and rejected for a bank decline in the Razorpay sample. After the if (isPaid(value)) block, id is safe. Before that if, id might not exist. In the sample the guard is typed isPaid(value: unknown): value is Paid, so after true the checker narrows too and the runtime test proves the same shape. When you speak, keep the boolean separate from the narrower shape.
 - **3. Small habits.** Optional chaining is the idea to name first. Optional chaining reads a field only when the object is present, and it yields undefined instead of throwing. A Razorpay receipt can ask for customer name only when customer exists, and otherwise show a placeholder. If you still need a string afterwards, narrow the undefined away before you render it. The question mark in customer?.name is a runtime check written in a short form. It is not a type assertion. When you speak, keep a short check separate from a type assertion.
 - **4. In one line.** One case you can retell is enough to show that you understand Three names. In an interview you can name a result union, a type guard, and a copy, and each one answers a different bug. A Razorpay story is: decline is data, isPaid proves the id, and concat keeps the old list. If you only say try catch, you have not said these three names yet. The samples print the proof: narrowed branches, rejected declines, and a, then a,b. When you speak, keep the names separate from the prints.
 - **5. Edge.** The UI often treats a throw as a crash.
@@ -226,7 +274,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Write one small file yourself today and run it. Write a take function that prints pay_1 as ok and a declined message as error. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Razorpay. It is your practice, so do not invent a private number.
+Write one small file yourself today and run it. Write a Result discriminated union and a take function that prints pay_1 as ok and a declined message as error. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Razorpay. It is your practice, so do not invent a private number.
 
 ## Q&A
 

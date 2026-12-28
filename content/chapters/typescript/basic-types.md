@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A basic type woh idea hai jiska naam pehle lena chahiye. Basic type ek chhota label hai, jaise string ya number, jo checker ko batata hai ki naam kis tarah ki value rakh sakta hai. Zomato dish ko string naam, number price, aur boolean veg flag chahiye, aur yeh teen labels pehle se hi useful file hain. Ek field pe ungli rakho aur sample output padhne se pehle uska label bolo. Labels compile-time notes hain. Sample runtime pe typeof isliye use karta hai kyunki emitted JavaScript mein sirf values hoti hain. Bolte waqt label ko value se alag rakho, kyunki yeh dono ek cheez nahi hote.
+A basic type woh idea hai jiska naam pehle lena chahiye. Basic type ek chhota label hai, jaise string ya number, jo checker ko batata hai ki naam kis tarah ki value rakh sakta hai. Zomato dish ko string naam, number price, aur boolean veg flag chahiye, aur yeh teen labels pehle se hi useful file hain. Ek field pe ungli rakho aur sample output padhne se pehle uska label bolo. Labels compile-time notes hain jo sample mein annotations ki tarah likhe hain. Sample runtime pe typeof isliye bhi use karta hai kyunki emitted JavaScript mein sirf values hoti hain. Bolte waqt label ko value se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. null aur undefined ko ek hi tarah ki khaali value maan liya jaata hai. Dono confuse karne wale andaaz mein print hote hain, lekin missing field aur explicit empty alag facts hain. Jo field set hi nahi hui uske liye undefined rakho, aur null tab rakho jab aapne jaan kar khaali chuna ho. Jis dish ki photo nahi hai uski photo undefined hoti hai, aur jaan kar hatayi gayi photo null ho sakti hai. undefined ka matlab missing hai. null ka matlab present aur khaali hai, aur main dono ko padhne se pehle narrow karta hoon.
 
@@ -21,16 +21,15 @@ Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. null aur undefined ko 
 
 ### 1.1 string, number, boolean
 
-Three labels woh idea hai jiska naam pehle lena chahiye. string text hai, number numeric value hai, aur boolean sirf true ya false hai. Zomato card idli ko text dikhata hai, 40 ko rupee ka number, aur true jab dish vegetarian ho. Sample teen lines pe narrowed:string, narrowed:number, aur narrowed:boolean print karta hai. Checker us call ko flag karega jo number ki jagah text bheje, usse pehle ki Node file chalaye. Bolte waqt text ko number se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Three labels woh idea hai jiska naam pehle lena chahiye. string text hai, number numeric value hai, aur boolean sirf true ya false hai. Zomato card idli ko text dikhata hai, 40 ko rupee ka number, aur true jab dish vegetarian ho. Sample dish fields pe wahi teen labels annotate karta hai aur teen lines pe narrowed:string, narrowed:number, aur narrowed:boolean print karta hai. Checker us call ko flag karega jo number ki jagah text bheje, usse pehle ki Node file chalaye. Bolte waqt text ko number se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Price string 40 bankar store ho jaati hai kyunki input box ne text diya. Screen ka label aur file ka type confuse ho jaate hain jab dono digits jaise dikhen. Raw field ko edge pe text rehne do, phir kisi bhi arithmetic se pehle use number mein narrow karo. Menu editor box mein 40 dikha sakta hai aur guard ke baad saved price ko number hi rakh sakta hai. Screen pe digits tab tak text hain jab tak koi guard unhe number mein narrow na kare.
 
-Yeh file plain Node hai. Har value apni branch mein jaati hai, photo missing hai isliye undefined. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asal TypeScript hai. Dish annotation mein name, price, veg, tags, aur optional photo hai, har value apni branch mein jaati hai, aur photo missing hai isliye undefined. Annotations run pe erase ho jaati hain, isliye print runtime result hai.
 
-```js MenuKinds.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function describe(value) {
+```ts MenuKinds.ts run
+// Field annotations name the shape; typeof narrows each unknown value at runtime.
+function describe(value: unknown): string {
   if (typeof value === "string") return "narrowed:string:" + value;
   if (typeof value === "number") return "narrowed:number:" + value;
   if (typeof value === "boolean") return "narrowed:boolean:" + value;
@@ -38,7 +37,12 @@ function describe(value) {
   if (value === undefined) return "narrowed:undefined";
   return "rejected";
 }
-const dish = { name: "idli", price: 40, veg: true };
+const dish: { name: string; price: number; veg: boolean; tags: string[]; photo?: string } = {
+  name: "idli",
+  price: 40,
+  veg: true,
+  tags: ["breakfast"],
+};
 console.log(describe(dish.name));
 console.log(describe(dish.price));
 console.log(describe(dish.veg));
@@ -100,16 +104,15 @@ Galat move likh lo, phir use badal do. Yeh isliye karo. Poori dish pe any laga d
 
 ### 4.2 unknown pehle narrow maangta hai
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition unknown hai. unknown ka matlab hai checker value store karega aur use tab tak use nahi karne dega jab tak aap narrow na karo. Loose payload se aayi Zomato topping text ke liye narrowed:podi print karti hai, aur number ya khaali string ke liye rejected. if se pehle property padhne ki koshish karo. Asli checker mein woh line mark ho jayegi. Sample us idea ka runtime version hai. Print woh branch hai jo test ke baad bachi. Bolte waqt value rakhna ko value use karna se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Pehle definition rakho, phir use asli screen pe baithao. Yeh definition unknown hai. unknown ka matlab hai checker value store karega aur use tab tak use nahi karne dega jab tak aap narrow na karo. Loose payload se aayi Zomato topping text ke liye narrowed:podi print karti hai, aur number ya khaali string ke liye rejected. if se pehle property padhne ki koshish karo. Checker woh line mark karega, kyunki sample mein parameter sach mein unknown annotate hai. Print woh branch hai jo test ke baad bachi. Bolte waqt value rakhna ko value use karna se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Narrow typeof string test karta hai aur phir khaali string ko topping name bana deta hai. Khaali text phir bhi string hai, isliye type test pass ho jaata hai aur product name blank ho jaata hai. Naam accept karne se pehle string aur zero se badi length dono maango. Sample khaali string ke liye rejected print karta hai, jisse blank topping dish pe nahi chadhati. unknown narrow force karta hai, aur jab naam chahiye ho to narrow ko khaali string bhi reject karni chahiye.
 
-Yeh file plain Node hai. unknown jaisi value tabhi naam banegi jab woh khaali string na ho. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asal TypeScript hai. Parameter unknown annotate hai, isliye value tabhi naam banegi jab typeof use khaali-na-hone wali string narrow kar de. Annotations run pe erase ho jaati hain, isliye print runtime result hai.
 
-```js UnknownTopping.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function toppingName(value) {
+```ts UnknownTopping.ts run
+// unknown holds the loose payload; typeof plus a length check narrows it to a usable name.
+function toppingName(value: unknown): string {
   if (typeof value === "string" && value.length > 0) return "narrowed:" + value;
   return "rejected";
 }
@@ -144,7 +147,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Summary
 
-- **1. Roz ke types.** Three labels woh idea hai jiska naam pehle lena chahiye. string text hai, number numeric value hai, aur boolean sirf true ya false hai. Zomato card idli ko text dikhata hai, 40 ko rupee ka number, aur true jab dish vegetarian ho. Sample teen lines pe narrowed:string, narrowed:number, aur narrowed:boolean print karta hai. Checker us call ko flag karega jo number ki jagah text bheje, usse pehle ki Node file chalaye. Bolte waqt text ko number se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **1. Roz ke types.** Three labels woh idea hai jiska naam pehle lena chahiye. string text hai, number numeric value hai, aur boolean sirf true ya false hai. Zomato card idli ko text dikhata hai, 40 ko rupee ka number, aur true jab dish vegetarian ho. Sample dish fields pe wahi teen labels annotate karta hai aur teen lines pe narrowed:string, narrowed:number, aur narrowed:boolean print karta hai. Checker us call ko flag karega jo number ki jagah text bheje, usse pehle ki Node file chalaye. Bolte waqt text ko number se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **2. Groups.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki An array type kya hai. Array type kehta hai ki har item ek hi label share karti hai, jaise topping names ke liye strings ki array. Zomato ki customisation list strings ki array ho sakti hai, aur price list ko usi array mein ghusna nahi chahiye. Pehli item padho aur poocho ki uska label array ke label se milta hai ya nahi. Khaali array ka type phir bhi hota hai. Khaali hona length zero hai, jise aap runtime pe handle karte ho. Bolte waqt item ka label ko length se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Annotations.** A variable annotation woh idea hai jiska naam pehle lena chahiye. Variable annotation naam ke bagal mein colon aur type hai, taaki checker pehli assignment ko test kar sake. Zomato ki price ko number likha ja sakta hai, aur text forty phir compile-time mismatch hogi. Dimagh mein assigned value ko text bana do. Agar checker use mark kare to annotation apna kaam kar rahi hai. Inference yeh bhi dekh sakti hai ki 40 number hai. Annotation tab bhi useful hai jab pehli value khaali ya late ho. Bolte waqt inference ko annotation se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Loose aur strict.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki any kya hai. any ek escape hai jo us value ki checking band kar deta hai, isliye baad ki lines use galat use kar sakti hain. Zomato topping agar any ho to woh number ho sakti hai, aur editor us call ko mark nahi karega jo text expect karta hai. File mein any hits gino. Badi ginti ka matlab hai ki un lines pe checker gayab hai. Yeh phir bhi compile time hai. any runtime pe throw nahi karta. Woh sirf warn karne se inkaar karta hai. Bolte waqt warning ko silence se alag rakho, kyunki yeh dono ek cheez nahi hote.
@@ -226,7 +229,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Assignment
 
-Aaj ek chhoti file khud likho aur chalao. Ek dish object banao aur naam, price, veg, missing photo, aur null ko alag line mein print karo. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Zomato ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
+Aaj ek chhoti TypeScript file khud likho aur chalao. Ek dish object banao aur naam, price, veg, missing photo, aur null ko alag line mein print karo. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Zomato ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
 
 ## Q&A
 

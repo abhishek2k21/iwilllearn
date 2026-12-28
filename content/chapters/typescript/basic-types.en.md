@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A basic type is the idea to name first. A basic type is a small label, such as string or number, that tells the checker what kind of value a name may hold. A Zomato dish needs a string name, a number price, and a boolean veg flag, and those three labels are already a useful file. Point at one field and say its label before you read the sample output. The labels are compile-time notes. The sample still uses typeof at runtime because the emitted JavaScript only has values. When you speak, keep the label separate from the value.
+A basic type is the idea to name first. A basic type is a small label, such as string or number, that tells the checker what kind of value a name may hold. A Zomato dish needs a string name, a number price, and a boolean veg flag, and those three labels are already a useful file. Point at one field and say its label before you read the sample output. The labels are compile-time notes written as annotations in the sample. The sample still uses typeof at runtime because the emitted JavaScript only has values. When you speak, keep the label separate from the value.
 
 Retire this slip before it becomes a habit. null and undefined get treated as the same kind of empty. Both print in a confusing way, but a missing field and an explicit empty are different facts. Use undefined for a field that was never set, and null only when you chose an empty on purpose. A dish with no photo has an undefined photo, while a photo that was cleared on purpose can be null. undefined means missing. null means present and empty, and I narrow both before I read them.
 
@@ -21,16 +21,15 @@ Retire this slip before it becomes a habit. null and undefined get treated as th
 
 ### 1.1 string, number, boolean
 
-Three labels is the idea to name first. string is text, number is a numeric value, and boolean is only true or false. A Zomato card shows idli as text, 40 as a number of rupees, and true when the dish is vegetarian. The sample prints narrowed:string, narrowed:number, and narrowed:boolean on three lines. A checker would flag a call that passes text where a number is required, before Node runs the file. When you speak, keep text separate from a number.
+Three labels is the idea to name first. string is text, number is a numeric value, and boolean is only true or false. A Zomato card shows idli as text, 40 as a number of rupees, and true when the dish is vegetarian. The sample annotates the dish fields with those three labels and prints narrowed:string, narrowed:number, and narrowed:boolean on three lines. A checker would flag a call that passes text where a number is required, before Node runs the file. When you speak, keep text separate from a number.
 
 Retire this slip before it becomes a habit. A price is stored as the string 40 because the input box returned text. The label on the screen and the type in the file are easy to confuse when both look like digits. Keep the raw field as text at the edge, then narrow it to a number before any arithmetic. A menu editor can show 40 in a box and still keep the saved price as a number after the guard. Digits on a screen are still text until a guard narrows them to a number.
 
-This file is plain Node. Each value takes its own branch, and a missing photo is undefined. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. The dish annotation lists name, price, veg, tags, and an optional photo, and each value takes its own branch, with a missing photo as undefined. Annotations erase at runtime, so the print is the runtime result.
 
-```js MenuKinds.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function describe(value) {
+```ts MenuKinds.ts run
+// Field annotations name the shape; typeof narrows each unknown value at runtime.
+function describe(value: unknown): string {
   if (typeof value === "string") return "narrowed:string:" + value;
   if (typeof value === "number") return "narrowed:number:" + value;
   if (typeof value === "boolean") return "narrowed:boolean:" + value;
@@ -38,7 +37,12 @@ function describe(value) {
   if (value === undefined) return "narrowed:undefined";
   return "rejected";
 }
-const dish = { name: "idli", price: 40, veg: true };
+const dish: { name: string; price: number; veg: boolean; tags: string[]; photo?: string } = {
+  name: "idli",
+  price: 40,
+  veg: true,
+  tags: ["breakfast"],
+};
 console.log(describe(dish.name));
 console.log(describe(dish.price));
 console.log(describe(dish.veg));
@@ -100,16 +104,15 @@ Write the wrong move down, then replace it. any is used on a whole dish to finis
 
 ### 4.2 unknown asks for a narrow
 
-Start with the definition, then place it on a real screen. This definition is unknown. unknown means the checker will store the value and refuse to let you use it until you narrow it. A Zomato topping from a loose payload prints narrowed:podi for text, and rejected for a number or an empty string. Try to read a property before the if. In a real checker that line would be marked. The sample is the runtime version of that idea. The print is the branch that survived the test. When you speak, keep holding a value separate from using a value.
+Start with the definition, then place it on a real screen. This definition is unknown. unknown means the checker will store the value and refuse to let you use it until you narrow it. A Zomato topping from a loose payload prints narrowed:podi for text, and rejected for a number or an empty string. Try to read a property before the if. The checker marks that line, because the parameter really is annotated unknown in the sample. The print is the branch that survived the test. When you speak, keep holding a value separate from using a value.
 
 In review, hunt for this pattern first. The narrow tests typeof string and then uses an empty string as a topping name. Empty text is still a string, so the type test passes and the product name becomes blank. Require a string and a length greater than zero before you accept the name. The sample prints rejected for an empty string, which keeps a blank topping off the dish. unknown forces a narrow, and the narrow should also reject an empty string when a name is required.
 
-This file is plain Node. A value in the unknown position becomes a name only when it is a non-empty string. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. The parameter is annotated unknown, so a value becomes a name only after typeof narrows it to a non-empty string. Annotations erase at runtime, so the print is the runtime result.
 
-```js UnknownTopping.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function toppingName(value) {
+```ts UnknownTopping.ts run
+// unknown holds the loose payload; typeof plus a length check narrows it to a usable name.
+function toppingName(value: unknown): string {
   if (typeof value === "string" && value.length > 0) return "narrowed:" + value;
   return "rejected";
 }
@@ -144,7 +147,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. Everyday types.** Three labels is the idea to name first. string is text, number is a numeric value, and boolean is only true or false. A Zomato card shows idli as text, 40 as a number of rupees, and true when the dish is vegetarian. The sample prints narrowed:string, narrowed:number, and narrowed:boolean on three lines. A checker would flag a call that passes text where a number is required, before Node runs the file. When you speak, keep text separate from a number.
+- **1. Everyday types.** Three labels is the idea to name first. string is text, number is a numeric value, and boolean is only true or false. A Zomato card shows idli as text, 40 as a number of rupees, and true when the dish is vegetarian. The sample annotates the dish fields with those three labels and prints narrowed:string, narrowed:number, and narrowed:boolean on three lines. A checker would flag a call that passes text where a number is required, before Node runs the file. When you speak, keep text separate from a number.
 - **2. Groups.** One case you can retell is enough to show that you understand An array type. An array type says that every item shares one label, such as an array of strings for topping names. A Zomato customisation list can be an array of strings, and a price list should not sneak into that same array. Read the first item and ask whether its label matches the array's label. An empty array still has the type. Emptiness is a length of zero, which you handle at runtime. When you speak, keep the item label separate from the length.
 - **3. Annotations.** A variable annotation is the idea to name first. A variable annotation is a colon and a type written beside the name, so the checker can test the first assignment. A Zomato price can be written as a number, and the text forty would then be a compile-time mismatch. Change the assigned value to text in your head. If the checker would mark it, the annotation is doing its job. Inference can also see that 40 is a number. An annotation is still useful when the first value is empty or delayed. When you speak, keep inference separate from an annotation.
 - **4. Loose and strict.** One case you can retell is enough to show that you understand any. any is an escape that disables checking for that value, so later lines may misuse it. A Zomato topping typed as any can be a number, and the editor will not mark a call that expects text. Count the any hits in a file. A large count means the checker is absent on those lines. This is still compile time. any does not throw at runtime. It only refuses to warn you. When you speak, keep a warning separate from silence.
@@ -226,7 +229,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Write one small file yourself today and run it. Build one dish object and print the name, price, veg flag, a missing photo, and null on separate lines. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Zomato. It is your practice, so do not invent a private number.
+Write one small TypeScript file yourself today and run it. Build one dish object and print the name, price, veg flag, a missing photo, and null on separate lines. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Zomato. It is your practice, so do not invent a private number.
 
 ## Q&A
 

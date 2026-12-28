@@ -27,22 +27,23 @@ Retire this slip before it becomes a habit. A learner waits for a console messag
 
 ### 1.2 What runtime is
 
-Give the picture a name before you touch the tools. The name is Runtime. Runtime is the later moment when Node or the browser executes the JavaScript that the build emitted. A Swiggy total then appears on screen, and a bad value can throw or show the wrong rupees. A stack trace, a printed line, or a changed screen is evidence that runtime has started. The sample guard uses typeof, which is a runtime test, and it prints the branch that remains. When you speak, keep a thrown error separate from a type mark.
+Give the picture a name before you touch the tools. The name is Runtime. Runtime is the later moment when Node or the browser executes the JavaScript that the build emitted. A Swiggy total then appears on screen, and a bad value can throw or show the wrong rupees. A stack trace, a printed line, or a changed screen is evidence that runtime has started. The sample annotates the value as unknown, and its guard uses typeof, which is a runtime test, and prints the branch that remains. When you speak, keep a thrown error separate from a type mark.
 
 Say the trap out loud so you can hear it. People expect the checker to catch a price that arrives later from a text field. The checker saw the source, not the keystrokes a customer will type tomorrow. Narrow at the boundary. Read the field, test the type, then do the math. A coupon box on a cart returns text, so the fee math must reject it until it becomes a number. Values that enter from the outside need a runtime narrowing, because the checker never saw them.
 
-This file is plain Node. The guard sends a number and a string down different branches. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. price carries a number annotation, priceText a string annotation, and value is unknown, so the guard sends a number and a string down different branches. Annotations are for the checker and erase at runtime, so the print is the runtime result.
 
-```js KindBranch.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function kind(value) {
+```ts KindBranch.ts run
+// Annotations are for the checker and erase at runtime; unknown must be narrowed before use.
+function kind(value: unknown): string {
   if (typeof value === "number") return "narrowed:number:" + value;
   if (typeof value === "string") return "narrowed:string:" + value;
   return "rejected";
 }
-console.log(kind(199));
-console.log(kind("199"));
+const price: number = 199;
+const priceText: string = "199";
+console.log(kind(price));
+console.log(kind(priceText));
 console.log(kind(null));
 ```
 
@@ -64,16 +65,15 @@ Write the wrong move down, then replace it. A learner writes price + fee and tru
 
 ### 2.2 Narrow before you add
 
-Start with the definition, then place it on a real screen. This definition is Narrowing. Narrowing is a check that leaves one possible shape and throws away the others for the lines that follow. A Swiggy total function returns rejected for the text 199, and it returns 219 only after both inputs are numbers. Read the printed word narrowed. That word is the proof that the math sat inside the safe branch. The checker would refuse the bad call if the parameter type were number. The sample shows the same idea with a runtime test. When you speak, keep the rejected branch separate from the number branch.
+Start with the definition, then place it on a real screen. This definition is Narrowing. Narrowing is a check that leaves one possible shape and throws away the others for the lines that follow. A Swiggy total function returns rejected for the text 199, and it returns 219 only after both inputs are numbers. Read the printed word narrowed. That word is the proof that the math sat inside the safe branch. The parameters are unknown, so the checker allows the text call and the runtime guard rejects it. If a parameter type were number, the checker would refuse that same call before any run. When you speak, keep the rejected branch separate from the number branch.
 
 In review, hunt for this pattern first. A guard that always returns true does not narrow anything. The branch structure looks safe, but both shapes still reach the plus sign. Test typeof against the string number, and keep the addition inside that block. A fee line that sits outside the if still concatenates, even when another line inside the if is careful. The safe math has to live inside the narrowed branch, not beside it.
 
-This file is plain Node. Addition runs only after both values have been narrowed to numbers. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. Both parameters are unknown, and addition runs only after the runtime guard narrows both values to numbers. Annotations erase at runtime, so the print is the runtime result.
 
-```js PriceSum.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function total(price, fee) {
+```ts PriceSum.ts run
+// Boundary values arrive as unknown; addition runs only inside the narrowed branch.
+function total(price: unknown, fee: unknown): string {
   if (typeof price !== "number" || typeof fee !== "number") return "rejected";
   return "narrowed:" + (price + fee);
 }
@@ -216,7 +216,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Write one small file yourself today and run it. Write a function that rejects a text price and prints a fee added only to a numeric price. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Swiggy. It is your practice, so do not invent a private number.
+Write one small TypeScript file yourself today and run it. Write a function that rejects a text price and prints a fee added only to a numeric price. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Swiggy. It is your practice, so do not invent a private number.
 
 ## Q&A
 

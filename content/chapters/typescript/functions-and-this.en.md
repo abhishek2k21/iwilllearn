@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A function type is the idea to name first. A function type names the arguments and the return, so the checker can reject a bad call before the fare is computed. An Ola fare that expects kilometres as a number should reject the text 3, which the sample prints as rejected. Read the signature before the body. If you cannot tell what comes out, the type is not finished. The signature is compile time and it is erased. The typeof test inside the sample is the runtime partner that actually branches. When you speak, keep the signature separate from the runtime guard.
+A function type is the idea to name first. A function type names the arguments and the return, so the checker can reject a bad call before the fare is computed. An Ola fare that expects kilometres as a number will not even accept the text 3 in typed code; the sample sends the text through the unknown boundary readFare, which prints rejected. Read the signature before the body. If you cannot tell what comes out, the type is not finished. The signature is compile time and it is erased. The typeof test inside readFare is the runtime partner that actually branches. When you speak, keep the signature separate from the runtime guard.
 
 Retire this slip before it becomes a habit. this is treated as a compile-time value that will be correct no matter how the function is called. The annotation can describe the expected this, but the call expression is what binds it at runtime. Call methods as methods, or bind them, and use an arrow when you mean the surrounding value. The Ola sample prints method:5, then TypeError for a bare call, then bound:6, then arrow:6. A function type checks the arguments. this is decided by the way the function is called.
 
@@ -21,23 +21,30 @@ Retire this slip before it becomes a habit. this is treated as a compile-time va
 
 ### 1.1 Parameters and return
 
-Fare signature is the idea to name first. The fare signature says kilometres is a number, the tip may be absent, and the successful return is a number. Three Ola kilometres with no tip print narrowed:30, and the same ride with a tip of 5 prints narrowed:35. Pass the text 3. The sample prints rejected, which is the branch that refused to multiply text. A checker would mark that text call if the parameter were number. The guard is what remains after erasure. When you speak, keep parameters separate from the return.
+Fare signature is the idea to name first. The fare signature says kilometres is a number, the tip may be absent, and the successful return is a number. Three Ola kilometres with no tip print narrowed:30, and the same ride with a tip of 5 prints narrowed:35. The overload signatures of fare write exactly those two call shapes, and the tip defaults to 0. The text 3 cannot enter the typed fare at all, so the sample sends it through the unknown boundary readFare, which prints rejected. The guard is what remains after erasure. When you speak, keep parameters separate from the return.
 
 Retire this slip before it becomes a habit. The tip is optional, so any value including text is accepted and then added. Optional means the argument may be missing. It does not mean the argument may be any type. Default only the undefined case to zero, and reject a tip that is not a number. A text tip on an Ola fare should not become a quiet zero, or the rider is undercharged without a trace. Optional means absent or present. Present still has to match the type.
 
-This file is plain Node. A missing optional tip counts as zero, and text kilometres are rejected. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. The overload signatures of fare, the tip default, and the ...extras rest parameter are all in the types, and tip?: number is optional in FareFn. Text kilometres arrive only through the unknown boundary readFare and print rejected.
 
-```js FareTip.js run
+```ts FareTip.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function fare(km, tip) {
-  const extra = tip === undefined ? 0 : tip;
-  if (typeof km !== "number" || typeof extra !== "number") return "rejected";
-  return "narrowed:" + (km * 10 + extra);
+// Overload signatures are type-only and erase; only the implementation runs. tip defaults to 0 and extras is a rest parameter.
+function fare(km: number): number;
+function fare(km: number, tip: number, ...extras: number[]): number;
+function fare(km: number, tip: number = 0, ...extras: number[]): number {
+  return km * 10 + tip + extras.reduce((sum, extra) => sum + extra, 0);
 }
-console.log(fare(3));
-console.log(fare(3, 5));
-console.log(fare("3", 5));
+type FareFn = (km: number, tip?: number) => number;
+const fareFn: FareFn = fare;
+function readFare(km: unknown, tip?: unknown): string {
+  const extra: unknown = tip === undefined ? 0 : tip;
+  if (typeof km !== "number" || typeof extra !== "number") return "rejected";
+  return "narrowed:" + fare(km, extra);
+}
+console.log("narrowed:" + fareFn(3));
+console.log("narrowed:" + fare(3, 5));
+console.log(readFare("3", 5));
 ```
 
 **Expected output**
@@ -58,18 +65,22 @@ Say the trap out loud so you can hear it. Number(tip) is used on everything, so 
 
 ### 2.1 A method call
 
-One case you can retell is enough to show that you understand Method this. When you call a function as a method, this is the object before the dot. That is a runtime rule. The Ola ride starts at 4 km. ride.add() prints method:5 because this was the ride. Copy the function to fn and call fn(). The sample prints lost:TypeError under strict mode. bind fixes that call. The next line prints bound:6, which means this was the ride again and the kilometre increased. When you speak, keep a method call separate from a bare call.
+One case you can retell is enough to show that you understand Method this. When you call a function as a method, this is the object before the dot. That is a runtime rule. The Ola ride starts at 4 km. ride.add() prints method:5 because this was the ride. In typed code the checker stops you copying the function to fn and calling fn(), so the sample uses a cast to simulate an untyped timer caller that lost the receiver. The sample prints lost:TypeError under strict mode. bind fixes that call. The next line prints bound:6, which means this was the ride again and the kilometre increased. When you speak, keep a method call separate from a bare call.
 
 Write the wrong move down, then replace it. A this: Ride annotation is trusted to keep this correct inside a timer callback. The annotation is erased. The timer calls the function without the ride in front of the dot. Pass a bound function, or an arrow that reads the ride from the surrounding scope. An Ola meter callback that was not bound throws or updates the wrong target, even if the source mentioned this: Ride. A this annotation helps the checker. bind or an arrow decides the runtime target.
 
-This file is plain Node. A method call sets this, a bare call throws, and bind and an arrow are different fixes. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. add(this: Ride) states the expected receiver, but bind or an arrow is what decides the runtime this. The cast on the bare call only simulates an untyped timer caller; do not copy it, bind instead.
 
-```js RideThis.js run
+```ts RideThis.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-const ride = {
+// this: Ride tells the checker which receiver add expects. It does not bind this at runtime.
+interface Ride {
+  km: number;
+  add(this: Ride): number;
+}
+const ride: Ride = {
   km: 4,
-  add() {
+  add(this: Ride): number {
     this.km += 1;
     return this.km;
   },
@@ -77,14 +88,15 @@ const ride = {
 console.log("method:" + ride.add());
 let lost = "ok";
 try {
-  const fn = ride.add;
+  // The checker would stop a bare fn() call. This cast only simulates an untyped timer or button that lost the receiver; do not copy it, bind instead.
+  const fn = ride.add as unknown as () => number;
   fn();
 } catch (error) {
-  lost = error.name;
+  lost = error instanceof Error ? error.name : "unknown";
 }
 console.log("lost:" + lost);
 console.log("bound:" + ride.add.bind(ride)());
-const arrow = () => "arrow:" + ride.km;
+const arrow = (): string => "arrow:" + ride.km;
 console.log(arrow());
 ```
 
@@ -149,8 +161,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. The shape of a function.** Fare signature is the idea to name first. The fare signature says kilometres is a number, the tip may be absent, and the successful return is a number. Three Ola kilometres with no tip print narrowed:30, and the same ride with a tip of 5 prints narrowed:35. Pass the text 3. The sample prints rejected, which is the branch that refused to multiply text. A checker would mark that text call if the parameter were number. The guard is what remains after erasure. When you speak, keep parameters separate from the return.
-- **2. this.** One case you can retell is enough to show that you understand Method this. When you call a function as a method, this is the object before the dot. That is a runtime rule. The Ola ride starts at 4 km. ride.add() prints method:5 because this was the ride. Copy the function to fn and call fn(). The sample prints lost:TypeError under strict mode. bind fixes that call. The next line prints bound:6, which means this was the ride again and the kilometre increased. When you speak, keep a method call separate from a bare call.
+- **1. The shape of a function.** Fare signature is the idea to name first. The fare signature says kilometres is a number, the tip may be absent, and the successful return is a number. Three Ola kilometres with no tip print narrowed:30, and the same ride with a tip of 5 prints narrowed:35. The overload signatures of fare write exactly those two call shapes, and the tip defaults to 0. The text 3 cannot enter the typed fare at all, so the sample sends it through the unknown boundary readFare, which prints rejected. The guard is what remains after erasure. When you speak, keep parameters separate from the return.
+- **2. this.** One case you can retell is enough to show that you understand Method this. When you call a function as a method, this is the object before the dot. That is a runtime rule. The Ola ride starts at 4 km. ride.add() prints method:5 because this was the ride. In typed code the checker stops you copying the function to fn and calling fn(), so the sample uses a cast to simulate an untyped timer caller that lost the receiver. The sample prints lost:TypeError under strict mode. bind fixes that call. The next line prints bound:6, which means this was the ride again and the kilometre increased. When you speak, keep a method call separate from a bare call.
 - **3. Callbacks.** A callback type is the idea to name first. A callback type says which argument the handler will receive and whether anyone will use what it returns. An Ola pay button can pass a number fare into a handler, and the button does not need a value back. If the handler type says void, a line that stores the call's result is using a value the type told you to ignore. void does not mean the function is forbidden from returning. It means the caller must not depend on that return. When you speak, keep the argument separate from an ignored return.
 - **4. How to say it.** One case you can retell is enough to show that you understand Two sentences. One sentence covers the function type. A second sentence covers this, because they fail in different places. You can say an Ola fare takes a number and returns a number, and then say a meter method needs a method call or bind. If your answer only mentions types, add the call-style sentence before you stop. The sample is the evidence: rejected for text kilometres, TypeError for a bare method, and a number after bind. When you speak, keep the function type separate from the call style.
 - **5. Edge.** If the signature is any, the body can be careful while the caller stays unsafe.
@@ -187,7 +199,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** A method call sets this to that object, and a bare call throws in strict mode.
 
 1. The first ride.add call prints method:5.
-2. The detached function throws a TypeError.
+2. The detached function throws a TypeError on a bare call, and in typed code the checker stops that bare call first.
 3. bind hands that same object back.
 
 **Edges:** this is not set automatically by a compile-time annotation.
@@ -223,7 +235,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** A this annotation informs the checker, but the real this is created at runtime by the call style.
 
 1. ride.add() is method style.
-2. fn() is bare style and throws in strict mode.
+2. The cast-made fn() is bare style and throws in strict mode, because the checker stops a typed bare call first.
 3. The annotation is erased, and the call style remains.
 
 **Edges:** A correct annotation does not save a wrong call at runtime.
@@ -231,7 +243,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Write one small file yourself today and run it. Write a fare function that turns 3 km into 30 when the tip is omitted, and into 35 when the tip is 5. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Ola. It is your practice, so do not invent a private number.
+Write one small file yourself today and run it. Write a typed fare(km: number, tip?: number): number function that turns 3 km into 30 when the tip is omitted, and into 35 when the tip is 5. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Ola. It is your practice, so do not invent a private number.
 
 ## Q&A
 
@@ -254,7 +266,7 @@ Name the edge as well. Treating a text tip as zero is a hidden bug. It matters b
 :::qa
 Why does this break when you pull a function off its object?
 ---
-The direct answer is this. A method call sets this to that object, and a bare call throws in strict mode. The first ride.add call prints method:5. A small Ola scene makes the point concrete. The detached function throws a TypeError. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. A method call sets this to that object, and a bare call throws in strict mode. The first ride.add call prints method:5. A small Ola scene makes the point concrete. The detached function throws a TypeError on a bare call, and in typed code the checker stops that bare call first. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. this is not set automatically by a compile-time annotation. It matters because a later review gets stuck on this part. bind hands that same object back. If that part is missing, the happy path still sounds fine and the review fails later. When you need a callback, use bind or an arrow that closes over the ride.
 :::
@@ -278,7 +290,7 @@ Name the edge as well. A void function may still return a value, and the caller 
 :::qa
 Why is a this annotation different from runtime this?
 ---
-The direct answer is this. A this annotation informs the checker, but the real this is created at runtime by the call style. ride.add() is method style. A small Ola scene makes the point concrete. fn() is bare style and throws in strict mode. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. A this annotation informs the checker, but the real this is created at runtime by the call style. ride.add() is method style. A small Ola scene makes the point concrete. The cast-made fn() is bare style and throws in strict mode, because the checker stops a typed bare call first. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. A correct annotation does not save a wrong call at runtime. It matters because a later review gets stuck on this part. The annotation is erased, and the call style remains. If that part is missing, the happy path still sounds fine and the review fails later. When you register a callback, use bind so the call style stays like a method.
 :::

@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Give the picture a name before you touch the tools. The name is Server data. In the app router a server component can read data on the server and include it in the HTML, which is SSR of that content. A Swiggy menu can print ready:idli from the server, while loading, error:timeout, and empty stay different screens. Do not fetch the public menu only in useEffect if you want it in the first HTML. loading.js covers the wait. error.js covers failure. The page itself renders empty or the list. This file is a concept-model. When you speak, keep the server read separate from the four screens.
+Give the picture a name before you touch the tools. The name is Server data. In the app router a server component can read data on the server and include it in the HTML, which is SSR of that content. A Swiggy menu can print ready:idli from the server, while loading, error:timeout, and empty stay different screens. Do not fetch the public menu only in useEffect if you want it in the first HTML. loading.js covers the wait. error.js covers failure. The page itself renders empty or the list. The js files below are concept models; the tsx files are real Next.js code. When you speak, keep the server read separate from the four screens.
 
 Say the trap out loud so you can hear it. An empty menu and a timeout share one error string. The user cannot tell whether to retry or whether the kitchen has no dishes. Keep loading, error, empty, and ready as four results. Swiggy's sample prints four different lines so the branches stay obvious. I read the menu on the server, and I render loading, error, empty, and ready as different UI.
 
@@ -46,6 +46,49 @@ console.log(readPlace("browser-secret"));
 read:server
 read:client
 rejected
+```
+
+The tsx fences in this chapter are real Next.js App Router code for your own project, but CI here does not run Next, so they are not executed or verified by the build. The js fences are the runnable concept models, and their printed output is checked. In a real app this read is an async server component; the independent menu and offers fetches start together with Promise.all instead of waiting one after another, and a failed fetch throws to error.tsx while an empty list is just UI.
+
+```tsx app/menu/page.tsx
+type Dish = { id: string; name: string; price: number };
+type Offer = { id: string; label: string };
+
+async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return (await res.json()) as T;
+}
+
+// Async server component: this runs only on the server, so any
+// token used here never reaches the browser bundle.
+export default async function MenuPage() {
+  // Independent reads start together instead of one after another.
+  const [dishes, offers] = await Promise.all([
+    getJson<Dish[]>("https://api.example.com/menu"),
+    getJson<Offer[]>("https://api.example.com/offers"),
+  ]);
+
+  if (dishes.length === 0) return <p>No dishes today.</p>;
+
+  return (
+    <main>
+      <h1>Menu</h1>
+      <ul>
+        {offers.map((offer) => (
+          <li key={offer.id}>{offer.label}</li>
+        ))}
+      </ul>
+      <ul>
+        {dishes.map((dish) => (
+          <li key={dish.id}>
+            {dish.name} - Rs. {dish.price}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
 ```
 
 ### 1.2 Four results
@@ -89,6 +132,43 @@ One case you can retell is enough to show that you understand A segment wait. lo
 
 Write the wrong move down, then replace it. The root loading.js replaces the whole shop on every order click. The wait was placed too high, so the header unmounts. Put loading.js next to the slow page.js. Swiggy orders can wait inside the account layout without hiding the logo. I put loading.js beside the slow segment, not over the whole app.
 
+loading.tsx is the segment-level version of this boundary; a Suspense boundary inside the page streams just the slow part while the heading renders first.
+
+```tsx app/orders/page.tsx
+import { Suspense } from "react";
+
+type Order = { id: string; item: string };
+
+async function OrderList() {
+  const res = await fetch("https://api.example.com/orders", {
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Orders failed: ${res.status}`);
+  const orders = (await res.json()) as Order[];
+
+  if (orders.length === 0) return <p>No orders yet.</p>;
+  return (
+    <ul>
+      {orders.map((order) => (
+        <li key={order.id}>{order.item}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default function OrdersPage() {
+  return (
+    <main>
+      <h1>Orders</h1>
+      {/* Only this part waits; the heading above renders first. */}
+      <Suspense fallback={<p>Loading orders...</p>}>
+        <OrderList />
+      </Suspense>
+    </main>
+  );
+}
+```
+
 ### 2.2 error.js
 
 Start with the definition, then place it on a real screen. This definition is error.js. error.js is the UI for an unexpected failure in that segment, with a way to retry. Swiggy can show error:timeout with a retry, and not-found when the dish id does not exist. A retry that cannot succeed, such as a missing id, should not be the only action. Empty is still the page, not error.js. When you speak, keep error.js separate from not-found.
@@ -119,7 +199,7 @@ Write the wrong move down, then replace it. The answer only names a data library
 
 ### 4.2 The model
 
-Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in prints where you read and which screen you show. It does not call a kitchen API. MenuView.js and ReadPlace.js are the Swiggy lesson files. The words timeout and idli are lesson labels, not a private menu. In the app, the server component returns the ready list or the empty message, and loading.js covers the wait. When you speak, keep the print separate from a live menu.
+Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in prints where you read and which screen you show. It does not call a kitchen API. MenuView.js and ReadPlace.js are the Swiggy js model files. The words timeout and idli are lesson labels, not a private menu. In the app, the server component returns the ready list or the empty message, and loading.js covers the wait. When you speak, keep the print separate from a live menu.
 
 In review, hunt for this pattern first. The sample is quoted as Swiggy's internal timeout string. It is a lesson word so the branch is visible. Say a menu screen could show these four results. Swiggy is the picture of a menu, not a quoted payload. The prints are lesson labels for a server menu and its four screens.
 

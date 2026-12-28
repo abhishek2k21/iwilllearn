@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A deploy is the idea to name first. A deploy is taking a built app onto a host so people can open it. Preview is a check host. Production is the host people use. An Amazon shop build prints host:preview, host:production, and rejected for an empty env. A secret such as PAY_KEY stays on the server. NEXT_PUBLIC_SITE can be read in the browser. This file is a concept-model of hosts and names. It does not deploy a real site and it does not invent a company's traffic numbers. When you speak, keep preview separate from production.
+A deploy is the idea to name first. A deploy is taking a built app onto a host so people can open it. Preview is a check host. Production is the host people use. An Amazon shop build prints host:preview, host:production, and rejected for an empty env. A secret such as PAY_KEY stays on the server. NEXT_PUBLIC_SITE can be read in the browser. The js files below are concept models of hosts and names, and the tsx files are real Next.js code. This chapter does not deploy a real site and it does not invent a company's traffic numbers. When you speak, keep preview separate from production.
 
 Retire this slip before it becomes a habit. PAY_KEY is named NEXT_PUBLIC_PAY_KEY so the browser can charge cards. Anything with the public prefix is shipped in the client bundle and can be read. Keep the key as PAY_KEY on the server. The browser only gets a public site name. Amazon's sample prints client:NEXT_PUBLIC_SITE and server:PAY_KEY. I put secrets on the server. I put only public names in the client bundle.
 
@@ -54,6 +54,20 @@ Give the picture a name before you touch the tools. The name is Build and start.
 
 Say the trap out loud so you can hear it. The team starts the host from uncommitted files because the branch build was red. Nobody can rebuild that host later. The red errors were skipped. Fix the build, then start the output the build produced. An Amazon host should serve a built artifact, not a laptop folder. I start the output of a green build. I do not start a red one.
 
+The tsx fences in this chapter are real Next.js App Router code for your own project, but CI here does not run Next, so they are not executed or verified by the build. The js fences are the runnable concept models, and their printed output is checked. For self-hosting or Docker, output: "standalone" makes the build produce a small self-contained server; a managed platform such as Vercel does not need it.
+
+```tsx next.config.ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  // Standalone output: a small self-contained server for
+  // self-hosting or Docker. Managed platforms do not need it.
+  output: "standalone",
+};
+
+export default nextConfig;
+```
+
 ## 2. Env
 
 ### 2.1 The public prefix
@@ -82,6 +96,48 @@ client:NEXT_PUBLIC_SITE
 server:PAY_KEY
 ```
 
+In the app, metadata reads the public env name, generateStaticParams pre-renders the known product slugs at build time, and params is awaited because it is a Promise in Next.js 15.
+
+```tsx app/products/[slug]/page.tsx
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+// NEXT_PUBLIC_ names may reach the browser; secrets must not use it.
+export const metadata: Metadata = {
+  title: process.env.NEXT_PUBLIC_SITE ?? "Shop",
+  description: "Product page",
+};
+
+type Product = { slug: string; name: string; price: number };
+
+// Known slugs are pre-rendered at build time.
+export async function generateStaticParams() {
+  const res = await fetch("https://api.example.com/products");
+  if (!res.ok) throw new Error(`Products failed: ${res.status}`);
+  const products = (await res.json()) as Product[];
+  return products.map((product) => ({ slug: product.slug }));
+}
+
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const res = await fetch(`https://api.example.com/products/${slug}`);
+  if (res.status === 404) notFound();
+  if (!res.ok) throw new Error(`Product failed: ${res.status}`);
+  const product = (await res.json()) as Product;
+
+  return (
+    <main>
+      <h1>{product.name}</h1>
+      <p>Rs. {product.price}</p>
+    </main>
+  );
+}
+```
+
 ### 2.2 Not in git
 
 Start with the definition, then place it on a real screen. This definition is Where values live. Commit an example of the names. Set the real values on the host. Preview and production can differ. Amazon's PAY_KEY is a host setting, not a line in the repo. If a secret was committed, rotate it. Deleting the file later does not erase history. Do not paste the key into chat, a ticket, or a screenshot. When you speak, keep the example file separate from the host env.
@@ -106,7 +162,7 @@ Say the trap out loud so you can hear it. The team deletes a column and says rol
 
 ### 4.1 Three points
 
-One case you can retell is enough to show that you understand Three points. Name the two hosts, say where the secret lives, and say traffic waits for health. Amazon's two files show the hosts and the env prefix. Do not quote a company's deploy count or uptime. Mention rollback does not undo a migration. When you speak, keep health separate from traffic.
+One case you can retell is enough to show that you understand Three points. Name the two hosts, say where the secret lives, and say traffic waits for health. Amazon's two js model files show the hosts and the env prefix. Do not quote a company's deploy count or uptime. Mention rollback does not undo a migration. When you speak, keep health separate from traffic.
 
 Write the wrong move down, then replace it. The answer says the site is live because it ran on a laptop. The laptop is not the production host and may not have the host env. Say the build is green on the host, health is ok, then traffic moves. An Amazon page on a laptop is not the shop customers open. I ship a green build to the right host, with secrets on the server, after health is ok.
 
@@ -137,7 +193,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **1. Two hosts.** Two hosts is the idea to name first. Preview is where you look at a branch. Production is where customers are. An empty env is not a host. Amazon prints host:preview, host:production, and rejected. Do not share a preview URL as the real shop link. Preview can use test keys. Production uses the real server key, still not in the browser. When you speak, keep preview separate from production.
 - **2. Env.** One case you can retell is enough to show that you understand NEXT_PUBLIC. A name that starts with NEXT_PUBLIC is available in the browser bundle. Every other env name stays on the server. Amazon prints client:NEXT_PUBLIC_SITE and server:PAY_KEY. Assume the client bundle is public. Do not hide a key by hoping nobody looks. Server code can read PAY_KEY. A client component cannot, unless you wrongly add the prefix. When you speak, keep a public name separate from a server name.
 - **3. Health and rollback.** A health route is the idea to name first. A health route returns a small ok when the process is ready. Traffic moves to the new host only after that. An Amazon deploy can keep the old host until the new health route says ok. The body is ok, not a list of orders or a password. A failed health check is a reason to keep the old build, not a reason to ignore it. When you speak, keep health separate from the shop page.
-- **4. How to say it.** One case you can retell is enough to show that you understand Three points. Name the two hosts, say where the secret lives, and say traffic waits for health. Amazon's two files show the hosts and the env prefix. Do not quote a company's deploy count or uptime. Mention rollback does not undo a migration. When you speak, keep health separate from traffic.
+- **4. How to say it.** One case you can retell is enough to show that you understand Three points. Name the two hosts, say where the secret lives, and say traffic waits for health. Amazon's two js model files show the hosts and the env prefix. Do not quote a company's deploy count or uptime. Mention rollback does not undo a migration. When you speak, keep health separate from traffic.
 - **5. Edge.** Do not turn a preview URL into a public marketing link.
 
 ## Practice Questions

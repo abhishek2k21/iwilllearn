@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki The app router kya hai. App router app ke neeche ke folders ko URLs banata hai. page.js file us folder ke path ki screen hai. Myntra shop app/page.js ko / banati hai, app/orders/page.js ko /orders, aur app/orders/[id]/page.js ko /orders/:id. Bina page.js ka folder apna URL nahi banta. Woh helpers rakh sakta hai. loading.js aur error.js page ke bagal ki special files hain, extra routes nahi. Yeh lesson map ko Node mein model karta hai kyunki Next.js CI mein nahi chalta. Bolte waqt folder ko URL se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki The app router kya hai. App router app ke neeche ke folders ko URLs banata hai. page.js file us folder ke path ki screen hai. Myntra shop app/page.js ko / banati hai, app/orders/page.js ko /orders, aur app/orders/[id]/page.js ko /orders/:id. Bina page.js ka folder apna URL nahi banta. Woh helpers rakh sakta hai. loading.js aur error.js page ke bagal ki special files hain, extra routes nahi. Yeh lesson map ko Node model se verify karta hai aur asli Next tsx bhi dikhata hai, kyunki Next.js CI mein nahi chalta. Bolte waqt folder ko URL se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Folder ki har file ko public URL maan liya jaata hai. Sirf conventions, jaise page.js, routes banati hain. Component file folder ke liye private hai. Screen ka naam page.js rakho. Helpers ka naam kuch aur rakho. page.js ke bagal ki Myntra OrderCard.js /orders/OrderCard bankar nahi khulni chahiye. page.js route banati hai. Folder ki doosri files nahi.
 
@@ -55,6 +55,36 @@ Tools se pehle picture ka naam lo. Naam A segment hai. [id] naam ka folder ek dy
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Folder ka naam bina brackets ke id hai, isliye sirf literal path /orders/id maujood hai. Bina brackets ke naam fixed text hai, param nahi. Folder ka naam [id] rakho. Myntra order 1042 404 ho jayega agar folder literal id ho. Square brackets param banate hain. Plain folder naam literal hai.
 
+Neeche wala tsx fence asli Next.js App Router code hai, lekin CI mein execute nahi hota kyunki Next yahan install nahi hai; upar wala js fence runnable concept model hai jiska output verify hota hai. Is page mein `params` ek Promise hai (Next 15), isliye `await` ke baad `id` milti hai, aur `generateMetadata` wahi id title mein use karta hai. Folder `app/orders/[id]/` hi URL `/orders/1042` banata hai.
+
+```tsx app/orders/[id]/page.tsx
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+const ORDERS: Record<string, { item: string; status: string }> = {
+  "1042": { item: "Running shoes", status: "Shipped" },
+};
+
+type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  return { title: `Order ${id}` };
+}
+
+export default async function OrderPage({ params }: Props) {
+  const { id } = await params;
+  const order = ORDERS[id];
+  if (!order) notFound();
+  return (
+    <main>
+      <h1>Order {id}</h1>
+      <p>{order.item} — {order.status}</p>
+    </main>
+  );
+}
+```
+
 ## 2. Special files
 
 ### 2.1 loading aur error
@@ -87,6 +117,30 @@ error-ui
 page
 ```
 
+Asli app mein yahi segment `loading.tsx` aur `error.tsx` bhi rakh sakta hai: `loading.tsx` default-export skeleton return karta hai jo Next page ke wait karte waqt dikhata hai, aur `error.tsx` client component hota hai jo `reset()` se segment dobara render karne ki koshish karta hai.
+
+```tsx app/orders/[id]/error.tsx
+"use client";
+
+export default function OrderError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  return (
+    <main>
+      <h1>This order could not load</h1>
+      <p>{error.message}</p>
+      <button type="button" onClick={() => reset()}>
+        Try again
+      </button>
+    </main>
+  );
+}
+```
+
 ### 2.2 Private files
 
 Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Colocation hai. Helpers page.js ke bagal mein reh sakte hain bina route bane, kyunki file ka naam convention nahi hai. Myntra OrderCard.js page import karti hai aur uska apna URL nahi hota. Agar helper ka achanak URL ho, to aapne galti se use page.js naam diya. Parentheses wale route groups folders ko organise kar sakte hain bina URL segment jode. Yeh optional structure hai, naya public path nahi. Bolte waqt helper ko page.js se alag rakho, kyunki yeh dono ek cheez nahi hote.
@@ -117,7 +171,7 @@ Galat move likh lo, phir use badal do. Yeh isliye karo. Khula order module varia
 
 ### 4.2 Model ki seema
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in file name se URL tak ka pure map hai. Woh Next start nahi karta aur JSX compile nahi karta. AppRoutes.js aur SpecialFiles.js Myntra paths aur special file kinds print karte hain. In files mein JSX paste karke yeh expect mat karo ki CI use chalaye. Asli app mein wahi folders hote hain aur Next unhe serve karta hai. Lesson map hai. Bolte waqt map ko live server se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in file name se URL tak ka pure map hai. Woh Next start nahi karta aur JSX compile nahi karta. AppRoutes.js aur SpecialFiles.js Myntra paths aur special file kinds print karte hain. js model files mein JSX paste karke yeh expect mat karo ki CI use chalaye; tsx fences asli Next code hain, par CI unhe bhi execute nahi karta. Asli app mein wahi folders hote hain aur Next unhe serve karta hai. Lesson map hai. Bolte waqt map ko live server se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Printed paths ko Myntra ki private route list bata diya jaata hai. Woh home, orders, aur id ke lesson labels hain. Kaho ek shop folders ko aise map kar sakti hai. Myntra orders URL ki picture hai, internal diagram nahi. Prints page.js files se URLs tak ka lesson map hain.
 

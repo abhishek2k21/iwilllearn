@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition SSR hai. Server-side rendering, jise SSR kehte hain, ka matlab hai server browser ke draw se pehle page ka HTML banata hai. Netflix menu aise HTML ke roop mein aa sakta hai jisme pehle se Menu likha ho, jise sample kind server se mark karta hai. Hydration baad ka step hai jisme browser us server HTML pe event handlers aur state jodta hai taaki clicks chalne lagen. Sample phir hydrated aur true print karta hai. Server component useState call nahi kar sakta. use client wali file kar sakti hai. Yeh concept-model hai, chalta hua Next server nahi. Bolte waqt SSR ko hydration se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Pehle definition rakho, phir use asli screen pe baithao. Yeh definition SSR hai. Server-side rendering, jise SSR kehte hain, ka matlab hai server browser ke draw se pehle page ka HTML banata hai. Netflix menu aise HTML ke roop mein aa sakta hai jisme pehle se Menu likha ho, jise sample kind server se mark karta hai. Hydration baad ka step hai jisme browser us server HTML pe event handlers aur state jodta hai taaki clicks chalne lagen. Sample phir hydrated aur true print karta hai. Server component useState call nahi kar sakta. use client wali file kar sakti hai. js fences concept-model hain; neeche ke tsx fences asli Next code hain, par CI unhe execute nahi karta. Bolte waqt SSR ko hydration se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. SSR ko aise bataya jaata hai jaise server har click handle kare. Server ne HTML bheja. Click hydration ke baad browser mein chalta hai. Pehle HTML ke liye SSR kaho, aur use interactive banane ke liye hydration. Netflix play button tab tak kuch nahi karta jab tak hydration na ho, chahe title HTML mein pehle se ho. SSR HTML banata hai. Hydration clicks jodti hai.
 
@@ -88,11 +88,59 @@ state:yes
 rejected
 ```
 
+Neeche wala tsx fence asli server page hai — CI mein execute nahi hota, jabki upar wala js fence runnable model hai. Koi directive nahi hai, isliye yeh server component hai: titles server pe padhe jaate hain aur HTML mein jaate hain, aur client button ko sirf `title` prop milta hai.
+
+```tsx app/page.tsx
+import PlayButton from "./PlayButton";
+
+// Server-only data read: replace with a database call in a real app.
+async function getTitles(): Promise<string[]> {
+  return ["Menu", "Trending now"];
+}
+
+export default async function HomePage() {
+  const titles = await getTitles();
+  return (
+    <main>
+      <h1>Menu</h1>
+      <ul>
+        {titles.map((title) => (
+          <li key={title}>
+            {title} <PlayButton title={title} />
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
 ### 2.2 use client
 
 Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Client component hai. Client component woh file hai jise use client directive se mark kiya gaya ho. Woh state, effects, aur event handlers use kar sakti hai. Netflix play button client component hai. Uske aas paas ka page server component reh sakta hai. Sample ka state:yes wahi boundary hai. String edge rejected hai kyunki woh dono mein se koi nahi. Client component phir bhi pehle HTML ka hissa hota hai jab page server-render ho, aur phir hydrate hota hai. Bolte waqt use client ko server file se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Root layout use client se mark ho jaata hai isliye har page client bundle ban jaata hai. Client file ke imports apna tree browser mein kheench lete hain. Server ka fayda ghat jaata hai. Jis leaf ko state chahiye use mark karo, aur parents ko server components rehne do. Netflix layout client nahi hona chahiye sirf isliye ki ek button ko useState chahiye. Main use client us sabse chhoti file pe lagata hoon jise state ya events chahiye.
+
+Boundary asli code mein sirf pehli line hai: `'use client'` wali file state aur click handler rakh sakti hai, jabki use import karne wala page server component rehta hai. `PlayButton.tsx` ka apna URL nahi hai kyunki naam `page.tsx` nahi hai.
+
+```tsx app/PlayButton.tsx
+"use client";
+
+import { useState } from "react";
+
+export default function PlayButton({ title }: { title: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-pressed={playing}
+      onClick={() => setPlaying((value) => !value)}
+    >
+      {playing ? `Pause ${title}` : `Play ${title}`}
+    </button>
+  );
+}
+```
 
 ## 3. Data aur secrets
 

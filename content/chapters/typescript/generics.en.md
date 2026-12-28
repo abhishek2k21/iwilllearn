@@ -27,22 +27,29 @@ Retire this slip before it becomes a habit. The helper is annotated any because 
 
 ### 1.2 A type parameter
 
-Give the picture a name before you touch the tools. The name is T. T stands for the item type of this call. On a string list T is string, and on a number list T is number. The Flipkart sample prints narrowed:sku-a for a string list and narrowed:2 for a number list. The empty list prints rejected, because there is no first item whose type you could return. A checker uses T at compile time. The sample uses a runtime length test so the print matches the safe branch. When you speak, keep T on this call separate from the value that prints.
+Give the picture a name before you touch the tools. The name is T. T stands for the item type of this call. On a string list T is string, and on a number list T is number. The Flipkart sample prints narrowed:sku-a for a string list and narrowed:2 for a number list. The empty list prints rejected, because there is no first item whose type you could return. The checker uses T at compile time. first returns undefined for an empty list, and label prints that case as rejected. When you speak, keep T on this call separate from the value that prints.
 
-Say the trap out loud so you can hear it. first returns items[0] even when the length is zero, and the caller treats undefined as a SKU. The type parameter does not invent an item. An empty list has no T to hand back. Check the length, return a clear empty case, and only then read index zero. The sample's third line is rejected, which keeps a blank SKU off the product row. A generic first still has an empty-list case. T does not mean an item exists.
+Say the trap out loud so you can hear it. first returns items[0] even when the length is zero, and the caller treats undefined as a SKU. The type parameter does not invent an item. An empty list has no T to hand back. Check the length, return undefined for an empty list, and only then read index zero. The sample's third line is rejected, which keeps a blank SKU off the product row. A generic first still has an empty-list case. T does not mean an item exists.
 
-This file is plain Node. The first item prints only when the list is not empty. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. first<T> links the item type to the return type, Box<string> stores that same T, and an empty list gives undefined, which label prints as rejected. The types are compile time only; the prints are the runtime result, so match the two.
 
-```js FirstItem.js run
+```ts FirstItem.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function first(items) {
-  if (!Array.isArray(items) || items.length === 0) return "rejected";
-  return "narrowed:" + items[0];
+// first<T> links the item type to the return type, and Box<T> stores that same T. Types erase at runtime.
+interface Box<T> {
+  value: T;
 }
-console.log(first(["sku-a", "sku-b"]));
-console.log(first([2, 4]));
-console.log(first([]));
+function first<T>(items: readonly T[]): T | undefined {
+  return items.length === 0 ? undefined : items[0];
+}
+function label<T>(items: readonly T[]): string {
+  const item: T | undefined = first(items);
+  return item === undefined ? "rejected" : "narrowed:" + String(item);
+}
+const skuBox: Box<string> = { value: "sku-a" };
+console.log(label([skuBox.value, "sku-b"]));
+console.log(label([2, 4]));
+console.log(label<string>([]));
 ```
 
 **Expected output**
@@ -57,7 +64,7 @@ rejected
 
 ### 2.1 Wrap and read
 
-One case you can retell is enough to show that you understand A generic box. A generic box stores T and returns T, so a string in a box does not come out as a number. A Flipkart cart line can box a SKU string, and the code that opens the box still sees a string. If the get method is typed as any, the box forgot its promise. If it is typed as T, the promise holds. This is a compile-time promise. At runtime the box is just an object holding a value. When you speak, keep the value in separate from the value out.
+One case you can retell is enough to show that you understand A generic box. A generic box stores T and returns T, so a string in a box does not come out as a number. A Flipkart cart line can box a SKU string, and the code that opens the box still sees a string. If the value field is typed as any, the box forgot its promise. If it is value: T, as in Box<string>, the promise holds. This is a compile-time promise. At runtime the box is just an object holding a value. When you speak, keep the value in separate from the value out.
 
 Write the wrong move down, then replace it. The box is reused to store a number after it was created for a string SKU. One variable cannot honestly be both promises unless the type was any. Make a new box for the number, or type the box as a union on purpose if both are legal. A SKU box and a price box on a Flipkart card should be two values, not one overwritten slot. A box of T returns T. If I need another type, I use another box.
 
@@ -71,25 +78,48 @@ In review, hunt for this pattern first. The input is T and the output is hard-co
 
 ### 3.1 extends a shape
 
-A constraint is the idea to name first. A constraint such as extends a shape with id says T may be richer, but it must have the fields you read. The Flipkart sample finds sku-2 because that object has a matching id, and it prints narrowed:sku-2. Pass a string where an array is required. The sample prints rejected, which is the runtime form of a failed constraint. At compile time the constraint stops you from calling find on items that have no id. any would have allowed the call. When you speak, keep the minimum shape separate from a richer product.
+A constraint is the idea to name first. A constraint such as extends a shape with id says T may be richer, but it must have the fields you read. The Flipkart sample finds sku-2 because that object has a matching id, and it prints narrowed:sku-2. The checker would stop a string being passed to the typed findById, so the sample sends it through the unknown boundary readCatalog and prints rejected. At compile time the T extends HasId constraint stops you from calling findById on items that have no id, and a richer type such as Product comes back with its price field. any would have allowed the call. When you speak, keep the minimum shape separate from a richer product.
 
 Retire this slip before it becomes a habit. The constraint demands the entire product, including price and title, when the helper only compares id. Callers with a small id object then cannot use a helper that would have worked. Constrain only the fields you read. Let the rest of the product stay flexible. A wishlist row and a cart row can both be found by id if both have an id, even when their other fields differ. A constraint should be the smallest shape I actually read, not the biggest object in the app.
 
-This file is plain Node. A constraint-style check reads id only when the item is an object. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is real TypeScript. findById<T extends HasId> is the constraint, Catalog<T> is a generic interface, and readCatalog puts a runtime guard on the unknown boundary. Match the prints from both the typed call and the boundary call.
 
-```js FindById.js run
+```ts FindById.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function findById(items, id) {
-  if (!Array.isArray(items)) return "rejected";
-  for (const item of items) {
-    if (item && typeof item === "object" && item.id === id) return "narrowed:" + item.id;
-  }
-  return "missing";
+// T extends HasId is the constraint: T may be richer, but id must exist. Unknown data still needs a runtime guard.
+interface HasId {
+  id: string;
 }
-console.log(findById([{ id: "sku-1" }, { id: "sku-2" }], "sku-2"));
-console.log(findById([{ id: "sku-1" }], "sku-9"));
-console.log(findById("nope", "sku-1"));
+interface Catalog<T extends HasId> {
+  items: readonly T[];
+}
+interface Product extends HasId {
+  price: number;
+}
+function findById<T extends HasId>(catalog: Catalog<T>, id: string): T | undefined {
+  return catalog.items.find((item) => item.id === id);
+}
+function isHasId(value: unknown): value is HasId {
+  return typeof value === "object" && value !== null && "id" in value && typeof value.id === "string";
+}
+function readCatalog(input: unknown, id: string): string {
+  if (!Array.isArray(input)) return "rejected";
+  const items: HasId[] = [];
+  for (const item of input) {
+    if (!isHasId(item)) return "rejected";
+    items.push(item);
+  }
+  const found = findById({ items }, id);
+  return found ? "narrowed:" + found.id : "missing";
+}
+const products: Product[] = [
+  { id: "sku-1", price: 100 },
+  { id: "sku-2", price: 200 },
+];
+const found: Product | undefined = findById({ items: products }, "sku-2");
+console.log(found ? "narrowed:" + found.id : "missing");
+console.log(readCatalog(products, "sku-9"));
+console.log(readCatalog("nope", "sku-1"));
 ```
 
 **Expected output**
@@ -102,7 +132,7 @@ rejected
 
 ### 3.2 A bad value stays out
 
-Give the picture a name before you touch the tools. The name is Two gates. The constraint is the compile-time gate, and a runtime guard is the second gate for data the checker never saw. FindById rejects the string nope before it loops, and it returns missing when the id is simply not in the list. Those are different results. rejected means the container was wrong. missing means the container was right and the id was absent. A generic cannot replace that second gate, because erasure removed T before the JSON arrived. When you speak, keep rejected separate from missing.
+Give the picture a name before you touch the tools. The name is Two gates. The constraint is the compile-time gate, and a runtime guard is the second gate for data the checker never saw. readCatalog rejects the string nope before findById ever runs, and it returns missing when the id is simply not in the list. Those are different results. rejected means the container was wrong. missing means the container was right and the id was absent. A generic cannot replace that second gate, because erasure removed T before the JSON arrived. When you speak, keep rejected separate from missing.
 
 Say the trap out loud so you can hear it. A missing id and a bad container both return null, so the caller cannot tell them apart. One empty result hides two causes, and the UI shows the same blank for both. Use different results, such as rejected and missing, and handle each one on the screen. A Flipkart search should say the query was malformed, or say the SKU is not in the catalogue. Those are different sentences. I keep rejected and missing apart, because a bad container and an absent id are different events.
 
@@ -139,8 +169,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. Instead of any.** any loses the link is the idea to name first. If first is typed as returning any, a SKU string and a price number become the same unknown mush after the call. A Flipkart row that prints a SKU and a row that adds a price cannot share an any result without extra checks. Assign the result to a string variable in your head. any allows it even when the list was numbers. That is the bug any hides at compile time. No runtime exception is required for the types to be wrong. When you speak, keep a linked type separate from any.
-- **2. A box.** One case you can retell is enough to show that you understand A generic box. A generic box stores T and returns T, so a string in a box does not come out as a number. A Flipkart cart line can box a SKU string, and the code that opens the box still sees a string. If the get method is typed as any, the box forgot its promise. If it is typed as T, the promise holds. This is a compile-time promise. At runtime the box is just an object holding a value. When you speak, keep the value in separate from the value out.
-- **3. A constraint.** A constraint is the idea to name first. A constraint such as extends a shape with id says T may be richer, but it must have the fields you read. The Flipkart sample finds sku-2 because that object has a matching id, and it prints narrowed:sku-2. Pass a string where an array is required. The sample prints rejected, which is the runtime form of a failed constraint. At compile time the constraint stops you from calling find on items that have no id. any would have allowed the call. When you speak, keep the minimum shape separate from a richer product.
+- **2. A box.** One case you can retell is enough to show that you understand A generic box. A generic box stores T and returns T, so a string in a box does not come out as a number. A Flipkart cart line can box a SKU string, and the code that opens the box still sees a string. If the value field is typed as any, the box forgot its promise. If it is value: T, as in Box<string>, the promise holds. This is a compile-time promise. At runtime the box is just an object holding a value. When you speak, keep the value in separate from the value out.
+- **3. A constraint.** A constraint is the idea to name first. A constraint such as extends a shape with id says T may be richer, but it must have the fields you read. The Flipkart sample finds sku-2 because that object has a matching id, and it prints narrowed:sku-2. The checker would stop a string being passed to the typed findById, so the sample sends it through the unknown boundary readCatalog and prints rejected. At compile time the T extends HasId constraint stops you from calling findById on items that have no id, and a richer type such as Product comes back with its price field. any would have allowed the call. When you speak, keep the minimum shape separate from a richer product.
 - **4. When to write one.** One case you can retell is enough to show that you understand Small generics. Identity and first are the small generics worth knowing, because each one has an obvious link from input to output. A Flipkart debug helper that echoes a SKU should return that SKU's type, which is identity in miniature. If you cannot say the link in one sentence, the generic is probably early. You will meet the same idea in array map. The callback's return becomes the output item type. When you speak, keep identity separate from first.
 - **5. Edge.** A generic does not bring the type back at runtime.
 
@@ -189,7 +219,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 1. sku-2 is found because the object has an id.
 2. A missing id prints missing.
-3. A string input is rejected because it is not an array.
+3. A string input is rejected at the unknown boundary because it is not an array.
 
 **Edges:** Reading id without a constraint becomes as open as any.
 :::
@@ -220,7 +250,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Write one small file yourself today and run it. Write a first function that prints the first item of a string list and a number list, and rejects an empty list. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Flipkart. It is your practice, so do not invent a private number.
+Write one small file yourself today and run it. Write a generic first<T>(items: readonly T[]): T | undefined function that prints the first item of a string list and a number list, and prints rejected for an empty list. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Flipkart. It is your practice, so do not invent a private number.
 
 ## Q&A
 
@@ -253,7 +283,7 @@ What does a constraint that extends a shape with id mean?
 ---
 The direct answer is this. A constraint says the type parameter has at least an id, so find is allowed to read that field. sku-2 is found because the object has an id. A small Flipkart scene makes the point concrete. A missing id prints missing. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. Reading id without a constraint becomes as open as any. It matters because a later review gets stuck on this part. A string input is rejected because it is not an array. If that part is missing, the happy path still sounds fine and the review fails later. When you only need an id, do not demand the entire product shape.
+Name the edge as well. Reading id without a constraint becomes as open as any. It matters because a later review gets stuck on this part. A string input is rejected at the unknown boundary because it is not an array. If that part is missing, the happy path still sounds fine and the review fails later. When you only need an id, do not demand the entire product shape.
 :::
 
 :::qa

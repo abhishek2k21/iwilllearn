@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Start with the definition, then place it on a real screen. This definition is SSR. Server-side rendering, shortened to SSR, means the server builds the HTML for the page before the browser draws it. A Netflix menu can arrive as HTML that already says Menu, which the sample marks as kind server. Hydration is the later step where the browser attaches event handlers and state to that server HTML so clicks start working. The sample then prints hydrated and true. A server component cannot call useState. A file with use client can. This is a concept-model, not a running Next server. When you speak, keep SSR separate from hydration.
+Start with the definition, then place it on a real screen. This definition is SSR. Server-side rendering, shortened to SSR, means the server builds the HTML for the page before the browser draws it. A Netflix menu can arrive as HTML that already says Menu, which the sample marks as kind server. Hydration is the later step where the browser attaches event handlers and state to that server HTML so clicks start working. The sample then prints hydrated and true. A server component cannot call useState. A file with use client can. The js fences are a concept model; the tsx fences below are real Next code, but CI does not execute them. When you speak, keep SSR separate from hydration.
 
 In review, hunt for this pattern first. SSR is described as the server handling every click. The server sent HTML. The click runs in the browser after hydration. Say SSR for the first HTML, and hydration for making it interactive. A Netflix play button does nothing until hydration, even though the title was already in the HTML. SSR builds the HTML. Hydration attaches the clicks.
 
@@ -88,11 +88,59 @@ state:yes
 rejected
 ```
 
+The tsx fence below is a real server page — it is not executed in CI, while the js fence above is the runnable model. There is no directive, so this is a server component: titles are read on the server and go into the HTML, and the client button receives only the `title` prop.
+
+```tsx app/page.tsx
+import PlayButton from "./PlayButton";
+
+// Server-only data read: replace with a database call in a real app.
+async function getTitles(): Promise<string[]> {
+  return ["Menu", "Trending now"];
+}
+
+export default async function HomePage() {
+  const titles = await getTitles();
+  return (
+    <main>
+      <h1>Menu</h1>
+      <ul>
+        {titles.map((title) => (
+          <li key={title}>
+            {title} <PlayButton title={title} />
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+```
+
 ### 2.2 use client
 
 Start with the definition, then place it on a real screen. This definition is Client component. A client component is a file marked with the use client directive. It can use state, effects, and event handlers. A Netflix play button is a client component. The page around it can stay a server component. state:yes in the sample is that boundary. The string edge is rejected because it is neither. A client component is still part of the first HTML when the page is server-rendered, and then it hydrates. When you speak, keep use client separate from a server file.
 
 In review, hunt for this pattern first. The root layout is marked use client so every page becomes a client bundle. Imports of a client file pull their tree into the browser. The server benefit shrinks. Mark the leaf that needs state, and keep parents as server components. A Netflix layout should not be client just because one button needs useState. I put use client on the smallest file that needs state or events.
+
+In real code the boundary is just the first line: the `'use client'` file can hold state and a click handler, while the page importing it stays a server component. `PlayButton.tsx` has no URL of its own because its name is not `page.tsx`.
+
+```tsx app/PlayButton.tsx
+"use client";
+
+import { useState } from "react";
+
+export default function PlayButton({ title }: { title: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-pressed={playing}
+      onClick={() => setPlaying((value) => !value)}
+    >
+      {playing ? `Pause ${title}` : `Play ${title}`}
+    </button>
+  );
+}
+```
 
 ## 3. Data and secrets
 

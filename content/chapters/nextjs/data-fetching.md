@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Tools se pehle picture ka naam lo. Naam Server data hai. App router mein server component server pe data padh kar HTML mein rakh sakta hai, jo us content ka SSR hai. Swiggy menu server se ready:idli print kar sakta hai, jabki loading, error:timeout, aur empty alag screens rehti hain. Public menu ko sirf useEffect mein mat lao agar use pehle HTML mein chahiye. loading.js wait cover karti hai. error.js failure cover karti hai. Page khud empty ya list render karti hai. Yeh file concept-model hai. Bolte waqt server read ko chaar screens se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam Server data hai. App router mein server component server pe data padh kar HTML mein rakh sakta hai, jo us content ka SSR hai. Swiggy menu server se ready:idli print kar sakta hai, jabki loading, error:timeout, aur empty alag screens rehti hain. Public menu ko sirf useEffect mein mat lao agar use pehle HTML mein chahiye. loading.js wait cover karti hai. error.js failure cover karti hai. Page khud empty ya list render karti hai. Neeche js files concept models hain; tsx files asli Next.js code hain. Bolte waqt server read ko chaar screens se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Khaali menu aur timeout ek hi error string share karte hain. User nahi jaan sakta ki retry kare ya kitchen mein dishes nahi. loading, error, empty, aur ready ko chaar results rakho. Swiggy ka sample chaar alag lines print karta hai taaki branches saaf rahein. Main menu server pe padhta hoon, aur loading, error, empty, aur ready ko alag UI mein render karta hoon.
 
@@ -46,6 +46,49 @@ console.log(readPlace("browser-secret"));
 read:server
 read:client
 rejected
+```
+
+Is chapter ke tsx fences asli Next.js App Router code hain jo aap apne project mein rakh sakte ho, lekin yahan CI Next nahi chalati, isliye build inhe execute ya verify nahi karta. js fences runnable concept models hain, aur unka printed output check hota hai. Asli app mein yeh read ek async server component hai; menu aur offers ke independent fetches Promise.all se saath shuru hote hain, ek ke baad ek wait nahi karte, aur failed fetch error.tsx tak throw hota hai jabki khaali list sirf UI hai.
+
+```tsx app/menu/page.tsx
+type Dish = { id: string; name: string; price: number };
+type Offer = { id: string; label: string };
+
+async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return (await res.json()) as T;
+}
+
+// Async server component: this runs only on the server, so any
+// token used here never reaches the browser bundle.
+export default async function MenuPage() {
+  // Independent reads start together instead of one after another.
+  const [dishes, offers] = await Promise.all([
+    getJson<Dish[]>("https://api.example.com/menu"),
+    getJson<Offer[]>("https://api.example.com/offers"),
+  ]);
+
+  if (dishes.length === 0) return <p>No dishes today.</p>;
+
+  return (
+    <main>
+      <h1>Menu</h1>
+      <ul>
+        {offers.map((offer) => (
+          <li key={offer.id}>{offer.label}</li>
+        ))}
+      </ul>
+      <ul>
+        {dishes.map((dish) => (
+          <li key={dish.id}>
+            {dish.name} - Rs. {dish.price}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
 ```
 
 ### 1.2 Chaar results
@@ -89,6 +132,43 @@ Agar aap ek case dobara suna sako to samajh aa gaya hai ki A segment wait kya ha
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Root loading.js har order click pe poori shop replace kar deta hai. Wait bahut upar tha, isliye header unmount ho jaata hai. loading.js ko slow page.js ke bagal mein rakho. Swiggy orders account layout ke andar wait kar sakte hain bina logo chhupaye. Main loading.js slow segment ke bagal mein rakhta hoon, poori app ke upar nahi.
 
+loading.tsx usi boundary ka segment-level version hai; page ke andar Suspense boundary sirf slow hisse ko stream karti hai, heading pehle render ho jaati hai.
+
+```tsx app/orders/page.tsx
+import { Suspense } from "react";
+
+type Order = { id: string; item: string };
+
+async function OrderList() {
+  const res = await fetch("https://api.example.com/orders", {
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Orders failed: ${res.status}`);
+  const orders = (await res.json()) as Order[];
+
+  if (orders.length === 0) return <p>No orders yet.</p>;
+  return (
+    <ul>
+      {orders.map((order) => (
+        <li key={order.id}>{order.item}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default function OrdersPage() {
+  return (
+    <main>
+      <h1>Orders</h1>
+      {/* Only this part waits; the heading above renders first. */}
+      <Suspense fallback={<p>Loading orders...</p>}>
+        <OrderList />
+      </Suspense>
+    </main>
+  );
+}
+```
+
 ### 2.2 error.js
 
 Pehle definition rakho, phir use asli screen pe baithao. Yeh definition error.js hai. error.js us segment ki unexpected failure ka UI hai, retry ke raaste ke saath. Swiggy error:timeout retry ke saath dikha sakta hai, aur not-found jab dish id maujood na ho. Jo retry safal na ho sake, jaise missing id, woh akela action nahi hona chahiye. Empty phir bhi page hai, error.js nahi. Bolte waqt error.js ko not-found se alag rakho, kyunki yeh dono ek cheez nahi hote.
@@ -119,7 +199,7 @@ Galat move likh lo, phir use badal do. Yeh isliye karo. Jawab sirf data library 
 
 ### 4.2 Model
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in yeh print karta hai ki aap kahan padhte ho aur kaun si screen dikhate ho. Woh kitchen API call nahi karta. MenuView.js aur ReadPlace.js Swiggy lesson files hain. timeout aur idli lesson labels hain, private menu nahi. App mein server component ready list ya empty message return karta hai, aur loading.js wait cover karti hai. Bolte waqt print ko live menu se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in yeh print karta hai ki aap kahan padhte ho aur kaun si screen dikhate ho. Woh kitchen API call nahi karta. MenuView.js aur ReadPlace.js Swiggy js model files hain. timeout aur idli lesson labels hain, private menu nahi. App mein server component ready list ya empty message return karta hai, aur loading.js wait cover karti hai. Bolte waqt print ko live menu se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Sample ko Swiggy ki internal timeout string ki tarah quote kar diya jaata hai. Yeh lesson ka shabd hai taaki branch dikhe. Kaho menu screen yeh chaar results dikha sakti hai. Swiggy menu ki picture hai, quoted payload nahi. Prints server menu aur uski chaar screens ke lesson labels hain.
 

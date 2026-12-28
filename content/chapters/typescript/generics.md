@@ -27,22 +27,29 @@ Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Helper ko any annotate
 
 ### 1.2 Type parameter
 
-Tools se pehle picture ka naam lo. Naam T hai. T is call ki item type ke liye khada hai. String list pe T string hai, aur number list pe T number hai. Flipkart sample string list ke liye narrowed:sku-a print karta hai aur number list ke liye narrowed:2. Khaali list rejected print karti hai, kyunki pehli item hai hi nahi jiska type return ho sake. Checker T ko compile time pe use karta hai. Sample runtime length test use karta hai taaki print safe branch se mile. Bolte waqt is call ka T ko jo value print hoti hai se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam T hai. T is call ki item type ke liye khada hai. String list pe T string hai, aur number list pe T number hai. Flipkart sample string list ke liye narrowed:sku-a print karta hai aur number list ke liye narrowed:2. Khaali list rejected print karti hai, kyunki pehli item hai hi nahi jiska type return ho sake. Checker T ko compile time pe use karta hai. first khaali list pe undefined deta hai, aur label usi case ko rejected print karta hai. Bolte waqt is call ka T ko jo value print hoti hai se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
-Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. first items[0] return kar deta hai jab length zero ho, aur caller undefined ko SKU maan leta hai. Type parameter item invent nahi karta. Khaali list ke paas dene ke liye koi T nahi hota. Length check karo, saaf empty case return karo, aur tab index zero padho. Sample ki teesri line rejected hai, jo blank SKU ko product row se door rakhti hai. Generic first ka empty-list case phir bhi hota hai. T ka matlab yeh nahi ki item maujood hai.
+Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. first items[0] return kar deta hai jab length zero ho, aur caller undefined ko SKU maan leta hai. Type parameter item invent nahi karta. Khaali list ke paas dene ke liye koi T nahi hota. Length check karo, khaali list pe undefined return karo, aur tab index zero padho. Sample ki teesri line rejected hai, jo blank SKU ko product row se door rakhti hai. Generic first ka empty-list case phir bhi hota hai. T ka matlab yeh nahi ki item maujood hai.
 
-Yeh file plain Node hai. Pehli item tab print hoti hai jab list khaali na ho. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asli TypeScript hai. first<T> item type ko return type se jodta hai, Box<string> wahi T store karta hai, aur khaali list pe undefined milta hai jise label rejected print karta hai. Types sirf compile time pe hain; print runtime result hai, dono ko milao.
 
-```js FirstItem.js run
+```ts FirstItem.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function first(items) {
-  if (!Array.isArray(items) || items.length === 0) return "rejected";
-  return "narrowed:" + items[0];
+// first<T> links the item type to the return type, and Box<T> stores that same T. Types erase at runtime.
+interface Box<T> {
+  value: T;
 }
-console.log(first(["sku-a", "sku-b"]));
-console.log(first([2, 4]));
-console.log(first([]));
+function first<T>(items: readonly T[]): T | undefined {
+  return items.length === 0 ? undefined : items[0];
+}
+function label<T>(items: readonly T[]): string {
+  const item: T | undefined = first(items);
+  return item === undefined ? "rejected" : "narrowed:" + String(item);
+}
+const skuBox: Box<string> = { value: "sku-a" };
+console.log(label([skuBox.value, "sku-b"]));
+console.log(label([2, 4]));
+console.log(label<string>([]));
 ```
 
 **Expected output**
@@ -57,7 +64,7 @@ rejected
 
 ### 2.1 Wrap aur read
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki A generic box kya hai. Generic box T store karta hai aur T return karta hai, isliye box ki string number bankar bahar nahi aati. Flipkart cart line SKU string ko box kar sakti hai, aur jo code box khole woh phir bhi string dekhta hai. Agar get method any ho to box apna promise bhool gaya. Agar woh T ho to promise barkarar hai. Yeh compile-time promise hai. Runtime pe box sirf ek object hai jo value pakde hai. Bolte waqt andar ki value ko bahar ki value se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki A generic box kya hai. Generic box T store karta hai aur T return karta hai, isliye box ki string number bankar bahar nahi aati. Flipkart cart line SKU string ko box kar sakti hai, aur jo code box khole woh phir bhi string dekhta hai. Agar value field any ho to box apna promise bhool gaya. Agar woh value: T ho, jaise Box<string> mein hai, to promise barkarar hai. Yeh compile-time promise hai. Runtime pe box sirf ek object hai jo value pakde hai. Bolte waqt andar ki value ko bahar ki value se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Box ko number store karne ke liye reuse kar diya jaata hai jab woh string SKU ke liye bana tha. Ek variable imaandari se dono promises nahi ho sakta jab tak type any na ho. Number ke liye naya box banao, ya jaan kar box ko union banao agar dono legal hon. Flipkart card pe SKU box aur price box do values honi chahiye, ek overwrite hota hua slot nahi. T ka box T return karta hai. Agar mujhe doosri type chahiye to main doosra box use karta hoon.
 
@@ -71,25 +78,48 @@ Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Input T
 
 ### 3.1 extends shape
 
-A constraint woh idea hai jiska naam pehle lena chahiye. Constraint jaise id wali shape extends, kehta hai T zyada ameer ho sakta hai, lekin jin fields ko aap padho woh honi chahiye. Flipkart sample sku-2 isliye dhundhta hai kyunki us object ki id match karti hai, aur narrowed:sku-2 print karta hai. Jahan array chahiye wahan string bhejo. Sample rejected print karta hai, jo fail hue constraint ka runtime roop hai. Compile time pe constraint aapko aise items pe find call karne se rokta hai jinpe id na ho. any call ko allow kar deta. Bolte waqt minimum shape ko ameer product se alag rakho, kyunki yeh dono ek cheez nahi hote.
+A constraint woh idea hai jiska naam pehle lena chahiye. Constraint jaise id wali shape extends, kehta hai T zyada ameer ho sakta hai, lekin jin fields ko aap padho woh honi chahiye. Flipkart sample sku-2 isliye dhundhta hai kyunki us object ki id match karti hai, aur narrowed:sku-2 print karta hai. String ko typed findById mein bhejna checker rok dega, isliye sample use unknown boundary readCatalog se bhejta hai aur rejected print karta hai. Compile time pe T extends HasId constraint aapko aise items pe findById call karne se rokta hai jinpe id na ho, aur Product jaisi ameer type apne price field ke saath wapas aati hai. any call ko allow kar deta. Bolte waqt minimum shape ko ameer product se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Constraint poori product maangta hai, price aur title samet, jab helper sirf id compare karta hai. Chhote id object wale callers us helper ko use nahi kar paate jo unke kaam aa sakta tha. Sirf un fields ko constrain karo jo aap padhte ho. Product ka baaki hissa flexible rehne do. Wishlist row aur cart row dono id se mil sakti hain agar dono ke paas id ho, chahe baaki fields alag hon. Constraint utni chhoti shape honi chahiye jitni main sach mein padhta hoon, app ka sabse bada object nahi.
 
-Yeh file plain Node hai. Constraint jaisa check id tabhi padhta hai jab item object ho. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asli TypeScript hai. findById<T extends HasId> constraint hai, Catalog<T> generic interface hai, aur readCatalog unknown boundary pe runtime guard lagata hai. Typed call aur boundary call dono ke print milao.
 
-```js FindById.js run
+```ts FindById.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function findById(items, id) {
-  if (!Array.isArray(items)) return "rejected";
-  for (const item of items) {
-    if (item && typeof item === "object" && item.id === id) return "narrowed:" + item.id;
-  }
-  return "missing";
+// T extends HasId is the constraint: T may be richer, but id must exist. Unknown data still needs a runtime guard.
+interface HasId {
+  id: string;
 }
-console.log(findById([{ id: "sku-1" }, { id: "sku-2" }], "sku-2"));
-console.log(findById([{ id: "sku-1" }], "sku-9"));
-console.log(findById("nope", "sku-1"));
+interface Catalog<T extends HasId> {
+  items: readonly T[];
+}
+interface Product extends HasId {
+  price: number;
+}
+function findById<T extends HasId>(catalog: Catalog<T>, id: string): T | undefined {
+  return catalog.items.find((item) => item.id === id);
+}
+function isHasId(value: unknown): value is HasId {
+  return typeof value === "object" && value !== null && "id" in value && typeof value.id === "string";
+}
+function readCatalog(input: unknown, id: string): string {
+  if (!Array.isArray(input)) return "rejected";
+  const items: HasId[] = [];
+  for (const item of input) {
+    if (!isHasId(item)) return "rejected";
+    items.push(item);
+  }
+  const found = findById({ items }, id);
+  return found ? "narrowed:" + found.id : "missing";
+}
+const products: Product[] = [
+  { id: "sku-1", price: 100 },
+  { id: "sku-2", price: 200 },
+];
+const found: Product | undefined = findById({ items: products }, "sku-2");
+console.log(found ? "narrowed:" + found.id : "missing");
+console.log(readCatalog(products, "sku-9"));
+console.log(readCatalog("nope", "sku-1"));
 ```
 
 **Expected output**
@@ -102,7 +132,7 @@ rejected
 
 ### 3.2 Buri value bahar
 
-Tools se pehle picture ka naam lo. Naam Two gates hai. Constraint compile-time gate hai, aur runtime guard doosra gate hai us data ke liye jise checker ne kabhi nahi dekha. FindById string nope ko loop se pehle reject karta hai, aur missing tab deta hai jab id list mein na ho. Yeh alag results hain. rejected ka matlab container galat tha. missing ka matlab container sahi tha aur id gayab thi. Generic us doosre gate ki jagah nahi le sakta, kyunki erasure ne T ko JSON aane se pehle hata diya. Bolte waqt rejected ko missing se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam Two gates hai. Constraint compile-time gate hai, aur runtime guard doosra gate hai us data ke liye jise checker ne kabhi nahi dekha. readCatalog string nope ko findById tak pahunchne se pehle reject karta hai, aur missing tab deta hai jab id list mein na ho. Yeh alag results hain. rejected ka matlab container galat tha. missing ka matlab container sahi tha aur id gayab thi. Generic us doosre gate ki jagah nahi le sakta, kyunki erasure ne T ko JSON aane se pehle hata diya. Bolte waqt rejected ko missing se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Missing id aur kharab container dono null return karte hain, isliye caller unhe alag nahi kar pata. Ek empty result do causes chhupa deta hai, aur UI dono ke liye wahi blank dikhati hai. Alag results use karo, jaise rejected aur missing, aur screen pe har ek ko handle karo. Flipkart search ko kehna chahiye ki query kharab thi, ya yeh ki SKU catalogue mein nahi hai. Yeh alag sentences hain. Main rejected aur missing ko alag rakhta hoon, kyunki kharab container aur gayab id alag events hain.
 
@@ -139,8 +169,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 ## Summary
 
 - **1. any ki jagah.** any loses the link woh idea hai jiska naam pehle lena chahiye. Agar first any return kare, to SKU string aur price number call ke baad ek hi unknown mush ban jaate hain. Jo Flipkart row SKU print kare aur jo price jode, woh any result bina extra checks ke share nahi kar sakte. Result ko dimagh mein string variable pe assign karo. any use allow karta hai chahe list numbers ki ho. Yahi bug any compile time pe chhupata hai. Types galat hone ke liye runtime exception zaroori nahi. Bolte waqt linked type ko any se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **2. Box.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A generic box kya hai. Generic box T store karta hai aur T return karta hai, isliye box ki string number bankar bahar nahi aati. Flipkart cart line SKU string ko box kar sakti hai, aur jo code box khole woh phir bhi string dekhta hai. Agar get method any ho to box apna promise bhool gaya. Agar woh T ho to promise barkarar hai. Yeh compile-time promise hai. Runtime pe box sirf ek object hai jo value pakde hai. Bolte waqt andar ki value ko bahar ki value se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **3. Constraint.** A constraint woh idea hai jiska naam pehle lena chahiye. Constraint jaise id wali shape extends, kehta hai T zyada ameer ho sakta hai, lekin jin fields ko aap padho woh honi chahiye. Flipkart sample sku-2 isliye dhundhta hai kyunki us object ki id match karti hai, aur narrowed:sku-2 print karta hai. Jahan array chahiye wahan string bhejo. Sample rejected print karta hai, jo fail hue constraint ka runtime roop hai. Compile time pe constraint aapko aise items pe find call karne se rokta hai jinpe id na ho. any call ko allow kar deta. Bolte waqt minimum shape ko ameer product se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **2. Box.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A generic box kya hai. Generic box T store karta hai aur T return karta hai, isliye box ki string number bankar bahar nahi aati. Flipkart cart line SKU string ko box kar sakti hai, aur jo code box khole woh phir bhi string dekhta hai. Agar value field any ho to box apna promise bhool gaya. Agar woh value: T ho, jaise Box<string> mein hai, to promise barkarar hai. Yeh compile-time promise hai. Runtime pe box sirf ek object hai jo value pakde hai. Bolte waqt andar ki value ko bahar ki value se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **3. Constraint.** A constraint woh idea hai jiska naam pehle lena chahiye. Constraint jaise id wali shape extends, kehta hai T zyada ameer ho sakta hai, lekin jin fields ko aap padho woh honi chahiye. Flipkart sample sku-2 isliye dhundhta hai kyunki us object ki id match karti hai, aur narrowed:sku-2 print karta hai. String ko typed findById mein bhejna checker rok dega, isliye sample use unknown boundary readCatalog se bhejta hai aur rejected print karta hai. Compile time pe T extends HasId constraint aapko aise items pe findById call karne se rokta hai jinpe id na ho, aur Product jaisi ameer type apne price field ke saath wapas aati hai. any call ko allow kar deta. Bolte waqt minimum shape ko ameer product se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kab likhein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Small generics kya hai. Identity aur first woh chhote generics hain jo jaanne layak hain, kyunki dono mein input se output ka link saaf hai. Jo Flipkart debug helper SKU ko echo kare use us SKU ka type return karna chahiye, jo chhoti identity hai. Agar aap link ek sentence mein na keh sako, to generic shayad jaldi hai. Yahi idea array map mein milega. Callback ka return output item ka type ban jaata hai. Bolte waqt identity ko first se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Generic runtime pe type ko wapas nahi laata.
 
@@ -189,7 +219,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 1. sku-2 milta hai kyunki object pe id hai.
 2. Gayab id missing print karti hai.
-3. String list rejected hoti hai kyunki woh array nahi hai.
+3. String unknown boundary pe rejected hoti hai kyunki woh array nahi hai.
 
 **Edges:** Bina constraint ke id padhna any jaisa khula ho jaata hai.
 :::
@@ -220,7 +250,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Assignment
 
-Aaj ek chhoti file khud likho aur chalao. Ek first function likho jo string list aur number list dono ki pehli item print kare, aur khaali list ko reject kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Flipkart ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
+Aaj ek chhoti file khud likho aur chalao. Ek generic first<T>(items: readonly T[]): T | undefined function likho jo string list aur number list dono ki pehli item print kare, aur khaali list pe rejected print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Flipkart ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
 
 ## Q&A
 
@@ -253,7 +283,7 @@ extends id wali shape ka kya matlab hai?
 ---
 Seedha jawab yeh hai. Constraint kehta hai type parameter kam se kam id rakhe, tabhi find us field ko padh sake. sku-2 milta hai kyunki object pe id hai. Flipkart jaisa chhota scene yeh point pakad leta hai. Gayab id missing print karti hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Bina constraint ke id padhna any jaisa khula ho jaata hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. String list rejected hoti hai kyunki woh array nahi hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf id chahiye, poori product shape mat maango.
+Edge bhi bolo. Bina constraint ke id padhna any jaisa khula ho jaata hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. String unknown boundary pe rejected hoti hai kyunki woh array nahi hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf id chahiye, poori product shape mat maango.
 :::
 
 :::qa

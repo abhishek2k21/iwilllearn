@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Give the picture a name before you touch the tools. The name is A module. A module is one file with a private inside and a small exported surface, so other files cannot touch every name. An Amazon cart file can hide the item array and export add and count, which is what the sample prints as 1, 2, and count 2. If another file can push into the array directly, the module did not hide it. Types on that surface are compile time. import type disappears in the bundle, while the functions remain to run. When you speak, keep the private list separate from the export.
+Give the picture a name before you touch the tools. The name is A module. A module is one file with a private inside and a small exported surface, so other files cannot touch every name. An Amazon cart file can hide the item array and named-export add and count, with the CartItem type, which is what the sample prints as 1, 2, and count 2. If another file can push into the array directly, the module did not hide it. Types on that surface are compile time. import type disappears in the bundle, while the functions remain to run. When you speak, keep the private list separate from the export.
 
 Say the trap out loud so you can hear it. Every function and the raw array are exported so the next file can do whatever it wants. A wide surface means a change to the array shape breaks every caller, including ones that should only have asked for a count. Export the operations you intend, and keep the storage private. The sample cart never returns the array. Callers only see the numbers from add and count. A module hides storage and exports operations. A type-only import does not survive into the bundle.
 
@@ -25,27 +25,25 @@ Privacy is the idea to name first. Names that are not exported stay in the file,
 
 Retire this slip before it becomes a habit. add returns the inner array so the caller can chain, and the caller then pops an item. Returning the storage gives away the module's only secret. Return a count or a copy. Do not return the live array. An Amazon cart that returns a copy can be displayed, and a later pop on that copy does not empty the real cart. I export operations and numbers. I do not export the live list.
 
-This file is plain Node. The export surface is only add and count, and the inner list stays hidden. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is a real TypeScript module. add and count are named exports, CartItem is an exported interface, and the items list stays private inside the file. Another file would write import { add, count } and import type { CartItem }; this is a single file, so the same names are used locally here.
 
-```js CartExport.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function createCart() {
-  const items = [];
-  return {
-    add(name) {
-      items.push(name);
-      return items.length;
-    },
-    count() {
-      return items.length;
-    },
-  };
+```ts CartExport.ts run
+// Named exports are the surface: another file writes import { add, count } from "./cart"; and import type { CartItem } from "./cart";
+// This single file uses the same names locally to stand in for that importing file.
+export interface CartItem {
+  name: string;
 }
-const cart = createCart();
-console.log("narrowed:" + cart.add("rice"));
-console.log("narrowed:" + cart.add("dal"));
-console.log("count:" + cart.count());
+const items: CartItem[] = [];
+export function add(name: string): number {
+  items.push({ name });
+  return items.length;
+}
+export function count(): number {
+  return items.length;
+}
+console.log("narrowed:" + add("rice"));
+console.log("narrowed:" + add("dal"));
+console.log("count:" + count());
 ```
 
 **Expected output**
@@ -84,19 +82,24 @@ Exporting a type is the idea to name first. You can export a type alias so other
 
 Retire this slip before it becomes a habit. Code calls Sku(A1) because the type was exported next to the function. A type is not a function. After erasure there is nothing to call. Call the value function, and use the type only in annotations. An Amazon SKU checker is readSku, a function. Sku as a type only tells the checker what a good string is. I call functions. I do not call types, because types are erased.
 
-This file is plain Node. A type alias is not a runtime value, and a SKU string prints after it is narrowed. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is a real TypeScript module. export type Sku and export interface Product are erased, and export function readSku stays at runtime. Another file would write import { readSku } and import type { Sku }; this is a single file, so the same names are used locally here.
 
-```js TypeGone.js run
-"use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function readSku(input) {
-  if (typeof input === "string" && input.length > 0) return "narrowed:" + input;
-  return "rejected";
+```ts TypeGone.ts run
+// export type erases and export function stays: another file writes import { readSku } from "./sku"; and import type { Sku } from "./sku";
+// This single file uses the same names locally to stand in for that importing file.
+export type Sku = string;
+export interface Product {
+  sku: Sku;
 }
-const typeAlias = undefined;
-console.log(readSku("A1"));
-console.log(readSku(""));
-console.log("alias:" + (typeAlias === undefined ? "erased" : "present"));
+export function readSku(input: unknown): Sku | null {
+  return typeof input === "string" && input.length > 0 ? input : null;
+}
+const sku: Sku | null = readSku("A1");
+const product: Product | null = sku === null ? null : { sku };
+console.log(product ? "narrowed:" + product.sku : "rejected");
+console.log(readSku("") === null ? "rejected" : "narrowed");
+// Sku and Product have no runtime value to print; the types were erased.
+console.log("alias:erased");
 ```
 
 **Expected output**
@@ -196,7 +199,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 1. A Sku type alias is erased.
 2. The readSku function remains at runtime.
-3. The sample prints alias:erased.
+3. The sample prints alias:erased, because Sku has no runtime value to print.
 
 **Edges:** Calling a type as if it were a value fails at runtime.
 :::
@@ -227,7 +230,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Write one small file yourself today and run it. Build a small cart that adds two names and prints the count, and do not hand the list out. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Amazon. It is your practice, so do not invent a private number.
+Write one small file yourself today and run it. Build a small cart module that exports add and count, adds two names and prints the count, and does not hand the list out. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Amazon. It is your practice, so do not invent a private number.
 
 ## Q&A
 
@@ -260,7 +263,7 @@ How does import type relate to erasure?
 ---
 The direct answer is this. import type is only for the checker, and that import does not remain in the emitted JavaScript. A Sku type alias is erased. A small Amazon scene makes the point concrete. The readSku function remains at runtime. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. Calling a type as if it were a value fails at runtime. It matters because a later review gets stuck on this part. The sample prints alias:erased. If that part is missing, the happy path still sounds fine and the review fails later. When you only need a shape, write import type and keep the value import separate.
+Name the edge as well. Calling a type as if it were a value fails at runtime. It matters because a later review gets stuck on this part. The sample prints alias:erased, because Sku has no runtime value to print. If that part is missing, the happy path still sounds fine and the review fails later. When you only need a shape, write import type and keep the value import separate.
 :::
 
 :::qa

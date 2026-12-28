@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition A server action hai. Server action woh function hai jo form submit hone pe server pe chalti hai, taaki secret client se door rahe aur input dubara check ho. Razorpay form empty:name, 0 ke liye empty:amount, aur jab dono fields theek hon to ok:Asha:50 print karta hai. Browser ka required attribute kaafi nahi. Action trim karti hai aur empty ya non-positive amount reject karti hai. Jab woh chale, pending dikhao aur button disable karo. ok pe receipt pe jao taaki refresh do baar pay na kare. Yeh concept-model hai. Bolte waqt action ko browser check se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Pehle definition rakho, phir use asli screen pe baithao. Yeh definition A server action hai. Server action woh function hai jo form submit hone pe server pe chalti hai, taaki secret client se door rahe aur input dubara check ho. Razorpay form empty:name, 0 ke liye empty:amount, aur jab dono fields theek hon to ok:Asha:50 print karta hai. Browser ka required attribute kaafi nahi. Action trim karti hai aur empty ya non-positive amount reject karti hai. Jab woh chale, pending dikhao aur button disable karo. ok pe receipt pe jao taaki refresh do baar pay na kare. Neeche js files concept models hain; tsx files asli Next.js code hain. Bolte waqt action ko browser check se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Payment key client form mein import ho jaati hai taaki woh bank ko seedha call kare. Jo koi page load kare woh client bundle padh sakta hai. Form ko server action pe post karo jo key rakhe. Razorpay ka sample ok ya empty return karta hai bina key ko browser mein rakhe. Form server action pe post hota hai. Secret server pe rehta hai.
 
@@ -50,9 +50,51 @@ empty:amount
 ok:Asha:50
 ```
 
+Is chapter ke tsx fences asli Next.js App Router code hain jo aap apne project mein rakh sakte ho, lekin yahan CI Next nahi chalati, isliye build inhe execute ya verify nahi karta. js fences runnable concept models hain, aur unka printed output check hota hai. Asli action FormData leti hai, haath se validate karti hai (koi schema library nahi), error state return karti hai jo form dikha sake, aur success pe /orders revalidate karke receipt pe redirect karti hai.
+
+```tsx app/checkout/actions.ts
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+
+export type PayState = { error: string | null };
+
+export async function pay(
+  _prevState: PayState,
+  formData: FormData,
+): Promise<PayState> {
+  // Check the session and order ownership here, before charging.
+  const rawName = formData.get("name");
+  const rawAmount = formData.get("amount");
+  const name = typeof rawName === "string" ? rawName.trim() : "";
+  const amount = typeof rawAmount === "string" ? Number(rawAmount) : NaN;
+
+  // Manual validation on the server; browser checks are only UX.
+  if (!name) return { error: "Name is required." };
+  if (!Number.isFinite(amount) || amount <= 0) {
+    return { error: "Amount must be a positive number." };
+  }
+
+  const res = await fetch("https://api.example.com/payments", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      // PAY_KEY has no NEXT_PUBLIC_ prefix, so it stays on the server.
+      Authorization: `Bearer ${process.env.PAY_KEY}`,
+    },
+    body: JSON.stringify({ name, amount }),
+  });
+  if (!res.ok) return { error: "Payment failed. Please retry." };
+
+  revalidatePath("/orders");
+  redirect("/receipt");
+}
+```
+
 ### 1.2 Secret yahin
 
-Tools se pehle picture ka naam lo. Naam Keep the key hai. Action server-only key use kar sakti hai. Form fields post karta hai, key nahi. Razorpay ok:Asha:50 printed result mein secret nahi hai. Agar key client bundle mein dikhe, to action file client component ne import ki. Server-only modules mark karo taaki client import build fail kare. Bolte waqt key ko fields se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam Keep the key hai. Action server-only key use kar sakti hai. Form fields post karta hai, key nahi. Razorpay ok:Asha:50 printed result mein secret nahi hai. Agar key client bundle mein dikhe, to plain server module — 'use server' action file nahi — client component ne import kiya. Server-only modules mark karo taaki client import build fail kare. Bolte waqt key ko fields se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Key wala plain server module convenience ke liye use client button mein import ho jaata hai. Woh server code ko browser ki taraf kheenchta hai aur leak ya build break kar sakta hai. Use server action file ko client component mein import karna alag hai aur supported hai: client ko sirf reference milta hai, action ki body aur uski key server par rehti hai. Razorpay button fields submit kare, key bundle na kare. Secret server action ke andar rehta hai. Form sirf fields post karta hai.
 
@@ -88,6 +130,50 @@ error:retry
 ok
 ```
 
+Client pe useActionState woh error state rakhta hai aur useFormStatus form ke andar se pending padhta hai, isliye sirf submit button disable hota hai.
+
+```tsx app/checkout/PayForm.tsx
+"use client";
+
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
+import { pay, type PayState } from "./actions";
+
+const initialState: PayState = { error: null };
+
+// useFormStatus must run in a child of the form it reads.
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={pending}>
+      {pending ? "Paying..." : "Pay"}
+    </button>
+  );
+}
+
+export function PayForm() {
+  const [state, formAction] = useActionState(pay, initialState);
+  return (
+    <form action={formAction}>
+      <label htmlFor="name">Name</label>
+      <input id="name" name="name" required />
+      <label htmlFor="amount">Amount</label>
+      <input
+        id="amount"
+        name="amount"
+        type="number"
+        min="1"
+        step="any"
+        inputMode="decimal"
+        required
+      />
+      {state.error ? <p role="alert">{state.error}</p> : null}
+      <SubmitButton />
+    </form>
+  );
+}
+```
+
 ### 2.2 Receipt
 
 Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Redirect after ok hai. ok ke baad receipt page pe redirect karo jo GET ho, taaki refresh payment dubara submit na kare. Razorpay ok:Asha:50 receipt URL ban sakta hai, doosra post nahi. Error pe form pe raho aur error:retry dikhao taaki user amount theek kar sake. Yeh post-redirect-get pattern hai. Action post karti hai. Receipt normal page hai. Bolte waqt post ko receipt se alag rakho, kyunki yeh dono ek cheez nahi hote.
@@ -104,7 +190,7 @@ Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Action hidden order id
 
 ### 3.2 Kaise bolein
 
-Tools se pehle picture ka naam lo. Naam The sentence hai. Form server action pe post hota hai, action validate karti hai, pending doosra click rokta hai, aur ok receipt pe redirect karta hai. Razorpay ki do files field checks aur teen statuses dikhati hain. Yeh kaho ki key server pe rehti hai. Yeh kaho ki hidden id check hoti hai, trust nahi. Bolte waqt action ko receipt se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam The sentence hai. Form server action pe post hota hai, action validate karti hai, pending doosra click rokta hai, aur ok receipt pe redirect karta hai. Razorpay ki do js model files field checks aur teen statuses dikhati hain. Yeh kaho ki key server pe rehti hai. Yeh kaho ki hidden id check hoti hai, trust nahi. Bolte waqt action ko receipt se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Jawab kehta hai HTML form hi kaafi security hai. Browser ko skip kiya ja sakta hai. Action wahi check hai jo matter karti hai. Kaho server validate karta hai, phir pending, phir receipt. Bina server check ke Razorpay button ko amount 0 bhejne ke liye force kiya ja sakta hai. Main server pe validate karta hoon, pending dikhata hoon, aur ok ke baad receipt pe redirect karta hoon.
 
@@ -118,7 +204,7 @@ Galat move likh lo, phir use badal do. Yeh isliye karo. Key user ka naam hai, is
 
 ### 4.2 Model
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in get wala Map use karta hai. Asli server action FormData leti hai. Checks wahi hain. PayAction.js aur ActionStatus.js Razorpay lesson results print karte hain. CI card charge nahi karti. Prints labels hain. App mein wahi empty aur ok strings return karo jo form render kar sake, phir ok pe redirect karo. Bolte waqt model ko live charge se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in get wala Map use karta hai. Asli server action FormData leti hai. Checks wahi hain. PayAction.js aur ActionStatus.js Razorpay lesson results print karte hain. CI card charge nahi karti. Prints labels hain. App mein error state return karo jo form render kar sake, phir ok pe redirect karo. Bolte waqt model ko live charge se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. ok:Asha:50 ko asli Razorpay payment id bata diya jaata hai. Yeh naam aur amount se bana lesson label hai. Kaho action checks ke baad ok return kar sakti hai. Payment invent mat karo. Razorpay pay form ki picture hai, quoted charge nahi. Prints validation aur status ke lesson results hain, live payment nahi.
 

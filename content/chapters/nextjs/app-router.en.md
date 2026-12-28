@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-One case you can retell is enough to show that you understand The app router. The app router turns folders under app into URLs. A page.js file is the screen for that folder's path. A Myntra shop maps app/page.js to /, app/orders/page.js to /orders, and app/orders/[id]/page.js to /orders/:id. A folder with no page.js does not become its own URL. It can still hold helpers. loading.js and error.js are special files beside the page, not extra routes. This lesson models the map in Node because Next.js does not run in CI. When you speak, keep a folder separate from a URL.
+One case you can retell is enough to show that you understand The app router. The app router turns folders under app into URLs. A page.js file is the screen for that folder's path. A Myntra shop maps app/page.js to /, app/orders/page.js to /orders, and app/orders/[id]/page.js to /orders/:id. A folder with no page.js does not become its own URL. It can still hold helpers. loading.js and error.js are special files beside the page, not extra routes. This lesson verifies the map with a Node model and also shows real Next tsx, because Next.js does not run in CI. When you speak, keep a folder separate from a URL.
 
 Write the wrong move down, then replace it. Every file in the folder is treated as a public URL. Only the conventions, such as page.js, create routes. A component file is private to the folder. Name the screen page.js. Name helpers something else. A Myntra OrderCard.js next to page.js should not open as /orders/OrderCard. page.js makes the route. Other files in the folder do not.
 
@@ -55,6 +55,36 @@ Give the picture a name before you touch the tools. The name is A segment. A fol
 
 Say the trap out loud so you can hear it. The folder is named id without brackets, so only the literal path /orders/id exists. Without brackets the name is fixed text, not a param. Name the folder [id]. A Myntra order 1042 would 404 if the folder were a literal id. Square brackets make a param. A plain folder name is literal.
 
+The tsx fence below is real Next.js App Router code, but it is not executed in CI because Next is not installed here; the js fence above is the runnable concept model whose output is verified. In this page `params` is a Promise (Next 15), so `id` arrives after `await`, and `generateMetadata` uses that same id in the title. The folder `app/orders/[id]/` itself makes the URL `/orders/1042`.
+
+```tsx app/orders/[id]/page.tsx
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+const ORDERS: Record<string, { item: string; status: string }> = {
+  "1042": { item: "Running shoes", status: "Shipped" },
+};
+
+type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  return { title: `Order ${id}` };
+}
+
+export default async function OrderPage({ params }: Props) {
+  const { id } = await params;
+  const order = ORDERS[id];
+  if (!order) notFound();
+  return (
+    <main>
+      <h1>Order {id}</h1>
+      <p>{order.item} — {order.status}</p>
+    </main>
+  );
+}
+```
+
 ## 2. Special files
 
 ### 2.1 loading and error
@@ -87,6 +117,30 @@ error-ui
 page
 ```
 
+In a real app this same segment can also hold `loading.tsx` and `error.tsx`: `loading.tsx` default-exports a skeleton that Next shows while the page waits, and `error.tsx` is a client component that retries rendering the segment with `reset()`.
+
+```tsx app/orders/[id]/error.tsx
+"use client";
+
+export default function OrderError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  return (
+    <main>
+      <h1>This order could not load</h1>
+      <p>{error.message}</p>
+      <button type="button" onClick={() => reset()}>
+        Try again
+      </button>
+    </main>
+  );
+}
+```
+
 ### 2.2 Private files
 
 Start with the definition, then place it on a real screen. This definition is Colocation. Helpers can sit next to page.js without becoming routes, because the file name is not a convention. A Myntra OrderCard.js is imported by the page and has no URL of its own. If a helper suddenly has a URL, you named it page.js by mistake. Route groups with parentheses can organise folders without adding a URL segment. That is optional structure, not a new public path. When you speak, keep a helper separate from page.js.
@@ -117,7 +171,7 @@ Write the wrong move down, then replace it. The open order is kept in a module v
 
 ### 4.2 Limit of the model
 
-Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in is a pure map from file name to URL. It does not start Next or compile JSX. AppRoutes.js and SpecialFiles.js print the Myntra paths and the special file kinds. Do not paste JSX into these files and expect CI to run it. In a real app the same folders exist and Next serves them. The lesson is the map. When you speak, keep the map separate from a live server.
+Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in is a pure map from file name to URL. It does not start Next or compile JSX. AppRoutes.js and SpecialFiles.js print the Myntra paths and the special file kinds. Do not paste JSX into the js model files and expect CI to run it; the tsx fences are real Next code, but CI does not execute them either. In a real app the same folders exist and Next serves them. The lesson is the map. When you speak, keep the map separate from a live server.
 
 In review, hunt for this pattern first. The printed paths are described as Myntra's private route list. They are lesson labels for home, orders, and an id. Say a shop could map folders this way. Myntra is the picture of an orders URL, not an internal diagram. The prints are a lesson map from page.js files to URLs.
 

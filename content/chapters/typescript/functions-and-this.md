@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A function type woh idea hai jiska naam pehle lena chahiye. Function type arguments aur return ka naam leti hai, taaki checker fare compute hone se pehle galat call reject kar sake. Jo Ola fare kilometres ko number maange use text 3 reject karna chahiye, jo sample rejected print karta hai. Body se pehle signature padho. Agar yeh na pata chale ki bahar kya aayega, to type khatam nahi hui. Signature compile time hai aur erase ho jaati hai. Sample ke andar ka typeof test woh runtime partner hai jo sach mein branch karta hai. Bolte waqt signature ko runtime guard se alag rakho, kyunki yeh dono ek cheez nahi hote.
+A function type woh idea hai jiska naam pehle lena chahiye. Function type arguments aur return ka naam leti hai, taaki checker fare compute hone se pehle galat call reject kar sake. Jo Ola fare kilometres ko number maange, checker usme text 3 bhejne hi nahi dega; sample text ko unknown boundary readFare se bhejta hai, jo rejected print karta hai. Body se pehle signature padho. Agar yeh na pata chale ki bahar kya aayega, to type khatam nahi hui. Signature compile time hai aur erase ho jaati hai. readFare ke andar ka typeof test woh runtime partner hai jo sach mein branch karta hai. Bolte waqt signature ko runtime guard se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. this ko aisi compile-time value maan liya jaata hai jo call ke style se kabhi bigdegi nahi. Annotation expected this ko describe kar sakti hai, lekin call expression hi use runtime pe bind karti hai. Methods ko method ki tarah call karo, ya bind karo, aur arrow tab use karo jab aap surrounding value chahte ho. Ola sample method:5 print karta hai, phir bare call pe TypeError, phir bound:6, phir arrow:6. Function type arguments check karti hai. this is baat se decide hota hai ki function kaise call hui.
 
@@ -21,23 +21,30 @@ Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. this ko aisi compile-t
 
 ### 1.1 Parameters aur return
 
-Fare signature woh idea hai jiska naam pehle lena chahiye. Fare signature kehti hai kilometres number hai, tip gayab ho sakti hai, aur safal return number hai. Teen Ola kilometres bina tip ke narrowed:30 print karte hain, aur tip 5 ke saath narrowed:35. Text 3 bhejo. Sample rejected print karta hai, jo woh branch hai jisne text ko multiply karne se mana kiya. Agar parameter number hota to checker us text call ko mark karta. Guard wahi hai jo erasure ke baad rehta hai. Bolte waqt parameters ko return se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Fare signature woh idea hai jiska naam pehle lena chahiye. Fare signature kehti hai kilometres number hai, tip gayab ho sakti hai, aur safal return number hai. Teen Ola kilometres bina tip ke narrowed:30 print karte hain, aur tip 5 ke saath narrowed:35. fare ke overload signatures yahi do call shapes likhte hain, aur tip ka default 0 hai. Text 3 typed fare mein ja hi nahi sakta, isliye sample use unknown boundary readFare se bhejta hai, jo rejected print karta hai. Guard wahi hai jo erasure ke baad rehta hai. Bolte waqt parameters ko return se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Tip optional hai, isliye text samet koi bhi value accept karke jod di jaati hai. Optional ka matlab hai argument gayab ho sakta hai. Iska matlab yeh nahi ki argument koi bhi type ho sakta hai. Sirf undefined case ko zero default do, aur jo tip number na ho use reject karo. Ola fare pe text tip shaant zero nahi banni chahiye, warna rider ka charge bina nishaan ke kam ho jayega. Optional ka matlab absent ya present hai. Present ko phir bhi type se match karna hota hai.
 
-Yeh file plain Node hai. Optional tip missing ho to zero maana jaata hai, text km reject hota hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asli TypeScript hai. fare ke overload signatures, tip ka default, aur ...extras rest parameter type mein dikhte hain, aur FareFn mein tip?: number optional hai. Text km sirf unknown boundary readFare se aata hai aur rejected print hota hai.
 
-```js FareTip.js run
+```ts FareTip.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function fare(km, tip) {
-  const extra = tip === undefined ? 0 : tip;
-  if (typeof km !== "number" || typeof extra !== "number") return "rejected";
-  return "narrowed:" + (km * 10 + extra);
+// Overload signatures are type-only and erase; only the implementation runs. tip defaults to 0 and extras is a rest parameter.
+function fare(km: number): number;
+function fare(km: number, tip: number, ...extras: number[]): number;
+function fare(km: number, tip: number = 0, ...extras: number[]): number {
+  return km * 10 + tip + extras.reduce((sum, extra) => sum + extra, 0);
 }
-console.log(fare(3));
-console.log(fare(3, 5));
-console.log(fare("3", 5));
+type FareFn = (km: number, tip?: number) => number;
+const fareFn: FareFn = fare;
+function readFare(km: unknown, tip?: unknown): string {
+  const extra: unknown = tip === undefined ? 0 : tip;
+  if (typeof km !== "number" || typeof extra !== "number") return "rejected";
+  return "narrowed:" + fare(km, extra);
+}
+console.log("narrowed:" + fareFn(3));
+console.log("narrowed:" + fare(3, 5));
+console.log(readFare("3", 5));
 ```
 
 **Expected output**
@@ -58,18 +65,22 @@ Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Sab kuch pe Number(tip) la
 
 ### 2.1 Method call
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki Method this kya hai. Jab aap function ko method ki tarah call karte ho, this dot se pehle wala object hota hai. Yeh runtime rule hai. Ola ride 4 km se shuru hoti hai. ride.add() method:5 print karti hai kyunki this ride thi. Function ko fn mein copy karke fn() call karo. Sample strict mode mein lost:TypeError print karta hai. bind us call ko theek karta hai. Agli line bound:6 print karti hai, matlab this phir ride thi aur kilometre badha. Bolte waqt method call ko bare call se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki Method this kya hai. Jab aap function ko method ki tarah call karte ho, this dot se pehle wala object hota hai. Yeh runtime rule hai. Ola ride 4 km se shuru hoti hai. ride.add() method:5 print karti hai kyunki this ride thi. Typed code mein function ko fn mein copy karke fn() call karna checker rok dega, isliye sample ek cast se untyped timer caller dikhata hai jo receiver kho deta hai. Sample strict mode mein lost:TypeError print karta hai. bind us call ko theek karta hai. Agli line bound:6 print karti hai, matlab this phir ride thi aur kilometre badha. Bolte waqt method call ko bare call se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. this: Ride annotation pe bharosa kar liya jaata hai ki timer callback ke andar this sahi rahega. Annotation erase ho jaati hai. Timer function ko bina ride ke, dot ke bina, call karta hai. Bound function pass karo, ya aisa arrow jo surrounding scope se ride padhe. Jo Ola meter callback bound na ho woh throw karta hai ya galat target update karta hai, chahe source mein this: Ride likha ho. this annotation checker ki madad karti hai. bind ya arrow runtime target decide karte hain.
 
-Yeh file plain Node hai. Method call this set karti hai, nangi call throw karti hai, bind aur arrow alag hain. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file asli TypeScript hai. add(this: Ride) expected receiver batata hai, lekin bind ya arrow hi runtime this decide karta hai. Bare call wala cast sirf untyped timer caller ko dikhata hai; use copy mat karo, bind karo.
 
-```js RideThis.js run
+```ts RideThis.ts run
 "use strict";
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-const ride = {
+// this: Ride tells the checker which receiver add expects. It does not bind this at runtime.
+interface Ride {
+  km: number;
+  add(this: Ride): number;
+}
+const ride: Ride = {
   km: 4,
-  add() {
+  add(this: Ride): number {
     this.km += 1;
     return this.km;
   },
@@ -77,14 +88,15 @@ const ride = {
 console.log("method:" + ride.add());
 let lost = "ok";
 try {
-  const fn = ride.add;
+  // The checker would stop a bare fn() call. This cast only simulates an untyped timer or button that lost the receiver; do not copy it, bind instead.
+  const fn = ride.add as unknown as () => number;
   fn();
 } catch (error) {
-  lost = error.name;
+  lost = error instanceof Error ? error.name : "unknown";
 }
 console.log("lost:" + lost);
 console.log("bound:" + ride.add.bind(ride)());
-const arrow = () => "arrow:" + ride.km;
+const arrow = (): string => "arrow:" + ride.km;
 console.log(arrow());
 ```
 
@@ -149,8 +161,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Summary
 
-- **1. Function ki shape.** Fare signature woh idea hai jiska naam pehle lena chahiye. Fare signature kehti hai kilometres number hai, tip gayab ho sakti hai, aur safal return number hai. Teen Ola kilometres bina tip ke narrowed:30 print karte hain, aur tip 5 ke saath narrowed:35. Text 3 bhejo. Sample rejected print karta hai, jo woh branch hai jisne text ko multiply karne se mana kiya. Agar parameter number hota to checker us text call ko mark karta. Guard wahi hai jo erasure ke baad rehta hai. Bolte waqt parameters ko return se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **2. this.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Method this kya hai. Jab aap function ko method ki tarah call karte ho, this dot se pehle wala object hota hai. Yeh runtime rule hai. Ola ride 4 km se shuru hoti hai. ride.add() method:5 print karti hai kyunki this ride thi. Function ko fn mein copy karke fn() call karo. Sample strict mode mein lost:TypeError print karta hai. bind us call ko theek karta hai. Agli line bound:6 print karti hai, matlab this phir ride thi aur kilometre badha. Bolte waqt method call ko bare call se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **1. Function ki shape.** Fare signature woh idea hai jiska naam pehle lena chahiye. Fare signature kehti hai kilometres number hai, tip gayab ho sakti hai, aur safal return number hai. Teen Ola kilometres bina tip ke narrowed:30 print karte hain, aur tip 5 ke saath narrowed:35. fare ke overload signatures yahi do call shapes likhte hain, aur tip ka default 0 hai. Text 3 typed fare mein ja hi nahi sakta, isliye sample use unknown boundary readFare se bhejta hai, jo rejected print karta hai. Guard wahi hai jo erasure ke baad rehta hai. Bolte waqt parameters ko return se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **2. this.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Method this kya hai. Jab aap function ko method ki tarah call karte ho, this dot se pehle wala object hota hai. Yeh runtime rule hai. Ola ride 4 km se shuru hoti hai. ride.add() method:5 print karti hai kyunki this ride thi. Typed code mein function ko fn mein copy karke fn() call karna checker rok dega, isliye sample ek cast se untyped timer caller dikhata hai jo receiver kho deta hai. Sample strict mode mein lost:TypeError print karta hai. bind us call ko theek karta hai. Agli line bound:6 print karti hai, matlab this phir ride thi aur kilometre badha. Bolte waqt method call ko bare call se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Callbacks.** A callback type woh idea hai jiska naam pehle lena chahiye. Callback type batati hai handler ko kaun sa argument milega aur kya koi uske return ko use karega. Ola pay button number fare handler ko de sakta hai, aur button ko wapas value ki zaroorat nahi. Agar handler type void kahe, to jo line call ka result store kare woh us value ko use kar rahi hai jise type ne ignore karne ko kaha. void ka matlab yeh nahi ki function return kar hi na sake. Matlab yeh hai ki caller us return pe depend na kare. Bolte waqt argument ko ignored return se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Bolne ka tarika.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Two sentences kya hai. Ek sentence function type cover karti hai. Doosri this cover karti hai, kyunki woh alag jagah fail hote hain. Aap keh sakte ho Ola fare number leta hai aur number deta hai, aur phir keh sakte ho meter method ko method call ya bind chahiye. Agar aapka jawab sirf types bole, to rukne se pehle call-style wali sentence jodo. Sample hi saboot hai: text kilometres pe rejected, bare method pe TypeError, aur bind ke baad number. Bolte waqt function type ko call style se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Signature any ho to body careful ho aur caller unsafe rahe.
@@ -187,7 +199,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Jawab:** Method call this ko us object pe set karti hai, aur nangi call strict mode mein throw karti hai.
 
 1. ride.add pehli call method:5 print karti hai.
-2. Alag ki hui function TypeError deti hai.
+2. Alag ki hui function bare call pe TypeError deti hai, aur typed code mein checker woh bare call pehle hi rok deta hai.
 3. bind usi object ko wapas pakda deta hai.
 
 **Edges:** this compile-time annotation se apne aap set nahi hota.
@@ -223,7 +235,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Jawab:** this ki annotation checker ko batati hai, lekin asal this call ke style se runtime pe banta hai.
 
 1. ride.add() method style hai.
-2. fn() bare style hai aur strict mode mein throw karti hai.
+2. Cast se bani fn() bare style hai aur strict mode mein throw karti hai, kyunki checker typed bare call rok deta hai.
 3. Annotation erase ho jaati hai, call style rehta hai.
 
 **Edges:** Sahi annotation galat call ko runtime pe nahi bachati.
@@ -231,7 +243,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Assignment
 
-Aaj ek chhoti file khud likho aur chalao. Ek fare function likho jo tip na ho to 3 km ko 30 banaye aur tip 5 pe 35. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Ola ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
+Aaj ek chhoti file khud likho aur chalao. Ek typed fare(km: number, tip?: number): number function likho jo tip na ho to 3 km ko 30 banaye aur tip 5 pe 35. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Ola ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.
 
 ## Q&A
 
@@ -254,7 +266,7 @@ Edge bhi bolo. Text tip ko zero maan lena chhupa hua bug hai. Yeh isliye matter 
 :::qa
 Function ko object se alag karne pe this kyun toot ta hai?
 ---
-Seedha jawab yeh hai. Method call this ko us object pe set karti hai, aur nangi call strict mode mein throw karti hai. ride.add pehli call method:5 print karti hai. Ola jaisa chhota scene yeh point pakad leta hai. Alag ki hui function TypeError deti hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Method call this ko us object pe set karti hai, aur nangi call strict mode mein throw karti hai. ride.add pehli call method:5 print karti hai. Ola jaisa chhota scene yeh point pakad leta hai. Alag ki hui function bare call pe TypeError deti hai, aur typed code mein checker woh bare call pehle hi rok deta hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. this compile-time annotation se apne aap set nahi hota. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. bind usi object ko wapas pakda deta hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab callback chahiye, bind karo ya arrow use karo jo bahar ka ride pakde.
 :::
@@ -278,7 +290,7 @@ Edge bhi bolo. void function kabhi value return kar sakti hai, caller use na pad
 :::qa
 this ki annotation aur runtime this alag kyun hain?
 ---
-Seedha jawab yeh hai. this ki annotation checker ko batati hai, lekin asal this call ke style se runtime pe banta hai. ride.add() method style hai. Ola jaisa chhota scene yeh point pakad leta hai. fn() bare style hai aur strict mode mein throw karti hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. this ki annotation checker ko batati hai, lekin asal this call ke style se runtime pe banta hai. ride.add() method style hai. Ola jaisa chhota scene yeh point pakad leta hai. Cast se bani fn() bare style hai aur strict mode mein throw karti hai, kyunki checker typed bare call rok deta hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Sahi annotation galat call ko runtime pe nahi bachati. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Annotation erase ho jaati hai, call style rehta hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab callback register karo, call style ko bind se method jaisa banao.
 :::
