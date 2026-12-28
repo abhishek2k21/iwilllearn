@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=redis">redis</a> <a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=hash">hash</a> <a class="tag" href="../../../search/?tag=sorted-set">sorted-set</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design Redis keys for a visit counter, user profile, job queue, unique visitors, and a leaderboard. In 90 seconds: which type and command for each, and why not strings for everything?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will store everything as JSON strings and parse in the application. Redis is key-value, so string type is enough for counter, profile, queue, and leaderboard.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Shape follows the operation: counter is a string with atomic INCR, so concurrent clients never lose an update like read-then-write would. Profile is a hash, HSET user:7 city Pune changes one field without rewriting the rest. Queue is a list, LPUSH and LPOP, noting pop deletes so only one worker gets the job. Unique visitors are a set, leaderboard is a sorted set with ZADD score and ZRANGE for rank order, and a stream XADD keeps a log that reading does not delete. Wrong type commands error, and JSON strings force full read-modify-write races.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-string-counter-aur-expiry">String counter aur expiry</a></li><li><a href="#hi-hash-list-aur-sorted-set">Hash, list, aur sorted set</a></li><li><a href="#hi-set-stream-aur-failure-modes">Set, stream, aur failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Redis ek key-value store hai, par value ki shape tay karti hai ki kaun si command chalegi. Counter <code>INCR</code> maangta hai, user ka naam aur city <code>HSET</code> maangte hain, queue <code>LPUSH</code> maangti hai, aur leaderboard score <code>ZADD</code> maangta hai—agar aapne list par <code>GET</code> chala diya to error aayega. Interviews mein chhah types aur unki ek-ek command poochi jaati hai, aur asli kaam mein session string hota hai, profile hash hota hai, aur leaderboard sorted set hota hai.</p>
@@ -210,10 +230,30 @@ tax
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=redis">redis</a> <a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=hash">hash</a> <a class="tag" href="../../../search/?tag=sorted-set">sorted-set</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design Redis keys for a visit counter, user profile, job queue, unique visitors, and a leaderboard. In 90 seconds: which type and command for each, and why not strings for everything?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will store everything as JSON strings and parse in the application. Redis is key-value, so string type is enough for counter, profile, queue, and leaderboard.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Shape follows the operation: counter is a string with atomic INCR, so concurrent clients never lose an update like read-then-write would. Profile is a hash, HSET user:7 city Pune changes one field without rewriting the rest. Queue is a list, LPUSH and LPOP, noting pop deletes so only one worker gets the job. Unique visitors are a set, leaderboard is a sorted set with ZADD score and ZRANGE for rank order, and a stream XADD keeps a log that reading does not delete. Wrong type commands error, and JSON strings force full read-modify-write races.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-string-counter-and-expiry">A string counter and expiry</a></li><li><a href="#en-hash-list-and-sorted-set">Hash, list, and sorted set</a></li><li><a href="#en-set-stream-and-failure-modes">Set, stream, and failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Redis is a key-value store, yet the shape of the value determines which commands you can run. A counter uses <code>INCR</code>, a user profile uses <code>HSET</code>, a queue uses <code>LPUSH</code>, and a leaderboard score uses <code>ZADD</code>—running the wrong command, such as <code>GET</code> on a list, returns an error. Interviewers ask for the six core Redis types and a command for each, and in production you will see sessions as strings, profiles as hashes, and leaderboards as sorted sets.</p>

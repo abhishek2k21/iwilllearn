@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=parking">parking</a> <a class="tag" href="../../../search/?tag=allocation">allocation</a> <a class="tag" href="../../../search/?tag=ticket">ticket</a> <a class="tag" href="../../../search/?tag=concurrency">concurrency</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design a parking lot with bike, car, and truck spots across floors, two entry gates working at once, and a ticket used to charge on exit. How do you allocate spots and never sell one twice?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will keep a list of spots with an occupied flag and give each vehicle the first free spot in the list. Each gate checks the flag, then sets it, and exit calculates the fee from the entry time.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Turn nouns into classes: Spot holds size and the one vehicle in it, Ticket carries spot code, plate, and entry hour. Allocate best fit, the smallest free spot that fits, so a bike does not waste the only truck bay; that costs a full scan versus first fit. Make check-and-claim one atomic step, synchronized park in one process or a conditional update across servers, so two gates cannot both claim the same bay. On exit verify the ticket plate matches before freeing and never emit a negative fee; full is a valid answer, and per-spot locks wait until one lot lock is a measured bottleneck.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-requirements-se-classes">Requirements se classes</a></li><li><a href="#hi-design-flow-pehle-park-phir-leave">Design flow: pehle park, phir leave</a></li><li><a href="#hi-race-do-gate-ek-spot">Race: do gate, ek spot</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Parking lot aasan lagta hai, jab tak do entry gate ek hi khaali spot do car ko ek hi second mein nahi de dete. Phir ek car us bay pe pahunchti hai jo pehle se bhari hai, aur koi nahi bata sakta ki kaun sa ticket asli hai. Interviewer is problem se teen cheezein check karta hai: aap requirements ko classes mein badal sakte ho ya nahi, spot samajhdaari se chunte ho ya nahi, aur woh ek rule bacha sakte ho ya nahi jo kabhi tootna nahi chahiye. Woh rule simple hai: ek spot pe ek time pe zyada se zyada ek vehicle hota hai.</p>
@@ -296,10 +316,30 @@ missing MH12XY1001</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=parking">parking</a> <a class="tag" href="../../../search/?tag=allocation">allocation</a> <a class="tag" href="../../../search/?tag=ticket">ticket</a> <a class="tag" href="../../../search/?tag=concurrency">concurrency</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design a parking lot with bike, car, and truck spots across floors, two entry gates working at once, and a ticket used to charge on exit. How do you allocate spots and never sell one twice?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will keep a list of spots with an occupied flag and give each vehicle the first free spot in the list. Each gate checks the flag, then sets it, and exit calculates the fee from the entry time.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Turn nouns into classes: Spot holds size and the one vehicle in it, Ticket carries spot code, plate, and entry hour. Allocate best fit, the smallest free spot that fits, so a bike does not waste the only truck bay; that costs a full scan versus first fit. Make check-and-claim one atomic step, synchronized park in one process or a conditional update across servers, so two gates cannot both claim the same bay. On exit verify the ticket plate matches before freeing and never emit a negative fee; full is a valid answer, and per-spot locks wait until one lot lock is a measured bottleneck.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-from-the-requirements">Classes from the requirements</a></li><li><a href="#en-design-flow-park-then-leave">Design flow: park, then leave</a></li><li><a href="#en-the-race-two-gates-one-spot">The race: two gates, one spot</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A parking lot looks easy until two entry gates hand the same empty spot to two cars in the same second. Then one car reaches a bay that is already taken, and nobody can say which ticket is real. Interviewers use this problem to check three things: can you turn requirements into classes, can you pick a spot sensibly, and can you protect the one rule that must never break. That rule is simple: one spot holds at most one vehicle at a time.</p>

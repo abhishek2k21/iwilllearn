@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=equals">equals</a> <a class="tag" href="../../../search/?tag=immutability">immutability</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Two equal-looking strings fail ==, a password check uses ==, and text keeps changing in a loop. In 90 seconds: explain immutability, the pool and correct comparison.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">String is immutable and literals go to pool, so == works for literals. For user input use equals. Changing string in loop creates new strings, but compiler optimizes it fully.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Strings are immutable, so every modification creates a new object; that enables safe sharing and pool reuse of literals, which is why == sometimes appears to work. == compares references, equals compares content, so input, database or new String values must use equals, e.g. a login token. Trade-off: immutability costs copies in loops, so use StringBuilder there; guard intern() abuse, which can bloat the pool.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-java-ne-string-ko-immutable-kyun-banaya">Java ne <code>String</code> ko immutable kyun banaya</a></li><li><a href="#hi-string-pool-aur-kyun-dhokha-deta-hai">String Pool aur <code>==</code> kyun dhokha deta hai</a></li><li><a href="#hi-text-check-clean-aur-slice-karne-ke-zaroori-methods">Text check, clean, aur slice karne ke zaroori methods</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho aapne ek login check mein do emails ko <code>==</code> se compare kiya. Unit test mein jab dono literals the tab code pass ho gaya, lekin production mein jab ek email user input ya database se aaya to check silently fail ho gaya! Aur isi tarah agar aap <code>raw.trim()</code> likh kar return value save na karo, to original spaces wahin ke wahin reh jaati hain.</p>
@@ -259,10 +279,30 @@ CS
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=equals">equals</a> <a class="tag" href="../../../search/?tag=immutability">immutability</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Two equal-looking strings fail ==, a password check uses ==, and text keeps changing in a loop. In 90 seconds: explain immutability, the pool and correct comparison.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">String is immutable and literals go to pool, so == works for literals. For user input use equals. Changing string in loop creates new strings, but compiler optimizes it fully.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Strings are immutable, so every modification creates a new object; that enables safe sharing and pool reuse of literals, which is why == sometimes appears to work. == compares references, equals compares content, so input, database or new String values must use equals, e.g. a login token. Trade-off: immutability costs copies in loops, so use StringBuilder there; guard intern() abuse, which can bloat the pool.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-java-made-string-immutable">Why Java made <code>String</code> immutable</a></li><li><a href="#en-the-string-pool-and-why-betrays-you">The String Pool and why <code>==</code> betrays you</a></li><li><a href="#en-checking-cleaning-and-slicing-text">Checking, cleaning, and slicing text</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Imagine writing a login check that compares two emails with <code>==</code>. It passes every unit test where you used string literals, then silently fails in production the moment an email comes from user input or a database! Even weirder, calling <code>raw.trim()</code> on a name leaves the original spaces completely untouched if you forget to save the return value.</p>

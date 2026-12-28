@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=splitwise">splitwise</a> <a class="tag" href="../../../search/?tag=expense">expense</a> <a class="tag" href="../../../search/?tag=balance">balance</a> <a class="tag" href="../../../search/?tag=graph">graph</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Friends split expenses equally, by exact amounts, or by percent, then want few settlement payments and no paisa lost to rounding. Design the splits and balances, and say whether your settlement is truly minimal.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will store amounts as double rupees, divide by the number of people, and record who owes whom for each expense so everyone pays each other back. Matching biggest debtor to biggest creditor gives the minimum payments.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Keep money in integer paise and make split type a strategy: equal, exact, and percent each return shares that must sum exactly to the total, with the remainder paisa assigned explicitly and percents checked to total 100 before saving. Balances derive from expenses and always sum to zero, with the payer included in one loop. Greedy settlement repeatedly matches the largest creditor and debtor, zeroing at least one person per payment for at most n minus 1 payments, but the true minimum is NP-hard, so I claim near-minimal, not optimal. A client expense id makes retries idempotent.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-requirements-se-classes">Requirements se classes</a></li><li><a href="#hi-design-flow-expense-se-balance-se-payment">Design flow: expense se balance se payment</a></li><li><a href="#hi-split-type-aur-remainder">Split type aur remainder</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Chaar dost trip share karte hain. Ek hotel ka deta hai, doosra khane ka, teesra cab ka. Aakhir mein kisi ko har kisi ko chhoti-chhoti payment ke jaal mein nahi dena chahiye; app ko woh sabse kam payment batani chahiye jo sabko settle kar dein. Do cheezein chupchaap galat ho sakti hain: rounding mein khoya ek rupya, taaki share bill ke barabar na judein, aur settlement plan jisme zaroorat se zyada payment hon. Interviewer pehle arithmetic check karta hai, phir graph ki soch.</p>
@@ -309,10 +329,30 @@ payments 2</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=splitwise">splitwise</a> <a class="tag" href="../../../search/?tag=expense">expense</a> <a class="tag" href="../../../search/?tag=balance">balance</a> <a class="tag" href="../../../search/?tag=graph">graph</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Friends split expenses equally, by exact amounts, or by percent, then want few settlement payments and no paisa lost to rounding. Design the splits and balances, and say whether your settlement is truly minimal.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will store amounts as double rupees, divide by the number of people, and record who owes whom for each expense so everyone pays each other back. Matching biggest debtor to biggest creditor gives the minimum payments.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Keep money in integer paise and make split type a strategy: equal, exact, and percent each return shares that must sum exactly to the total, with the remainder paisa assigned explicitly and percents checked to total 100 before saving. Balances derive from expenses and always sum to zero, with the payer included in one loop. Greedy settlement repeatedly matches the largest creditor and debtor, zeroing at least one person per payment for at most n minus 1 payments, but the true minimum is NP-hard, so I claim near-minimal, not optimal. A client expense id makes retries idempotent.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-from-the-requirements">Classes from the requirements</a></li><li><a href="#en-design-flow-expense-to-balances-to-payments">Design flow: expense to balances to payments</a></li><li><a href="#en-split-types-and-the-remainder">Split types and the remainder</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Four friends share a trip. One pays for the hotel, another for food, a third for the cab. At the end, nobody should pay everybody else in a web of small transfers; the app should say the fewest payments that settle everyone. Two things can quietly go wrong: a rupee lost in rounding, so the shares do not add up to the bill, and a settlement plan with more payments than needed. Interviewers check the arithmetic first and the graph thinking second.</p>

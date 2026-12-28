@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=probe">probe</a> <a class="tag" href="../../../search/?tag=readiness">readiness</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Every deploy, your slow-booting app gets restarted by liveness, and when the database blips all pods restart together. In 90 seconds: how do you fix the three probes?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will increase initialDelaySeconds on the liveness probe and point it at /health which checks the database, so Kubernetes restarts the pod whenever anything is unhealthy.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Liveness only asks if this process is stuck; pointing it at the database means one DB outage restarts every pod and makes recovery worse. I keep liveness shallow, put dependency state in readiness so failing pods leave Service endpoints but keep running, and add a startup probe whose budget, failureThreshold times periodSeconds like 30 times 2 equals 60 seconds, covers slow boot while liveness and readiness wait. The tell is READY 0/1 with RESTARTS 0 for readiness, versus rising restarts for liveness.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-liveness-sirf-atki-process-ke-liye">Liveness sirf atki process ke liye</a></li><li><a href="#hi-readiness-traffic-ka-gate-hai">Readiness traffic ka gate hai</a></li><li><a href="#hi-startup-http-tcp-aur-command">Startup, HTTP, TCP, aur command</a></li><li><a href="#hi-detection-ka-time-aur-band-hone-ka-time">Detection ka time aur band hone ka time</a></li><li><a href="#hi-jab-probe-hi-dikkat-ban-jaaye">Jab probe hi dikkat ban jaaye</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Bina health check ke crash ya hang hua process traffic leta rehta hai, ya phir slow start hone wali theek app jaldi maar di jaati hai. Probe kubelet ka ek repeated check hai: liveness fail hone par container restart hota hai, jabki readiness fail hone par pod Service se hat jaata hai bina restart hue. Interviewer teeno probes aur unke asar ke baare mein poochta hai. Asli job mein aapka liveness path sirf apni process ko check karta hai, database ko nahi, taaki ek dependency down hone par saare pods ek saath restart na ho jayein.</p>
@@ -220,10 +240,30 @@ demo-web-7d9f8b6c4-bbbbb    0/1     CrashLoopBackOff   4          3m</code></pre
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=probe">probe</a> <a class="tag" href="../../../search/?tag=readiness">readiness</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Every deploy, your slow-booting app gets restarted by liveness, and when the database blips all pods restart together. In 90 seconds: how do you fix the three probes?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will increase initialDelaySeconds on the liveness probe and point it at /health which checks the database, so Kubernetes restarts the pod whenever anything is unhealthy.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Liveness only asks if this process is stuck; pointing it at the database means one DB outage restarts every pod and makes recovery worse. I keep liveness shallow, put dependency state in readiness so failing pods leave Service endpoints but keep running, and add a startup probe whose budget, failureThreshold times periodSeconds like 30 times 2 equals 60 seconds, covers slow boot while liveness and readiness wait. The tell is READY 0/1 with RESTARTS 0 for readiness, versus rising restarts for liveness.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-liveness-is-only-for-a-stuck-process">Liveness is only for a stuck process</a></li><li><a href="#en-readiness-is-the-gate-for-traffic">Readiness is the gate for traffic</a></li><li><a href="#en-startup-http-tcp-and-a-command">Startup, HTTP, TCP, and a command</a></li><li><a href="#en-detection-time-and-shutdown-time">Detection time and shutdown time</a></li><li><a href="#en-when-the-probe-itself-is-the-problem">When the probe itself is the problem</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Without health checks, a crashed or deadlocked process keeps receiving traffic, while a healthy but slow-starting app gets killed too early. A probe is a periodic check run by the kubelet: a failed liveness check restarts the container, whereas a failed readiness check removes the pod from the Service without restarting it. Interviewers ask about all three probes and how each one behaves. Where you'll see this in a real job: your liveness path checks only the process itself—never the database—so a single dependency outage does not restart every pod at once.</p>

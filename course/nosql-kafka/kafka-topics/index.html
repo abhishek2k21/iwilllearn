@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=topic">topic</a> <a class="tag" href="../../../search/?tag=offset">offset</a> <a class="tag" href="../../../search/?tag=log">log</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Analytics needs last week of order events that billing already consumed, and a bad price event must be corrected. In 90 seconds: why does a Kafka topic allow this when a queue does not?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Messages are deleted after billing consumes them, so analytics should consume at the same time. For the wrong price, I will update that message in the topic.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A topic is an append-only log: reading does not delete, each consumer tracks its own offset, and --from-beginning replays from offset 0, so analytics can re-read created and paid after billing. A wrong fact is fixed by appending a correcting event, never editing a middle line. Retention bounds replay, say 7 days or a size cap, after which old offsets are gone, while compaction keeps the latest value per key. A schema registry enforces the byte contract so a producer change cannot silently break every consumer.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-topic-banana-aur-likhna">Topic banana aur likhna</a></li><li><a href="#hi-padhna-aur-dubara-padhna">Padhna aur dubara padhna</a></li><li><a href="#hi-retention-aur-compaction-log-hamesha-nahi-rehta">Retention aur compaction: log hamesha nahi rehta</a></li><li><a href="#hi-schema-registry-bytes-ko-ek-contract-chahiye">Schema registry: bytes ko ek contract chahiye</a></li><li><a href="#hi-failure-modes-aur-unke-fix">Failure modes aur unke fix</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Redis ki list <code>LPOP</code> karne par item ko mita deti hai, isliye jab billing aur analytics dono ko order ka wahi event chahiye ho to ek ke pop karte hi doosre ko kuch nahi milta. Kafka topic padhne par bhi message ko rakh leta hai, jisse kai readers wahi stream dubara padh sakte hain. Interviews mein append-only log, offset, aur replay ke baare mein poocha jaata hai, aur asli kaam mein <code>created</code> aur <code>paid</code> isi log mein rehte hain taaki koi bhi naya consumer shuru se padh sake.</p>
@@ -195,10 +215,30 @@ paid</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=topic">topic</a> <a class="tag" href="../../../search/?tag=offset">offset</a> <a class="tag" href="../../../search/?tag=log">log</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Analytics needs last week of order events that billing already consumed, and a bad price event must be corrected. In 90 seconds: why does a Kafka topic allow this when a queue does not?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Messages are deleted after billing consumes them, so analytics should consume at the same time. For the wrong price, I will update that message in the topic.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A topic is an append-only log: reading does not delete, each consumer tracks its own offset, and --from-beginning replays from offset 0, so analytics can re-read created and paid after billing. A wrong fact is fixed by appending a correcting event, never editing a middle line. Retention bounds replay, say 7 days or a size cap, after which old offsets are gone, while compaction keeps the latest value per key. A schema registry enforces the byte contract so a producer change cannot silently break every consumer.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-creating-a-topic-and-writing">Creating a topic and writing</a></li><li><a href="#en-reading-and-reading-again">Reading, and reading again</a></li><li><a href="#en-retention-and-compaction-the-log-is-not-forever">Retention and compaction: the log is not forever</a></li><li><a href="#en-schema-registry-bytes-need-a-contract">Schema registry: bytes need a contract</a></li><li><a href="#en-failure-modes-and-fixes">Failure modes and fixes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A Redis list deletes an item on <code>LPOP</code>, so when both billing and analytics need the same order event, one consumer popping it leaves the other empty-handed. A Kafka topic keeps messages after they are read, allowing multiple readers to replay the stream. Interviewers frequently ask about append-only logs, offsets, and replay, and in production events like <code>created</code> and <code>paid</code> sit in this log so any new consumer can read from the start.</p>

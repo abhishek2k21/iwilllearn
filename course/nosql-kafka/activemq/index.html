@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=activemq">activemq</a> <a class="tag" href="../../../search/?tag=jms">jms</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=topic">topic</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Billing must process each fee message exactly by one worker, while every online dashboard must see status open. In 90 seconds: queue or topic in ActiveMQ, and what survives a broker restart?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will use a topic for both, because topic sends the message to all consumers, and billing consumers can coordinate. Messages are stored by the broker, so restart is fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A JMS queue gives one message to one consumer, so fee on desk.billing is received once; a topic gives a copy to every subscriber already attached, so both dashboards see open, but a subscriber that joins late misses it unless durable. Delivery needs connection.start before receive works, and AUTO_ACKNOWLEDGE acks on receive, so a crash right after can lose work; client ack after processing is safer. Persistence needs persistent delivery mode plus the broker store, and redelivery limits with a dead-letter queue stop one poison message looping forever.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-connection-session-aur-destination">Connection, session, aur destination</a></li><li><a href="#hi-queue-ek-consumer-ko-deta-hai">Queue ek consumer ko deta hai</a></li><li><a href="#hi-topic-tabhi-deta-hai-jab-subscriber-pehle-se-juda-ho">Topic tabhi deta hai jab subscriber pehle se juda ho</a></li><li><a href="#hi-activemq-classic-aur-activemq-artemis-alag-hain">ActiveMQ Classic aur ActiveMQ Artemis alag hain</a></li><li><a href="#hi-persistence-delivery-mode-aur-store-dono">Persistence: delivery mode aur store dono</a></li><li><a href="#hi-ack-modes-aur-redelivery">Ack modes aur redelivery</a></li><li><a href="#hi-failure-modes-aur-unke-fix">Failure modes aur unke fix</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar ek hi queue par do workers lage hon, to <code>fee</code> message unmein se sirf ek ko milna chahiye, warna bill do baar ban sakta hai. Wahin <code>open</code> jaisa message har us consumer ko milna chahiye jo send se pehle subscribe kar chuka ho. Interviews mein queue aur topic ke beech ka farak aksar JMS ke naam se poocha jaata hai. Asli kaam mein <code>desk.billing</code> har message ek worker ko deta hai, jabki <code>desk.status</code> har connected subscriber ko <code>open</code> ki ek copy bhejta hai.</p>
@@ -241,10 +261,30 @@ open</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=activemq">activemq</a> <a class="tag" href="../../../search/?tag=jms">jms</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=topic">topic</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Billing must process each fee message exactly by one worker, while every online dashboard must see status open. In 90 seconds: queue or topic in ActiveMQ, and what survives a broker restart?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will use a topic for both, because topic sends the message to all consumers, and billing consumers can coordinate. Messages are stored by the broker, so restart is fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A JMS queue gives one message to one consumer, so fee on desk.billing is received once; a topic gives a copy to every subscriber already attached, so both dashboards see open, but a subscriber that joins late misses it unless durable. Delivery needs connection.start before receive works, and AUTO_ACKNOWLEDGE acks on receive, so a crash right after can lose work; client ack after processing is safer. Persistence needs persistent delivery mode plus the broker store, and redelivery limits with a dead-letter queue stop one poison message looping forever.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-connection-session-and-destination">Connection, session, and destination</a></li><li><a href="#en-a-queue-gives-the-message-to-one-consumer">A queue gives the message to one consumer</a></li><li><a href="#en-a-topic-delivers-only-when-the-subscriber-is-already-attached">A topic delivers only when the subscriber is already attached</a></li><li><a href="#en-activemq-classic-is-not-activemq-artemis">ActiveMQ Classic is not ActiveMQ Artemis</a></li><li><a href="#en-persistence-delivery-mode-plus-the-store">Persistence: delivery mode plus the store</a></li><li><a href="#en-ack-modes-and-redelivery">Ack modes and redelivery</a></li><li><a href="#en-failure-modes-and-fixes">Failure modes and fixes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When two workers listen on the same queue, a message like <code>fee</code> should go to only one of them so the bill is never built twice. By contrast, a status message like <code>open</code> should reach every consumer that subscribed before it was sent. Interviewers frequently ask you to distinguish queues from topics, often using the older JMS terminology. In production, <code>desk.billing</code> delivers each message to one worker, while <code>desk.status</code> sends a copy of <code>open</code> to every connected subscriber.</p>

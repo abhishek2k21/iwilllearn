@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=severity">severity</a> <a class="tag" href="../../../search/?tag=command">command</a> <a class="tag" href="../../../search/?tag=mitigate">mitigate</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Checkout errors jump to 8 percent after a deploy and users are complaining. In 90 seconds: how do you run the first 15 minutes of this incident?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will start debugging logs myself to find root cause quickly, then inform team once I know the fix.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Declare early, set severity from measured user impact - 8 percent checkout errors is SEV2 in our policy, 40 percent SEV1 - name an incident commander to coordinate, not debug, and mitigate first with rollback while comms updates on a fixed cadence and a scribe keeps timeline. Trade-off: rollback may lose a feature but stops user harm before root cause is known. Guard: resolve only after error ratio stays healthy for a defined window, say 30 minutes.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-jaldi-declare-karo-severity-impact-se-set-karo">Jaldi declare karo, severity impact se set karo</a></li><li><a href="#hi-command-roles">Command roles</a></li><li><a href="#hi-pehle-mitigate-root-cause-dusra">Pehle mitigate, root cause dusra</a></li><li><a href="#hi-communication-cadence">Communication cadence</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab checkout down ho toh ek chat mein paanch samajhdar logon ka paanch theories debug karna ek insaan ke coordinate karne se slow hota hai. Incident response woh discipline hai jo chaos ko roles, timeline aur pehle user recovery mein badalti hai. Asli job mein: aapka pehla SEV2, jahan jaldi declare karna aur root cause se pehle mitigate karna hi woh hai jo senior engineers asal mein judge karte hain.</p>
@@ -220,10 +240,30 @@ total impact=55 min</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=severity">severity</a> <a class="tag" href="../../../search/?tag=command">command</a> <a class="tag" href="../../../search/?tag=mitigate">mitigate</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Checkout errors jump to 8 percent after a deploy and users are complaining. In 90 seconds: how do you run the first 15 minutes of this incident?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will start debugging logs myself to find root cause quickly, then inform team once I know the fix.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Declare early, set severity from measured user impact - 8 percent checkout errors is SEV2 in our policy, 40 percent SEV1 - name an incident commander to coordinate, not debug, and mitigate first with rollback while comms updates on a fixed cadence and a scribe keeps timeline. Trade-off: rollback may lose a feature but stops user harm before root cause is known. Guard: resolve only after error ratio stays healthy for a defined window, say 30 minutes.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-declare-early-set-severity-by-impact">Declare early, set severity by impact</a></li><li><a href="#en-command-roles">Command roles</a></li><li><a href="#en-mitigate-first-root-cause-second">Mitigate first, root cause second</a></li><li><a href="#en-communication-cadence">Communication cadence</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When checkout is down, five smart people debugging five theories in one chat is slower than one person coordinating. Incident response is the discipline that turns chaos into roles, a timeline, and user recovery first. Where you'll see this in a real job: your first SEV2, where declaring early and mitigating before root-causing is what senior engineers actually judge.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=adapter">adapter</a> <a class="tag" href="../../../search/?tag=decorator">decorator</a> <a class="tag" href="../../../search/?tag=structural">structural</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A legacy till accepts rupees while new callers send paise, and a shirt price needs optional wrap and express extras in any combination. Which wrapper fits each problem, and where can money silently disappear?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will edit the till to accept paise and divide by 100 at call sites that still send rupees, and make ShirtWithWrap and ShirtWithExpress subclasses. Ninety-nine paise will round up to one rupee.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The till needs an adapter: it implements the paise interface, wraps the legacy till, and converts in one place, keeping old rupee callers correct. Conversion must not silently drop money, since 99 paise integer-divides to zero rupees, so keep paise as the stored unit or apply a written rounding rule and record the difference. Extras need a decorator: each wrapper implements the same PricedItem interface, delegates inward, and adds its fee and label, so wrap and express stack without subclass combinations. Keep layers few and labelled, since order matters with a percentage layer.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-adapter-units-badalta-hai-till-nahi">Adapter units badalta hai, till nahi</a></li><li><a href="#hi-decorator-subclass-nahi-wrapper-hai">Decorator subclass nahi, wrapper hai</a></li><li><a href="#hi-dono-aage-baithte-hain-par-kaam-alag-hai">Dono aage baithte hain, par kaam alag hai</a></li><li><a href="#hi-yeh-do-patterns-kahan-fail-hote-hain">Yeh do patterns kahan fail hote hain</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Purana till paise nahi, seedha rupees maangta hai, jabki naya caller paise bhejta hai. Till ko dubara likhoge to woh purane callers toot jaayenge jo pehle se rupees bhejte hain. Wrap ek alag sawaal hai: shirt class ko chhue bina uski price badhani hai. Interviewer aksar poochta hai ki wrap ko shirt ka subclass kyun nahi banaya gaya. Asli job mein purani API ke aage ek chhoti wrapper class khadi kar di jaati hai, aur purani file bilkul band rehti hai.</p>
@@ -257,10 +277,30 @@ shirt+wrap 840</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=adapter">adapter</a> <a class="tag" href="../../../search/?tag=decorator">decorator</a> <a class="tag" href="../../../search/?tag=structural">structural</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A legacy till accepts rupees while new callers send paise, and a shirt price needs optional wrap and express extras in any combination. Which wrapper fits each problem, and where can money silently disappear?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will edit the till to accept paise and divide by 100 at call sites that still send rupees, and make ShirtWithWrap and ShirtWithExpress subclasses. Ninety-nine paise will round up to one rupee.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The till needs an adapter: it implements the paise interface, wraps the legacy till, and converts in one place, keeping old rupee callers correct. Conversion must not silently drop money, since 99 paise integer-divides to zero rupees, so keep paise as the stored unit or apply a written rounding rule and record the difference. Extras need a decorator: each wrapper implements the same PricedItem interface, delegates inward, and adds its fee and label, so wrap and express stack without subclass combinations. Keep layers few and labelled, since order matters with a percentage layer.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-adapter-changes-the-unit-not-the-till">The adapter changes the unit, not the till</a></li><li><a href="#en-a-decorator-is-a-wrapper-not-a-subclass">A decorator is a wrapper, not a subclass</a></li><li><a href="#en-both-sit-in-front-and-the-jobs-differ">Both sit in front, and the jobs differ</a></li><li><a href="#en-where-these-two-patterns-fail">Where these two patterns fail</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>An old till expects rupees while a new caller sends paise, and rewriting the till directly would break every existing caller that still passes rupees. A gift wrap raises a different question: how do you increase the price of a shirt without editing the <code>PlainShirt</code> class? Interviewers often ask why a wrap should not simply be a subclass of the shirt. In real production code, a thin wrapper class sits in front of an existing API so the original file stays untouched.</p>

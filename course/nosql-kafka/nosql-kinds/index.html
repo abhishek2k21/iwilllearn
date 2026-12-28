@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nosql">nosql</a> <a class="tag" href="../../../search/?tag=document">document</a> <a class="tag" href="../../../search/?tag=key-value">key-value</a> <a class="tag" href="../../../search/?tag=graph">graph</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You must store product catalogs, sessions, per-user event history, and friend-of-friend recommendations. In 90 seconds: which NoSQL shape for each and what question decides?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">NoSQL means no schema, so I will pick MongoDB for all four. It stores JSON, which can represent catalog, session, events, and friends equally well.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Name the daily question first, then the shape, then the product. Catalog is one JSON record read whole, so document with findOne filtering on fields. Session is one key to one value with TTL, so key-value GET, which cannot search inside the value. Per-user events are many rows under one key in time order, so wide-column with partition key picking the node and clustering ordering rows. Friend-of-friend is a relationship traversal, so graph edges with MATCH, but a graph is waste for a simple key lookup. One store for all four forces one question into the wrong shape.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-document-ek-record-hai">Document ek record hai</a></li><li><a href="#hi-key-value-ek-slot-hai">Key-value ek slot hai</a></li><li><a href="#hi-wide-column-aur-graph">Wide-column aur graph</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Har tarah ka data relational tables aur joins mein aasani se nahi baithta. Login session ek key se milta hai, restaurant menu ek hi record mein rehta hai, aur dosti ya connections edges ke zariye chalte hain. Galat shape chunne par aapko poori list scan karni padti hai, jabki sahi shape par wahi query seedhi aur tez ho jaati hai. Interviews mein chaaron NoSQL shapes aur ek galat use-case ke baare mein poocha jaata hai, aur asli kaam mein naye feature ke liye pehle data shape chuna jaata hai aur product ka naam uske baad aata hai.</p>
@@ -211,10 +231,30 @@ RETURN o.id</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nosql">nosql</a> <a class="tag" href="../../../search/?tag=document">document</a> <a class="tag" href="../../../search/?tag=key-value">key-value</a> <a class="tag" href="../../../search/?tag=graph">graph</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You must store product catalogs, sessions, per-user event history, and friend-of-friend recommendations. In 90 seconds: which NoSQL shape for each and what question decides?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">NoSQL means no schema, so I will pick MongoDB for all four. It stores JSON, which can represent catalog, session, events, and friends equally well.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Name the daily question first, then the shape, then the product. Catalog is one JSON record read whole, so document with findOne filtering on fields. Session is one key to one value with TTL, so key-value GET, which cannot search inside the value. Per-user events are many rows under one key in time order, so wide-column with partition key picking the node and clustering ordering rows. Friend-of-friend is a relationship traversal, so graph edges with MATCH, but a graph is waste for a simple key lookup. One store for all four forces one question into the wrong shape.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-document-is-one-record">A document is one record</a></li><li><a href="#en-key-value-is-one-slot">Key-value is one slot</a></li><li><a href="#en-wide-column-and-graph">Wide-column and graph</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Not every dataset fits cleanly into relational tables and joins. A login session is fetched from a single key, a restaurant menu lives inside one self-contained record, and a social graph walks connected edges. Picking the wrong shape forces you to scan entire lists, whereas picking the right shape makes the daily query direct. Interviewers ask for the four NoSQL shapes and an example of a mismatch, and in production you choose the data shape first and the product name second.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=switch">switch</a> <a class="tag" href="../../../search/?tag=yield">yield</a> <a class="tag" href="../../../search/?tag=enum">enum</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A classic switch falls through and sets the wrong status, and a value must be returned from each branch. In 90 seconds: arrow switch, yield and exhaustiveness.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Use arrow switch so no break needed and no fall-through. Yield returns value from block. Add default always, compiler cannot check enum cases by itself.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Arrow arms do not fall through, so each case is isolated and break bugs vanish; switch as an expression must produce a value on every path, with yield for block arms. Over an enum or sealed type the compiler checks exhaustiveness, so a new enum constant breaks compilation until handled, better than a silent default. Guard mixing colon and arrow styles in one switch, which does not compile.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-arrow-arms-yield-aur-compiler-completeness-kaise-check-karta-hai">Arrow arms, <code>yield</code>, aur compiler completeness kaise check karta hai</a></li><li><a href="#hi-classic-switch-vs-arrow-switch-vs-yield">Classic <code>switch</code> vs. arrow <code>switch</code> vs. <code>yield</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Purane colon <code>switch</code> mein agar ek bhi <code>break</code> bhool gaye, to koi compile error nahi aata—execution chupchaap agli case mein gir jaati hai aur aapke variable ki value kharab kar deti hai. Upar se, har branch mein assign karne ke liye <code>switch</code> ke bahar ek alag temporary variable banana padta tha. Java 14 ke switch expressions dono problems khatam karte hain: arrow arms (<code>-&gt;</code>) sirf apni branch chalakar bahar nikalte hain, aur poora <code>switch</code> seedha ek value return karta hai.</p>
@@ -204,10 +224,30 @@
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=switch">switch</a> <a class="tag" href="../../../search/?tag=yield">yield</a> <a class="tag" href="../../../search/?tag=enum">enum</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A classic switch falls through and sets the wrong status, and a value must be returned from each branch. In 90 seconds: arrow switch, yield and exhaustiveness.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Use arrow switch so no break needed and no fall-through. Yield returns value from block. Add default always, compiler cannot check enum cases by itself.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Arrow arms do not fall through, so each case is isolated and break bugs vanish; switch as an expression must produce a value on every path, with yield for block arms. Over an enum or sealed type the compiler checks exhaustiveness, so a new enum constant breaks compilation until handled, better than a silent default. Guard mixing colon and arrow styles in one switch, which does not compile.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-arrow-arms-yield-and-how-javac-checks-completeness">Arrow arms, <code>yield</code>, and how <code>javac</code> checks completeness</a></li><li><a href="#en-classic-switch-vs-arrow-switch-vs-yield">Classic <code>switch</code> vs. arrow <code>switch</code> vs. <code>yield</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>In a classic colon <code>switch</code>, forgetting a single <code>break</code> doesn't cause a compile error—instead, execution silently falls straight into the next <code>case</code> and overwrites your variable. On top of that, you had to declare a mutable temporary variable <em>before</em> the <code>switch</code> and assign it inside every branch. Java 14's switch expressions fix both problems: arrow arms (<code>-&gt;</code>) run one branch and exit immediately, and the <code>switch</code> itself evaluates to a value you can assign directly.</p>

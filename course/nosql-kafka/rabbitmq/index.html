@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=rabbitmq">rabbitmq</a> <a class="tag" href="../../../search/?tag=amqp">amqp</a> <a class="tag" href="../../../search/?tag=ack">ack</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Orders must route billing.fee to billing, copy every event to audit, and a poison message keeps crashing the consumer. In 90 seconds: exchanges, acks, and dead-letter handling?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will use one queue and let consumers filter messages themselves. Auto-ack is simpler, and if a message crashes the consumer, RabbitMQ will discard it after restart.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Routing belongs in the exchange: direct needs exact key match, fanout copies to every bound queue for audit, and topic patterns like billing.* match billing.fee but not tax.fee. I consume with autoAck false and basicAck the delivery tag only after processing, so a crash before ack redelivers instead of losing the order; basicAck with multiple true would ack everything up to that tag, a subtle loss. Poison messages get nack without requeue into a dead-letter exchange after a redelivery cap, and quorum queues replace classic mirrored queues for replicated durability.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-exchange-route-karta-hai-queue-message-rakhti-hai">Exchange route karta hai, queue message rakhti hai</a></li><li><a href="#hi-basicack-tak-message-unacknowledged-rehta-hai">basicAck tak message unacknowledged rehta hai</a></li><li><a href="#hi-fanout-direct-aur-topic">Fanout, direct, aur topic</a></li><li><a href="#hi-ack-nack-aur-dead-letter-exchange">Ack, nack aur dead-letter exchange</a></li><li><a href="#hi-quorum-queues-classic-mirrored-queues-nahi">Quorum queues, classic mirrored queues nahi</a></li><li><a href="#hi-kafka-ya-rabbitmq">Kafka ya RabbitMQ?</a></li><li><a href="#hi-failure-modes-aur-unke-fix">Failure modes aur unke fix</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Kafka messages ko log mein rakhta hai taaki doosra group unhe dubara padh sake. Wahin billing ka <code>fee</code> message ek queue ko milna chahiye aur kaam poora hone ke baad acknowledge hona chahiye—agar worker <code>basicAck</code> se pehle crash ho jaaye, to broker us message ko kisi aur ko dubara bhej sakta hai. Interviews mein exchange, binding, aur ack ko alag-alag samjhana hota hai, aur asli kaam mein <code>direct</code> exchange <code>billing</code> routing key ko queue tak bhejta hai jabki <code>basicAck</code> kaam poora hone ki confirmation deta hai.</p>
@@ -227,10 +247,30 @@ channel.basicConsume(<span class="tok-s">&quot;billing.q&quot;</span>, <span cla
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=rabbitmq">rabbitmq</a> <a class="tag" href="../../../search/?tag=amqp">amqp</a> <a class="tag" href="../../../search/?tag=ack">ack</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Orders must route billing.fee to billing, copy every event to audit, and a poison message keeps crashing the consumer. In 90 seconds: exchanges, acks, and dead-letter handling?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will use one queue and let consumers filter messages themselves. Auto-ack is simpler, and if a message crashes the consumer, RabbitMQ will discard it after restart.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Routing belongs in the exchange: direct needs exact key match, fanout copies to every bound queue for audit, and topic patterns like billing.* match billing.fee but not tax.fee. I consume with autoAck false and basicAck the delivery tag only after processing, so a crash before ack redelivers instead of losing the order; basicAck with multiple true would ack everything up to that tag, a subtle loss. Poison messages get nack without requeue into a dead-letter exchange after a redelivery cap, and quorum queues replace classic mirrored queues for replicated durability.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-exchange-routes-and-the-queue-holds-the-message">The exchange routes, and the queue holds the message</a></li><li><a href="#en-the-message-stays-unacknowledged-until-basicack">The message stays unacknowledged until basicAck</a></li><li><a href="#en-fanout-direct-and-topic">Fanout, direct, and topic</a></li><li><a href="#en-ack-nack-and-the-dead-letter-exchange">Ack, nack, and the dead-letter exchange</a></li><li><a href="#en-quorum-queues-not-classic-mirrored-queues">Quorum queues, not classic mirrored queues</a></li><li><a href="#en-kafka-or-rabbitmq">Kafka or RabbitMQ?</a></li><li><a href="#en-failure-modes-and-fixes">Failure modes and fixes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Kafka keeps messages on a log so another consumer group can replay them later. By contrast, a billing message like <code>fee</code> belongs in a queue where one worker processes it and acknowledges delivery afterward—if the worker crashes before calling <code>basicAck</code>, the broker can redeliver the message to someone else. Interviewers ask you to separate exchanges, bindings, and acknowledgments, and in production a <code>direct</code> exchange routes the <code>billing</code> key to a queue while <code>basicAck</code> confirms completion.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=elevator">elevator</a> <a class="tag" href="../../../search/?tag=scan">scan</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=dispatch">dispatch</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A cabin at floor 2 moving up has requests for 5, 1, 4, and 9 in a 0 to 9 building, and later several cabins can answer one hall call. In what order do you stop, and which cabin do you dispatch?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will keep requests in a queue and serve them in the order they were pressed, so 5, 1, 4, 9. With several cabins, the one with the smallest distance to the call floor should go.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Keep pending floors in a sorted set, which also dedupes five presses of floor 4 into one stop, and run a LOOK sweep: serve the nearest requested floor ahead in the current direction and reverse only when nothing is ahead, giving 4, 5, 9, 1 and bounding every wait to one up plus one down pass instead of zigzag or nearest-first starvation. Dispatch by distance plus a penalty for travelling away, since a nearby cabin moving away arrives late, and assign each hall call to exactly one cabin. Validate floors at entry and let the state machine forbid moving with doors open.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-classes-aur-cabin-state-machine">Classes aur cabin state machine</a></li><li><a href="#hi-design-flow-scan-sweep">Design flow: SCAN sweep</a></li><li><a href="#hi-dispatch-kaun-si-cabin-jawab-de">Dispatch: kaun si cabin jawab de?</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jo lift request ko aane ke order mein serve karti hai woh zigzag karegi: floor 2 se 9, wapas 1, upar 8, jabki passenger apna floor guzarta dekhte rahenge. Asli lift ek direction mein sweep karti hai, raaste mein rukti hai, aur tabhi mudti hai jab aage kuch bacha na ho. Interviewer yahan do cheezein check karta hai: ek cabin ke liye direction algorithm, aur jab kai cabin ek hall call ka jawab de sakti hain to dispatch rule. Sweep sahi kar lo, baaki bookkeeping hai.</p>
@@ -295,10 +315,30 @@ call 0: A cost 7, B cost 9 -&gt; A</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=elevator">elevator</a> <a class="tag" href="../../../search/?tag=scan">scan</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=dispatch">dispatch</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A cabin at floor 2 moving up has requests for 5, 1, 4, and 9 in a 0 to 9 building, and later several cabins can answer one hall call. In what order do you stop, and which cabin do you dispatch?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will keep requests in a queue and serve them in the order they were pressed, so 5, 1, 4, 9. With several cabins, the one with the smallest distance to the call floor should go.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Keep pending floors in a sorted set, which also dedupes five presses of floor 4 into one stop, and run a LOOK sweep: serve the nearest requested floor ahead in the current direction and reverse only when nothing is ahead, giving 4, 5, 9, 1 and bounding every wait to one up plus one down pass instead of zigzag or nearest-first starvation. Dispatch by distance plus a penalty for travelling away, since a nearby cabin moving away arrives late, and assign each hall call to exactly one cabin. Validate floors at entry and let the state machine forbid moving with doors open.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-and-the-cabin-state-machine">Classes and the cabin state machine</a></li><li><a href="#en-design-flow-the-scan-sweep">Design flow: the SCAN sweep</a></li><li><a href="#en-dispatch-which-cabin-answers">Dispatch: which cabin answers?</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A lift that serves requests in the order they arrived will zigzag: floor 2 to 9, back to 1, up to 8, while passengers watch their floor pass by. Real lifts sweep in one direction, stopping on the way, and only turn when nothing is left ahead. Interviewers check two things here: the direction algorithm for one cabin, and the dispatch rule when many cabins can answer one hall call. Get the sweep right and the rest is bookkeeping.</p>

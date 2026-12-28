@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=booking">booking</a> <a class="tag" href="../../../search/?tag=seat">seat</a> <a class="tag" href="../../../search/?tag=hold">hold</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a> <a class="tag" href="../../../search/?tag=oversell">oversell</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Thousands tap the same seat in one minute, payment takes a few minutes, and a family needs several seats together. Design hold and confirm so no seat is sold twice and none stays blocked forever.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Each seat has a booked boolean. I check it is free, take payment, then set booked to true. If payment fails I set it back, and for a family I book the seats one by one.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Model each seat as AVAILABLE, HELD, or BOOKED, with holder and expiry on a hold. Hold checks every requested seat first, then claims all of them in one atomic step, synchronized in one process or a conditional update across servers verifying rows changed equals seats requested, so a group hold is all-or-nothing. A TTL with lazy expiry plus a sweeper frees abandoned holds; the trade-off is seats look blocked during that window. Confirm rechecks holder and expiry, refunding a late payment, and the lock covers only check-and-claim, never the payment call.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-classes-aur-seat-state-machine">Classes aur seat state machine</a></li><li><a href="#hi-design-flow-hold-pay-confirm">Design flow: hold, pay, confirm</a></li><li><a href="#hi-oversell-trap">Oversell trap</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Friday ki shaam ko hazaron log ek hi minute mein ek hi seat tap karte hain. System ko woh seat exactly ek ko deni hai, us insaan ko kuch minute shaanti se payment karne dena hai, aur payment na aaye to seat wapas leni hai. Do baar bech di to do parivaar ek chair ke liye aayenge. Hamesha ke liye hold kar di to hall full dikhega jabki seat khaali padi hain. Interviewer check karta hai ki aapka design dono failure sambhalta hai ya nahi, sirf happy booking nahi.</p>
@@ -294,10 +314,30 @@ no seat B9</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=booking">booking</a> <a class="tag" href="../../../search/?tag=seat">seat</a> <a class="tag" href="../../../search/?tag=hold">hold</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a> <a class="tag" href="../../../search/?tag=oversell">oversell</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Thousands tap the same seat in one minute, payment takes a few minutes, and a family needs several seats together. Design hold and confirm so no seat is sold twice and none stays blocked forever.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Each seat has a booked boolean. I check it is free, take payment, then set booked to true. If payment fails I set it back, and for a family I book the seats one by one.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Model each seat as AVAILABLE, HELD, or BOOKED, with holder and expiry on a hold. Hold checks every requested seat first, then claims all of them in one atomic step, synchronized in one process or a conditional update across servers verifying rows changed equals seats requested, so a group hold is all-or-nothing. A TTL with lazy expiry plus a sweeper frees abandoned holds; the trade-off is seats look blocked during that window. Confirm rechecks holder and expiry, refunding a late payment, and the lock covers only check-and-claim, never the payment call.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-and-the-seat-state-machine">Classes and the seat state machine</a></li><li><a href="#en-design-flow-hold-pay-confirm">Design flow: hold, pay, confirm</a></li><li><a href="#en-the-oversell-trap">The oversell trap</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>On a Friday evening, thousands of people tap the same seat in the same minute. The system must give that seat to exactly one of them, let that person pay in peace for a few minutes, and take the seat back if payment never comes. Sell it twice and two families arrive for one chair. Hold it forever and the hall looks full while seats sit empty. Interviewers check whether your design handles both failures, not just the happy booking.</p>

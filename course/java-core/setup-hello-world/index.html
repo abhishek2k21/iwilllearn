@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jdk">jdk</a> <a class="tag" href="../../../search/?tag=hello-world">hello-world</a> <a class="tag" href="../../../search/?tag=setup">setup</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">javac is not recognized, the file is hello.java but class is Hello, and a teammate confuses javac with java. In 90 seconds: fix the setup and the two-step run.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Install JDK and restart terminal; PATH maybe. Rename file or class so they match. javac runs program and java compiles it, order is not very important if both work.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Install JDK 21 and put its bin on PATH, then verify java -version and javac -version in a fresh terminal; JRE alone has no compiler. A public class Hello must live in Hello.java exactly, case included. javac compiles source to Hello.class bytecode, java launches the JVM on that class. Guard: running java Hello.java single-file mode hides the compile step, so know both when build errors appear.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-jdk-21-ko-path-mein-set-karna">JDK 21 ko PATH mein set karna</a></li><li><a href="#hi-filename-rule-aur-do-step-run">Filename rule aur do-step run</a></li><li><a href="#hi-javac-vs-java"><code>javac</code> vs <code>java</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Day one pe lagbhag sabko ek hi issue aata hai: aap Java install karte ho, terminal kholte ho, <code>javac</code> type karte ho, aur saamne aata hai &quot;command not found.&quot; Jab <code>javac</code> <code>PATH</code> mein na ho to kuch bhi compile nahi hota—na aapke practice programs aur na hi koi CI build.</p>
@@ -195,10 +215,30 @@ First program ran</code></pre></figure>
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jdk">jdk</a> <a class="tag" href="../../../search/?tag=hello-world">hello-world</a> <a class="tag" href="../../../search/?tag=setup">setup</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">javac is not recognized, the file is hello.java but class is Hello, and a teammate confuses javac with java. In 90 seconds: fix the setup and the two-step run.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Install JDK and restart terminal; PATH maybe. Rename file or class so they match. javac runs program and java compiles it, order is not very important if both work.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Install JDK 21 and put its bin on PATH, then verify java -version and javac -version in a fresh terminal; JRE alone has no compiler. A public class Hello must live in Hello.java exactly, case included. javac compiles source to Hello.class bytecode, java launches the JVM on that class. Guard: running java Hello.java single-file mode hides the compile step, so know both when build errors appear.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-getting-jdk-21-onto-your-path">Getting JDK 21 onto your PATH</a></li><li><a href="#en-the-filename-rule-and-the-two-step-run">The filename rule and the two-step run</a></li><li><a href="#en-javac-vs-java"><code>javac</code> vs <code>java</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Almost everyone hits the same wall on day one: you install Java, open your terminal, type <code>javac</code>, and get &quot;command not found.&quot; When <code>javac</code> isn't on your <code>PATH</code>, nothing compiles—not your practice files, not a new laptop setup, and not a CI build.</p>

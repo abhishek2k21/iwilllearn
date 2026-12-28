@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=this">this</a> <a class="tag" href="../../../search/?tag=constructor">constructor</a> <a class="tag" href="../../../search/?tag=shadowing">shadowing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A constructor does name = name and the field stays null; three constructors duplicate setup. In 90 seconds: explain this, shadowing and this() chaining.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">this refers to current object, so this.name is field and name is parameter. this() calls another constructor and can be placed anywhere in constructor body.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Without this, name = name assigns the parameter to itself and the field stays null; this.name breaks shadowing by naming the current object's field. this(...) delegates to another constructor, must be the first statement, and lets one canonical constructor hold validation for all 3 overloads. Guard: you cannot call both this(...) and super(...) explicitly, and this is unavailable in static methods since no instance exists.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-name-name-kyun-fail-hota-hai-aur-this-shadowing-kaise-todta-hai"><code>name = name</code> kyun fail hota hai aur <code>this.</code> shadowing kaise todta hai</a></li><li><a href="#hi-this-se-constructor-chaining"><code>this(...)</code> se constructor chaining</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Pichhle chapter mein humne parameter ka naam <code>studentName</code> rakh kar ek bug bacha liya tha. Par jaise hi aap <code>Student(String name)</code> likh kar andar <code>name = name;</code> likhte ho, code bina kisi error ke compile ho jaata hai—aur har naye <code>Student</code> ka <code>name</code> field <code>null</code> reh jaata hai.</p>
@@ -256,10 +276,30 @@ Rahul 3</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=this">this</a> <a class="tag" href="../../../search/?tag=constructor">constructor</a> <a class="tag" href="../../../search/?tag=shadowing">shadowing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A constructor does name = name and the field stays null; three constructors duplicate setup. In 90 seconds: explain this, shadowing and this() chaining.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">this refers to current object, so this.name is field and name is parameter. this() calls another constructor and can be placed anywhere in constructor body.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Without this, name = name assigns the parameter to itself and the field stays null; this.name breaks shadowing by naming the current object's field. this(...) delegates to another constructor, must be the first statement, and lets one canonical constructor hold validation for all 3 overloads. Guard: you cannot call both this(...) and super(...) explicitly, and this is unavailable in static methods since no instance exists.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-name-name-fails-and-how-this-fixes-shadowing">Why <code>name = name</code> fails and how <code>this.</code> fixes shadowing</a></li><li><a href="#en-chaining-constructors-with-this">Chaining constructors with <code>this(...)</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>In the last chapter, we dodged a bug by naming parameters <code>studentName</code> instead of <code>name</code>. The moment you write <code>Student(String name)</code> and <code>name = name;</code>, your code compiles cleanly—yet every <code>Student</code> you create ends up with <code>name == null</code>.</p>

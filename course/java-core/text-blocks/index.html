@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=text-block">text-block</a> <a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=sql">sql</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A SQL query is unreadable with escapes and plus signs, and indentation changes the string content. In 90 seconds: how do text blocks handle incidental indentation?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Text block with triple quotes keeps multiline text clean for SQL or JSON. All indentation in code becomes part of string, so keep it at left margin to avoid spaces.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Text blocks keep SQL or JSON readable; the compiler strips incidental indentation based on the least-indented line or closing delimiter, so code indentation does not pollute content, while extra indentation beyond that is preserved. Trade-off versus files: embedded text is fine for small fixed queries, external files suit large templates. Guard trailing spaces, which are stripped, and use formatted placeholders carefully to avoid injection-style string building for SQL.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-compiler-incidental-indentation-kaise-kaat-ta-hai">Compiler incidental indentation kaise kaat-ta hai</a></li><li><a href="#hi-text-blocks-vs-escaped-strings-vs-files">Text blocks vs. escaped strings vs. files</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aapne kabhi purani Java mein 5 line ki SQL query ya JSON likhne ki koshish ki hai, to dard samajhte hoge: <code>&quot;{\n&quot; + &quot;  \&quot;name\&quot;: \&quot;Meera\&quot;\n&quot; + &quot;}&quot;</code>. Har quote par <code>\&quot;</code> lagao, har line par <code>\n</code> jodo, aur ek <code>+</code> chhoota to poora block toot gaya. Java 15 ke text blocks aapko bina quote escape kiye seedha multi-line SQL, JSON, ya HTML likhne dete hain.</p>
@@ -197,10 +217,30 @@ from card</code></pre></figure>
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=text-block">text-block</a> <a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=sql">sql</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A SQL query is unreadable with escapes and plus signs, and indentation changes the string content. In 90 seconds: how do text blocks handle incidental indentation?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Text block with triple quotes keeps multiline text clean for SQL or JSON. All indentation in code becomes part of string, so keep it at left margin to avoid spaces.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Text blocks keep SQL or JSON readable; the compiler strips incidental indentation based on the least-indented line or closing delimiter, so code indentation does not pollute content, while extra indentation beyond that is preserved. Trade-off versus files: embedded text is fine for small fixed queries, external files suit large templates. Guard trailing spaces, which are stripped, and use formatted placeholders carefully to avoid injection-style string building for SQL.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-the-compiler-strips-incidental-indentation">How the compiler strips incidental indentation</a></li><li><a href="#en-text-blocks-vs-escaped-strings-vs-files">Text blocks vs. escaped strings vs. files</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you have ever tried embedding a 5-line SQL query or a JSON payload in classic Java, you know the pain: <code>&quot;{\n&quot; + &quot;  \&quot;name\&quot;: \&quot;Meera\&quot;\n&quot; + &quot;}&quot;</code>. Every quote has to be escaped with <code>\&quot;</code>, every newline needs <code>\n</code>, and one missing <code>+</code> breaks the whole block. Java 15 text blocks let you paste multi-line SQL, JSON, or HTML straight into your source file with zero quote-escaping clutter.</p>

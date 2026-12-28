@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=mongodb">mongodb</a> <a class="tag" href="../../../search/?tag=document">document</a> <a class="tag" href="../../../search/?tag=embed">embed</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A restaurant document embeds its menu, but city names are shared by 10,000 restaurants and order history keeps growing inside the user document. In 90 seconds: embed or reference, and why?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Embedding is always faster because one query gets everything, so I will embed menu, city, and full order history in the document. MongoDB documents can grow as needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Embed what belongs only to the parent and is read with it: a 2-item menu returns in one findOne with no second read. Reference what is shared: cityId points to one cities document, so a rename changes 1 place instead of 10,000 copies that can disagree. Unbounded arrays are the trap; pushing every order into the user document grows toward the 16 MB limit and rewrites a huge document per order, so history goes to its own collection. The rule is access pattern and growth, not document versus join ideology.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-document-ek-screen">Ek document, ek screen</a></li><li><a href="#hi-shared-fact-id-se-judta-hai">Shared fact id se judta hai</a></li><li><a href="#hi-array-ki-had">Array ki had</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Restaurant screen ko naam, menu, aur prices ek saath chahiye hote hain. Agar menu kisi alag collection mein ho to screen ko do reads karni padengi, aur agar shehar ka naam har restaurant mein copy kar dein to city rename karne par sau documents badalne padenge. Embed aur reference ka faisla isi trade-off ko solve karta hai. Interviews mein poocha jaata hai ki array kab document ke andar rahe aur ID kab bahar jaaye, aur asli kaam mein chhota menu usi restaurant document ke andar rehta hai jab woh sirf usi restaurant ka ho.</p>
@@ -201,10 +221,30 @@ db.cities.findOne({ _id: &quot;pune&quot; })</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=mongodb">mongodb</a> <a class="tag" href="../../../search/?tag=document">document</a> <a class="tag" href="../../../search/?tag=embed">embed</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A restaurant document embeds its menu, but city names are shared by 10,000 restaurants and order history keeps growing inside the user document. In 90 seconds: embed or reference, and why?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Embedding is always faster because one query gets everything, so I will embed menu, city, and full order history in the document. MongoDB documents can grow as needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Embed what belongs only to the parent and is read with it: a 2-item menu returns in one findOne with no second read. Reference what is shared: cityId points to one cities document, so a rename changes 1 place instead of 10,000 copies that can disagree. Unbounded arrays are the trap; pushing every order into the user document grows toward the 16 MB limit and rewrites a huge document per order, so history goes to its own collection. The rule is access pattern and growth, not document versus join ideology.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-one-document-one-screen">One document, one screen</a></li><li><a href="#en-a-shared-fact-is-an-id">A shared fact is an id</a></li><li><a href="#en-the-size-of-the-array">The size of the array</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A restaurant screen needs the restaurant name, menu, and prices all at once. Putting the menu in a separate collection forces two reads per screen, whereas copying the city name into every restaurant means renaming a city touches a hundred documents. Deciding whether to embed or reference solves that trade-off. Interviewers ask when an array belongs inside a document versus when an ID belongs outside, and in production a small menu stays embedded when it belongs solely to that restaurant.</p>

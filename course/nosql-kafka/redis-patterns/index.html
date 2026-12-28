@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=redis">redis</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=lock">lock</a> <a class="tag" href="../../../search/?tag=rate-limit">rate-limit</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">One Redis must cache product fees, lock a seat booking, and rate-limit an API at 100 requests a minute. In 90 seconds: exact commands and failure modes for each?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will GET and SET for cache, SET a lock key and delete it after booking, and count requests in the app. Redis is single threaded, so race conditions will not happen.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Cache-aside: GET, on miss read the database then SET with EX, and DEL the key when the fee changes or users see the old fee until expiry; the database stays source of truth. Lock is SET key token NX PX 5000, so only one winner, it self-expires after a crash, and I delete only if the value is still my token, via a script, never blind DEL of someone else lock. Rate limit is INCR rate:user:7 with EXPIRE 60 set on first call, rejecting past 100, knowing fixed windows allow up to 200 across a boundary.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-miss-phir-copy">Miss, phir copy</a></li><li><a href="#hi-lock-nx-px">Lock NX PX</a></li><li><a href="#hi-rate-window">Rate window</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Card ki fee database mein rehti hai, aur har request par wahi row padhne se database par load badh jaata hai—isliye cache pehli miss ke baad uski copy rakh leta hai. Agar do requests ek saath card update karein to ek update doosre ko overwrite kar sakti hai, jabki distributed lock ek waqt mein ek ko hi andar aane deta hai. Aur agar login har second sau baar aaye, to rate limit us burst ko rokta hai. Interviews mein cache miss, <code>NX</code>, aur rate window ke baare mein poocha jaata hai, aur asli kaam mein yeh teenon patterns session storage ke saath chalte hain.</p>
@@ -208,10 +228,30 @@ OK
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=redis">redis</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=lock">lock</a> <a class="tag" href="../../../search/?tag=rate-limit">rate-limit</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">One Redis must cache product fees, lock a seat booking, and rate-limit an API at 100 requests a minute. In 90 seconds: exact commands and failure modes for each?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will GET and SET for cache, SET a lock key and delete it after booking, and count requests in the app. Redis is single threaded, so race conditions will not happen.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Cache-aside: GET, on miss read the database then SET with EX, and DEL the key when the fee changes or users see the old fee until expiry; the database stays source of truth. Lock is SET key token NX PX 5000, so only one winner, it self-expires after a crash, and I delete only if the value is still my token, via a script, never blind DEL of someone else lock. Rate limit is INCR rate:user:7 with EXPIRE 60 set on first call, rejecting past 100, knowing fixed windows allow up to 200 across a boundary.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-miss-then-a-copy">Miss, then a copy</a></li><li><a href="#en-a-lock-with-nx-and-px">A lock with NX and PX</a></li><li><a href="#en-a-rate-window">A rate window</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Card fees live in the database, and hitting that row on every request quickly overloads it—so a cache holds a copy after the first miss. When two requests update the same card concurrently, one write can overwrite the other unless a distributed lock lets only one proceed at a time. And when login requests spike to a hundred per second, a rate limit caps the burst. Interviewers ask about cache misses, <code>NX</code>, and rate windows, and in production these three patterns sit right beside session storage.</p>

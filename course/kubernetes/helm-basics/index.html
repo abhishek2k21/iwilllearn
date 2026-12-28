@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=helm">helm</a> <a class="tag" href="../../../search/?tag=values">values</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">The same app must run in dev, staging, and prod with different image tags and replica counts. In 90 seconds: how does Helm help, and how do you avoid deploying a broken render?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will copy the YAML files for each environment and change the values. Helm is like a package installer, so helm install will deploy it and rollback if something goes wrong.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">One chart holds templates plus default values.yaml; each environment is a separate release with its own values file overriding image tag and replicas, so the template changes once instead of in 3 copies. Before touching the cluster I run helm template and read the rendered YAML, because a bad indent or quoting trap renders fine-looking but wrong manifests. Upgrade uses upgrade --install, and if the new revision fails I helm rollback to the previous revision, noting chart version and appVersion are different numbers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-chart-ke-hisse">Chart ke hisse</a></li><li><a href="#hi-release-aur-values">Release aur values</a></li><li><a href="#hi-upgrade-rollback-aur-public-charts">Upgrade, rollback, aur public charts</a></li><li><a href="#hi-templating-ki-aam-gadbadiyan">Templating ki aam gadbadiyan</a></li><li><a href="#hi-install-se-pehle-aur-fail-hone-par">Install se pehle aur fail hone par</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap wahi Deployment aur Service teen environments mein copy karoge, to har file mein image tag aur replica count alag se edit karna padega. Helm templates ko ek chart mein rakhta hai aur values file se unhe bhar deta hai. Is farq ko na samajhne par aap release ka naam aur chart ka version aapas mein mix kar doge. Interviewer aksar chart, release, aur <code>helm upgrade</code> ke baare mein poochta hai. Asli job mein aap pehle bina cluster ke <code>helm template</code> chala kar local text dekhte ho aur rendered YAML padhne ke baad hi apply karte ho.</p>
@@ -199,10 +219,30 @@ demo  default    1         deployed  demo-web-0.1.0</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=helm">helm</a> <a class="tag" href="../../../search/?tag=values">values</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">The same app must run in dev, staging, and prod with different image tags and replica counts. In 90 seconds: how does Helm help, and how do you avoid deploying a broken render?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will copy the YAML files for each environment and change the values. Helm is like a package installer, so helm install will deploy it and rollback if something goes wrong.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">One chart holds templates plus default values.yaml; each environment is a separate release with its own values file overriding image tag and replicas, so the template changes once instead of in 3 copies. Before touching the cluster I run helm template and read the rendered YAML, because a bad indent or quoting trap renders fine-looking but wrong manifests. Upgrade uses upgrade --install, and if the new revision fails I helm rollback to the previous revision, noting chart version and appVersion are different numbers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-parts-of-a-chart">The parts of a chart</a></li><li><a href="#en-release-and-values">Release and values</a></li><li><a href="#en-upgrade-rollback-and-public-charts">Upgrade, rollback, and public charts</a></li><li><a href="#en-common-templating-traps">Common templating traps</a></li><li><a href="#en-before-install-and-when-it-fails">Before install, and when it fails</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Copying the same Deployment and Service manifests across three environments forces you to edit image tags and replica counts in every file by hand. Helm keeps your templates in a single chart and fills in environment-specific values automatically. Without understanding this split, it is easy to confuse a release name with a chart version. Interviewers ask about charts, releases, and <code>helm upgrade</code>. Where you'll see this in a real job: you run <code>helm template</code> locally without touching a cluster first so you can inspect the rendered YAML before applying anything.</p>

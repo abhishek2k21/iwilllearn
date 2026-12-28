@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=hpa">hpa</a> <a class="tag" href="../../../search/?tag=autoscaling">autoscaling</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Traffic spikes 5x at lunch and your pods saturate, then the replica count keeps flapping up and down. In 90 seconds: how do you configure the HPA and stop the flapping?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will set HPA target CPU to 70 percent of the limit and min 1 max 10. Kubernetes will add pods when CPU is high and remove them when traffic falls.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The percent is of the CPU request, not the limit: request 100m at target 70 means scaling around 70m average use, and with no request set the HPA cannot compute at all and shows unknown. I set requests from measured use, max replicas from node capacity and cost, and rely on the 300 second scale-down stabilization window, which takes the highest recommendation of the last 5 minutes, while scale-up has window 0 so it reacts fast. If TARGETS shows unknown, I check metrics-server first, not the app.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-percent-request-se-banta-hai">Percent request se banta hai</a></li><li><a href="#hi-min-max-aur-metrics-server">min, max, aur metrics-server</a></li><li><a href="#hi-upar-jaldi-neeche-dheere">Upar jaldi, neeche dheere</a></li><li><a href="#hi-formula-aur-stabilization">Formula aur stabilization</a></li><li><a href="#hi-jab-hpa-kaam-nahi-karta">Jab HPA kaam nahi karta</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Fixed <code>replicas</code> shaam ke traffic peak pe kam pad sakta hai aur raat ko pods khaali chhod sakta hai. Horizontal Pod Autoscaler kisi metric ke hisaab se replica count khud badalta hai. Bina CPU request ke CPU percent ka base hi nahi banta, isliye HPA use compute nahi kar paata. Interviewer aksar request aur limit ka farq poochta hai. Asli job mein <code>metrics-server</code> na hone par <code>TARGETS</code> <code>&lt;unknown&gt;</code> dikhta hai, aur <code>minReplicas</code> aur <code>maxReplicas</code> file ke guardrails hain.</p>
@@ -230,10 +250,30 @@ demo-web   Deployment/demo-web   70%/70%   2         6         2</code></pre></f
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=hpa">hpa</a> <a class="tag" href="../../../search/?tag=autoscaling">autoscaling</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Traffic spikes 5x at lunch and your pods saturate, then the replica count keeps flapping up and down. In 90 seconds: how do you configure the HPA and stop the flapping?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will set HPA target CPU to 70 percent of the limit and min 1 max 10. Kubernetes will add pods when CPU is high and remove them when traffic falls.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The percent is of the CPU request, not the limit: request 100m at target 70 means scaling around 70m average use, and with no request set the HPA cannot compute at all and shows unknown. I set requests from measured use, max replicas from node capacity and cost, and rely on the 300 second scale-down stabilization window, which takes the highest recommendation of the last 5 minutes, while scale-up has window 0 so it reacts fast. If TARGETS shows unknown, I check metrics-server first, not the app.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-percent-is-built-from-the-request">The percent is built from the request</a></li><li><a href="#en-min-max-and-metrics-server">min, max, and metrics-server</a></li><li><a href="#en-up-quickly-down-slowly">Up quickly, down slowly</a></li><li><a href="#en-the-formula-and-stabilization">The formula and stabilization</a></li><li><a href="#en-when-the-hpa-does-not-work">When the HPA does not work</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A fixed <code>replicas</code> count can be too small during evening traffic peaks and leave pods sitting idle overnight. The Horizontal Pod Autoscaler adjusts your replica count automatically based on a metric. Without a CPU request defined, there is no baseline for calculating CPU percentage, so the HPA cannot compute it. Interviewers frequently ask about CPU request versus limit. Where you'll see this in a real job: you will see <code>&lt;unknown&gt;</code> under <code>TARGETS</code> when <code>metrics-server</code> is missing, and you treat <code>minReplicas</code> and <code>maxReplicas</code> as guardrails in the file.</p>
