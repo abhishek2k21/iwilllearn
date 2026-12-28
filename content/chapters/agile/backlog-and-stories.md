@@ -18,7 +18,7 @@ interview:
 
 ## Definition
 
-User story ek line hai: kaun kya chahta hai, aur kyun. Backlog un stories ki ordered list hai. Acceptance criteria woh checks hain jo aap chala kar keh sako ki story done hai. English mein inhe user story, backlog, aur acceptance criteria kehte hain. Task alag cheez hai. Task andar ka badlao kehta hai, jaise column jodna. Story insaan aur wajah kehti hai.
+User story ek line hai: kaun kya chahta hai, aur kyun. Backlog product work ki ordered list hai: stories, bugs aur technical work, sirf stories nahi. Acceptance criteria woh checks hain jo aap chala kar keh sako ki story done hai. English mein inhe user story, backlog, aur acceptance criteria kehte hain. Task alag cheez hai. Task andar ka badlao kehta hai, jaise column jodna. Story insaan aur wajah kehti hai.
 
 Chhota example: ek shopper refund status chahta hai taaki use pata chale paise aa rahe hain. Check yeh hai ki accepted refund pe page "Refund on the way" kahe. "Add a status column" yeh story nahi hai.
 

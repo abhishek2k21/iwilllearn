@@ -57,7 +57,7 @@ Here is the turn: We should pause the release. The refund test is red. It failed
 
 The fact can stay, while the line changes with the listener.
 
-Office: "Please decide by 4 so the team can plan the night." Street: "We should take the metro because the cab has not moved for ten minutes." Home: "We should order in because the milk is finished and it is already 9." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Please decide by 4 so the team can plan the night." Street: "We should take the metro because the cab has not moved for ten minutes." Home: "We should order in because we are out of milk and it is already 9." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
 
 ## 4. The mistake and the repair
 
@@ -99,7 +99,7 @@ voice: en-US
 line: We should pause the release because the refund test is red. | Pause the release. The reason is the red refund test.
 line: Please decide by 4 so the team can plan the night. | Use this with a teammate or a manager.
 line: We should take the metro because the cab has not moved for ten minutes. | Use this outside, with a driver, a shop, or a stranger.
-line: We should order in because the milk is finished and it is already 9. | Use this at home, with family or the people you live with.
+line: We should order in because we are out of milk and it is already 9. | Use this at home, with family or the people you live with.
 line: We should pause the release because the refund test is red. I am asking for one more day. | Maybe and I guess weaken the claim. The reason is already there.
 line: Let me think. | Use this when you need a second, then finish the main line.
 line: Can you decide by 4? | Ask this back so the other person has a turn.
@@ -237,7 +237,7 @@ In a standup or a short message, that one line is enough. Add a blocker or a que
 :::qa
 How do I say this outside work, without office words?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "We should take the metro because the cab has not moved for ten minutes". Use this at home, with family or the people you live with. Say: "We should order in because the milk is finished and it is already 9".
+Use this outside, with a driver, a shop, or a stranger. Say: "We should take the metro because the cab has not moved for ten minutes". Use this at home, with family or the people you live with. Say: "We should order in because we are out of milk and it is already 9".
 
 You can also use the short turn: We should pause the release The refund test is red It failed on two banks yesterday I am asking for one more day
 :::

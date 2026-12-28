@@ -3,7 +3,7 @@ title: "Past Perfect Continuous"
 slug: tense-past-perfect-continuous
 section: english
 code: none
-description: "I had been debugging for two hours before the standup The debugging went on for two hours, and then the standup arrived. Use it for a duration up to a past moment. I had been tracking the parcel for two days before it arrived. How long, and up to which past moment."
+description: "I had been debugging for two hours before the standup. The debugging went on for two hours, and then the standup arrived. Use it for a duration up to a past moment. I had been tracking the parcel for two days before it arrived. How long, and up to which past moment."
 tags: [tense, career, english]
 interview:
   prompt: "Tell the interviewer how long you had been debugging before standup yesterday, and what finally changed after standup."

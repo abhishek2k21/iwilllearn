@@ -36,7 +36,7 @@ Agar aapke paas repo mein direct write access nahi hai, to aap apni branch ko ap
 
 PR description batati hai ki problem kya thi, kya badla, aur test kaise hua—yeh host par rehti hai aur commit message ki jagah nahi leti. Reviewer kisi line par comment karta hai to naya commit push karne par purana comment outdated ho sakta hai, par `git commit` khud comment resolve nahi karta. Approval kisi insaan ki taraf se yes hota hai, aur kitne approvals chahiye yeh team ki policy par depend karta hai.
 
-CI har push ya PR update par automated script chalata hai. Green check ka matlab sirf itna hai ki job ki commands pass ho gayin, yeh product ke bug-free hone ka saboot nahi hai—isliye human review phir bhi zaroori hai. Branch protection host ki setting hai jo `main` par direct push, force push, aur merge ko tab tak rokti hai jab tak approvals aur checks poore na hon (local commit ban sakta hai par push reject hoga). Protection ko `--force` se todne ki koshish na karein; sample workflow sirf `echo demo` chalata hai aur is page par yeh job start nahi hoti.
+CI har push ya PR update par automated script chalata hai. Green check ka matlab sirf itna hai ki job ki commands pass ho gayin, yeh product ke bug-free hone ka saboot nahi hai—isliye human review phir bhi zaroori hai. Branch protection host ki setting hai jo `main` par direct push, force push, aur merge ko tab tak rokti hai jab tak approvals aur checks poore na hon (local commit ban sakta hai par push reject hoga). Woh gaps jaano jo interviewer poochta hai: repository admins classic branch protection ko bypass kar sakte hain jab tak "do not allow bypassing" enforce na ho, required status checks exact job naam se match hote hain isliye job ka naam badalte hi woh chup-chaap required nahi rehta, `CODEOWNERS` file owning team se review maang sakti hai, aur rulesets classic protection ki jagah lene wala naya tareeka hai. Protection ko `--force` se todne ki koshish na karein. Ek CI jaal: `pull_request` event par `actions/checkout` branch head nahi, PR ka base mein temporary merge commit (`refs/pull/N/merge`) checkout karta hai, isliye tests merged result par chalte hain; head SHA tabhi explicitly do jab sach mein unmerged code chahiye. sample workflow sirf `echo demo` chalata hai aur is page par yeh job start nahi hoti.
 
 ### Teen styles aur agli branch
 
@@ -83,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: unit
         run: echo demo
 ```

@@ -28,7 +28,7 @@ Chhote example se samjhein: `-rw-r--r--` ek regular file hai jahan owner read-wr
 
 Har permission ka ek number hota hai: `r` = `4`, `w` = `2`, aur `x` = `1`, jinhein jod kar `7` (`rwx`), `6` (`rw-`), `5` (`r-x`), `4` (`r--`), aur `0` (`---`) banta hai. `644` owner ko read-write aur baaki sab ko read deta hai, `755` sab ko execute bhi deta hai, aur `600` sirf owner ko access deta hai—secrets ke liye yahi sahi hai. `chmod 644 file` teeno slots ek saath set karta hai, jabki `chmod u+x file` sirf owner ke liye execute jodta hai (`u` user, `g` group, `o` other, `a` all).
 
-`ls -l` ka pehla character type batata hai (`-` regular file, `d` directory, `l` symlink). Kernel left se right check karta hai aur pehle match par ruk jaata hai: agar aap owner hain to sirf user slot lagega; nahi to group match hone par group slot; warna other slot. Isliye agar owner ke paas `r` na ho aur other ke paas ho, tab bhi owner file nahi padh sakta (`root` is check se upar hota hai). `chmod -R` chalane se pehle ek file par test karein aur pehle in teen digits ko pakka karein.
+`ls -l` ka pehla character type batata hai (`-` regular file, `d` directory, `l` symlink). Kernel left se right check karta hai aur pehle match par ruk jaata hai: agar aap owner hain to sirf user slot lagega; nahi to group match hone par group slot; warna other slot. Isliye agar owner ke paas `r` na ho aur other ke paas ho, tab bhi owner file nahi padh sakta (`root` zyadaatar checks se upar hota hai, halanki root ko bhi regular file execute karne ke liye kam se kam ek `x` bit chahiye). `ls -l` mein mode ke baad `+` dikhe to matlab ACL jaisi extra rules hain aur teen-slot wali reading poori kahani nahi hai; capabilities bhi program ko woh taakat de sakti hain jo bits nahi dikhate. `chmod -R` chalane se pehle ek file par test karein aur pehle in teen digits ko pakka karein.
 
 ### Directory ka x, aur file ka x
 
@@ -40,9 +40,9 @@ Directory par `w` hone se aap kisi doosre ki file ka naam bhi delete kar sakte h
 
 ### Owner aur umask
 
-`chown dev:dev file` owner aur group dono set karta hai (`chown :dev` sirf group), aur owner badalne ka haq sirf `root` ke paas hota hai. Permissions debug karte waqt `id` ko `ls -l` se milayein.
+`chown dev:dev file` owner aur group dono set karta hai (`chown :dev` sirf group), aur owner badalne ka haq sirf `root` ke paas hota hai; owner group ko apne kisi group mein badal sakta hai. Setuid aur setgid bits scripts par ignore hote hain, aur setgid directory nayi files ko directory ka group de deti hai, isi se shared team folder ek group rakhta hai. Permissions debug karte waqt `id` ko `ls -l` se milayein.
 
-Jab programs nayi file banate hain to woh base mode `666` (aur directory `777`) maangte hain, jisme se kernel `umask` ghata deta hai: `umask 022` group aur other ki write bit hata kar files ko `644` aur directories ko `755` banata hai (nayi file mein `x` khud nahi aata), jabki `umask 077` `600` aur `700` deta hai. Kyunki `umask` har process ki apni setting hai aur `cron` mein alag ho sakti hai, isliye scripts mein `umask` set karein ya baad mein `chmod` chalayein.
+Jab programs nayi file banate hain to woh base mode `666` (aur directory `777`) maangte hain, jisme se kernel `umask` wale bits saaf kar deta hai (yeh bitwise AND-NOT hai, arithmetic ghataana nahi, isliye `666` aur umask `022` masking se `644` banta hai, `666 - 022` se nahi): `umask 022` group aur other ki write bit hata kar files ko `644` aur directories ko `755` banata hai (nayi file mein `x` khud nahi aata), jabki `umask 077` `600` aur `700` deta hai. Kyunki `umask` har process ki apni setting hai aur `cron` mein alag ho sakti hai, isliye scripts mein `umask` set karein ya baad mein `chmod` chalayein.
 
 Data files ke liye `644`, programs ke liye `755`, aur secrets ke liye `600` rakhein—kabhi `777` na lagayein, aur galat mode ko `rm` ke bajay `chmod` se theek karein.
 

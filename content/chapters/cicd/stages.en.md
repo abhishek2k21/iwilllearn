@@ -34,7 +34,7 @@ Test has no `when` so tests run on every pull request, even when there is no dep
 
 When the branch is not main, the Deploy stage is skipped. Skipped in the log is expected, not an error, because a feature branch should not deploy in this sample. The stage stays in the file; this run simply skipped it, and the next run on main will execute that same stage. Do not treat a skip as a delete, and do not call a skip a green pass, because the phase never ran.
 
-`when { branch 'main' }` is declarative syntax. Jenkins compares this run's branch with `main`. On a match, `steps` run. Without a match, the stage is skipped and the rest of the pipeline can continue. The string `main` must match your default branch. Some repos use `master`. If the name differs, deploy never runs and you will think Jenkins is broken. Check the branch name first.
+`when { branch 'main' }` is declarative syntax, and it only has a branch to compare in a Multibranch Pipeline job, where Jenkins sets `BRANCH_NAME` per branch. In a plain pipeline job `BRANCH_NAME` is not set, so the condition never matches and Deploy is silently skipped every time. Jenkins compares this run's branch with `main`. On a pull-request build the branch name is `PR-` plus the number, so it never equals `main` either, which is what you want. On a match, `steps` run. Without a match, the stage is skipped and the rest of the pipeline can continue. The string `main` must match your default branch. Some repos use `master`. If the name differs, deploy never runs and you will think Jenkins is broken. Check the branch name first.
 
 ### when is not a git lock
 
@@ -117,7 +117,7 @@ Test runs, because it has no `when`. Deploy is skipped, because `when { branch '
 
 - **Order.** Test first, then Deploy. A failed test does not let deploy start.
 - **Test.** This stage has no `when`, so it runs on every branch.
-- **when.** `branch 'main'` skips Deploy on a feature branch.
+- **when.** `branch 'main'` skips Deploy on a feature branch. It needs a Multibranch job; without `BRANCH_NAME` it never matches.
 - **Skip.** The stage is not removed from the file. It did not run in this run, and that is not an error.
 - **Lock.** Branch protection is a separate layer. `when` is only a rule of this pipeline.
 

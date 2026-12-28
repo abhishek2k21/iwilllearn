@@ -26,11 +26,11 @@ For example, after `name="dal fry"`, unquoted `echo $name` splits into two argum
 
 ### Shebang and strict mode
 
-The shebang must sit on line 1 with no leading spaces or blank lines above it, or the kernel ignores it. Using `#!/usr/bin/env bash` locates `bash` via `PATH` (more portable than a fixed path), whereas `#!/bin/sh` points to `dash` on many Linux systems and lacks `bash` features like arrays and `[[ ]]`. The `.sh` extension is only for humans; run `./script.sh` with `chmod +x`, or invoke `bash script.sh` directly.
+The shebang must sit on line 1 with no leading spaces or blank lines above it, or the kernel ignores it. Using `#!/usr/bin/env bash` locates `bash` via `PATH` (more portable than a fixed path, though it trusts `PATH`, so a hijacked `PATH` can run a different `bash`; a script saved with Windows CRLF endings fails with a `bad interpreter` error because the carriage return becomes part of the interpreter name), whereas `#!/bin/sh` points to `dash` on many Linux systems and lacks `bash` features like arrays and `[[ ]]`. The `.sh` extension is only for humans; run `./script.sh` with `chmod +x`, or invoke `bash script.sh` directly.
 
 Strict mode combines three flags: `set -e` exits on a non-zero status so failures don't cascade silently; `set -u` treats unset variables as errors (distinguishing an empty string `""` from an undefined variable); and `set -o pipefail` fails a pipeline if *any* stage fails rather than only the last (`false | true` exits `0` without `pipefail`, and `1` with it).
 
-Note that `set -e` does not abort inside `if`, `while`, or `until` conditions or on the left side of `&&` (since those test for failure intentionally). Also remember that pipes run each side in a subshell, so variable assignments inside a piped loop vanish when the pipe finishes.
+Note that `set -e` does not abort inside `if`, `while`, or `until` conditions, on the left side of `&&` or `||`, after `!`, or inside a function that was called from such a tested context, where `-e` is disabled for the whole function body (since those test for failure intentionally). Two more traps: `local x=$(cmd)` reports the status of `local`, not of `cmd`, so a failing command hides; declare first, assign second. And `pipefail` returns the rightmost non-zero status in the pipeline, not simply `1`. Also remember that pipes run each side in a subshell, so variable assignments inside a piped loop vanish when the pipe finishes.
 
 ### Quotes, arguments, and status
 
@@ -42,7 +42,7 @@ For tests, `[[ -z "$name" ]]` checks empty strings (`-n` non-empty, `-f` file, `
 
 ### The loop
 
-`for file in *.txt; do echo "$file"; done` lets the unquoted glob expand while quoting `"$file"` inside the loop (`shopt -s nullglob` avoids looping over literal `*.txt` when no files match, and `find` handles deep trees). To read lines cleanly without subshell variable bugs or losing leading spaces, use `while IFS= read -r line; do ...; done < file` instead of piping `ls | while read`.
+`for file in *.txt; do echo "$file"; done` lets the unquoted glob expand while quoting `"$file"` inside the loop (`shopt -s nullglob` avoids looping over literal `*.txt` when no files match, and `find` handles deep trees). To read lines cleanly without subshell variable bugs or losing leading spaces, use `while IFS= read -r line; do ...; done < file` instead of piping `ls | while read`; know that this loop silently drops a final line that has no trailing newline, so well-behaved files end with one.
 
 Functions use `name() { ... }`—declare variables with `local` so they don't leak globally, and note that `return` passes a numeric status while text output goes to stdout. Structure scripts cleanly: shebang, strict mode, argument validation, then main logic.
 

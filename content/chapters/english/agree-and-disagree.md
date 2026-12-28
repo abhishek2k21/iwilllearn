@@ -133,7 +133,7 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 
 "You are fully wrong." mat bolo. "I see it differently." bolo. Fully wrong personal hai.
 
-"I am not agreeing to this." mat bolo. "I do not agree with the date." bolo. Kis hisse se, woh bolo.
+"I am not agreeing to this." grammatical hai, par vague hai. "I do not agree with the date." bolo. Kis hisse se, woh bolo.
 
 "Your point is there, but no." mat bolo. "I hear your point. The test is still red." bolo. But no katta hai.
 
@@ -143,7 +143,7 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 
 :::speak
 voice: en-US
-line: Fully wrong personal hai.
+line: I see it differently. | Fully wrong personal lagta hai.
 line: I do not agree with the date. | Kis hisse se, woh bolo.
 line: I hear your point. The test is still red. | But no katta hai.
 line: We can park this and decide at four. | Agree to disagree kabhi kaam rok deta hai.

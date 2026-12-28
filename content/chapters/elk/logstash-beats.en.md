@@ -25,7 +25,7 @@ Filebeat does not re-read an entire log file from scratch on every cycle; it tra
 
 ### 1.2 Logstash
 
-A Logstash pipeline is organized into three blocks: `input`, `filter`, and `output`. Our sample listens for Beats on port `5044` (a standard lesson port rather than a fixed production requirement), tags empty `cid` fields as `"missing"`, and writes to the `app-logs` index without inventing any events-per-second throughput.
+A Logstash pipeline is organized into three blocks: `input`, `filter`, and `output`. Our sample listens for Beats on port `5044` (a standard lesson port rather than a fixed production requirement), parses the JSON line, tags missing or empty `cid` fields as `"missing"`, and writes to the `app-logs` index without inventing any events-per-second throughput.
 
 ## 2. The two files
 
@@ -37,9 +37,9 @@ If you want to route logs through Logstash first, replace `output.elasticsearch`
 
 ### 2.2 Empty cid filter
 
-In `logstash.conf`, the `filter` block adds `cid => "missing"` only when `[cid] == ""`, turning the rule from the correlation-ID chapter into working config so you can search for broken edge propagation later.
+In `logstash.conf`, the `filter` block first parses the JSON log line out of the `message` string with the `json` filter, because Filebeat ships the whole line as text and a `[cid]` field does not exist until something parses it (Filebeat's ndjson parser or `decode_json_fields` can do the same job earlier). Only then does it tag a missing or empty `cid` as `"missing"`, turning the rule from the correlation-ID chapter into working config.
 
-Keeping that `if [cid] == ""` guard is critical: without it, `mutate { add_field ... }` would tag every incoming log line as missing.
+The guard needs both halves: `if ![cid]` catches the absent field, because `[cid] == ""` is false when the field does not exist, and the `else if [cid] == ""` branch uses `update`, because `add_field` on an existing field appends and turns the value into an array instead of replacing it.
 
 ## 3. What not to ship
 
@@ -51,7 +51,7 @@ Multi-line stack traces require Filebeat's multiline parser, which is covered la
 
 ### 3.2 Backpressure
 
-If Elasticsearch slows down, Filebeat buffers events in an on-disk queue, and if the disk fills up, the shipper can stall. Neither Filebeat's queue nor Logstash's persistent queue is unlimited, so monitor disk space and check the docs for default queue sizes.
+If Elasticsearch slows down, Filebeat buffers events in a memory queue by default, and a disk queue is an option you must turn on; either way delivery is at-least-once, so a crash or a lost acknowledgement can ship the same line twice and your counts must tolerate duplicates. If the queue fills, the shipper stalls and stops reading, which is backpressure doing its job. Neither Filebeat's queue nor Logstash's persistent queue is unlimited, so monitor disk space and check the docs for default queue sizes.
 
 ## 4. Read both samples
 
@@ -59,11 +59,11 @@ If Elasticsearch slows down, Filebeat buffers events in an on-disk queue, and if
 
 Read `filebeat.yml` from top to bottom—input, path, output—and then read `logstash.conf`—input, filter, output. Both reference `localhost` or `app-logs`, and the example outputs confirm the shapes are valid without starting any daemon.
 
-Remember that YAML rejects tabs and unsupported anchors, whereas `logstash.conf` uses its own block-brace syntax where `input`, `filter`, and `output` each open and close cleanly.
+Remember that YAML rejects tabs for indentation (anchors and aliases are legal YAML, whatever a given tool does with them), whereas `logstash.conf` uses its own block-brace syntax where `input`, `filter`, and `output` each open and close cleanly.
 
 ### 4.2 Replace later
 
-Before running these in your own environment, replace `/var/log/app/*.log` and `localhost:9200` with your real log path and cluster address, and store any cloud credentials in a secret store rather than in a URL. The Flipkart card on the homepage is not a claim about their internal log paths.
+Before running these in your own environment, replace `/var/log/app/*.log` and `localhost:9200` with your real log path and cluster address, and store any cloud credentials in a secret store rather than in a URL. The sample's plain `http` with no authentication is a laptop shape; a real cluster expects TLS and credentials, and Beats' ILM and data-stream defaults can override a hand-written `index` name, so check which one owns your index before debugging the wrong place. The Flipkart card on the homepage is not a claim about their internal log paths.
 
 ## 5. Commands and config
 
@@ -103,9 +103,16 @@ input {
   }
 }
 filter {
-  if [cid] == "" {
+  json {
+    source => "message"
+  }
+  if ![cid] {
     mutate {
       add_field => { "cid" => "missing" }
+    }
+  } else if [cid] == "" {
+    mutate {
+      update => { "cid" => "missing" }
     }
   }
 }

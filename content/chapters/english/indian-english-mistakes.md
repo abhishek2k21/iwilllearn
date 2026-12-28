@@ -65,7 +65,7 @@ Office: "I will get back to you by four with the numbers." — Chaar baje tak nu
 
 "I am having two years of experience" mat bolo. "I have two years of experience" bolo.
 
-Experience possession hai. Am having meal ke liye hai, saalon ke liye nahi. "Please do the needful" mat bolo. "Please reset the password and reply here" bolo. Needful kaam ka naam nahi leta. Action bolo. "Please revert back" mat bolo. "Please reply on this thread" bolo. Revert ka matlab palatna bhi hota hai. Reply seedha hai. Back extra hai. "Can we prepone the call" mat bolo. "Can we move the call earlier" bolo. Prepone bahut jagah samajh nahi aata. Move it earlier clear hai. "Let us discuss about the plan" mat bolo. "Let us discuss the plan" bolo. Discuss ke baad about nahi aata. "Please return back the laptop" mat bolo. "Please return the laptop" bolo. Return mein wapas pehle se hai. Back doosri baar hai. Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Experience possession hai. Am having activity ke liye hai, jaise having lunch; possession ya saalon ke experience ke liye nahi. "Please do the needful" mat bolo. "Please reset the password and reply here" bolo. Needful kaam ka naam nahi leta. Action bolo. "Please revert back" mat bolo. "Please reply on this thread" bolo. Revert ka matlab palatna bhi hota hai. Reply seedha hai. Back extra hai. "Can we prepone the call" mat bolo. "Can we move the call earlier" bolo. Prepone bahut jagah samajh nahi aata. Move it earlier clear hai. "Let us discuss about the plan" mat bolo. "Let us discuss the plan" bolo. Discuss ke baad about nahi aata. "Please return back the laptop" mat bolo. "Please return the laptop" bolo. Return mein wapas pehle se hai. Back doosri baar hai. Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -79,7 +79,7 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "I am having two years of experience" bol dete hain. Aap "I have two years of experience" bolo. Experience possession hai. Am having meal ke liye hai, saalon ke liye nahi.
+Log "I am having two years of experience" bol dete hain. Aap "I have two years of experience" bolo. Experience possession hai. Am having activity ke liye hai, jaise having lunch; possession ya saalon ke experience ke liye nahi.
 
 Log "Please do the needful" bol dete hain. Aap "Please reset the password and reply here" bolo. Needful kaam ka naam nahi leta. Action bolo.
 
@@ -95,7 +95,7 @@ Log "Please return back the laptop" bol dete hain. Aap "Please return the laptop
 
 :::speak
 voice: en-US
-line: I have two years of experience | Experience possession hai. Am having meal ke liye hai, saalon ke liye nahi.
+line: I have two years of experience | Experience possession hai. Am having activity ke liye hai, jaise having lunch; possession ya saalon ke experience ke liye nahi.
 line: Please reset the password and reply here | Needful kaam ka naam nahi leta. Action bolo.
 line: Please reply on this thread | Revert ka matlab palatna bhi hota hai. Reply seedha hai. Back extra hai.
 line: Can we move the call earlier | Prepone bahut jagah samajh nahi aata. Move it earlier clear hai.
@@ -187,14 +187,14 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: I have two years of experience. Experience possession hai. Am having meal ke liye hai, saalon ke liye nahi.
+**Jawab:** Model: I have two years of experience. Experience possession hai. Am having activity ke liye hai, jaise having lunch; possession ya saalon ke experience ke liye nahi.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I have two years of experience
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Experience possession hai. Am having meal ke liye hai, saalon ke liye nahi.
+**Edges:** Experience possession hai. Am having activity ke liye hai, jaise having lunch; possession ya saalon ke experience ke liye nahi.
 :::
 
 6. Do line bolo: fact, phir ek detail.
@@ -235,7 +235,7 @@ Yeh lines bewakoofi nahi hain. Yeh translate aur office habit hain. Unhe chhodo 
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-Experience possession hai. Am having meal ke liye hai, saalon ke liye nahi. Sahi line: "I have two years of experience".
+Experience possession hai. Am having activity ke liye hai, jaise having lunch; possession ya saalon ke experience ke liye nahi. Sahi line: "I have two years of experience".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

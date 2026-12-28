@@ -3,7 +3,7 @@ title: "Relative Clauses"
 slug: relative-clauses
 section: english
 code: none
-description: "Jo engineer service own karta hai, woh leave pe hai. Who insaan ke liye. Who logon ke liye. That ya which cheezon ke liye. The bug that we saw yesterday is back. Defining clause bina comma ke, kyunki wahi batata hai kaun sa."
+description: "Jo engineer service own karta hai, woh leave pe hai. Who insaan ke liye. Who logon ke liye. That ya which cheezon ke liye. That insaan ke liye bhi aa sakta hai: the engineer that owns it. That insaan ke liye bhi aa sakta hai: the engineer that owns it. The bug that we saw yesterday is back. Defining clause bina comma ke, kyunki wahi batata hai kaun sa."
 tags: [intermediate, career, english]
 interview:
   prompt: "The interviewer asks which engineer owns the payment service and which bug came back. Answer with who for the person and that for the bug, in full sentences."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "The engineer who owns the service is on leave". Jo engineer service own karta hai, woh leave pe hai. Who insaan ke liye. Who logon ke liye. That ya which cheezon ke liye. The bug that we saw yesterday is back. Defining clause bina comma ke, kyunki wahi batata hai kaun sa. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "The engineer who owns the service is on leave". Jo engineer service own karta hai, woh leave pe hai. Who insaan ke liye. Who logon ke liye. That ya which cheezon ke liye. That insaan ke liye bhi aa sakta hai: the engineer that owns it. That insaan ke liye bhi aa sakta hai: the engineer that owns it. The bug that we saw yesterday is back. Defining clause bina comma ke, kyunki wahi batata hai kaun sa. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "The engineer which owns the service is on leave" ki jagah "The engineer who owns the service is on leave". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,7 +23,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "The engineer who owns the service is on leave". Jo engineer service own karta hai, woh leave pe hai. Who insaan ke liye.
 
-Who logon ke liye. That ya which cheezon ke liye. The bug that we saw yesterday is back. Defining clause bina comma ke, kyunki wahi batata hai kaun sa. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Who logon ke liye. That ya which cheezon ke liye. That insaan ke liye bhi aa sakta hai: the engineer that owns it. That insaan ke liye bhi aa sakta hai: the engineer that owns it. The bug that we saw yesterday is back. Defining clause bina comma ke, kyunki wahi batata hai kaun sa. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
@@ -130,7 +130,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: The pull request that failed the tests is still open. Agar ending gir jaye to line do baar bolo.
@@ -143,17 +143,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: The engineer who owns the service is on leave. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: The engineer who owns the service is on leave. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: The engineer who owns the service is on leave
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -204,7 +204,7 @@ Aaj office mein ek colleague ko "The engineer who owns the service is on leave" 
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "The engineer who owns the service is on leave". Jo engineer service own karta hai, woh leave pe hai. Who insaan ke liye. Who logon ke liye. That ya which cheezon ke liye. The bug that we saw yesterday is back. Defining clause bina comma ke, kyunki wahi batata hai kaun sa.
+Pehli line yeh rakho: "The engineer who owns the service is on leave". Jo engineer service own karta hai, woh leave pe hai. Who insaan ke liye. Who logon ke liye. That ya which cheezon ke liye. That insaan ke liye bhi aa sakta hai: the engineer that owns it. That insaan ke liye bhi aa sakta hai: the engineer that owns it. The bug that we saw yesterday is back. Defining clause bina comma ke, kyunki wahi batata hai kaun sa.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::

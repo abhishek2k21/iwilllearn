@@ -3,7 +3,7 @@ title: "Past Continuous"
 slug: tense-past-continuous
 section: english
 code: none
-description: "I was reviewing the pull request when the call started The review was in progress, and the call cut into it. Use it for a longer action in the past that was in progress when a shorter one happened. When the call started, I was reviewing. Do not make both simple past if one was long and one was a point."
+description: "I was reviewing the pull request when the call started. The review was in progress, and the call cut into it. Use it for a longer action in the past that was in progress when a shorter one happened. When the call started, I was reviewing. Do not make both simple past if one was long and one was a point."
 tags: [tense, career, english]
 interview:
   prompt: "Explain what you were doing when the incident call started yesterday. Show the long action in progress and the short action that interrupted it."

@@ -134,9 +134,9 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Deadline pe ek real future conditional bolo.
 
 :::answer
-**Jawab:** Model answer: If I finish the tests by four, I will raise the pull request. If ke andar will nahi.
+**Jawab:** Model answer: If I finish the tests by four, I will raise the pull request. Plain future condition mein if ke andar will nahi.
 
-1. If ke andar will nahi.
+1. Plain future condition mein if ke andar will nahi.
 2. Pehle model ko dekhe bina bolo. Jo yaad na aaye, khamoshi se mat girao.
 3. Phir model se milao: If I finish the tests by four, I will raise the pull request.
 4. Ek missing fact mark karo aur poori line dubara bolo.

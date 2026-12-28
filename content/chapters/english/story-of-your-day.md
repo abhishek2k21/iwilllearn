@@ -116,13 +116,13 @@ line: Kabir: Did any of them decide something? | Kisi ne kuch decide kiya?
 
 ### 6.2 Har line kya kar rahi hai
 
-1. Anjali kehta hai "How was your day?". Din kaisa raha?
+1. Anjali kehti hai "How was your day?". Din kaisa raha?
 2. Kabir kehta hai "Long. I left at seven.". Lamba. Saat baje nikla.
-3. Anjali kehta hai "And?". Aur?
+3. Anjali kehti hai "And?". Aur?
 4. Kabir kehta hai "The cab did not move, so I took the metro.". Cab nahi hili, metro liya.
-5. Anjali kehta hai "Were you very late?". Bahut late?
+5. Anjali kehti hai "Were you very late?". Bahut late?
 6. Kabir kehta hai "Ten minutes. I still made the standup in the morning, and dinner now.". Das minute. Standup bhi, dinner bhi.
-7. Anjali kehta hai "Mine was meetings until six.". Mere meetings chhe baje tak.
+7. Anjali kehti hai "Mine was meetings until six.". Mere meetings chhe baje tak.
 8. Kabir kehta hai "Did any of them decide something?". Kisi ne kuch decide kiya?
 
 ## 7. Hindi se English ke traps
@@ -135,7 +135,7 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 
 "So many things, means full day wasted." mat bolo. "The cab was late and I took the metro." bolo. Means full day khali hai.
 
-"I was having a bad day." mat bolo. "It was a long day." bolo. Having a bad day vague hai.
+"It was a long day." bolo, phir fact. "I was having a bad day." bhi sahi English hai.
 
 "You will not believe what happened." mat bolo. "The cab did not move for ten minutes." bolo. Believe se fact delay hota hai.
 
@@ -247,7 +247,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: The build failed at four. I found the bad test and reran it. Agar ending gir jaye to line do baar bolo.
@@ -260,17 +260,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: The cab was late. I took the metro. I was ten minutes late. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: The cab was late. I took the metro. I was ten minutes late. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: The cab was late. I took the metro. I was ten minutes late
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.

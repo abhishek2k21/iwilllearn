@@ -107,7 +107,7 @@ voice: en-US
 line: Agent: How can I help you? | Kaise madad karun?
 line: Kabir: I am calling about a failed payment of 499. | 499 ka failed payment.
 line: Agent: Reference number? | Reference?
-line: Kabir: A for August, B for Builder, 4 9 2. | A August, B Builder, 492.
+line: Kabir: A for Alpha, B for Bravo, 4 9 2. | A August, B Builder, 492.
 line: Agent: I see it. It will reverse in three working days. | Dikha. Teen working days mein reverse.
 line: Kabir: Three working days. Could I have a case number? | Teen din. Case number milega?
 line: Agent: Case 7781. | Case 7781.
@@ -119,7 +119,7 @@ line: Kabir: 7781. Thank you. | 7781. Shukriya.
 1. Agent kehta hai "How can I help you?". Kaise madad karun?
 2. Kabir kehta hai "I am calling about a failed payment of 499.". 499 ka failed payment.
 3. Agent kehta hai "Reference number?". Reference?
-4. Kabir kehta hai "A for August, B for Builder, 4 9 2.". A August, B Builder, 492.
+4. Kabir kehta hai "A for Alpha, B for Bravo, 4 9 2.". A August, B Builder, 492.
 5. Agent kehta hai "I see it. It will reverse in three working days.". Dikha. Teen working days mein reverse.
 6. Kabir kehta hai "Three working days. Could I have a case number?". Teen din. Case number milega?
 7. Agent kehta hai "Case 7781.". Case 7781.
@@ -135,7 +135,7 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 
 "Please do the needful on my payment." mat bolo. "Please reverse the payment." bolo. Needful kaam ka naam nahi.
 
-"Who is speaking?" mat bolo. "Who am I speaking with?" bolo. Phone pe poora sawal.
+"Who is speaking?" sahi hai, bas chhota hai. Phone pe poora sawal: "Who am I speaking with?" bolo.
 
 "Line is engaged from my side." mat bolo. "I cannot get through. The line stays busy." bolo. Engaged from my side ajeeb hai.
 
@@ -215,7 +215,7 @@ voice: en-US
 line: I am calling about a failed payment. | Failed payment.
 line: The amount was 499. | Raqam 499.
 line: The reference is on my screen. | Reference screen pe hai.
-line: A for August, B for Builder. | Spelling.
+line: A for Alpha, B for Bravo. | Spelling.
 line: Please hold. I will wait. | Hold. Main rukta hoon.
 line: I am still here. | Main yahin hoon.
 line: Could you repeat the case number? | Case number dobara.

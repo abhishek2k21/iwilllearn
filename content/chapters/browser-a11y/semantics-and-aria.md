@@ -144,6 +144,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Landmarks.** Landmarks woh idea hai jiska naam pehle lena chahiye. Landmarks page ke bade hisson ka naam hain taaki reader kood sake. Ek main, nav agar links hon, aur form agar payment form ho. Paytm pay form ko main kaam aur footer links ko nav mark kar sakta hai. Har card ko landmark mat banao. Bahut jumps shor hain. Agar do nav hon to unka naam rakho, jaise primary aur footer. Bolte waqt main ko har card se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Native HTML prefer karo, live mode chuno, aur outline ka naam lo. Paytm ki do files native versus aria aur teen live modes dikhati hain. Agar woh amount field poochein to label ka zikr karo. Accessibility score quote mat karo. Bolte waqt native HTML ko score se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** ARIA role keyboard add nahi karta.
+ **Sudhaar:** Har error assertive nahi hota; form error par focus aur `aria-describedby` aksar behtar hai. Decorative icon `aria-hidden` hai, `aria-live="off"` alag cheez hai. Form landmark tabhi banta hai jab form ka accessible name ho.
 
 ## Practice Questions
 

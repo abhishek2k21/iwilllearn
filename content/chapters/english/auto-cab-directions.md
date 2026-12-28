@@ -8,7 +8,7 @@ tags: [daily, career, english]
 interview:
   prompt: "Your cab driver is taking the main road past your society. In 45 seconds, redirect him to the gate using a landmark, a turn, and where to stop."
   junior: "Brother, not here, go there side only, my home is near that place."
-  senior: "Please take the next left, not the main road. Go straight past the blue board, then stop at the society gate on your right — I will get down there, not on the main road."
+  senior: "Please take the next left, not the main road. Go straight past the blue board, then stop at the society gate on your right — I will get out there, not on the main road."
 ---
 
 ## Introduction
@@ -57,7 +57,7 @@ Palm Residency, metro ke paas, gate pe utaarna, payment app mein. English mein w
 
 Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
 
-Office: "Please wait. I will be down in five minutes." — Ruko. Paanch minute mein neeche aata hoon. Street: "Please stop here. I will get down." — Yahin ruko. Main utar jaunga. Home: "The driver is at the gate. I am coming down." — Driver gate pe hai. Main neeche aa raha hoon. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Please wait. I will be down in five minutes." — Ruko. Paanch minute mein neeche aata hoon. Street: "Please stop here. I will get out." — Yahin ruko. Main utar jaunga. Home: "The driver is at the gate. I am coming down." — Driver gate pe hai. Main neeche aa raha hoon. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
 
 ## 4. Galti aur repair
 
@@ -81,7 +81,7 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 Log "Left side lo." bol dete hain. Aap "Please take a left." bolo. English verb lo nahi hai.
 
-Log "I will down here." bol dete hain. Aap "I will get down here." bolo. Get down poora verb hai.
+Log "I will down here." bol dete hain. Aap "I will get out here." bolo. Get out cab ke liye poora verb hai.
 
 Log "Stop here itself." bol dete hain. Aap "Please stop here." bolo. Itself hatao.
 
@@ -90,7 +90,7 @@ Log "Stop here itself." bol dete hain. Aap "Please stop here." bolo. Itself hata
 :::speak
 voice: en-US
 line: Please take a left. | English verb lo nahi hai.
-line: I will get down here. | Get down poora verb hai.
+line: I will get out here. | Get out cab ke liye poora verb hai.
 line: Please stop here. | Itself hatao.
 :::
 
@@ -135,7 +135,7 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 
 "Straight jao." mat bolo. "Please go straight." bolo. Jao Hindi hai.
 
-"I will down here." mat bolo. "I will get down here." bolo. Down akela verb nahi.
+"I will down here." mat bolo. "I will get out here." bolo. Down akela verb nahi.
 
 "Stop here itself." mat bolo. "Please stop here." bolo. Itself extra hai.
 
@@ -145,7 +145,7 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 voice: en-US
 line: Please take a left. | Lo Hindi hai.
 line: Please go straight. | Jao Hindi hai.
-line: I will get down here. | Down akela verb nahi.
+line: I will get out here. | Down akela verb nahi.
 line: Please stop here. | Itself extra hai.
 :::
 
@@ -218,7 +218,7 @@ line: It is near the metro. | Metro ke paas.
 line: Please take a left. | Left lo.
 line: Please go straight. | Seedha jao.
 line: Please stop here. | Yahin ruko.
-line: I will get down here. | Yahin utarta hoon.
+line: I will get out here. | Yahin utarta hoon.
 line: I will pay in the app. | App mein pay karunga.
 :::
 

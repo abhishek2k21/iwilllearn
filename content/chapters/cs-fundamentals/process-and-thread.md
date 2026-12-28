@@ -97,6 +97,7 @@ Is output ko dhyaan se dekho: har row mein `PID` `1842` same hai kyunki sabhi th
 - **Context switch cost.** Same process ke threads ke beech switch sasta hota hai kyunki page table aur TLB intact rehte hain; alag processes ke beech switch mehnga hota hai.
 - **Thread lifecycle.** Threads `NEW`, `READY/RUNNABLE`, `RUNNING`, `BLOCKED/WAITING`, aur `TERMINATED` states ke beech move karte hain.
 - **Real inspection.** Linux par `ps -eLf` aur `top -H -p <PID>` se ek hi `PID` ke andar alag-alag `LWP` threads aur unki CPU usage turant dikh jaati hai.
+ **Sudhaar:** Shared memory ya ptrace se process isolation jaan-bujh kar khulta hai; naye CPU TLB entries PCID/ASID se tag karte hain, isliye har process switch par poora TLB flush nahi hota.
 
 ## Practice
 

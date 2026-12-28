@@ -37,7 +37,7 @@ Never add card numbers, passwords, or raw customer bodies as columns—those fie
 
 Inside `attributes`, the JSON defines `title`, `columns`, and `sort`, with no `hits`, `total`, or `aggregations`. The example output confirms that it shows columns only.
 
-This is a simplified shape rather than a full Kibana saved-object export (which includes internal IDs and metadata) so you can focus directly on the columns.
+This is a simplified shape rather than a full Kibana saved-object export, which also carries the query inside `kibanaSavedObjectMeta.searchSourceJSON` and a reference to a data view (the current name for what older versions called an index pattern), so you can focus directly on the columns. When you later chart errors, chart the error rate with total requests as the denominator, not the raw error count, or a traffic spike looks like an outage.
 
 ### 2.2 Title is not a claim
 
@@ -75,7 +75,7 @@ These samples are real commands and real config shapes. The output under them is
 
 ### 5.1 The file
 
-This saved search columns is the shape of real config. No cluster stat was invented. The output below is an example, because this site does not start Elasticsearch, Logstash, or Kibana.
+This saved search columns sample is a simplified shape, not an importable export. No cluster stat was invented. The output below is an example, because this site does not start Elasticsearch, Logstash, or Kibana.
 
 ```json saved-search.json
 {

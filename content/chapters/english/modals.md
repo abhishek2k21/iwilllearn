@@ -3,7 +3,7 @@ title: Modals
 slug: modals
 section: english
 code: none
-description: "Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request ya past ability. Should advice. Must strong need. Might possible. Will promise. Ek hi fact, alag modal, alag power."
+description: "Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request, past ability, ya possibility. Should advice. Must strong need. Might possible. Will future ya promise. Ek hi fact, alag modal, alag power."
 tags: [intermediate, career, english]
 interview:
   prompt: "Ask a teammate for a review today in 45 seconds, softening the request with could, giving advice with should, and stating one strong need with must."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request ya past ability. Should advice. Must strong need. Might possible. Will promise. Ek hi fact, alag modal, alag power. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request, past ability, ya possibility. Should advice. Must strong need. Might possible. Will future ya promise. Ek hi fact, alag modal, alag power. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I can able to finish it today" ki jagah "I can finish it today". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,7 +23,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag.
 
-Can ability ya informal request. Could polite request ya past ability. Should advice. Must strong need. Might possible. Will promise. Ek hi fact, alag modal, alag power. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Can ability ya informal request. Could polite request, past ability, ya possibility. Should advice. Must strong need. Might possible. Will future ya promise. Ek hi fact, alag modal, alag power. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
@@ -43,7 +43,7 @@ I can do it. I can to do it nahi. I can able to nahi. Able chahiye to I am able 
 
 Insaan badlo, fact mat badlo.
 
-Fact wahi rakho, insaan badlo. Khud ke liye: I can finish it today. She ke liye: She can finish it today. They ke liye: They can finish it today. Sawal: Can you finish it today? Negative: I cannot finish it today. Paanchon line zor se bolo. Agar she wali line ka ant gir jaye to us line ko do baar aur bolo. Nervous hone pe yahi hissa girta hai.
+Fact wahi rakho, insaan badlo. Khud ke liye: I can finish it today. She ke liye: She can finish it today. They ke liye: They can finish it today. Sawal: Can you finish it today? Negative: I cannot finish it today. Paanchon line zor se bolo. Dhyaan do, she ke saath can nahi badalta: She can, She cans kabhi nahi. Us line ko do baar aur bolo.
 
 ## 3. Teen jagah, ek fact
 
@@ -51,7 +51,7 @@ Fact wahi rakho, insaan badlo. Khud ke liye: I can finish it today. She ke liye:
 
 Char line ka chhota turn kaafi hai. Notes mat dekho.
 
-Review maanga, tests khatam kar sakta hoon, release rokni chahiye, barish ho sakti hai isliye late ho sakta hoon. English mein wahi turn: Could you review this today? I can finish the tests. You should hold the release. It might rain, so I might be late. Phir sawal: Could you say that again? Could you say that again se dheere sunao.
+Review maanga, tests khatam kar sakta hoon, release rokni chahiye, barish ho sakti hai isliye late ho sakta hoon. English mein wahi turn: Could you review this today? I can finish the tests. You should hold the release. It might rain, so I might be late. Phir sawal: Could you say that again? Could you say that again?
 
 ### 3.2 Kaun sun raha hai
 
@@ -102,7 +102,7 @@ line: Can you stop at the gate? | Gate pe ruko, can you. Cab mein yeh theek hai.
 line: You should leave by seven if you want the train. | Train chahiye to saat baje nikalna chahiye.
 line: I can finish it today. | Can ke andar ability pehle se hai. Able doosri baar ability bolta hai.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
-line: Could you say that again se dheere sunao.
+line: Could you say that again?
 line: I can finish the tests. | Turn ki doosri line, detail ke liye.
 :::
 
@@ -205,7 +205,7 @@ Aaj office mein ek colleague ko "Could you review this today?" bolo, phir ek det
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request ya past ability. Should advice. Must strong need. Might possible. Will promise. Ek hi fact, alag modal, alag power.
+Pehli line yeh rakho: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request, past ability, ya possibility. Should advice. Must strong need. Might possible. Will future ya promise. Ek hi fact, alag modal, alag power.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::
@@ -247,6 +247,6 @@ Agar shabd bhool jaun to kya bolun?
 ---
 Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
 
-Could you say that again se dheere sunao. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Could you say that again? Doosre insaan ko turn dene se aap ko ek second milta hai.
 :::
 

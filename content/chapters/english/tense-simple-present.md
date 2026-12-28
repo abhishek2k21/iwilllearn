@@ -37,7 +37,7 @@ Yesterday: Kal ki finished baat is line ki nahi hai. Every day: Roz ki line yahi
 
 Subject bolo, phir base verb.
 
-He, she, it ke saath verb pe s lagta hai. Sawal mein do ya does. Negative mein do not ya does not. Usually, on Mondays, every day is tense ke saath aate hain. Every day lagate hi continuous mat bana dena.
+He, she, it ke saath verb pe s lagta hai. Main verb wale sawal mein do ya does; be aur modal khud aage aate hain: Are you free? Negative mein do not ya does not. Usually, on Mondays, every day is tense ke saath aate hain. Every day lagate hi continuous mat bana dena.
 
 ### 2.2 Paanch roop
 
@@ -65,7 +65,7 @@ Office: "I review pull requests every morning." — Har subah pull requests dekh
 
 "I am working in Pune every day" mat bolo. "I work in Pune" bolo.
 
-Every day aadat hai. Continuous is minute ke liye hai, isliye time word se ladta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Every day aadat hai, isliye permanent job pe simple present theek hai. Continuous ke saath every day matlab temporary period.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -79,13 +79,13 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "I am working in Pune every day" bol dete hain. Aap "I work in Pune" bolo. Every day aadat hai. Continuous is minute ke liye hai, isliye time word se ladta hai.
+Log "I am working in Pune every day" bol dete hain. Aap "I work in Pune" bolo. Every day aadat hai, isliye permanent job pe simple present theek hai. Continuous ke saath every day matlab temporary period.
 
 ### 5.2 Sahi line bolo
 
 :::speak
 voice: en-US
-line: I work in Pune | Every day aadat hai. Continuous is minute ke liye hai, isliye time word se ladta hai.
+line: I work in Pune | Every day aadat hai, isliye permanent job pe simple present theek hai. Continuous ke saath every day matlab temporary period.
 :::
 
 Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
@@ -172,14 +172,14 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: I work in Pune. Every day aadat hai. Continuous is minute ke liye hai, isliye time word se ladta hai.
+**Jawab:** Model: I work in Pune. Every day aadat hai, isliye permanent job pe simple present theek hai. Continuous ke saath every day matlab temporary period.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I work in Pune
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Every day aadat hai. Continuous is minute ke liye hai, isliye time word se ladta hai.
+**Edges:** Every day aadat hai, isliye permanent job pe simple present theek hai. Continuous ke saath every day matlab temporary period.
 :::
 
 6. Do line bolo: fact, phir ek detail.
@@ -212,7 +212,7 @@ Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi 
 :::qa
 Line ke hisse kis order mein aate hain?
 ---
-Subject bolo, phir base verb. He, she, it ke saath verb pe s lagta hai. Sawal mein do ya does. Negative mein do not ya does not.
+Subject bolo, phir base verb. He, she, it ke saath verb pe s lagta hai. Main verb wale sawal mein do ya does; be aur modal khud aage aate hain: Are you free? Negative mein do not ya does not.
 
 Usually, on Mondays, every day is tense ke saath aate hain. Every day lagate hi continuous mat bana dena.
 :::
@@ -220,7 +220,7 @@ Usually, on Mondays, every day is tense ke saath aate hain. Every day lagate hi 
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-Every day aadat hai. Continuous is minute ke liye hai, isliye time word se ladta hai. Sahi line: "I work in Pune".
+Every day aadat hai, isliye permanent job pe simple present theek hai. Continuous ke saath every day matlab temporary period. Sahi line: "I work in Pune".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

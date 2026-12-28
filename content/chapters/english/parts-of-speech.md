@@ -29,7 +29,7 @@ Part of speech shabd ka job hai, uski spelling nahi. Release noun bhi hai, The r
 
 Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
 
-Noun: Bug, Pune, receipt cheezein ya naam hain. Verb: Sent kaam hai. Is line ka dil yahi hai. Adjective: Quick deploy mein quick noun ko badal raha hai. Adverb: Quickly verb ko badalta hai, noun ko nahi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Noun: Bug, Pune, receipt cheezein ya naam hain. Verb: Sent kaam hai. Is line ka dil yahi hai. Adjective: Quick deploy mein quick noun ko badal raha hai. Adverb: Quickly verb ko badalta hai, noun ko nahi; very quick mein adjective ko bhi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 
 ## 2. Line kaise banti hai
 
@@ -37,7 +37,7 @@ Noun: Bug, Pune, receipt cheezein ya naam hain. Verb: Sent kaam hai. Is line ka 
 
 Noun cheez ya naam hai: bug, Pune, receipt.
 
-Verb kaam hai: send, test, wait. Adjective noun ko badalta hai: a quick fix. Adverb verb ko badalta hai: she tested it quickly. Preposition rishta batata hai: on the table, at 10. Pronoun naam ki jagah aata hai: I, she, it. Agar aap quickly ko noun ke aage laga doge to line tutegi. The quickly deploy galat hai. The quick deploy sahi hai, ya The deploy failed quickly. Pehle socho shabd kis hissa ko badal raha hai.
+Verb kaam hai: send, test, wait. Adjective noun ko badalta hai: a quick fix. Adverb verb, adjective, ya doosre adverb ko badalta hai: she tested it quickly; very quick. Preposition rishta batata hai: on the table, at 10. Pronoun naam ki jagah aata hai: I, she, it. Agar aap quickly ko noun ke aage laga doge to line tutegi. The quickly deploy galat hai. The quick deploy sahi hai, ya The deploy failed quickly. Pehle socho shabd kis hissa ko badal raha hai.
 
 ### 2.2 Doosra hissa
 
@@ -65,7 +65,7 @@ Office: "I sent the release notes to the team." — Release notes noun hai, sent
 
 "The quickly deploy failed" mat bolo. "The quick deploy failed" bolo.
 
-quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -79,13 +79,13 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "The quickly deploy failed" bol dete hain. Aap "The quick deploy failed" bolo. quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.
+Log "The quickly deploy failed" bol dete hain. Aap "The quick deploy failed" bolo. quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.
 
 ### 5.2 Sahi line bolo
 
 :::speak
 voice: en-US
-line: The quick deploy failed | quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.
+line: The quick deploy failed | quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.
 :::
 
 Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
@@ -100,7 +100,7 @@ line: I sent the release. | I subject hai, sent verb hai, release noun hai. Kaam
 line: I sent the release notes to the team. | Release notes noun hai, sent verb hai.
 line: The evening bus is late. | Bus noun hai, evening adjective hai, late bhi noun ko bata raha hai.
 line: I closed the kitchen window quietly. | closed verb hai, quietly adverb hai.
-line: The quick deploy failed. | quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.
+line: The quick deploy failed. | quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 line: Which word is the verb in that line? | Unse poochho ki line mein verb kaun sa shabd hai.
 line: It was a quick deploy. | Turn ki doosri line, detail ke liye.
@@ -173,14 +173,14 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: The quick deploy failed. quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.
+**Jawab:** Model: The quick deploy failed. quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: The quick deploy failed
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai.
+**Edges:** quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.
 :::
 
 6. Do line bolo: fact, phir ek detail.
@@ -213,7 +213,7 @@ Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi 
 :::qa
 Line ke hisse kis order mein aate hain?
 ---
-Noun cheez ya naam hai: bug, Pune, receipt. Verb kaam hai: send, test, wait. Adjective noun ko badalta hai: a quick fix. Adverb verb ko badalta hai: she tested it quickly. Preposition rishta batata hai: on the table, at 10. Pronoun naam ki jagah aata hai: I, she, it.
+Noun cheez ya naam hai: bug, Pune, receipt. Verb kaam hai: send, test, wait. Adjective noun ko badalta hai: a quick fix. Adverb verb, adjective, ya doosre adverb ko badalta hai: she tested it quickly; very quick. Preposition rishta batata hai: on the table, at 10. Pronoun naam ki jagah aata hai: I, she, it.
 
 Agar aap quickly ko noun ke aage laga doge to line tutegi. The quickly deploy galat hai. The quick deploy sahi hai, ya The deploy failed quickly. Pehle socho shabd kis hissa ko badal raha hai.
 :::
@@ -221,7 +221,7 @@ Agar aap quickly ko noun ke aage laga doge to line tutegi. The quickly deploy ga
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-quickly adverb hai, noun ke aage adjective chahiye. Quick deploy sahi job hai. Sahi line: "The quick deploy failed".
+quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare. Sahi line: "The quick deploy failed".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

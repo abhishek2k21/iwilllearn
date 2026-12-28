@@ -37,7 +37,7 @@ More log lines mean higher storage costs, though this page does not invent a gig
 
 In `logging.properties`, `.level=INFO` sets the root logger level and `ConsoleHandler.level=INFO` sets the console handler's level. When both are `INFO`, `DEBUG` messages are filtered out; if you change only one to `FINE` and leave the other at `INFO`, lines can still be dropped.
 
-Note that `java.util.logging` names its debug-equivalent level `FINE` whereas SLF4J calls it `DEBUG`. Mentioning that naming difference in interviews avoids confusion when reading JDK configs.
+Note that `java.util.logging` has its own ladder, `SEVERE`, `WARNING`, `INFO`, `CONFIG`, `FINE`, `FINER`, `FINEST`, and `FINE` is only roughly SLF4J's `DEBUG`, not an exact twin. Log4j adds `FATAL` above `ERROR` plus `OFF` and `ALL` switches; SLF4J itself has no FATAL. Mentioning those naming differences in interviews avoids confusion when reading JDK configs.
 
 ### 2.2 Do not run it here
 
@@ -115,7 +115,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 - **1. Five names.** Write ERROR when a request fails and someone should look. Write WARN when the work finished but something was odd, such as a retry. Write INFO for a normal event such as order placed. DEBUG is local detail. TRACE is even more detail. Do not use it at the start. Read a query as a filter, not as a result count.
 - **2. The properties file.** .level=INFO is the root logger level. ConsoleHandler.level=INFO is that handler's level. When both are INFO, DEBUG does not reach the console. If you set one to FINE and leave the other at INFO, the line can still stop. Look at both together. Move on when you can say the level order without looking back at the file.
-- **3. Choosing a level.** An order was placed: INFO. A payment retry happened but passed: WARN. A payment failed: ERROR. The user pressed a button: INFO, not DEBUG, or every click enters production. Read a query as a filter, not as a result count. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
+- **3. Choosing a level.** An order was placed: INFO. A payment retry happened but passed: WARN. A payment failed: ERROR. The user pressed a button: DEBUG at most, never INFO for every click, or the log store floods. Read a query as a filter, not as a result count. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
 - **4. Read the file.** There are four lines: handlers, root level, handler level, and formatter. There is no password. There is no file path into your home directory. The example output only shows the word INFO.
 - **5. Edge.** The file is not attached to a JVM here.
 
@@ -166,7 +166,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. Then go back to INFO.
 3. There is no gigabyte number here.
 
-**Edges:** Every click should not be DEBUG.
+**Edges:** Every click should not be INFO; DEBUG at most, or do not log it at all.
 :::
 
 5. Why is the full SimpleFormatter output not here?
@@ -228,7 +228,7 @@ Why is production DEBUG off?
 ---
 Every detail line adds storage and noise. Turn DEBUG on for a short time, then return to INFO. No gigabyte figure was measured here.
 
-Do not make a button click DEBUG. A normal event is INFO.
+Do not make every button click INFO. A business event like an order is INFO; a click is DEBUG at most.
 :::
 
 :::qa

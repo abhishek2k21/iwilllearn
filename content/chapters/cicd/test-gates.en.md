@@ -26,7 +26,7 @@ In a small example, echo prints `run unit tests` as a placeholder, and the path 
 
 ### The exit code is the red gate
 
-When a Gradle or Maven test command fails, the process exits non-zero. The `sh` step treats that exit as a build failure. That is the red gate. If you only create XML and give the command a zero exit, the pipeline can move on, which is wrong. The sample has `echo 'run unit tests'`, not real Gradle, because this page does not start the tool. The shape is: command first, then junit publish. In your repo, replace echo with a command that exits non-zero on failure.
+When a Gradle or Maven test command fails, the process exits non-zero. The `sh` step treats that exit as a build failure. That is the red gate. If you only create XML and give the command a zero exit, the pipeline can move on, which is wrong. The sample has `echo 'run unit tests'`, not real Gradle, because this page does not start the tool. The shape is: command in `steps`, junit publish in `post always`, so a red command still gets its report. In your repo, replace echo with a command that exits non-zero on failure.
 
 Green on a laptop does not make the pipeline green. The agent runs the command written in the file. A zero exit means the step passed. A non-zero exit means the build is red. Echo always returns zero, so this step cannot be the gate. Read it as a placeholder. When you change the command, first watch a known failing test go red.
 
@@ -44,9 +44,9 @@ If a filter is so strict that zero tests run, do not be happy about green. The g
 
 ### Publish the report after the command
 
-The order is: run the tests, let the XML appear, then publish with `junit`. If you publish first, the file does not exist yet. In the sample, echo comes first and junit comes after, so this order is visible. Gradle Surefire often writes XML under `build/test-results`, though your layout can differ, so the glob must match where the tool writes. A wrong glob looks like a missing file and fails the build by default, so check the path in one local run first.
+The order is: run the tests, let the XML appear, then publish with `junit`. If you publish first, the file does not exist yet. In the sample, echo sits in `steps` and junit sits in `post always`, so the publish survives a failing command. Gradle writes JUnit XML under `build/test-results/test`, while Maven's Surefire plugin writes under `target/surefire-reports`; Surefire is a Maven name, not a Gradle one. Your layout can differ, so the glob must match where the tool writes. A wrong glob looks like a missing file and fails the build by default, so check the path in one local run first.
 
-Do not put non-report files in the glob. The pattern should cover only report files. The sample path `build/test-results/*.xml` is a common shape, not a private folder name. When you copy it, use your own folder. If the command fails and turns the stage red, and you still want the report, `post` is a later topic. Keep a straight order at the start. Red gate first, then the report.
+Do not put non-report files in the glob. The pattern should cover only report files. The sample path `build/test-results/*.xml` is a common shape, not a private folder name. When you copy it, use your own folder. If the command fails and turns the stage red, a `junit` step sitting after it in `steps` never runs, which is exactly when you need the report. That is why the sample puts `junit` in `post { always { ... } }`, the block from the Jenkinsfile chapter: the report publishes pass or fail, and the exit code stays the red gate.
 
 | | Test command exit | `junit` step |
 | --- | --- | --- |
@@ -60,13 +60,13 @@ Keep the exit code as the red gate and junit as the detail, because yellow alone
 
 ### What the sample actually does
 
-The file has `agent any`, one Test stage, echo, and a junit glob. There is no `allowEmptyResults`, so fail-on-empty stays. There is no `skipMarkingBuildUnstable` either, so a failure report marks the build unstable. Those three facts come straight from the file. The example output is the sample for when the XML was found. This page did not create XML. A missing report means the path is wrong or the command never wrote the file.
+The file has `agent any`, one Test stage with echo, and a junit glob inside `post always`. There is no `allowEmptyResults`, so fail-on-empty stays. There is no `skipMarkingBuildUnstable` either, so a failure report marks the build unstable. Those three facts come straight from the file. The example output is the sample for when the XML was found. This page did not create XML. A missing report means the path is wrong or the command never wrote the file.
 
 After you copy it, remove echo and write your test command, and match the glob to the folder where XML is created. Do not write `allowEmptyResults true` until you deliberately want an optional report. Never make deploy depend on an optional report, and keep in mind this file has no account id and no token.
 
 ## Example
 
-The Test stage below runs echo first, then publishes the XML glob. The step reference is [junit](https://www.jenkins.io/doc/pipeline/steps/junit/). Deploy is the next chapter. Here you only have the gate.
+The Test stage below runs echo in `steps`, then publishes the XML glob from `post always`, so the report appears even when the real command fails. The step reference is [junit](https://www.jenkins.io/doc/pipeline/steps/junit/). Deploy is the next chapter. Here you only have the gate.
 
 ```groovy Jenkinsfile
 pipeline {
@@ -75,14 +75,18 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'run unit tests'
-                junit 'build/test-results/*.xml'
+            }
+            post {
+                always {
+                    junit 'build/test-results/*.xml'
+                }
             }
         }
     }
 }
 ```
 
-Guess whether the publish line comes after the command.
+Guess whether the publish line sits in `steps` or in `post always`.
 
 ```output
 run unit tests
@@ -103,7 +107,7 @@ A missing or empty report fails the build, so a forgotten test command does not 
 - Giving the test command a zero exit when an assertion failed. XML alone does not make the red gate.
 - Setting `allowEmptyResults true` at the start. An empty folder looks like a pass.
 - Trusting only unstable. Yellow does not stop deploy by itself.
-- Putting junit before the command. The report file does not exist yet.
+- Putting junit after the command inside `steps`. When the command fails, that step never runs and the report is lost; publish from `post always`.
 - Putting logs or keys in the glob. The pattern should cover only the XML report.
 
 ## Summary
@@ -111,7 +115,7 @@ A missing or empty report fails the build, so a forgotten test command does not 
 - **Exit.** The test command exits non-zero on failure. That is the red gate.
 - **junit.** The XML is published. A failure report marks the build unstable by default.
 - **Empty.** A missing report fails, unless you set `allowEmptyResults` to true.
-- **Order.** The command writes the XML first, then `junit` publishes it.
+- **Order.** The command writes the XML in `steps`; `junit` publishes it from `post always`, so a failing command still gets its report.
 - **Echo.** The sample echo does not run a suite. The real command must be able to exit non-zero.
 
 In the next chapter, Deployments, you will read the main branch, input, and a credential id.
@@ -147,7 +151,7 @@ The default is false, so a missing or empty report fails the build. Set it to tr
 :::qa
 Why is the report not published before the command?
 ---
-junit reads the XML that the test command writes. Publish first and the file does not exist yet, and a missing report fails the build by default. In the sample, echo comes first and junit comes after, so the order is visible. Echo itself does not create XML. In your repo, replace echo with a command that exits non-zero on failure, then point the glob at the folder where the XML is created.
+junit reads the XML that the test command writes. Publish first and the file does not exist yet, and a missing report fails the build by default. In the sample, echo sits in `steps` and junit in `post always`, so the report publishes even when the command fails. Echo itself does not create XML. In your repo, replace echo with a command that exits non-zero on failure, then point the glob at the folder where the XML is created.
 :::
 
 :::qa

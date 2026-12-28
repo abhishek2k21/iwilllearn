@@ -37,13 +37,13 @@ Impact: Kitne users, kaun sa flow. Action: Aap ab kya kar rahe ho. Next: Agli up
 
 Status: kya toota.
 
-Impact: kitne log. Action: aap kya kar rahe ho. Next: time. Help: chahiye to seedha maango. Green, yellow, red shabdon mein bolo. Login is healthy. Login is slow for some users. Login is down. Colour ka naam kaafi nahi agar reader colour na dekh sake.
+Impact: kitne log. Action: aap kya kar rahe ho. Next: time. Help: chahiye to seedha maango. Sirf colour pe mat raho. State shabdon mein bolo. Login is healthy. Login is slow for some users. Login is down. Colour ka naam kaafi nahi agar reader colour na dekh sake.
 
 ### 2.2 Doosra hissa
 
-Green, yellow, red shabdon mein bolo.
+Sirf colour pe mat raho. State shabdon mein bolo.
 
-Green, yellow, red shabdon mein bolo. Login is healthy. Login is slow for some users. Login is down. Colour ka naam kaafi nahi agar reader colour na dekh sake. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Login is down for about 10 percent of users. I am checking the token service. Next update at 3" pe wapas aao.
+Sirf colour pe mat raho. State shabdon mein bolo. Login is healthy. Login is slow for some users. Login is down. Colour ka naam kaafi nahi agar reader colour na dekh sake. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Login is down for about 10 percent of users. I am checking the token service. Next update at 3" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: Refunds are slow, not down. I am watching the queue. Next update at 5. Agar ending gir jaye to line do baar bolo.
@@ -144,17 +144,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: Login is down for about 10 percent of users. Next update at 3. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Login is down for about 10 percent of users. Next update at 3. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Login is down for about 10 percent of users. Next update at 3
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -215,7 +215,7 @@ Line ke hisse kis order mein aate hain?
 ---
 Status: kya toota. Impact: kitne log. Action: aap kya kar rahe ho. Next: time. Help: chahiye to seedha maango.
 
-Green, yellow, red shabdon mein bolo. Login is healthy. Login is slow for some users. Login is down. Colour ka naam kaafi nahi agar reader colour na dekh sake.
+Sirf colour pe mat raho. State shabdon mein bolo. Login is healthy. Login is slow for some users. Login is down. Colour ka naam kaafi nahi agar reader colour na dekh sake.
 :::
 
 :::qa

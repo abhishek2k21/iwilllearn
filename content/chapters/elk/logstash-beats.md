@@ -37,9 +37,9 @@ Agar aap logs ko beech mein Logstash se bhejna chahte ho, to `output.elasticsear
 
 ### 2.2 Empty cid filter
 
-`logstash.conf` mein `filter` block tabhi `cid => "missing"` add karta hai jab `[cid] == ""` ho—is tarah correlation-ID chapter ka rule config mein aa jata hai taaki aap tooti hui edge propagation dhoondh sakein.
+`logstash.conf` mein `filter` block pehle `json` filter se JSON log line ko `message` string se parse karta hai, kyunki Filebeat poori line text ki tarah bhejta hai aur `[cid]` field tab tak hota hi nahi jab tak koi use parse na kare (Filebeat ka ndjson parser ya `decode_json_fields` wahi kaam pehle kar sakta hai). Uske baad hi woh missing ya khali `cid` ko `"missing"` tag karta hai, is tarah correlation-ID chapter ka rule config mein aa jata hai.
 
-`if [cid] == ""` condition ko kabhi mat hatana, warna `mutate { add_field ... }` har ek log line par `missing` likh dega.
+Guard ko dono hisse chahiye: `if ![cid]` absent field ko pakadta hai, kyunki field na ho to `[cid] == ""` false hota hai, aur `else if [cid] == ""` wali branch `update` use karti hai, kyunki existing field par `add_field` replace nahi karta, value ko array bana kar jod deta hai.
 
 ## 3. What not to ship
 
@@ -51,7 +51,7 @@ Multi-line stack traces ke liye Filebeat ki multiline setting chahiye hoti hai j
 
 ### 3.2 Backpressure
 
-Agar Elasticsearch slow ho jaye to Filebeat events ko disk queue mein buffer karta hai, aur agar disk full ho jaye to agent ruk sakta hai. Na Filebeat ki queue aur na hi Logstash ki persistent queue unlimited hoti hai, isliye disk space par nazar rakho.
+Agar Elasticsearch slow ho jaye to Filebeat events ko default mein memory queue mein buffer karta hai, aur disk queue ek option hai jo khud on karna padta hai; dono haal mein delivery at-least-once hai, isliye crash ya khoya acknowledgement wahi line dubara bhej sakta hai aur aapke counts ko duplicates sehna padega. Queue bhar jaaye to shipper ruk kar padhna band kar deta hai, yahi backpressure ka kaam hai. Na Filebeat ki queue aur na hi Logstash ki persistent queue unlimited hoti hai, isliye disk space par nazar rakho.
 
 ## 4. Read both samples
 
@@ -59,7 +59,7 @@ Agar Elasticsearch slow ho jaye to Filebeat events ko disk queue mein buffer kar
 
 Pehle `filebeat.yml` ko upar se neeche padho—input, path, output—aur phir `logstash.conf`—input, filter, output. Dono mein `localhost` ya `app-logs` ka zikr hai, aur example outputs confirm karte hain ki shape valid hai lekin koi process start nahi hua.
 
-Yaad rakho ki YAML tabs aur anchors reject karta hai, jabki `logstash.conf` apna block-brace syntax use karta hai jahan `input`, `filter`, aur `output` saaf khulte aur band hote hain.
+Yaad rakho ki YAML indentation ke liye tabs reject karta hai (anchors aur aliases legal YAML hain, koi tool unke saath jo bhi kare), jabki `logstash.conf` apna block-brace syntax use karta hai jahan `input`, `filter`, aur `output` saaf khulte aur band hote hain.
 
 ### 4.2 Replace later
 
@@ -103,9 +103,16 @@ input {
   }
 }
 filter {
-  if [cid] == "" {
+  json {
+    source => "message"
+  }
+  if ![cid] {
     mutate {
       add_field => { "cid" => "missing" }
+    }
+  } else if [cid] == "" {
+    mutate {
+      update => { "cid" => "missing" }
     }
   }
 }
@@ -254,7 +261,7 @@ Path /var/log/app bhi example hai. Flipkart ka real path nahi.
 :::qa
 Filter mein if kyun hai?
 ---
-add_field bina condition ke har line ka cid missing kar deta hai. if sirf empty pe chalata hai. Isse aap toot-i hui propagation dhoondh sakte ho.
+Bina json parse ke [cid] field hota hi nahi, aur sirf [cid] == "" wala guard absent field ko miss kar deta hai. Pehle parse, phir ![cid] aur empty dono check karo. Isse aap toot-i hui propagation dhoondh sakte ho.
 
 Missing lines ka live count nahi diya gaya. Yeh config shape hai.
 :::

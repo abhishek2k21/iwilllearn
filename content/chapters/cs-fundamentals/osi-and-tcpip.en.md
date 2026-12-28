@@ -37,7 +37,7 @@ At the destination, **decapsulation** runs in reverse: each layer validates and 
 
 ### L4 vs L7 Load Balancing and Routers
 
-Network hardware and cloud load balancers operate at specific layers. An Ethernet switch forwards frames at Layer 2 using MAC addresses. A router forwards packets at Layer 3 using IP routing tables. An L4 load balancer inspects only IP and TCP/UDP ports to forward connections (fast, without decrypting TLS), whereas an L7 load balancer (like Nginx or an Application Load Balancer) terminates TLS and inspects HTTP paths, headers, or cookies to route traffic.
+Network hardware and cloud load balancers operate at specific layers. An Ethernet switch forwards frames at Layer 2 using MAC addresses. A router forwards packets at Layer 3 using IP routing tables. An L4 load balancer inspects only IP and TCP/UDP ports to forward connections (fast, without decrypting TLS), whereas an L7 load balancer (like Nginx or an Application Load Balancer) usually terminates TLS (some L4 balancers can too, and L7 can pass through by SNI) and inspects HTTP paths, headers, or cookies to route traffic.
 
 :::diagram
 title: TCP/IP encapsulation from application to wire
@@ -50,9 +50,9 @@ lane: Application (HTTP Data) | Transport (TCP Header + Data) | Internet (IP Hea
 | OSI Layer | TCP/IP Layer | PDU Name | Key Protocols & Devices |
 | --- | --- | --- | --- |
 | 7. Application, 6. Presentation, 5. Session | 4. Application | Data / Message | HTTP, HTTPS, TLS, DNS, gRPC, SSH |
-| 4. Transport | 3. Transport | Segment (TCP) / Datagram (UDP) | TCP, UDP, QUIC; L4 Load Balancer |
-| 3. Network | 2. Internet | Packet | IPv4, IPv6, ICMP, BGP; Routers |
-| 2. Data Link, 1. Physical | 1. Link (Network Access) | Frame / Bits | Ethernet, Wi-Fi (802.11), ARP; Switches, NIC |
+| 4. Transport | 3. Transport | Segment (TCP) / Datagram (UDP) | TCP, UDP (QUIC runs over UDP and adds its own transport features); L4 Load Balancer |
+| 3. Network | 2. Internet | Packet | IPv4, IPv6, ICMP; Routers (BGP itself runs over TCP, at the application layer) |
+| 2. Data Link, 1. Physical | 1. Link (Network Access) | Frame / Bits | Ethernet, Wi-Fi (802.11); Switches, NIC (ARP sits between link and internet) |
 
 ## Example
 

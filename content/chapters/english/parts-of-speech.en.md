@@ -37,13 +37,13 @@ Noun: Bug, Pune, and receipt are things or names. Verb: Sent is the action. It i
 
 A noun is a thing or a name: bug, Pune, receipt.
 
-A verb is the action: send, test, wait. An adjective changes a noun: a quick fix. An adverb changes a verb: she tested it quickly. A preposition shows a relation: on the table, at 10. A pronoun stands in for a name: I, she, it. If you put quickly in front of a noun, the line breaks. The quickly deploy is the wrong job. The quick deploy is the adjective. The deploy failed quickly is the adverb. First ask which piece the word is changing.
+A verb is the action: send, test, wait. An adjective changes a noun: a quick fix. An adverb changes a verb, an adjective, or another adverb: she tested it quickly; very quick. A preposition shows a relation: on the table, at 10. A pronoun stands in for a name: I, she, it. If you put quickly in front of a noun, the line breaks. The quickly deploy is the wrong job. In the quick deploy, quick is the adjective. In the deploy failed quickly, quickly is the adverb. A noun can also describe another noun: release note. First ask which piece the word is changing.
 
 ### 2.2 The second piece
 
 If you put quickly in front of a noun, the line breaks.
 
-If you put quickly in front of a noun, the line breaks. The quickly deploy is the wrong job. The quick deploy is the adjective. The deploy failed quickly is the adverb. First ask which piece the word is changing. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I sent the release".
+If you put quickly in front of a noun, the line breaks. The quickly deploy is the wrong job. In the quick deploy, quick is the adjective. In the deploy failed quickly, quickly is the adverb. A noun can also describe another noun: release note. First ask which piece the word is changing. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I sent the release".
 
 ## 3. Three situations, one fact
 
@@ -65,7 +65,7 @@ Office: "I sent the release notes to the team." Street: "The evening bus is late
 
 Do not keep "The quickly deploy failed". Keep "The quick deploy failed".
 
-Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Quickly is an adverb. In front of a noun, use an adjective like quick, or a noun that describes it, like release in release note.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -79,13 +79,13 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "The quickly deploy failed". Say "The quick deploy failed" instead. Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.
+People say "The quickly deploy failed". Say "The quick deploy failed" instead. Quickly is an adverb. In front of a noun, use an adjective like quick, or a noun that describes it, like release in release note.
 
 ### 5.2 Say the right line
 
 :::speak
 voice: en-US
-line: The quick deploy failed | Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.
+line: The quick deploy failed | Quickly is an adverb. In front of a noun, use an adjective like quick, or a noun that describes it, like release in release note.
 :::
 
 Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
@@ -100,7 +100,7 @@ line: I sent the release. | I is the pronoun, sent is the verb, and release is t
 line: I sent the release notes to the team. | Use this with a teammate or a manager.
 line: The evening bus is late. | Use this outside, with a driver, a shop, or a stranger.
 line: I closed the kitchen window quietly. | Use this at home, with family or the people you live with.
-line: The quick deploy failed. | Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.
+line: The quick deploy failed. | Quickly is an adverb. In front of a noun, use an adjective like quick, or a noun that describes it, like release in release note.
 line: Let me think. | Use this when you need a second, then finish the main line.
 line: Which word is the verb in that line? | Ask this back so the other person has a turn.
 line: It was a quick deploy. | The second line of the short turn. Add it only if they are still listening.
@@ -173,14 +173,14 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: The quick deploy failed. Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.
+**Answer:** Model: The quick deploy failed. Quickly is an adverb. In front of a noun, use an adjective like quick, or a noun that describes it, like release in release note.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: The quick deploy failed
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job.
+**Edges:** Quickly is an adverb. In front of a noun, use an adjective like quick, or a noun that describes it, like release in release note.
 :::
 
 6. Say two lines: the fact, then one detail.
@@ -213,15 +213,15 @@ If you stop in the middle, say "Let me think." and come back to the same line. D
 :::qa
 In what order do the pieces of the line come?
 ---
-A noun is a thing or a name: bug, Pune, receipt. A verb is the action: send, test, wait. An adjective changes a noun: a quick fix. An adverb changes a verb: she tested it quickly. A preposition shows a relation: on the table, at 10. A pronoun stands in for a name: I, she, it.
+A noun is a thing or a name: bug, Pune, receipt. A verb is the action: send, test, wait. An adjective changes a noun: a quick fix. An adverb changes a verb, an adjective, or another adverb: she tested it quickly; very quick. A preposition shows a relation: on the table, at 10. A pronoun stands in for a name: I, she, it.
 
-If you put quickly in front of a noun, the line breaks. The quickly deploy is the wrong job. The quick deploy is the adjective. The deploy failed quickly is the adverb. First ask which piece the word is changing.
+If you put quickly in front of a noun, the line breaks. The quickly deploy is the wrong job. In the quick deploy, quick is the adjective. In the deploy failed quickly, quickly is the adverb. A noun can also describe another noun: release note. First ask which piece the word is changing.
 :::
 
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-Quickly is an adverb. In front of a noun you need an adjective. Quick deploy gives the word the right job. The line to keep is: "The quick deploy failed".
+Quickly is an adverb. In front of a noun, use an adjective like quick, or a noun that describes it, like release in release note. The line to keep is: "The quick deploy failed".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

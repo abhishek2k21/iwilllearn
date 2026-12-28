@@ -3,7 +3,7 @@ title: Standups
 slug: standups
 section: engineering-communication
 code: none
-description: "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access Yesterday the tax case. Today refunds. Blocker: log access. Three lines. Fifteen minutes for the whole team. Your three lines. Detail afterwards, with the people who need it."
+description: "Yesterday, today, blocker in three lines, inside a fifteen-minute team timebox. Detail afterwards, with the people who need it."
 tags: [communication, career, english]
 interview:
   prompt: "Give your standup update in 90 seconds or less: yesterday you worked on a tax case, today you are on refunds, and you are blocked on log access. Then say what you deliberately leave out."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access". Yesterday the tax case. Today refunds. Blocker: log access. Three lines. Fifteen minutes for the whole team. Your three lines. Detail afterwards, with the people who need it. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access". Yesterday the tax case. Today refunds. Blocker: log access. Three lines. Fifteen minutes is the Scrum timebox for the whole team. Yesterday/today/blocker is one format; the point is progress toward the goal and the plan for today. Detail afterwards, with the people who need it. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Yesterday I did a lot of things and today also I will see" into "Yesterday I fixed the tax case. Today I am on refunds. No blocker". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access". Yesterday the tax case. Today refunds. Blocker: log access. Three lines.
 
-Fifteen minutes for the whole team. Your three lines. Detail afterwards, with the people who need it. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Fifteen minutes is the Scrum timebox for the whole team. Yesterday/today/blocker is one format; the point is progress toward the goal and the plan for today. Detail afterwards, with the people who need it. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -205,7 +205,7 @@ Today, say "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log 
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access". Yesterday the tax case. Today refunds. Blocker: log access. Three lines. Fifteen minutes for the whole team. Your three lines. Detail afterwards, with the people who need it.
+Keep this line ready: "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access". Yesterday the tax case. Today refunds. Blocker: log access. Three lines. Fifteen minutes is the Scrum timebox for the whole team. Yesterday/today/blocker is one format; the point is progress toward the goal and the plan for today. Detail afterwards, with the people who need it.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

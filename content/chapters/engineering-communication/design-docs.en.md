@@ -3,7 +3,7 @@ title: "Design Docs"
 slug: design-docs
 section: engineering-communication
 code: none
-description: "Problem, two options, the decision, and what we will not do The problem, two options, the decision, and what you will not do. A design doc is for work longer than two weeks, or when rollback is expensive. A ticket is enough for a small bug."
+description: "Problem, options with trade-offs, the decision, and what you will not do. Write one when the work is risky or hard to reverse; a ticket is enough for a small bug."
 tags: [communication, career, english]
 interview:
   prompt: "In 90 seconds, pitch when you would write a design doc instead of just starting to code, using a change that will take three weeks and is hard to roll back. Say what sections the doc must have."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Problem, two options, the decision, and what we will not do". The problem, two options, the decision, and what you will not do. A design doc is for work longer than two weeks, or when rollback is expensive. A ticket is enough for a small bug. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "Problem, two options, the decision, and what we will not do". The problem, two options, the decision, and what you will not do. A design doc earns its keep when the work is risky, crosses teams, or rollback is expensive; two weeks is only a rough trigger, and a small change with a hard-to-reverse migration still deserves one. A ticket is enough for a small bug. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "We should just build it, docs are waste" into "The problem is double charge. Option A is a lock. Option B is an idempotency key. We pick B". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,13 +23,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Problem, two options, the decision, and what we will not do". The problem, two options, the decision, and what you will not do.
 
-A design doc is for work longer than two weeks, or when rollback is expensive. A ticket is enough for a small bug. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A design doc earns its keep when the work is risky, crosses teams, or rollback is expensive; two weeks is only a rough trigger, and a small change with a hard-to-reverse migration still deserves one. A ticket is enough for a small bug. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
 Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
 
-Problem: A double charge. A: A lock, one cost. B: An idempotency key. Pick: We pick B. We will not redo checkout. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Problem, two options, the decision, and what we will not do" again.
+Problem: A double charge. A: A lock (stops parallel retries, not a retry after success). B: An idempotency key (makes the retry itself safe). Pick: We pick B. We will not redo checkout. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Problem, two options, the decision, and what we will not do" again.
 
 ## 2. How the line is built
 
@@ -37,13 +37,13 @@ Problem: A double charge. A: A lock, one cost. B: An idempotency key. Pick: We p
 
 The problem in the user's words.
 
-Option A and B, one cost each. The decision in one line. Out of scope as a list. Open questions at the end. Do not make the doc a novel. Two pages. A diagram if there is a flow. Otherwise words.
+Option A and B, one cost each. The decision in one line. Out of scope as a list. Open questions at the end. Do not make the doc a novel. As short as the decision allows; two pages is a guide, not a limit. A diagram if there is a flow. Otherwise words.
 
 ### 2.2 The second piece
 
 Do not make the doc a novel.
 
-Do not make the doc a novel. Two pages. A diagram if there is a flow. Otherwise words. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Problem, two options, the decision, and what we will not do".
+Do not make the doc a novel. As short as the decision allows; two pages is a guide, not a limit. A diagram if there is a flow. Otherwise words. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Problem, two options, the decision, and what we will not do".
 
 ## 3. Three situations, one fact
 
@@ -205,7 +205,7 @@ Today, say "Problem, two options, the decision, and what we will not do" to a co
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "Problem, two options, the decision, and what we will not do". The problem, two options, the decision, and what you will not do. A design doc is for work longer than two weeks, or when rollback is expensive. A ticket is enough for a small bug.
+Keep this line ready: "Problem, two options, the decision, and what we will not do". The problem, two options, the decision, and what you will not do. A design doc earns its keep when the work is risky, crosses teams, or rollback is expensive; two weeks is only a rough trigger, and a small change with a hard-to-reverse migration still deserves one. A ticket is enough for a small bug.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::
@@ -215,7 +215,7 @@ In what order do the pieces of the line come?
 ---
 The problem in the user's words. Option A and B, one cost each. The decision in one line. Out of scope as a list. Open questions at the end.
 
-Do not make the doc a novel. Two pages. A diagram if there is a flow. Otherwise words.
+Do not make the doc a novel. As short as the decision allows; two pages is a guide, not a limit. A diagram if there is a flow. Otherwise words.
 :::
 
 :::qa

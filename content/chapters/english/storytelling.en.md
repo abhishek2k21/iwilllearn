@@ -3,7 +3,7 @@ title: Storytelling
 slug: storytelling
 section: english
 code: none
-description: "Last March checkout failed for an hour. I rolled it back Last March, checkout failed for an hour. You rolled it back. Past tense. Forty-five to sixty seconds. Situation, problem, action, result. One number. You can be the actor without hiding the team. This is your story, not a private incident report from a company."
+description: "Last March checkout failed for an hour. I rolled it back. Last March, checkout failed for an hour. You rolled it back. Past tense. Forty-five to sixty seconds. Situation, problem, action, result. One number. You can be the actor without hiding the team. This is your story, not a private incident report from a company."
 tags: [expert, career, english]
 interview:
   prompt: "Tell a 45-second story about a checkout failure last March: situation, problem, your action, and the result with one number. Credit the team too."
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The suite took forty minutes. After the split, it took eighteen. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning. A head shake is not a sentence.
+**Answer:** Model: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

@@ -32,13 +32,13 @@ Older docs used another name for the controller, but the word today is controlle
 
 ### Do not build on the controller
 
-`agent any` can still place work on the controller when no agent is registered. That habit is a bad one. Keep compile, tests, and package on an agent. Let the controller only orchestrate. On a busy controller the page itself opens slowly, because the CPU fight is between the build and the UI in one process. Echo is a small load, so the sample is safe. As soon as `sh` runs a test, the CPU belongs on the agent.
+`agent any` can still place work on the controller whenever the controller's built-in node has executors free, even when real agents are registered. The fix is to set the built-in node's executor count to 0, so `any` can only pick a real agent. That habit is a bad one. Keep compile, tests, and package on an agent. Let the controller only orchestrate. On a busy controller the page itself opens slowly, because the CPU fight is between the build and the UI in one process. Echo is a small load, so the sample is safe. As soon as `sh` runs a test, the CPU belongs on the agent.
 
 The fix for a busy agent is another agent, not a build on the controller. Writing a label in the file prepares for that. Gradle does not start here, and if a real run sticks on waiting for an agent, no agent with that label is free. Check the queue instead of moving the command onto the controller.
 
 ### A label is a tag, not a scan
 
-`label 'linux'` means only the agents registered with the `linux` label. Jenkins does not scan the disk and invent this name from the operating system. A wrong label can send the job to a machine that has no JDK. More than one agent can share the same label. The scheduler picks one free agent among them. One broken machine does not stop the whole team when the pool has another machine.
+`label 'linux'` means only the nodes registered with the `linux` label. Careful: the controller's built-in node can carry labels too, so if someone labels it `linux`, the label alone does not keep builds off the controller; executors at 0 does. Jenkins does not scan the disk and invent this name from the operating system. A wrong label can send the job to a machine that has no JDK. More than one agent can share the same label. The scheduler picks one free agent among them. One broken machine does not stop the whole team when the pool has another machine.
 
 Write a hostname in the file only when one specific machine is truly required. For daily tests, a label gives you a pool. A label is a routing tag, not a secret; security comes from credentials and branch protection. Here the label only says that the test runs on a linux agent, and there is no password in the file.
 
@@ -60,7 +60,7 @@ When the tools differ, pick a label, because `any` can also choose the agent tha
 
 ### The sample does not start an agent
 
-The example output is only the echo line. This page did not provision a node and did not register a label. Read the file and see that the agent block sits outside stages, not inside a stage: the machine is chosen first, then the work starts. Reverse that and the shape breaks. Notice the nesting levels: `pipeline`, `agent`, `stage`, and `steps`. The label is a string in single quotes, not a brace.
+The example output is only the echo line. This page did not provision a node and did not register a label. Read the file and see that in this sample the agent block sits outside stages: one machine is chosen for the whole pipeline, then the work starts. A stage may carry its own `agent` when it needs a different machine, but then files do not follow automatically between workspaces, so keep one agent until you need that split. Notice the nesting levels: `pipeline`, `agent`, `stage`, and `steps`. The label is a string in single quotes, not a brace.
 
 If your team's label is not `linux`, change the name, such as `jdk21`, but first learn that a label is an agreement. Later, replace echo with a real test command. On that day, check that the agent has a JDK and a build tool. This file has no account id and no real secret.
 

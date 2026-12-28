@@ -134,9 +134,9 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Abhi is minute aap kya kar rahe ho? Do lines.
 
 :::answer
-**Jawab:** Model answer: I am reading a bug report. I am not in a meeting. Right now wali line mein am, is, ya are hona chahiye.
+**Jawab:** Model answer: I am reading a bug report. I am not in a meeting. Present continuous wali line mein am, is, ya are plus ing form hona chahiye.
 
-1. Right now wali line mein am, is, ya are hona chahiye.
+1. Present continuous wali line mein am, is, ya are plus ing form hona chahiye.
 2. Pehle model ko dekhe bina bolo. Jo yaad na aaye, khamoshi se mat girao.
 3. Phir model se milao: I am reading a bug report. I am not in a meeting.
 4. Ek missing fact mark karo aur poori line dubara bolo.
@@ -147,9 +147,9 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 3. Kal shaam kya kiya? Teen lines, past mein.
 
 :::answer
-**Jawab:** Model answer: I left the office at seven. I took a cab home. I cooked dinner and slept by eleven. Yesterday ke saath have nahi. Finished din past mein hai.
+**Jawab:** Model answer: I left the office at seven. I took a cab home. I cooked dinner and slept by eleven. Yesterday ke saath present perfect (have/has plus participle) nahi. Finished din past simple mein hai.
 
-1. Yesterday ke saath have nahi. Finished din past mein hai.
+1. Yesterday ke saath present perfect (have/has plus participle) nahi. Finished din past simple mein hai.
 2. Pehle model ko dekhe bina bolo. Jo yaad na aaye, khamoshi se mat girao.
 3. Phir model se milao: I left the office at seven. I took a cab home. I cooked dinner and slept by eleven.
 4. Ek missing fact mark karo aur poori line dubara bolo.

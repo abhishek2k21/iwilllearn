@@ -3,7 +3,7 @@ title: "Technical Writing"
 slug: technical-writing
 section: english
 code: none
-description: "To reset the token, open Settings, choose Security, and select Reset To reset the token: Settings, Security, Reset. Write what the reader does. Steps in order. Known words. Start with the reader's action. Do not write this can be done by the user if required."
+description: "To reset the token, open Settings, choose Security, and select Reset. To reset the token: Settings, Security, Reset. Write what the reader does. Steps in order. Known words. Start with the reader's action. Do not write this can be done by the user if required."
 tags: [expert, career, english]
 interview:
   prompt: "Write two spoken lines for a help page: how a user resets their token, step by step, starting with what the reader should do. No passive filler."
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: To rerun the job, open the pipeline and select the last green build. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: To reset the token, open Settings, choose Security, and select Reset. The user is signed out. A head shake is not a sentence.
+**Answer:** Model: To reset the token, open Settings, choose Security, and select Reset. The user is signed out. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: To reset the token, open Settings, choose Security, and select Reset. The user is signed out
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

@@ -37,7 +37,7 @@ Start: Kaam June se pehle shuru hua hoga. Duration: For a year. Kitni der. By Ju
 
 Will have been plus verb-ing.
 
-I will have been working. I will have working mat bolo. Been zaroori hai. By June point hai. For a year duration hai. Dono chahiye, warna line sirf future continuous ban jaati hai.
+I will have been working. I will have working mat bolo. Been zaroori hai. By June point hai. For a year duration hai. By wala point anchor hai. For wali length batati hai kitni der; bina length ke bhi chalega, bas kam bolega.
 
 ### 2.2 Paanch roop
 
@@ -57,7 +57,7 @@ June tak ek saal ho jayega is service pe, aur Pune mein teen saal ho chuke honge
 
 Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
 
-Office: "By December I will have been owning this on-call for six months." — December tak on-call chhe mahine se meri hogi. Street: "By the time we arrive, we will have been driving for four hours." — Pahunchte pahunchte chaar ghante drive ho chuka hoga. Home: "By next month I will have been paying this rent for two years." — Agle mahine tak do saal se yeh rent de raha hounga. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "By December I will have been handling this on-call for six months." — December tak on-call chhe mahine se meri hogi. Street: "By the time we arrive, we will have been driving for four hours." — Pahunchte pahunchte chaar ghante drive ho chuka hoga. Home: "By next month I will have been paying this rent for two years." — Agle mahine tak do saal se yeh rent de raha hounga. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
 
 ## 4. Galti aur repair
 
@@ -97,7 +97,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 :::speak
 voice: en-US
 line: By June I will have been working on this service for a year. | June tak is service pe ek saal ho chuka hoga, aur kaam tab bhi meri pehchan hoga.
-line: By December I will have been owning this on-call for six months. | December tak on-call chhe mahine se meri hogi.
+line: By December I will have been handling this on-call for six months. | December tak on-call chhe mahine se meri hogi.
 line: By the time we arrive, we will have been driving for four hours. | Pahunchte pahunchte chaar ghante drive ho chuka hoga.
 line: By next month I will have been paying this rent for two years. | Agle mahine tak do saal se yeh rent de raha hounga.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
@@ -214,7 +214,7 @@ Line ke hisse kis order mein aate hain?
 ---
 Will have been plus verb-ing. I will have been working. I will have working mat bolo. Been zaroori hai.
 
-By June point hai. For a year duration hai. Dono chahiye, warna line sirf future continuous ban jaati hai.
+By June point hai. For a year duration hai. By wala point anchor hai. For wali length batati hai kitni der; bina length ke bhi chalega, bas kam bolega.
 :::
 
 :::qa
@@ -228,7 +228,7 @@ Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend
 :::qa
 Office mein is line ka ek version kya hai?
 ---
-December tak on-call chhe mahine se meri hogi. Line: "By December I will have been owning this on-call for six months".
+December tak on-call chhe mahine se meri hogi. Line: "By December I will have been handling this on-call for six months".
 
 Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
 :::

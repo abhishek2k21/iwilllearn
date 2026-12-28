@@ -83,7 +83,7 @@ line: Please take a left. | Left lijiye.
 line: Please take a right. | Right lijiye.
 line: Please go straight. | Seedha chaliye.
 line: Please stop here. | Yahin rukiye.
-line: I will get down here. | Main yahin utarunga.
+line: I will get out here. | Main yahin utarunga.
 line: Drop me at the gate, please. | Gate pe utaar dijiye.
 line: It is near the metro. | Metro ke paas hai.
 line: The blue board is the gate. | Blue board wala gate hai.
@@ -118,7 +118,7 @@ line: Keep the change. | Change rakh lijiye.
 line: Please give me the change. | Change de dijiye.
 line: The price on the tag is different. | Tag ki price alag hai.
 line: I will think about it and come back. | Soch ke wapas aaunga.
-line: Parcel, please. | Parcel chahiye.
+line: Takeaway, please. | Parcel chahiye.
 line: I will have the veg thali. | Veg thali lunga.
 line: Less spicy, please. | Kam teekha.
 line: Water, please. | Paani.
@@ -134,7 +134,7 @@ line: Where is the exit? | Exit kahan hai?
 line: Is there a pharmacy nearby? | Paas mein pharmacy hai?
 line: I am looking for the bank. | Bank dhoondh raha hoon.
 line: The ATM did not give cash. | ATM ne cash nahi di.
-line: My pin is not working. | Pin nahi chal raha.
+line: My PIN is not working. | Pin nahi chal raha.
 line: I need a copy of the bill. | Bill ki copy chahiye.
 line: The address is Palm Residency, Kharadi. | Address Palm Residency, Kharadi hai.
 line: Please call when you arrive. | Pahunch ke call kar dena.
@@ -148,7 +148,7 @@ line: I lost my way. Could you help? | Rasta bhool gaya. Madad karenge?
 line: Is this area safe to walk at night? | Raat ko yahan chalna theek hai?
 line: I will take a cab home. | Ghar cab se jaunga.
 line: Please share your live location. | Live location bhej do.
-line: I have reached. | Main pahunch gaya.
+line: I have arrived. | Main pahunch gaya.
 line: I am five minutes away. | Paanch minute door hoon.
 line: The signal is bad here. | Yahan signal kharab hai.
 line: I will text you the landmark. | Landmark text kar dunga.

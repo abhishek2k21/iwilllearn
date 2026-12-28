@@ -57,7 +57,7 @@ Here is the turn: The paper that proves I paid. The line of people waiting. The 
 
 The fact can stay, while the line changes with the listener.
 
-Office: "The place in the tool where the jobs wait. The queue." Street: "The place where the trains stop under the road. The metro." Home: "The paper the landlord wants. The receipt." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The place in the tool where the jobs wait. The queue." Street: "The place where the trains stop under the road. The metro station." Home: "The paper the landlord wants. The receipt." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
 
 ## 4. The mistake and the repair
 
@@ -98,7 +98,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 voice: en-US
 line: The thing you click to pay. Then the word button, if it arrives.
 line: The place in the tool where the jobs wait. The queue. | Use this with a teammate or a manager.
-line: The place where the trains stop under the road. The metro. | Use this outside, with a driver, a shop, or a stranger.
+line: The place where the trains stop under the road. The metro station. | Use this outside, with a driver, a shop, or a stranger.
 line: The paper the landlord wants. The receipt. | Use this at home, with family or the people you live with.
 line: The thing you click to pay. The button. | Bad at English stops the talk. A description keeps it moving.
 line: Let me think. | Use this when you need a second, then finish the main line.

@@ -51,7 +51,7 @@ By Priya tab lagao jab doer chahiye aur phir bhi passive rakhna ho. The bug was 
 
 Char line ka chhota turn kaafi hai. Notes mat dekho.
 
-Build noon pe deploy hui, bug checkout mein mila, user se do baar charge hua, refund nikal gaya. English mein wahi turn: The build was deployed at noon. The bug was found in checkout. The user was charged twice. A refund was issued. Phir sawal: When was it deployed? When was it deployed se time poochho.
+Build noon pe deploy hui, bug checkout mein mila, user se do baar charge hua, refund nikal gaya. English mein wahi turn: The build was deployed at noon. The bug was found in checkout. The user was charged twice. A refund was issued. Phir sawal: When was it deployed? When was it deployed?
 
 ### 3.2 Kaun sun raha hai
 
@@ -65,7 +65,7 @@ Office: "The ticket was closed without a note." — Ticket bina note ke band hua
 
 "The bug was fix yesterday" mat bolo. "The bug was fixed yesterday" bolo.
 
-Was ke baad participle chahiye. Fix base hai, fixed participle hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -79,13 +79,13 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "The bug was fix yesterday" bol dete hain. Aap "The bug was fixed yesterday" bolo. Was ke baad participle chahiye. Fix base hai, fixed participle hai.
+Log "The bug was fix yesterday" bol dete hain. Aap "The bug was fixed yesterday" bolo. Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.
 
 ### 5.2 Sahi line bolo
 
 :::speak
 voice: en-US
-line: The bug was fixed yesterday | Was ke baad participle chahiye. Fix base hai, fixed participle hai.
+line: The bug was fixed yesterday | Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.
 :::
 
 Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
@@ -100,9 +100,9 @@ line: The build was deployed at noon. | Build noon pe deploy hui. Kaun kiya, is 
 line: The ticket was closed without a note. | Ticket bina note ke band hua.
 line: The road was closed for an hour. | Sadak ek ghante band thi.
 line: The rent was paid on the second. | Rent do tareekh ko diya gaya.
-line: The bug was fixed yesterday. | Was ke baad participle chahiye. Fix base hai, fixed participle hai.
+line: The bug was fixed yesterday. | Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
-line: When was it deployed se time poochho.
+line: When was it deployed?
 line: The bug was found in checkout. | Turn ki doosri line, detail ke liye.
 :::
 
@@ -173,14 +173,14 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: The bug was fixed yesterday. Was ke baad participle chahiye. Fix base hai, fixed participle hai.
+**Jawab:** Model: The bug was fixed yesterday. Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: The bug was fixed yesterday
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Was ke baad participle chahiye. Fix base hai, fixed participle hai.
+**Edges:** Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.
 :::
 
 6. Do line bolo: fact, phir ek detail.
@@ -221,7 +221,7 @@ By Priya tab lagao jab doer chahiye aur phir bhi passive rakhna ho. The bug was 
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-Was ke baad participle chahiye. Fix base hai, fixed participle hai. Sahi line: "The bug was fixed yesterday".
+Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai. Sahi line: "The bug was fixed yesterday".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::
@@ -247,6 +247,6 @@ Agar shabd bhool jaun to kya bolun?
 ---
 Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
 
-When was it deployed se time poochho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+When was it deployed? Doosre insaan ko turn dene se aap ko ek second milta hai.
 :::
 

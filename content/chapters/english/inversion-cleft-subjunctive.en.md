@@ -3,7 +3,7 @@ title: "Inversion, Cleft, and Subjunctive"
 slug: inversion-cleft-subjunctive
 section: english
 code: none
-description: "What we need is a rollback A cleft puts the emphasis on the rollback. It is not the shape of every sentence. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Join stays in the base form, not joins."
+description: "What we need is a rollback A cleft puts the emphasis on the rollback. It is not the shape of every sentence. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. In the formal subjunctive, join stays in the base form; joins is heard in informal British English."
 tags: [advanced, career, english]
 interview:
   prompt: "In a post-incident review, use emphasis once in 60 seconds: what the team really needed, and what would have happened had you seen the alert earlier."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "What we need is a rollback". A cleft puts the emphasis on the rollback. It is not the shape of every sentence. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Join stays in the base form, not joins. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "What we need is a rollback". A cleft puts the emphasis on the rollback. It is not the shape of every sentence. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. In the formal subjunctive, join stays in the base form; joins is heard in informal British English. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I suggest that he joins the call" into "I suggest that he join the call". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "What we need is a rollback". A cleft puts the emphasis on the rollback. It is not the shape of every sentence.
 
-Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Join stays in the base form, not joins. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. In the formal subjunctive, join stays in the base form; joins is heard in informal British English. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -37,7 +37,7 @@ Cleft: What we need is a rollback. Had: Had I seen the alert, I would have calle
 
 Cleft: What we need is X.
 
-It was Priya who found the bug. Inversion starts with had or with not only did. After suggest, recommend, or ask, the subjunctive keeps the base verb. These shapes belong in careful speech and writing. Do not open a tea-stall chat with Had I seen. In a decision meeting, What we need is earns its place.
+It was Priya who found the bug. Inversion can start with had or not only did; never, rarely, and only then also trigger it. After suggest, recommend, or ask, the subjunctive keeps the base verb. These shapes belong in careful speech and writing. Do not open a tea-stall chat with Had I seen. In a decision meeting, What we need is earns its place.
 
 ### 2.2 The second piece
 
@@ -65,7 +65,7 @@ Office: "It was the token service that failed, not the database." Street: "What 
 
 Do not keep "I suggest that he joins the call". Keep "I suggest that he join the call".
 
-After suggest, the careful form keeps the base verb. Joins is ordinary present. It does not belong in this pattern.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+After suggest, the formal subjunctive keeps the base verb: he join. Joins is also heard, especially in informal British English; join is the careful formal choice.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -79,13 +79,13 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "I suggest that he joins the call". Say "I suggest that he join the call" instead. After suggest, the careful form keeps the base verb. Joins is ordinary present. It does not belong in this pattern.
+People say "I suggest that he joins the call". Say "I suggest that he join the call" instead. After suggest, the formal subjunctive keeps the base verb: he join. Joins is also heard, especially in informal British English; join is the careful formal choice.
 
 ### 5.2 Say the right line
 
 :::speak
 voice: en-US
-line: I suggest that he join the call | After suggest, the careful form keeps the base verb. Joins is ordinary present. It does not belong in this pattern.
+line: I suggest that he join the call | After suggest, the formal subjunctive keeps the base verb: he join. Joins is also heard, especially in informal British English; join is the careful formal choice.
 :::
 
 Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
@@ -100,7 +100,7 @@ line: What we need is a rollback. | A cleft puts the emphasis on the rollback. I
 line: It was the token service that failed, not the database. | Use this with a teammate or a manager.
 line: What I need is the west gate, not the mall entrance. | Use this outside, with a driver, a shop, or a stranger.
 line: I ask that everyone be home by ten. | Use this at home, with family or the people you live with.
-line: I suggest that he join the call. | After suggest, the careful form keeps the base verb. Joins is ordinary present. It does not belong in this pattern.
+line: I suggest that he join the call. | After suggest, the formal subjunctive keeps the base verb: he join. Joins is also heard, especially in informal British English; join is the careful formal choice.
 line: Let me think. | Use this when you need a second, then finish the main line.
 line: Is the emphasis on the rollback or on the owner? | Ask this back so the other person has a turn.
 line: Had I seen the alert, I would have called. | The second line of the short turn. Add it only if they are still listening.
@@ -173,14 +173,14 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: I suggest that he join the call. After suggest, the careful form keeps the base verb. Joins is ordinary present. It does not belong in this pattern.
+**Answer:** Model: I suggest that he join the call. After suggest, the formal subjunctive keeps the base verb: he join. Joins is also heard, especially in informal British English; join is the careful formal choice.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I suggest that he join the call
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** After suggest, the careful form keeps the base verb. Joins is ordinary present. It does not belong in this pattern.
+**Edges:** After suggest, the formal subjunctive keeps the base verb: he join. Joins is also heard, especially in informal British English; join is the careful formal choice.
 :::
 
 6. Say two lines: the fact, then one detail.
@@ -205,7 +205,7 @@ Today, say "What we need is a rollback" to a colleague in the office, then add o
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "What we need is a rollback". A cleft puts the emphasis on the rollback. It is not the shape of every sentence. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Join stays in the base form, not joins.
+Keep this line ready: "What we need is a rollback". A cleft puts the emphasis on the rollback. It is not the shape of every sentence. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. In the formal subjunctive, join stays in the base form; joins is heard in informal British English.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::
@@ -213,7 +213,7 @@ If you stop in the middle, say "Let me think." and come back to the same line. D
 :::qa
 In what order do the pieces of the line come?
 ---
-Cleft: What we need is X. It was Priya who found the bug. Inversion starts with had or with not only did. After suggest, recommend, or ask, the subjunctive keeps the base verb.
+Cleft: What we need is X. It was Priya who found the bug. Inversion can start with had or not only did; never, rarely, and only then also trigger it. After suggest, recommend, or ask, the subjunctive keeps the base verb.
 
 These shapes belong in careful speech and writing. Do not open a tea-stall chat with Had I seen. In a decision meeting, What we need is earns its place.
 :::
@@ -221,7 +221,7 @@ These shapes belong in careful speech and writing. Do not open a tea-stall chat 
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-After suggest, the careful form keeps the base verb. Joins is ordinary present. It does not belong in this pattern. The line to keep is: "I suggest that he join the call".
+After suggest, the formal subjunctive keeps the base verb: he join. Joins is also heard, especially in informal British English; join is the careful formal choice. The line to keep is: "I suggest that he join the call".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

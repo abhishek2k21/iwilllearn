@@ -3,7 +3,7 @@ title: "The Verb Have"
 slug: verb-to-have
 section: english
 code: none
-description: "Mere paas do saal ka experience hai. I am having two years mat bolo. Have possession, experience, relation, aur ek question ke liye hai. I have a question. I have a sister. She has the receipt. Lunch ke dauran I am having lunch alag meaning hai, experience pe mat lagao."
+description: "Mere paas do saal ka experience hai. I am having two years mat bolo. Have possession, experience, relation, aur ek question ke liye hai. I have a question. I have a sister. She has the receipt. I am having lunch alag meaning hai: chal raha event, jaise having a meeting. Experience pe mat lagao."
 tags: [grammar, career, english]
 interview:
   prompt: "Tell HR about your experience and one question you have. Use have for experience and possession, not I am having two years."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I have two years of experience". Mere paas do saal ka experience hai. I am having two years mat bolo. Have possession, experience, relation, aur ek question ke liye hai. I have a question. I have a sister. She has the receipt. Lunch ke dauran I am having lunch alag meaning hai, experience pe mat lagao. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "I have two years of experience". Mere paas do saal ka experience hai. I am having two years mat bolo. Have possession, experience, relation, aur ek question ke liye hai. I have a question. I have a sister. She has the receipt. I am having lunch alag meaning hai: chal raha event, jaise having a meeting. Experience pe mat lagao. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I am having two years of experience" ki jagah "I have two years of experience". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +23,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I have two years of experience". Mere paas do saal ka experience hai. I am having two years mat bolo.
 
-Have possession, experience, relation, aur ek question ke liye hai. I have a question. I have a sister. She has the receipt. Lunch ke dauran I am having lunch alag meaning hai, experience pe mat lagao. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Have possession, experience, relation, aur ek question ke liye hai. I have a question. I have a sister. She has the receipt. I am having lunch alag meaning hai: chal raha event, jaise having a meeting. Experience pe mat lagao. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
 Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
 
-Have: I have a question. Cheez aapke paas hai. Has: She has the receipt. He aur it bhi has lete hain. Meal: I am having lunch sirf meal in progress ke liye hai. Not: I do not have access. Have not access mat bolo. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Have: I have a question. Cheez aapke paas hai. Has: She has the receipt. He aur it bhi has lete hain. Meal: I am having lunch ek event hai jo chal raha hai, jaise having a meeting ya a shower. Having events ke liye hai, possession ya saalon ke experience ke liye nahi. Not: I do not have access. Have not access mat bolo. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 
 ## 2. Line kaise banti hai
 
@@ -204,7 +204,7 @@ Aaj office mein ek colleague ko "I have two years of experience" bolo, phir ek d
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "I have two years of experience". Mere paas do saal ka experience hai. I am having two years mat bolo. Have possession, experience, relation, aur ek question ke liye hai. I have a question. I have a sister. She has the receipt. Lunch ke dauran I am having lunch alag meaning hai, experience pe mat lagao.
+Pehli line yeh rakho: "I have two years of experience". Mere paas do saal ka experience hai. I am having two years mat bolo. Have possession, experience, relation, aur ek question ke liye hai. I have a question. I have a sister. She has the receipt. I am having lunch alag meaning hai: chal raha event, jaise having a meeting. Experience pe mat lagao.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::

@@ -3,7 +3,7 @@ title: "Role-play Studio"
 slug: role-play-studio
 section: english
 code: none
-description: "I will say both sides, then swap tomorrow Say both sides, then swap tomorrow. Practice alone: one side today, the other tomorrow. Write the scene: place, who, what you need. Four lines each side."
+description: "I will say both sides, then swap tomorrow. Say both sides, then swap tomorrow. Practice alone: one side today, the other tomorrow. Write the scene: place, who, what you need. Four lines each side."
 tags: [practice, career, english]
 interview:
   prompt: "HR asks how you practise difficult conversations alone. Explain how you set up a scene, play both sides, and swap sides the next day."
@@ -57,7 +57,7 @@ Here is the turn: The scene is a late order. I am the customer. Tomorrow I am th
 
 The fact can stay, while the line changes with the listener.
 
-Office: "Today I am the reviewer. Tomorrow I am the author of the pull request." Street: "Today I am the passenger. Tomorrow I am the driver asking for the gate." Home: "Today I tell the day. Tomorrow I ask how was your day." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Today I am the reviewer. Tomorrow I am the author of the pull request." Street: "Today I am the passenger. Tomorrow I am the driver asking for the gate." Home: "Today I tell the day. Tomorrow I ask, "How was your day?"." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
 
 ## 4. The mistake and the repair
 
@@ -99,7 +99,7 @@ voice: en-US
 line: I will say both sides, then swap tomorrow. | Say both sides, then swap tomorrow.
 line: Today I am the reviewer. Tomorrow I am the author of the pull request. | Use this with a teammate or a manager.
 line: Today I am the passenger. Tomorrow I am the driver asking for the gate. | Use this outside, with a driver, a shop, or a stranger.
-line: Today I tell the day. Tomorrow I ask how was your day. | Use this at home, with family or the people you live with.
+line: Today I tell the day. Tomorrow I ask, "How was your day?". | Use this at home, with family or the people you live with.
 line: Let me think. | Use this when you need a second, then finish the main line.
 line: Which side am I skipping? | Ask this back so the other person has a turn.
 line: I am the customer. | The second line of the short turn. Add it only if they are still listening.
@@ -130,7 +130,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: Today I am the reviewer. Tomorrow I am the author of the pull request. If an ending drops, say the line twice.
@@ -143,17 +143,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: I will say both sides, then swap tomorrow. A head shake is not a sentence.
+**Answer:** Model: I will say both sides, then swap tomorrow. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I will say both sides, then swap tomorrow
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -236,7 +236,7 @@ In a standup or a short message, that one line is enough. Add a blocker or a que
 :::qa
 How do I say this outside work, without office words?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Today I am the passenger. Tomorrow I am the driver asking for the gate". Use this at home, with family or the people you live with. Say: "Today I tell the day. Tomorrow I ask how was your day".
+Use this outside, with a driver, a shop, or a stranger. Say: "Today I am the passenger. Tomorrow I am the driver asking for the gate". Use this at home, with family or the people you live with. Say: "Today I tell the day. Tomorrow I ask, "How was your day?"".
 
 You can also use the short turn: The scene is a late order I am the customer Tomorrow I am the agent Four lines each
 :::

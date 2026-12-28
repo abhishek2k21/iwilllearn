@@ -32,7 +32,7 @@ Artifact chapter ne archive seekhaya. Yahan us file ko use karna hai. Naya `sh` 
 
 ### Sirf main
 
-`when { branch 'main' }` deploy stage ko feature branch se rokta hai. Yeh pipeline rule hai, lekin git ki branch protection alag se chahiye, warna koi seedha main pe push kar sakta hai agar repo allow kare. Interview mein dono layers bolo. Agar branch string galat hui, to stage hamesha skip hogi aur aapko lagega ki deploy kharab hai, isliye pehle naam match karo. Sample `main` assume karta hai; agar default branch alag ho to string badalna, secret nahi.
+`when { branch 'main' }` deploy stage ko feature branch se rokta hai, lekin sirf Multibranch Pipeline job mein, jahan `BRANCH_NAME` hota hai. Plain pipeline job mein condition kabhi match nahi karti aur deploy chup-chaap kabhi chalta hi nahi. Yeh pipeline rule hai, lekin git ki branch protection alag se chahiye, warna koi seedha main pe push kar sakta hai agar repo allow kare. Interview mein dono layers bolo. Agar branch string galat hui, to stage hamesha skip hogi aur aapko lagega ki deploy kharab hai, isliye pehle naam match karo. Sample `main` assume karta hai; agar default branch alag ho to string badalna, secret nahi.
 
 Pull request pe input mat lagana. Woh wait authors ko atka deta hai, aur deploy jaisa kaam pull request pe hona hi nahi chahiye. Input sirf main wali deploy stage mein hai. Feature branch is file mein us stage tak pahunchti hi nahi, kyunki `when` pehle skip kar deta hai.
 
@@ -40,11 +40,11 @@ Pull request pe input mat lagana. Woh wait authors ko atka deta hai, aur deploy 
 
 `input message` pipeline ko tab tak rokta hai jab tak koi insaan proceed na kare. Yeh Continuous Delivery ka click hai: artifact ready hai, lekin deploy automatic nahi. Sample ka message demo environment ke baare mein hai, kisi live production site ke baare mein nahi. Is page ne wait nahi kiya; example output mein input ko example line ki tarah dikhaya gaya hai, jabki live Jenkins pe pipeline paused dikhegi.
 
-Timeout na ho to woh wait bahut der tak reh sakta hai. Shuruat mein message saaf rakho—pehle yeh samajh lo ki kaun haan dega aur kaun si file jayegi, phir timeout ka number choose karna, jo aapka faisla hoga, koi live metric nahi. Jo bhi input de, uska naam log mein aana chahiye. Sample mein submitter set nahi hai, lekin apni team mein sirf deploy role ko permission dena, har login ko nahi. Yeh Jenkins ki security hai; sirf file ki ek line se security poori nahi hoti.
+Timeout na ho to woh wait bahut der tak reh sakta hai. Usse bura: is sample mein `input` top-level `agent any` ke neeche `steps` mein hai, isliye run poore wait ke liye ek executor aur apna workspace pakde rehta hai, doosri builds ko rok kar. Production shape hai upar `agent none`, approval apni alag stage mein bina agent ke, aur per-stage agent sirf us stage ke liye jo kaam karti hai; wait ko `timeout` mein lapeto aur `submitter` naam do taaki sirf deploy role haan de sake. Input abort karne se run ABORTED mark hota hai, failed nahi. Shuruat mein message saaf rakho—pehle yeh samajh lo ki kaun haan dega aur kaun si file jayegi, phir timeout ka number choose karna, jo aapka faisla hoga, koi live metric nahi. Jo bhi input de, uska naam log mein aana chahiye. Sample mein submitter set nahi hai, lekin apni team mein sirf deploy role ko permission dena, har login ko nahi. Yeh Jenkins ki security hai; sirf file ki ek line se security poori nahi hoti.
 
 ### Token id hai, value nahi
 
-`credentials('demo-token-id')` store se secret dhoondhta hai aur `DEMO_TOKEN` mein bind karta hai. File mein sirf id hai. Id ki jagah asli token likhoge to woh git history mein chala jayega. Placeholder ko replace karte waqt bhi value mat likhna, nayi id likhna. `DEMO_TOKEN` ko echo mat karna. Log team ke saamne hota hai. Masking kabhi kabhi chhoot jaati hai. Command ko env var use karne do, print karne mat do. Sample ka echo token ko chhuta hi nahi.
+`credentials('demo-token-id')` store se secret dhoondhta hai aur `DEMO_TOKEN` mein bind karta hai. Top-level `environment` mein bind ho to value har stage mein maujood rehti hai; use sirf usi stage tak rakho jise chahiye, ya ek command ke aas-paas `withCredentials` use karo, exposure chhota hoga. Username/password credential is tarah bind ho to ek value ki jagah `DEMO_TOKEN_USR` aur `DEMO_TOKEN_PSW` bante hain. File mein sirf id hai. Id ki jagah asli token likhoge to woh git history mein chala jayega. Placeholder ko replace karte waqt bhi value mat likhna, nayi id likhna. `DEMO_TOKEN` ko echo mat karna. Log team ke saamne hota hai. Masking kabhi kabhi chhoot jaati hai. Command ko env var use karne do, print karne mat do. Sample ka echo token ko chhuta hi nahi.
 
 `demo-token-id` kisi account ki asli id nahi hai. Yeh seekhne ka naam hai. Apne Jenkins mein jo id banaoge woh alag hogi. File ko turant chala doge to credential not found aa sakta hai, kyunki store mein woh id hai hi nahi. Woh error expected hai. Pehle store mein id banao, phir file mein wahi id likho. Value chat mein mat bhejo.
 
@@ -115,7 +115,7 @@ File git mein jaati hai. Value history, fork, aur log mein reh sakti hai. `crede
 ## Summary
 
 - **File.** Deploy wahi artifact bhejta hai jo pehle test aur archive ho chuki hai.
-- **main.** `when { branch 'main' }` feature branch ko is stage se rokta hai.
+- **main.** `when { branch 'main' }` feature branch ko is stage se rokta hai, Multibranch job mein jahan `BRANCH_NAME` set hota hai.
 - **input.** Pipeline tab tak rukti hai jab tak koi insaan haan na de.
 - **Id.** File mein `demo-token-id` hai. Value credential store mein rehti hai.
 - **Rollback.** Automatic deploy tab, jab purani tested file wapas aa sake.

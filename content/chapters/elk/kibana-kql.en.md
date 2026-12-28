@@ -21,13 +21,13 @@ Our sample query combines `level: "ERROR"`, `service: "checkout"`, and `cid: "or
 
 ### 1.1 Colon
 
-In KQL, `level: "ERROR"` searches for that exact value inside the `level` field. Quotes are helpful whenever a value contains spaces or hyphens, or when you want an exact match; typing bare `ERROR` without a field name searches across many fields unnecessarily.
+In KQL, `level: "ERROR"` searches for that exact value inside the `level` field. Quotes are helpful whenever a value contains spaces or hyphens, or when you want an exact match; on a `text` field a quoted value is a phrase match over analysed words, while on a `keyword` field it is an exact, case-sensitive match, so `level: "error"` finds nothing when the stored value is `ERROR`. Typing bare `ERROR` without a field name searches the default fields, which is broad and slow to reason about.
 
 Fields mapped as `keyword`—such as `level` and `cid`—are ideal for exact filters, whereas `msg` is mapped as `text` so individual words like `order placed` match cleanly.
 
 ### 1.2 and or not
 
-`and` requires both conditions to match, `or` matches either condition, and `not` excludes matching documents. While these look similar to SQL operators, KQL has no `SELECT` or `FROM` clauses.
+`and` requires both conditions to match, `or` matches either condition, and `not` excludes matching documents. Precedence runs `not` first, then `and`, then `or`, so `a or b and c` groups as `a or (b and c)`; write parentheses when a human could misread it. KQL also has range comparisons (`response_ms >= 500`), existence (`cid:*`), and wildcards (`service: check*`). While these look similar to SQL operators, KQL has no `SELECT` or `FROM` clauses.
 
 Avoid writing broad `or` queries like `ERROR or INFO` by accident, which return almost everything. Start with a narrow `and` query and add `or` only when you genuinely need multiple values, and never log secrets or customer payloads.
 

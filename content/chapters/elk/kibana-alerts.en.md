@@ -63,9 +63,9 @@ The Uber card is simply a homepage reference rather than their on-call schedule;
 
 ### 4.1 Fields
 
-The JSON defines `name`, `consumer: "alerts"`, `schedule.interval`, and `params` (`index`, `filter`, `threshold`, and `window`). The example output confirms the rule shape is valid and that it did not fire.
+The JSON defines `name`, `consumer: "alerts"`, `rule_type_id: ".es-query"`, `schedule.interval`, and `params`: the query, `threshold` as an array with a `thresholdComparator`, and the window as `timeWindowSize` plus `timeWindowUnit`. A rule alone sends nothing; notifications need an entry in `actions` pointing at a connector, and the empty list here is deliberate. The example output confirms the rule shape and that it did not fire.
 
-Notice the escaped quotes inside the `filter` string because KQL quotes sit inside a JSON string value. Both `app-logs` and `checkout` are lesson placeholders.
+Notice the escaped quotes inside the `esQuery` string because a JSON query sits inside a JSON string value. Both the index choice behind the query and `checkout` are lesson placeholders. Two tuning facts the shape hides: an absolute count has no traffic denominator, so 20 errors means different things at peak and at night, and late-arriving logs can make a window look clean when it was not; recovery notifications and flap control live in the action's `notifyWhen` setting.
 
 ### 4.2 What you set
 
@@ -85,13 +85,20 @@ This alert rule shape is the shape of real config. No cluster stat was invented.
 {
   "name": "checkout-error-lesson",
   "consumer": "alerts",
+  "rule_type_id": ".es-query",
   "schedule": { "interval": "1m" },
   "params": {
-    "index": "app-logs",
-    "filter": "level: \"ERROR\" and service: \"checkout\"",
-    "threshold": 20,
-    "window": "5m"
-  }
+    "searchType": "esQuery",
+    "esQuery": "{\"query\":{\"bool\":{\"filter\":[{\"term\":{\"level\":\"ERROR\"}},{\"term\":{\"service\":\"checkout\"}}]}}}",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "threshold": [20],
+    "thresholdComparator": ">",
+    "aggType": "count",
+    "groupBy": "all",
+    "size": 100
+  },
+  "actions": []
 }
 ```
 
@@ -130,7 +137,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **1. Rule parts.** The interval says how soon the rule runs again. The window says how much time of data it looks at. The sample uses 1m and 5m so you see the difference: the check can be faster than the window is long. This is not a measured latency. If a sample contains a count, treat it as a lesson choice, not a live stat from a cluster.
 - **2. Actionable.** An alert is useful when a person knows the next step. The message should include a link to the filter, not only the word error. A runbook, a written next step, is in a later course. Here you have the shape of the rule. The docs link is there so you can check a field name yourself.
 - **3. Tune without drama.** When you change a threshold, change one number, not the interval and the filter together. Otherwise you cannot tell what helped. Write the reason in one line: demo noise was high. There is no before-after percent here.
-- **4. Read the JSON.** The JSON has a name, consumer alerts, a schedule interval, and params: index, filter, threshold, and window. The example output says the rule shape was accepted, it did not fire, and 20 is a lesson choice. There is no active alert id.
+- **4. Read the JSON.** The JSON has a name, consumer alerts, rule_type_id .es-query, a schedule interval, and params: the query, a threshold array with its comparator, and the window size and unit. Actions is empty, so nothing would be notified. The example output says the rule shape was accepted, it did not fire, and 20 is a lesson choice. There is no active alert id.
 - **5. Edge.** It was chosen because it is round.
 
 ## Practice Questions

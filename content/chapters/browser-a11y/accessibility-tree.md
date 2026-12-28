@@ -127,7 +127,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 voice: en-US
 line: The accessibility tree is a simplified tree with role, name, and state. | Div ko button nahi maante.
 line: A hidden node is absent. A node with no role is generic. | Band dialog tree mein nahi rehna chahiye.
-line: The name comes from visible text or an accessible name, not a placeholder. | Icon akela naam nahi hota.
+line: The name should come from visible text or an accessible name; a placeholder is only a last-resort name source and disappears while typing. | Icon akela naam nahi hota.
 line: Disabled is state, not only a grey colour. | Asli disabled tab order se bhi hatata hai.
 line: The render tree is for pixels. This tree is for the name. | Screenshot aadha check hota hai.
 line: I prefer a native button so the role and the keyboard arrive together. | Role bina keyboard ke adhoora hota hai.
@@ -142,6 +142,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Do trees.** Two trees woh idea hai jiska naam pehle lena chahiye. Render tree decide karta hai kya paint hoga. Accessibility tree decide karta hai assistive tech kya naam le sakti hai. Dono DOM se shuru hote hain. WhatsApp bubble paint ho sakti hai aur phir bhi nameless ho sakti hai agar control ka naam na ho. Contrast theek karna missing naam theek nahi karta. Node dono trees se bahar ja sakta hai jab woh display none ho. Bolte waqt render tree ko accessibility tree se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Accessibility tree define karo, kaho hidden nodes absent hain, aur native control prefer karo. WhatsApp ki do files node ke hisse aur present versus absent dikhati hain. Agar woh dono milaa dein to kaho render tree pixels ke liye hai. Accessibility score quote mat karo. Bolte waqt definition ko score se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** CSS se chhupa text tree mein naam ban sakta hai ya nahi, role pe depend karta hai.
+ **Sudhaar:** `display:none`/`visibility:hidden`/`aria-hidden` node tree se absent hai, par screen-reader-only text jaan-bujh kar present rehta hai; placeholder naam ka aakhri sahara hai, label nahi.
 
 ## Practice Questions
 

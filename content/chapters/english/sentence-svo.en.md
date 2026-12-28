@@ -3,7 +3,7 @@ title: "Sentence Order"
 slug: sentence-svo
 section: english
 code: none
-description: "I sent the build Who, then what they did, then the thing. That is the usual order of an English statement. Hindi can move pieces around. An English statement puts the doer first. I the build sent is a translation, and the listener is left waiting for the verb."
+description: "I sent the build. Who, then what they did, then the thing. That is the usual order of an English statement. Hindi can move pieces around. An English statement puts the doer first. I the build sent is a translation, and the listener is left waiting for the verb."
 tags: [grammar, career, english]
 interview:
   prompt: "Describe what you did yesterday in three clear statements. Keep the doer first, then the action, then the thing, so the listener never waits for the verb."
@@ -37,13 +37,13 @@ Subject: Who: I, Priya, the driver. Verb: What they did: sent, reviewed, took. O
 
 The subject is who.
 
-The verb is what happened. The object is the thing. I sent the build. If the object is long, keep the verb next to the subject: I sent the build that failed last night. In a question, the helping verb moves forward: Did you send the build? A time word can open the line. It should not sit between the subject and the verb. Yesterday I sent the build. Do not say I yesterday sent the build.
+The verb is what happened. The object is the thing. I sent the build. If the object is long, keep the verb next to the subject: I sent the build that failed last night. In a question, the helping verb moves forward: Did you send the build? A time word can open the line. Yesterday usually opens or closes the line, not the middle. Yesterday I sent the build. Do not say I yesterday sent the build.
 
 ### 2.2 The second piece
 
 A time word can open the line.
 
-A time word can open the line. It should not sit between the subject and the verb. Yesterday I sent the build. Do not say I yesterday sent the build. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I sent the build".
+A time word can open the line. Yesterday usually opens or closes the line, not the middle. Yesterday I sent the build. Do not say I yesterday sent the build. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I sent the build".
 
 ## 3. Three situations, one fact
 
@@ -65,13 +65,13 @@ Office: "I raised the bug in the tracker." Street: "The driver took the left tur
 
 Do not keep "I the build sent yesterday". Keep "I sent the build yesterday".
 
-The verb should come right after the subject. When the object jumps in front of the verb, the line still sounds like the other language.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
 Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
 
-If you stall on the repair, say "Let me think." and then "I sent the build". Even with a long object, do not separate the verb from the subject.
+If you stall on the repair, say "Let me think." and then "I sent the build". Even with a long object, keep the verb near the subject.
 
 ## 5. Mistakes to drop
 
@@ -79,13 +79,13 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "I the build sent yesterday". Say "I sent the build yesterday" instead. The verb should come right after the subject. When the object jumps in front of the verb, the line still sounds like the other language.
+People say "I the build sent yesterday". Say "I sent the build yesterday" instead. The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.
 
 ### 5.2 Say the right line
 
 :::speak
 voice: en-US
-line: I sent the build yesterday | The verb should come right after the subject. When the object jumps in front of the verb, the line still sounds like the other language.
+line: I sent the build yesterday | The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.
 :::
 
 Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
@@ -100,7 +100,7 @@ line: I sent the build. | Who, then what they did, then the thing. That is the u
 line: I raised the bug in the tracker. | Use this with a teammate or a manager.
 line: The driver took the left turn. | Use this outside, with a driver, a shop, or a stranger.
 line: I locked the front door. | Use this at home, with family or the people you live with.
-line: I sent the build yesterday. | The verb should come right after the subject. When the object jumps in front of the verb, the line still sounds like the other language.
+line: I sent the build yesterday. | The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.
 line: Let me think. | Use this when you need a second, then finish the main line.
 line: Did you send the build? | Ask this back so the other person has a turn.
 line: Priya reviewed it. | The second line of the short turn. Add it only if they are still listening.
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I raised the bug in the tracker. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: I sent the build yesterday. A head shake is not a sentence.
+**Answer:** Model: I sent the build yesterday. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I sent the build yesterday
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -173,32 +173,32 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: I sent the build yesterday. The verb should come right after the subject. When the object jumps in front of the verb, the line still sounds like the other language.
+**Answer:** Model: I sent the build yesterday. The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I sent the build yesterday
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** The verb should come right after the subject. When the object jumps in front of the verb, the line still sounds like the other language.
+**Edges:** The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.
 :::
 
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: I sent the build. Priya reviewed it. Even with a long object, do not separate the verb from the subject.
+**Answer:** Model: I sent the build. Priya reviewed it. Even with a long object, keep the verb near the subject.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I sent the build. Priya reviewed it.
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Even with a long object, do not separate the verb from the subject.
+**Edges:** Even with a long object, keep the verb near the subject.
 :::
 
 ## Assignment
 
-Today, say "I sent the build" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Even with a long object, do not separate the verb from the subject.
+Today, say "I sent the build" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Even with a long object, keep the verb near the subject.
 
 ## Q&A
 
@@ -215,13 +215,13 @@ In what order do the pieces of the line come?
 ---
 The subject is who. The verb is what happened. The object is the thing. I sent the build. If the object is long, keep the verb next to the subject: I sent the build that failed last night. In a question, the helping verb moves forward: Did you send the build?
 
-A time word can open the line. It should not sit between the subject and the verb. Yesterday I sent the build. Do not say I yesterday sent the build.
+A time word can open the line. Yesterday usually opens or closes the line, not the middle. Yesterday I sent the build. Do not say I yesterday sent the build.
 :::
 
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-The verb should come right after the subject. When the object jumps in front of the verb, the line still sounds like the other language. The line to keep is: "I sent the build yesterday".
+The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language. The line to keep is: "I sent the build yesterday".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

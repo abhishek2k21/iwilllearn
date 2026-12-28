@@ -71,7 +71,7 @@ Sometime is not a plan. A day and a time are a plan.  The line comes from transl
 
 Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
 
-If you stall on the repair, say "Let me think." and then "Does Thursday at 7 work for you?" Do not assume the plan without a confirm. Hear their yes.
+If you stall on the repair, say "Let me think." and then "Does Thursday at 7 work for you?" Do not assume the plan without a confirmation. Hear their yes.
 
 ## 5. Mistakes to drop
 
@@ -302,19 +302,19 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: Does Thursday at 7 work for you? The cafe near the metro. Do not assume the plan without a confirm. Hear their yes.
+**Answer:** Model: Does Thursday at 7 work for you? The cafe near the metro. Do not assume the plan without a confirmation. Hear their yes.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Does Thursday at 7 work for you? The cafe near the metro.
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Do not assume the plan without a confirm. Hear their yes.
+**Edges:** Do not assume the plan without a confirmation. Hear their yes.
 :::
 
 ## Assignment
 
-Today, say "Does Thursday at 7 work for you?" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not assume the plan without a confirm. Hear their yes.
+Today, say "Does Thursday at 7 work for you?" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not assume the plan without a confirmation. Hear their yes.
 
 ## Q&A
 

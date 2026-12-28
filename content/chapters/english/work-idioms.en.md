@@ -3,7 +3,7 @@ title: "Work Idioms"
 slug: work-idioms
 section: english
 code: none
-description: "Let us get on the same page before the review Agree on the same facts before the review. One idiom. Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Know the meaning, then decide whether a client should hear it."
+description: "Let us get on the same page before the review. Agree on the same facts before the review. One idiom. Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Know the meaning, then decide whether a client should hear it."
 tags: [advanced, career, english]
 interview:
   prompt: "A client uses same page, circle back, and bandwidth in one call. Respond using one idiom correctly and check the meaning of another without pretending."
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The easy win is to fix the copy on the button. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Let us get on the same page, then pick the easy fix first. A head shake is not a sentence.
+**Answer:** Model: Let us get on the same page, then pick the easy fix first. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Let us get on the same page, then pick the easy fix first
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

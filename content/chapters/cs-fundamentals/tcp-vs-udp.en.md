@@ -18,7 +18,7 @@ On a live video call, skipping one dropped frame is better than freezing the str
 
 ## Definition
 
-**TCP (Transmission Control Protocol)** is a connection-oriented, reliable transport protocol that establishes a session with a 3-way handshake and guarantees an ordered, lossless byte stream using sequence numbers, acknowledgements (ACKs), retransmissions, flow control, and congestion control. **UDP (User Datagram Protocol)** is a connectionless transport protocol that sends independent datagrams with no handshake, no retries, and no ordering guarantees to keep latency and header overhead minimal.
+**TCP (Transmission Control Protocol)** is a connection-oriented, reliable transport protocol that establishes a session with a 3-way handshake and provides an ordered, reliable byte stream while the connection lives (it cannot guarantee the application read or processed the bytes) using sequence numbers, acknowledgements (ACKs), retransmissions, flow control, and congestion control. **UDP (User Datagram Protocol)** is a connectionless transport protocol that sends independent datagrams with no handshake, no retries, and no ordering guarantees to keep latency and header overhead minimal.
 
 Think of TCP as registered courier mail: sender and receiver confirm readiness first, every box is numbered, and any missing box is resent. UDP is a live radio broadcast: packets that arrive play immediately, and dropped packets are never paused for.
 
@@ -32,7 +32,7 @@ Before sending application bytes, client and server synchronize their initial se
 2. **SYN-ACK:** The server replies with its own `seq = y` and `ack = x + 1`, entering `SYN_RCVD`.
 3. **ACK:** The client replies with `ack = y + 1`, and both sides move to `ESTABLISHED`.
 
-Closing a connection uses a 4-way teardown (`FIN` -> `ACK` -> `FIN` -> `ACK`), after which the side that initiated the close stays in `TIME_WAIT` briefly so delayed packets from the old connection cannot corrupt a new one on the same ports.
+Closing a connection uses a 4-way teardown (`FIN` -> `ACK` -> `FIN` -> `ACK`), after which the active closer usually stays in `TIME_WAIT` briefly (both sides can, on simultaneous close) so delayed packets from the old connection cannot corrupt a new one on the same ports.
 
 ### Flow Control vs Congestion Control and UDP
 
@@ -79,7 +79,7 @@ The first three lines are the 3-way handshake: `Flags [S]` (`seq 1000`), the ser
 ## Common mistakes
 
 - Treating flow control and congestion control as the same mechanism. Flow control (`rwnd`) protects the receiver's buffer; congestion control (`cwnd`) protects intermediate routers and network links from overload.
-- Assuming UDP delivers corrupted bytes because it is unreliable. UDP includes a checksum and drops corrupted packets — it simply does not retransmit lost ones.
+- Assuming UDP delivers corrupted bytes because it is unreliable. UDP has a checksum (mandatory on IPv6, optional and sometimes zero on IPv4) and drops packets that fail it — it simply does not retransmit lost ones.
 - Thinking of TCP as message-framed. TCP is a raw **byte stream**, so two separate `write()` calls on the sender can arrive merged in one `read()` on the receiver unless the application adds framing or delimiters.
 - Panicking over `TIME_WAIT` entries in `ss` or `netstat`. `TIME_WAIT` is normal TCP behavior that prevents delayed packets from corrupting a future connection; connection pooling and `SO_REUSEADDR` handle port reuse.
 

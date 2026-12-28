@@ -3,7 +3,7 @@ title: "Video Calls Abroad"
 slug: video-calls-abroad
 section: english
 code: none
-description: "You are on mute. I will wait They are on mute. You will wait. Do not embarrass them. A team in another country. Speak slowly, name the time zone, repeat the last line. Do not pile on slang."
+description: "You are on mute. I will wait. They are on mute. You will wait. Do not embarrass them. A team in another country. Speak slowly, name the time zone, repeat the last line. Do not pile on slang."
 tags: [daily, career, english]
 interview:
   prompt: "On a video call with a team abroad, someone is on mute and time zones are confusing the plan. Handle both politely and repeat the final decision line."
@@ -131,7 +131,7 @@ A trap is a line that is grammatical in your head because each English word repl
 
 ### 7.1 Do not say the left line
 
-Do not say "Hello hello am I audible?". Say "Can you hear me?". Can you hear me is enough.
+Prefer "Can you hear me?" over "Hello hello, am I audible?". One short question is enough.
 
 Do not say "Your accent is funny.". Say "Could you say that last word again?". Ask for the word.
 
@@ -247,7 +247,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I will speak slowly. Please stop me if a word is unclear. If an ending drops, say the line twice.
@@ -260,17 +260,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Can you hear me? If not, I will rejoin. A head shake is not a sentence.
+**Answer:** Model: Can you hear me? If not, I will rejoin. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Can you hear me? If not, I will rejoin
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

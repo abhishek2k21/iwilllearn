@@ -3,7 +3,7 @@ title: "Slack Updates"
 slug: slack-updates
 section: english
 code: none
-description: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3 Impact, what you are doing, when the next update comes. Three lines. The same shape works in a team chat. Not a long story. A link if you have one. The question in its own line."
+description: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3. Impact, what you are doing, when the next update comes. Three lines. The same shape works in a team chat. Not a long story. A link if you have one. The question in its own line."
 tags: [expert, career, english]
 interview:
   prompt: "Post a Slack update during an incident: impact first, what you are doing now, and when the next update comes. Three short lines, no long story."
@@ -37,13 +37,13 @@ Impact: How many users, which flow. Action: What you are doing now. Next: The ti
 
 Status: what broke.
 
-Impact: who is hit. Action: what you are doing. Next: a time. Help: ask directly if you need it. Say green, yellow, and red in words. Login is healthy. Login is slow for some users. Login is down. The colour name is not enough if the reader cannot see the colour.
+Impact: who is hit. Action: what you are doing. Next: a time. Help: ask directly if you need it. Do not rely on a colour alone. Say the state in words. Login is healthy. Login is slow for some users. Login is down. The colour name is not enough if the reader cannot see the colour.
 
 ### 2.2 The second piece
 
-Say green, yellow, and red in words.
+Do not rely on a colour alone. Say the state in words.
 
-Say green, yellow, and red in words. Login is healthy. Login is slow for some users. Login is down. The colour name is not enough if the reader cannot see the colour. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Login is down for about 10 percent of users. I am checking the token service. Next update at 3".
+Do not rely on a colour alone. Say the state in words. Login is healthy. Login is slow for some users. Login is down. The colour name is not enough if the reader cannot see the colour. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Login is down for about 10 percent of users. I am checking the token service. Next update at 3".
 
 ## 3. Three situations, one fact
 
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: Refunds are slow, not down. I am watching the queue. Next update at 5. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Login is down for about 10 percent of users. Next update at 3. A head shake is not a sentence.
+**Answer:** Model: Login is down for about 10 percent of users. Next update at 3. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Login is down for about 10 percent of users. Next update at 3
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -215,7 +215,7 @@ In what order do the pieces of the line come?
 ---
 Status: what broke. Impact: who is hit. Action: what you are doing. Next: a time. Help: ask directly if you need it.
 
-Say green, yellow, and red in words. Login is healthy. Login is slow for some users. Login is down. The colour name is not enough if the reader cannot see the colour.
+Do not rely on a colour alone. Say the state in words. Login is healthy. Login is slow for some users. Login is down. The colour name is not enough if the reader cannot see the colour.
 :::
 
 :::qa

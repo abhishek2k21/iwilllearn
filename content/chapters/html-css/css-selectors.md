@@ -61,7 +61,7 @@ Universal selector `*` har element se match karta hai. Iska specificity weight z
 
 ### 2.2 class aur id
 
-Class selector dot se likha jata hai: `.price`. Woh har element se match karta hai jiski class list mein price ho. HTML mein `class="card price"` do classes hain. CSS mein `.card` aur `.price` alag selectors hain. Ek element kai classes le sakta hai. Id selector hash se likha jata hai: `#hero`. Id page pe unique hona chahiye. Do elements ko same id dena HTML ki galti hai, chahe CSS phir bhi pehle wale ko pakad le. Styling ke liye class prefer karo. Id tab rakho jab page ko us ek jagah pe jump karna ho, jaise `href="#hero"`.
+Class selector dot se likha jata hai: `.price`. Woh har element se match karta hai jiski class list mein price ho. HTML mein `class="card price"` do classes hain. CSS mein `.card` aur `.price` alag selectors hain. Ek element kai classes le sakta hai. Id selector hash se likha jata hai: `#hero`. Id page pe unique hona chahiye. Do elements ko same id dena HTML ki galti hai; CSS dono matches ko style karegi, jabki getElementById aur #fragment jump sirf pehle tak pahunchenge. Styling ke liye class prefer karo. Id tab rakho jab page ko us ek jagah pe jump karna ho, jaise `href="#hero"`.
 
 Class ka naam kaam bataye, rang nahi. `.price` theek hai. `.green` kal ko tab toot jayega jab design brown ho jaye. Ek class ek kaam kare. Agar price bold bhi hai aur green bhi, woh ek hi component class mein reh sakte hain jab woh hamesha saath aate hain. Id selector bahut strong hota hai. `#hero p` ko override karne ke liye aapko aur id chahiye ya !important, jo dono mehnge hain. Isliye card ke andar ke hisse class se select karo, id se poora tree nahi.
 
@@ -256,7 +256,7 @@ Parent ke selector ki specificity child pe add nahi hoti. Child pe apni declarat
 :::
 
 :::qa
-#hero .price color kyun nahi jeetta jab woh letter-spacing set karta hai?
+`#hero .price` color kyun nahi jeetta jab woh letter-spacing set karta hai?
 ---
 Woh rule color declare nahi karta. Cascade sirf un declarations ko dekhta hai jo us property ko set karti hain. Letter-spacing ki race alag hai.
 

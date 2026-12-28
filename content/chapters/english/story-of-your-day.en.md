@@ -3,7 +3,7 @@ title: "The Story of Your Day"
 slug: story-of-your-day
 section: english
 code: none
-description: "I left at seven, the cab was late, and I still made the standup Left at seven, the cab was late, and you still made the standup. Past, three facts. At home or with a friend. Five sentences. One problem, one result. Not a live commentary."
+description: "I left at seven, the cab was late, and I still made the standup. Left at seven, the cab was late, and you still made the standup. Past, three facts. At home or with a friend. Five sentences. One problem, one result. Not a live commentary."
 tags: [daily, career, english]
 interview:
   prompt: "Tell the interviewer about your day yesterday in five past-tense sentences: one problem, what you did, and how it ended. No present-tense commentary."
@@ -135,7 +135,7 @@ Do not say "Today I am leaving at seven and the cab is not coming.". Say "I left
 
 Do not say "So many things, means full day wasted.". Say "The cab was late and I took the metro.". Name the two facts.
 
-Do not say "I was having a bad day.". Say "It was a long day.". Long day is enough, then the fact.
+Prefer "It was a long day.", then the fact. "I was having a bad day." is also correct English.
 
 Do not say "You will not believe what happened.". Say "The cab did not move for ten minutes.". Start with the fact.
 
@@ -247,7 +247,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The build failed at four. I found the bad test and reran it. If an ending drops, say the line twice.
@@ -260,17 +260,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: The cab was late. I took the metro. I was ten minutes late. A head shake is not a sentence.
+**Answer:** Model: The cab was late. I took the metro. I was ten minutes late. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: The cab was late. I took the metro. I was ten minutes late
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

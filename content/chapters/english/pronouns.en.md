@@ -3,7 +3,7 @@ title: Pronouns
 slug: pronouns
 section: english
 code: none
-description: "Please send it to me Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, he, she, we, they. Object forms: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot."
+description: "Please send it to me. Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot."
 tags: [grammar, career, english]
 interview:
   prompt: "The interviewer asks who reviewed your last project and who you reported to. Answer clearly, using I, me, he, or she in the right places."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, he, she, we, they. Object forms: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Please send it to I" into "Please send it to me". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me.
 
-Subject forms: I, he, she, we, they. Object forms: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -130,7 +130,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: Please add her to the review. If an ending drops, say the line twice.
@@ -143,17 +143,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Please send it to me. A head shake is not a sentence.
+**Answer:** Model: Please send it to me. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Please send it to me
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -204,7 +204,7 @@ Today, say "Please send it to me" to a colleague in the office, then add one det
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, he, she, we, they. Object forms: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot.
+Keep this line ready: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

@@ -3,7 +3,7 @@ title: Pronouns
 slug: pronouns
 section: english
 code: none
-description: "Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, he, she, we, they. Object: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao."
+description: "Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao."
 tags: [grammar, career, english]
 interview:
   prompt: "The interviewer asks who reviewed your last project and who you reported to. Answer clearly, using I, me, he, or she in the right places."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, he, she, we, they. Object: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Please send it to I" ki jagah "Please send it to me". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,7 +23,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai.
 
-Subject: I, he, she, we, they. Object: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
@@ -130,7 +130,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: Please add her to the review. Agar ending gir jaye to line do baar bolo.
@@ -143,17 +143,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: Please send it to me. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Please send it to me. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Please send it to me
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -204,7 +204,7 @@ Aaj office mein ek colleague ko "Please send it to me" bolo, phir ek detail add 
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, he, she, we, they. Object: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao.
+Pehli line yeh rakho: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::

@@ -37,13 +37,13 @@ Make: Make a mistake, make a decision. Have: Have a meeting at four. Meet: Meet 
 
 Have a meeting, ya schedule a meeting.
 
-Take a meeting bhi sunai deta hai. Is course ki line have a meeting hai, jab tak team khud take na bole. Strong tea nahi, is course mein office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update.
+Take a meeting bhi sunai deta hai. Is course ki line have a meeting hai, jab tak team khud take na bole. Is course mein office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update.
 
 ### 2.2 Doosra hissa
 
-Strong tea nahi, is course mein office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update.
+Is course mein office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update.
 
-Strong tea nahi, is course mein office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I made a mistake in the size chart" pe wapas aao.
+Is course mein office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I made a mistake in the size chart" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
@@ -65,7 +65,7 @@ Office: "We might miss the deadline if the tests stay red." — Tests red rahe t
 
 "I did a mistake" mat bolo. "I made a mistake" bolo.
 
-Mistake ke saath make collocate karta hai. Do ka pair alag hai: do the work, do a favour. "We did a decision" mat bolo. "We made a decision" bolo. Decision ke saath make. "I will take a meeting at four" mat bolo. "I will have a meeting at four" bolo. Is course mein have a meeting. "Please give attention to the logs" mat bolo. "Please pay attention to the logs" bolo. Attention ke saath pay. Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Mistake ke saath make collocate karta hai. Do ka pair alag hai: do the work, do a favour. "We did a decision" mat bolo. "We made a decision" bolo. Decision ke saath make. "I will take a meeting at four" bhi sahi hai, American business English mein aam hai. Is course mein "I will have a meeting at four" bolo. "Please give attention to the logs" bhi sahi hai. Sabse aam pair pay attention hai: "Please pay attention to the logs". Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -83,9 +83,9 @@ Log "I did a mistake" bol dete hain. Aap "I made a mistake" bolo. Mistake ke saa
 
 Log "We did a decision" bol dete hain. Aap "We made a decision" bolo. Decision ke saath make.
 
-Log "I will take a meeting at four" bol dete hain. Aap "I will have a meeting at four" bolo. Is course mein have a meeting.
+Log "I will take a meeting at four" bol dete hain. Yeh bhi sahi hai; is course mein "I will have a meeting at four" bolo.
 
-Log "Please give attention to the logs" bol dete hain. Aap "Please pay attention to the logs" bolo. Attention ke saath pay.
+Log "Please give attention to the logs" bol dete hain. Yeh bhi sahi hai; pay attention sabse aam pair hai.
 
 ### 5.2 Sahi line bolo
 
@@ -224,7 +224,7 @@ Line ke hisse kis order mein aate hain?
 ---
 Have a meeting, ya schedule a meeting. Take a meeting bhi sunai deta hai. Is course ki line have a meeting hai, jab tak team khud take na bole.
 
-Strong tea nahi, is course mein office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update.
+Is course mein office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update.
 :::
 
 :::qa

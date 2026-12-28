@@ -3,7 +3,7 @@ title: "Slack and Email"
 slug: slack-and-email
 section: engineering-communication
 code: none
-description: "Refunds are slow, not down. I am watching the queue. Next update at 5 Refunds are slow, not down. You are watching the queue. Next update at 5. Chat is short. Email is for a decision or a record. In both, the first line is the work."
+description: "Lead with the fact, the action, and the next update time. Chat for speed; email or a doc when a decision or record must be findable later."
 tags: [communication, career, english]
 interview:
   prompt: "Say this in 90 seconds: refunds are slow but not down, you are checking the queue, and you will update by 5 pm. Give the Slack message, then say when you would switch to email instead."

@@ -144,6 +144,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Paint.** Presentation delay woh idea hai jiska naam pehle lena chahiye. Presentation delay handler ke ant se paint tak ka wait hai. Bahut bada style change us wait ko lamba karta hai. PhonePe button ka colour badal sakta hai bina poore wallet page ko restyle kiye. delay:paint wahi hissa hai. Yeh network nahi hai. Chhota update prefer karo jise browser tez paint kar sake. Bolte waqt chhota paint ko poora restyle se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. INP define karo, public good band ka zikr karo, aur input, handler, aur paint ka naam lo. PhonePe ki do files bands aur delay labels dikhati hain. Agar woh poochein user ko kya dikhe, to jaldi pending paint jod do. Company millisecond quote karne se pehle ruk jao. Bolte waqt band ko app score se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Yeh numbers lesson inputs hain, kisi app ka score nahi.
+ **Sudhaar:** INP ek tap ka samay nahi hai: field data 75th percentile par dekha jaata hai aur page value sabse kharab interaction ke paas hoti hai. Double charge rokne ke liye server-side idempotency key chahiye, sirf button disable kaafi nahi.
 
 ## Practice Questions
 

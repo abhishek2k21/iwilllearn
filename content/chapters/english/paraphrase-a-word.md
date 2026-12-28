@@ -57,7 +57,7 @@ Paper jo payment prove kare, logon ki line, error wali screen, service ka owner.
 
 Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
 
-Office: "The place in the tool where the jobs wait. The queue." — Tool mein jahan jobs ruki hoti hain. Queue. Street: "The place where the trains stop under the road. The metro." — Jahan train sadak ke neeche rukti hai. Metro. Home: "The paper the landlord wants. The receipt." — Jo paper landlord maangta hai. Receipt. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The place in the tool where the jobs wait. The queue." — Tool mein jahan jobs ruki hoti hain. Queue. Street: "The place where the trains stop under the road. The metro station." — Jahan train sadak ke neeche rukti hai. Metro. Home: "The paper the landlord wants. The receipt." — Jo paper landlord maangta hai. Receipt. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
 
 ## 4. Galti aur repair
 
@@ -98,7 +98,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 voice: en-US
 line: Jispe click karke pay karte ho. Button. Pehle describe, phir shabd aa jaye to use karo.
 line: The place in the tool where the jobs wait. The queue. | Tool mein jahan jobs ruki hoti hain. Queue.
-line: The place where the trains stop under the road. The metro. | Jahan train sadak ke neeche rukti hai. Metro.
+line: The place where the trains stop under the road. The metro station. | Jahan train sadak ke neeche rukti hai. Metro.
 line: The paper the landlord wants. The receipt. | Jo paper landlord maangta hai. Receipt.
 line: The thing you click to pay. The button. | Bad at English se baat rukti hai. Description se baat chalti hai.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.

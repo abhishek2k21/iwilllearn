@@ -3,7 +3,7 @@ title: "Scripts: Intro, Standup, Bug"
 slug: scripts-intro-standup-bug
 section: english
 code: none
-description: "Kabir, Pune, tester. Blocker refund test. Do scripts, ek intro ek standup. Teen scripts yaad rakho: intro, standup, bug report. Har ek char lines se chhota. Apne facts se bharo."
+description: "Kabir, Pune, tester. Blocker refund test. Teen scripts: intro, standup, bug report. Teen scripts yaad rakho: intro, standup, bug report. Har ek char lines se chhota. Apne facts se bharo."
 tags: [practice, career, english]
 interview:
   prompt: "Give your thirty-second intro, then one standup update with a blocker, then report a refund bug in two lines. Keep each script short and in order."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, Pune, tester. Blocker refund test. Do scripts, ek intro ek standup. Teen scripts yaad rakho: intro, standup, bug report. Har ek char lines se chhota. Apne facts se bharo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, Pune, tester. Blocker refund test. Teen scripts: intro, standup, bug report. Teen scripts yaad rakho: intro, standup, bug report. Har ek char lines se chhota. Apne facts se bharo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Yesterday I did many things, today also many things, blocker is there" ki jagah "Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -21,7 +21,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, Pune, tester. Blocker refund test. Do scripts, ek intro ek standup.
+Pehle yeh bolo: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, Pune, tester. Blocker refund test. Teen scripts: intro, standup, bug report.
 
 Teen scripts yaad rakho: intro, standup, bug report. Har ek char lines se chhota. Apne facts se bharo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
@@ -96,7 +96,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 
 :::speak
 voice: en-US
-line: I am Kabir, a tester in Pune. My blocker is the refund test. | Kabir, Pune, tester. Blocker refund test. Do scripts, ek intro ek standup.
+line: I am Kabir, a tester in Pune. My blocker is the refund test. | Kabir, Pune, tester. Blocker refund test. Teen scripts: intro, standup, bug report.
 line: My blocker is access to the logs. I need it before noon. | Blocker logs ka access. Noon se pehle chahiye.
 line: I am Kabir. I need to reach the gate by 6. | Kabir hoon. 6 baje tak gate.
 line: Today I fixed a small leak. Tomorrow the rent. | Aaj chhota leak. Kal rent.
@@ -110,7 +110,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, Pune, tester. Blocker refund test. Do scripts, ek intro ek standup.
+- **1. Pehle line bolo.** Pehle yeh bolo: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, Pune, tester. Blocker refund test. Teen scripts: intro, standup, bug report.
 - **2. Line kaise banti hai.** Intro: naam, sheher, role, abhi ka kaam.
 - **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
 - **4. Galti aur repair.** "Yesterday I did many things, today also many things, blocker is there" mat bolo. "Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs" bolo.
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: My blocker is access to the logs. I need it before noon. Agar ending gir jaye to line do baar bolo.
@@ -144,17 +144,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -205,7 +205,7 @@ Aaj office mein ek colleague ko "I am Kabir, a tester in Pune. My blocker is the
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, Pune, tester. Blocker refund test. Do scripts, ek intro ek standup. Teen scripts yaad rakho: intro, standup, bug report. Har ek char lines se chhota. Apne facts se bharo.
+Pehli line yeh rakho: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, Pune, tester. Blocker refund test. Teen scripts: intro, standup, bug report. Teen scripts yaad rakho: intro, standup, bug report. Har ek char lines se chhota. Apne facts se bharo.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::

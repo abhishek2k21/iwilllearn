@@ -37,7 +37,7 @@ Card number, password, ya customer body ko kabhi column mat banao—yeh cheezein
 
 `attributes` ke andar JSON mein `title`, `columns`, aur `sort` hain, aur koi `hits`, `total`, ya `aggregations` nahi hai. Example output bhi yahi confirm karta hai ki yahan sirf columns hain.
 
-Yeh poora Kibana saved-object export nahi hai (jismein internal IDs aur metadata hota hai); humne chhota shape rakha hai taaki aap seedha columns par focus kar sakein.
+Yeh poora Kibana saved-object export nahi hai, asli export query ko `kibanaSavedObjectMeta.searchSourceJSON` mein aur data view ka reference bhi rakhta hai (data view wahi hai jise purane versions index pattern kehte the); humne chhota shape rakha hai taaki aap seedha columns par focus kar sakein. Baad mein errors chart karo to raw error count nahi, total requests ko denominator bana kar error rate chart karo, warna traffic spike outage jaisa dikhega.
 
 ### 2.2 Title is not a claim
 

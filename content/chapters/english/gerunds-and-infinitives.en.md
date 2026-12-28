@@ -3,7 +3,7 @@ title: "Gerunds and Infinitives"
 slug: gerunds-and-infinitives
 section: english
 code: none
-description: "I need to deploy this today Deploy is required today. Need takes to plus the verb. Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings."
+description: "I need to deploy this today Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings."
 tags: [intermediate, career, english]
 interview:
   prompt: "Tell your manager in 60 seconds what you enjoy doing, what you need to do today, and what you avoid doing on Fridays, with correct verb forms."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I need to deploy this today". Deploy is required today. Need takes to plus the verb. Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "I need to deploy this today". Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I need deploying this today" into "I need to deploy this today". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -21,7 +21,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 ### 1.1 The line in your mouth
 
-Say this first: "I need to deploy this today". Deploy is required today. Need takes to plus the verb.
+Say this first: "I need to deploy this today". Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying.
 
 Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
@@ -29,7 +29,7 @@ Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. S
 
 Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
 
-Ing: Enjoy, finish, and avoid take ing. To: Need, want, and decide take to. Stop ing: Stopped reviewing: the activity ended. Stop to: Stopped to review: you paused in order to look. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I need to deploy this today" again.
+Ing: Enjoy, finish, and avoid take ing. To: Need (for a person), want, and decide take to. Stop ing: Stopped reviewing: the activity ended. Stop to: Stopped to review: you paused in order to look. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I need to deploy this today" again.
 
 ## 2. How the line is built
 
@@ -65,7 +65,7 @@ Office: "I want to add one more test before we ship." Street: "I need to get off
 
 Do not keep "I need deploying this today". Keep "I need to deploy this today".
 
-Need takes to plus the verb. The ing form does not sit here.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -79,13 +79,13 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "I need deploying this today". Say "I need to deploy this today" instead. Need takes to plus the verb. The ing form does not sit here.
+People say "I need deploying this today". Say "I need to deploy this today" instead. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.
 
 ### 5.2 Say the right line
 
 :::speak
 voice: en-US
-line: I need to deploy this today | Need takes to plus the verb. The ing form does not sit here.
+line: I need to deploy this today | A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.
 :::
 
 Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
@@ -96,7 +96,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 
 :::speak
 voice: en-US
-line: I need to deploy this today. | Deploy is required today. Need takes to plus the verb.
+line: I need to deploy this today. | Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying.
 line: I want to add one more test before we ship. | Use this with a teammate or a manager.
 line: I need to get off at the next stop. | Use this outside, with a driver, a shop, or a stranger.
 line: I finished cooking and started to wash up. | Use this at home, with family or the people you live with.
@@ -109,7 +109,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "I need to deploy this today". Deploy is required today. Need takes to plus the verb.
+- **1. Say the line first.** Say this first: "I need to deploy this today". Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying.
 - **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
 - **4. The mistake and the repair.** Do not keep "I need deploying this today". Keep "I need to deploy this today".
 - **4. Edge.** Do not change your city or your job in this first pass.
@@ -172,14 +172,14 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: I need to deploy this today. Need takes to plus the verb. The ing form does not sit here.
+**Answer:** Model: I need to deploy this today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I need to deploy this today
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Need takes to plus the verb. The ing form does not sit here.
+**Edges:** A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.
 :::
 
 6. Say two lines: the fact, then one detail.
@@ -204,7 +204,7 @@ Today, say "I need to deploy this today" to a colleague in the office, then add 
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "I need to deploy this today". Deploy is required today. Need takes to plus the verb. Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings.
+Keep this line ready: "I need to deploy this today". Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::
@@ -220,7 +220,7 @@ I stopped reviewing means the review ended. I stopped to review the logs means y
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-Need takes to plus the verb. The ing form does not sit here. The line to keep is: "I need to deploy this today".
+A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here. The line to keep is: "I need to deploy this today".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

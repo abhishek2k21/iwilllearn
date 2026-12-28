@@ -39,15 +39,15 @@ Hear: Pehle shabd suno, purani aadat se mat bolo. Teeth: v pe daant hont pe, w p
 
 v mein upar ke daant neeche wale hont ko chhute hain, awaaz ke saath, jaise very, review, have.
 
-w mein dono hont gol hote hain, daant nahi lagte, jaise we, west, wish. Agar very sunne mein wary lage, daant hont pe rakho aur dubara bolo. th in think, three, month: jeebh daanton ke kinare pe, hawa, bina awaaz. th in this, that, then: wahi jagah, awaaz ke saath. Sakht t ya d alag shabd ban jaata hai. Unstressed hissa mein chhota uh hota hai, jaise support ka pehla hissa, about, problem. Ise schwa kehte hain. Har vowel ko school wali full awaaz mat do. support ko suh-PORT bolo. Silent letters: walk ka l, know ka k, debt ka b, honest ka h, receipt ka p. Wednesday ko WENZ-day bolo. Ant ka consonant mat girao: sent, hold, test. Warna shabd sen, hol, tes ban jaata hai.
+w mein dono hont gol hote hain, daant nahi lagte, jaise we, west, wish. Agar very sunne mein wary lage, daant hont pe rakho aur dubara bolo. th in think, three, month: jeebh daanton ke kinare pe, hawa, bina awaaz. th in this, that, then: wahi jagah, awaaz ke saath. Sakht t ya d alag shabd ban jaata hai. Unstressed hissa mein chhota uh hota hai, jaise support aur about ka pehla hissa, aur problem ka doosra hissa. Ise schwa kehte hain. Har vowel ko school wali full awaaz mat do. support ko suh-PORT bolo. Silent letters: walk ka l, know ka k, debt ka b, honest ka h, receipt ka p. Wednesday ko WENZ-day bolo. Ant ka consonant mat girao: sent, hold, test. Warna shabd sen, hol, tes ban jaata hai.
 
-Letter ka naam aur letter ka sound alag hain. A ka naam ay hai. App, and, aur badge mein sound chhota hai. Spelling dete waqt naam bolo: A as in August, B as in Builder, K as in Kilo. Phir ruko.
+Letter ka naam aur letter ka sound alag hain. A ka naam ay hai. App aur badge mein sound chhota hai. And tez speech mein aksar chhota uh ban jaata hai. Spelling dete waqt naam bolo: A as in April, B as in Builder, K as in Kilo. Phir ruko.
 
 ### 2.2 Doosra hissa
 
-Unstressed hissa mein chhota uh hota hai, jaise support ka pehla hissa, about, problem.
+Unstressed hissa mein chhota uh hota hai, jaise support aur about ka pehla hissa, aur problem ka doosra hissa.
 
-Unstressed hissa mein chhota uh hota hai, jaise support ka pehla hissa, about, problem. Ise schwa kehte hain. Har vowel ko school wali full awaaz mat do. support ko suh-PORT bolo. Silent letters: walk ka l, know ka k, debt ka b, honest ka h, receipt ka p. Wednesday ko WENZ-day bolo. Ant ka consonant mat girao: sent, hold, test. Warna shabd sen, hol, tes ban jaata hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Could you spell that? V as in Victor" pe wapas aao.
+Unstressed hissa mein chhota uh hota hai, jaise support aur about ka pehla hissa, aur problem ka doosra hissa. Ise schwa kehte hain. Har vowel ko school wali full awaaz mat do. support ko suh-PORT bolo. Silent letters: walk ka l, know ka k, debt ka b, honest ka h, receipt ka p. Wednesday ko WENZ-day bolo. Ant ka consonant mat girao: sent, hold, test. Warna shabd sen, hol, tes ban jaata hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Could you spell that? V as in Victor" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
@@ -141,7 +141,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: The review is at three. I sent the notes. Agar ending gir jaye to line do baar bolo.
@@ -154,17 +154,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: I sent the build at three on Wednesday. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I sent the build at three on Wednesday. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I sent the build at three on Wednesday
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -225,7 +225,7 @@ Line ke hisse kis order mein aate hain?
 ---
 v mein upar ke daant neeche wale hont ko chhute hain, awaaz ke saath, jaise very, review, have. w mein dono hont gol hote hain, daant nahi lagte, jaise we, west, wish. Agar very sunne mein wary lage, daant hont pe rakho aur dubara bolo. th in think, three, month: jeebh daanton ke kinare pe, hawa, bina awaaz. th in this, that, then: wahi jagah, awaaz ke saath. Sakht t ya d alag shabd ban jaata hai.
 
-Unstressed hissa mein chhota uh hota hai, jaise support ka pehla hissa, about, problem. Ise schwa kehte hain. Har vowel ko school wali full awaaz mat do. support ko suh-PORT bolo. Silent letters: walk ka l, know ka k, debt ka b, honest ka h, receipt ka p. Wednesday ko WENZ-day bolo. Ant ka consonant mat girao: sent, hold, test. Warna shabd sen, hol, tes ban jaata hai.
+Unstressed hissa mein chhota uh hota hai, jaise support aur about ka pehla hissa, aur problem ka doosra hissa. Ise schwa kehte hain. Har vowel ko school wali full awaaz mat do. support ko suh-PORT bolo. Silent letters: walk ka l, know ka k, debt ka b, honest ka h, receipt ka p. Wednesday ko WENZ-day bolo. Ant ka consonant mat girao: sent, hold, test. Warna shabd sen, hol, tes ban jaata hai.
 :::
 
 :::qa

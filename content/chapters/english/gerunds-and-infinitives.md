@@ -3,7 +3,7 @@ title: "Gerunds and Infinitives"
 slug: gerunds-and-infinitives
 section: english
 code: none
-description: "Aaj deploy karna hai. Need ke baad to plus verb. Kuch verbs ke baad ing: enjoy testing, finish writing, avoid deploying on Friday. Kuch ke baad to: want to test, need to deploy, decide to wait. Stop do meaning rakhta hai."
+description: "Aaj deploy karna hai. Insaan ke liye need ke baad to plus verb: I need to deploy. Cheez ke liye need ke baad ing bhi hota hai: This needs deploying. Kuch verbs ke baad ing: enjoy testing, finish writing, avoid deploying on Friday. Kuch ke baad to: want to test, need to deploy, decide to wait. Stop do meaning rakhta hai."
 tags: [intermediate, career, english]
 interview:
   prompt: "Tell your manager in 60 seconds what you enjoy doing, what you need to do today, and what you avoid doing on Fridays, with correct verb forms."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I need to deploy this today". Aaj deploy karna hai. Need ke baad to plus verb. Kuch verbs ke baad ing: enjoy testing, finish writing, avoid deploying on Friday. Kuch ke baad to: want to test, need to deploy, decide to wait. Stop do meaning rakhta hai. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "I need to deploy this today". Aaj deploy karna hai. Insaan ke liye need ke baad to plus verb: I need to deploy. Cheez ke liye need ke baad ing bhi hota hai: This needs deploying. Kuch verbs ke baad ing: enjoy testing, finish writing, avoid deploying on Friday. Kuch ke baad to: want to test, need to deploy, decide to wait. Stop do meaning rakhta hai. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I need deploying this today" ki jagah "I need to deploy this today". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -21,7 +21,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "I need to deploy this today". Aaj deploy karna hai. Need ke baad to plus verb.
+Pehle yeh bolo: "I need to deploy this today". Aaj deploy karna hai. Insaan ke liye need ke baad to plus verb: I need to deploy. Cheez ke liye need ke baad ing bhi hota hai: This needs deploying.
 
 Kuch verbs ke baad ing: enjoy testing, finish writing, avoid deploying on Friday. Kuch ke baad to: want to test, need to deploy, decide to wait. Stop do meaning rakhta hai. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
@@ -29,7 +29,7 @@ Kuch verbs ke baad ing: enjoy testing, finish writing, avoid deploying on Friday
 
 Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
 
-Ing: Enjoy, finish, avoid ke baad ing. To: Need, want, decide ke baad to. Stop ing: Stopped reviewing: activity khatam. Stop to: Stopped to review: ruk kar dekha. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Ing: Enjoy, finish, avoid ke baad ing. To: Need (insaan ke liye), want, decide ke baad to. Stop ing: Stopped reviewing: activity khatam. Stop to: Stopped to review: ruk kar dekha. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 
 ## 2. Line kaise banti hai
 
@@ -65,7 +65,7 @@ Office: "I want to add one more test before we ship." — Ship se pehle ek test 
 
 "I need deploying this today" mat bolo. "I need to deploy this today" bolo.
 
-Need ke baad to plus verb aata hai. Ing yahan nahi baithta.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Insaan ke liye need ke baad to plus verb aata hai. I need ke baad ing yahan nahi baithta; cheez ke liye baithta hai: This needs deploying.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -79,13 +79,13 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "I need deploying this today" bol dete hain. Aap "I need to deploy this today" bolo. Need ke baad to plus verb aata hai. Ing yahan nahi baithta.
+Log "I need deploying this today" bol dete hain. Aap "I need to deploy this today" bolo. Insaan ke liye need ke baad to plus verb aata hai. I need ke baad ing yahan nahi baithta; cheez ke liye baithta hai: This needs deploying.
 
 ### 5.2 Sahi line bolo
 
 :::speak
 voice: en-US
-line: I need to deploy this today | Need ke baad to plus verb aata hai. Ing yahan nahi baithta.
+line: I need to deploy this today | Insaan ke liye need ke baad to plus verb aata hai. I need ke baad ing yahan nahi baithta; cheez ke liye baithta hai: This needs deploying.
 :::
 
 Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
@@ -96,7 +96,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 
 :::speak
 voice: en-US
-line: I need to deploy this today. | Aaj deploy karna hai. Need ke baad to plus verb.
+line: I need to deploy this today. | Aaj deploy karna hai. Insaan ke liye need ke baad to plus verb: I need to deploy. Cheez ke liye need ke baad ing bhi hota hai: This needs deploying.
 line: I want to add one more test before we ship. | Ship se pehle ek test aur add karna chahta hoon.
 line: I need to get off at the next stop. | Agle stop pe utarna hai.
 line: I finished cooking and started to wash up. | Khaana khatam kiya aur bartan shuru kiye.
@@ -109,7 +109,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "I need to deploy this today". Aaj deploy karna hai. Need ke baad to plus verb.
+- **1. Pehle line bolo.** Pehle yeh bolo: "I need to deploy this today". Aaj deploy karna hai. Insaan ke liye need ke baad to plus verb: I need to deploy. Cheez ke liye need ke baad ing bhi hota hai: This needs deploying.
 - **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
 - **4. Galti aur repair.** "I need deploying this today" mat bolo. "I need to deploy this today" bolo.
 - **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
@@ -172,14 +172,14 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: I need to deploy this today. Need ke baad to plus verb aata hai. Ing yahan nahi baithta.
+**Jawab:** Model: I need to deploy this today. Insaan ke liye need ke baad to plus verb aata hai. I need ke baad ing yahan nahi baithta; cheez ke liye baithta hai: This needs deploying.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I need to deploy this today
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Need ke baad to plus verb aata hai. Ing yahan nahi baithta.
+**Edges:** Insaan ke liye need ke baad to plus verb aata hai. I need ke baad ing yahan nahi baithta; cheez ke liye baithta hai: This needs deploying.
 :::
 
 6. Do line bolo: fact, phir ek detail.
@@ -204,7 +204,7 @@ Aaj office mein ek colleague ko "I need to deploy this today" bolo, phir ek deta
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "I need to deploy this today". Aaj deploy karna hai. Need ke baad to plus verb. Kuch verbs ke baad ing: enjoy testing, finish writing, avoid deploying on Friday. Kuch ke baad to: want to test, need to deploy, decide to wait. Stop do meaning rakhta hai.
+Pehli line yeh rakho: "I need to deploy this today". Aaj deploy karna hai. Insaan ke liye need ke baad to plus verb: I need to deploy. Cheez ke liye need ke baad ing bhi hota hai: This needs deploying. Kuch verbs ke baad ing: enjoy testing, finish writing, avoid deploying on Friday. Kuch ke baad to: want to test, need to deploy, decide to wait. Stop do meaning rakhta hai.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::
@@ -220,7 +220,7 @@ I stopped reviewing matlab review band ki. I stopped to review the logs matlab r
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-Need ke baad to plus verb aata hai. Ing yahan nahi baithta. Sahi line: "I need to deploy this today".
+Insaan ke liye need ke baad to plus verb aata hai. I need ke baad ing yahan nahi baithta; cheez ke liye baithta hai: This needs deploying. Sahi line: "I need to deploy this today".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

@@ -18,7 +18,7 @@ Writing "add column" does not tell a tester when the page is done. If the shoppe
 
 ## Definition
 
-A user story is one line: who wants what, and why. The backlog is the ordered list of those stories. Acceptance criteria are checks you can run to say the story is done. The English terms are user story, backlog, and acceptance criteria. A task is a different thing. A task names a change inside the work, such as adding a column. A story names the person and the reason.
+A user story is one line: who wants what, and why. The backlog is the ordered list of product work: stories, bugs, and technical work, not stories alone. Acceptance criteria are checks you can run to say the story is done. The English terms are user story, backlog, and acceptance criteria. A task is a different thing. A task names a change inside the work, such as adding a column. A story names the person and the reason.
 
 Tiny example: a shopper wants refund status so they know the money is coming. The check is that an accepted refund makes the page say "Refund on the way". "Add a status column" is not that story.
 
@@ -34,7 +34,7 @@ Acceptance is a line a second person can run. "Given a refund the bank has accep
 
 ### A task is not a story
 
-"Add column" is a task. It is a change inside the database or the screen. It does not say who wants it or why. A task can sit under a story. You add the column when the status line comes from that column. If you keep only tasks on the backlog, the team adds the column, calls it done, and the shopper still cannot read the state. So the story comes first, then the small tasks under it. A task is done when the story's check passes, not merely because the column exists.
+"Add column" is a task. It is a change inside the database or the screen. It does not say who wants it or why. A task can sit under a story. You add the column when the status line comes from that column. If you keep only tasks on the backlog, the team adds the column, calls it done, and the shopper still cannot read the state. So the story comes first, then the small tasks under it. A task is done when its own work is complete; the story is done only when its acceptance check passes, not merely because the column exists.
 
 ### A backlog is ordered, not a dump
 

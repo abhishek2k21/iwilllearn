@@ -3,7 +3,7 @@ title: "Questions and Negatives"
 slug: questions-and-negatives
 section: english
 code: none
-description: "Where you sit nahi. Do beech mein aata hai. Present mein do ya does. Past mein did. She work here? nahi. Does she work here? Negative: I do not have access. I have not access nahi."
+description: "Where you sit nahi. Do beech mein aata hai. Present mein main verb ke saath do ya does; be aur modal khud aage aate hain: Are you free? Can you help? Past mein main verb ke saath did. She work here? nahi. Does she work here? Negative: I do not have access. I have not access nahi."
 tags: [grammar, career, english]
 interview:
   prompt: "HR asks whether you have access to a laptop and whether your current manager knows you are interviewing. Ask one clarifying question back and answer both parts clearly."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Where do you sit?" Where you sit nahi. Do beech mein aata hai. Present mein do ya does. Past mein did. She work here? nahi. Does she work here? Negative: I do not have access. I have not access nahi. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "Where do you sit?" Where you sit nahi. Do beech mein aata hai. Present mein main verb ke saath do ya does; be aur modal khud aage aate hain: Are you free? Can you help? Past mein main verb ke saath did. She work here? nahi. Does she work here? Negative: I do not have access. I have not access nahi. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Why you did not come" ki jagah "Why did you not come". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,7 +23,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Where do you sit?" Where you sit nahi. Do beech mein aata hai.
 
-Present mein do ya does. Past mein did. She work here? nahi. Does she work here? Negative: I do not have access. I have not access nahi. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Present mein main verb ke saath do ya does; be aur modal khud aage aate hain: Are you free? Can you help? Past mein main verb ke saath did. She work here? nahi. Does she work here? Negative: I do not have access. I have not access nahi. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
@@ -35,7 +35,7 @@ Do: Do you have the build? I, you, we, they. Does: Does she have access? He, she
 
 ### 2.1 Hisse
 
-Wh-word, phir do/does/did, phir subject, phir verb.
+Wh-word, phir do/does/did, phir subject, phir verb. Do exception: be aur modal khud aage aate hain (Where are you?), aur subject question mein do nahi chahiye (Who called?). Do exception: be aur modal khud aage aate hain (Where are you?), aur subject question mein do nahi chahiye (Who called?).
 
 Where do you sit? Why did you not come? Yes/no: Do you have the build? Confirmation alag hai: You have the build, right? Woh main form nahi hai. He, she, it pe does. Does she have access? Do she mat bolo. Negative mein bhi does not. She does not have access.
 
@@ -111,7 +111,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "Where do you sit?" Where you sit nahi. Do beech mein aata hai.
-- **2. Line kaise banti hai.** Wh-word, phir do/does/did, phir subject, phir verb.
+- **2. Line kaise banti hai.** Wh-word, phir do/does/did, phir subject, phir verb. Do exception: be aur modal khud aage aate hain (Where are you?), aur subject question mein do nahi chahiye (Who called?). Do exception: be aur modal khud aage aate hain (Where are you?), aur subject question mein do nahi chahiye (Who called?).
 - **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
 - **4. Galti aur repair.** "Why you did not come" mat bolo. "Why did you not come" bolo.
 - **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
@@ -205,7 +205,7 @@ Aaj office mein ek colleague ko "Where do you sit?" bolo, phir ek detail add kar
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "Where do you sit?" Where you sit nahi. Do beech mein aata hai. Present mein do ya does. Past mein did. She work here? nahi. Does she work here? Negative: I do not have access. I have not access nahi.
+Pehli line yeh rakho: "Where do you sit?" Where you sit nahi. Do beech mein aata hai. Present mein main verb ke saath do ya does; be aur modal khud aage aate hain: Are you free? Can you help? Past mein main verb ke saath did. She work here? nahi. Does she work here? Negative: I do not have access. I have not access nahi.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::
@@ -213,7 +213,7 @@ Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi 
 :::qa
 Line ke hisse kis order mein aate hain?
 ---
-Wh-word, phir do/does/did, phir subject, phir verb. Where do you sit? Why did you not come? Yes/no: Do you have the build? Confirmation alag hai: You have the build, right? Woh main form nahi hai.
+Wh-word, phir do/does/did, phir subject, phir verb. Do exception: be aur modal khud aage aate hain (Where are you?), aur subject question mein do nahi chahiye (Who called?). Do exception: be aur modal khud aage aate hain (Where are you?), aur subject question mein do nahi chahiye (Who called?). Where do you sit? Why did you not come? Yes/no: Do you have the build? Confirmation alag hai: You have the build, right? Woh main form nahi hai.
 
 He, she, it pe does. Does she have access? Do she mat bolo. Negative mein bhi does not. She does not have access.
 :::

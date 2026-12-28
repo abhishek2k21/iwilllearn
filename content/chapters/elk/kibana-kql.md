@@ -27,7 +27,7 @@ KQL mein `level: "ERROR"` ka matlab hai `level` field ke andar exact `"ERROR"` v
 
 ### 1.2 and or not
 
-`and` ka matlab hai dono conditions match hon, `or` ka matlab koi ek match ho, aur `not` matching documents ko exclude karta hai. Yeh SQL operators jaise dikhte hain, lekin KQL mein koi `SELECT` ya `FROM` nahi hota.
+`and` ka matlab hai dono conditions match hon, `or` ka matlab koi ek match ho, aur `not` matching documents ko exclude karta hai. Precedence pehle `not`, phir `and`, phir `or` hai, isliye `a or b and c` ka matlab `a or (b and c)` banta hai; jahan insaan galat padh sake wahan parentheses likho. KQL mein range comparisons (`response_ms >= 500`), existence (`cid:*`), aur wildcards (`service: check*`) bhi hain. Yeh SQL operators jaise dikhte hain, lekin KQL mein koi `SELECT` ya `FROM` nahi hota.
 
 Galti se `ERROR or INFO` jaisi lambi `or` query mat likho jo lagbhag saare logs le aaye. Pehle ek chhoti `and` query se shuru karo, `or` tabhi lagao jab sach mein do values chahiye hon, aur logs mein kabhi secrets ya customer body mat daalna.
 

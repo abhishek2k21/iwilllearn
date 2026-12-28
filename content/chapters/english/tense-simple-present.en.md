@@ -3,7 +3,7 @@ title: "Simple Present"
 slug: tense-simple-present
 section: english
 code: none
-description: "I work in Pune This names your job and your city as a habit, not as a task you are doing this second. Use the simple present for a habit, a job that is still true, or a fact that does not belong to one minute."
+description: "I work in Pune. This names your job and your city as a habit, not as a task you are doing this second. Use the simple present for a habit, a job that is still true, or a fact that does not belong to one minute."
 tags: [tense, career, english]
 interview:
   prompt: "Describe your current job and daily routine: where you work, what your team does every day, and one fact that is generally true."
@@ -37,7 +37,7 @@ Yesterday: A finished day is not this line. Every day: The habit line sits here:
 
 Say the subject, then the base verb.
 
-With he, she, or it, add s. Questions take do or does. Negatives take do not or does not. Usually, on Mondays, and every day sit with this tense. Adding every day is not a reason to switch to the continuous.
+With he, she, or it, add s. Questions with a main verb take do or does; be and modals move themselves: Are you free? Negatives take do not or does not. Usually, on Mondays, and every day sit with this tense. Adding every day is not a reason to switch to the continuous.
 
 ### 2.2 Five shapes
 
@@ -65,7 +65,7 @@ Office: "I review pull requests every morning." Street: "This bus goes to Kothru
 
 Do not keep "I am working in Pune every day". Keep "I work in Pune".
 
-Every day marks a habit. The continuous is for an action at this moment, so it fights that time word.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -79,13 +79,13 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "I am working in Pune every day". Say "I work in Pune" instead. Every day marks a habit. The continuous is for an action at this moment, so it fights that time word.
+People say "I am working in Pune every day". Say "I work in Pune" instead. Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.
 
 ### 5.2 Say the right line
 
 :::speak
 voice: en-US
-line: I work in Pune | Every day marks a habit. The continuous is for an action at this moment, so it fights that time word.
+line: I work in Pune | Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.
 :::
 
 Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
@@ -172,14 +172,14 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: I work in Pune. Every day marks a habit. The continuous is for an action at this moment, so it fights that time word.
+**Answer:** Model: I work in Pune. Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I work in Pune
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Every day marks a habit. The continuous is for an action at this moment, so it fights that time word.
+**Edges:** Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.
 :::
 
 6. Say two lines: the fact, then one detail.
@@ -212,7 +212,7 @@ If you stop in the middle, say "Let me think." and come back to the same line. D
 :::qa
 In what order do the pieces of the line come?
 ---
-Say the subject, then the base verb. With he, she, or it, add s. Questions take do or does. Negatives take do not or does not.
+Say the subject, then the base verb. With he, she, or it, add s. Questions with a main verb take do or does; be and modals move themselves: Are you free? Negatives take do not or does not.
 
 Usually, on Mondays, and every day sit with this tense. Adding every day is not a reason to switch to the continuous.
 :::
@@ -220,7 +220,7 @@ Usually, on Mondays, and every day sit with this tense. Adding every day is not 
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-Every day marks a habit. The continuous is for an action at this moment, so it fights that time word. The line to keep is: "I work in Pune".
+Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period. The line to keep is: "I work in Pune".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

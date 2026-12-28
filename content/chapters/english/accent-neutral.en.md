@@ -71,7 +71,7 @@ A film accent drops words. A clear ending does the job.  The line comes from tra
 
 Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
 
-If you stall on the repair, say "Let me think." and then "I sent the test results". Do not give every vowel a full strong sound. Support is suh-PORT.
+If you stall on the repair, say "Let me think." and then "I sent the test results". Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
 
 ## 5. Mistakes to drop
 
@@ -186,19 +186,19 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: I sent the test results. Please hold the release. Do not give every vowel a full strong sound. Support is suh-PORT.
+**Answer:** Model: I sent the test results. Please hold the release. Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I sent the test results. Please hold the release.
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Do not give every vowel a full strong sound. Support is suh-PORT.
+**Edges:** Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
 :::
 
 ## Assignment
 
-Today, say "I sent the test results" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not give every vowel a full strong sound. Support is suh-PORT.
+Today, say "I sent the test results" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
 
 ## Q&A
 

@@ -29,7 +29,7 @@ Will promise, decision, ya offer ke liye. Going to us plan ke liye jo pehle se s
 
 Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
 
-Now: Ab decide kiya. Will: Will send. Beech mein to nahi. Later: After lunch woh baad ka time hai. If: If ke andar will nahi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Now: Ab decide kiya. Will: Will send. Beech mein to nahi. Later: After lunch woh baad ka time hai. If: Future condition mein if wale hisse mein will nahi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 
 ## 2. Line kaise banti hai
 
@@ -37,7 +37,7 @@ Now: Ab decide kiya. Will: Will send. Beech mein to nahi. Later: After lunch woh
 
 Will plus base verb.
 
-I will send. She will send. Will to send mat bolo. Sawal: Will you send it? Negative: I will not send it today. After lunch, tomorrow, next week time words hain. If ke andar will mat lagao: If I finish, I will send it. If I will finish galat hai.
+I will send. She will send. Will to send mat bolo. Sawal: Will you send it? Negative: I will not send it today. After lunch, tomorrow, next week time words hain. Future condition mein if wale hisse mein will mat lagao: If I finish, I will send it. If I will finish yahan galat hai. If ke andar will sirf willingness pe chalta hai: If you will wait here, I will check.
 
 ### 2.2 Paanch roop
 
@@ -214,7 +214,7 @@ Line ke hisse kis order mein aate hain?
 ---
 Will plus base verb. I will send. She will send. Will to send mat bolo. Sawal: Will you send it? Negative: I will not send it today.
 
-After lunch, tomorrow, next week time words hain. If ke andar will mat lagao: If I finish, I will send it. If I will finish galat hai.
+After lunch, tomorrow, next week time words hain. Future condition mein if wale hisse mein will mat lagao: If I finish, I will send it. If I will finish yahan galat hai. If ke andar will sirf willingness pe chalta hai: If you will wait here, I will check.
 :::
 
 :::qa

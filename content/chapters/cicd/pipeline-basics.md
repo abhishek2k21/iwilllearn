@@ -32,7 +32,7 @@ Build bytes banata hai, test unhi bytes ko padhta hai, aur package unhi bytes ko
 
 ### Fail par line rukti hai
 
-Unit test fail ho to package step start nahi hota. Yeh rukna pipeline ka sabse useful hissa hai. Tooti hui jar artifact nahi banti, isliye baad wala deploy us file ko utha nahi sakta. Failed step ko skip karke aage badhoge to wahi galti customer tak pahunchti hai. Failure ka message padho, code theek karo, aur poori pipeline dubara chalao. Jab tak wahi step green na ho, agla step band rehta hai.
+Unit test fail ho to package step start nahi hota. Yeh rukna pipeline ka sabse useful hissa hai. Tooti hui jar artifact nahi banti, isliye baad wala deploy us file ko utha nahi sakta. Failed step ko skip karke aage badhoge to wahi galti customer tak pahunchti hai. Failure ka message padho, code theek karo, aur poori pipeline dubara chalao. Jab tak wahi step green na ho, agla step band rehta hai. Ek exception hai: cleanup ya report step jise aap hamesha chalane ko mark karo, jaise Jenkins `post always`; woh failure report karta hai, uske aage ship nahi karta.
 
 Log green package dekh kar maan lete hain ki tests pass ho gaye, jabki tests chale hi nahi the. Isliye skip kiye gaye check ko pass mat maano. Jab fail ke baad bhi agla step chalta rahe, to pipeline sirf scripts ki list ban jaati hai. Ek optional style check alag reh sakta hai, lekin test aur deploy ke checks optional nahi hote.
 
@@ -40,7 +40,7 @@ Log green package dekh kar maan lete hain ki tests pass ho gaye, jabki tests cha
 
 Continuous Integration, ya CI, ka matlab hai ki lambi private branch ko hafton tak mat chhupao. Chhota change merge karo aur pipeline ko use test karne do. Chhota diff padhna aasan hota hai, aur fail hua test seedha usi change ki taraf ishara karta hai. Agar paanch log ek hi din mein merge karen, to conflicts aur chhupe hue bugs ek saath aa jaate hain aur pata nahi chalta ki galti kis change mein thi. CI unhe roz thoda-thoda karke pakad leti hai.
 
-Shared command bhi isi idea ka hissa hai, taaki har pull request pe wahi test command chale. Laptop ki alag command CI nahi hai, kyunki path aur JDK har machine pe alag ho sakte hain. File wali command runner pe chalti hai. CI code deploy nahi karti; woh sirf yeh pakka karti hai ki change ne shared checks pass kar liye hain.
+Shared command bhi isi idea ka hissa hai, taaki har pull request pe wahi test command chale. Laptop ki alag command CI nahi hai, kyunki path aur JDK har machine pe alag ho sakte hain. File wali command runner pe chalti hai. CI khud code deploy nahi karti; woh yeh pakka karti hai ki change ne shared checks pass kar liye hain. Pipeline CI ke baad deploy stage jod sakti hai, aur woh hissa CD hai, CI nahi.
 
 ### Delivery aur deployment alag hain
 

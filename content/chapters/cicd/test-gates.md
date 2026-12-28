@@ -26,7 +26,7 @@ Chhote example mein echo `run unit tests` ek placeholder hai, aur path `build/te
 
 ### Exit code red gate hai
 
-Gradle ya Maven test command jab fail hoti hai to process non-zero exit karti hai. `sh` step us exit ko build failure maanta hai. Yeh red gate hai. Sirf XML bana kar command ko zero exit de doge to pipeline aage badh sakti hai, jo galat hai. Sample mein `echo 'run unit tests'` hai, asli Gradle nahi, kyunki yeh page tool start nahi karti. Shape yeh hai: pehle command, phir junit publish. Apni repo mein echo ki jagah wahi command likhna jo fail pe non-zero de.
+Gradle ya Maven test command jab fail hoti hai to process non-zero exit karti hai. `sh` step us exit ko build failure maanta hai. Yeh red gate hai. Sirf XML bana kar command ko zero exit de doge to pipeline aage badh sakti hai, jo galat hai. Sample mein `echo 'run unit tests'` hai, asli Gradle nahi, kyunki yeh page tool start nahi karti. Shape yeh hai: command `steps` mein, junit publish `post always` mein, taaki red command ko bhi uski report mile. Apni repo mein echo ki jagah wahi command likhna jo fail pe non-zero de.
 
 Laptop pe green hone se pipeline green nahi hoti. Agent pe wahi command chalti hai jo file mein likhi hai. Zero exit ka matlab step pass hua. Non-zero ka matlab build red. Echo hamesha zero deta hai, isliye yeh step gate nahi ban sakta. Use placeholder ki tarah padho. Jab command badlo, pehle ek jaana hua failing test se red dekh lo.
 
@@ -44,9 +44,9 @@ Agar filter itna sakht ho ki zero tests chalen, to green dekh kar khush mat hona
 
 ### Report command ke baad publish hoti hai
 
-Order yeh hai: tests chalao, XML banne do, phir `junit` se publish karo. Agar publish ko pehle rakhoge, to us waqt file bani hi nahi hogi. Sample mein echo pehle hai aur junit baad mein, taaki yeh order dikhe. Gradle surefire aksar `build/test-results` ke neeche XML likhta hai, lekin aapka layout alag ho sakta hai, isliye glob wahi honi chahiye jahan tool likhta hai. Galat glob missing file jaisa dikhta hai aur default pe build fail hoti hai, isliye pehle ek local run mein path dekh lo.
+Order yeh hai: tests chalao, XML banne do, phir `junit` se publish karo. Agar publish ko pehle rakhoge, to us waqt file bani hi nahi hogi. Sample mein echo `steps` mein hai aur junit `post always` mein, taaki publish failing command ke baad bhi bache. Gradle JUnit XML `build/test-results/test` ke neeche likhta hai, jabki Maven ka Surefire plugin `target/surefire-reports` ke neeche likhta hai; Surefire Maven ka naam hai, Gradle ka nahi. Aapka layout alag ho sakta hai, isliye glob wahi honi chahiye jahan tool likhta hai. Galat glob missing file jaisa dikhta hai aur default pe build fail hoti hai, isliye pehle ek local run mein path dekh lo.
 
-Glob mein non-report files mat daalna. Pattern sirf report files pe ho. Sample path `build/test-results/*.xml` ek common shape hai, kisi private folder ka naam nahi. Copy karte waqt apna folder lagana. Command fail ho kar stage red kar de, phir bhi report chahiye ho to `post` baad ka topic hai. Shuruat mein seedha order rakho. Pehle red gate, phir report.
+Glob mein non-report files mat daalna. Pattern sirf report files pe ho. Sample path `build/test-results/*.xml` ek common shape hai, kisi private folder ka naam nahi. Copy karte waqt apna folder lagana. Command fail ho kar stage red kar de, to `steps` mein uske baad baitha `junit` step chalega hi nahi, aur report sabse zyada tabhi chahiye hoti hai. Isliye sample mein `junit` `post { always { ... } }` mein hai, Jenkinsfile chapter wala block: report pass ya fail dono pe publish hoti hai, aur exit code red gate bana rehta hai.
 
 | | Test command ka exit | `junit` step |
 | --- | --- | --- |
@@ -60,13 +60,13 @@ Exit code ko red gate rakho aur junit ko detail rakho, kyunki yellow akela deplo
 
 ### Sample kya sach mein karta hai
 
-File mein `agent any`, ek Test stage, echo, aur junit glob hai. `allowEmptyResults` nahi hai, isliye fail-on-empty rehta hai. `skipMarkingBuildUnstable` bhi nahi hai, isliye failure report unstable mark karti hai. Yeh teen facts file se seedhe nikalte hain. Example output tab ka sample hai jab XML mil gayi ho; is page ne XML nahi banayi hai. Missing report aaye to path galat hai ya command ne file likhi hi nahi.
+File mein `agent any`, echo wali ek Test stage, aur `post always` ke andar junit glob hai. `allowEmptyResults` nahi hai, isliye fail-on-empty rehta hai. `skipMarkingBuildUnstable` bhi nahi hai, isliye failure report unstable mark karti hai. Yeh teen facts file se seedhe nikalte hain. Example output tab ka sample hai jab XML mil gayi ho; is page ne XML nahi banayi hai. Missing report aaye to path galat hai ya command ne file likhi hi nahi.
 
 Copy ke baad echo hata kar apni test command likho, aur glob ko us folder se match karo jahan XML banti hai. `allowEmptyResults true` tab tak mat likho jab tak aap jaan boojh kar optional report na bana rahe ho. Deploy ko us optional report par depend mat karo. Account id aur token is file mein nahi hain.
 
 ## Example
 
-Neeche ki Test stage pehle echo chalati hai, phir XML glob publish karti hai. Step reference [junit](https://www.jenkins.io/doc/pipeline/steps/junit/) hai. Deploy agle chapter ka topic hai. Yahan sirf gate hai.
+Neeche ki Test stage `steps` mein echo chalati hai, phir `post always` se XML glob publish karti hai, taaki asli command fail ho tab bhi report aaye. Step reference [junit](https://www.jenkins.io/doc/pipeline/steps/junit/) hai. Deploy agle chapter ka topic hai. Yahan sirf gate hai.
 
 ```groovy Jenkinsfile
 pipeline {
@@ -75,7 +75,11 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'run unit tests'
-                junit 'build/test-results/*.xml'
+            }
+            post {
+                always {
+                    junit 'build/test-results/*.xml'
+                }
             }
         }
     }
@@ -111,7 +115,7 @@ Missing ya empty report pe build fail hoti hai, isliye test command bhool jaane 
 - **Exit.** Test command fail pe non-zero deti hai. Wahi red gate hai.
 - **junit.** XML publish hoti hai. Failure report default pe build ko unstable karti hai.
 - **Empty.** Missing report fail hai, jab tak `allowEmptyResults` true na karo.
-- **Order.** Pehle command XML likhe, phir `junit` publish kare.
+- **Order.** Command `steps` mein XML likhe; `junit` use `post always` se publish kare, taaki failing command ko bhi report mile.
 - **Echo.** Sample ka echo suite nahi chalata. Asli command non-zero deni chahiye.
 
 Agle chapter Deployments mein aap main branch, input, aur credential id padhoge.
@@ -147,7 +151,7 @@ Default false hai, isliye missing ya empty report build ko fail karti hai. true 
 :::qa
 Report publish command se pehle kyun nahi hoti?
 ---
-junit us XML ko padhta hai jo test command likhti hai. Publish pehle ho to file abhi hai hi nahi, aur default missing report pe build fail hoti hai. Sample mein echo pehle hai aur junit baad mein, taaki order dikhe. Echo khud XML nahi banata. Apni repo mein echo ki jagah wahi command likho jo fail pe non-zero de, phir glob us folder pe ho jahan XML banti hai.
+junit us XML ko padhta hai jo test command likhti hai. Publish pehle ho to file abhi hai hi nahi, aur default missing report pe build fail hoti hai. Sample mein echo `steps` mein hai aur junit `post always` mein, taaki command fail ho tab bhi report publish ho. Echo khud XML nahi banata. Apni repo mein echo ki jagah wahi command likho jo fail pe non-zero de, phir glob us folder pe ho jahan XML banti hai.
 :::
 
 :::qa

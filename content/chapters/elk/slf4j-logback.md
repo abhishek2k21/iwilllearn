@@ -24,7 +24,7 @@ Aapka business logic SLF4J ke `LoggerFactory` se logger maangta hai, aur runtime
 
 ### 1.2 The pattern
 
-`%level cid=%X{cid} %msg` jaisa common Logback pattern `cid` ko MDC (Mapped Diagnostic Context) se nikalta hai, jo active request ka thread-local map hota hai. Kyunki MDC Logback library ka hissa hai, isliye hamara hand-rolled program seedha `cid` print karta hai. Pattern ko chhota rakho—`level`, `cid`, `service`, aur `msg` kaafi hain—aur stack traces sirf `ERROR` lines par rakho, har `INFO` par nahi.
+`%level cid=%X{cid} %msg` jaisa common Logback pattern `cid` ko MDC (Mapped Diagnostic Context) se nikalta hai, jo active request ka thread-local map hota hai. MDC khud SLF4J API ka hissa hai (`org.slf4j.MDC`); Logback use pattern ke liye sirf padhta hai. Hamare hand-rolled program ke paas SLF4J jar nahi hai, isliye woh seedha `cid` print karta hai. Asli code mein string jodne ke bajaye `log.info("order placed id={}", id)` placeholder ke saath likhte ho, aur request ki shuruat mein `MDC.put("cid", cid)` ke saath `finally` mein `MDC.clear()` karte ho, kyunki pooled thread purana cid rakhe to woh agle request mein leak ho jaata hai; async handoff mein context explicitly copy karna padta hai. Pattern ko chhota rakho—`level`, `cid`, `service`, aur `msg` kaafi hain—aur stack traces sirf `ERROR` lines par rakho, har `INFO` par nahi.
 
 Yeh hand-rolled logger hai. Logback ka jar is site pe nahi hai, isliye program seedha ek line print karta hai.
 
@@ -289,7 +289,7 @@ Jab aap jar jodoge tab bhi line mein cid rehna chahiye. Library badalne se id ma
 :::qa
 MDC ko program mein kyun nahi chalaya?
 ---
-MDC Logback ki class hai aur jar yahan nahi hai. Idea yeh hai ki request thread pe ek map cid rakhe. Hand-rolled logger wahi cid seedha print karta hai.
+MDC SLF4J API ki class hai (`org.slf4j.MDC`) aur yahan koi jar nahi hai; Logback use `%X` se sirf render karta hai. Idea yeh hai ki request thread pe ek map cid rakhe. Hand-rolled logger wahi cid seedha print karta hai.
 
 Pattern %X{cid} us map ko padhta hai. Docs layouts page pe hain. Yahan woh class execute nahi hoti.
 :::

@@ -3,7 +3,7 @@ title: "Think in English"
 slug: think-in-english
 section: english
 code: none
-description: "The word I want is the paper that proves I paid If the word does not come, describe it. If receipt is gone, say the paper that proves I paid. This is the emergency, not the ten-minute daily habit in the expert chapter. In the second you freeze, build a small English line. Do not translate a Hindi paragraph."
+description: "The word I want is the paper that proves I paid. If the word does not come, describe it. If receipt is gone, say the paper that proves I paid. This is the emergency, not the ten-minute daily habit in the expert chapter. In the second you freeze, build a small English line. Do not translate a Hindi paragraph."
 tags: [fluency, career, english]
 interview:
   prompt: "Mid-answer, the word receipt escapes you. Do not freeze or switch languages; describe the thing in simple English and keep the answer moving."
@@ -130,7 +130,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I am looking at the ticket. The ask is a refund. If an ending drops, say the line twice.
@@ -143,17 +143,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: The word I want is the paper that proves I paid. A head shake is not a sentence.
+**Answer:** Model: The word I want is the paper that proves I paid. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: The word I want is the paper that proves I paid
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

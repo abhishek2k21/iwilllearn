@@ -3,7 +3,7 @@ title: "Sounds for Indian Speakers"
 slug: sounds-for-indian-speakers
 section: english
 code: none
-description: "Could you spell that? V as in Victor On a call, ask for the spelling, then give a letter with a clear word. Several sounds that are separate in English sit close together in many Indian languages, especially v and w, and th and t. On a call, a name, a ticket id, or a time gets typed wrong for that reason. The aim is a clear sound. The aim is not to erase your accent."
+description: "Could you spell that? V as in Victor. On a call, ask for the spelling, then give a letter with a clear word. Several sounds that are separate in English sit close together in many Indian languages, especially v and w, and th and t. On a call, a name, a ticket id, or a time gets typed wrong for that reason. The aim is a clear sound. The aim is not to erase your accent."
 tags: [pronunciation, career, english]
 interview:
   prompt: "On a call, the interviewer mishears your name and ticket number. Spell the name letter by letter with a clear word for each tricky letter, calmly."
@@ -39,15 +39,15 @@ Hear: Hear the word before you copy your old sound. Teeth: For v, teeth touch th
 
 For v, the upper teeth touch the lower lip, with voice, as in very, review, and have.
 
-For w, both lips are round and the teeth stay off, as in we, west, and wish. If very sounds like wary, put the teeth on the lip and say it again. In think, three, and month, the tongue touches the edge of the teeth and air passes, with no voice. In this, that, and then, the same place is used with voice. A hard t or d becomes a different word for many listeners. Unstressed syllables use a short relaxed uh, as in the first part of support, and in about and problem. Teachers call that short sound a schwa. Do not give every vowel a full strong sound. Say support as suh-PORT. Silent letters: the l in walk, the k in know, the b in debt, the h in honest, the p in receipt. Say Wednesday as WENZ-day. Keep the last consonant in sent, hold, and test. If you drop it, the word collapses.
+For w, both lips are round and the teeth stay off, as in we, west, and wish. If very sounds like wary, put the teeth on the lip and say it again. In think, three, and month, the tongue touches the edge of the teeth and air passes, with no voice. In this, that, and then, the same place is used with voice. A hard t or d becomes a different word for many listeners. Unstressed syllables use a short relaxed uh, as in the first part of support and about, and the second part of problem. Teachers call that short sound a schwa. Do not give every vowel a full strong sound. Say support as suh-PORT. Silent letters: the l in walk, the k in know, the b in debt, the h in honest, the p in receipt. Say Wednesday as WENZ-day. Keep the last consonant in sent, hold, and test. If you drop it, the word collapses.
 
-The name of a letter and the sound inside a word are different. The name of A is ay. The sound in app, and, and badge is short. When you spell, say the name: A as in August, B as in Builder, K as in Kilo. Then pause.
+The name of a letter and the sound inside a word are different. The name of A is ay. The sound in app and badge is short. And often shrinks to a weak uh in fast speech. When you spell, say the name: A as in April, B as in Builder, K as in Kilo. Then pause.
 
 ### 2.2 The second piece
 
-Unstressed syllables use a short relaxed uh, as in the first part of support, and in about and problem.
+Unstressed syllables use a short relaxed uh, as in the first part of support and about, and the second part of problem.
 
-Unstressed syllables use a short relaxed uh, as in the first part of support, and in about and problem. Teachers call that short sound a schwa. Do not give every vowel a full strong sound. Say support as suh-PORT. Silent letters: the l in walk, the k in know, the b in debt, the h in honest, the p in receipt. Say Wednesday as WENZ-day. Keep the last consonant in sent, hold, and test. If you drop it, the word collapses. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Could you spell that? V as in Victor".
+Unstressed syllables use a short relaxed uh, as in the first part of support and about, and the second part of problem. Teachers call that short sound a schwa. Do not give every vowel a full strong sound. Say support as suh-PORT. Silent letters: the l in walk, the k in know, the b in debt, the h in honest, the p in receipt. Say Wednesday as WENZ-day. Keep the last consonant in sent, hold, and test. If you drop it, the word collapses. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Could you spell that? V as in Victor".
 
 ## 3. Three situations, one fact
 
@@ -141,7 +141,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The review is at three. I sent the notes. If an ending drops, say the line twice.
@@ -154,17 +154,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: I sent the build at three on Wednesday. A head shake is not a sentence.
+**Answer:** Model: I sent the build at three on Wednesday. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I sent the build at three on Wednesday
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -225,7 +225,7 @@ In what order do the pieces of the line come?
 ---
 For v, the upper teeth touch the lower lip, with voice, as in very, review, and have. For w, both lips are round and the teeth stay off, as in we, west, and wish. If very sounds like wary, put the teeth on the lip and say it again. In think, three, and month, the tongue touches the edge of the teeth and air passes, with no voice. In this, that, and then, the same place is used with voice. A hard t or d becomes a different word for many listeners.
 
-Unstressed syllables use a short relaxed uh, as in the first part of support, and in about and problem. Teachers call that short sound a schwa. Do not give every vowel a full strong sound. Say support as suh-PORT. Silent letters: the l in walk, the k in know, the b in debt, the h in honest, the p in receipt. Say Wednesday as WENZ-day. Keep the last consonant in sent, hold, and test. If you drop it, the word collapses.
+Unstressed syllables use a short relaxed uh, as in the first part of support and about, and the second part of problem. Teachers call that short sound a schwa. Do not give every vowel a full strong sound. Say support as suh-PORT. Silent letters: the l in walk, the k in know, the b in debt, the h in honest, the p in receipt. Say Wednesday as WENZ-day. Keep the last consonant in sent, hold, and test. If you drop it, the word collapses.
 :::
 
 :::qa

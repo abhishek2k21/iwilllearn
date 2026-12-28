@@ -21,7 +21,7 @@ Retire this slip before it becomes a habit. A huge stylesheet and a blocking scr
 
 ### 1.1 The gate
 
-The gate is the idea to name first. Paint needs a DOM and CSS. Missing CSS is blocked. Missing DOM is rejected because there is nothing to show. Amazon prints paint, blocked, and rejected. The browser waits on CSS so it does not paint a broken page and then jump. Critical CSS is the part of that wait you can shrink. When you speak, keep blocked separate from paint.
+The gate is the idea to name first. First paint needs enough DOM and the CSS that applies to it; a stylesheet in the head blocks rendering of what follows it, but browsers can paint progressively before the whole document arrives. Missing that CSS is blocked. Missing DOM is rejected because there is nothing to show. Amazon prints paint, blocked, and rejected. The browser waits on CSS so it does not paint a broken page and then jump. Critical CSS is the part of that wait you can shrink. When you speak, keep blocked separate from paint.
 
 Retire this slip before it becomes a habit. The page paints with no CSS, then the real rules arrive and every box jumps. The gate was skipped. Keep CSS render-blocking for the first screen, and keep that file small. An Amazon title should not flash unstyled and then jump. I wait for CSS, and I keep that CSS small.
 
@@ -95,7 +95,7 @@ In review, hunt for this pattern first. The buy button slides down the page when
 
 ### 3.1 Two phases
 
-Layout and paint is the idea to name first. Layout computes boxes. Paint fills them. Changing width runs layout. Changing colour often does not. Amazon can recolour a badge without moving the product title. Reading layout in a loop, such as offsetWidth during scroll, forces extra layout. Prefer transform for motion so the boxes stay put. When you speak, keep layout separate from paint.
+Layout and paint is the idea to name first. Layout computes boxes. Paint fills them. Changing width runs layout. Changing colour often does not. Amazon can recolour a badge without moving the product title. Reading layout in a loop, such as offsetWidth during scroll, forces extra layout. Prefer transform/opacity for motion; they often skip layout and can be composited, though they can still trigger paint. When you speak, keep layout separate from paint.
 
 Retire this slip before it becomes a habit. A scroll handler reads the box size and writes it back, so the page stutters. Layout was forced on every scroll. Read once, or animate with transform. An Amazon gallery scroll should not measure every card on each tick. I avoid layout on scroll. Colour can repaint. Size should not change every frame.
 
@@ -137,9 +137,9 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. Up to paint.** The gate is the idea to name first. Paint needs a DOM and CSS. Missing CSS is blocked. Missing DOM is rejected because there is nothing to show. Amazon prints paint, blocked, and rejected. The browser waits on CSS so it does not paint a broken page and then jump. Critical CSS is the part of that wait you can shrink. When you speak, keep blocked separate from paint.
+- **1. Up to paint.** The gate is the idea to name first. First paint needs enough DOM and the CSS that applies to it; a stylesheet in the head blocks rendering of what follows it, but browsers can paint progressively before the whole document arrives. Missing that CSS is blocked. Missing DOM is rejected because there is nothing to show. Amazon prints paint, blocked, and rejected. The browser waits on CSS so it does not paint a broken page and then jump. Critical CSS is the part of that wait you can shrink. When you speak, keep blocked separate from paint.
 - **2. The render tree.** One case you can retell is enough to show that you understand The render tree. The render tree keeps nodes that can be shown. display-none is removed. An empty visible list is empty. Amazon prints html>body>h1, empty, and html>body>img. visibility hidden is still in the tree and still takes space. display none does not. The accessibility tree is a different tree. This one is about pixels. When you speak, keep the render tree separate from the DOM.
-- **3. Layout and paint.** Layout and paint is the idea to name first. Layout computes boxes. Paint fills them. Changing width runs layout. Changing colour often does not. Amazon can recolour a badge without moving the product title. Reading layout in a loop, such as offsetWidth during scroll, forces extra layout. Prefer transform for motion so the boxes stay put. When you speak, keep layout separate from paint.
+- **3. Layout and paint.** Layout and paint is the idea to name first. Layout computes boxes. Paint fills them. Changing width runs layout. Changing colour often does not. Amazon can recolour a badge without moving the product title. Reading layout in a loop, such as offsetWidth during scroll, forces extra layout. Prefer transform/opacity for motion; they often skip layout and can be composited, though they can still trigger paint. When you speak, keep layout separate from paint.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Say the gate, say what leaves the render tree, and say layout versus paint. Amazon's two files show the gate and the visible path. Mention a reserved image box if they ask about jump. Do not quote a millisecond. When you speak, keep the path separate from a number.
 - **5. Edge.** Extra CSS makes this path longer.
 

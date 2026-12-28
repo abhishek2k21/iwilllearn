@@ -18,9 +18,9 @@ Without roles, everyone talks and nobody decides the order. The team waits, beca
 
 ## Definition
 
-Scrum keeps three jobs apart. The product owner orders the work. The team builds the slice. The scrum master clears blockers and protects the way of working. The English names are product owner, team, and scrum master. The scrum master does not hand out tasks and does not rank the backlog. That person is not the boss.
+Scrum defines three accountabilities, not three people: the Developers are usually several people. The product owner orders the work. The team builds the slice. The scrum master clears blockers and protects the way of working. The English names are product owner, team, and scrum master. The scrum master does not hand out tasks and does not rank the backlog. That person is not the boss.
 
-Tiny example: refund status sits at the top of the list. The team says the receipt will not fit this week. The scrum master removes the block on the test account. Three lines, three people, three different decisions.
+Tiny example: refund status sits at the top of the list. The team says the receipt will not fit this week. The scrum master removes the block on the test account. Three lines, three accountabilities, three different decisions.
 
 ## How it works
 

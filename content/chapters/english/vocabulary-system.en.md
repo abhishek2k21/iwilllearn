@@ -3,7 +3,7 @@ title: "A Vocabulary System"
 slug: vocabulary-system
 section: english
 code: none
-description: "I will keep ten lines, not fifty loose words Keep ten lines. Loose words do not stay. The line is what you can say. When a new word appears, write three things: the word, one line where it does work, and who will hear it. Say that line tomorrow. Do not reread a list."
+description: "I will keep ten lines, not fifty loose words. Keep ten lines. Loose words do not stay. The line is what you can say. When a new word appears, write three things: the word, one line where it does work, and who will hear it. Say that line tomorrow. Do not reread a list."
 tags: [advanced, career, english]
 interview:
   prompt: "HR asks how you learn new English words for work. Explain your system of keeping ten usable lines instead of memorising fifty single words."
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I raised a bug and I will follow up tomorrow. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: I will say ten lines this week, one each day where I can. A head shake is not a sentence.
+**Answer:** Model: I will say ten lines this week, one each day where I can. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I will say ten lines this week, one each day where I can
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

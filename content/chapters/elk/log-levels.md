@@ -37,7 +37,7 @@ Zyada log lines ka matlab zyada storage hota hai, halanki yahan koi gigabyte num
 
 `logging.properties` mein `.level=INFO` root logger ka level set karta hai aur `ConsoleHandler.level=INFO` console handler ka level. Dono `INFO` hone par `DEBUG` console tak nahi aata; agar aap sirf ek ko `FINE` kar dein aur doosre ko `INFO` chhod dein, to line phir bhi ruk sakti hai.
 
-Dhyaan rakho ki `java.util.logging` mein debug-level ko `FINE` kehte hain, jabki SLF4J ise `DEBUG` kehta hai. Interview mein yeh naming difference batane se confusion nahi hota.
+Dhyaan rakho ki `java.util.logging` ki apni seedhi hai, `SEVERE`, `WARNING`, `INFO`, `CONFIG`, `FINE`, `FINER`, `FINEST`, aur `FINE` SLF4J ke `DEBUG` ke lagbhag barabar hai, exact judwa nahi. Log4j `ERROR` ke upar `FATAL` aur `OFF`/`ALL` switches jodta hai; SLF4J mein FATAL hai hi nahi. Interview mein yeh naming differences batane se confusion nahi hota.
 
 ### 2.2 Do not run it here
 
@@ -115,7 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 - **1. Five names.** ERROR tab likho jab request fail ho aur kisi ko dekhna chahiye. WARN tab jab kaam ho gaya lekin ajeeb tha, jaise retry. INFO tab jab order placed jaisa normal event ho. DEBUG local detail hai. TRACE aur bhi zyada detail hai, shuruat mein use mat karo. Query ko filter ki tarah padho, result count ki tarah nahi.
 - **2. The properties file.** .level=INFO root logger ka level hai. ConsoleHandler.level=INFO us handler ka level hai. Dono INFO hain to DEBUG console tak nahi pahunchta. Agar ek ko FINE kar do aur doosra INFO rahe to line phir bhi ruk sakti hai. Dono ko saath dekho. Jab aap bina file dekhe level ka order bata sako, tab aage badho.
-- **3. Choosing a level.** Order place hua: INFO. Payment retry hua lekin pass ho gaya: WARN. Payment fail ho gaya: ERROR. User ne button dabaya: INFO, DEBUG nahi, warna har click production mein aa jayega. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.
+- **3. Choosing a level.** Order place hua: INFO. Payment retry hua lekin pass ho gaya: WARN. Payment fail ho gaya: ERROR. User ne button dabaya: zyada se zyada DEBUG, har click par INFO kabhi nahi, warna log store bhar jayega. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.
 - **4. Read the file.** Char lines hain: handlers, root level, handler level, formatter. Koi password nahi. Koi file path nahi jo aapka home directory ho. Example output sirf INFO word dikhata hai.
 - **5. Edge.** File yahan JVM se attach nahi hoti.
 
@@ -166,7 +166,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Phir INFO pe wapas.
 3. Gigabyte number yahan nahi.
 
-**Edges:** Har click DEBUG nahi hona chahiye.
+**Edges:** Har click INFO nahi hona chahiye; zyada se zyada DEBUG, ya log hi mat karo.
 :::
 
 5. SimpleFormatter output yahan poora kyun nahi?
@@ -228,7 +228,7 @@ Production DEBUG kyun band?
 ---
 Har detail line storage aur noise badhati hai. DEBUG short time ke liye on karo, phir INFO. Koi gigabyte figure yahan measured nahi hai.
 
-Button click ko DEBUG mat banao. Normal event INFO hai.
+Har button click ko INFO mat banao. Order jaisa business event INFO hai; click zyada se zyada DEBUG hai.
 :::
 
 :::qa

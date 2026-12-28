@@ -134,9 +134,9 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. Say one real future conditional about a deadline.
 
 :::answer
-**Answer:** Model answer: If I finish the tests by four, I will raise the pull request. Will stays out of the if-clause.
+**Answer:** Model answer: If I finish the tests by four, I will raise the pull request. For a plain future condition, will stays out of the if-clause.
 
-1. Will stays out of the if-clause.
+1. For a plain future condition, will stays out of the if-clause.
 2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
 3. Then compare with the model: If I finish the tests by four, I will raise the pull request.
 4. Mark one missing fact and say the full line again.

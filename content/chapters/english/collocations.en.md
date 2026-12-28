@@ -65,7 +65,7 @@ Office: "We might miss the deadline if the tests stay red." Street: "I missed th
 
 Do not keep "I did a mistake". Keep "I made a mistake".
 
-Mistake pairs with make. Do has other pairs: do the work, do a favour. Do not say "We did a decision". Say "We made a decision". Decision pairs with make. Do not say "I will take a meeting at four". Say "I will have a meeting at four". In this course, have a meeting. Do not say "Please give attention to the logs". Say "Please pay attention to the logs". Attention pairs with pay. The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Mistake pairs with make. Do has other pairs: do the work, do a favour. Do not say "We did a decision". Say "We made a decision". Decision pairs with make. Take a meeting is also correct, common in American business English. In this course, say "I will have a meeting at four". Give attention to is also correct. The most common pair is pay attention: "Please pay attention to the logs". The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -83,9 +83,9 @@ People say "I did a mistake". Say "I made a mistake" instead. Mistake pairs with
 
 People say "We did a decision". Say "We made a decision" instead. Decision pairs with make.
 
-People say "I will take a meeting at four". Say "I will have a meeting at four" instead. In this course, have a meeting.
+People say "I will take a meeting at four". That is correct too; in this course say "I will have a meeting at four". In this course, have a meeting.
 
-People say "Please give attention to the logs". Say "Please pay attention to the logs" instead. Attention pairs with pay.
+People say "Please give attention to the logs". That is correct too; pay attention is the most common pair. Attention pairs with pay.
 
 ### 5.2 Say the right line
 

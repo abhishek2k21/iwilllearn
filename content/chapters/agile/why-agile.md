@@ -18,7 +18,7 @@ Saal ke end wala ek bada release tax bug, galat words, aur missing button ko aak
 
 ## Definition
 
-Agile ek kaam karne ka tarika hai. Aap is hafte ek chhota slice ship karte ho, users se seekhte ho, aur agla slice us seekh ke hisaab se banate ho. English mein is tarike ko Agile kehte hain. Slice woh tukda hai jo koi user is hafte khud try kar sake. Poori shop ek slice nahi hai. Refund status ek slice hai, kyunki shopper page khol kar dekh leta hai ki paise aa rahe hain.
+Agile ek kaam karne ka tarika hai. Aap is hafte ek chhota usable slice banate ho, feedback se seekhte ho, aur agla slice us seekh ke hisaab se banate ho. Agile Scrum se bada hai: Kanban mein fixed sprint nahi hota, aur finished increment har hafte users ko release ho, yeh zaroori nahi. English mein is tarike ko Agile kehte hain. Slice woh tukda hai jo koi user is hafte khud try kar sake. Poori shop ek slice nahi hai. Refund status ek slice hai, kyunki shopper page khol kar dekh leta hai ki paise aa rahe hain.
 
 Agile ka matlab yeh nahi ki plan likha hi nahi jayega. Plan hota hai, par woh chhota hota hai aur agle hafte badal sakta hai. Saal bhar ki ek lambi list pehle se band nahi hoti. Chhota example: is hafte sirf status page. Agle hafte receipt. Dono hafte alag slices hain, aur dono ka plan likha hota hai.
 

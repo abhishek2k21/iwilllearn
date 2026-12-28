@@ -3,7 +3,7 @@ title: "Future Perfect Continuous"
 slug: tense-future-perfect-continuous
 section: english
 code: none
-description: "By June I will have been working on this service for a year By June the work will have lasted a year, and it will still be your work. Use it for how long an action will have been going on by a future point. By March I will have been investing through this account for a year. That is a person's line, not a private company fact."
+description: "By June I will have been working on this service for a year. By June the work will have lasted a year, and it will still be your work. Use it for how long an action will have been going on by a future point. By March I will have been investing through this account for a year. That is a person's line, not a private company fact."
 tags: [tense, career, english]
 interview:
   prompt: "By June, you will complete one year on this service. Tell HR how long you will have been working on it and what that year gave you."
@@ -37,7 +37,7 @@ Start: The work will have started before June. Duration: For a year. The length.
 
 Will have been plus verb-ing.
 
-I will have been working. Do not say I will have working. Been is required. By June is the point. For a year is the duration. You need both, or the line collapses into the future continuous.
+I will have been working. Do not say I will have working. Been is required. By June is the point. For a year is the duration. The by-point anchors it. The for-length says how long; without the length it still works, but says less.
 
 ### 2.2 Five shapes
 
@@ -57,7 +57,7 @@ Here is the turn: By June I will have been working on this service for a year. I
 
 The fact can stay, while the line changes with the listener.
 
-Office: "By December I will have been owning this on-call for six months." Street: "By the time we arrive, we will have been driving for four hours." Home: "By next month I will have been paying this rent for two years." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "By December I will have been handling this on-call for six months." Street: "By the time we arrive, we will have been driving for four hours." Home: "By next month I will have been paying this rent for two years." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
 
 ## 4. The mistake and the repair
 
@@ -97,7 +97,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 :::speak
 voice: en-US
 line: By June I will have been working on this service for a year. | By June the work will have lasted a year, and it will still be your work.
-line: By December I will have been owning this on-call for six months. | Use this with a teammate or a manager.
+line: By December I will have been handling this on-call for six months. | Use this with a teammate or a manager.
 line: By the time we arrive, we will have been driving for four hours. | Use this outside, with a driver, a shop, or a stranger.
 line: By next month I will have been paying this rent for two years. | Use this at home, with family or the people you live with.
 line: Let me think. | Use this when you need a second, then finish the main line.
@@ -214,7 +214,7 @@ In what order do the pieces of the line come?
 ---
 Will have been plus verb-ing. I will have been working. Do not say I will have working. Been is required.
 
-By June is the point. For a year is the duration. You need both, or the line collapses into the future continuous.
+By June is the point. For a year is the duration. The by-point anchors it. The for-length says how long; without the length it still works, but says less.
 :::
 
 :::qa
@@ -228,7 +228,7 @@ A listener can often guess the meaning. You still should not depend on that gues
 :::qa
 What is one version of this line at work?
 ---
-Use this with a teammate or a manager. The line is: "By December I will have been owning this on-call for six months".
+Use this with a teammate or a manager. The line is: "By December I will have been handling this on-call for six months".
 
 In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
 :::

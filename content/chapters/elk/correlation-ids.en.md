@@ -21,7 +21,7 @@ Never confuse a user ID with a correlation ID: one user makes many requests over
 
 ### 1.1 Edge then services
 
-Generate the correlation ID at the edge—such as an API gateway—and have internal services forward the incoming header rather than minting a new ID, which would break the chain. Create a new ID only when the incoming header is empty.
+Generate the correlation ID at the edge—such as an API gateway—and have internal services forward the incoming header rather than minting a new ID, which would break the chain. Create a new ID only when the incoming header is empty. Do not blindly trust a header arriving from the open internet: validate its length and character set, or replace it, because an attacker-controlled value can inject fake log lines or poison your searches. Also keep the terms apart: a correlation id joins logs for one request, while W3C `traceparent` carries distributed-tracing ids and sampling flags; they solve related but different problems.
 
 Whether you name the header `X-Request-Id` or `cid` matters less than ensuring every service reads and forwards the exact same header name. Our sample focuses on the resulting JSON log shape rather than header-parsing code.
 
@@ -55,7 +55,7 @@ Pass the same `cid` into any background jobs triggered by that request so asynch
 
 ### 3.2 Missing id
 
-If a service receives a request with an empty `cid`, do not silently drop or hide the log line—write `cid=missing` so you can immediately spot where edge propagation broke. Later, the Logstash sample applies this same rule in a filter.
+If a service receives a request with an empty `cid`, do not silently drop or hide the log line—write `cid=missing` so you can immediately spot where edge propagation broke. Know the trade-off: every such request shares one `missing` bucket, so you cannot separate them later; generating a fresh id and flagging it keeps requests apart while still showing the break. Later, the Logstash sample applies this same rule in a filter.
 
 Treat `cid=missing` as a propagation bug signal rather than normal traffic, even though no cluster ran here to count missing lines.
 

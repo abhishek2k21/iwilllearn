@@ -3,7 +3,7 @@ title: Prepositions
 slug: prepositions
 section: english
 code: none
-description: "I am in Pune. The standup is at 10 on Monday In for the city, at for the clock time, on for the day. Three prepositions, three jobs. In Pune, in July, in the morning. On Monday, on the table, on the team. At 10, at the gate, at night. If you keep these three, half the slips disappear."
+description: "I am in Pune. The standup is at 10 on Monday. In for the city, at for the clock time, on for the day. Three prepositions, three jobs. In Pune, in July, in the morning. On Monday, on the table, on the team. At 10, at the gate, at night. If you keep these three, half the slips disappear."
 tags: [grammar, career, english]
 interview:
   prompt: "HR asks where you are based and when you can join a call this week. Answer with your city, the day, and the exact time, without mixing up in, on, and at."
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The file is on the shared drive. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: The meeting is on Monday. A head shake is not a sentence.
+**Answer:** Model: The meeting is on Monday. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: The meeting is on Monday
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

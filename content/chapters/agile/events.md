@@ -20,7 +20,7 @@ Char meetings ek jaisi lagti hain jab har ek ka kaam likha na ho. Planning statu
 
 Scrum event ek chhoti meeting hai jiska ek kaam hota hai. Char events hain: sprint planning, daily standup, sprint review, aur sprint retrospective. English mein inhe planning, standup, review, aur retro kehte hain. Sprint woh time box hai jisme chuna hua slice ship hota hai, aksar ek ya do hafte. Event ka matlab yeh nahi ki lambi meeting hai. Matlab yeh hai ki sawal ek hai aur waqt band hai.
 
-Chhota example: planning kehti hai is sprint mein refund status. Standup kehti hai test account atka hai. Review shopper ko page dikhati hai. Retro kehti hai agle sprint mein standup das minute se aage nahi badhegi.
+Chhota example: planning kehti hai is sprint mein refund status. Standup kehti hai test account atka hai. Review shopper ko page dikhati hai. Retro kehti hai agle sprint mein standup pandrah minute se aage nahi badhegi.
 
 ## How it works
 
@@ -30,7 +30,7 @@ Planning sprint ke shuru mein hoti hai. Product owner ordered list lata hai. Tea
 
 ### Standup blocker hai, novel nahi
 
-Standup har kaam wale din hoti hai, chhoti. Har person blocker batata hai. Kal ki ghanton ki kahani nahi. Agar blocker nahi hai, meeting chhoti rehti hai. Wajah yeh hai ki team ko aaj unblocked insaan chahiye, boss ke liye report nahi. Status novel isliye nuksan karti hai kyunki atka hua account das minute ki kahani mein chhup jata hai. Scrum master us blocker ko likhta hai aur hatata hai. Standup mein task assign nahi hote. Woh roles wale chapter ka faisla hai, aur yahan wahi rule dikhta hai. Do logon ka lamba technical jhagra standup ke baad hota hai, taaki baaki team ki das minute barbaad na hon.
+Standup har kaam wale din hoti hai, chhoti. Team Sprint Goal ki taraf progress dekhti hai aur din ka plan badalti hai; blocker uska ek hissa hai, poori meeting nahi. Kal ki ghanton ki kahani nahi. Agar blocker nahi hai, meeting chhoti rehti hai. Wajah yeh hai ki team ko aaj unblocked insaan chahiye, boss ke liye report nahi. Status novel isliye nuksan karti hai kyunki atka hua account pandrah minute ki kahani mein chhup jata hai. Scrum master us blocker ko likhta hai aur hatata hai. Standup mein task assign nahi hote. Woh roles wale chapter ka faisla hai, aur yahan wahi rule dikhta hai. Do logon ka lamba technical jhagra standup ke baad hota hai, taaki baaki team ki pandrah minute barbaad na hon.
 
 ### Review slice dikhati hai
 
@@ -38,7 +38,7 @@ Review sprint ke end pe hoti hai. Team chalti hui page dikhati hai, un logon ko 
 
 ### Retro ek habit badalta hai
 
-Retro review ke baad hota hai, team ke saath. Sawal yeh hai ki agle sprint mein ek kaam ka tarika kya badlega. Ek habit, kyunki paanch changes ka matlab aksar yeh hota hai ki koi nahi tikta. Bees shikayatein likhna diary hai. Ek change choose karna kaam hai. Misaal: standup das minute cross kare to baaki baat baad mein. Woh ek line agle planning mein yaad rehti hai. Retro logon ki rating nahi hai. Retro process ka ek sudhaar hai. Agli planning us ek habit ko use karti hai, warna retro likh kar khatam ho jata hai.
+Retro review ke baad hota hai, team ke saath. Sawal yeh hai ki agle sprint mein ek kaam ka tarika kya badlega. Ek habit, kyunki paanch changes ka matlab aksar yeh hota hai ki koi nahi tikta. Bees shikayatein likhna diary hai. Ek change choose karna kaam hai. Misaal: standup pandrah minute cross kare to baaki baat baad mein. Woh ek line agle planning mein yaad rehti hai. Retro logon ki rating nahi hai. Retro process ka ek sudhaar hai. Agli planning us ek habit ko use karti hai, warna retro likh kar khatam ho jata hai.
 
 | | Planning | Standup | Review | Retro |
 | --- | --- | --- | --- | --- |
@@ -58,14 +58,14 @@ Char lines neeche hain. Output se pehle guess karo: kaun si line standup hai.
 Goal: shopper can see refund status
 Test account is stuck
 Shopper opens the page
-Next sprint: standup stays under ten minutes
+Next sprint: standup stays under fifteen minutes
 ```
 
 ```output
 planning: goal
 standup: test account
 review: shopper opens the page
-retro: ten minutes
+retro: fifteen minutes
 ```
 
 Pehli line planning ka goal hai. Doosri standup ka blocker hai. Teesri review hai, kyunki shopper page khol raha hai. Chauthi retro ka ek habit hai. Charon ko ek hi meeting mein ghusa doge to blocker, slice, aur habit teeno chhup jaate hain. Alag event isliye hai taaki har sawal ka apna waqt ho.
@@ -105,7 +105,7 @@ Standup ka sawal blocker hai, kal ki ghante nahi. Atka hua kaam us novel mein ch
 2. Retro bees points likhti hai. Agle sprint ke liye kaun sa point kaafi hai?
 
 :::answer
-Ek habit kaafi hai, jaise standup das minute se aage na badhe. Baaki points list mein reh sakte hain, par agle sprint ka wada ek hota hai. Paanch wade ek saath tikte nahi. Planning us ek line ko yaad rakhti hai.
+Ek habit kaafi hai, jaise standup pandrah minute se aage na badhe. Baaki points list mein reh sakte hain, par agle sprint ka wada ek hota hai. Paanch wade ek saath tikte nahi. Planning us ek line ko yaad rakhti hai.
 :::
 
 ## Interview Q&A

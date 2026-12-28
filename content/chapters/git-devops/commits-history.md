@@ -9,7 +9,7 @@ template: concept
 interview:
   prompt: "You must find when a bug entered and recover a commit someone reset away. In 90 seconds: how do you read the graph, use two-dot versus three-dot diffs, and use the reflog?"
   junior: "We can see git log graph to understand history. Two dots diff compares two branches, three dots compares from common base. Reflog shows old positions, so lost commit we can recover from there."
-  senior: "I read git log --graph to see branch topology, use two-dot diff for direct endpoint comparison and three-dot for what a branch changed since the merge base, which is what a PR shows. The reflog records local HEAD movements for about 90 days, so a reset-away commit is recoverable locally, but it never syncs to the remote."
+  senior: "I read git log --graph to see branch topology, use two-dot diff for direct endpoint comparison and three-dot for what a branch changed since the merge base, which is what a PR shows. The reflog records local HEAD movements, by default keeping reachable entries about 90 days and unreachable ones only about 30 days, so a reset-away commit is recoverable locally, but it never syncs to the remote."
 ---
 
 ## Why it matters
@@ -34,7 +34,7 @@ Aksar author aur committer ek hi insaan hote hain, par jab koi commit ko replay 
 
 ### Log, show, aur blame
 
-`git log --oneline --graph --decorate -5` paanch commits ko chhote roop mein dikhata hai, jahan `--graph` parent relation ko ASCII mein draw karta hai aur `--decorate` `HEAD`, branch, aur tag labels chipkata hai. Full diff ke liye `git log -p`, kisi ek file ke liye `git log -- path`, aur renames ke paar purani history dekhne ke liye `--follow` lagayein.
+`git log --oneline --graph --decorate -5` paanch commits ko chhote roop mein dikhata hai, jahan `--graph` parent relation ko ASCII mein draw karta hai aur `--decorate` `HEAD`, branch, aur tag labels chipkata hai. Full diff ke liye `git log -p`, kisi ek file ke liye `git log -- path`, aur renames ke paar purani history dekhne ke liye `--follow` lagayein; `--follow` sirf ek path ke saath chalta hai, poori directory ke saath nahi.
 
 `git show HEAD` message aur diff dikhata hai, jabki `git show HEAD:path` working tree ko chhue bina us commit ki tree se file padhta hai. Review checklist ke liye `git show --stat --oneline -1` aur `--name-only` badhiya hain; merge commit par har parent ke against alag diff dekhne ke liye `git show -m` chalayein.
 
@@ -46,9 +46,9 @@ Aksar author aur committer ek hi insaan hote hain, par jab koi commit ko replay 
 
 `HEAD~1` aur `HEAD^1` dono pehle parent ko dikhate hain kyunki tilde first-parent chain par chalta hai, jabki `HEAD^2` doosre parent ko maangta hai aur normal commit par error deta hai. Isi tarah `git log --first-parent` side branch ke chhote commits chhupa kar sirf main release line dikhata hai, jabki `git log A..B` un commits ka set deta hai jo `B` se reachable hain par `A` se nahi.
 
-`git reflog` aapke `HEAD` ke har move (`commit`, `switch`, `reset`) ki local diary hai. Galat reset ke baad `git switch -c rescue HEAD@{1}` se aap wapas us point par branch bana sakte hain—bas yaad rakhein ki reflog sirf usi machine par rehta hai (`git clone` ise copy nahi karta) aur purani entries kuch waqt baad expire ho kar `git gc` mein hat sakti hain.
+`git reflog` aapke `HEAD` ke har move (`commit`, `switch`, `reset`) ki local diary hai. Galat reset ke baad pehle `git reflog` chala kar list padho, kyunki `HEAD@{1}` sirf aakhri HEAD move se pehle wali position hai; reset ke baad branch switch kiya ho to `HEAD@{1}` woh switch hai, khoya commit nahi. Phir sahi entry ke saath `git switch -c rescue HEAD@{n}` se wapas us point par branch bana sakte hain—bas yaad rakhein ki reflog sirf usi machine par rehta hai (`git clone` ise copy nahi karta) aur purani entries kuch waqt baad expire ho kar `git gc` mein hat sakti hain.
 
-`git reset --soft` sirf branch pointer hilata hai aur files staged rehti hain; default `--mixed` pointer aur index ko move kar ke working tree chhod deta hai; jabki `--hard` teeno ko reset kar deta hai aur uncommitted kaam ko overwrite kar sakta hai jise reflog bhi nahi bacha sakta. Sirf file undo karne ke liye `git restore -- path` chalayein.
+`git reset --soft` sirf branch pointer hilata hai aur files staged rehti hain; default `--mixed` pointer aur index ko move kar ke working tree chhod deta hai; jabki `--hard` teeno ko reset kar deta hai aur uncommitted kaam ko overwrite kar sakta hai jise reflog bhi nahi bacha sakta. Sirf file undo karne ke liye `git restore -- path` chalayein, par jaano woh padhta kahan se hai: default mein woh working tree ko index se restore karta hai, isliye staged change usse bach jaata hai. Staged aur unstaged dono ko last commit par le jaane ke liye `git restore --source=HEAD --staged --worktree -- path` use karo. Yeh bhi yaad rakho ki `--hard` untracked files ko kabhi nahi chhedta; woh wahin rehti hain.
 
 | | Do dots `A..B` | Teen dots `A...B` |
 | --- | --- | --- |

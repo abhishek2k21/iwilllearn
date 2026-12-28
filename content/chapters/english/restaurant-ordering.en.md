@@ -3,7 +3,7 @@ title: "Restaurant Ordering"
 slug: restaurant-ordering
 section: english
 code: none
-description: "I will have the veg thali, less spicy, please The veg thali, less spicy. Please at the end. A restaurant or a Zomato pickup counter. Order, one preference, the bill. Do not say I will take one water."
+description: "I will have the veg thali, less spicy, please. The veg thali, less spicy. Please at the end. A restaurant or a Zomato pickup counter. Order, one preference, the bill. Say a bottle of water, not one water."
 tags: [daily, career, english]
 interview:
   prompt: "You are at a restaurant counter with a client visiting from abroad. Order a veg thali, less spicy, ask for water, and ask for the bill politely."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end. A restaurant or a Zomato pickup counter. Order, one preference, the bill. Do not say I will take one water. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end. A restaurant or a Zomato pickup counter. Order, one preference, the bill. Say a bottle of water, not one water. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Give me bill" into "Could we get the bill, please?" Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end.
 
-A restaurant or a Zomato pickup counter. Order, one preference, the bill. Do not say I will take one water. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A restaurant or a Zomato pickup counter. Order, one preference, the bill. Say a bottle of water, not one water. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -65,7 +65,7 @@ Office: "I will have whatever is quick. I have a meeting at two." Street: "Parce
 
 Do not keep "Give me bill". Keep "Could we get the bill, please?"
 
-Give me is an order. Could we get is polite.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Give me without please can sound sharp. Could we get is polite.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -79,7 +79,7 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "I will take one coffee.". Say "I will have a coffee." instead. Have is the verb for an order.
+People say "I will take one coffee.". Say "I will have a coffee." instead. Have or get sounds most natural for an order here. I will take a coffee is also heard, especially in the US.
 
 People say "Give me bill.". Say "Could we get the bill, please?" instead. The polite form.
 
@@ -89,7 +89,7 @@ People say "I am having hunger.". Say "I am hungry." instead. Hungry, not having
 
 :::speak
 voice: en-US
-line: I will have a coffee. | Have is the verb for an order.
+line: I will have a coffee. | Have or get sounds most natural for an order here. I will take a coffee is also heard, especially in the US.
 line: Could we get the bill, please? | The polite form.
 line: I am hungry. | Hungry, not having hunger.
 :::
@@ -131,9 +131,9 @@ A trap is a line that is grammatical in your head because each English word repl
 
 ### 7.1 Do not say the left line
 
-Do not say "I will take one water.". Say "Water, please.". Take is the Hindi lungaa.
+Do not say "I will take one water.". Say "Water, please.", or "a bottle of water". One water is the problem, not take.
 
-Do not say "Give me the bill.". Say "Could we get the bill, please?". Give me is sharp.
+Do not say "Give me the bill.". Say "Could we get the bill, please?". Give me without please can sound sharp.
 
 Do not say "How much rate of thali?". Say "How much is the thali?". How much is the question.
 
@@ -144,7 +144,7 @@ Do not say "Do less spicy.". Say "Could you make it less spicy?". Make it less s
 :::speak
 voice: en-US
 line: Water, please. | Take is the Hindi lungaa.
-line: Could we get the bill, please? | Give me is sharp.
+line: Could we get the bill, please? | Give me without please can sound sharp.
 line: How much is the question.
 line: Could you make it less spicy? | Make it less spicy is the full line.
 :::
@@ -247,7 +247,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I will have whatever is quick. I have a meeting at two. If an ending drops, say the line twice.
@@ -260,17 +260,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Could we get the bill, please? A head shake is not a sentence.
+**Answer:** Model: Could we get the bill, please? Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Could we get the bill, please?
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -289,14 +289,14 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: Could we get the bill, please? Give me is an order. Could we get is polite.
+**Answer:** Model: Could we get the bill, please? Give me without please can sound sharp. Could we get is polite.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Could we get the bill, please?
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Give me is an order. Could we get is polite.
+**Edges:** Give me without please can sound sharp. Could we get is polite.
 :::
 
 6. Say two lines: the fact, then one detail.
@@ -321,7 +321,7 @@ Today, say "I will have the veg thali, less spicy, please" to a colleague in the
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end. A restaurant or a Zomato pickup counter. Order, one preference, the bill. Do not say I will take one water.
+Keep this line ready: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end. A restaurant or a Zomato pickup counter. Order, one preference, the bill. Say a bottle of water, not one water.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::
@@ -337,7 +337,7 @@ If the order is wrong, stay calm. This is not what I ordered. I asked for less s
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-Give me is an order. Could we get is polite. The line to keep is: "Could we get the bill, please?"
+Give me without please can sound sharp. Could we get is polite. The line to keep is: "Could we get the bill, please?"
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

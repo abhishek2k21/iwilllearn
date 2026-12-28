@@ -30,11 +30,11 @@ Non-preemptive scheduling mein jab ek thread ko CPU mil jaata hai, to woh tab ta
 
 Preemptive scheduling mein OS ek hardware timer interrupt (tick) lagata hai. Jab thread ka time slice (quantum) khatam hota hai ya koi higher-priority thread ready hota hai, to scheduler running thread ko rok kar wapas ready queue mein bhej deta hai aur agle thread ko dispatch karta hai. Round Robin (RR) aur Multi-Level Feedback Queue (MLFQ) preemptive hote hain, jisse interactive systems responsive rehte hain.
 
-### Classic algorithms aur Linux CFS
+### Classic algorithms aur Linux scheduling
 
-FCFS simple FIFO queue chalata hai: jo pehle aaya woh pehle chalega. Agar P1 ka burst 24 ms ho aur P2, P3 ka burst 3 ms ho, to P2 aur P3 ko 24 ms aur 27 ms wait karna padega. SJF sabse chhote burst wale job ko pehle chalata hai, jo average waiting time mathematically minimize karta hai, lekin real OS ko pehle se nahi pata hota ki thread aage kitni der CPU chalayega, aur lambe jobs starve ho sakte hain.
+FCFS simple FIFO queue chalata hai: jo pehle aaya woh pehle chalega. Agar P1 ka burst 24 ms ho aur P2, P3 ka burst 3 ms ho, to P2 aur P3 ko 24 ms aur 27 ms wait karna padega. SJF sabse chhote burst wale job ko pehle chalata hai, jo ek saath maujood jobs ke fixed set par average waiting time minimize karta hai (alag arrival par preemptive SRTF optimal hai), lekin real OS ko pehle se nahi pata hota ki thread aage kitni der CPU chalayega, aur lambe jobs starve ho sakte hain.
 
-Round Robin har thread ko ek fixed quantum `q` (jaise 10 ms) deta hai. Quantum khatam hone par thread queue ke peeche lag jaata hai. Agar `q` bahut bada ho to Round Robin FCFS jaisa behave karta hai; agar `q` bahut chhota ho (jaise 0.1 ms) to context switching CPU ka zyada waqt kha jaati hai. Real-world systems jaise Linux CFS (Completely Fair Scheduler) virtual runtime (`vruntime`) track karte hain taaki har runnable task ko fair CPU share mile, aur MLFQ I/O-bound interactive threads ko priority boost deta hai.
+Round Robin har thread ko ek fixed quantum `q` (jaise 10 ms) deta hai. Quantum khatam hone par thread queue ke peeche lag jaata hai. Agar `q` bahut bada ho to Round Robin FCFS jaisa behave karta hai; agar `q` bahut chhota ho (jaise 0.1 ms) to context switching CPU ka zyada waqt kha jaati hai. Linux mein kernel 6.6 tak CFS (Completely Fair Scheduler) `vruntime` track karta tha; 6.6 se EEVDF hai, jo fair share ke saath latency bhi dekhta hai, aur MLFQ I/O-bound interactive threads ko priority boost deta hai.
 
 :::diagram
 title: Preemptive Round Robin scheduler loop
@@ -51,10 +51,10 @@ link: io | rq | I/O complete
 
 | Algorithm | Preemptive? | Main strength | Main drawback | Best suited for |
 | --- | --- | --- | --- | --- |
-| FCFS | No | Zero starvation, simple FIFO queue | Convoy effect, high average wait | Batch jobs with similar runtimes |
+| FCFS | No | No starvation for a finite queue, simple FIFO queue | Convoy effect, high average wait | Batch jobs with similar runtimes |
 | SJF / SRTF | Optional | Minimum average waiting time | Starvation for long jobs; burst unknown | Known short tasks / theoretical baseline |
 | Round Robin | Yes | Fair CPU share, bounded response time | High context switches if quantum is tiny | Time-sharing, interactive APIs |
-| MLFQ / CFS | Yes | Balances interactive latency and fairness | Complex tuning across priority queues | General-purpose OS (Linux, macOS) |
+| MLFQ / EEVDF (ex-CFS) | Yes | Balances interactive latency and fairness | Complex tuning across priority queues | General-purpose OS (Linux; macOS uses its own scheduler) |
 
 ## Example
 

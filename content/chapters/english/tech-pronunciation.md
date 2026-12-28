@@ -39,7 +39,7 @@ Cache: Cash, paise wala shabd. Catch nahi. Queue: Letter Q. Kyoo. SQL: Ess cue e
 
 Cache: cash, paise wala shabd.
 
-Catch nahi, cash-ay nahi. Queue: kyoo, letter Q jaisa. Kubernetes: koo-ber-NET-eez, sabse zor NET pe. SQL: ess cue ell. Sequel bhi sunai deta hai. Is course mein ess cue ell practice karo, taaki spell bhi kar sako. GIF: give wala hard g, taaki if se pehle g lage. Gym wala j bhi sunai deta hai. Is course mein hard g rakho, taaki atko mat. Asynchronous: ay-SINK-ruh-nus, zor SINK pe. Teams aksar AY-sink kehte hain. Router: network device ko ROO-ter bolo, root plus er. RAU-ter bhi sunai dega, pehla hissa how se rhyme. Wahi device hai. Library: LYE-bruh-ree, pehle hisse pe zor.
+Catch nahi, cash-ay nahi. Queue: kyoo, letter Q jaisa. Schema: SKEE-muh, hard k ke saath, shema nahi. Schema: SKEE-muh, hard k ke saath, shema nahi. Kubernetes: koo-ber-NET-eez, sabse zor NET pe. SQL: ess cue ell. Sequel bhi sunai deta hai. Is course mein ess cue ell practice karo, taaki spell bhi kar sako. GIF: give wala hard g, taaki if se pehle g lage. Gym wala j bhi sunai deta hai. Is course mein hard g rakho, taaki atko mat. Asynchronous: ay-SINK-ruh-nus, zor SINK pe. Teams aksar AY-sink kehte hain. Router: network device ko ROO-ter bolo, root plus er. RAU-ter bhi sunai dega, pehla hissa how se rhyme. Wahi device hai. Library: LYE-bruh-ree, pehle hisse pe zor.
 
 Router pe ROO-ter practice karo, root plus er. Agar US teammate RAU-ter bole, pehla hissa how jaisa, wahi shabd hai. Ruko mat. Haan bolo aur aage badho.
 
@@ -135,7 +135,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: The asynchronous job is still in the queue. Agar ending gir jaye to line do baar bolo.
@@ -148,17 +148,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: Please clear the cache and the queue. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Please clear the cache and the queue. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Please clear the cache and the queue
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -217,7 +217,7 @@ Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi 
 :::qa
 Line ke hisse kis order mein aate hain?
 ---
-Cache: cash, paise wala shabd. Catch nahi, cash-ay nahi. Queue: kyoo, letter Q jaisa. Kubernetes: koo-ber-NET-eez, sabse zor NET pe. SQL: ess cue ell. Sequel bhi sunai deta hai. Is course mein ess cue ell practice karo, taaki spell bhi kar sako.
+Cache: cash, paise wala shabd. Catch nahi, cash-ay nahi. Queue: kyoo, letter Q jaisa. Schema: SKEE-muh, hard k ke saath, shema nahi. Schema: SKEE-muh, hard k ke saath, shema nahi. Kubernetes: koo-ber-NET-eez, sabse zor NET pe. SQL: ess cue ell. Sequel bhi sunai deta hai. Is course mein ess cue ell practice karo, taaki spell bhi kar sako.
 
 GIF: give wala hard g, taaki if se pehle g lage. Gym wala j bhi sunai deta hai. Is course mein hard g rakho, taaki atko mat. Asynchronous: ay-SINK-ruh-nus, zor SINK pe. Teams aksar AY-sink kehte hain. Router: network device ko ROO-ter bolo, root plus er. RAU-ter bhi sunai dega, pehla hissa how se rhyme. Wahi device hai. Library: LYE-bruh-ree, pehle hisse pe zor.
 :::

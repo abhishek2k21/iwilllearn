@@ -9,16 +9,16 @@ template: concept
 interview:
   prompt: "Production is running a jar nobody can reproduce because each environment rebuilds from source. In 90 seconds: how do build artifacts fix this, and what do you store with them?"
   junior: "We will save the jar file after build and use same jar for deploy. Then staging and production both get same file. We should keep old artifacts also for rollback if needed."
-  senior: "Build once, promote the same immutable bytes: the pipeline stores the jar with its commit SHA and checksum, and every environment deploys that exact artifact. Rebuilding per environment can pull a different dependency and silently change behaviour; retention of the last 10 artifacts makes rollback a redeploy, not a rebuild under pressure."
+  senior: "Build once, promote the same immutable bytes: the pipeline stores the jar with its commit SHA and checksum, and every environment deploys that exact artifact. Rebuilding per environment can pull a different dependency and silently change behaviour; retention of the last 10 artifacts, set explicitly with a build discarder because Jenkins keeps everything by default, makes rollback a redeploy, not a rebuild under pressure."
 ---
 
 ## Why it matters
 
-Without an archive, the next stage does not have the same bytes, and the deploy machine can compile again and build a different file. That separates the jar the tests verified from the jar you ship. Where you'll see this in a real job: the build happens once, and that same artifact moves forward. An interviewer often asks about the archive path, an empty match, and a fingerprint. This chapter teaches that saved file.
+Stages in one pipeline run share one workspace, so the next stage already sees the same bytes; the danger is later. Without an archive, the file dies with the workspace cleanup or the agent, and a deploy job then compiles again and can build a different file. That separates the jar the tests verified from the jar you ship. Where you'll see this in a real job: the build happens once, and that same artifact moves forward. An interviewer often asks about the archive path, an empty match, and a fingerprint. This chapter teaches that saved file.
 
 ## Definition
 
-An artifact is the file a pipeline creates and saves, so a later step or a person can download those same bytes. A jar, a zip, or a test report can all be artifacts. It is not the source code, which stays in git; an artifact is tied to a specific build number.
+An artifact is the file a pipeline creates and saves, so a later step or a person can download those same bytes. A jar, a zip, or a test report can all be artifacts. It is usually build output, not the source tree, which stays in git; an artifact is tied to a specific build number. A source tarball can be archived as an artifact too, but then it is a saved copy of one commit, not the living repo.
 
 A small example is `build/app.txt`, where `sh` creates the directory and writes `demo` into it. `archiveArtifacts` saves that path, and `fingerprint: true` records a checksum of the file. This text file is not a real jar; it just shows the pattern, and there is no customer data in it.
 
@@ -26,7 +26,7 @@ A small example is `build/app.txt`, where `sh` creates the directory and writes 
 
 ### You save bytes, not a story about a folder
 
-The log does not prove the work is done; the saved file does. If the pipeline ends with no archived jar, zip, or report, the next stage has nothing to keep. On a demo order service, `app.txt` is the receipt that moves forward. Do not call source code an artifact: source keeps changing, whereas an artifact is the output of a specific build. Two builds can produce two different files even with the same git sha if a tool version changed in between, so tie the file to the build.
+The log does not prove the work is done; the saved file does. If the pipeline ends with no archived jar, zip, or report, nothing survives the workspace: no download from the build page, no file for a later deploy job, nothing to roll back to. On a demo order service, `app.txt` is the receipt that moves forward. Do not confuse the living source tree with an artifact: source keeps changing, whereas an artifact is the saved output of a specific build. Two builds can produce two different files even with the same git sha if a tool version changed in between, so tie the file to the build.
 
 The right habit is this: build once, save the artifact, and let deploy use that same file. Do not compile again on the production machine, because a second compile can make the shipped file different from the tested file. You will think the tests verified these bytes, when they actually verified a different file. The rule is simple, and it stops a large class of release mistakes.
 
@@ -38,7 +38,7 @@ The right habit is this: build once, save the artifact, and let deploy use that 
 
 ### A fingerprint is a checksum
 
-`fingerprint: true` tells Jenkins to record a checksum of the file so later you can see which build produced these bytes. This is not a deploy; it is file identity. An archive can succeed without a fingerprint, but tracking becomes hard. A checksum is not a secret—it is a hash of the file contents, not a password. The sample file contains only the word `demo`, while the hash of a real jar can still appear in the build log, so a secret should not be in the file at all.
+`fingerprint: true` tells Jenkins to record a checksum of the file so later you can see which build produced these bytes. This is not a deploy; it is file identity. An archive can succeed without a fingerprint, but tracking becomes hard. A checksum is not a secret—it is a hash of the file contents, not a password. The sample file contains only the word `demo`, and a fingerprint only proves identity, it does not hide contents, so a secret should not be in the file at all.
 
 Do not put a password file, a private key, or a customer export into the artifact. The team can often download the archive. Whatever the pattern matches gets saved. Keeping a test report is useful, because detail disappears in a long log scroll. A report can still contain a sensitive line if a test printed it. Stop tests from printing secrets first, then archive the report.
 
@@ -89,20 +89,21 @@ The first line says the path was archived. The second line is the checksum. `Fin
 Try it yourself. Why does the deploy stage not build again with `sh`?
 
 :::answer
-A second build can produce different bytes. The tests saw the first file, and the ship would take the second file. A correct pipeline builds once, saves with `archiveArtifacts`, and the deploy downloads that same file. An empty path should fail the archive.
+A second build can produce different bytes. The tests saw the first file, and the ship would take the second file. A correct pipeline builds once, saves with `archiveArtifacts`, and the deploy uses that same file. Archiving alone does not hand the file to a later job: inside one pipeline the workspace already has it, across jobs you fetch it explicitly, for example with the Copy Artifact plugin, and `stash`/`unstash` is the lighter tool for passing files between stages or agents in the same run. An empty path should fail the archive.
 :::
 
 ## Common mistakes
 
 - Calling source code an artifact. Source stays in git. An artifact is the product of a build.
 - Compiling again on the deploy machine. The tested file and the shipped file become different.
+- Assuming the archive reaches the next job by itself. It does not; fetch it explicitly, or `stash`/`unstash` inside one run.
 - Making the path so wide that keys and logs are archived too.
 - Treating a match of no files as success. An empty pattern breaks the gate.
 - Treating a fingerprint as a password. It is a checksum, not a secret.
 
 ## Summary
 
-- **Artifact.** It is a saved file, not the source. It is tied to a build number.
+- **Artifact.** It is a saved file, usually build output rather than the living source tree. It is tied to a build number.
 - **Once.** The build happens once. Deploy takes those same bytes.
 - **Path.** `archiveArtifacts` saves a path relative to the workspace. An empty match should fail.
 - **Fingerprint.** A checksum is recorded, so you can see which build produced the file.
@@ -141,7 +142,7 @@ Compile once, save the file with archiveArtifacts, and let deploy download those
 :::qa
 What does fingerprint true record?
 ---
-It records a checksum of the file, so later you can see which build produced these bytes. This is not a deploy, and it is not a password. An archive can succeed without a fingerprint, but tracking becomes hard. The hash can appear in the build log, so a secret should not be in that file at all. The sample file contains only the word demo.
+It records a checksum of the file, so later you can see which build produced these bytes. This is not a deploy, and it is not a password. An archive can succeed without a fingerprint, but tracking becomes hard. A fingerprint proves identity, it does not hide contents, so a secret should not be in that file at all. The sample file contains only the word demo.
 :::
 
 :::qa

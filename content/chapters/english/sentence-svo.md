@@ -37,13 +37,13 @@ Subject: Kaun: I, Priya, the driver. Verb: Kya kiya: sent, reviewed, took. Objec
 
 Subject kaun hai.
 
-Verb kya hua. Object cheez hai. I sent the build. Agar object lamba ho, verb ko subject ke paas hi rakho: I sent the build that failed last night. Sawal mein helping verb aage aata hai: Did you send the build? Time word shuru mein aa sakta hai, order ke beech mein nahi ghusna chahiye. Yesterday I sent the build. I yesterday sent the build mat bolo.
+Verb kya hua. Object cheez hai. I sent the build. Agar object lamba ho, verb ko subject ke paas hi rakho: I sent the build that failed last night. Sawal mein helping verb aage aata hai: Did you send the build? Time word shuru mein aa sakta hai, aam taur pe shuru ya ant mein aata hai, beech mein nahi. Yesterday I sent the build. I yesterday sent the build mat bolo.
 
 ### 2.2 Doosra hissa
 
-Time word shuru mein aa sakta hai, order ke beech mein nahi ghusna chahiye.
+Time word shuru mein aa sakta hai, aam taur pe shuru ya ant mein aata hai, beech mein nahi.
 
-Time word shuru mein aa sakta hai, order ke beech mein nahi ghusna chahiye. Yesterday I sent the build. I yesterday sent the build mat bolo. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I sent the build" pe wapas aao.
+Time word shuru mein aa sakta hai, aam taur pe shuru ya ant mein aata hai, beech mein nahi. Yesterday I sent the build. I yesterday sent the build mat bolo. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I sent the build" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
@@ -65,13 +65,13 @@ Office: "I raised the bug in the tracker." — I, raised, the bug. Seedha order.
 
 "I the build sent yesterday" mat bolo. "I sent the build yesterday" bolo.
 
-Verb subject ke turant baad aana chahiye. Object beech mein ghus aaya to line Hindi order mein lagti hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Verb aam taur pe subject ke paas aata hai. Chhota adverb beech mein aa sakta hai: I usually send it. Object beech mein ghus aaya to line Hindi order mein lagti hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
 Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I sent the build" bolo. Lamba object ho to bhi verb ko subject se mat alag karo.
+Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I sent the build" bolo. Lamba object ho to bhi verb ko subject ke paas rakho.
 
 ## 5. Galtiyan jo chhodni hain
 
@@ -79,13 +79,13 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "I the build sent yesterday" bol dete hain. Aap "I sent the build yesterday" bolo. Verb subject ke turant baad aana chahiye. Object beech mein ghus aaya to line Hindi order mein lagti hai.
+Log "I the build sent yesterday" bol dete hain. Aap "I sent the build yesterday" bolo. Verb aam taur pe subject ke paas aata hai. Chhota adverb beech mein aa sakta hai: I usually send it. Object beech mein ghus aaya to line Hindi order mein lagti hai.
 
 ### 5.2 Sahi line bolo
 
 :::speak
 voice: en-US
-line: I sent the build yesterday | Verb subject ke turant baad aana chahiye. Object beech mein ghus aaya to line Hindi order mein lagti hai.
+line: I sent the build yesterday | Verb aam taur pe subject ke paas aata hai. Chhota adverb beech mein aa sakta hai: I usually send it. Object beech mein ghus aaya to line Hindi order mein lagti hai.
 :::
 
 Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
@@ -100,7 +100,7 @@ line: I sent the build. | Pehle kaun, phir kya kiya, phir kis cheez ko. English 
 line: I, raised, the bug. Seedha order.
 line: The driver took the left turn. | Driver ne left turn liya. The driver took, phir the turn.
 line: I locked the front door. | Maine darwaza lock kiya. I locked the door.
-line: I sent the build yesterday. | Verb subject ke turant baad aana chahiye. Object beech mein ghus aaya to line Hindi order mein lagti hai.
+line: I sent the build yesterday. | Verb aam taur pe subject ke paas aata hai. Chhota adverb beech mein aa sakta hai: I usually send it. Object beech mein ghus aaya to line Hindi order mein lagti hai.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 line: Did you send the build? | Sawal mein Did aage aata hai, phir subject.
 line: Priya reviewed it. | Turn ki doosri line, detail ke liye.
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: I raised the bug in the tracker. Agar ending gir jaye to line do baar bolo.
@@ -144,17 +144,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: I sent the build yesterday. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I sent the build yesterday. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I sent the build yesterday
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -173,32 +173,32 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: I sent the build yesterday. Verb subject ke turant baad aana chahiye. Object beech mein ghus aaya to line Hindi order mein lagti hai.
+**Jawab:** Model: I sent the build yesterday. Verb aam taur pe subject ke paas aata hai. Chhota adverb beech mein aa sakta hai: I usually send it. Object beech mein ghus aaya to line Hindi order mein lagti hai.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I sent the build yesterday
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Verb subject ke turant baad aana chahiye. Object beech mein ghus aaya to line Hindi order mein lagti hai.
+**Edges:** Verb aam taur pe subject ke paas aata hai. Chhota adverb beech mein aa sakta hai: I usually send it. Object beech mein ghus aaya to line Hindi order mein lagti hai.
 :::
 
 6. Do line bolo: fact, phir ek detail.
 
 :::answer
-**Jawab:** Model: I sent the build. Priya reviewed it. Lamba object ho to bhi verb ko subject se mat alag karo.
+**Jawab:** Model: I sent the build. Priya reviewed it. Lamba object ho to bhi verb ko subject ke paas rakho.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I sent the build. Priya reviewed it.
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Lamba object ho to bhi verb ko subject se mat alag karo.
+**Edges:** Lamba object ho to bhi verb ko subject ke paas rakho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I sent the build" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Lamba object ho to bhi verb ko subject se mat alag karo.
+Aaj office mein ek colleague ko "I sent the build" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Lamba object ho to bhi verb ko subject ke paas rakho.
 
 ## Q&A
 
@@ -215,13 +215,13 @@ Line ke hisse kis order mein aate hain?
 ---
 Subject kaun hai. Verb kya hua. Object cheez hai. I sent the build. Agar object lamba ho, verb ko subject ke paas hi rakho: I sent the build that failed last night. Sawal mein helping verb aage aata hai: Did you send the build?
 
-Time word shuru mein aa sakta hai, order ke beech mein nahi ghusna chahiye. Yesterday I sent the build. I yesterday sent the build mat bolo.
+Time word shuru mein aa sakta hai, aam taur pe shuru ya ant mein aata hai, beech mein nahi. Yesterday I sent the build. I yesterday sent the build mat bolo.
 :::
 
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-Verb subject ke turant baad aana chahiye. Object beech mein ghus aaya to line Hindi order mein lagti hai. Sahi line: "I sent the build yesterday".
+Verb aam taur pe subject ke paas aata hai. Chhota adverb beech mein aa sakta hai: I usually send it. Object beech mein ghus aaya to line Hindi order mein lagti hai. Sahi line: "I sent the build yesterday".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

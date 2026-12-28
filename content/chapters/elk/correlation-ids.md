@@ -21,7 +21,7 @@ User ID ko kabhi correlation ID mat samajhna: ek user din mein kai requests bhej
 
 ### 1.1 Edge then services
 
-Correlation ID hamesha edge par (jaise API gateway mein) create karo, aur andar ki services ko kaho ki woh naya ID banane ke bajaye aaye hue header ko hi aage pass karein, warna poori chain toot jayegi. Naya ID tabhi banao jab incoming header khali ho.
+Correlation ID hamesha edge par (jaise API gateway mein) create karo, aur andar ki services ko kaho ki woh naya ID banane ke bajaye aaye hue header ko hi aage pass karein, warna poori chain toot jayegi. Naya ID tabhi banao jab incoming header khali ho. Open internet se aaye header par aankh band karke bharosa mat karo: uski length aur character set validate karo, ya use badal do, kyunki attacker ke control wala value nakli log lines ghusa sakta hai ya searches kharab kar sakta hai. Shabdon ko bhi alag rakho: correlation id ek request ke logs jodta hai, jabki W3C `traceparent` distributed-tracing ids aur sampling flags le jaata hai; dono jude hue par alag problems hain.
 
 Header ka naam `X-Request-Id` ho ya `cid`, isse zyada zaroori yeh hai ki har service wahi same header padhe aur aage bheje. Hamare sample mein header-parsing code ke bajaye sirf JSON log ka structure dikhaya gaya hai.
 
@@ -55,7 +55,7 @@ Agar woh request koi background job trigger karti hai, to us job ko bhi wahi `ci
 
 ### 3.2 Missing id
 
-Agar kabhi `cid` khali aaye, to log line ko chhupao mat—`cid=missing` likho taaki turant pakad mein aaye ki edge par propagation kahan toota. Aage Logstash chapter mein yahi rule ek filter mein dikhaya gaya hai.
+Agar kabhi `cid` khali aaye, to log line ko chhupao mat—`cid=missing` likho taaki turant pakad mein aaye ki edge par propagation kahan toota. Trade-off jaano: aisi har request ek hi `missing` bucket share karti hai, isliye baad mein unhe alag nahi kar sakte; naya id bana kar use flag karna requests ko alag rakhta hai aur tootta hua propagation bhi dikhata hai. Aage Logstash chapter mein yahi rule ek filter mein dikhaya gaya hai.
 
 `cid=missing` ko normal traffic ke bajaye ek propagation bug ka signal samjho, halanki yahan koi cluster missing lines count karne ke liye nahi chal raha.
 

@@ -51,7 +51,7 @@ rejected
 
 ### 1.2 Headings
 
-Give the picture a name before you touch the tools. The name is An outline. Headings form an outline: one h1, then h2, then h3. Do not skip a level to get a font size. A Paytm page can use h1 for the title and h2 for Payment method. A bold div is not a heading, even if it looks large. Two h1 elements compete. Pick one. When you speak, keep a heading separate from a bold div.
+Give the picture a name before you touch the tools. The name is An outline. Headings form an outline: usually one h1, then h2, then h3 (multiple h1s are valid HTML, just often confusing). Do not skip a level to get a font size. A Paytm page can use h1 for the title and h2 for Payment method. A bold div is not a heading, even if it looks large. Two h1 elements compete. Pick one. When you speak, keep a heading separate from a bold div.
 
 Say the trap out loud so you can hear it. The amount is an h4 because the designer wanted it small, and there is no h2. The outline skipped levels. Use the next level and set the size in CSS. A Paytm section should not jump from h1 to h4. Headings follow levels. Size is CSS.
 
@@ -59,7 +59,7 @@ Say the trap out loud so you can hear it. The amount is an h4 because the design
 
 ### 2.1 Three modes
 
-One case you can retell is enough to show that you understand A live region. A live region announces a change. Assertive interrupts. Polite waits. Off means do not announce. Paytm prints assertive, polite, and off. A payment failure is assertive. A balance refresh is polite. A decorative icon is off. Do not put assertive on a region that updates on a timer. When you speak, keep assertive separate from polite.
+One case you can retell is enough to show that you understand A live region. A live region announces a change. Assertive interrupts. Polite waits. Off means do not announce. Paytm prints assertive, polite, and off. An urgent payment failure may be assertive (`role="alert"`); many form errors are better as focus plus `aria-describedby`, not an interruption. A balance refresh is polite. A decorative icon is `aria-hidden`, which is different from `aria-live="off"`. Do not put assertive on a region that updates on a timer. When you speak, keep assertive separate from polite.
 
 Write the wrong move down, then replace it. Every rupee change is assertive, so the page talks over itself the whole time. Ordinary balance updates used the interrupting mode instead of a quiet one. Reserve assertive for real errors. Use polite for an ordinary status. Paytm should not shout each balance tick at the person paying. Errors interrupt the user. Status waits its turn. Decoration stays silent.
 
@@ -97,7 +97,7 @@ In review, hunt for this pattern first. The only hint is the placeholder Amount,
 
 ### 3.1 Parts
 
-Landmarks is the idea to name first. Landmarks name the large parts of a page so a reader can jump. One main, a nav if there are links, and a form if there is a payment form. Paytm can mark the pay form as the main task and the footer links as nav. Do not wrap every card in a landmark. Too many jumps is noise. Name a nav if there are two, such as primary and footer. When you speak, keep main separate from every card.
+Landmarks is the idea to name first. Landmarks name the large parts of a page so a reader can jump. One main, a nav if there are links, and a form landmark only when the form has an accessible name. Paytm can mark the pay form as the main task and the footer links as nav. Do not wrap every card in a landmark. Too many jumps is noise. Name a nav if there are two, such as primary and footer. When you speak, keep main separate from every card.
 
 Retire this slip before it becomes a habit. The page has three main elements, one per card. The jump list no longer has one place for the task. Keep a single main around the payment. Paytm should have one main, not one per offer card. One main holds the task. I do not landmark every card.
 
@@ -140,8 +140,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. HTML first.** Native first is the idea to name first. Use the HTML element that already has the role and the keys. Add ARIA only when that element does not exist. Paytm prints native:button, aria:button, and rejected. aria:button still needs Enter, Space, and a visible focus ring written by you. A wrong role is worse than no role, because it lies to the tree. When you speak, keep a native button separate from a role on a div.
-- **2. Live regions.** One case you can retell is enough to show that you understand A live region. A live region announces a change. Assertive interrupts. Polite waits. Off means do not announce. Paytm prints assertive, polite, and off. A payment failure is assertive. A balance refresh is polite. A decorative icon is off. Do not put assertive on a region that updates on a timer. When you speak, keep assertive separate from polite.
-- **3. Landmarks.** Landmarks is the idea to name first. Landmarks name the large parts of a page so a reader can jump. One main, a nav if there are links, and a form if there is a payment form. Paytm can mark the pay form as the main task and the footer links as nav. Do not wrap every card in a landmark. Too many jumps is noise. Name a nav if there are two, such as primary and footer. When you speak, keep main separate from every card.
+- **2. Live regions.** One case you can retell is enough to show that you understand A live region. A live region announces a change. Assertive interrupts. Polite waits. Off means do not announce. Paytm prints assertive, polite, and off. An urgent payment failure may be assertive (`role="alert"`); many form errors are better as focus plus `aria-describedby`, not an interruption. A balance refresh is polite. A decorative icon is `aria-hidden`, which is different from `aria-live="off"`. Do not put assertive on a region that updates on a timer. When you speak, keep assertive separate from polite.
+- **3. Landmarks.** Landmarks is the idea to name first. Landmarks name the large parts of a page so a reader can jump. One main, a nav if there are links, and a form landmark only when the form has an accessible name. Paytm can mark the pay form as the main task and the footer links as nav. Do not wrap every card in a landmark. Too many jumps is noise. Name a nav if there are two, such as primary and footer. When you speak, keep main separate from every card.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Prefer native HTML, pick the live mode, and name the outline. Paytm's two files show native versus aria and the three live modes. Mention the label if they ask about the amount field. Do not quote an accessibility score. When you speak, keep native HTML separate from a score.
 - **5. Edge.** An ARIA role does not add the keyboard.
 

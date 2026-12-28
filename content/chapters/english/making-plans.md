@@ -3,7 +3,7 @@ title: "Making Plans"
 slug: making-plans
 section: english
 code: none
-description: "Thursday 7 baje chalega? Ek option, phir ruko. Dost, colleague, ya family. Time, jagah, aur confirm. Teen options ek saath mat do."
+description: "Thursday 7 baje chalega? Ek option, phir ruko. Dost, colleague, ya family. Time, jagah, aur confirmation. Teen options ek saath mat do."
 tags: [daily, career, english]
 interview:
   prompt: "Invite a colleague for coffee this week in 45 seconds: one day, one time, one place, then stop and let them answer."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Does Thursday at 7 work for you?" Thursday 7 baje chalega? Ek option, phir ruko. Dost, colleague, ya family. Time, jagah, aur confirm. Teen options ek saath mat do. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "Does Thursday at 7 work for you?" Thursday 7 baje chalega? Ek option, phir ruko. Dost, colleague, ya family. Time, jagah, aur confirmation. Teen options ek saath mat do. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "We will see, maybe sometime" ki jagah "Does Thursday at 7 work for you?" Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,7 +23,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Does Thursday at 7 work for you?" Thursday 7 baje chalega? Ek option, phir ruko.
 
-Dost, colleague, ya family. Time, jagah, aur confirm. Teen options ek saath mat do. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Dost, colleague, ya family. Time, jagah, aur confirmation. Teen options ek saath mat do. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
@@ -71,7 +71,7 @@ Sometime plan nahi hai. Din aur time plan hai.  Yeh character ki galti nahi hai.
 
 Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Does Thursday at 7 work for you?" bolo. Confirm ke bina plan assume mat karo. Unka haan suno.
+Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Does Thursday at 7 work for you?" bolo. Confirmation ke bina plan assume mat karo. Unka haan suno.
 
 ## 5. Galtiyan jo chhodni hain
 
@@ -302,26 +302,26 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Do line bolo: fact, phir ek detail.
 
 :::answer
-**Jawab:** Model: Does Thursday at 7 work for you? The cafe near the metro. Confirm ke bina plan assume mat karo. Unka haan suno.
+**Jawab:** Model: Does Thursday at 7 work for you? The cafe near the metro. Confirmation ke bina plan assume mat karo. Unka haan suno.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Does Thursday at 7 work for you? The cafe near the metro.
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Confirm ke bina plan assume mat karo. Unka haan suno.
+**Edges:** Confirmation ke bina plan assume mat karo. Unka haan suno.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Does Thursday at 7 work for you?" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Confirm ke bina plan assume mat karo. Unka haan suno.
+Aaj office mein ek colleague ko "Does Thursday at 7 work for you?" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Confirmation ke bina plan assume mat karo. Unka haan suno.
 
 ## Q&A
 
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "Does Thursday at 7 work for you?" Thursday 7 baje chalega? Ek option, phir ruko. Dost, colleague, ya family. Time, jagah, aur confirm. Teen options ek saath mat do.
+Pehli line yeh rakho: "Does Thursday at 7 work for you?" Thursday 7 baje chalega? Ek option, phir ruko. Dost, colleague, ya family. Time, jagah, aur confirmation. Teen options ek saath mat do.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::

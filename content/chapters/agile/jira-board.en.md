@@ -2,7 +2,7 @@
 title: "A Board"
 slug: jira-board
 section: agile
-description: "A card moves through to do, in progress, in review, and done. One card is in progress at a time. Jira is a product, not the idea."
+description: "A card moves through to do, in progress, in review, and done. A WIP limit caps how many cards are in progress at once. Jira is a product, not the idea."
 tags: ["board", "jira", "wip"]
 code: none
 template: concept
@@ -26,11 +26,11 @@ Tiny example: refund status moves from To do into In progress. Only one card sit
 
 ### Four columns
 
-To do holds the cards that have not started. The card at the top is the next pull, because the backlog is ordered. In progress means someone is building it. In review means the slice is ready for another person to read or try. It is not done. Done means the acceptance check passed. Done does not mean the code was pushed. Done means a user could try it. The review column is separate so "waiting for a reader" stays visible. If review is hidden, the card looks in progress for days, and nobody knows the work stopped because of the reader.
+To do holds the cards that have not started. The card at the top is the next pull, because the backlog is ordered. In progress means someone is building it. In review means the slice is ready for another person to read or try. It is not done. Done means the acceptance criteria and the team Definition of Done passed (tests, review, docs as agreed). Done does not mean the code was pushed. Done means a user could try it. The review column is separate so "waiting for a reader" stays visible. If review is hidden, the card looks in progress for days, and nobody knows the work stopped because of the reader.
 
 ### One card in progress
 
-One person keeps one card in progress at a time. Two half-done cards hide which one is stuck. The reason is focus. When attention switches cards, the first card's detail drops. So the limit is one. When the column is full, you do not pull a new card. You finish the first, or you help with review. The rule exists because work that was started, beyond work that was finished, slows the board. Three cards at once make all three late. One card lets one slice reach users this week.
+A common starting limit is about one card per person, but the limit belongs to the team and is tuned: a pair, a blocked card, or review help can justify a different number. Two half-done cards hide which one is stuck. The reason is focus. When attention switches cards, the first card's detail drops. So the limit is one. When the column is full, you do not pull a new card. You finish the first, or you help with review. The rule exists because work that was started, beyond work that was finished, slows the board. Three cards at once make all three late. One card lets one slice reach users this week.
 
 ### Jira is a product, not the idea
 
@@ -38,7 +38,7 @@ Jira keeps the same columns in software. A login, a filter, and a report are ext
 
 ### The card tells the truth
 
-Moving a card is a fact. If the card says Done and the check fails, move it back. The board lies when people move cards to look busy. In review becomes Done only after a second person has run the check. Writing Done because you pushed your own file hides the review. The order of To do is the product owner's order. Nobody picks a middle card just because it looks easy. Each morning the board should show the same truth it showed last evening, or the standup cannot find the blocker.
+Moving a card is a fact. If the card says Done and the check fails, move it back. The board lies when people move cards to look busy. In review becomes Done when the agreed checks pass; a second reviewer is common, not a universal law. Writing Done because you pushed your own file hides the review. The order of To do is the product owner's order. Nobody picks a middle card just because it looks easy. Each morning the board should show the same truth it showed last evening, or the standup cannot find the blocker.
 
 | | Physical board | Jira |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ The card leaves Done and comes back to In progress or In review. Done means the 
 ## Summary
 
 - **Columns.** To do, In progress, In review, and Done say where a card is.
-- **One card.** One person keeps one card in progress at a time.
+- **One card.** A common starting limit is about one card per person, but the limit belongs to the team and is tuned: a pair, a blocked card, or review help can justify a different number.
 - **Done.** The acceptance check passed. A push alone is not done.
 - **Jira.** It is one board product. The idea also works on a wall.
 - **Truth.** A failed check moves the card back. Done is not a way to look busy.
@@ -112,7 +112,7 @@ The truth of the columns. A private list can still run outside, review can stay 
 :::qa
 What do the four board columns say?
 ---
-To do holds cards that have not started, ordered from the top. In progress means someone is building, one card for one person. In review means the slice is ready to be read, and it is not done. Done means the acceptance check passed. A push alone is not Done. Review is separate so waiting does not hide.
+To do holds cards that have not started, ordered from the top. In progress means someone is building, one card for one person. In review means the slice is ready to be read, and it is not done. Done means the acceptance criteria and the team Definition of Done passed (tests, review, docs as agreed). A push alone is not Done. Review is separate so waiting does not hide.
 :::
 
 :::qa

@@ -58,7 +58,7 @@ Say the trap out loud so you can hear it. aria-label says OK while the button te
 
 ### 2.1 Present
 
-One case you can retell is enough to show that you understand Present or absent. Hidden nodes are absent. Visible nodes with a role are present. Visible nodes with no role are generic. WhatsApp prints present:button, absent, and generic. A closed dialog should be absent, not merely moved off screen. Colour contrast does not remove a node. It is still present. When you speak, keep present separate from absent.
+One case you can retell is enough to show that you understand Present or absent. Nodes hidden with `display:none`, `visibility:hidden`, or `aria-hidden` are absent; visually-hidden (screen-reader-only) text is present on purpose, and generic nodes are often pruned. Visible nodes with a role are present. Visible nodes with no role are generic. WhatsApp prints present:button, absent, and generic. A closed dialog should be absent, not merely moved off screen. Colour contrast does not remove a node. It is still present. When you speak, keep present separate from absent.
 
 Write the wrong move down, then replace it. A closed emoji panel is only shifted off screen, so the reader still finds those buttons. The nodes were present. Hide the panel so its nodes are absent until it opens. WhatsApp should not leave a closed picker in the tree. Closed UI is absent. Open UI is present with a role.
 
@@ -127,7 +127,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 voice: en-US
 line: The accessibility tree is a simplified tree with role, name, and state. | A div is not treated as a button.
 line: A hidden node is absent. A node with no role is generic. | A closed dialog should not stay in the tree.
-line: The name comes from visible text or an accessible name, not a placeholder. | An icon alone is not a name.
+line: The name should come from visible text or an accessible name; a placeholder is only a last-resort name source and disappears while typing. | An icon alone is not a name.
 line: Disabled is state, not only a grey colour. | A real disabled also leaves the tab order.
 line: The render tree is for pixels. This tree is for the name. | A screenshot is only half the check.
 line: I prefer a native button so the role and the keyboard arrive together. | A role without the keyboard is incomplete.
@@ -138,7 +138,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. Three parts.** Role, name, state is the idea to name first. Role is what it is. Name is what to call it. State is what it is doing now, such as enabled. WhatsApp prints button:Send:enabled, nameless, and rejected. If any part is missing, the node is not ready. State is not a colour. Grey without disabled is only a style. When you speak, keep the name separate from the state.
-- **2. Who is in the tree.** One case you can retell is enough to show that you understand Present or absent. Hidden nodes are absent. Visible nodes with a role are present. Visible nodes with no role are generic. WhatsApp prints present:button, absent, and generic. A closed dialog should be absent, not merely moved off screen. Colour contrast does not remove a node. It is still present. When you speak, keep present separate from absent.
+- **2. Who is in the tree.** One case you can retell is enough to show that you understand Present or absent. Nodes hidden with `display:none`, `visibility:hidden`, or `aria-hidden` are absent; visually-hidden (screen-reader-only) text is present on purpose, and generic nodes are often pruned. Visible nodes with a role are present. Visible nodes with no role are generic. WhatsApp prints present:button, absent, and generic. A closed dialog should be absent, not merely moved off screen. Colour contrast does not remove a node. It is still present. When you speak, keep present separate from absent.
 - **3. Two trees.** Two trees is the idea to name first. The render tree decides what is painted. The accessibility tree decides what assistive tech can name. Both start from the DOM. A WhatsApp bubble can be painted and still be nameless if the control has no name. Fixing contrast does not fix a missing name. A node can leave both trees when it is display none. When you speak, keep the render tree separate from the accessibility tree.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Define the accessibility tree, say hidden nodes are absent, and prefer a native control. WhatsApp's two files show the node parts and present versus absent. Mention that the render tree is for pixels if they mix the two. Do not quote an accessibility score. When you speak, keep the definition separate from a score.
 - **5. Edge.** Text hidden with CSS may or may not become a name, and it depends on the role.

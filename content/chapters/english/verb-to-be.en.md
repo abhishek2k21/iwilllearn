@@ -3,7 +3,7 @@ title: "The Verb Be"
 slug: verb-to-be
 section: english
 code: none
-description: "I am in a meeting You are in a meeting. The word am has to be there. I in a meeting is an unfinished line. Be covers identity, place, and state. I am a tester. The order is out for delivery. I am not free. He are is the wrong match. He is is the match."
+description: "I am in a meeting. You are in a meeting. The word am has to be there. I in a meeting is an unfinished line. Be covers identity, place, and state. I am a tester. The order is out for delivery. I am not free. He are is the wrong match. He is is the match."
 tags: [grammar, career, english]
 interview:
   prompt: "Introduce yourself and your availability: who you are, where you are, and that you are not free at 3 but are free at 4. Do not drop the verb be."
@@ -15,7 +15,7 @@ interview:
 
 The first line in this chapter is: "I am in a meeting". You are in a meeting. The word am has to be there. I in a meeting is an unfinished line. Be covers identity, place, and state. I am a tester. The order is out for delivery. I am not free. He are is the wrong match. He is is the match. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "He are in the call" into "He is in the call". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "He are on the call" into "He is on the call". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
 ## 1. Say the line first
 
@@ -63,7 +63,7 @@ Office: "I am the on-call for payments today." Street: "The gate is on the left.
 
 ### 4.1 The wrong line
 
-Do not keep "He are in the call". Keep "He is in the call".
+Do not keep "He are on the call". Keep "He is on the call".
 
 He, she, and it take is. Are goes with you, we, and they.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
@@ -71,7 +71,7 @@ He, she, and it take is. Are goes with you, we, and they.  The line comes from t
 
 Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
 
-If you stall on the repair, say "Let me think." and then "I am in a meeting". In the past, was and were split. I was late. They were late. Do not say I were.
+If you stall on the repair, say "Let me think." and then "I am in a meeting". In the past, was and were split. I was late. They were late. For a past fact, say I was, not I were. If I were you is a special fixed shape.
 
 ## 5. Mistakes to drop
 
@@ -79,13 +79,13 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "He are in the call". Say "He is in the call" instead. He, she, and it take is. Are goes with you, we, and they.
+People say "He are on the call". Say "He is on the call" instead. He, she, and it take is. Are goes with you, we, and they.
 
 ### 5.2 Say the right line
 
 :::speak
 voice: en-US
-line: He is in the call | He, she, and it take is. Are goes with you, we, and they.
+line: He is on the call | He, she, and it take is. Are goes with you, we, and they.
 :::
 
 Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
@@ -100,7 +100,7 @@ line: I am in a meeting. | You are in a meeting. The word am has to be there. I 
 line: I am the on-call for payments today. | Use this with a teammate or a manager.
 line: The gate is on the left. | Use this outside, with a driver, a shop, or a stranger.
 line: I am home. Dinner is ready. | Use this at home, with family or the people you live with.
-line: He is in the call. | He, she, and it take is. Are goes with you, we, and they.
+line: He is on the call. | He, she, and it take is. Are goes with you, we, and they.
 line: Let me think. | Use this when you need a second, then finish the main line.
 line: Are you free after four? | Ask this back so the other person has a turn.
 line: The order is late. | The second line of the short turn. Add it only if they are still listening.
@@ -113,7 +113,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **1. Say the line first.** Say this first: "I am in a meeting". You are in a meeting. The word am has to be there. I in a meeting is an unfinished line.
 - **2. How the line is built.** I am, you are, he is, she is, it is, we are, they are.
 - **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
-- **4. The mistake and the repair.** Do not keep "He are in the call". Keep "He is in the call".
+- **4. The mistake and the repair.** Do not keep "He are on the call". Keep "He is on the call".
 - **5. Edge.** Do not change your city or your job in this first pass.
 
 ## Practice Questions
@@ -173,11 +173,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: He is in the call. He, she, and it take is. Are goes with you, we, and they.
+**Answer:** Model: He is on the call. He, she, and it take is. Are goes with you, we, and they.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
-3. Keep this wording: He is in the call
+3. Keep this wording: He is on the call
 4. If you stall, say Let me think, then finish the line.
 
 **Edges:** He, she, and it take is. Are goes with you, we, and they.
@@ -186,19 +186,19 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: I am in a meeting. The order is late. In the past, was and were split. I was late. They were late. Do not say I were.
+**Answer:** Model: I am in a meeting. The order is late. In the past, was and were split. I was late. They were late. For a past fact, say I was, not I were. If I were you is a special fixed shape.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I am in a meeting. The order is late.
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** In the past, was and were split. I was late. They were late. Do not say I were.
+**Edges:** In the past, was and were split. I was late. They were late. For a past fact, say I was, not I were. If I were you is a special fixed shape.
 :::
 
 ## Assignment
 
-Today, say "I am in a meeting" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. In the past, was and were split. I was late. They were late. Do not say I were.
+Today, say "I am in a meeting" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. In the past, was and were split. I was late. They were late. For a past fact, say I was, not I were. If I were you is a special fixed shape.
 
 ## Q&A
 
@@ -221,7 +221,7 @@ For a meeting, say I am in a meeting. I am having a meeting is heard, and the sa
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-He, she, and it take is. Are goes with you, we, and they. The line to keep is: "He is in the call".
+He, she, and it take is. Are goes with you, we, and they. The line to keep is: "He is on the call".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

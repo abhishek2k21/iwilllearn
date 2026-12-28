@@ -44,9 +44,9 @@ lane: Browser Cache Check | DNS Lookup (A/AAAA) | TCP + TLS 1.3 | HTTP GET & Ori
 
 ### Phase breakdown and failure modes
 
-| Phase | Protocol / Layer | Typical Cold Time | Common Failure Signal |
+| Phase | Protocol / Layer | Illustrative cold time (varies widely) | Common Failure Signal |
 | --- | --- | --- | --- |
-| DNS Lookup | UDP/53 (DoH/53) | 5–40 ms | `NXDOMAIN` or DNS timeout |
+| DNS Lookup | UDP/53 (DoH on 443, DoT on 853) | 5–40 ms | `NXDOMAIN` or DNS timeout |
 | TCP Handshake | TCP (L4) | 1 RTT (10–80 ms) | Connection refused (`RST`) or firewall drop |
 | TLS Handshake | TLS 1.3 (L6/L7) | 1 RTT (10–80 ms) | Expired certificate or untrusted CA |
 | HTTP Request -> TTFB | HTTP/2 (L7) | 20–300 ms | `404`, `429`, `502`, `504` |
@@ -85,6 +85,7 @@ Dhyaan rakho ki `curl -w` cumulative timestamps report karta hai start se lekar:
 - **Warm vs Cold.** Browser cache, DNS TTL, aur HTTP keep-alive/TLS resumption warm loads par latency ko kaafi kam kar dete hain.
 - **Backend + Frontend.** Server `200 OK` HTML bhejta hai, uske baad browser DOM, CSSOM, layout, aur paint chalaata hai.
 - **Measure with curl.** `curl -w` se `time_namelookup`, `time_connect`, `time_appconnect`, aur `time_starttransfer` dekh kar bottleneck turant alag hota hai.
+ **Sudhaar:** DoH port 443 aur DoT port 853 par chalta hai; table ke samay illustrative hain, har network par alag honge.
 
 ## Practice
 

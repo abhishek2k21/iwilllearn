@@ -30,11 +30,11 @@ In non-preemptive scheduling, once a thread gets a CPU core, it keeps running un
 
 In preemptive scheduling, the OS sets a hardware timer interrupt (tick). When a thread's time slice (quantum) expires or a higher-priority thread becomes ready, the scheduler pauses the running thread, returns it to the ready queue, and dispatches the next thread. Round Robin (RR) and Multi-Level Feedback Queues (MLFQ) are preemptive, keeping interactive systems responsive.
 
-### Classic algorithms and Linux CFS
+### Classic algorithms and Linux scheduling
 
-FCFS uses a strict FIFO queue: whichever thread arrives first runs first. If P1 has a 24 ms burst and P2, P3 have 3 ms bursts, P2 and P3 wait 24 ms and 27 ms respectively. SJF runs the shortest burst next, which mathematically minimizes average waiting time, but a real OS cannot know future CPU bursts in advance and long jobs can starve.
+FCFS uses a strict FIFO queue: whichever thread arrives first runs first. If P1 has a 24 ms burst and P2, P3 have 3 ms bursts, P2 and P3 wait 24 ms and 27 ms respectively. SJF runs the shortest burst next, which minimises average waiting time for a fixed set of jobs already present (with staggered arrivals, preemptive SRTF is the optimal form), but a real OS cannot know future CPU bursts in advance and long jobs can starve.
 
-Round Robin gives each thread a fixed time quantum `q` (for example, 10 ms) and rotates it to the back of the queue if it has not finished. If `q` is too large, Round Robin degrades into FCFS; if `q` is too small (such as 0.1 ms), context switches consume most of the CPU time. Modern general-purpose systems like Linux CFS (Completely Fair Scheduler) track virtual runtime (`vruntime`) to divide CPU time fairly, while MLFQ boosts I/O-bound interactive threads over long CPU-bound ones.
+Round Robin gives each thread a fixed time quantum `q` (for example, 10 ms) and rotates it to the back of the queue if it has not finished. If `q` is too large, Round Robin degrades into FCFS; if `q` is too small (such as 0.1 ms), context switches consume most of the CPU time. Modern general-purpose systems like Linux used CFS (Completely Fair Scheduler) with virtual runtime (`vruntime`) until kernel 6.6 replaced it with EEVDF, which keeps fair sharing with latency awareness, while MLFQ boosts I/O-bound interactive threads over long CPU-bound ones.
 
 :::diagram
 title: Preemptive Round Robin scheduler loop
@@ -51,10 +51,10 @@ link: io | rq | I/O complete
 
 | Algorithm | Preemptive? | Main strength | Main drawback | Best suited for |
 | --- | --- | --- | --- | --- |
-| FCFS | No | Zero starvation, simple FIFO queue | Convoy effect, high average wait | Batch jobs with similar runtimes |
+| FCFS | No | No starvation for a finite queue, simple FIFO queue | Convoy effect, high average wait | Batch jobs with similar runtimes |
 | SJF / SRTF | Optional | Minimum average waiting time | Starvation for long jobs; burst unknown | Known short tasks / theoretical baseline |
 | Round Robin | Yes | Fair CPU share, bounded response time | High context switches if quantum is tiny | Time-sharing, interactive APIs |
-| MLFQ / CFS | Yes | Balances interactive latency and fairness | Complex tuning across priority queues | General-purpose OS (Linux, macOS) |
+| MLFQ / EEVDF (ex-CFS) | Yes | Balances interactive latency and fairness | Complex tuning across priority queues | General-purpose OS (Linux; macOS uses its own scheduler) |
 
 ## Example
 

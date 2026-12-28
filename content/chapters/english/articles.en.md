@@ -51,7 +51,7 @@ First line: I bought a shirt. Next line: The shirt is too tight, because both of
 
 A four-line turn is enough. Do not look at notes.
 
-Here is the turn: I bought a shirt. The shirt is too tight. I need an exchange. I work in retail, not in the retail team. Then ask: Do you mean a new ticket or the ticket from yesterday? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I bought a shirt. The shirt is too tight. I need an exchange. I work in retail, not on the retail team. Then ask: Do you mean a new ticket or the ticket from yesterday? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
 
 ### 3.2 Who is listening
 
@@ -239,7 +239,7 @@ How do I say this outside work, without office words?
 ---
 Use this outside, with a driver, a shop, or a stranger. Say: "There is a metro gate on the left". Use this at home, with family or the people you live with. Say: "Please pass the salt".
 
-You can also use the short turn: I bought a shirt The shirt is too tight I need an exchange I work in retail, not in the retail team
+You can also use the short turn: I bought a shirt The shirt is too tight I need an exchange I work in retail, not on the retail team
 :::
 
 :::qa

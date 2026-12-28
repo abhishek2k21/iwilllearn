@@ -18,7 +18,7 @@ A single release at the end of the year hides a tax bug, unclear words, and a mi
 
 ## Definition
 
-Agile is a way of building. You ship a small slice this week, learn from users, and build the next slice from that lesson. The English term is Agile. A slice is a piece a user can try this week. The whole shop is not one slice. Refund status is a slice, because a shopper can open the page and see that the money is coming.
+Agile is a way of building. You build a small usable slice this week, learn from feedback, and build the next slice from that lesson. Agile is broader than Scrum: Kanban has no fixed sprint, and a finished increment is not always released to users the same week. The English term is Agile. A slice is a piece a user can try this week. The whole shop is not one slice. Refund status is a slice, because a shopper can open the page and see that the money is coming.
 
 Agile does not mean the plan is never written. A plan exists, but it is short, and it can change next week. A long list for the whole year is not locked on day one. Tiny example: this week only the status page. Next week the receipt. Those are two slices, and each one has a written plan.
 
@@ -38,7 +38,7 @@ Agile does not tell you to leave the board empty. This week's slice is written d
 
 ### The date stays, the scope moves
 
-If the receipt does not fit this week, the receipt moves to next week. The status page still ships this week. Stretching the date means making the slice big again. A big slice brings the old problem back. So the scope moves and the date stays. Regulated work still has a review. Agile does not remove the review. The review sits on the small slice, so the reviewer sees a page that runs, not a month of files. The reviewer's question stays the same. Can a user try this, and does the check pass?
+If the receipt does not fit this week, the receipt moves to next week. The status page still ships this week. Stretching the date means making the slice big again. A big slice brings the old problem back. So in a fixed-length sprint the scope is renegotiated and the date stays; that is a Scrum timebox rule, not a law for every Agile method. Regulated work still has a review. Agile does not remove the review. The review sits on the small slice, so the reviewer sees a page that runs, not a month of files. The reviewer's question stays the same. Can a user try this, and does the check pass?
 
 | | One big release | A one-week slice |
 | --- | --- | --- |

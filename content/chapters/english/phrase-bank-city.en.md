@@ -82,8 +82,8 @@ voice: en-US
 line: Please take a left. | Use this to tell a driver the next turn.
 line: Please take a right. | Use this for a right turn.
 line: Please go straight. | Use this when the road continues.
-line: Please stop here. | Use this when you want to get down.
-line: I will get down here. | Use this at the stop.
+line: Please stop here. | Use this when you want to get out.
+line: I will get out here. | Use this at the stop.
 line: Drop me at the gate, please. | Use this so they do not stop on the main road.
 line: It is near the metro. | Use this as a landmark.
 line: The blue board is the gate. | Use this when there are two gates.
@@ -118,7 +118,7 @@ line: Keep the change. | Use this for a small amount.
 line: Please give me the change. | Use this when they forget.
 line: The price on the tag is different. | Use this when the bill does not match.
 line: I will think about it and come back. | Use this to leave without a fight.
-line: Parcel, please. | Use this for takeaway food.
+line: Takeaway, please. | Use this for takeaway food.
 line: I will have the veg thali. | Use this to order.
 line: Less spicy, please. | Use this as a preference.
 line: Water, please. | Use this for a drink.
@@ -134,7 +134,7 @@ line: Where is the exit? | Use this in a mall or station.
 line: Is there a pharmacy nearby? | Use this on the street.
 line: I am looking for the bank. | Use this to ask a stranger.
 line: The ATM did not give cash. | Use this at the branch or on the helpline.
-line: My pin is not working. | Use this without saying the pin aloud.
+line: My PIN is not working. | Use this without saying the pin aloud.
 line: I need a copy of the bill. | Use this for a reimbursement.
 line: The address is Palm Residency, Kharadi. | Use this for a delivery.
 line: Please call when you arrive. | Use this for a delivery or a guest.
@@ -148,7 +148,7 @@ line: I lost my way. Could you help? | Use this with a stranger, politely.
 line: Is this area safe to walk at night? | Use this if you are unsure.
 line: I will take a cab home. | Use this to tell someone your plan.
 line: Please share your live location. | Use this when you are meeting and cannot find them.
-line: I have reached. | Use this on chat when you arrive.
+line: I have arrived. | Use this on chat when you arrive.
 line: I am five minutes away. | Use this so they do not leave.
 line: The signal is bad here. | Use this on a call outdoors.
 line: I will text you the landmark. | Use this when the call is noisy.

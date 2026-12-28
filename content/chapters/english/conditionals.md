@@ -65,7 +65,7 @@ Office: "If the tests stay red, I will not deploy." — Tests red rahe to deploy
 
 "If I will finish by four, I will raise the pull request" mat bolo. "If I finish by four, I will raise the pull request" bolo.
 
-If future condition mein present form rakhta hai. Will result mein rehta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Plain real future mein if clause present form rakhta hai. Will aam taur par result mein rehta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -79,13 +79,13 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "If I will finish by four, I will raise the pull request" bol dete hain. Aap "If I finish by four, I will raise the pull request" bolo. If future condition mein present form rakhta hai. Will result mein rehta hai.
+Log "If I will finish by four, I will raise the pull request" bol dete hain. Aap "If I finish by four, I will raise the pull request" bolo. Plain real future mein if clause present form rakhta hai. Will aam taur par result mein rehta hai.
 
 ### 5.2 Sahi line bolo
 
 :::speak
 voice: en-US
-line: If I finish by four, I will raise the pull request | If future condition mein present form rakhta hai. Will result mein rehta hai.
+line: If I finish by four, I will raise the pull request | Plain real future mein if clause present form rakhta hai. Will aam taur par result mein rehta hai.
 :::
 
 Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
@@ -171,14 +171,14 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: If I finish by four, I will raise the pull request. If future condition mein present form rakhta hai. Will result mein rehta hai.
+**Jawab:** Model: If I finish by four, I will raise the pull request. Plain real future mein if clause present form rakhta hai. Will aam taur par result mein rehta hai.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: If I finish by four, I will raise the pull request
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** If future condition mein present form rakhta hai. Will result mein rehta hai.
+**Edges:** Plain real future mein if clause present form rakhta hai. Will aam taur par result mein rehta hai.
 :::
 
 6. Do line bolo: fact, phir ek detail.
@@ -211,7 +211,7 @@ Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi 
 :::qa
 Line ke hisse kis order mein aate hain?
 ---
-If wali clause mein will mat lagao jab result mein will hai. If I will finish galat hai. If I finish, I will raise. Hypothetical mein were aur would. Past mein had aur would have.
+Plain future condition mein if wali clause mein will mat lagao: If I will finish yahan galat hai. Willingness ya polite request mein will reh sakta hai: If you will wait here, I will check. If I finish, I will raise. Hypothetical mein were aur would. Past mein had aur would have.
 
 Ek baat mein ek hi conditional. Charon ko ek sentence mein mat ghusaao. Jo scene ho, wahi pattern bolo.
 :::
@@ -219,7 +219,7 @@ Ek baat mein ek hi conditional. Charon ko ek sentence mein mat ghusaao. Jo scene
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-If future condition mein present form rakhta hai. Will result mein rehta hai. Sahi line: "If I finish by four, I will raise the pull request".
+Plain real future mein if clause present form rakhta hai. Will aam taur par result mein rehta hai. Sahi line: "If I finish by four, I will raise the pull request".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

@@ -3,7 +3,7 @@ title: "Record Yourself Checklist"
 slug: record-yourself-checklist
 section: english
 code: none
-description: "One take. Pace, pause, stress, filler, one sound One take. Pace, pause, stress, filler, one sound. Phone voice memo. One minute. Listen for five things: pace is not a race, a pause at the comma, stress on the important word, a long umm, and the sound you swap, such as v and w."
+description: "One take. Pace, pause, stress, filler, one sound. One take. Pace, pause, stress, filler, one sound. Phone voice memo. One minute. Listen for five things: pace is not a race, a pause at the comma, stress on the important word, a long umm, and the sound you swap, such as v and w."
 tags: [practice, career, english]
 interview:
   prompt: "HR asks how you practise spoken English on your own. Describe one recording routine and exactly what you listen for when you play it back."
@@ -29,7 +29,7 @@ Phone voice memo. One minute. Listen for five things: pace is not a race, a paus
 
 Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
 
-Pace: Not a race. Pause: Pause at the comma. Stress: Force on the important word. Sound: One sound, such as v or th. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "One take. Pace, pause, stress, filler, one sound" again.
+Pace: Not a race. Pause: Pause at the comma. Stress: Force on the important word. Filler: A long umm counts. Sound: One sound, such as v or th. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "One take. Pace, pause, stress, filler, one sound" again.
 
 ## 2. How the line is built
 
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: Stress was on build, which is what I wanted. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: One take. I rushed the word build. I will say that word again. A head shake is not a sentence.
+**Answer:** Model: One take. I rushed the word build. I will say that word again. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: One take. I rushed the word build. I will say that word again
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

@@ -26,11 +26,11 @@ Chhote example se samjhein: `name="dal fry"` ke baad bina quotes ke `echo $name`
 
 ### Shebang aur strict mode
 
-Shebang bilkul pehli line par hona chahiye aur usse pehle koi space ya khali line nahi honi chahiye, warna kernel use ignore kar deta hai. `#!/usr/bin/env bash` `PATH` se `bash` dhoondhta hai (fixed path se zyada reliable), jabki `#!/bin/sh` kai Linux systems par `dash` hota hai jisme arrays aur `[[ ]]` nahi chalte. `.sh` extension sirf insaanon ke liye hai; `./script.sh` ke liye `chmod +x` chahiye, jabki `bash script.sh` bina `x` ke bhi chal jaata hai.
+Shebang bilkul pehli line par hona chahiye aur usse pehle koi space ya khali line nahi honi chahiye, warna kernel use ignore kar deta hai. `#!/usr/bin/env bash` `PATH` se `bash` dhoondhta hai (fixed path se zyada portable, halanki yeh `PATH` par bharosa karta hai, isliye hijacked `PATH` alag `bash` chala sakta hai; Windows CRLF endings wali script `bad interpreter` error deti hai kyunki carriage return interpreter naam ka hissa ban jaata hai), jabki `#!/bin/sh` kai Linux systems par `dash` hota hai jisme arrays aur `[[ ]]` nahi chalte. `.sh` extension sirf insaanon ke liye hai; `./script.sh` ke liye `chmod +x` chahiye, jabki `bash script.sh` bina `x` ke bhi chal jaata hai.
 
 Strict mode mein teen flags hain: `set -e` kisi bhi non-zero status par script rok deta hai; `set -u` unset variable par error deta hai (khali string `""` set maani jaati hai, unset nahi); aur `set -o pipefail` poori pipeline ko fail maanta hai agar beech ka koi bhi command fail ho (`false | true` bina `pipefail` ke `0` aur `pipefail` ke saath `1` deta hai).
 
-Yaad rakhein ki `set -e` `if`, `while`, `until` ki condition mein ya `cmd1 && cmd2` par nahi rukta kyunki wahan failure expected hota hai. Saath hi pipe ke dono hisse alag subshell mein chalte hain, isliye piped loop ke andar set kiya variable loop ke baad gayab ho jaata hai.
+Yaad rakhein ki `set -e` `if`, `while`, `until` ki condition mein, `&&` ya `||` ke left side par, `!` ke baad, ya us function ke andar nahi rukta jo aise tested context se bulaya gaya ho, jahan poori function body ke liye `-e` band ho jaata hai, kyunki wahan failure expected hota hai. Do aur jaal: `local x=$(cmd)` status `local` ka batata hai, `cmd` ka nahi, isliye failing command chhup jaati hai; pehle declare karo, phir assign. Aur `pipefail` pipeline ka sabse right wala non-zero status deta hai, sirf `1` nahi. Saath hi pipe ke dono hisse alag subshell mein chalte hain, isliye piped loop ke andar set kiya variable loop ke baad gayab ho jaata hai.
 
 ### Quotes, arguments, aur status
 
@@ -42,7 +42,7 @@ Checks ke liye Bash ka `[[ -z "$name" ]]` use karein (`-n` non-empty, `-f` file,
 
 ### Loop
 
-`for file in *.txt; do echo "$file"; done` mein glob ko expand hone ke liye unquoted rakhein aur andar `"$file"` ko quote karein (`shopt -s nullglob` match na milne par literal `*.txt` par loop hone se rokta hai, aur bade trees ke liye `find` use karein). File ko line by line padhne ke liye `ls | while read` ke bajay `while IFS= read -r line; do ...; done < file` use karein taaki subshell bug na aaye aur leading spaces bache rahein.
+`for file in *.txt; do echo "$file"; done` mein glob ko expand hone ke liye unquoted rakhein aur andar `"$file"` ko quote karein (`shopt -s nullglob` match na milne par literal `*.txt` par loop hone se rokta hai, aur bade trees ke liye `find` use karein). File ko line by line padhne ke liye `ls | while read` ke bajay `while IFS= read -r line; do ...; done < file` use karein taaki subshell bug na aaye aur leading spaces bache rahein; jaano ki yeh loop bina trailing newline wali aakhri line ko chup-chaap chhod deta hai, isliye sahi files newline par khatam hoti hain.
 
 Functions `name() { ... }` se bante hain—andar variables par `local` lagayein taaki woh global na banein, aur yaad rakhein ki `return` sirf number status deta hai jabki text stdout par print hota hai. Script mein hamesha yeh order rakhein: shebang, strict mode, argument check, aur phir main kaam.
 

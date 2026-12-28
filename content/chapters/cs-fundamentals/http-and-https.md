@@ -99,6 +99,7 @@ Is trace ko dekho: pehle TCP port `443` par connect hua, phir `TLSv1.3` handshak
 - **Hybrid cryptography.** TLS handshake mein asymmetric keys session key negotiate karti hain, phir saara HTTP traffic symmetric cipher se encrypt hota hai.
 - **Status code clarity.** `2xx` success, `3xx` redirect, `4xx` client fault (`401` auth vs `403` permission), aur `5xx` server/gateway fault dikhate hain.
 - **CLI inspection.** `curl -v` ek hi output mein TCP connect, TLS version/cipher, ALPN negotiation, aur HTTP request/response headers dikha deta hai.
+ **Sudhaar:** Status classes `1xx` se shuru hoti hain; idempotent hona intended semantics hai, buggy handler use tod sakta hai, aur `POST` idempotency key se retry-safe ban sakta hai. HTTP/3 mein TCP handshake nahi hota, TLS QUIC/UDP ke andar chalta hai.
 
 ## Practice
 

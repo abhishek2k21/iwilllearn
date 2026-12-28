@@ -8,7 +8,7 @@ tags: [daily, career, english]
 interview:
   prompt: "Your cab driver is taking the main road past your society. In 45 seconds, redirect him to the gate using a landmark, a turn, and where to stop."
   junior: "Brother, not here, go there side only, my home is near that place."
-  senior: "Please take the next left, not the main road. Go straight past the blue board, then stop at the society gate on your right — I will get down there, not on the main road."
+  senior: "Please take the next left, not the main road. Go straight past the blue board, then stop at the society gate on your right — I will get out there, not on the main road."
 ---
 
 ## Introduction
@@ -57,7 +57,7 @@ Here is the turn: Please go to Palm Residency. It is near the metro. Drop me at 
 
 The fact can stay, while the line changes with the listener.
 
-Office: "Please wait. I will be down in five minutes." Street: "Please stop here. I will get down." Home: "The driver is at the gate. I am coming down." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Please wait. I will be down in five minutes." Street: "Please stop here. I will get out." Home: "The driver is at the gate. I am coming down." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
 
 ## 4. The mistake and the repair
 
@@ -81,7 +81,7 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 People say "Left side lo.". Say "Please take a left." instead. The verb is take.
 
-People say "I will down here.". Say "I will get down here." instead. Get down is the full verb.
+People say "I will down here.". Say "I will get out here." instead. Get out is the full verb for a cab.
 
 People say "Stop here itself.". Say "Please stop here." instead. Drop itself.
 
@@ -90,7 +90,7 @@ People say "Stop here itself.". Say "Please stop here." instead. Drop itself.
 :::speak
 voice: en-US
 line: Please take a left. | The verb is take.
-line: I will get down here. | Get down is the full verb.
+line: I will get out here. | Get out is the full verb for a cab.
 line: Please stop here. | Drop itself.
 :::
 
@@ -135,7 +135,7 @@ Do not say "Left side lo.". Say "Please take a left.". Take a left is the line.
 
 Do not say "Straight jao.". Say "Please go straight.". Go straight is the line.
 
-Do not say "I will down here.". Say "I will get down here.". Get down is the verb.
+Do not say "I will down here.". Say "I will get out here.". Get out is the verb for a cab.
 
 Do not say "Stop here itself.". Say "Please stop here.". Itself is extra.
 
@@ -145,7 +145,7 @@ Do not say "Stop here itself.". Say "Please stop here.". Itself is extra.
 voice: en-US
 line: Please take a left. | Take a left is the line.
 line: Please go straight. | Go straight is the line.
-line: I will get down here. | Get down is the verb.
+line: I will get out here. | Get out is the verb for a cab.
 line: Please stop here. | Itself is extra.
 :::
 
@@ -218,7 +218,7 @@ line: It is near the metro. | A landmark.
 line: Please take a left. | A turn.
 line: Please go straight. | Straight.
 line: Please stop here. | Stop.
-line: I will get down here. | Get out.
+line: I will get out here. | Get out.
 line: I will pay in the app. | Payment.
 :::
 
@@ -353,7 +353,7 @@ In a standup or a short message, that one line is enough. Add a blocker or a que
 :::qa
 How do I say this outside work, without office words?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Please stop here. I will get down". Use this at home, with family or the people you live with. Say: "The driver is at the gate. I am coming down".
+Use this outside, with a driver, a shop, or a stranger. Say: "Please stop here. I will get out". Use this at home, with family or the people you live with. Say: "The driver is at the gate. I am coming down".
 
 You can also use the short turn: Please go to Palm Residency It is near the metro Drop me at the gate I will pay in the app
 :::

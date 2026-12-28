@@ -32,13 +32,13 @@ Purane docs mein controller ko doosra naam milta tha, lekin aaj ka shabd control
 
 ### Controller pe build mat chalao
 
-`agent any` tab bhi controller pe kaam daal sakta hai jab koi agent registered na ho. Yeh aadat kharab hai. Compile, tests, aur package agent pe rakho. Controller sirf orchestration kare. Busy controller pe log page bhi dheere kholta hai, kyunki CPU build aur UI ek hi process mein ladte hain. Echo ka load chhota hai, isliye sample safe hai. Jaise hi `sh` se test aayega, CPU agent pe chahiye.
+`agent any` tab bhi controller pe kaam daal sakta hai jab controller ke built-in node pe executors free hon, chahe asli agents registered hi kyun na hon. Ilaaj hai built-in node ke executors 0 karna, taaki `any` sirf asli agent chun sake. Yeh aadat kharab hai. Compile, tests, aur package agent pe rakho. Controller sirf orchestration kare. Busy controller pe log page bhi dheere kholta hai, kyunki CPU build aur UI ek hi process mein ladte hain. Echo ka load chhota hai, isliye sample safe hai. Jaise hi `sh` se test aayega, CPU agent pe chahiye.
 
 Busy agent ka ilaaj doosra agent hai, controller pe build chalana nahi. File mein label likhna usi ki taiyari hai. Abhi Gradle yahan start nahi ho raha, lekin agar asli run waiting pe atak jaaye to iska matlab us label se koi agent free nahi hai. Queue check karo, aur command ko controller pe mat shift karo.
 
 ### Label tag hai, scan nahi
 
-`label 'linux'` ka matlab hai sirf woh agents jo `linux` label ke saath registered hain. Jenkins disk ka operating system khud scan karke yeh naam nahi banata. Galat label de doge to job us machine pe ja sakti hai jisme JDK nahi hai. Ek se zyada agents same label rakh sakte hain. Scheduler unme se ek free agent chunta hai. Isliye ek tooti machine poori team ko nahi rokati, jab pool mein doosri machine ho.
+`label 'linux'` ka matlab hai sirf woh nodes jo `linux` label ke saath registered hain. Dhyaan do: controller ka built-in node bhi label rakh sakta hai, isliye agar kisi ne use `linux` label de diya to akela label build ko controller se nahi rokega; executors 0 rokega. Jenkins disk ka operating system khud scan karke yeh naam nahi banata. Galat label de doge to job us machine pe ja sakti hai jisme JDK nahi hai. Ek se zyada agents same label rakh sakte hain. Scheduler unme se ek free agent chunta hai. Isliye ek tooti machine poori team ko nahi rokati, jab pool mein doosri machine ho.
 
 Hostname file mein tab likho jab sach mein ek hi specific machine zaroori ho. Roz ke test ke liye label se pool milta hai. Label ek routing tag hai, secret nahi; security credentials aur branch protection se aati hai. Yahan label sirf itna kehta hai ki test linux agent pe chale, aur password file mein nahi hai.
 
@@ -60,7 +60,7 @@ Jab tools alag hon to label choose karo, kyunki `any` us agent ko bhi chun sakta
 
 ### Sample agent start nahi karta
 
-Example output sirf echo line hai. Is page ne koi node provision nahi kiya aur koi label register nahi hua. File padh kar dekho ki agent block stages se bahar hai, stage ke andar nahi: machine pehle chunti hai, phir kaam shuru hota hai. Ulta likhoge to shape tootega. Braces ki nesting dekho: `pipeline`, `agent`, `stage`, aur `steps`. Label single quotes mein ek string hai, brace nahi.
+Example output sirf echo line hai. Is page ne koi node provision nahi kiya aur koi label register nahi hua. File padh kar dekho ki is sample mein agent block stages se bahar hai: poori pipeline ke liye ek machine chunti hai, phir kaam shuru hota hai. Ek stage apna `agent` rakh sakti hai jab use alag machine chahiye, lekin tab files workspaces ke beech khud nahi jaati, isliye jab tak zaroorat na ho ek hi agent rakho. Braces ki nesting dekho: `pipeline`, `agent`, `stage`, aur `steps`. Label single quotes mein ek string hai, brace nahi.
 
 Apni team ka label `linux` na ho to naam badal dena, jaise `jdk21`, lekin pehle samajh lo ki label ek agreement hai. Echo ko baad mein asli test command se replace karna. Us din check karna ki agent pe JDK aur build tool hain. Account id aur asli secret is file mein nahi hain.
 

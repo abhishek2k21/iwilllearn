@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **4. Galti aur repair.** "This is bad code. Did you even test it?" mat bolo. "This will double charge on retry. Can we store the key first?" bolo.
 - **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
 - **5. Edge.** Agar ending gir jaye to line do baar bolo.
+ **Sudhaar:** Sirf key store karna kaafi nahi: key call ke saath bhejo aur result atomically record karo, taaki retry pehla outcome hi lautaaye.
 
 ## Practice Questions
 

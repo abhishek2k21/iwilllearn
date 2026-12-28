@@ -8,7 +8,7 @@ tags: [expert, career, english]
 interview:
   prompt: "Open a meeting in 60 seconds: state the one decision needed, the time you will take, and who decides, instead of reading status updates."
   junior: "Hello everyone, today meeting is there, everyone please give your updates one by one slowly."
-  senior: "Thanks, everyone. We have thirty minutes and one decision: do we ship on Friday or hold? Updates can go on email. I will summarise the facts, and our lead will take the final call at the end."
+  senior: "Thanks, everyone. We have thirty minutes and one decision: do we ship on Friday or hold? Updates can go on email. I will summarise the facts, and our lead will make the final call at the end."
 ---
 
 ## Introduction
@@ -51,7 +51,7 @@ Let us just discuss se meeting khuli rehti hai. Decision ke bina 25 minute barba
 
 Char line ka chhota turn kaafi hai. Notes mat dekho.
 
-Friday ship karna hai ya nahi. A refund bug ke saath. B Monday tak. Priya 4 baje tak decide karegi. English mein wahi turn: The decision we need today is whether we ship on Friday. Option A is ship with the known refund bug. Option B is wait until Monday. Priya decides by 4. Phir sawal: Who decides, and by when? Kaun decide karega, aur kab tak.
+Friday ship karna hai ya nahi. A refund bug ke saath. B Monday tak. Priya 4 baje tak decide karegi. English mein wahi turn: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug. Option B is to wait until Monday. Priya decides by 4. Phir sawal: Who decides, and by when? Kaun decide karega, aur kab tak.
 
 ### 3.2 Kaun sun raha hai
 
@@ -102,7 +102,7 @@ line: We need to decide: wait for this cab or take the metro. | Cab ka wait ya m
 line: The decision is whether we order in or cook. | Order karein ya khud banayein.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 line: Who decides, and by when? | Kaun decide karega, aur kab tak.
-line: Option A is ship with the known refund bug. | Turn ki doosri line, detail ke liye.
+line: Option A is to ship with the known refund bug. | Turn ki doosri line, detail ke liye.
 :::
 
 Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
@@ -185,11 +185,11 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Do line bolo: fact, phir ek detail.
 
 :::answer
-**Jawab:** Model: The decision we need today is whether we ship on Friday. Option A is ship with the known refund bug. Agar decision pehle ho chuka hai, meeting cancel karo aur note bhejo.
+**Jawab:** Model: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug. Agar decision pehle ho chuka hai, meeting cancel karo aur note bhejo.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
-3. Yeh shabd clear rakho: The decision we need today is whether we ship on Friday. Option A is ship with the known refund bug.
+3. Yeh shabd clear rakho: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug.
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
 **Edges:** Agar decision pehle ho chuka hai, meeting cancel karo aur note bhejo.

@@ -63,7 +63,7 @@ Uber box sirf homepage reference hai, unka on-call schedule nahi; aapki apni tea
 
 ### 4.1 Fields
 
-JSON mein `name`, `consumer: "alerts"`, `schedule.interval`, aur `params` (`index`, `filter`, `threshold`, aur `window`) diye gaye hain. Example output confirm karta hai ki rule ka syntax valid hai aur yeh fire nahi hua.
+JSON mein `name`, `consumer: "alerts"`, `rule_type_id: ".es-query"`, `schedule.interval`, aur `params` diye gaye hain: query, `threshold` ek array mein `thresholdComparator` ke saath, aur window `timeWindowSize` aur `timeWindowUnit` mein. Akeli rule kuch bhejti nahi; notification ke liye `actions` mein connector ki entry chahiye, aur yahan khali list jaan-boojh kar hai. Example output rule ka shape confirm karta hai aur yeh fire nahi hua.
 
 `filter` string mein escaped quotes hain kyunki KQL ke quotes ek JSON string ke andar likhe gaye hain. `app-logs` aur `checkout` dono lesson placeholders hain.
 
@@ -85,13 +85,20 @@ Yeh alert rule shape asli config ka shape hai. Koi cluster stat invent nahi kiya
 {
   "name": "checkout-error-lesson",
   "consumer": "alerts",
+  "rule_type_id": ".es-query",
   "schedule": { "interval": "1m" },
   "params": {
-    "index": "app-logs",
-    "filter": "level: \"ERROR\" and service: \"checkout\"",
-    "threshold": 20,
-    "window": "5m"
-  }
+    "searchType": "esQuery",
+    "esQuery": "{\"query\":{\"bool\":{\"filter\":[{\"term\":{\"level\":\"ERROR\"}},{\"term\":{\"service\":\"checkout\"}}]}}}",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "threshold": [20],
+    "thresholdComparator": ">",
+    "aggType": "count",
+    "groupBy": "all",
+    "size": 100
+  },
+  "actions": []
 }
 ```
 

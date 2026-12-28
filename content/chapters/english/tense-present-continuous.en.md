@@ -3,12 +3,12 @@ title: "Present Continuous"
 slug: tense-present-continuous
 section: english
 code: none
-description: "I am working right now You are in the middle of the work at this minute. Use it for what is happening now, or for a temporary plan today. I am working from home today. Keep a daily habit in the simple present."
+description: "I am working right now. You are in the middle of the work at this minute. Use it for what is happening now, or for a temporary plan today. I am working from home today. Keep a daily habit in the simple present."
 tags: [tense, career, english]
 interview:
   prompt: "Your manager pings to ask where you are and what you are doing right now. Answer for this minute, and separate it from your usual routine."
   junior: "I work from home and I debug the payment issue. Every day I work like this only, today also same work is going on from morning."
-  senior: "I am working from home today, and right now I am debugging the payment issue. Normally I am in office on weekdays, but today is an exception."
+  senior: "I am working from home today, and right now I am debugging the payment issue. Normally I am in the office on weekdays, but today is an exception."
 ---
 
 ## Introduction
@@ -37,7 +37,7 @@ Earlier: What is already finished is not this line. Right now: I am working righ
 
 Am, is, or are, then verb-ing.
 
-I am working. She is working. They are working. Do not drop am or are. I working is unfinished. Right now, at the moment, and a temporary today belong here. Do not put this tense with every day.
+I am working. She is working. They are working. Do not drop am or are. I working is unfinished. Right now, at the moment, and a temporary today belong here. For a permanent habit, every day usually takes the simple present. The continuous with every day means a temporary period: I am working every day this week.
 
 ### 2.2 Five shapes
 
@@ -71,7 +71,7 @@ The ing form alone is not enough. Without am, is, or are, the line stays broken.
 
 Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
 
-If you stall on the repair, say "Let me think." and then "I am working right now". I am working in Pune every day puts a habit in the wrong tense. For every day, say I work in Pune.
+If you stall on the repair, say "Let me think." and then "I am working right now". I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
 
 ## 5. Mistakes to drop
 
@@ -185,19 +185,19 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: I am working right now. I am looking at the logs. I am working in Pune every day puts a habit in the wrong tense. For every day, say I work in Pune.
+**Answer:** Model: I am working right now. I am looking at the logs. I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I am working right now. I am looking at the logs.
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** I am working in Pune every day puts a habit in the wrong tense. For every day, say I work in Pune.
+**Edges:** I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
 :::
 
 ## Assignment
 
-Today, say "I am working right now" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. I am working in Pune every day puts a habit in the wrong tense. For every day, say I work in Pune.
+Today, say "I am working right now" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
 
 ## Q&A
 
@@ -214,7 +214,7 @@ In what order do the pieces of the line come?
 ---
 Am, is, or are, then verb-ing. I am working. She is working. They are working. Do not drop am or are. I working is unfinished.
 
-Right now, at the moment, and a temporary today belong here. Do not put this tense with every day.
+Right now, at the moment, and a temporary today belong here. For a permanent habit, every day usually takes the simple present. The continuous with every day means a temporary period: I am working every day this week.
 :::
 
 :::qa

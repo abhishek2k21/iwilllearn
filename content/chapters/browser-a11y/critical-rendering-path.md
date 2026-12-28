@@ -142,6 +142,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Layout aur paint.** Layout and paint woh idea hai jiska naam pehle lena chahiye. Layout boxes nikaalta hai. Paint unhe bharta hai. Width badalne pe layout chalta hai. Colour badalne pe aksar nahi. Amazon badge ka colour badal sakta hai bina product title ko hilaye. Loop mein layout padhna, jaise scroll pe offsetWidth, extra layout karwata hai. Motion ke liye transform prefer karo taaki boxes sthir rahein. Bolte waqt layout ko paint se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Gate kaho, kaho render tree se kya bahar jaata hai, aur layout versus paint kaho. Amazon ki do files gate aur visible path dikhati hain. Agar woh jump poochein to reserved image box ka zikr karo. Millisecond quote mat karo. Bolte waqt path ko number se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Extra CSS is path ko lamba karti hai.
+ **Sudhaar:** Browser poora document aane se pehle progressive paint kar sakta hai; head ki stylesheet uske baad ke rendering ko rokti hai. Transform/opacity aksar layout chhodte hain, par paint phir bhi ho sakta hai.
 
 ## Practice Questions
 

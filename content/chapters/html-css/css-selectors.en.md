@@ -61,7 +61,7 @@ The universal selector * matches every element. Its specificity weight is zero, 
 
 ### 2.2 class and id
 
-A class selector is written with a dot: .price. It matches every element whose class list includes price. In HTML, class="card price" is two classes. In CSS, .card and .price are different selectors. One element can take many classes. An id selector is written with a hash: #hero. An id should be unique on the page. Giving two elements the same id is an HTML mistake, even if CSS still grabs the first. Prefer a class for styling. Keep an id when the page needs to jump to that one place, such as href="#hero".
+A class selector is written with a dot: .price. It matches every element whose class list includes price. In HTML, class="card price" is two classes. In CSS, .card and .price are different selectors. One element can take many classes. An id selector is written with a hash: #hero. An id should be unique on the page. Giving two elements the same id is an HTML mistake; CSS will style both matches, while getElementById and a #fragment jump only reach the first. Prefer a class for styling. Keep an id when the page needs to jump to that one place, such as href="#hero".
 
 A class name should say the job, not the color. .price is fine. .green breaks the day the design turns brown. One class should do one job. If the price is both bold and green, those can live in one component class when they always arrive together. An id selector is very strong. To override #hero p you need another id or !important, and both are expensive. Select the parts inside a card with classes, not the whole tree with an id.
 

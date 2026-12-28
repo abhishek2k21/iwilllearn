@@ -37,13 +37,13 @@ Said: She said that the logs were empty. Told: She told me that the build was re
 
 Say ke baad insaan bina to ke nahi aata.
 
-He said that the build was red. He told me that the build was red. He said me that galat hai. Careful speech mein time peeche khisakta hai: I am blocked se She said she was blocked. Tomorrow uske muh se aaj kal ban sakta hai: She said she would deploy the next day. Agar aaj bhi sach ho to shift zaroori nahi: She said the sky is blue. Kaam pe shift safe hai.
+He said that the build was red. He told me that the build was red. He said me that galat hai. Careful speech mein time peeche khisakta hai: I am blocked se She said she was blocked. Uska tomorrow aapke muh se the next day ban sakta hai: She said she would deploy the next day. Agar aaj bhi sach ho to shift zaroori nahi: She said the sky is blue. Kaam pe shift safe hai.
 
 ### 2.2 Doosra hissa
 
-Tomorrow uske muh se aaj kal ban sakta hai: She said she would deploy the next day.
+Uska tomorrow aapke muh se the next day ban sakta hai: She said she would deploy the next day.
 
-Tomorrow uske muh se aaj kal ban sakta hai: She said she would deploy the next day. Agar aaj bhi sach ho to shift zaroori nahi: She said the sky is blue. Kaam pe shift safe hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Priya said that the logs were empty" pe wapas aao.
+Uska tomorrow aapke muh se the next day ban sakta hai: She said she would deploy the next day. Agar aaj bhi sach ho to shift zaroori nahi: She said the sky is blue. Kaam pe shift safe hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Priya said that the logs were empty" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
@@ -51,7 +51,7 @@ Tomorrow uske muh se aaj kal ban sakta hai: She said she would deploy the next d
 
 Char line ka chhota turn kaafi hai. Notes mat dekho.
 
-Priya ne kaha logs khaali the, build red thi, Ravi kal deploy karega, maine poocha tests pass hue ya nahi. English mein wahi turn: Priya said that the logs were empty. She told me the build was red. Ravi said he would deploy tomorrow. I asked whether the tests had passed. Phir sawal: What did she say about the logs? Logs ke baare mein usne kya kaha.
+Priya ne kaha logs khaali the, build red thi, Ravi agle din deploy karega, maine poocha tests pass hue ya nahi. English mein wahi turn: Priya said that the logs were empty. She told me the build was red. Ravi said he would deploy the next day. I asked whether the tests had passed. Phir sawal: What did she say about the logs? Logs ke baare mein usne kya kaha.
 
 ### 3.2 Kaun sun raha hai
 
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: My manager said that the demo stays on Friday. Agar ending gir jaye to line do baar bolo.
@@ -144,17 +144,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: He told me that the build was red. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: He told me that the build was red. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: He told me that the build was red
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -215,7 +215,7 @@ Line ke hisse kis order mein aate hain?
 ---
 Say ke baad insaan bina to ke nahi aata. He said that the build was red. He told me that the build was red. He said me that galat hai. Careful speech mein time peeche khisakta hai: I am blocked se She said she was blocked.
 
-Tomorrow uske muh se aaj kal ban sakta hai: She said she would deploy the next day. Agar aaj bhi sach ho to shift zaroori nahi: She said the sky is blue. Kaam pe shift safe hai.
+Uska tomorrow aapke muh se the next day ban sakta hai: She said she would deploy the next day. Agar aaj bhi sach ho to shift zaroori nahi: She said the sky is blue. Kaam pe shift safe hai.
 :::
 
 :::qa
@@ -239,7 +239,7 @@ Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
 ---
 Driver ne kaha bridge band hai. Usne kaha dinner ready hai.
 
-Priya ne kaha logs khaali the, build red thi, Ravi kal deploy karega, maine poocha tests pass hue ya nahi.
+Priya ne kaha logs khaali the, build red thi, Ravi agle din deploy karega, maine poocha tests pass hue ya nahi.
 :::
 
 :::qa

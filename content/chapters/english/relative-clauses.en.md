@@ -3,7 +3,7 @@ title: "Relative Clauses"
 slug: relative-clauses
 section: english
 code: none
-description: "The engineer who owns the service is on leave The engineer, the one who owns the service, is on leave. Who is for a person. Who is for people. That or which is for things. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one."
+description: "The engineer who owns the service is on leave. The engineer, the one who owns the service, is on leave. Who is for a person. Who is for people. That or which is for things. That can also be for people: the engineer that owns it. That can also be for people: the engineer that owns it. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one."
 tags: [intermediate, career, english]
 interview:
   prompt: "The interviewer asks which engineer owns the payment service and which bug came back. Answer with who for the person and that for the bug, in full sentences."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person. Who is for people. That or which is for things. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person. Who is for people. That or which is for things. That can also be for people: the engineer that owns it. That can also be for people: the engineer that owns it. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "The engineer which owns the service is on leave" into "The engineer who owns the service is on leave". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person.
 
-Who is for people. That or which is for things. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Who is for people. That or which is for things. That can also be for people: the engineer that owns it. That can also be for people: the engineer that owns it. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -130,7 +130,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The pull request that failed the tests is still open. If an ending drops, say the line twice.
@@ -143,17 +143,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: The engineer who owns the service is on leave. A head shake is not a sentence.
+**Answer:** Model: The engineer who owns the service is on leave. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: The engineer who owns the service is on leave
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -204,7 +204,7 @@ Today, say "The engineer who owns the service is on leave" to a colleague in the
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person. Who is for people. That or which is for things. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one.
+Keep this line ready: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person. Who is for people. That or which is for things. That can also be for people: the engineer that owns it. That can also be for people: the engineer that owns it. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

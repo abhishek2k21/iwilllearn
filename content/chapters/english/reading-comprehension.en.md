@@ -3,7 +3,7 @@ title: "Reading Comprehension"
 slug: reading-comprehension
 section: english
 code: none
-description: "The point of this note is that the rollout is paused The point of the note: the rollout is paused. Do not read the whole note aloud. For a work note: question first, then the headings, then the first line of each paragraph. Then say the point in one line. Do not open a dictionary on every word."
+description: "The point of this note is that the rollout is paused. The point of the note: the rollout is paused. Do not read the whole note aloud. For a work note: question first, then the headings, then the first line of each paragraph. Then say the point in one line. Do not open a dictionary on every word."
 tags: [advanced, career, english]
 interview:
   prompt: "The interviewer shares a long email about a paused rollout and asks for the main point in one line. Do not read the note back; give the point and the next step."
@@ -37,7 +37,7 @@ Question: Three questions first. Headings: Use the headings as a map. First line
 
 Write three questions first.
 
-When does the rollout stay paused? Which test caused it? When is the next update? While you read, pick the answers. Leave the rest of the detail for later. In a meeting, do not read the whole paragraph. The point is that the rollout is paused until Friday. Then stop. Give detail if someone asks.
+Until when is the rollout paused? Which test caused it? When is the next update? While you read, pick the answers. Leave the rest of the detail for later. In a meeting, do not read the whole paragraph. The point is that the rollout is paused until Friday. Then stop. Give detail if someone asks.
 
 ### 2.2 The second piece
 
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The point is that we need a decision, not more logs. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: The point is that the rollout is paused until Friday. A head shake is not a sentence.
+**Answer:** Model: The point is that the rollout is paused until Friday. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: The point is that the rollout is paused until Friday
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -213,7 +213,7 @@ If you stop in the middle, say "Let me think." and come back to the same line. D
 :::qa
 In what order do the pieces of the line come?
 ---
-Write three questions first. When does the rollout stay paused? Which test caused it? When is the next update? While you read, pick the answers. Leave the rest of the detail for later.
+Write three questions first. Until when is the rollout paused? Which test caused it? When is the next update? While you read, pick the answers. Leave the rest of the detail for later.
 
 In a meeting, do not read the whole paragraph. The point is that the rollout is paused until Friday. Then stop. Give detail if someone asks.
 :::

@@ -3,7 +3,7 @@ title: Modals
 slug: modals
 section: english
 code: none
-description: "Could you review this today? A polite request for a review today. Softer than can, far from must. Can is ability or an informal request. Could is a polite request or a past ability. Should is advice. Must is a strong need. Might is possible. Will is a promise. Same fact, different power."
+description: "Could you review this today? A polite request for a review today. Softer than can, far from must. Can is ability or an informal request. Could is a polite request, a past ability, or a possibility. Should is advice. Must is a strong need. Might is possible. Will is a future or a promise. Same fact, different power."
 tags: [intermediate, career, english]
 interview:
   prompt: "Ask a teammate for a review today in 45 seconds, softening the request with could, giving advice with should, and stating one strong need with must."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Could you review this today?" A polite request for a review today. Softer than can, far from must. Can is ability or an informal request. Could is a polite request or a past ability. Should is advice. Must is a strong need. Might is possible. Will is a promise. Same fact, different power. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "Could you review this today?" A polite request for a review today. Softer than can, far from must. Can is ability or an informal request. Could is a polite request, a past ability, or a possibility. Should is advice. Must is a strong need. Might is possible. Will is a future or a promise. Same fact, different power. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I can able to finish it today" into "I can finish it today". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Could you review this today?" A polite request for a review today. Softer than can, far from must.
 
-Can is ability or an informal request. Could is a polite request or a past ability. Should is advice. Must is a strong need. Might is possible. Will is a promise. Same fact, different power. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Can is ability or an informal request. Could is a polite request, a past ability, or a possibility. Should is advice. Must is a strong need. Might is possible. Will is a future or a promise. Same fact, different power. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -43,7 +43,7 @@ I can do it. Not I can to do it. Not I can able to. If you want able, say I am a
 
 Change the person, not the fact.
 
-Keep the fact and change the person. For yourself: I can finish it today. For she: She can finish it today. For they: They can finish it today. As a question: Can you finish it today? As a negative: I cannot finish it today. Say all five out loud. If the she-line loses its ending, say that line two more times. That ending is the one speakers drop when they are nervous.
+Keep the fact and change the person. For yourself: I can finish it today. For she: She can finish it today. For they: They can finish it today. As a question: Can you finish it today? As a negative: I cannot finish it today. Say all five out loud. Notice can does not change for she: She can, never She cans. Say that line two more times.
 
 ## 3. Three situations, one fact
 
@@ -205,7 +205,7 @@ Today, say "Could you review this today?" to a colleague in the office, then add
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "Could you review this today?" A polite request for a review today. Softer than can, far from must. Can is ability or an informal request. Could is a polite request or a past ability. Should is advice. Must is a strong need. Might is possible. Will is a promise. Same fact, different power.
+Keep this line ready: "Could you review this today?" A polite request for a review today. Softer than can, far from must. Can is ability or an informal request. Could is a polite request, a past ability, or a possibility. Should is advice. Must is a strong need. Might is possible. Will is a future or a promise. Same fact, different power.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

@@ -107,7 +107,7 @@ voice: en-US
 line: Agent: How can I help you? | The opening.
 line: Kabir: I am calling about a failed payment of 499. | Amount and problem.
 line: Agent: Reference number? | They need the id.
-line: Kabir: A for August, B for Builder, 4 9 2. | Spell it.
+line: Kabir: A for Alpha, B for Bravo, 4 9 2. | Spell it.
 line: Agent: I see it. It will reverse in three working days. | The answer.
 line: Kabir: Three working days. Could I have a case number? | Repeat and ask.
 line: Agent: Case 7781. | The number.
@@ -119,7 +119,7 @@ line: Kabir: 7781. Thank you. | Confirm.
 1. Agent says "How can I help you?". The opening.
 2. Kabir says "I am calling about a failed payment of 499.". Amount and problem.
 3. Agent says "Reference number?". They need the id.
-4. Kabir says "A for August, B for Builder, 4 9 2.". Spell it.
+4. Kabir says "A for Alpha, B for Bravo, 4 9 2.". Spell it.
 5. Agent says "I see it. It will reverse in three working days.". The answer.
 6. Kabir says "Three working days. Could I have a case number?". Repeat and ask.
 7. Agent says "Case 7781.". The number.
@@ -135,7 +135,7 @@ Do not say "My money is cut.". Say "The amount left my account.". Left my accoun
 
 Do not say "Please do the needful on my payment.". Say "Please reverse the payment.". Reverse names the action.
 
-Do not say "Who is speaking?". Say "Who am I speaking with?". The full question on a call.
+"Who is speaking?" is correct, but short. On a call, the fuller question is "Who am I speaking with?".
 
 Do not say "Line is engaged from my side.". Say "I cannot get through. The line stays busy.". The line stays busy is plain.
 
@@ -215,7 +215,7 @@ voice: en-US
 line: I am calling about a failed payment. | Open the call.
 line: The amount was 499. | The amount.
 line: The reference is on my screen. | You have the id.
-line: A for August, B for Builder. | Spell a letter.
+line: A for Alpha, B for Bravo. | Spell a letter.
 line: Please hold. I will wait. | Accept a hold.
 line: I am still here. | After the hold.
 line: Could you repeat the case number? | Confirm.

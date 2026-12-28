@@ -3,7 +3,7 @@ title: "Scripts: Project, HR, Client"
 slug: scripts-project-hr-client
 section: english
 code: none
-description: "The project cut the nightly run from forty minutes to eighteen The project cut a nightly run from forty minutes to eighteen. One result. Three scripts: project, HR, client. Project is problem, action, result. HR is notice period and city. Client is status and the ask."
+description: "The project cut the nightly run from forty minutes to eighteen. The project cut a nightly run from forty minutes to eighteen. One result. Three scripts: project, HR, client. Project is problem, action, result. HR is notice period and city. Client is status and the ask."
 tags: [practice, career, english]
 interview:
   prompt: "Walk through your project in problem, action, result order, then answer HR on notice period and city, then give a client status with one clear ask."
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The fix is in. I need a yes or a no on Friday. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: I split the flaky cases. The run went from forty minutes to eighteen. A head shake is not a sentence.
+**Answer:** Model: I split the flaky cases. The run went from forty minutes to eighteen. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I split the flaky cases. The run went from forty minutes to eighteen
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

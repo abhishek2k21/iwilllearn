@@ -26,21 +26,21 @@ For example, `http://127.0.0.1:8080/health` asks this machine on port `8080` for
 
 ### Address, port, and what the error means
 
-When you request a URL by hostname, three steps happen: DNS resolves the name, TCP connects to the port on that IP address, and HTTP sends the path. A wrong hostname fails DNS, a wrong IP hits the wrong machine, and a wrong port hits no listener (or the wrong service). *Connection refused* means your packet reached the machine and nothing is listening on that port, whereas a *timeout* means no reply ever came back—usually dropped by a firewall or routing path.
+When you request a URL by hostname, three steps happen: DNS resolves the name, TCP connects to the port on that IP address, and HTTP sends the path. A wrong hostname fails DNS, a wrong IP hits the wrong machine, and a wrong port hits no listener (or the wrong service). *Connection refused* means your packet reached the machine and was actively rejected, usually because nothing is listening on that port, though a firewall REJECT rule produces the same answer, whereas a *timeout* means no reply ever came back—usually dropped by a firewall or routing path.
 
-`localhost` often resolves to both `127.0.0.1` and IPv6 `::1` (`::` listens on all IPv6 interfaces), so never assume a service is down from the IPv4 line alone—it might be listening on IPv6. Only one process can bind a given address and port at a time; binding twice triggers "address already in use", so confirm the existing PID before stopping it (`8080` and `4242` here are demo ports).
+`localhost` often resolves to both `127.0.0.1` and IPv6 `::1` (`::` listens on all IPv6 interfaces), so never assume a service is down from the IPv4 line alone—it might be listening on IPv6. Normally only one process can bind a given address and port at a time; binding twice triggers "address already in use". The exceptions an interviewer likes: `SO_REUSEADDR` lets a restarting server bind despite sockets in `TIME_WAIT`, and `SO_REUSEPORT` deliberately lets several processes share one address and port for load balancing, so confirm the existing PID before stopping it (`8080` and `4242` here are demo ports).
 
 A socket moves through bind, listen, and accept: `LISTEN` means waiting for connections (with peer `0.0.0.0:*`), while `ESTAB` means an active established connection.
 
 ### ss and the process
 
-`ss -lntp` is your everyday socket command: `-l` shows listening sockets, `-n` skips slow DNS lookups, `-t` filters to TCP, and `-p` shows the owning process (which may require elevated permissions; `-u` shows UDP). `ss` replaces the older `netstat` on modern Linux.
+`ss -lntp` is your everyday socket command: `-l` shows listening sockets, `-n` skips slow DNS lookups, `-t` filters to TCP, and `-p` shows the owning process (without root you only see your own processes, so an empty process column often means someone else's listener; `-u` shows UDP). On a `LISTEN` line, `Recv-Q` is the current connection backlog waiting to be accepted, so a growing value means the app is not accepting fast enough. `ss` replaces the older `netstat` on modern Linux.
 
 Use `ss -lnt sport = :8080` to filter to one port after checking the full list, and drop `-l` when you want to see `ESTAB` client connections instead of just listeners. When a port is busy, find the PID with `ss -lntp` (or `lsof -i :8080`), confirm the command with `ps -p`, send `kill -15`, and re-run `ss`—checking IPv6 lines too so a `::` listener doesn't stay behind.
 
 ### curl, ping, and the order of debug
 
-`curl` fetches HTTP responses: `-s` hides progress bars, `-S` keeps errors visible, `-o /dev/null` discards the body, and `-w "%{http_code}"` prints the status code. Crucially, without `--fail` (`-f`), `curl` exits `0` even on a `404` or `500` because the HTTP transfer completed; `--fail` makes HTTP `400+` exit `22` so `set -e` scripts stop properly.
+`curl` fetches HTTP responses: `-s` hides progress bars, `-S` keeps errors visible, `-o /dev/null` discards the body, and `-w "%{http_code}"` prints the status code. Crucially, without `--fail` (`-f`), `curl` exits `0` even on a `404` or `500` because the HTTP transfer completed; `--fail` makes HTTP `400+` exit `22` so `set -e` scripts stop properly, at the cost of hiding the error body; `--fail-with-body` keeps both the non-zero exit and the body.
 
 `-I` requests headers only (some servers return `405` if `HEAD` is disabled), `-L` follows redirects like `301`, and `-v` prints full request/response details (never share `-v` logs containing auth tokens). `http://` defaults to port `80`, `https://` to `443`, and `-k` skips TLS certificate checks for local demos only.
 

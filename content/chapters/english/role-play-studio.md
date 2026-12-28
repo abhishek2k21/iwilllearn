@@ -57,7 +57,7 @@ Scene late order. Aaj customer. Kal agent. Char lines. English mein wahi turn: T
 
 Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
 
-Office: "Today I am the reviewer. Tomorrow I am the author of the pull request." — Aaj reviewer. Kal pull request ka author. Street: "Today I am the passenger. Tomorrow I am the driver asking for the gate." — Aaj passenger. Kal driver jo gate poochta hai. Home: "Today I tell the day. Tomorrow I ask how was your day." — Aaj din sunata hoon. Kal poochta hoon din kaisa tha. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Today I am the reviewer. Tomorrow I am the author of the pull request." — Aaj reviewer. Kal pull request ka author. Street: "Today I am the passenger. Tomorrow I am the driver asking for the gate." — Aaj passenger. Kal driver jo gate poochta hai. Home: "Today I tell the day. Tomorrow I ask, "How was your day?"." — Aaj din sunata hoon. Kal poochta hoon din kaisa tha. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
 
 ## 4. Galti aur repair
 
@@ -99,7 +99,7 @@ voice: en-US
 line: I will say both sides, then swap tomorrow. | Dono side bolunga, kal side badal dunga.
 line: Today I am the reviewer. Tomorrow I am the author of the pull request. | Aaj reviewer. Kal pull request ka author.
 line: Today I am the passenger. Tomorrow I am the driver asking for the gate. | Aaj passenger. Kal driver jo gate poochta hai.
-line: Today I tell the day. Tomorrow I ask how was your day. | Aaj din sunata hoon. Kal poochta hoon din kaisa tha.
+line: Today I tell the day. Tomorrow I ask, "How was your day?". | Aaj din sunata hoon. Kal poochta hoon din kaisa tha.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 line: Which side am I skipping? | Kaun si side chhod raha hoon?
 line: I am the customer. | Turn ki doosri line, detail ke liye.
@@ -130,7 +130,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: Today I am the reviewer. Tomorrow I am the author of the pull request. Agar ending gir jaye to line do baar bolo.
@@ -143,17 +143,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: I will say both sides, then swap tomorrow. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I will say both sides, then swap tomorrow. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I will say both sides, then swap tomorrow
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.

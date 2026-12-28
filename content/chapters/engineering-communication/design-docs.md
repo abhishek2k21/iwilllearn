@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
 - **4. Galti aur repair.** "We should just build it, docs are waste" mat bolo. "The problem is double charge. Option A is a lock. Option B is an idempotency key. We pick B" bolo.
 - **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+ **Sudhaar:** Design doc ka trigger sirf do hafte nahi hai: risk, kai teams, ya mushkil rollback ho to chhota kaam bhi doc maangta hai. Lock parallel retry rokta hai, success ke baad wali retry nahi; idempotency key retry ko hi safe banata hai.
 
 ## Practice Questions
 

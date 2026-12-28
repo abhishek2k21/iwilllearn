@@ -29,7 +29,7 @@ Phone voice memo. Ek minute. Suno aur paanch cheezein: pace race to nahi, comma 
 
 Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
 
-Pace: Tez race nahi. Pause: Comma pe ruko. Stress: Important word pe zor. Sound: Ek sound, jaise v ya th. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Pace: Tez race nahi. Pause: Comma pe ruko. Stress: Important word pe zor. Filler: Lamba umm ginna hai. Sound: Ek sound, jaise v ya th. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 
 ## 2. Line kaise banti hai
 
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: Stress was on build, which is what I wanted. Agar ending gir jaye to line do baar bolo.
@@ -144,17 +144,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: One take. I rushed the word build. I will say that word again. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: One take. I rushed the word build. I will say that word again. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: One take. I rushed the word build. I will say that word again
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.

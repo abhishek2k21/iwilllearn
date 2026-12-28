@@ -37,7 +37,7 @@ Question: Pehle teen sawal. Headings: Headings se nakshe jaisa dekho. First line
 
 Teen sawal pehle likho.
 
-Rollout kab rukega? Kis test ki wajah se? Agli update kab? Padhte waqt unke jawab chun lo. Baaki detail baad mein. Meeting mein poora paragraph mat padho. The point is that the rollout is paused until Friday. Phir ruk jao. Koi pooche to detail do.
+Rollout kab tak ruka hai? Kis test ki wajah se? Agli update kab? Padhte waqt unke jawab chun lo. Baaki detail baad mein. Meeting mein poora paragraph mat padho. The point is that the rollout is paused until Friday. Phir ruk jao. Koi pooche to detail do.
 
 ### 2.2 Doosra hissa
 
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: The point is that we need a decision, not more logs. Agar ending gir jaye to line do baar bolo.
@@ -144,17 +144,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: The point is that the rollout is paused until Friday. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: The point is that the rollout is paused until Friday. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: The point is that the rollout is paused until Friday
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -213,7 +213,7 @@ Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi 
 :::qa
 Line ke hisse kis order mein aate hain?
 ---
-Teen sawal pehle likho. Rollout kab rukega? Kis test ki wajah se? Agli update kab? Padhte waqt unke jawab chun lo. Baaki detail baad mein.
+Teen sawal pehle likho. Rollout kab tak ruka hai? Kis test ki wajah se? Agli update kab? Padhte waqt unke jawab chun lo. Baaki detail baad mein.
 
 Meeting mein poora paragraph mat padho. The point is that the rollout is paused until Friday. Phir ruk jao. Koi pooche to detail do.
 :::

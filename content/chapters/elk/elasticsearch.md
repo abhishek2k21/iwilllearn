@@ -49,7 +49,7 @@ Amazon box ka matlab yeh nahi ki unka search cluster yahan describe hai; yeh bas
 
 ### 3.1 Create empty
 
-Documents likhne se pehle hamesha explicit mapping ke saath index define karo; warna Elasticsearch field types khud guess karta hai aur `cid` ko `text` bana sakta hai. Hamara sample saare types saaf likh deta hai.
+Documents likhne se pehle hamesha explicit mapping ke saath index define karo; warna dynamic mapping guess karta hai, aur string field `text` ban jaata hai `.keyword` sub-field ke saath, isliye exact matching `cid.keyword` se phir bhi chalta hai par aggregations aur sorting ko wahi sub-field chahiye, 256 characters se lambi values default `ignore_above` se keyword copy se gir jaati hain, aur pehle document ka shape guess ko bandh deta hai. Hamara sample saare types saaf likh deta hai.
 
 Bulk write aage ka topic hai; abhi ke liye pichle chapter ke document shape ko mapping se match karo (`cid` as `keyword`, `msg` as `text`), aur kabhi secret fields mat bhejo.
 

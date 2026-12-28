@@ -3,7 +3,7 @@ title: "Tech Pronunciation"
 slug: tech-pronunciation
 section: english
 code: none
-description: "The cache is stale and the queue is long Say cache like the money word cash. Say queue like the letter Q. These words come up in meetings every week. The wrong sound makes people hear a different word. There is no phonetic alphabet here. The sound is described with ordinary words."
+description: "The cache is stale and the queue is long. Say cache like the money word cash. Say queue like the letter Q. These words come up in meetings every week. The wrong sound makes people hear a different word. There is no phonetic alphabet here. The sound is described with ordinary words."
 tags: [advanced, career, english]
 interview:
   prompt: "Explain a caching issue on a call using cache, queue, and schema. Pronounce each word the way the team expects, so nobody hears a different word."
@@ -39,7 +39,7 @@ Cache: Like cash, the money word. Not catch. Queue: Like the letter Q. Kyoo. SQL
 
 Cache: say it like cash, the money word.
 
-Not catch, and not cash-ay. Queue: kyoo, like the letter Q. Kubernetes: koo-ber-NET-eez, with the strongest beat on NET. SQL: ess cue ell. Sequel is also heard. In this course, practise ess cue ell, so you can spell it as well. GIF: a hard g, as in give, so it sits next to if. A j as in gym is also heard. In this course, keep the hard g so you do not hesitate. Asynchronous: ay-SINK-ruh-nus, the strongest beat on SINK. Teams often shorten it to AY-sink. Router, the network device: say ROO-ter, like root plus er. You will also hear RAU-ter, where the first part rhymes with how. It is the same device. Library: LYE-bruh-ree, the strongest beat on the first part.
+Not catch, and not cash-ay. Queue: kyoo, like the letter Q. Schema: SKEE-muh, with a hard k sound, not shema. Schema: SKEE-muh, with a hard k sound, not shema. Kubernetes: koo-ber-NET-eez, with the strongest beat on NET. SQL: ess cue ell. Sequel is also heard. In this course, practise ess cue ell, so you can spell it as well. GIF: a hard g, as in give, so it sits next to if. A j as in gym is also heard. In this course, keep the hard g so you do not hesitate. Asynchronous: ay-SINK-ruh-nus, the strongest beat on SINK. Teams often shorten it to AY-sink. Router, the network device: say ROO-ter, like root plus er. You will also hear RAU-ter, where the first part rhymes with how. It is the same device. Library: LYE-bruh-ree, the strongest beat on the first part.
 
 Practise ROO-ter for the router, root plus er. If a teammate in the US says RAU-ter, with the first part like how, it is the same word. Do not freeze. Say yes and continue.
 
@@ -135,7 +135,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The asynchronous job is still in the queue. If an ending drops, say the line twice.
@@ -148,17 +148,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Please clear the cache and the queue. A head shake is not a sentence.
+**Answer:** Model: Please clear the cache and the queue. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Please clear the cache and the queue
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -217,7 +217,7 @@ If you stop in the middle, say "Let me think." and come back to the same line. D
 :::qa
 In what order do the pieces of the line come?
 ---
-Cache: say it like cash, the money word. Not catch, and not cash-ay. Queue: kyoo, like the letter Q. Kubernetes: koo-ber-NET-eez, with the strongest beat on NET. SQL: ess cue ell. Sequel is also heard. In this course, practise ess cue ell, so you can spell it as well.
+Cache: say it like cash, the money word. Not catch, and not cash-ay. Queue: kyoo, like the letter Q. Schema: SKEE-muh, with a hard k sound, not shema. Schema: SKEE-muh, with a hard k sound, not shema. Kubernetes: koo-ber-NET-eez, with the strongest beat on NET. SQL: ess cue ell. Sequel is also heard. In this course, practise ess cue ell, so you can spell it as well.
 
 GIF: a hard g, as in give, so it sits next to if. A j as in gym is also heard. In this course, keep the hard g so you do not hesitate. Asynchronous: ay-SINK-ruh-nus, the strongest beat on SINK. Teams often shorten it to AY-sink. Router, the network device: say ROO-ter, like root plus er. You will also hear RAU-ter, where the first part rhymes with how. It is the same device. Library: LYE-bruh-ree, the strongest beat on the first part.
 :::

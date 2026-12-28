@@ -3,7 +3,7 @@ title: "The Verb Have"
 slug: verb-to-have
 section: english
 code: none
-description: "I have two years of experience You hold two years of experience. Do not say I am having two years. Have is for possession, experience, a relation, and a question you are holding. I have a question. I have a sister. She has the receipt. I am having lunch is a different meaning, for a meal in progress. Do not use it for experience."
+description: "I have two years of experience. You hold two years of experience. Do not say I am having two years. Have is for possession, experience, a relation, and a question you are holding. I have a question. I have a sister. She has the receipt. I am having lunch is a different meaning: an event in progress, like having a meeting. Do not use it for experience."
 tags: [grammar, career, english]
 interview:
   prompt: "Tell HR about your experience and one question you have. Use have for experience and possession, not I am having two years."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I have two years of experience". You hold two years of experience. Do not say I am having two years. Have is for possession, experience, a relation, and a question you are holding. I have a question. I have a sister. She has the receipt. I am having lunch is a different meaning, for a meal in progress. Do not use it for experience. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "I have two years of experience". You hold two years of experience. Do not say I am having two years. Have is for possession, experience, a relation, and a question you are holding. I have a question. I have a sister. She has the receipt. I am having lunch is a different meaning: an event in progress, like having a meeting. Do not use it for experience. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I am having two years of experience" into "I have two years of experience". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,13 +23,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I have two years of experience". You hold two years of experience. Do not say I am having two years.
 
-Have is for possession, experience, a relation, and a question you are holding. I have a question. I have a sister. She has the receipt. I am having lunch is a different meaning, for a meal in progress. Do not use it for experience. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Have is for possession, experience, a relation, and a question you are holding. I have a question. I have a sister. She has the receipt. I am having lunch is a different meaning: an event in progress, like having a meeting. Do not use it for experience. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
 Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
 
-Have: I have a question. You hold the thing. Has: She has the receipt. He and it also take has. Meal: I am having lunch is only for a meal in progress. Not: I do not have access. Do not say have not access. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I have two years of experience" again.
+Have: I have a question. You hold the thing. Has: She has the receipt. He and it also take has. Meal: I am having lunch is an event in progress, like having a meeting or a shower. Having is for events, not for possession or years of experience. Not: I do not have access. Do not say have not access. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I have two years of experience" again.
 
 ## 2. How the line is built
 
@@ -204,7 +204,7 @@ Today, say "I have two years of experience" to a colleague in the office, then a
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "I have two years of experience". You hold two years of experience. Do not say I am having two years. Have is for possession, experience, a relation, and a question you are holding. I have a question. I have a sister. She has the receipt. I am having lunch is a different meaning, for a meal in progress. Do not use it for experience.
+Keep this line ready: "I have two years of experience". You hold two years of experience. Do not say I am having two years. Have is for possession, experience, a relation, and a question you are holding. I have a question. I have a sister. She has the receipt. I am having lunch is a different meaning: an event in progress, like having a meeting. Do not use it for experience.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

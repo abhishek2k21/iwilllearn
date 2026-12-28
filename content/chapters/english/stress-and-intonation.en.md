@@ -3,7 +3,7 @@ title: "Stress and Intonation"
 slug: stress-and-intonation
 section: english
 code: none
-description: "I sent the BUILD The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means nobody else did. I sent the BUILD means not the notes."
+description: "I sent the BUILD. The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means I really did send it. Stress on I means nobody else did. I sent the BUILD means not the notes."
 tags: [advanced, career, english]
 interview:
   prompt: "Your manager mishears whether you sent the build or the notes. Repeat the line with stress on the right word so the meaning is unmistakable."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means nobody else did. I sent the BUILD means not the notes. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means I really did send it. Stress on I means nobody else did. I sent the BUILD means not the notes. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "i sent the build?" into "I sent the build". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes.
 
-Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means nobody else did. I sent the BUILD means not the notes. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means I really did send it. Stress on I means nobody else did. I sent the BUILD means not the notes. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I will reCORD the meeting. The REcord is in the doc. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: I sent the build. A head shake is not a sentence.
+**Answer:** Model: I sent the build. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I sent the build
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -205,7 +205,7 @@ Today, say "I sent the BUILD" to a colleague in the office, then add one detail 
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means nobody else did. I sent the BUILD means not the notes.
+Keep this line ready: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means I really did send it. Stress on I means nobody else did. I sent the BUILD means not the notes.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

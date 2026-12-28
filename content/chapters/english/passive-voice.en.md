@@ -65,7 +65,7 @@ Office: "The ticket was closed without a note." Street: "The road was closed for
 
 Do not keep "The bug was fix yesterday". Keep "The bug was fixed yesterday".
 
-After was, you need the participle. Fix is the base. Fixed is the participle.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -79,13 +79,13 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "The bug was fix yesterday". Say "The bug was fixed yesterday" instead. After was, you need the participle. Fix is the base. Fixed is the participle.
+People say "The bug was fix yesterday". Say "The bug was fixed yesterday" instead. In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.
 
 ### 5.2 Say the right line
 
 :::speak
 voice: en-US
-line: The bug was fixed yesterday | After was, you need the participle. Fix is the base. Fixed is the participle.
+line: The bug was fixed yesterday | In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.
 :::
 
 Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
@@ -100,7 +100,7 @@ line: The build was deployed at noon. | The build went out at noon. The doer is 
 line: The ticket was closed without a note. | Use this with a teammate or a manager.
 line: The road was closed for an hour. | Use this outside, with a driver, a shop, or a stranger.
 line: The rent was paid on the second. | Use this at home, with family or the people you live with.
-line: The bug was fixed yesterday. | After was, you need the participle. Fix is the base. Fixed is the participle.
+line: The bug was fixed yesterday. | In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.
 line: Let me think. | Use this when you need a second, then finish the main line.
 line: When was it deployed? | Ask this back so the other person has a turn.
 line: The bug was found in checkout. | The second line of the short turn. Add it only if they are still listening.
@@ -173,14 +173,14 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: The bug was fixed yesterday. After was, you need the participle. Fix is the base. Fixed is the participle.
+**Answer:** Model: The bug was fixed yesterday. In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: The bug was fixed yesterday
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** After was, you need the participle. Fix is the base. Fixed is the participle.
+**Edges:** In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.
 :::
 
 6. Say two lines: the fact, then one detail.
@@ -221,7 +221,7 @@ Add by Priya only when you still want the passive and the doer matters. The bug 
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-After was, you need the participle. Fix is the base. Fixed is the participle. The line to keep is: "The bug was fixed yesterday".
+In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle. The line to keep is: "The bug was fixed yesterday".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

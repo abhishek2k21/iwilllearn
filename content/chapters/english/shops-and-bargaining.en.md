@@ -81,7 +81,7 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 People say "Do less price.". Say "Can you lower the price?" instead. Lower the price is clear.
 
-People say "What is the rate?". Say "How much is this?" instead. How much is the direct question.
+People say "What is the rate?". Say "How much is this?" instead. What is the rate is also correct for a price per unit. For one item, How much is this is clearer.
 
 People say "I will see and come.". Say "I will think about it and come back." instead. Come back finishes the line.
 
@@ -90,7 +90,7 @@ People say "I will see and come.". Say "I will think about it and come back." in
 :::speak
 voice: en-US
 line: Can you lower the price? | Lower the price is clear.
-line: How much is this? | How much is the direct question.
+line: How much is this? | What is the rate is also correct for a price per unit. For one item, How much is this is clearer.
 line: I will think about it and come back. | Come back finishes the line.
 :::
 
@@ -248,7 +248,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: The quote is higher than our budget. What can you do on the price? If an ending drops, say the line twice.
@@ -261,17 +261,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: What is your best price for this? A head shake is not a sentence.
+**Answer:** Model: What is your best price for this? Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: What is your best price for this?
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

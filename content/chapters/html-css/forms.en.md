@@ -106,6 +106,7 @@ label {
   margin-bottom: 0.35rem;
 }
 input[type="text"] {
+  box-sizing: border-box;
   font: inherit;
   width: 100%;
   max-width: 24rem;

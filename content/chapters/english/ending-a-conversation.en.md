@@ -143,7 +143,7 @@ Do not say "I am going now itself.". Say "I need to go now.". Now is enough.
 
 :::speak
 voice: en-US
-line: I have to go is plain.
+line: I have to go. Talk later. | Plain and clear.
 line: Bye. | One bye.
 line: Let us talk at 4. | 4 is a time.
 line: I need to go now. | Now is enough.

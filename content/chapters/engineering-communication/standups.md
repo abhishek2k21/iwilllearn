@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **4. Galti aur repair.** "Yesterday I did a lot of things and today also I will see" mat bolo. "Yesterday I fixed the tax case. Today I am on refunds. No blocker" bolo.
 - **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
 - **5. Edge.** Agar ending gir jaye to line do baar bolo.
+ **Sudhaar:** Pandrah minute Scrum timebox hai; yesterday/today/blocker ek format hai, asal baat goal ki progress aur aaj ka plan hai.
 
 ## Practice Questions
 

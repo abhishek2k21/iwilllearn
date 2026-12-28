@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-INP is the idea to name first. INP, Interaction to Next Paint, is the time from a tap or a key until the next paint that shows the result. Public guidance calls 200 milliseconds or less good. A PhonePe pay tap in this lesson prints good for 180 and for 200, and poor for 600. The delay can be a long task before the handler, work inside the handler, or the paint after it. These milliseconds are lesson inputs, not a measured company score. Show a small pressed state quickly. Move heavy sorting off the tap. Do not blame the network when the main thread is busy. When you speak, keep input delay separate from paint.
+INP is the idea to name first. INP, Interaction to Next Paint, summarises a page visit from its interactions (tap, click, key; not scroll or hover): field data is assessed at the 75th percentile, and the page value is near the worst interaction, not one tap. Each interaction runs to the next paint. Public guidance calls 200 milliseconds or less good. A PhonePe pay tap in this lesson prints good for 180 and for 200, and poor for 600. The delay can be a long task before the handler, work inside the handler, or the paint after it. These milliseconds are lesson inputs, not a measured company score. Show a small pressed state quickly. Move heavy sorting off the tap. Do not blame the network when the main thread is busy. When you speak, keep input delay separate from paint.
 
 Retire this slip before it becomes a habit. The pay handler sorts a huge list before it paints a pressed state, and the tap feels dead. The handler delay sat in front of the paint. Paint the pressed state first. Do the heavy work after, in small pieces. PhonePe should show the tap immediately, even if the receipt takes longer. I paint feedback first. Heavy work does not sit inside the tap.
 
@@ -51,7 +51,7 @@ poor
 
 ### 1.2 Feedback
 
-Give the picture a name before you touch the tools. The name is Early feedback. The next paint does not have to be the finished receipt. A pressed or pending state counts as the interaction's response. PhonePe can paint Pay as pending before the server answers. Pending must disable a second tap so the user does not pay twice. The server wait is not INP if the pending paint already happened. When you speak, keep pending paint separate from the receipt.
+Give the picture a name before you touch the tools. The name is Early feedback. The next paint does not have to be the finished receipt. A pressed or pending state counts as the interaction's response. PhonePe can paint Pay as pending before the server answers. Pending should disable a second tap, but that is only UI: preventing a double charge needs a server-side idempotency key. The server wait is not INP if the pending paint already happened. When you speak, keep pending paint separate from the receipt.
 
 Say the trap out loud so you can hear it. The button stays still until the server returns, so the tap feels ignored. The next paint waited on the network. Paint pending on the tap, then update when the server replies. PhonePe Pay should change on the tap, not only when the receipt arrives. I paint a response on the tap. The receipt can follow.
 

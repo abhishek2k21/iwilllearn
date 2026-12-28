@@ -144,6 +144,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Document ke baad.** DOM and CSSOM woh idea hai jiska naam pehle lena chahiye. DOM document ka tree hai. CSSOM style ka tree hai. Render tree woh hai jise layout aur paint kiya ja sake. Google page title ko sahi paint nahi kar sakti jab tak dono trees na hon. Display none node ko render tree se bahar rakh sakta hai chahe woh DOM mein ho. Yeh chapter bytes aur trees pe rukta hai. Agle chapter mein paint tak ka critical path hai. Bolte waqt DOM ko CSSOM se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Chaar network steps kaho, kaho CSS aur script kya rokte hain, aur kaho paint trees ke baad aata hai. Google ki do files step labels aur block labels dikhati hain. Agar woh poochein widget script kahan jaaye, defer ka zikr karo. Load time quote mat karo. Bolte waqt step ko timing se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Cache connection ko skip kar sakta hai, order ka idea rehta hai.
+ **Sudhaar:** Defer script parsing ke baad order mein, `DOMContentLoaded` se pehle chalte hain; async script execute hote waqt parsing rokta hai. Private HTML shared cache mein tabhi jaaye jab response saaf taur par ijazat de.
 
 ## Practice Questions
 

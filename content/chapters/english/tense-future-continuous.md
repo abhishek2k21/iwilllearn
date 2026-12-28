@@ -3,7 +3,7 @@ title: "Future Continuous"
 slug: tense-future-continuous
 section: english
 code: none
-description: "6 baje main drive kar raha hounga. Us waqt call mat karna. Future ke kisi clock time pe kaam chal raha hoga. This time tomorrow I will be in a review. Kisi ko batao ki us minute aap busy ho."
+description: "6 baje main drive kar raha hounga. Us waqt call mat karna. Future ke kisi clock time pe kaam chal raha hoga. This time tomorrow I will be reviewing the plan. Kisi ko batao ki us minute aap busy ho."
 tags: [tense, career, english]
 interview:
   prompt: "HR wants to schedule a call at 6 p.m. tomorrow, but you will be driving then. Decline that slot using future continuous and offer a better time."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I will be driving at 6, so call me after 8". 6 baje main drive kar raha hounga. Us waqt call mat karna. Future ke kisi clock time pe kaam chal raha hoga. This time tomorrow I will be in a review. Kisi ko batao ki us minute aap busy ho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "I will be driving at 6, so call me after 8". 6 baje main drive kar raha hounga. Us waqt call mat karna. Future ke kisi clock time pe kaam chal raha hoga. This time tomorrow I will be reviewing the plan. Kisi ko batao ki us minute aap busy ho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will driving at 6" ki jagah "I will be driving at 6". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,7 +23,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I will be driving at 6, so call me after 8". 6 baje main drive kar raha hounga. Us waqt call mat karna.
 
-Future ke kisi clock time pe kaam chal raha hoga. This time tomorrow I will be in a review. Kisi ko batao ki us minute aap busy ho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Future ke kisi clock time pe kaam chal raha hoga. This time tomorrow I will be reviewing the plan. Kisi ko batao ki us minute aap busy ho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Timeline dekho
 
@@ -51,13 +51,13 @@ Fact wahi rakho, insaan badlo. Khud ke liye: I will be driving at 6. She ke liye
 
 Char line ka chhota turn kaafi hai. Notes mat dekho.
 
-6 baje drive kar raha hounga, 8 ke baad call karna, kal is waqt review mein hounga. English mein wahi turn: I will be driving at 6. Call me after 8. This time tomorrow I will be in a review. I will not be at my desk. Phir sawal: Will you be free at 6? Will you be free se us minute ki availability poochho.
+6 baje drive kar raha hounga, 8 ke baad call karna, kal is waqt review mein hounga. English mein wahi turn: I will be driving at 6. Call me after 8. This time tomorrow I will be reviewing the plan. I will not be at my desk. Phir sawal: Will you be free at 6? Will you be free se us minute ki availability poochho.
 
 ### 3.2 Kaun sun raha hai
 
 Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
 
-Office: "I will be in a planning meeting from 2 to 3." — 2 se 3 planning mein hounga. Street: "I will be on the metro at 7." — 7 baje metro pe hounga. Home: "I will be cooking around 8. Text me instead." — 8 baje khaana bana raha hounga. Text karna. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I will be planning with the team from 2 to 3." — 2 se 3 planning mein hounga. Street: "I will be on the metro at 7." — 7 baje metro pe hounga. Home: "I will be cooking around 8. Text me instead." — 8 baje khaana bana raha hounga. Text karna. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
 
 ## 4. Galti aur repair
 
@@ -97,7 +97,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 :::speak
 voice: en-US
 line: I will be driving at 6, so call me after 8. | 6 baje main drive kar raha hounga. Us waqt call mat karna.
-line: I will be in a planning meeting from 2 to 3. | 2 se 3 planning mein hounga.
+line: I will be planning with the team from 2 to 3. | 2 se 3 planning mein hounga.
 line: I will be on the metro at 7. | 7 baje metro pe hounga.
 line: I will be cooking around 8. Text me instead. | 8 baje khaana bana raha hounga. Text karna.
 line: I will be driving at 6. | Will aur driving ke beech be chahiye.
@@ -205,7 +205,7 @@ Aaj office mein ek colleague ko "I will be driving at 6, so call me after 8" bol
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "I will be driving at 6, so call me after 8". 6 baje main drive kar raha hounga. Us waqt call mat karna. Future ke kisi clock time pe kaam chal raha hoga. This time tomorrow I will be in a review. Kisi ko batao ki us minute aap busy ho.
+Pehli line yeh rakho: "I will be driving at 6, so call me after 8". 6 baje main drive kar raha hounga. Us waqt call mat karna. Future ke kisi clock time pe kaam chal raha hoga. This time tomorrow I will be reviewing the plan. Kisi ko batao ki us minute aap busy ho.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::
@@ -229,7 +229,7 @@ Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend
 :::qa
 Office mein is line ka ek version kya hai?
 ---
-2 se 3 planning mein hounga. Line: "I will be in a planning meeting from 2 to 3".
+2 se 3 planning mein hounga. Line: "I will be planning with the team from 2 to 3".
 
 Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
 :::

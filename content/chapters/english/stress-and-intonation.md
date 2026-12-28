@@ -3,7 +3,7 @@ title: "Stress and Intonation"
 slug: stress-and-intonation
 section: english
 code: none
-description: "BUILD pe zor. Matlab notes nahi, build bheji. Word stress: de-VEL-op, zor vel pe. Record noun RE-cord, verb re-CORD. Sentence stress meaning badalta hai. I SENT the build matlab kisi aur ne nahi. I sent the BUILD matlab notes nahi."
+description: "BUILD pe zor. Matlab notes nahi, build bheji. Word stress: de-VEL-op, zor vel pe. Record noun RE-cord, verb re-CORD. Sentence stress meaning badalta hai. I SENT the build matlab sach mein bheja. I pe zor matlab kisi aur ne nahi. I sent the BUILD matlab notes nahi."
 tags: [advanced, career, english]
 interview:
   prompt: "Your manager mishears whether you sent the build or the notes. Repeat the line with stress on the right word so the meaning is unmistakable."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I sent the BUILD". BUILD pe zor. Matlab notes nahi, build bheji. Word stress: de-VEL-op, zor vel pe. Record noun RE-cord, verb re-CORD. Sentence stress meaning badalta hai. I SENT the build matlab kisi aur ne nahi. I sent the BUILD matlab notes nahi. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "I sent the BUILD". BUILD pe zor. Matlab notes nahi, build bheji. Word stress: de-VEL-op, zor vel pe. Record noun RE-cord, verb re-CORD. Sentence stress meaning badalta hai. I SENT the build matlab sach mein bheja. I pe zor matlab kisi aur ne nahi. I sent the BUILD matlab notes nahi. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "i sent the build?" ki jagah "I sent the build". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,7 +23,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I sent the BUILD". BUILD pe zor. Matlab notes nahi, build bheji.
 
-Word stress: de-VEL-op, zor vel pe. Record noun RE-cord, verb re-CORD. Sentence stress meaning badalta hai. I SENT the build matlab kisi aur ne nahi. I sent the BUILD matlab notes nahi. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Word stress: de-VEL-op, zor vel pe. Record noun RE-cord, verb re-CORD. Sentence stress meaning badalta hai. I SENT the build matlab sach mein bheja. I pe zor matlab kisi aur ne nahi. I sent the BUILD matlab notes nahi. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: I will reCORD the meeting. The REcord is in the doc. Agar ending gir jaye to line do baar bolo.
@@ -144,17 +144,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: I sent the build. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I sent the build. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I sent the build
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -205,7 +205,7 @@ Aaj office mein ek colleague ko "I sent the BUILD" bolo, phir ek detail add karo
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "I sent the BUILD". BUILD pe zor. Matlab notes nahi, build bheji. Word stress: de-VEL-op, zor vel pe. Record noun RE-cord, verb re-CORD. Sentence stress meaning badalta hai. I SENT the build matlab kisi aur ne nahi. I sent the BUILD matlab notes nahi.
+Pehli line yeh rakho: "I sent the BUILD". BUILD pe zor. Matlab notes nahi, build bheji. Word stress: de-VEL-op, zor vel pe. Record noun RE-cord, verb re-CORD. Sentence stress meaning badalta hai. I SENT the build matlab sach mein bheja. I pe zor matlab kisi aur ne nahi. I sent the BUILD matlab notes nahi.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::

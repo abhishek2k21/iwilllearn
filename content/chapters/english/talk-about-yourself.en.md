@@ -3,7 +3,7 @@ title: "Talk About Yourself"
 slug: talk-about-yourself
 section: english
 code: none
-description: "I am Kabir. I work in Pune as a software tester Name, city, and work. Stop at four lines unless they ask for more. A recruiter, a neighbour, or a new teammate. Not a life story. One line on the current project."
+description: "I am Kabir. I work in Pune as a software tester. Name, city, and work. Stop at four lines unless they ask for more. A recruiter, a neighbour, or a new teammate. Not a life story. One line on the current project."
 tags: [daily, career, english]
 interview:
   prompt: "A recruiter says, tell me about yourself. Give name, city, current work, and one line on your project, then stop and let them ask the next question."
@@ -247,7 +247,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I have been on this team for two years. If an ending drops, say the line twice.
@@ -260,17 +260,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: I am a software tester. I work on checkout. A head shake is not a sentence.
+**Answer:** Model: I am a software tester. I work on checkout. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I am a software tester. I work on checkout
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

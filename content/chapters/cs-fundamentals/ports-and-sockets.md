@@ -9,7 +9,7 @@ code: none
 interview:
   prompt: "Thousands of users connect to your server on port 443 at once. In 90 seconds: how does the OS tell connections apart, and when do ports run out?"
   junior: "IP address identifies machine, port identifies service on machine. Each connection is identified by source IP, source port, destination IP and destination port together. So many users can share server port 443."
-  senior: "A socket pair, source IP and port plus destination IP and port, uniquely identifies each TCP connection, so one listening port 443 serves thousands of clients. Ports run out on the client side making many outbound connections, roughly 64k per destination, which is why connection pooling matters between services."
+  senior: "A socket pair, source IP and port plus destination IP and port, uniquely identifies each TCP connection, so one listening port 443 serves thousands of clients. Ports run out on the client side making many outbound connections, roughly the ephemeral range size per source-IP to destination-IP:port tuple (about 28k with the Linux default range), not 64k, which is why connection pooling matters between services."
 ---
 
 ## Why it matters
@@ -85,6 +85,7 @@ Is output mein teen zaroori baatein dekho: `nginx` `0.0.0.0:443` par listen kar 
 - **Server lifecycle.** Server `socket() -> bind() -> listen() -> accept()` chalata hai; `accept()` har client ke liye naya connected FD deta hai.
 - **Bind address matters.** `127.0.0.1` sirf localhost allow karta hai, jabki `0.0.0.0` saare network interfaces par listen karta hai.
 - **Linux inspection.** `ss -tulnp` listening ports, backlog (`Send-Q`), bind IP, aur owning `pid`/`fd` turant dikha deta hai.
+ **Sudhaar:** Port `0` bind karne par OS ephemeral port deta hai; privileged-port rule `ip_unprivileged_port_start` se badal sakta hai. Ephemeral ports destination tuple ke hisaab se khatam hote hain, kul 64k nahi.
 
 ## Practice
 

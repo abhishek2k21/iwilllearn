@@ -20,7 +20,7 @@ Agar job ka config sirf Jenkins UI mein ho, to pull request us command ko nahi d
 
 Jenkinsfile woh text file hai jisme pipeline code ki tarah repo ke andar rehti hai; English mein isse pipeline as code kehte hain. Declarative form mein bahar `pipeline` block hota hai, aur uske andar `agent`, `stages`, aur `post` ki jagah fixed hoti hai. Ek stage ek named phase hota hai, aur ek step us phase ke andar ek chhota kaam hota hai.
 
-Ek chhote example mein Build stage `echo` se ek message print karta hai, Test stage doosra message print karta hai, aur `post` ka `always` har run ke baad ek finished line print karta hai. Echo kuch compile nahi karta; woh sirf step ki jagah dikhata hai. Scripted Groovy baad mein seekhne ka shape hai, isliye pehli file declarative hi rakho.
+Ek chhote example mein Build stage `echo` se ek message print karta hai, Test stage doosra message print karta hai, aur `post` ka `always` run ke end pe, pass ho ya fail, ek finished line print karta hai. Echo kuch compile nahi karta; woh sirf step ki jagah dikhata hai. Scripted Groovy baad mein seekhne ka shape hai, isliye pehli file declarative hi rakho.
 
 ## How it works
 
@@ -36,7 +36,7 @@ Secret is file mein nahi aata. Credential id baad ke deploy chapter ka topic hai
 
 Declarative pipeline mein aapko pata hota hai ki `agent` kahan likha jayega, `stage` kahan, aur `post` kahan. Yeh fixed map beginner ko file turant padhne deti hai. Scripted pipeline poori Groovy hoti hai. Woh powerful hai, lekin jagah aap khud choose karte ho, isliye review mein dhundhna padta hai ki agent kahan chhupa hai.
 
-`agent any` ka matlab hai scheduler kisi bhi free agent ko kaam de sakta hai. Yeh shuruat ke liye theek hai kyunki machine ka choice file ko bhari nahi karta. Limit yeh hai ki agent pe woh tool hona chahiye jo step maangta hai. Linux label agle chapter ka topic hai. Abhi `any` ko stage ke andar mat chhupao. Agent block pipeline ke turant andar rehta hai.
+`agent any` ka matlab hai scheduler kisi bhi free agent ko kaam de sakta hai. Yeh shuruat ke liye theek hai kyunki machine ka choice file ko bhari nahi karta. Limit yeh hai ki agent pe woh tool hona chahiye jo step maangta hai. Linux label agle chapter ka topic hai. Is sample mein agent block pipeline ke turant andar hai. Baad mein ek stage apna `agent` rakh sakti hai, jaise jab ek stage ko alag machine chahiye; woh valid declarative hai, abhi zaroorat nahi. `any` pe ek warning: agar controller ke built-in node pe executors bache hon, to `any` build ko controller pe hi daal sakta hai, isliye built-in node ke executors 0 rakho.
 
 Pehli file tab tak declarative rakho jab tak Build aur Test seedhe na dikhen. Scripted form tab sochna jab fixed shape ek step ko rok rahi ho. Us din bhi agent, stage, aur post ka idea wahi rehta hai. Sirf likhne ka style badalta hai.
 
@@ -48,11 +48,11 @@ Har stage ke andar `steps` block hota hai. Ek step ek action hai. Sample mein `e
 
 `echo` ko placeholder ki tarah padho. Apni repo mein uski jagah wahi test command likhna jo fail pe non-zero exit de. Jab tak braces aur order clear na hon, badi command mat jodna. Pehle file structurally theek honi chahiye.
 
-### post always har run ke baad chalta hai
+### post always pass ya fail, dono pe chalta hai
 
 `post` block `stages` ke baad aata hai. `always` ke andar ka step tab bhi chalta hai jab Build ya Test fail ho jaye. Isliye finished message yahin rakhte hain. Cleanup ka idea bhi yahin baithta hai, kyunki beech ka step fail par skip ho sakta hai. Agar workspace mein purani files chhoot jayen, to agla run unhe naye test results samajh sakta hai. Sample mein delete command nahi hai, sirf finished echo hai.
 
-`success` sirf green run pe chalta hai, aur `failure` sirf red run pe chalta hai. Agar success ka message `always` mein daal doge, to failed build bhi pass jaisi dikhegi. Jab outcome ke hisaab se message alag chahiye, to `success` ya `failure` condition use karo, kyunki `always` un dono ka substitute nahi hai. Pehle message wala `always` likho, aur delete step tab jodna jab workspace ki purani file sach mein galat result dikhane lage.
+`success` sirf green run pe chalta hai, aur `failure` sirf red run pe. Yellow (UNSTABLE) aur grey (ABORTED) ki apni conditions hain, `unstable` aur `aborted`, isliye `failure` unhe nahi pakadta. Ek edge: agar run agent milne se pehle hi mar jaaye, ya controller beech mein restart ho, to `post` chal hi nahi paata, isliye critical cleanup ki ekmatra copy wahan mat rakho. Agar success ka message `always` mein daal doge, to failed build bhi pass jaisi dikhegi. Jab outcome ke hisaab se message alag chahiye, to `success` ya `failure` condition use karo, kyunki `always` un dono ka substitute nahi hai. Pehle message wala `always` likho, aur delete step tab jodna jab workspace ki purani file sach mein galat result dikhane lage.
 
 | | Declarative | Scripted |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Pehli line Build ki hai, doosri Test ki, teesri `always` ki. `Finished: SUCCESS`
 Khud try karo. `post always` red run pe kyun chalta hai, aur `success` kyun nahi?
 
 :::answer
-`always` har run ke baad chalta hai, chahe stage pass ho ya fail, isliye cleanup ya finished message yahin rehta hai. `success` sirf green run pe chalta hai. Jeet ka message `always` mein ho to failed build bhi jeet dikhti hai.
+`always` run ke end pe chalta hai, chahe stage pass ho ya fail, isliye cleanup ya finished message yahin rehta hai. `success` sirf green run pe chalta hai. Jeet ka message `always` mein ho to failed build bhi jeet dikhti hai.
 :::
 
 ## Common mistakes

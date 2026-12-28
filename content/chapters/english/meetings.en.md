@@ -8,7 +8,7 @@ tags: [expert, career, english]
 interview:
   prompt: "Open a meeting in 60 seconds: state the one decision needed, the time you will take, and who decides, instead of reading status updates."
   junior: "Hello everyone, today meeting is there, everyone please give your updates one by one slowly."
-  senior: "Thanks, everyone. We have thirty minutes and one decision: do we ship on Friday or hold? Updates can go on email. I will summarise the facts, and our lead will take the final call at the end."
+  senior: "Thanks, everyone. We have thirty minutes and one decision: do we ship on Friday or hold? Updates can go on email. I will summarise the facts, and our lead will make the final call at the end."
 ---
 
 ## Introduction
@@ -51,7 +51,7 @@ Let us just discuss leaves the meeting open. Twenty-five minutes disappear witho
 
 A four-line turn is enough. Do not look at notes.
 
-Here is the turn: The decision we need today is whether we ship on Friday. Option A is ship with the known refund bug. Option B is wait until Monday. Priya decides by 4. Then ask: Who decides, and by when? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug. Option B is to wait until Monday. Priya decides by 4. Then ask: Who decides, and by when? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
 
 ### 3.2 Who is listening
 
@@ -102,7 +102,7 @@ line: We need to decide: wait for this cab or take the metro. | Use this outside
 line: The decision is whether we order in or cook. | Use this at home, with family or the people you live with.
 line: Let me think. | Use this when you need a second, then finish the main line.
 line: Who decides, and by when? | Ask this back so the other person has a turn.
-line: Option A is ship with the known refund bug. | The second line of the short turn. Add it only if they are still listening.
+line: Option A is to ship with the known refund bug. | The second line of the short turn. Add it only if they are still listening.
 :::
 
 Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
@@ -185,11 +185,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: The decision we need today is whether we ship on Friday. Option A is ship with the known refund bug. If the decision is already made, cancel the meeting and send the note.
+**Answer:** Model: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug. If the decision is already made, cancel the meeting and send the note.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
-3. Keep this wording: The decision we need today is whether we ship on Friday. Option A is ship with the known refund bug.
+3. Keep this wording: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug.
 4. If you stall, say Let me think, then finish the line.
 
 **Edges:** If the decision is already made, cancel the meeting and send the note.
@@ -238,7 +238,7 @@ How do I say this outside work, without office words?
 ---
 Use this outside, with a driver, a shop, or a stranger. Say: "We need to decide: wait for this cab or take the metro". Use this at home, with family or the people you live with. Say: "The decision is whether we order in or cook".
 
-You can also use the short turn: The decision we need today is whether we ship on Friday Option A is ship with the known refund bug Option B is wait until Monday Priya decides by 4
+You can also use the short turn: The decision we need today is whether we ship on Friday Option A is to ship with the known refund bug Option B is wait until Monday Priya decides by 4
 :::
 
 :::qa

@@ -133,7 +133,7 @@ A trap is a line that is grammatical in your head because each English word repl
 
 Do not say "You are fully wrong.". Say "I see it differently.". I see it differently stays on the idea.
 
-Do not say "I am not agreeing to this.". Say "I do not agree with the date.". Name the part you do not agree with.
+"I am not agreeing to this" is grammatical, but vague. Do not stop there.. Say "I do not agree with the date.". Name the part you do not agree with.
 
 Do not say "Your point is there, but no.". Say "I hear your point. The test is still red.". Hear the point, then the fact.
 
@@ -143,7 +143,7 @@ Do not say "Let us agree to disagree only.". Say "We can park this and decide at
 
 :::speak
 voice: en-US
-line: I see it differently stays on the idea.
+line: I see it differently. | It stays on the idea, not the person.
 line: I do not agree with the date. | Name the part you do not agree with.
 line: I hear your point. The test is still red. | Hear the point, then the fact.
 line: We can park this and decide at four. | Park it with a time.

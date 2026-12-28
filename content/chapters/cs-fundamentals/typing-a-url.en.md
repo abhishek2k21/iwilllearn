@@ -46,9 +46,9 @@ lane: Browser Cache Check | DNS Lookup (A/AAAA) | TCP + TLS 1.3 | HTTP GET & Ori
 
 ### Phase breakdown and failure modes
 
-| Phase | Protocol / Layer | Typical Cold Time | Common Failure Signal |
+| Phase | Protocol / Layer | Illustrative cold time (varies widely) | Common Failure Signal |
 | --- | --- | --- | --- |
-| DNS Lookup | UDP/53 (DoH/53) | 5–40 ms | `NXDOMAIN` or DNS timeout |
+| DNS Lookup | UDP/53 (DoH on 443, DoT on 853) | 5–40 ms | `NXDOMAIN` or DNS timeout |
 | TCP Handshake | TCP (L4) | 1 RTT (10–80 ms) | Connection refused (`RST`) or firewall drop |
 | TLS Handshake | TLS 1.3 (L6/L7) | 1 RTT (10–80 ms) | Expired certificate or untrusted CA |
 | HTTP Request -> TTFB | HTTP/2 (L7) | 20–300 ms | `404`, `429`, `502`, `504` |
@@ -71,12 +71,12 @@ total=0.121900s
 code=200
 ```
 
-Notice that `curl -w` reports cumulative timestamps from the start of the command: DNS finished in `14.2 ms`, TCP finished at `36.8 ms` (`36.8 - 14.2 = 22.6 ms` for the TCP handshake), TLS finished at `79.1 ms` (`42.3 ms` for TLS), and the first response byte (`ttfb`) arrived at `118.4 ms` (`39.3 ms` for server processing and return trip). The full `200` response finished at `121.9 ms`.
+Notice that `curl -w` reports cumulative timestamps from the start of the command: DNS finished in `14.2 ms`, TCP finished at `36.8 ms` (`36.8 - 14.2 = 22.6 ms` for the TCP handshake), TLS finished at `79.1 ms` (`42.3 ms` for TLS), and the first response byte (`ttfb`) arrived at `118.4 ms` (`39.3 ms` covering request upload, server processing, and the return trip together). The full `200` response finished at `121.9 ms`.
 
 ## Common mistakes
 
 - Reading `curl -w` fields like `time_connect` and `time_appconnect` as isolated durations rather than cumulative timestamps. Subtract the previous step to get each phase's own cost.
-- Assuming every URL walk queries the root DNS servers. In practice, browser cache, OS cache, `/etc/hosts`, and the recursive resolver cache handle most lookups in `0 ms` on warm loads.
+- Assuming every URL walk queries the root DNS servers. In practice, browser cache, OS cache, `/etc/hosts`, and the recursive resolver cache handle most lookups from cache on warm loads, with no network round trip.
 - Ordering the layers backwards (such as TLS before DNS or HTTP before TCP). A client cannot send a TCP `SYN` without an IP, and cannot run TLS or HTTP without a transport channel (except QUIC/HTTP/3, which combines UDP and TLS).
 - Stopping the explanation as soon as HTML arrives. Interviewers expect you to mention DOM, CSSOM, render-blocking `<script>` tags, and follow-up subresource requests.
 

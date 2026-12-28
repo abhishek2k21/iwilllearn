@@ -143,7 +143,7 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 
 :::speak
 voice: en-US
-line: Take your leave bhaari hai.
+line: I have to go. Talk later. | Take your leave bhaari hai.
 line: Bye. | Ek bye.
 line: Let us talk at 4. | See later time nahi hai.
 line: I need to go now. | Itself extra hai.

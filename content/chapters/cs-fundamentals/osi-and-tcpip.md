@@ -50,9 +50,9 @@ lane: Application (HTTP Data) | Transport (TCP Header + Data) | Internet (IP Hea
 | OSI Layer | TCP/IP Layer | PDU Name | Key Protocols & Devices |
 | --- | --- | --- | --- |
 | 7. Application, 6. Presentation, 5. Session | 4. Application | Data / Message | HTTP, HTTPS, TLS, DNS, gRPC, SSH |
-| 4. Transport | 3. Transport | Segment (TCP) / Datagram (UDP) | TCP, UDP, QUIC; L4 Load Balancer |
-| 3. Network | 2. Internet | Packet | IPv4, IPv6, ICMP, BGP; Routers |
-| 2. Data Link, 1. Physical | 1. Link (Network Access) | Frame / Bits | Ethernet, Wi-Fi (802.11), ARP; Switches, NIC |
+| 4. Transport | 3. Transport | Segment (TCP) / Datagram (UDP) | TCP, UDP (QUIC runs over UDP and adds its own transport features); L4 Load Balancer |
+| 3. Network | 2. Internet | Packet | IPv4, IPv6, ICMP; Routers (BGP itself runs over TCP, at the application layer) |
+| 2. Data Link, 1. Physical | 1. Link (Network Access) | Frame / Bits | Ethernet, Wi-Fi (802.11); Switches, NIC (ARP sits between link and internet) |
 
 ## Example
 
@@ -83,6 +83,7 @@ Is output mein har layer saaf dikh rahi hai: `02:42:ac:11:00:02 > 02:42:ac:11:00
 - **MAC vs IP.** MAC address local link hop ke liye hota hai, jabki IP address end-to-end routing ke liye use hota hai.
 - **L4 vs L7.** L4 devices IP aur ports par route karte hain; L7 proxies HTTP paths, headers, aur TLS terminate karke decision leti hain.
 - **Packet inspection.** `tcpdump -e` ek hi line mein L2 MAC, L3 IP, aur L4 TCP flags dikha kar layer-by-layer debugging aasaan bana deta hai.
+ **Sudhaar:** BGP TCP ke upar application layer mein chalta hai, ARP link aur internet ke beech hai, aur QUIC UDP ke upar apni transport features jodta hai.
 
 ## Practice
 

@@ -3,7 +3,7 @@ title: "Status Updates"
 slug: status-updates
 section: engineering-communication
 code: none
-description: "Green: refunds are healthy. Yellow: the queue is slow. Red: charges are failing Green: refunds are healthy. Yellow: the queue is slow. Red: charges are failing. Write the colour in words. A reader who cannot see the colour should still understand. Impact, cause, next."
+description: "Write the colour in words with impact, cause, and next update, so the meaning survives without colour."
 tags: [communication, career, english]
 interview:
   prompt: "In 90 seconds, give a status update for a refunds project that is slipping because the queue is slow, using a red/yellow/green style. Say how you make sure the meaning survives without colour."

@@ -51,7 +51,7 @@ Pehli line I bought a shirt. Doosri line The shirt is too tight, kyunki ab dono 
 
 Char line ka chhota turn kaafi hai. Notes mat dekho.
 
-Maine ek shirt kharidi, ab woh shirt tight hai, exchange chahiye, aur retail mein kaam karta hoon. A se the tak. English mein wahi turn: I bought a shirt. The shirt is too tight. I need an exchange. I work in retail, not in the retail team. Phir sawal: Do you mean a new ticket or the ticket from yesterday? A ya the, yeh sawal se clear karo.
+Maine ek shirt kharidi, ab woh shirt tight hai, exchange chahiye, aur retail mein kaam karta hoon. A se the tak. English mein wahi turn: I bought a shirt. The shirt is too tight. I need an exchange. I work in retail, not on the retail team. Phir sawal: Do you mean a new ticket or the ticket from yesterday? A ya the, yeh sawal se clear karo.
 
 ### 3.2 Kaun sun raha hai
 

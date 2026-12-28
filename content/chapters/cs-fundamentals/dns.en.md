@@ -36,9 +36,9 @@ The recursive resolver caches the answer for `TTL` seconds and returns it to the
 
 ### DNS over UDP vs TCP and Caching
 
-Standard DNS queries run over **UDP port 53** because a single-packet request and single-packet response avoid TCP's 3-way handshake overhead. However, DNS falls back to **TCP port 53** when a response exceeds size limits (such as large `TXT` or DNSSEC payloads, indicated by the `TC` truncation flag) or during zone transfers (`AXFR`). Modern clients also use **DoH (DNS over HTTPS)** or **DoT (DNS over TLS)** for privacy.
+Standard DNS queries run over **UDP port 53** because a single-packet request and single-packet response avoid TCP's 3-way handshake overhead. However, DNS falls back to **TCP port 53** when a response exceeds the EDNS0 UDP buffer (commonly 1232 bytes today; 512 without EDNS0) and the `TC` truncation flag is set or during zone transfers (`AXFR`). Modern clients also use **DoH (DNS over HTTPS)** or **DoT (DNS over TLS)** for privacy.
 
-Negative answers are cached too: when an authoritative server returns `NXDOMAIN`, it includes an `SOA` (Start of Authority) record with a minimum TTL so recursive resolvers cache the non-existence briefly instead of hammering root and authoritative servers for typos. Many cloud environments also use split-horizon DNS, where internal cluster names like `orders.internal` resolve to private VPC IPs inside the cluster while public names resolve externally.
+Negative answers are cached too: when an authoritative server returns `NXDOMAIN`, it includes an `SOA` (Start of Authority) record with a negative-cache TTL (the smaller of the SOA TTL and SOA MINIMUM) so recursive resolvers cache the non-existence briefly instead of hammering root and authoritative servers for typos. Many cloud environments also use split-horizon DNS, where internal cluster names like `orders.internal` resolve to private VPC IPs inside the cluster while public names resolve externally.
 
 :::diagram
 title: Recursive DNS resolution flow
@@ -88,7 +88,7 @@ In this output, `status: NOERROR` confirms a valid lookup, and `298` in the `ANS
 - **Hierarchical lookup.** DNS resolves names to IPs via client -> recursive resolver -> root -> TLD -> authoritative nameserver.
 - **TTL caching.** Every record's Time To Live controls how long resolvers and OS caches may reuse the answer.
 - **Key record types.** `A` (IPv4), `AAAA` (IPv6), `CNAME` (alias), `NS` (nameserver delegation), `MX` (mail), and `TXT` (verification).
-- **NXDOMAIN vs NOERROR.** `NOERROR` returns valid records, while `NXDOMAIN` proves the domain does not exist and stops the request before TCP.
+- **NXDOMAIN vs NOERROR.** `NOERROR` can return records, or an empty NODATA answer when the name exists but the type does not, while `NXDOMAIN` proves the domain does not exist and stops the request before TCP.
 - **UDP 53 and TCP 53.** Standard lookups use fast UDP 53; truncated/large responses, DNSSEC, and zone transfers fall back to TCP 53.
 
 ## Practice

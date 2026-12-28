@@ -3,7 +3,7 @@ title: "Inversion, Cleft, and Subjunctive"
 slug: inversion-cleft-subjunctive
 section: english
 code: none
-description: "Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Join base rehta hai, joins nahi."
+description: "Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Formal subjunctive mein join base rehta hai; joins informal British English mein sunai bhi deta hai."
 tags: [advanced, career, english]
 interview:
   prompt: "In a post-incident review, use emphasis once in 60 seconds: what the team really needed, and what would have happened had you seen the alert earlier."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Join base rehta hai, joins nahi. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Formal subjunctive mein join base rehta hai; joins informal British English mein sunai bhi deta hai. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I suggest that he joins the call" ki jagah "I suggest that he join the call". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,7 +23,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi.
 
-Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Join base rehta hai, joins nahi. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Formal subjunctive mein join base rehta hai; joins informal British English mein sunai bhi deta hai. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
@@ -37,7 +37,7 @@ Cleft: What we need is a rollback. Had: Had I seen the alert, I would have calle
 
 Cleft: What we need is X.
 
-It was Priya who found the bug. Inversion had ya not only did se shuru. Subjunctive suggest, recommend, ask ke baad base verb. Yeh shapes careful speech aur writing ke liye hain. Roz ki chai pe Had I seen mat bolo. Meeting ke decision pe What we need is bolo.
+It was Priya who found the bug. Inversion had ya not only did se shuru ho sakta hai; never, rarely, only then bhi inversion laate hain. Subjunctive suggest, recommend, ask ke baad base verb. Yeh shapes careful speech aur writing ke liye hain. Roz ki chai pe Had I seen mat bolo. Meeting ke decision pe What we need is bolo.
 
 ### 2.2 Doosra hissa
 
@@ -65,7 +65,7 @@ Office: "It was the token service that failed, not the database." — Token serv
 
 "I suggest that he joins the call" mat bolo. "I suggest that he join the call" bolo.
 
-Suggest ke baad careful form base verb rakhta hai. Joins normal present hai, yahan nahi.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -79,13 +79,13 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "I suggest that he joins the call" bol dete hain. Aap "I suggest that he join the call" bolo. Suggest ke baad careful form base verb rakhta hai. Joins normal present hai, yahan nahi.
+Log "I suggest that he joins the call" bol dete hain. Aap "I suggest that he join the call" bolo. Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.
 
 ### 5.2 Sahi line bolo
 
 :::speak
 voice: en-US
-line: I suggest that he join the call | Suggest ke baad careful form base verb rakhta hai. Joins normal present hai, yahan nahi.
+line: I suggest that he join the call | Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.
 :::
 
 Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
@@ -100,7 +100,7 @@ line: What we need is a rollback. | Jo chahiye woh rollback hai. Cleft emphasis 
 line: It was the token service that failed, not the database. | Token service fail hui, database nahi. It was X that.
 line: What I need is the west gate, not the mall entrance. | West gate chahiye, mall entrance nahi.
 line: I ask that everyone be home by ten. | Das baje tak ghar pe, be base form.
-line: I suggest that he join the call. | Suggest ke baad careful form base verb rakhta hai. Joins normal present hai, yahan nahi.
+line: I suggest that he join the call. | Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 line: Is the emphasis on the rollback or on the owner? | Emphasis rollback pe hai ya owner pe.
 line: Had I seen the alert, I would have called. | Turn ki doosri line, detail ke liye.
@@ -173,14 +173,14 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: I suggest that he join the call. Suggest ke baad careful form base verb rakhta hai. Joins normal present hai, yahan nahi.
+**Jawab:** Model: I suggest that he join the call. Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I suggest that he join the call
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Suggest ke baad careful form base verb rakhta hai. Joins normal present hai, yahan nahi.
+**Edges:** Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.
 :::
 
 6. Do line bolo: fact, phir ek detail.
@@ -205,7 +205,7 @@ Aaj office mein ek colleague ko "What we need is a rollback" bolo, phir ek detai
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Join base rehta hai, joins nahi.
+Pehli line yeh rakho: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Formal subjunctive mein join base rehta hai; joins informal British English mein sunai bhi deta hai.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::
@@ -213,7 +213,7 @@ Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi 
 :::qa
 Line ke hisse kis order mein aate hain?
 ---
-Cleft: What we need is X. It was Priya who found the bug. Inversion had ya not only did se shuru. Subjunctive suggest, recommend, ask ke baad base verb.
+Cleft: What we need is X. It was Priya who found the bug. Inversion had ya not only did se shuru ho sakta hai; never, rarely, only then bhi inversion laate hain. Subjunctive suggest, recommend, ask ke baad base verb.
 
 Yeh shapes careful speech aur writing ke liye hain. Roz ki chai pe Had I seen mat bolo. Meeting ke decision pe What we need is bolo.
 :::
@@ -221,7 +221,7 @@ Yeh shapes careful speech aur writing ke liye hain. Roz ki chai pe Had I seen ma
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-Suggest ke baad careful form base verb rakhta hai. Joins normal present hai, yahan nahi. Sahi line: "I suggest that he join the call".
+Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi. Sahi line: "I suggest that he join the call".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

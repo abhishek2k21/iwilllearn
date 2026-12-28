@@ -30,7 +30,7 @@ Chhote example se samjhein: `feature/menu` aur `main` ek hi commit par khade ho 
 
 `git switch` tabhi chalta hai jab working tree saaf ho ya aapke edits doosri branch par bhi bina conflict ke lag sakein; warna Git switch rok deta hai. Aise mein pehle commit karein ya `git stash` se edits side mein rakhein, lekin yaad rakhein ki stash ek local stack hai jahan `git stash pop` khud conflict kar sakta hai—ise backup na samjhein.
 
-`git checkout` ab bhi chalta hai, par pehle woh branch switch aur file restore dono karta tha jisse galti se file overwrite ho jaati thi. Naye Git mein `git switch` branch badalta hai aur `git restore --source=HEAD -- menu.txt` file ko last commit jaisa kar deta hai (bina `--source` ke `restore` index se likhta hai, aur `--` ke baad path dene se Git use branch naam nahi samajhta).
+`git checkout` ab bhi chalta hai, par pehle woh branch switch aur file restore dono karta tha jisse galti se file overwrite ho jaati thi. Naye Git mein `git switch` branch badalta hai aur `git restore --source=HEAD -- menu.txt` working-tree file ko last commit jaisa kar deta hai, lekin staged version staged hi rehta hai jab tak `--staged` bhi na do (bina `--source` ke `restore` index se likhta hai, aur `--` ke baad path dene se Git use branch naam nahi samajhta).
 
 ### Fast-forward aur `--no-ff`
 
@@ -48,7 +48,7 @@ Three-way merge sirf do latest files nahi, balki teen trees use karta hai: *merg
 
 Jab fast-forward possible na ho aur conflict na aaye, to Git combined tree ke saath naya merge commit likhta hai jiska pehla parent current branch aur doosra incoming branch hota hai. Working tree aur index khud update ho jaate hain isliye alag `git commit` nahi chalana padta (`--no-commit` dene par aap commit se pehle test kar sakte hain). Default merge strategy `ort` hai, jisne purani `recursive` strategy ki jagah li hai.
 
-Do parents baad mein `git revert` aur `git bisect` ke liye kaam aate hain. Merge commit ko revert karne ke liye `-m 1` dena padta hai taaki pehla parent mainline rahe—galat `-m` history ko ulta kar sakta hai, isliye hamesha feature ko `main` mein merge karein taaki release line first parent rahe. `git branch -d feature/menu` tabhi delete karta hai jab branch merged ho, jabki `-D` bina check ke delete kar deta hai; merge commit code ko reachable rakhta hai isliye label hatane se code nahi jaata. Remote branch hatane ke liye `git push origin --delete feature/menu` chalayein.
+Do parents baad mein `git revert` aur `git bisect` ke liye kaam aate hain. Merge commit ko revert karne ke liye `-m 1` dena padta hai taaki pehla parent mainline rahe—galat `-m` history ko ulta kar sakta hai, isliye final merge aam taur par feature se `main` mein jaata hai taaki release line first parent rahe. Iska matlab yeh nahi ki purani feature branch ko `main` se update karna ya rebase karna mana hai; teams yeh roz karti hain, aur jo first-parent line matter karti hai woh aakhir mein `main` wali hai. `git branch -d feature/menu` tabhi delete karta hai jab branch apni upstream branch mein merged ho, agar upstream set hai, warna current `HEAD` mein, jabki `-D` bina check ke delete kar deta hai; merge commit code ko reachable rakhta hai isliye label hatane se code nahi jaata. Remote branch hatane ke liye `git push origin --delete feature/menu` chalayein.
 
 | | Fast-forward | `--no-ff` merge commit |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ Fast-forward sirf `main` ke label ko feature ki tip pe move karta hai. Objects p
 - Branch ko files ki copy samajhna. Naya ref sirf commit id likhta hai.
 - Har merge ko merge commit bolna. Fast-forward sirf pointer hilata hai.
 - `git checkout` se file restore aur branch switch mix kar dena. `switch` aur `restore` alag hain.
-- Feature ko ulta `main` se merge karke first parent bigaad dena. Release line pehli parent honi chahiye.
+- Release ke waqt feature ko ulta merge karke first parent bigaad dena. Release line pehli parent honi chahiye. Kaam ke beech purani feature ko `main` se update karna normal hai, yeh galti nahi hai.
 - Bina merge ke `-D` chala dena. Uncommitted ref ke bina commits jaldi unreachable ho sakti hain.
 
 ## Summary

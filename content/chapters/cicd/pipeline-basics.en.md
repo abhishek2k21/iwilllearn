@@ -2,7 +2,7 @@
 title: "Pipeline basics"
 slug: pipeline-basics
 section: cicd
-description: "A pipeline is a fixed order. A failed step stops the next one, and delivery is not deployment."
+description: "A pipeline is a fixed order. By default a failed step stops the next one, and delivery is not deployment."
 tags: ["pipeline", "ci", "cd"]
 code: none
 template: concept
@@ -32,7 +32,7 @@ Build creates the bytes, the test reads those same bytes, and package saves thos
 
 ### A failure stops the line
 
-When the unit test fails, the package step does not start. That stop is the useful part of a pipeline. A broken jar never becomes the artifact, so a later deploy cannot pick up that file. If you skip a failed step and move on, the same mistake reaches a customer. Read the failure message, fix the code, and run the whole pipeline again. Until that same step is green, the next step stays closed.
+When the unit test fails, the package step does not start. That stop is the useful part of a pipeline. A broken jar never becomes the artifact, so a later deploy cannot pick up that file. If you skip a failed step and move on, the same mistake reaches a customer. Read the failure message, fix the code, and run the whole pipeline again. Until that same step is green, the next step stays closed. The one exception is a cleanup or report step you mark to always run, such as Jenkins `post always`; it reports the failure, it does not ship past it.
 
 People see a green package and believe the tests passed, even though the tests never ran. Do not call a skipped check a pass. The pipeline becomes a loose list of scripts when a later step still runs after a failure. An optional style check can stay separate, but the main test and deploy checks are not optional.
 
@@ -40,7 +40,7 @@ People see a green package and believe the tests passed, even though the tests n
 
 Continuous Integration, or CI, means you do not hide a long private branch for weeks. Merge a small change and let the pipeline test it. A small diff is easy to read, and a failed test points right at that change. When five people merge on the same day, conflicts and hidden bugs arrive together, making it hard to spot which change caused the failure. CI catches them a little at a time, every day.
 
-A shared command is part of the same idea, so the same test command runs on every pull request. A different command on a laptop is not CI, because the path and the JDK can differ on every machine. The command in the file runs on the runner. CI does not deploy your code; it only makes sure the change passed the shared checks.
+A shared command is part of the same idea, so the same test command runs on every pull request. A different command on a laptop is not CI, because the path and the JDK can differ on every machine. The command in the file runs on the runner. CI by itself does not deploy your code; it makes sure the change passed the shared checks. A pipeline can add a deploy stage after CI, and then that stage is CD, not CI.
 
 ### Delivery and deployment differ
 
@@ -108,7 +108,7 @@ Package stays closed so a broken jar does not become the artifact. Delivery keep
 ## Summary
 
 - **Order.** Change, then build, then test, then package. The test runs on the output that just compiled.
-- **Gate.** A failed step stops the next step. A skipped check is not a success.
+- **Gate.** By default a failed step stops the next step; cleanup steps opt out with `post always` or `if: always()`. A skipped check is not a success.
 - **CI.** A small merge and one shared test command run on every pull request.
 - **Two CD words.** Delivery keeps the artifact ready. Deployment sends it to users on its own.
 - **Secret.** The file keeps only a credential id. The value stays in the store, not in the log.

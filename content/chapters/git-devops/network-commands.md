@@ -26,21 +26,21 @@ Chhote example se samjhein: `http://127.0.0.1:8080/health` isi machine ke port `
 
 ### Address, port, aur error ka matlab
 
-Browser mein URL dene par teen steps hote hain: DNS naam resolve karta hai, TCP us IP ke port se judta hai, aur HTTP path bhejta hai. Naam galat ho to DNS fail hota hai, IP galat ho to doosri machine milti hai, aur port galat ho to koi listener nahi milta. *Connection refused* ka matlab hai ki packet machine tak pahuncha par us port par koi sun nahi raha, jabki *timeout* ka matlab hai ki koi jawab hi wapas nahi aaya—aksar firewall ya network path ki wajah se.
+Browser mein URL dene par teen steps hote hain: DNS naam resolve karta hai, TCP us IP ke port se judta hai, aur HTTP path bhejta hai. Naam galat ho to DNS fail hota hai, IP galat ho to doosri machine milti hai, aur port galat ho to koi listener nahi milta. *Connection refused* ka matlab hai ki packet machine tak pahuncha aur actively reject ho gaya, aam taur par kyunki us port par koi sun nahi raha, halanki firewall ki REJECT rule bhi wahi jawab deti hai, jabki *timeout* ka matlab hai ki koi jawab hi wapas nahi aaya—aksar firewall ya network path ki wajah se.
 
-`localhost` aksar `127.0.0.1` aur IPv6 `::1` dono par jaata hai (`::` saare IPv6 interfaces hain), isliye sirf IPv4 dekh kar app ko band na maanein. Ek address aur port par ek waqt mein ek hi listener baith sakta hai; doosra program bind kare to "address already in use" aata hai, isliye purane PID ko confirm kar ke hi band karein (`8080` aur `4242` yahan demo ports hain).
+`localhost` aksar `127.0.0.1` aur IPv6 `::1` dono par jaata hai (`::` saare IPv6 interfaces hain), isliye sirf IPv4 dekh kar app ko band na maanein. Aam taur par ek address aur port par ek waqt mein ek hi listener baith sakta hai; doosra program bind kare to "address already in use" aata hai. Woh exceptions jo interviewer ko pasand hain: `SO_REUSEADDR` restart hote server ko `TIME_WAIT` sockets ke bawajood bind karne deta hai, aur `SO_REUSEPORT` jaan-boojh kar kai processes ko ek address aur port share karne deta hai load balancing ke liye, isliye purane PID ko confirm kar ke hi band karein (`8080` aur `4242` yahan demo ports hain).
 
 Socket bind, listen, aur accept se guzarta hai: `LISTEN` ka matlab hai connection ka wait karna (peer `0.0.0.0:*`), aur `ESTAB` ka matlab hai active connection.
 
 ### ss aur process
 
-`ss -lntp` roz kaam aane wali command hai: `-l` listening sockets dikhata hai, `-n` DNS delay rokta hai, `-t` TCP dikhata hai, aur `-p` process dikhata hai (jiske liye kabhi-kabhi sudo/extra permission chahiye; UDP ke liye `-u` lagayein). Naye Linux par `ss` ne purane `netstat` ki jagah li hai.
+`ss -lntp` roz kaam aane wali command hai: `-l` listening sockets dikhata hai, `-n` DNS delay rokta hai, `-t` TCP dikhata hai, aur `-p` process dikhata hai (bina root ke aap sirf apne processes dekhte ho, isliye khali process column ka matlab aksar kisi aur ka listener hai; UDP ke liye `-u` lagayein). `LISTEN` line par `Recv-Q` woh connection backlog hai jo accept hone ka wait kar raha hai, isliye badhti value ka matlab hai app utni tezi se accept nahi kar raha. Naye Linux par `ss` ne purane `netstat` ki jagah li hai.
 
 Ek port dekhne ke liye `ss -lnt sport = :8080` chalayein, aur active client connections (`ESTAB`) dekhne ke liye `-l` hata dein. Port busy ho to `ss -lntp` (ya `lsof -i :8080`) se PID nikaalein, `ps -p` se verify karein, `kill -15` bhejein, aur `ss` dubara check karein—IPv6 `::` line ko bhi dekhna na bhoolein.
 
 ### curl, ping, aur debug ka order
 
-`curl` HTTP response laata hai: `-s` progress bar band karta hai, `-S` errors dikhata hai, `-o /dev/null` body phenkta hai, aur `-w "%{http_code}"` status code print karta hai. Dhyan rakhein ki bina `--fail` (`-f`) ke `curl` `404` ya `500` par bhi exit code `0` deta hai kyunki transfer poora ho gaya; `--fail` HTTP `400+` par exit `22` deta hai taaki `set -e` scripts sahi se ruk sakein.
+`curl` HTTP response laata hai: `-s` progress bar band karta hai, `-S` errors dikhata hai, `-o /dev/null` body phenkta hai, aur `-w "%{http_code}"` status code print karta hai. Dhyan rakhein ki bina `--fail` (`-f`) ke `curl` `404` ya `500` par bhi exit code `0` deta hai kyunki transfer poora ho gaya; `--fail` HTTP `400+` par exit `22` deta hai taaki `set -e` scripts sahi se ruk sakein, keemat yeh ki error body chhup jaati hai; `--fail-with-body` non-zero exit aur body dono rakhta hai.
 
 `-I` sirf headers maangta hai, `-L` redirects follow karta hai, aur `-v` poori request dikhata hai (token wale verbose logs kabhi share na karein). `http://` port `80` aur `https://` port `443` use karta hai, aur `-k` sirf local demo mein TLS check skip karne ke liye hota hai.
 

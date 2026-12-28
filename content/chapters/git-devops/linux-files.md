@@ -30,7 +30,7 @@ Chhote example se samjhein: `~/demo/menu.txt` home directory ki file dikhata hai
 
 Linux mein `/etc` config rakhta hai, `/var` logs aur badalne wala data, `/tmp` temporary files, `/home` users, aur `/usr` shared programs. Yeh standard layout hai, par har project alag ho sakta hai isliye pehle `pwd` aur `ls` dekhein.
 
-Dot se shuru hone wali hidden files (jaise `.gitignore`) `ls` mein nahi dikhtin, par `ls -la` mein dikhti hain (`-l` metadata aur `-a` hidden files ke liye)—dot sirf listing se chhupata hai, file ko secret nahi banata. Shell `~` ko expand karta hai par `cron` jaise non-shell programs nahi karte, isliye scripts mein `$HOME` likhein aur `cd` ya absolute path use karein.
+Dot se shuru hone wali hidden files (jaise `.gitignore`) `ls` mein nahi dikhtin, par `ls -la` mein dikhti hain (`-l` metadata aur `-a` hidden files ke liye)—dot sirf listing se chhupata hai, file ko secret nahi banata. Sirf shell `~` ko expand karta hai. Cron apni command default mein `/bin/sh` se chalata hai, isliye wahan `~` aam taur par expand ho jaata hai; asli jaal woh runners hain jahan shell hai hi nahi, jaise systemd ki `ExecStart` line ya Docker ka exec-form command, aur quoted ya shabd ke beech wala tilde. Har jagah safe rehne ke liye scripts mein `$HOME` likhein aur `cd` ya absolute path use karein.
 
 ### Copy, move, aur remove
 
@@ -38,11 +38,11 @@ Dot se shuru hone wali hidden files (jaise `.gitignore`) `ls` mein nahi dikhtin,
 
 `cp` aur `mv` destination ko overwrite kar sakte hain (`-i` poochta hai, jo laptop alias mein ho sakta hai par server par nahi). File ko folder ke andar rakhne ke liye ensure karein ki destination directory pehle se maujood ho.
 
-`rm` file ka naam unlink karta hai, aur disk blocks tabhi free hote hain jab link count zero ho jaaye aur koi process us file ko open na rakhe—server par recycle bin nahi hota. `rm -r` tree hatata hai, `rm -f` missing file par error nahi deta, aur `rm -rf` dono milata hai. Classic galti tab hoti hai jab `$dir` khali ho aur `rm -rf "$dir/"` chal kar `rm -rf /` ban jaaye—isliye hamesha pehle path print karein, sirf `~/demo` mein practice karein, aur `sudo rm` par extra dhyan dein. Busy file ka naam hat sakta hai par disk space tabhi khali hoti hai jab process band ho.
+`rm` file ka naam unlink karta hai, aur disk blocks tabhi free hote hain jab link count zero ho jaaye aur koi process us file ko open na rakhe—server par recycle bin nahi hota. `rm -r` tree hatata hai, `rm -f` missing file par error nahi deta, aur `rm -rf` dono milata hai. Classic galti tab hoti hai jab `$dir` khali ho aur `rm -rf "$dir/"` chal kar `rm -rf /` ban jaaye. GNU `rm` default mein `/` ko khud delete karne se mana kar deta hai (`--preserve-root`), par woh guard khali variable wale `rm -rf "$dir"/*` ko nahi bachata, jo current directory par phail jaata hai, na hi `sudo` wale roop ko—isliye hamesha pehle path print karein, sirf `~/demo` mein practice karein, aur `sudo rm` par extra dhyan dein. Busy file ka naam hat sakta hai par disk space tabhi khali hoti hai jab process band ho.
 
 ### Padhna, dhundhna, aur inode
 
-`cat` chhoti file stdout par dikhata hai, jabki lambi logs ke liye `less` aur live stream ke liye `tail -f` (Ctrl-C se rokne ke liye) use karein—binary file ko kabhi `cat` na karein. Redirection mein `>` file ko overwrite karta hai, `>>` append karta hai, aur `2>` errors alag bhejta hai.
+`cat` chhoti file stdout par dikhata hai, jabki lambi logs ke liye `less` aur live stream ke liye `tail -f` (Ctrl-C se rokne ke liye) use karein, aur `tail -F` file ko naam se dubara kholta bhi hai, jo log rotation ke baad chahiye jab file aapke neeche badal jaati hai—binary file ko kabhi `cat` na karein. Redirection mein `>` file ko overwrite karta hai, `>>` append karta hai, aur `2>` errors alag bhejta hai.
 
 `find ~/demo -name '*.txt'` tree mein paths dhoondhta hai (quotes `*` ko shell se bachate hain aur `-type f` sirf files chunta hai), jabki `grep -R -n 'dal' ~/demo` files ke andar text dhoondh kar line numbers dikhata hai. `find` path chunta hai aur `grep` content; scripts mein `ls` parse na karein kyunki naamon mein space ho sakta hai.
 
@@ -124,7 +124,7 @@ Inode number us filesystem ka hai. Same disk pe `mv` directory entry ka naam bad
 2. `find ~/demo -name *.txt` bina quotes ke galat kyun ho sakta hai?
 
 :::answer
-Shell star ko command se pehle expand karti hai. `~/demo` mein koi txt file ho to `find` ko pattern ki jagah ready naam milta hai. Quotes pattern ko `find` tak pahunchate hain, taaki `find` khud match kare. Koi match na ho to shell literal `*.txt` bhi bhej sakti hai, jo aapka matlab nahi hota.
+Shell star ko command se pehle expand karti hai. Expansion aapki current directory mein hota hai, `~/demo` ke andar nahi: jahan aap khade ho wahan txt files hon to `find` ko pattern ki jagah woh ready naam milte hain, aur woh galat cheez dhoondhta hai. Quotes pattern ko `find` tak pahunchate hain, taaki `find` khud match kare. Koi match na ho to shell literal `*.txt` bhi bhej sakti hai, jo aapka matlab nahi hota.
 :::
 
 ## Interview Q&A
@@ -132,7 +132,7 @@ Shell star ko command se pehle expand karti hai. `~/demo` mein koi txt file ho t
 :::qa
 Absolute path aur relative path mein kya farq hai?
 ---
-Absolute path `/` se shuru hota hai aur current directory se independent hai. Relative path wahan se shuru hota hai jahan aap khade ho. `.` yahi folder hai, `..` parent. `~` home ka shortcut hai, lekin shell use expand karti hai. Cron jaise program tilde nahi kholta, isliye script mein `$HOME` likho. `pwd` se confirm karo, warna wahi script do directories se do jagah file bana deti hai.
+Absolute path `/` se shuru hota hai aur current directory se independent hai. Relative path wahan se shuru hota hai jahan aap khade ho. `.` yahi folder hai, `..` parent. `~` home ka shortcut hai, lekin shell use expand karti hai. Cron command ko default mein shell se chalata hai, isliye wahan tilde aam taur par expand ho jaata hai; bina shell wala runner, jaise systemd `ExecStart`, use expand nahi karta, isliye script mein `$HOME` likho. `pwd` se confirm karo, warna wahi script do directories se do jagah file bana deti hai.
 :::
 
 :::qa

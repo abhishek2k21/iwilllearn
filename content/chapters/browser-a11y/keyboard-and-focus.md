@@ -144,6 +144,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Order.** Source order woh idea hai jiska naam pehle lena chahiye. Focus source order follow karta hai. Us order ko screen se milao. Positive tabIndex doosra, ajeeb order banaata hai. Ola ko pickup se drop se Book tak tab karna chahiye, usi visual order mein. tabIndex 0 sirf us element ko jodta hai jo default se focusable nahi, jaise custom control jise aap bacha nahi sake. CSS order aur flex reversal visual order ko tab order se alag kar sakte hain. Source theek karo. Bolte waqt source order ko positive tabIndex se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Kaho tab aur enter kaise alag hain, kaho dialog se focus wapas aata hai, aur kaho ring rehti hai. Ola ki do files key labels aur return label dikhati hain. Agar header lamba ho to skip link ka zikr karo. Yeh mat kaho page keyboard ready hai kyunki kahin buttons hain. Bolte waqt path ko click handler se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Sirf click sunne wala div tab se nahi chalta.
+ **Sudhaar:** Button par Enter key-down aur Space key-up par activate karta hai; link sirf Enter, checkbox Space leta hai. Focus trap sirf modal dialog ke liye hai, non-modal popover ke liye nahi.
 
 ## Practice Questions
 

@@ -26,13 +26,13 @@ Think of HTTP as an open postcard that anyone along the delivery route can read 
 
 ### HTTP Requests, Responses, and Status Codes
 
-An HTTP/1.1 request contains a request line (`GET /orders/42 HTTP/1.1`), headers (`Host`, `Authorization`, `Accept`), and an optional body. The server replies with a status line (`HTTP/1.1 200 OK`), response headers (`Content-Type`, `Cache-Control`), and a body. `GET`, `PUT`, and `DELETE` are defined as **idempotent** (repeating them leaves server state identical), while `POST` is non-idempotent.
+An HTTP/1.1 request contains a request line (`GET /orders/42 HTTP/1.1`), headers (`Host`, `Authorization`, `Accept`), and an optional body. The server replies with a status line (`HTTP/1.1 200 OK`), response headers (`Content-Type`, `Cache-Control`), and a body. `GET` is safe and idempotent; `PUT` and `DELETE` are defined as idempotent in intent, while `POST` is not. That is the intended semantics: a buggy handler can still break it, and `POST` can be made safe to retry with an idempotency key.
 
-Status codes fall into five classes: `2xx` success (`200 OK`, `201 Created`, `204 No Content`), `3xx` redirection (`301`, `304 Not Modified`), `4xx` client errors (`400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `429 Too Many Requests`), and `5xx` server errors (`500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`, `504 Gateway Timeout`).
+Status codes fall into five classes: `1xx` informational, `2xx` success (`200 OK`, `201 Created`, `204 No Content`), `3xx` redirection (`301`, `304 Not Modified`), `4xx` client errors (`400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `429 Too Many Requests`), and `5xx` server errors (`500 Internal Server Error`, `502 Bad Gateway`, `503 Service Unavailable`, `504 Gateway Timeout`).
 
 ### TLS Handshake and Encryption
 
-In HTTPS, a **TLS handshake** runs immediately after the TCP 3-way handshake. The server presents an X.509 certificate signed by a trusted Certificate Authority (CA). The client verifies that the domain matches, the certificate is not expired, and the signature chains up to a trusted root CA.
+In HTTPS over TCP, a **TLS handshake** runs after the TCP 3-way handshake. HTTP/3 instead runs TLS 1.3 inside QUIC over UDP, with no TCP handshake. The server presents an X.509 certificate signed by a trusted Certificate Authority (CA). The client verifies that the domain matches, the certificate is not expired, and the signature chains up to a trusted root CA.
 
 Next, both sides use asymmetric cryptography (such as ECDHE key exchange and RSA/ECDSA signatures) to derive a **shared symmetric session key**. All actual HTTP headers and bodies are then encrypted with that fast symmetric cipher (such as AES-GCM or ChaCha20). In TLS 1.3, this entire handshake completes in just 1 RTT.
 
@@ -90,7 +90,7 @@ Follow the sequence in the output: TCP connects to port `443`, then `TLSv1.3` ve
 ## Common mistakes
 
 - Claiming HTTPS encrypts every HTTP byte with asymmetric (RSA) encryption. Asymmetric crypto is only used during the TLS handshake for authentication and key exchange; bulk HTTP traffic uses fast symmetric encryption (like AES-GCM).
-- Mixing up `401 Unauthorized` and `403 Forbidden`. `401` means the client is unauthenticated (missing or invalid credentials); `403` means the client is known but lacks permission for the resource.
+- Mixing up `401 Unauthorized` and `403 Forbidden`. `401` means authentication is required or failed (with a `WWW-Authenticate` challenge); `403` means the server refuses, often because the known client lacks permission for the resource.
 - Confusing `502 Bad Gateway` with `504 Gateway Timeout`. `502` means the upstream returned an invalid or broken response; `504` means the proxy timed out waiting for the upstream to reply.
 - Ignoring connection reuse: without HTTP keep-alive or HTTP/2 multiplexing, paying a fresh TCP + TLS handshake on every request adds major tail latency.
 

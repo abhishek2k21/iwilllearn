@@ -3,7 +3,7 @@ title: "Future Perfect"
 slug: tense-future-perfect
 section: english
 code: none
-description: "I will have merged the branch by Friday By Friday the merge will already be done. Friday is the deadline, not the middle of the work. Use it when a result will be complete by a deadline. By Friday, by the time you land, before the demo. I will have closed the ticket by noon."
+description: "I will have merged the branch by Friday. By Friday the merge will already be done. Friday is the deadline, not the middle of the work. Use it when a result will be complete by a deadline. By Friday, by the time you land, before the demo. I will have closed the ticket by noon."
 tags: [tense, career, english]
 interview:
   prompt: "The demo is on Friday and your ticket must be closed before it. Promise the result using future perfect, with the deadline stated clearly."
@@ -37,7 +37,7 @@ Now: You are making the promise now. Deadline: By Friday. Finished before then. 
 
 Will have plus the past participle.
 
-I will have merged. Do not say I will merged. Have comes before the participle. By Friday means finished before Friday arrives. On Friday means that day. They are different.
+I will have merged. Do not say I will merged. Have comes before the participle. By Friday means on or before Friday. Friday itself still counts. On Friday means that day. They are different.
 
 ### 2.2 Five shapes
 
@@ -65,7 +65,7 @@ Office: "I will have deployed the fix before the demo." Street: "I will have rea
 
 Do not keep "I will merged the branch by Friday". Keep "I will have merged the branch by Friday".
 
-After will, you need have and the participle. Will merged drops both pieces.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+After will, you need have and the participle. Will merged drops have.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -79,13 +79,13 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "I will merged the branch by Friday". Say "I will have merged the branch by Friday" instead. After will, you need have and the participle. Will merged drops both pieces.
+People say "I will merged the branch by Friday". Say "I will have merged the branch by Friday" instead. After will, you need have and the participle. Will merged drops have.
 
 ### 5.2 Say the right line
 
 :::speak
 voice: en-US
-line: I will have merged the branch by Friday | After will, you need have and the participle. Will merged drops both pieces.
+line: I will have merged the branch by Friday | After will, you need have and the participle. Will merged drops have.
 :::
 
 Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
@@ -172,14 +172,14 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: I will have merged the branch by Friday. After will, you need have and the participle. Will merged drops both pieces.
+**Answer:** Model: I will have merged the branch by Friday. After will, you need have and the participle. Will merged drops have.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I will have merged the branch by Friday
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** After will, you need have and the participle. Will merged drops both pieces.
+**Edges:** After will, you need have and the participle. Will merged drops have.
 :::
 
 6. Say two lines: the fact, then one detail.
@@ -214,13 +214,13 @@ In what order do the pieces of the line come?
 ---
 Will have plus the past participle. I will have merged. Do not say I will merged. Have comes before the participle.
 
-By Friday means finished before Friday arrives. On Friday means that day. They are different.
+By Friday means on or before Friday. Friday itself still counts. On Friday means that day. They are different.
 :::
 
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-After will, you need have and the participle. Will merged drops both pieces. The line to keep is: "I will have merged the branch by Friday".
+After will, you need have and the participle. Will merged drops have. The line to keep is: "I will have merged the branch by Friday".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

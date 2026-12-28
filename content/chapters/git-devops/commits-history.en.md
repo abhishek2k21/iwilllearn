@@ -9,7 +9,7 @@ template: concept
 interview:
   prompt: "You must find when a bug entered and recover a commit someone reset away. In 90 seconds: how do you read the graph, use two-dot versus three-dot diffs, and use the reflog?"
   junior: "We can see git log graph to understand history. Two dots diff compares two branches, three dots compares from common base. Reflog shows old positions, so lost commit we can recover from there."
-  senior: "I read git log --graph to see branch topology, use two-dot diff for direct endpoint comparison and three-dot for what a branch changed since the merge base, which is what a PR shows. The reflog records local HEAD movements for about 90 days, so a reset-away commit is recoverable locally, but it never syncs to the remote."
+  senior: "I read git log --graph to see branch topology, use two-dot diff for direct endpoint comparison and three-dot for what a branch changed since the merge base, which is what a PR shows. The reflog records local HEAD movements, by default keeping reachable entries about 90 days and unreachable ones only about 30 days, so a reset-away commit is recoverable locally, but it never syncs to the remote."
 ---
 
 ## Why it matters
@@ -34,7 +34,7 @@ Usually the author and committer are the same person, but when someone replays o
 
 ### Log, show, and blame
 
-`git log --oneline --graph --decorate -5` gives a compact view of the last five commits, drawing parent links in ASCII (`--graph`) and attaching `HEAD`, branch, and tag labels (`--decorate`). Use `git log -p` for full diffs, `git log -- path` to filter to one file, and add `--follow` so renames do not hide older history.
+`git log --oneline --graph --decorate -5` gives a compact view of the last five commits, drawing parent links in ASCII (`--graph`) and attaching `HEAD`, branch, and tag labels (`--decorate`). Use `git log -p` for full diffs, `git log -- path` to filter to one file, and add `--follow` so renames do not hide older history; `--follow` works with a single path only, not a whole directory.
 
 `git show HEAD` displays the commit message and diff, while `git show HEAD:path` reads a file straight from that commit's tree without touching your working directory. For quick review summaries, `git show --stat --oneline -1` lists modified files and `--name-only` prints just the paths; on merge commits, pass `-m` to see separate diffs against each parent.
 
@@ -42,13 +42,13 @@ Usually the author and committer are the same person, but when someone replays o
 
 ### Range, tilde, and the reflog
 
-`git diff A B` and `git diff A..B` both compute a direct diff between the final tree of `A` and the final tree of `B`, ignoring how they diverged. By contrast, `git diff A...B` (three dots) first finds `merge-base(A, B)`—the most recent common ancestor—and diffs from that base to `B`. Pull request reviews rely on three-dot diffs so you see only the feature's changes without pulling in unrelated updates from `main`; `git merge-base A B` prints that ancestor ID.
+`git diff A B` and `git diff A..B` both compute a direct diff between the final tree of `A` and the final tree of `B`, ignoring how they diverged. By contrast, `git diff A...B` (three dots) first finds `merge-base(A, B)`—the most recent common ancestor—and diffs from that base to `B`. Pull request reviews rely on three-dot diffs so you see only the feature's changes without pulling in unrelated updates from `main`; `git merge-base A B` prints that ancestor ID. Do not carry the dots over to `git log` blindly: `git log A...B` means the symmetric difference, commits reachable from either side but not both, which is a different question from the three-dot diff.
 
 `HEAD~1` and `HEAD^1` both mean the first parent, since tilde walks the first-parent chain, whereas `HEAD^2` asks for the second parent and errors on non-merge commits. Similarly, `git log --first-parent` hides side-branch commits to show only the main release line, while `git log A..B` lists commits reachable from `B` but not `A`—a commit set rather than a tree diff.
 
-`git reflog` is your local diary of every `HEAD` movement (`commit`, `switch`, `reset`). After an accidental reset, `git switch -c rescue HEAD@{1}` recovers the previous position—but remember that the reflog is strictly local to that machine (`git clone` never copies it) and old entries eventually expire before `git gc` cleans up unreachable commits.
+`git reflog` is your local diary of every `HEAD` movement (`commit`, `switch`, `reset`). After an accidental reset, first run `git reflog` and read the list, because `HEAD@{1}` is only the position before the last HEAD move; if you switched branches after the reset, `HEAD@{1}` is that switch, not the lost commit. Then `git switch -c rescue HEAD@{n}` with the right entry recovers it—but remember that the reflog is strictly local to that machine (`git clone` never copies it) and old entries eventually expire before `git gc` cleans up unreachable commits.
 
-Finally, `git reset --soft` moves only the branch pointer while keeping the index and working tree staged; default `--mixed` moves the pointer and resets the index while leaving your files intact; and `--hard` resets all three, overwriting any uncommitted work that even the reflog cannot restore. For a simple file undo without moving the branch pointer, use `git restore -- path`.
+Finally, `git reset --soft` moves only the branch pointer while keeping the index and working tree staged; default `--mixed` moves the pointer and resets the index while leaving your files intact; and `--hard` resets all three, overwriting any uncommitted work that even the reflog cannot restore. For a simple file undo without moving the branch pointer, use `git restore -- path`, but know what it reads: by default it restores the working tree from the index, so a staged change survives it. To undo both staged and unstaged edits back to the last commit, use `git restore --source=HEAD --staged --worktree -- path`. Also note `--hard` never touches untracked files; they stay where they are.
 
 | | Two dots `A..B` | Three dots `A...B` |
 | --- | --- | --- |

@@ -57,7 +57,7 @@ Release roko, refund test red, kal do banks pe fail, ek din aur maang raha hoon.
 
 Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
 
-Office: "Please decide by 4 so the team can plan the night." — 4 baje tak decide, taaki raat ka plan ban sake. Street: "We should take the metro because the cab has not moved for ten minutes." — Metro lo kyunki cab das minute se nahi hili. Home: "We should order in because the milk is finished and it is already 9." — Bahar se mango kyunki doodh khatam hai aur 9 baj chuke hain. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Please decide by 4 so the team can plan the night." — 4 baje tak decide, taaki raat ka plan ban sake. Street: "We should take the metro because the cab has not moved for ten minutes." — Metro lo kyunki cab das minute se nahi hili. Home: "We should order in because we are out of milk and it is already 9." — Bahar se mango kyunki doodh khatam hai aur 9 baj chuke hain. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
 
 ## 4. Galti aur repair
 
@@ -99,7 +99,7 @@ voice: en-US
 line: We should pause the release because the refund test is red. | Release roko kyunki refund test red hai. Claim, reason.
 line: Please decide by 4 so the team can plan the night. | 4 baje tak decide, taaki raat ka plan ban sake.
 line: We should take the metro because the cab has not moved for ten minutes. | Metro lo kyunki cab das minute se nahi hili.
-line: We should order in because the milk is finished and it is already 9. | Bahar se mango kyunki doodh khatam hai aur 9 baj chuke hain.
+line: We should order in because we are out of milk and it is already 9. | Bahar se mango kyunki doodh khatam hai aur 9 baj chuke hain.
 line: We should pause the release because the refund test is red. I am asking for one more day. | Maybe aur I guess claim ko kamzor karte hain. Reason already hai.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 line: Can you decide by 4? | 4 baje tak decide kar sakte ho?

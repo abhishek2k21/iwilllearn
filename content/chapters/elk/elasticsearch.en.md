@@ -23,13 +23,13 @@ A mapping defines the data type of each field: in our sample, `cid`, `level`, an
 
 In our lesson, `app-logs` is an index name, a document is one JSON log object containing `cid` and `msg`, and `cid` is a field key inside that document. Keep those three terms distinct—an index is not a directory you browse over SSH.
 
-A single index can hold many documents, though this static mapping shows only the creation shape rather than a populated index. Remember to include a correlation ID on every log line, not just on errors.
+A single index can hold many documents, though this static mapping shows only the creation shape rather than a populated index. One ever-growing `app-logs` index is a lesson shape, not production: real log setups roll over by time or size through index templates, data streams, and ILM retention, and a document becomes searchable after a refresh, about a second by default, not instantly. On a single-node cluster the health sits at `yellow` because replica shards have nowhere to go, which is expected, not an outage. Remember to include a correlation ID on every log line, not just on errors.
 
 ### 1.2 Keyword versus text
 
 Map `cid` as `keyword` so that an ID like `ord-1042` matches as one exact token instead of being split on the hyphen. `level` and `service` are `keyword` fields too so filters for `ERROR` or `checkout` match exactly, while `msg` is `text` so individual words like `order` and `placed` are searchable.
 
-If you accidentally map `cid` as `text`, exact-ID lookups behave unpredictably, and changing a field's type after indexing data is difficult—so get the initial mapping right.
+If you accidentally map `cid` as `text` only, exact-ID lookups behave unpredictably. You may add new fields to a mapping later, but changing an existing field's type is not allowed in place; the fix is a new index and a reindex, so get the initial mapping right.
 
 ## 2. Health words, not a reading
 
@@ -49,7 +49,7 @@ The Amazon reference simply illustrates that large-scale platforms store logs as
 
 ### 3.1 Create empty
 
-Define your index with an explicit mapping before writing documents; otherwise Elasticsearch guesses field types dynamically and may turn `cid` into `text`. Our sample explicitly declares every field type.
+Define your index with an explicit mapping before writing documents; otherwise dynamic mapping guesses, and a string field becomes `text` with a `.keyword` sub-field, so exact matching still works as `cid.keyword` but aggregations and sorting need that sub-field, values longer than 256 characters are dropped from the keyword copy by the default `ignore_above`, and the first document's shape locks the guess in. Our sample explicitly declares every field type.
 
 Bulk indexing comes later; for now, match the single-document shape from the previous chapter (`cid` as `keyword`, `msg` as `text`), and never send secret fields into your index.
 

@@ -36,7 +36,7 @@ Recursive resolver is record ko `TTL` seconds ke liye cache karta hai aur client
 
 ### DNS over UDP vs TCP aur Caching
 
-Standard DNS queries **UDP port 53** par chalti hain kyunki ek single packet request aur single packet response mein 3-way handshake ka overhead nahi hota. Lekin jab response 512 bytes se bada ho (jaise DNSSEC signatures ya bade `TXT` records) ya zone transfer (`AXFR`) ho raha ho, to DNS **TCP port 53** par fallback karta hai. Modern browsers privacy ke liye **DoH (DNS over HTTPS)** ya **DoT (DNS over TLS)** bhi use karte hain.
+Standard DNS queries **UDP port 53** par chalti hain kyunki ek single packet request aur single packet response mein 3-way handshake ka overhead nahi hota. Lekin jab response EDNS0 buffer (aaj kal aam taur par 1232 bytes) se bada ho aur `TC` truncation flag aaye; bina EDNS0 ke purani limit 512 bytes thi ya zone transfer (`AXFR`) ho raha ho, to DNS **TCP port 53** par fallback karta hai. Modern browsers privacy ke liye **DoH (DNS over HTTPS)** ya **DoT (DNS over TLS)** bhi use karte hain.
 
 :::diagram
 title: Recursive DNS resolution flow
@@ -88,6 +88,7 @@ Is output mein `status: NOERROR` batata hai ki lookup safal raha, aur `ANSWER SE
 - **Key record types.** `A` (IPv4), `AAAA` (IPv6), `CNAME` (alias), `NS` (nameserver delegation), `MX` (mail), aur `TXT` (verification).
 - **NXDOMAIN vs NOERROR.** `NOERROR` valid answer deta hai, jabki `NXDOMAIN` batata hai ki domain exist hi nahi karta aur aage TCP connect nahi hoga.
 - **UDP 53 aur TCP 53.** Normal lookups fast UDP 53 par chalte hain; bade responses, DNSSEC, aur zone transfers TCP 53 use karte hain.
+ **Sudhaar:** `NOERROR` ke saath khaali NODATA jawab bhi aa sakta hai jab naam hai par record type nahi; negative caching ka TTL SOA TTL aur SOA MINIMUM mein se chhota hota hai.
 
 ## Practice
 
@@ -114,7 +115,7 @@ Recursive resolver client ki taraf se poori lookup journey karta hai — woh peh
 :::qa
 DNS mainly UDP par kyun chalta hai, aur TCP kab use hota hai?
 ---
-DNS queries chhoti hoti hain aur aksar ek packet request aur ek packet response mein fit ho jaati hain, isliye UDP port 53 TCP 3-way handshake ki extra round-trip latency bachata hai. TCP port 53 tab use hota hai jab response 512 bytes se bada ho (bina EDNS0 ya truncation flag `TC=1` aane par), DNSSEC payloads bade hon, ya zone transfers (`AXFR`) chal rahe hon.
+DNS queries chhoti hoti hain aur aksar ek packet request aur ek packet response mein fit ho jaati hain, isliye UDP port 53 TCP 3-way handshake ki extra round-trip latency bachata hai. TCP port 53 tab use hota hai jab response EDNS0 buffer se bada ho aur `TC=1` aaye (bina EDNS0 ke limit 512 bytes thi), DNSSEC payloads bade hon, ya zone transfers (`AXFR`) chal rahe hon.
 :::
 
 :::qa

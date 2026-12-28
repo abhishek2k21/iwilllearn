@@ -28,11 +28,11 @@ Think of a library catalog (the page table): every chapter number (virtual page 
 
 When the CPU accesses a virtual address, the Memory Management Unit (MMU) splits it into a Virtual Page Number (VPN) and a Page Offset. For a 4 KB (`4096 = 2^12` bytes) page size, the lower 12 bits form the offset and the upper bits form the VPN. Translation never alters the offset — the MMU only translates the VPN into a Physical Frame Number (PFN) via the page table and combines `PFN + Offset` to reach physical RAM.
 
-Reading a page table in RAM on every memory instruction would be far too slow, so the CPU includes a small, fast hardware cache called the **TLB (Translation Lookaside Buffer)**. On a TLB hit, address translation finishes in a single CPU cycle. On a TLB miss, the hardware or OS walks the page table and caches the resulting mapping in the TLB.
+Reading a page table in RAM on every memory instruction would be far too slow, so the CPU includes a small, fast hardware cache called the **TLB (Translation Lookaside Buffer)**. On a TLB hit, translation is fast enough to overlap the memory access; the exact cycle count depends on the CPU. On a TLB miss, the hardware or OS walks the page table and caches the resulting mapping in the TLB.
 
 ### Page faults and replacement policies
 
-If a page table entry's valid/present bit is `0`, the hardware raises a **page fault** trap and hands control to the OS kernel. There are two kinds: a **minor (soft) fault**, where the page is already in RAM (such as a shared library or copy-on-write page) and only needs a page-table link; and a **major (hard) fault**, where the OS must read the page from disk or swap into a free RAM frame.
+If a page table entry's valid/present bit is `0`, the hardware raises a **page fault** trap and hands control to the OS kernel. A fault can also be invalid access (bad or protected address), which usually kills the process with a segmentation fault. The recoverable kinds are a **minor (soft) fault**, where the page is already in RAM (such as a shared library or copy-on-write page) and only needs a page-table link; and a **major (hard) fault**, where the OS must read the page from disk or swap into a free RAM frame.
 
 When all physical frames are full, the OS must evict an existing page. **FIFO** evicts the oldest loaded page, **LRU (Least Recently Used)** evicts the page untouched for the longest time, and real kernels (like Linux) use Clock / Second-Chance and active/inactive lists. If the active working set exceeds physical RAM, the system spends most of its time swapping pages in and out — a state called **thrashing**, which collapses CPU utilization.
 
@@ -69,7 +69,7 @@ ps -eo pid,vsz,rss,min_flt,maj_flt,comm --sort=-rss | head -n 6
   418   98240   12400   950    0 sshd
 ```
 
-Here `java` (PID `1842`) shows a `VSZ` of roughly 4.28 GB (reserved virtual address space, shared libraries, and uncommitted heap regions), while its `RSS` is 1.24 GB — the physical RAM frames actually resident right now. `MIN_FLT` is `48210`, showing 48,210 minor faults resolved purely in RAM during lazy allocation, whereas `MAJ_FLT` is only `12` (very few disk reads). If `MAJ_FLT` climbs rapidly, the host is hitting RAM pressure or swapping.
+Here `java` (PID `1842`) shows a `VSZ` of 4,285,400 KiB (about 4.09 GiB of reserved virtual space) and an `RSS` of 1,248,320 KiB (about 1.19 GiB resident; shared pages are counted in every process that maps them, so RSS values do not add up across processes). `MIN_FLT` is `48210`, showing 48,210 minor faults resolved purely in RAM during lazy allocation, whereas `MAJ_FLT` is only `12` (very few disk reads). If `MAJ_FLT` climbs rapidly, the host is hitting RAM pressure or swapping.
 
 ## Common mistakes
 

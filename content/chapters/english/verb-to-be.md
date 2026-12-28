@@ -15,7 +15,7 @@ interview:
 
 Is chapter ki pehli line yeh hai: "I am in a meeting". Main meeting mein hoon. Yahan am zaroori hai. I in a meeting adhuri line hai. Be identity, place, aur state ke liye hai. I am a tester. The order is out for delivery. I am not free. He are mat bolo. He is bolo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "He are in the call" ki jagah "He is in the call". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "He are on the call" ki jagah "He is on the call". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
 ## 1. Pehle line bolo
 
@@ -63,7 +63,7 @@ Office: "I am the on-call for payments today." — Aaj payments ki on-call meri 
 
 ### 4.1 Galat line
 
-"He are in the call" mat bolo. "He is in the call" bolo.
+"He are on the call" mat bolo. "He is on the call" bolo.
 
 He, she, it ke saath is aata hai. Are you, we, they ke saath hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
@@ -71,7 +71,7 @@ He, she, it ke saath is aata hai. Are you, we, they ke saath hai.  Yeh character
 
 Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I am in a meeting" bolo. Past mein was aur were alag hain. I was late. They were late. I were mat bolo.
+Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I am in a meeting" bolo. Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
 
 ## 5. Galtiyan jo chhodni hain
 
@@ -79,13 +79,13 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "He are in the call" bol dete hain. Aap "He is in the call" bolo. He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
+Log "He are on the call" bol dete hain. Aap "He is on the call" bolo. He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
 
 ### 5.2 Sahi line bolo
 
 :::speak
 voice: en-US
-line: He is in the call | He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
+line: He is on the call | He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
 :::
 
 Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
@@ -100,7 +100,7 @@ line: I am in a meeting. | Main meeting mein hoon. Yahan am zaroori hai. I in a 
 line: I am the on-call for payments today. | Aaj payments ki on-call meri hai. I am.
 line: The gate is on the left. | Gate left side pe hai. The gate is.
 line: I am home. Dinner is ready. | Main ghar pe hoon. Dinner ready hai.
-line: He is in the call. | He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
+line: He is on the call. | He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
 line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 line: Are you free after four? | Are se sawal shuru karo.
 line: The order is late. | Turn ki doosri line, detail ke liye.
@@ -113,7 +113,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **1. Pehle line bolo.** Pehle yeh bolo: "I am in a meeting". Main meeting mein hoon. Yahan am zaroori hai. I in a meeting adhuri line hai.
 - **2. Line kaise banti hai.** I am, you are, he is, she is, it is, we are, they are.
 - **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
-- **4. Galti aur repair.** "He are in the call" mat bolo. "He is in the call" bolo.
+- **4. Galti aur repair.** "He are on the call" mat bolo. "He is on the call" bolo.
 - **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
 
 ## Practice Questions
@@ -173,11 +173,11 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: He is in the call. He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
+**Jawab:** Model: He is on the call. He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
-3. Yeh shabd clear rakho: He is in the call
+3. Yeh shabd clear rakho: He is on the call
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
 **Edges:** He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
@@ -186,19 +186,19 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Do line bolo: fact, phir ek detail.
 
 :::answer
-**Jawab:** Model: I am in a meeting. The order is late. Past mein was aur were alag hain. I was late. They were late. I were mat bolo.
+**Jawab:** Model: I am in a meeting. The order is late. Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I am in a meeting. The order is late.
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Past mein was aur were alag hain. I was late. They were late. I were mat bolo.
+**Edges:** Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I am in a meeting" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Past mein was aur were alag hain. I was late. They were late. I were mat bolo.
+Aaj office mein ek colleague ko "I am in a meeting" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
 
 ## Q&A
 
@@ -221,7 +221,7 @@ Meeting ke liye I am in a meeting bolo. I am having a meeting bhi sunai deta hai
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-He, she, it ke saath is aata hai. Are you, we, they ke saath hai. Sahi line: "He is in the call".
+He, she, it ke saath is aata hai. Are you, we, they ke saath hai. Sahi line: "He is on the call".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

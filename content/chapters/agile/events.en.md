@@ -18,9 +18,9 @@ Four meetings feel the same when none of them has a written job. Planning turns 
 
 ## Definition
 
-A Scrum event is a short meeting with one job. There are four events: sprint planning, the daily standup, the sprint review, and the sprint retrospective. The English names are planning, standup, review, and retro. A sprint is the time box in which the chosen slice ships, often one or two weeks. An event does not mean a long meeting. It means the question is one question, and the time is closed.
+A Scrum event is a short meeting with one job. The Sprint itself is the container event; inside it sit four events: sprint planning, the Daily Scrum (standup), the sprint review, and the sprint retrospective. The English names are planning, standup, review, and retro. A sprint is the time box in which the chosen slice ships, often one or two weeks. An event does not mean a long meeting. It means the question is one question, and the time is closed.
 
-Tiny example: planning says this sprint is refund status. The standup says the test account is stuck. The review shows the page to a shopper. The retro says next sprint the standup will not run past ten minutes.
+Tiny example: planning says this sprint is refund status. The standup says the test account is stuck. The review shows the page to a shopper. The retro says next sprint the standup will not run past fifteen minutes.
 
 ## How it works
 
@@ -30,7 +30,7 @@ Planning happens at the start of the sprint. The product owner brings the ordere
 
 ### The standup is the blocker, not a novel
 
-The standup happens on each working day, and it is short. Each person names a blocker. It is not a story of yesterday's hours. If there is no blocker, the meeting stays short. The reason is that the team needs an unblocked person today, not a report for a boss. A status novel does harm because a stuck account hides inside ten minutes of story. The scrum master writes that blocker and clears it. Tasks are not assigned in the standup. That decision belongs to the roles, and the same rule shows up here. A long technical argument between two people happens after the standup, so the rest of the team does not lose its ten minutes.
+The standup happens on each working day, and it is short. The team inspects progress toward the Sprint Goal and adapts the plan for the day; blockers are one part of that, not the whole meeting. It is not a story of yesterday's hours. If there is no blocker, the meeting stays short. The reason is that the team needs an unblocked person today, not a report for a boss. A status novel does harm because a stuck account hides inside fifteen minutes of story. The scrum master writes that blocker and clears it. Tasks are not assigned in the standup. That decision belongs to the roles, and the same rule shows up here. A long technical argument between two people happens after the standup, so the rest of the team does not lose its fifteen minutes.
 
 ### The review shows the slice
 
@@ -38,7 +38,7 @@ The review happens at the end of the sprint. The team shows a page that runs, to
 
 ### The retro changes one habit
 
-The retro happens after the review, with the team. The question is which one way of working will change next sprint. One habit, because five changes usually mean none of them stick. Writing twenty complaints is a diary. Choosing one change is the work. For example, if the standup crosses ten minutes, the rest of the talk waits. That one line is remembered in the next planning. A retro is not a rating of people. A retro is one fix to the process. The next planning uses that one habit, otherwise the retro ends as writing only.
+The retro happens after the review, with the team. The question is which one way of working will change next sprint. Start with the most impactful improvement or two, because five changes at once usually mean none of them stick; Scrum does not cap it at exactly one. Writing twenty complaints is a diary. Choosing one change is the work. For example, if the standup crosses fifteen minutes, the rest of the talk waits. That one line is remembered in the next planning. A retro is not a rating of people. A retro is one fix to the process. The next planning uses that one habit, otherwise the retro ends as writing only.
 
 | | Planning | Standup | Review | Retro |
 | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ The retro happens after the review, with the team. The question is which one way
 | Speed or memory | One meeting, one goal to remember | A short meeting, not a long report | One slice, not a slide deck | One habit, not twenty complaints |
 | Common pitfall | Locking the year's list | Reading a status novel | Showing slides, not the page | Writing twenty changes and doing none |
 
-Keep all four events in this order, because each one answers a different question. Planning sets the sprint, the standup names the blocker, the review shows the slice, and the retro changes one habit.
+Keep the Sprint and its four inner events in this order, because each one answers a different question. Planning sets the sprint, the standup names the blocker, the review shows the slice, and the retro changes one habit.
 
 ## Example
 
@@ -58,14 +58,14 @@ Four lines are below. Guess which line is the standup, before you read the outpu
 Goal: shopper can see refund status
 Test account is stuck
 Shopper opens the page
-Next sprint: standup stays under ten minutes
+Next sprint: standup stays under fifteen minutes
 ```
 
 ```output
 planning: goal
 standup: test account
 review: shopper opens the page
-retro: ten minutes
+retro: fifteen minutes
 ```
 
 The first line is the planning goal. The second is the standup blocker. The third is the review, because a shopper is opening the page. The fourth is the retro's one habit. If you push all four into one meeting, the blocker, the slice, and the habit all hide. Separate events exist so each question has its own time.
@@ -105,7 +105,7 @@ The standup's question is the blocker, not yesterday's hours. Stuck work hides i
 2. A retro writes twenty points. Which point is enough for the next sprint?
 
 :::answer
-One habit is enough, such as keeping the standup inside ten minutes. The other points can stay on a list, but the promise for the next sprint is one promise. Five promises at once do not stick. Planning remembers that one line.
+One habit is enough, such as keeping the standup inside fifteen minutes. The other points can stay on a list, but the promise for the next sprint is one promise. Five promises at once do not stick. Planning remembers that one line.
 :::
 
 ## Interview Q&A

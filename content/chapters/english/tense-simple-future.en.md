@@ -3,7 +3,7 @@ title: "Simple Future"
 slug: tense-simple-future
 section: english
 code: none
-description: "I will send the update after lunch The decision is now. The update goes after lunch. Will is for a promise, a decision, or an offer. Going to is for a plan you already made. I am going to take Friday off. Both are future."
+description: "I will send the update after lunch. The decision is now. The update goes after lunch. Will is for a promise, a decision, or an offer. Going to is for a plan you already made. I am going to take Friday off. Both are future."
 tags: [tense, career, english]
 interview:
   prompt: "Decide on the spot to send an update after lunch, and mention your already-planned Friday leave. Show the difference between will and going to."
@@ -29,7 +29,7 @@ Will is for a promise, a decision, or an offer. Going to is for a plan you alrea
 
 Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
 
-Now: The decision is now. Will: Will send. No to in the middle. Later: After lunch is the later time. If: Will does not sit inside if. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I will send the update after lunch" again.
+Now: The decision is now. Will: Will send. No to in the middle. Later: After lunch is the later time. If: No will in the if part for a future condition. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I will send the update after lunch" again.
 
 ## 2. How the line is built
 
@@ -37,7 +37,7 @@ Now: The decision is now. Will: Will send. No to in the middle. Later: After lun
 
 Will plus the base verb.
 
-I will send. She will send. Do not say will to send. Question: Will you send it? Negative: I will not send it today. After lunch, tomorrow, and next week are the time words. Do not put will inside if: If I finish, I will send it. If I will finish is the wrong shape.
+I will send. She will send. Do not say will to send. Question: Will you send it? Negative: I will not send it today. After lunch, tomorrow, and next week are the time words. For a future condition, keep will out of the if part: If I finish, I will send it. If I will finish is the wrong shape here. Will inside if only works for willingness: If you will wait here, I will check.
 
 ### 2.2 Five shapes
 
@@ -214,7 +214,7 @@ In what order do the pieces of the line come?
 ---
 Will plus the base verb. I will send. She will send. Do not say will to send. Question: Will you send it? Negative: I will not send it today.
 
-After lunch, tomorrow, and next week are the time words. Do not put will inside if: If I finish, I will send it. If I will finish is the wrong shape.
+After lunch, tomorrow, and next week are the time words. For a future condition, keep will out of the if part: If I finish, I will send it. If I will finish is the wrong shape here. Will inside if only works for willingness: If you will wait here, I will check.
 :::
 
 :::qa

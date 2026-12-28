@@ -18,7 +18,7 @@ Hours exact lagte hain aur phir fisal jaate hain. Point sirf yeh kehta hai ki ye
 
 ## Definition
 
-Story point ek number hai jo is story ko us kaam se compare karta hai jo aap pehle bana chuke ho. Yeh hours nahi hai. Bug woh toot hai jo kaam karna chahiye tha. Severity batati hai toot kitna bura hai. Priority batati hai aap use kab theek karoge. English mein inhe story point, bug, severity, aur priority kehte hain. Ek bug high severity aur medium priority dono ho sakta hai.
+Story point effort, complexity aur uncertainty ka relative number hai, pehle bane kaam se compare karke. Yeh hours nahi hai. Bug woh toot hai jo kaam karna chahiye tha. Severity batati hai toot kitna bura hai. Priority batati hai aap use kab theek karoge. English mein inhe story point, bug, severity, aur priority kehte hain. Ek bug high severity aur medium priority dono ho sakta hai.
 
 Chhota example: status page pehle ban chuki hai, isliye refund status ko 3 kehte ho. Page "failed" kahe jab paise ja chuke hon, harm high hai. Har shopper wala bug pehle theek hota hai, isliye is bug ki priority medium reh sakti hai.
 

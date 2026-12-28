@@ -55,7 +55,7 @@ link: l1 | ta | Held by Thread A
 
 | Strategy | Condition targeted | Runtime cost | Real-world usage |
 | --- | --- | --- | --- |
-| Lock ordering | Breaks Circular Wait | Zero runtime overhead | Kernel locks, multi-account transfers |
+| Lock ordering | Breaks Circular Wait | Near-zero (a sort/compare) | Kernel locks, multi-account transfers |
 | `tryLock` + timeout | Breaks Hold and Wait | Retry / backoff overhead | Distributed locks, high-contention code |
 | Banker's Algorithm | Avoids unsafe state | High (needs max demand upfront) | Embedded / static resource systems |
 | Wait-for graph + abort | Recovers after cycle forms | Periodic cycle detection scan | Databases (PostgreSQL, MySQL InnoDB) |
@@ -95,16 +95,16 @@ The cycle in this `jstack` output is unmistakable: `"worker-1"` locked `<0x00000
 
 ## Common mistakes
 
-- Confusing deadlock with livelock. In a deadlock, threads sit `BLOCKED` at 0% CPU; in a livelock, threads stay active and keep changing state (for example, repeatedly releasing and retrying locks) without making progress.
+- Confusing deadlock with livelock. In a deadlock, threads sit blocked (`BLOCKED` on monitors, `WAITING` on many locks) at near 0% CPU; in a livelock, threads stay active and keep changing state (for example, repeatedly releasing and retrying locks) without making progress.
 - Assuming two threads acquiring locks in opposite order will deadlock on every run. Deadlocks are timing-dependent races: if Thread A acquires and releases both locks before Thread B reaches the first lock, that run succeeds.
-- Looking for a deadlock when only one lock exists. Single-lock contention causes slowdowns or starvation, but circular wait requires at least two resources.
+- Assuming one lock can never deadlock. One non-reentrant lock taken twice by the same thread self-deadlocks; the classic cycle needs at least two resources.
 - Retrying `tryLock` immediately without jittered backoff, which can turn a prevented deadlock into a CPU-burning livelock.
 
 ## Summary
 
 - **Four Coffman conditions.** Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait must all hold simultaneously for a deadlock to happen.
 - **Break one condition.** Eliminating any single Coffman condition makes deadlock mathematically impossible.
-- **Lock ordering.** Acquiring multiple locks in a fixed global order (such as ascending ID) is the simplest zero-overhead prevention strategy.
+- **Lock ordering.** Acquiring multiple locks in a fixed global order (such as ascending ID) is the simplest low-overhead prevention strategy.
 - **Deadlock vs Livelock.** Deadlocked threads stay permanently blocked, whereas livelocked threads stay active and repeatedly yield to each other without progressing.
 - **Production debugging.** Tools like `jstack <pid>` or database wait-for graphs expose `waiting to lock` and `locked` cycles directly.
 

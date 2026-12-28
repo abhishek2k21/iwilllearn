@@ -3,7 +3,7 @@ title: "Recover After a Mistake"
 slug: recover-after-a-mistake
 section: english
 code: none
-description: "Sorry, let me say that again. I sent the build Sorry, you will say it again. You sent the build. Not a long apology. A wrong tense or a wrong word. One sorry, the right line, move on. Do not explain the mistake."
+description: "Sorry, let me say that again. I sent the build. Sorry, you will say it again. You sent the build. Not a long apology. A wrong tense or a wrong word. One sorry, the right line, move on. Do not explain the mistake."
 tags: [fluency, career, english]
 interview:
   prompt: "Mid-answer you use the wrong tense and notice it. Recover in one short line and continue your answer about the build you sent yesterday."
@@ -130,7 +130,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: Let me correct that. The run took eighteen minutes, not forty. If an ending drops, say the line twice.
@@ -143,17 +143,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Sorry, let me say that again. I sent the build. A head shake is not a sentence.
+**Answer:** Model: Sorry, let me say that again. I sent the build. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Sorry, let me say that again. I sent the build
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

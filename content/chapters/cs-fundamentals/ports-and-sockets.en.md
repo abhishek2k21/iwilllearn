@@ -9,7 +9,7 @@ code: none
 interview:
   prompt: "Thousands of users connect to your server on port 443 at once. In 90 seconds: how does the OS tell connections apart, and when do ports run out?"
   junior: "IP address identifies machine, port identifies service on machine. Each connection is identified by source IP, source port, destination IP and destination port together. So many users can share server port 443."
-  senior: "A socket pair, source IP and port plus destination IP and port, uniquely identifies each TCP connection, so one listening port 443 serves thousands of clients. Ports run out on the client side making many outbound connections, roughly 64k per destination, which is why connection pooling matters between services."
+  senior: "A socket pair, source IP and port plus destination IP and port, uniquely identifies each TCP connection, so one listening port 443 serves thousands of clients. Ports run out on the client side making many outbound connections, roughly the ephemeral range size per source-IP to destination-IP:port tuple (about 28k with the Linux default range), not 64k, which is why connection pooling matters between services."
 ---
 
 ## Why it matters
@@ -27,7 +27,7 @@ Think of an apartment building: the street address is the **IP**, and each apart
 ### Port Ranges and Ephemeral Ports
 
 The 16-bit port space is divided into three ranges:
-- **Well-known ports (`0–1023`):** Reserved for standard services such as `22` (SSH), `53` (DNS), `80` (HTTP), and `443` (HTTPS). Binding these on Linux requires root or `CAP_NET_BIND_SERVICE`.
+- **Well-known ports (`0–1023`):** Reserved for standard services such as `22` (SSH), `53` (DNS), `80` (HTTP), and `443` (HTTPS). Binding these on Linux traditionally requires root or `CAP_NET_BIND_SERVICE`, though `net.ipv4.ip_unprivileged_port_start` can lower or remove that bar. Port `0` is special: binding it asks the OS to pick an ephemeral port.
 - **Registered ports (`1024–49151`):** Commonly used by databases and application servers, such as `3306` (MySQL), `5432` (PostgreSQL), `6379` (Redis), and `8080` (HTTP alt).
 - **Dynamic / Ephemeral ports (`49152–65535`, Linux default `32768–60999`):** Automatically assigned by the OS as the source port for outgoing client connections.
 
@@ -71,7 +71,7 @@ tcp   LISTEN 0      1024   0.0.0.0:8080        0.0.0.0:*         users:(("java",
 udp   UNCONN 0      0      127.0.0.53%lo:53    0.0.0.0:*         users:(("systemd-resolve",pid=510,fd=13))
 ```
 
-Notice three key details in this output: `nginx` listens on `0.0.0.0:443` with `Send-Q=4096` (its accept backlog limit). `postgres` is bound to `127.0.0.1:5432`, meaning it accepts connections only from localhost, never from external hosts. And `java` (`pid=1842`) listens on port `8080` via `fd=42`; each incoming client handshake produces a new `fd` in `ESTAB` state.
+Notice three key details in this output: `nginx` listens on `0.0.0.0:443` with `Send-Q=4096` (the accept-queue limit; `Recv-Q` is the current queue length). `postgres` is bound to `127.0.0.1:5432`, meaning it accepts connections only from localhost, never from external hosts. And `java` (`pid=1842`) listens on port `8080` via `fd=42`; each incoming client handshake produces a new `fd` in `ESTAB` state.
 
 ## Common mistakes
 

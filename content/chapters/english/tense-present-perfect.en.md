@@ -3,7 +3,7 @@ title: "Present Perfect"
 slug: tense-present-perfect
 section: english
 code: none
-description: "I have finished the report The report is finished, and the result still matters now. Something happened earlier, and the result matters now. I have sent the receipt. I have never worked in Delhi. Do not add yesterday. Yesterday takes the simple past."
+description: "I have finished the report. The report is finished, and the result still matters now. Something happened earlier, and the result matters now. I have sent the receipt. I have never worked in Delhi. Do not add yesterday. Yesterday takes the simple past."
 tags: [tense, career, english]
 interview:
   prompt: "Update HR: you sent the documents, the result matters now, and you have never worked in Delhi. Use present perfect without adding yesterday."

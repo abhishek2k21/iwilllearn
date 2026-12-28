@@ -116,13 +116,13 @@ line: Kabir: Then we should compare notes sometime. | Kabhi notes compare karte 
 
 ### 6.2 Har line kya kar rahi hai
 
-1. Meera kehta hai "What do you do?". Kya kaam karte ho?
+1. Meera kehti hai "What do you do?". Kya kaam karte ho?
 2. Kabir kehta hai "I am a software tester in Pune.". Pune mein tester hoon.
-3. Meera kehta hai "What do you test?". Kya test karte ho?
+3. Meera kehti hai "What do you test?". Kya test karte ho?
 4. Kabir kehta hai "Checkout. This quarter, refunds.". Checkout. Is quarter refunds.
-5. Meera kehta hai "Do you like it?". Pasand hai?
+5. Meera kehti hai "Do you like it?". Pasand hai?
 6. Kabir kehta hai "Yes. I like finding the break before users do.". Haan. User se pehle tod dhundhta hoon.
-7. Meera kehta hai "I work in design, on the same flow.". Main design mein hoon, same flow.
+7. Meera kehti hai "I work in design, on the same flow.". Main design mein hoon, same flow.
 8. Kabir kehta hai "Then we should compare notes sometime.". Kabhi notes compare karte hain.
 
 ## 7. Hindi se English ke traps
@@ -247,7 +247,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: I have been on this team for two years. Agar ending gir jaye to line do baar bolo.
@@ -260,17 +260,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: I am a software tester. I work on checkout. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I am a software tester. I work on checkout. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I am a software tester. I work on checkout
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.

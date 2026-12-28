@@ -3,7 +3,7 @@ title: "Thinking in English"
 slug: thinking-in-english
 section: english
 code: none
-description: "I am locking the door. I need my badge Narrate the small action in English. Locking the door, needing the badge. Not a translation. For ten minutes a day, think small actions in English. I am boiling water. I need the blue file. Do not translate a big speech from Hindi. Build the small line in English directly."
+description: "I am locking the door. I need my badge. Narrate the small action in English. Locking the door, needing the badge. Not a translation. For ten minutes a day, think small actions in English. I am boiling water. I need the blue file. Do not translate a big speech from Hindi. Build the small line in English directly."
 tags: [expert, career, english]
 interview:
   prompt: "HR asks how you build fluency daily. Describe your ten-minute habit of narrating small actions in English instead of translating big thoughts."
@@ -130,7 +130,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I am reading the ticket. The ask is a refund fix. If an ending drops, say the line twice.
@@ -143,17 +143,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: I am locking the door. I need my badge. A head shake is not a sentence.
+**Answer:** Model: I am locking the door. I need my badge. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I am locking the door. I need my badge
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

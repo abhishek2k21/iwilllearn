@@ -3,7 +3,7 @@ title: "Past Perfect"
 slug: tense-past-perfect
 section: english
 code: none
-description: "I had tested the build before I raised the pull request Both actions are in the past. Had marks the earlier one. Use it when the order matters. I had checked the size before I ordered. Simple past can work if the order is obvious, and had removes the doubt."
+description: "I had tested the build before I raised the pull request. Both actions are in the past. Had marks the earlier one. Use it when the order matters. I had checked the size before I ordered. Simple past can work if the order is obvious, and had removes the doubt."
 tags: [tense, career, english]
 interview:
   prompt: "Explain the order clearly: you tested the fix before you raised the pull request, and the deploy had already happened before users complained."

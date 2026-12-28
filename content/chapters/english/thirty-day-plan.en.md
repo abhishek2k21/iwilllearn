@@ -3,7 +3,7 @@ title: "Thirty-day Plan"
 slug: thirty-day-plan
 section: english
 code: none
-description: "Week one is sounds and a daily line. Week four is a real call Week one is sounds and a daily line. Week four is a real call. Thirty days, week by week. Ten minutes a day. Week 1 a foundation line. Week 2 a past story and plans. Week 3 tone and disagreement. Week 4 one call with a client shape or an interview shape, even with a practice partner."
+description: "Week one is sounds and a daily line. Week four is a real call. Week one is sounds and a daily line. Week four is a real call. Thirty days, week by week. Ten minutes a day. Week 1 a foundation line. Week 2 a past story and plans. Week 3 tone and disagreement. Week 4 one call with a client shape or an interview shape, even with a practice partner."
 tags: [practice, career, english]
 interview:
   prompt: "You have thirty days before interviews. Lay out your spoken-English plan week by week, ending with one real or practice call in week four."
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: On day 30 I will give standup without notes. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Ten minutes a day for thirty days. A real line every day. A head shake is not a sentence.
+**Answer:** Model: Ten minutes a day for thirty days. A real line every day. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Ten minutes a day for thirty days. A real line every day
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

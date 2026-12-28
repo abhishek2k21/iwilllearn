@@ -3,7 +3,7 @@ title: "Future Continuous"
 slug: tense-future-continuous
 section: english
 code: none
-description: "I will be driving at 6, so call me after 8 At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be in a review. Tell people you will be busy at that minute."
+description: "I will be driving at 6, so call me after 8. At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be reviewing the plan. Tell people you will be busy at that minute."
 tags: [tense, career, english]
 interview:
   prompt: "HR wants to schedule a call at 6 p.m. tomorrow, but you will be driving then. Decline that slot using future continuous and offer a better time."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be in a review. Tell people you will be busy at that minute. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be reviewing the plan. Tell people you will be busy at that minute. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will driving at 6" into "I will be driving at 6". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait.
 
-Use it for an action that will be in progress at a future clock time. This time tomorrow I will be in a review. Tell people you will be busy at that minute. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Use it for an action that will be in progress at a future clock time. This time tomorrow I will be reviewing the plan. Tell people you will be busy at that minute. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the timeline
 
@@ -51,13 +51,13 @@ Keep the fact and change the person. For yourself: I will be driving at 6. For s
 
 A four-line turn is enough. Do not look at notes.
 
-Here is the turn: I will be driving at 6. Call me after 8. This time tomorrow I will be in a review. I will not be at my desk. Then ask: Will you be free at 6? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I will be driving at 6. Call me after 8. This time tomorrow I will be reviewing the plan. I will not be at my desk. Then ask: Will you be free at 6? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
 
 ### 3.2 Who is listening
 
 The fact can stay, while the line changes with the listener.
 
-Office: "I will be in a planning meeting from 2 to 3." Street: "I will be on the metro at 7." Home: "I will be cooking around 8. Text me instead." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I will be planning with the team from 2 to 3." Street: "I will be on the metro at 7." Home: "I will be cooking around 8. Text me instead." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
 
 ## 4. The mistake and the repair
 
@@ -97,7 +97,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 :::speak
 voice: en-US
 line: I will be driving at 6, so call me after 8. | At 6 you will be in the middle of driving. The call should wait.
-line: I will be in a planning meeting from 2 to 3. | Use this with a teammate or a manager.
+line: I will be planning with the team from 2 to 3. | Use this with a teammate or a manager.
 line: I will be on the metro at 7. | Use this outside, with a driver, a shop, or a stranger.
 line: I will be cooking around 8. Text me instead. | Use this at home, with family or the people you live with.
 line: I will be driving at 6. | Be has to sit between will and driving.
@@ -205,7 +205,7 @@ Today, say "I will be driving at 6, so call me after 8" to a colleague in the of
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be in a review. Tell people you will be busy at that minute.
+Keep this line ready: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be reviewing the plan. Tell people you will be busy at that minute.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::
@@ -229,7 +229,7 @@ A listener can often guess the meaning. You still should not depend on that gues
 :::qa
 What is one version of this line at work?
 ---
-Use this with a teammate or a manager. The line is: "I will be in a planning meeting from 2 to 3".
+Use this with a teammate or a manager. The line is: "I will be planning with the team from 2 to 3".
 
 In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
 :::
@@ -239,7 +239,7 @@ How do I say this outside work, without office words?
 ---
 Use this outside, with a driver, a shop, or a stranger. Say: "I will be on the metro at 7". Use this at home, with family or the people you live with. Say: "I will be cooking around 8. Text me instead".
 
-You can also use the short turn: I will be driving at 6 Call me after 8 This time tomorrow I will be in a review I will not be at my desk
+You can also use the short turn: I will be driving at 6 Call me after 8 This time tomorrow I will be reviewing the plan I will not be at my desk
 :::
 
 :::qa

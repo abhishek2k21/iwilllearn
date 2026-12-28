@@ -65,7 +65,7 @@ Office: "If the tests stay red, I will not deploy." Street: "If the cab cancels,
 
 Do not keep "If I will finish by four, I will raise the pull request". Keep "If I finish by four, I will raise the pull request".
 
-The if-clause of a real future keeps a present form. Will stays in the result.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+The if-clause of a plain real future keeps a present form. Will usually stays in the result.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -79,13 +79,13 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "If I will finish by four, I will raise the pull request". Say "If I finish by four, I will raise the pull request" instead. The if-clause of a real future keeps a present form. Will stays in the result.
+People say "If I will finish by four, I will raise the pull request". Say "If I finish by four, I will raise the pull request" instead. The if-clause of a plain real future keeps a present form. Will usually stays in the result.
 
 ### 5.2 Say the right line
 
 :::speak
 voice: en-US
-line: If I finish by four, I will raise the pull request | The if-clause of a real future keeps a present form. Will stays in the result.
+line: If I finish by four, I will raise the pull request | The if-clause of a plain real future keeps a present form. Will usually stays in the result.
 :::
 
 Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
@@ -171,14 +171,14 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: If I finish by four, I will raise the pull request. The if-clause of a real future keeps a present form. Will stays in the result.
+**Answer:** Model: If I finish by four, I will raise the pull request. The if-clause of a plain real future keeps a present form. Will usually stays in the result.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: If I finish by four, I will raise the pull request
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** The if-clause of a real future keeps a present form. Will stays in the result.
+**Edges:** The if-clause of a plain real future keeps a present form. Will usually stays in the result.
 :::
 
 6. Say two lines: the fact, then one detail.
@@ -211,7 +211,7 @@ If you stop in the middle, say "Let me think." and come back to the same line. D
 :::qa
 In what order do the pieces of the line come?
 ---
-Do not put will in the if-clause when the result already has will. If I will finish is wrong. If I finish, I will raise. Hypothetical now uses were and would. The past uses had and would have.
+For a plain future condition, do not put will in the if-clause: If I will finish is wrong here. Will can stay in an if-clause for willingness or a polite request: If you will wait here, I will check. If I finish, I will raise. Hypothetical now uses were and would. The past uses had and would have.
 
 One conditional in one turn. Do not stack all four into one sentence. Say the pattern that matches the scene.
 :::
@@ -219,7 +219,7 @@ One conditional in one turn. Do not stack all four into one sentence. Say the pa
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-The if-clause of a real future keeps a present form. Will stays in the result. The line to keep is: "If I finish by four, I will raise the pull request".
+The if-clause of a plain real future keeps a present form. Will usually stays in the result. The line to keep is: "If I finish by four, I will raise the pull request".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

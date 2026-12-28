@@ -88,6 +88,7 @@ Yahan pehli teen lines 3-way handshake hain: `Flags [S]` (`seq 1000`), phir serv
 - **Flow vs Congestion.** Flow control (`rwnd`) receiver buffer protect karta hai, jabki congestion control (`cwnd`) network saturation rokta hai.
 - **Head-of-line blocking.** TCP mein ek lost packet peeche ke saare bytes rok deta hai; QUIC/HTTP/3 UDP par chal kar per-stream independence deta hai.
 - **Wire inspection.** `tcpdump` mein `[S]`, `[S.]`, `[.]`, aur `win` fields se handshake, window size, aur payload sequence turant verify hote hain.
+ **Sudhaar:** TCP reliable stream connection jeene tak deta hai, application ne bytes process kiye iski guarantee nahi. UDP checksum IPv6 par mandatory hai, IPv4 par optional/zero ho sakta hai.
 
 ## Practice
 

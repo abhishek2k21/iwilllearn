@@ -18,7 +18,7 @@ Every time you run a backend service in production, open a new browser tab, or s
 
 ## Definition
 
-A process is a running program to which the operating system assigns an isolated virtual address space, open file descriptors, and a unique process ID (PID). A thread is the smallest unit of execution inside a process; each thread has its own call stack, program counter, and CPU registers, while sharing the heap, code segment, and open files with other threads in the same process.
+A process is a running program to which the operating system assigns an isolated virtual address space, open file descriptors, and a unique process ID (PID). A thread is the OS-scheduled unit of execution (user-level fibers and virtual threads are smaller) inside a process; each thread has its own call stack, program counter, and CPU registers, while sharing the heap, code segment, and open files with other threads in the same process.
 
 Think of a restaurant kitchen (process) with its own walls, refrigerator, and menu board (heap). Inside that kitchen, two chefs (threads) work concurrently: one chops vegetables and one packs boxes. Each chef has a private cutting board (stack), while both read and update the same menu board and refrigerator.
 
@@ -26,7 +26,7 @@ Think of a restaurant kitchen (process) with its own walls, refrigerator, and me
 
 ### Address space and isolation
 
-The operating system builds a virtual memory wall around every process. If PID 1842 writes to virtual address `0x7ffd1020`, PID 1905 maps that same virtual address to a completely different physical RAM page. One process cannot read or corrupt another process's heap through a raw pointer. When two processes need to exchange data, they must ask the OS for an IPC mechanism such as a pipe, Unix domain socket, shared memory segment, or TCP socket.
+The operating system builds a virtual memory wall around every process. If PID 1842 writes to virtual address `0x7ffd1020`, PID 1905 maps that same virtual address to a completely different physical RAM page. One process cannot read or corrupt another process heap through a raw pointer, unless they deliberately share memory (shared `mmap`/IPC) or one can ptrace the other. When two processes need to exchange data, they must ask the OS for an IPC mechanism such as a pipe, Unix domain socket, shared memory segment, or TCP socket.
 
 This is why modern browsers use a multi-process architecture: if one tab's renderer crashes, the remaining tabs and the browser shell keep running. By contrast, a microservice's request handlers usually run as multiple threads inside one process so the runtime does not allocate a fresh address space per request and threads can read shared caches without serialization overhead.
 
@@ -34,7 +34,7 @@ This is why modern browsers use a multi-process architecture: if one tab's rende
 
 A thread moves through standard OS states during its lifetime: `NEW` (created, not yet queued), `RUNNABLE` / `READY` (ready to run and waiting for a CPU core), `RUNNING` (currently executing on a core), `BLOCKED` / `WAITING` (paused for I/O, sleep, or a mutex lock), and `TERMINATED` (finished). Note that Java's `Thread.State.RUNNABLE` groups both OS ready and OS running states under one enum value, so in interviews you should explicitly state whether you mean OS states or JVM states.
 
-When the CPU stops executing one thread and picks up another, it performs a context switch. The OS saves the outgoing thread's CPU registers, program counter, and stack pointer, then restores those of the incoming thread. When both threads belong to the same process, the virtual memory mapping (page table base register) stays unchanged and the TLB does not need to be flushed. Switching between threads of two different processes changes the address space, invalidates TLB entries, and triggers more CPU cache misses, making cross-process switches noticeably more expensive.
+When the CPU stops executing one thread and picks up another, it performs a context switch. The OS saves the outgoing thread's CPU registers, program counter, and stack pointer, then restores those of the incoming thread. When both threads belong to the same process, the virtual memory mapping (page table base register) stays unchanged and the TLB does not need a full flush. Switching between processes changes the address space; modern CPUs tag TLB entries with a PCID/ASID, so entries survive but cache and TLB pressure still rise, and triggers more CPU cache misses, making cross-process switches noticeably more expensive.
 
 :::diagram
 title: Process memory layout and thread stacks

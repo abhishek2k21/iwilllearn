@@ -8,7 +8,7 @@ tags: [tense, career, english]
 interview:
   prompt: "Your manager pings to ask where you are and what you are doing right now. Answer for this minute, and separate it from your usual routine."
   junior: "I work from home and I debug the payment issue. Every day I work like this only, today also same work is going on from morning."
-  senior: "I am working from home today, and right now I am debugging the payment issue. Normally I am in office on weekdays, but today is an exception."
+  senior: "I am working from home today, and right now I am debugging the payment issue. Normally I am in the office on weekdays, but today is an exception."
 ---
 
 ## Introduction
@@ -37,7 +37,7 @@ Earlier: Jo khatam ho chuka, woh is line mein nahi. Right now: I am working righ
 
 Am, is, ya are, phir verb-ing.
 
-I am working. She is working. They are working. Am ya are mat chhodo. I working adhuri line hai. Right now, at the moment, today temporary ke liye. Every day ke saath yeh tense mat lagao.
+I am working. She is working. They are working. Am ya are mat chhodo. I working adhuri line hai. Right now, at the moment, today temporary ke liye. Permanent aadat ke liye every day aam taur pe simple present leta hai. Continuous ke saath every day matlab temporary period: I am working every day this week.
 
 ### 2.2 Paanch roop
 
@@ -71,7 +71,7 @@ Ing akela kaafi nahi. Am, is, ya are ke bina line tuti rehti hai.  Yeh character
 
 Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I am working right now" bolo. I am working in Pune every day aadat ko galat tense de deta hai. Roz ke liye I work in Pune.
+Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I am working right now" bolo. I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
 
 ## 5. Galtiyan jo chhodni hain
 
@@ -185,19 +185,19 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Do line bolo: fact, phir ek detail.
 
 :::answer
-**Jawab:** Model: I am working right now. I am looking at the logs. I am working in Pune every day aadat ko galat tense de deta hai. Roz ke liye I work in Pune.
+**Jawab:** Model: I am working right now. I am looking at the logs. I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I am working right now. I am looking at the logs.
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** I am working in Pune every day aadat ko galat tense de deta hai. Roz ke liye I work in Pune.
+**Edges:** I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I am working right now" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. I am working in Pune every day aadat ko galat tense de deta hai. Roz ke liye I work in Pune.
+Aaj office mein ek colleague ko "I am working right now" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
 
 ## Q&A
 
@@ -214,7 +214,7 @@ Line ke hisse kis order mein aate hain?
 ---
 Am, is, ya are, phir verb-ing. I am working. She is working. They are working. Am ya are mat chhodo. I working adhuri line hai.
 
-Right now, at the moment, today temporary ke liye. Every day ke saath yeh tense mat lagao.
+Right now, at the moment, today temporary ke liye. Permanent aadat ke liye every day aam taur pe simple present leta hai. Continuous ke saath every day matlab temporary period: I am working every day this week.
 :::
 
 :::qa

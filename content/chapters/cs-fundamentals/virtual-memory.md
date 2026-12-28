@@ -69,7 +69,7 @@ ps -eo pid,vsz,rss,min_flt,maj_flt,comm --sort=-rss | head -n 6
   418   98240   12400   950    0 sshd
 ```
 
-Yahan `java` (PID `1842`) ka `VSZ` lagbhag 4.28 GB hai (reserved virtual address space, shared libraries, aur unallocated heap pages samet), lekin `RSS` sirf 1.24 GB hai — itni hi physical RAM abhi frames mein actually mapped hai. `MIN_FLT` `48210` dikhata hai ki demand paging aur lazy allocation ke dauran 48,210 minor faults hue bina disk access ke, jabki `MAJ_FLT` sirf `12` hai (bahut kam disk reads). Agar `MAJ_FLT` tezi se badhe to samjho RAM pressure ya swapping ho rahi hai.
+Yahan `java` (PID `1842`) ka `VSZ` 4,285,400 KiB (lagbhag 4.09 GiB reserved virtual space) hai, aur `RSS` 1,248,320 KiB (lagbhag 1.19 GiB) hai — itni hi physical RAM abhi frames mein actually mapped hai. `MIN_FLT` `48210` dikhata hai ki demand paging aur lazy allocation ke dauran 48,210 minor faults hue bina disk access ke, jabki `MAJ_FLT` sirf `12` hai (bahut kam disk reads). Agar `MAJ_FLT` tezi se badhe to samjho RAM pressure ya swapping ho rahi hai.
 
 ## Common mistakes
 
@@ -85,6 +85,7 @@ Yahan `java` (PID `1842`) ka `VSZ` lagbhag 4.28 GB hai (reserved virtual address
 - **TLB speedup.** Translation Lookaside Buffer recent VPN-to-PFN mappings cache karta hai taaki har instruction par RAM se page table na padhni pade.
 - **Minor vs Major fault.** Minor fault bina disk read ke RAM mein resolve hota hai, jabki major fault disk ya swap se page laata hai.
 - **VSZ vs RSS.** `ps` mein `VSZ` virtual reservation dikhata hai aur `RSS` actual resident physical memory; thrashing se bachne ke liye `MAJ_FLT` par nazar rakho.
+ **Sudhaar:** `VSZ` 4,285,400 KiB lagbhag 4.09 GiB hai aur `RSS` 1,248,320 KiB lagbhag 1.19 GiB; shared pages har mapping process ke RSS mein gine jaate hain. Galat/protected address wala page fault aam taur par segfault deta hai.
 
 ## Practice
 

@@ -3,7 +3,7 @@ title: "Public Speaking"
 slug: public-speaking
 section: english
 code: none
-description: "Good morning. I will take twelve minutes, then questions Good morning. Twelve minutes, then questions. Name the time, then keep it. Look at one person, not the whole room. Pause at the comma. The last line repeats the ask. Do not open with a nervous sorry."
+description: "Good morning. I will take twelve minutes, then questions. Good morning. Twelve minutes, then questions. Name the time, then keep it. Look at one person, not the whole room. Pause at the comma. The last line repeats the ask. Do not open with a nervous sorry."
 tags: [expert, career, english]
 interview:
   prompt: "You are opening a twelve-minute talk to a new team. Say how long you will speak, when questions come, and your first point, without starting with an apology."
@@ -130,7 +130,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I will pause for questions at the end, not in the middle. If an ending drops, say the line twice.
@@ -143,17 +143,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Good morning. I will take twelve minutes, then questions. A head shake is not a sentence.
+**Answer:** Model: Good morning. I will take twelve minutes, then questions. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Good morning. I will take twelve minutes, then questions
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

@@ -34,15 +34,15 @@ Unlike password auth, key auth never sends your private key over the wire. Alway
 
 ### Key files and the mode
 
-`ssh-keygen -t ed25519 -C "you@example.com" -f ~/demo/demo_key -N ""` generates a key pair: `demo_key` (private) and `demo_key.pub` (one public line starting with `ssh-ed25519`). Append only the `.pub` line to `~/.ssh/authorized_keys` on the server—never the private key starting with `-----BEGIN`, which if pasted anywhere must be treated as leaked and replaced.
+`ssh-keygen -t ed25519 -C "you@example.com" -f ~/demo/demo_key -N ""` generates a key pair, and asks before overwriting if that file already exists, so a rerun does not silently destroy a working key. At scale, teams move past hand-copied `authorized_keys` to SSH certificates signed by an internal authority, and `ssh-agent` holds the decrypted key in memory so the passphrase is typed once per session: `demo_key` (private) and `demo_key.pub` (one public line starting with `ssh-ed25519`). Append only the `.pub` line to `~/.ssh/authorized_keys` on the server—never the private key starting with `-----BEGIN`, which if pasted anywhere must be treated as leaked and replaced.
 
 When rotating keys, append the new public key first, test a second login while keeping your old session open, and only then remove the old key. `Permission denied (publickey)` means the server rejected the offered key.
 
-SSH refuses any private key readable by group or others (`UNPROTECTED PRIVATE KEY FILE`), so set `chmod 600` on private keys and `authorized_keys`, `700` on `~/.ssh`, and keep your home directory non-writable by others. `644` is right for `.pub` files and wrong for private keys—always check `ls -l` after `cp`, since `umask 022` defaults new files to `644`.
+SSH refuses any private key readable by group or others (`UNPROTECTED PRIVATE KEY FILE`), so set `chmod 600` on private keys and `authorized_keys`, `700` on `~/.ssh`, and keep your home directory non-writable by others. Precisely: the client enforces the private key mode, while `authorized_keys` at `600` is the safe recommendation; the server's `StrictModes` check refuses key login when home, `~/.ssh`, or `authorized_keys` is group- or world-writable, which is the failure people misdiagnose as a bad key. `644` is right for `.pub` files and wrong for private keys—always check `ls -l` after `cp`, since `umask 022` defaults new files to `644`.
 
 ### Config and a jump host
 
-`~/.ssh/config` stores host aliases (`Host demo` with `HostName`, `User`, `IdentityFile`, and `Port`) so you can just run `ssh demo`. Put specific `Host` blocks above `Host *` because SSH applies the first matching setting; use `ssh -v` to see which keys were tried and why auth failed (never share verbose logs if they expose sensitive details).
+`~/.ssh/config` stores host aliases (`Host demo` with `HostName`, `User`, `IdentityFile`, and `Port`) so you can just run `ssh demo`. Put specific `Host` blocks above `Host *` because for most options SSH keeps the first value it obtains and ignores later ones; `IdentityFile` is the exception and accumulates, which is why `IdentitiesOnly yes` exists to stop the client offering every key it knows; use `ssh -v` to see which keys were tried and why auth failed (never share verbose logs if they expose sensitive details).
 
 Because app servers often lack public IPs, you connect through a *bastion* (jump host) using `ssh -J bastion dev@10.0.0.8` or `ProxyJump` in `~/.ssh/config`. You authenticate at both hops while end-to-end encryption reaches the final host—keeping your private key on your laptop rather than copying it to the bastion (`10.0.0.8` is an example private IP). Prefer `ProxyJump` over agent forwarding (`ssh -A`) so the remote host cannot use your local agent.
 
@@ -50,7 +50,7 @@ Because app servers often lack public IPs, you connect through a *bastion* (jump
 | --- | --- | --- |
 | What it is | The account secret, checked on every login | A private file you keep, and a public line on the server |
 | Syntax | A password at the prompt | `ssh-keygen -t ed25519` and `authorized_keys` |
-| When to use | A short demo before a key exists | Everyday login, so the password is not stored on the server |
+| When to use | A short demo before a key exists | Everyday login; no shared secret to guess or leak |
 | Speed or memory | Each session sends a new secret | One setup, then a signature |
 | Common pitfall | The password stays in a chat | SSH ignores the private file when it is `644` |
 
@@ -140,7 +140,7 @@ One line from `.pub` goes in, and it starts with `ssh-ed25519`. The private file
 :::qa
 What is the difference between a password login and a key login?
 ---
-A password travels to the server inside the encrypted channel, and the server checks it. In a key login the server keeps only the public key, one line in `authorized_keys`. The client proves it with the private key, and the private file never reaches the server. A passphrase is the password of the key file, not the account password. Without a passphrase, anyone who can read the file can log in. Do not paste a private key into a repo or a chat.
+A password travels to the server inside the encrypted channel, and the server checks it against a salted hash in its shadow file; the plain password is not stored, but it is sent on every login and can be guessed or phished. In a key login the server keeps only the public key, one line in `authorized_keys`. The client proves it with the private key, and the private file never reaches the server. A passphrase is the password of the key file, not the account password. Without a passphrase, anyone who can read the file can log in. Do not paste a private key into a repo or a chat.
 :::
 
 :::qa

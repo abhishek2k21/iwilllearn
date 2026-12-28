@@ -71,7 +71,7 @@ Nervous wali line kaam se pehle tension deti hai. Time wali line structure deti 
 
 Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Good morning. I will take twelve minutes, then questions" bolo. Slide pe mat ghoomo. Ek insaan, ek line, phir agla insaan.
+Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Good morning. I will take twelve minutes, then questions" bolo. Poore room mein nazar mat ghumao. Ek insaan, ek line, phir agla insaan.
 
 ## 5. Galtiyan jo chhodni hain
 
@@ -130,7 +130,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: I will pause for questions at the end, not in the middle. Agar ending gir jaye to line do baar bolo.
@@ -143,17 +143,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: Good morning. I will take twelve minutes, then questions. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Good morning. I will take twelve minutes, then questions. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Good morning. I will take twelve minutes, then questions
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -185,19 +185,19 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Do line bolo: fact, phir ek detail.
 
 :::answer
-**Jawab:** Model: Good morning. I will take twelve minutes, then questions. I will take twelve minutes, then questions. Slide pe mat ghoomo. Ek insaan, ek line, phir agla insaan.
+**Jawab:** Model: Good morning. I will take twelve minutes, then questions. I will take twelve minutes, then questions. Poore room mein nazar mat ghumao. Ek insaan, ek line, phir agla insaan.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Good morning. I will take twelve minutes, then questions. I will take twelve minutes, then questions.
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Slide pe mat ghoomo. Ek insaan, ek line, phir agla insaan.
+**Edges:** Poore room mein nazar mat ghumao. Ek insaan, ek line, phir agla insaan.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Good morning. I will take twelve minutes, then questions" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Slide pe mat ghoomo. Ek insaan, ek line, phir agla insaan.
+Aaj office mein ek colleague ko "Good morning. I will take twelve minutes, then questions" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Poore room mein nazar mat ghumao. Ek insaan, ek line, phir agla insaan.
 
 ## Q&A
 

@@ -37,7 +37,7 @@ Now: Ab promise kar rahe ho. Deadline: By Friday. Usse pehle khatam. Have: Will 
 
 Will have plus past participle.
 
-I will have merged. I will merged mat bolo. Have participle se pehle aata hai. By Friday ka matlab Friday aane se pehle khatam. On Friday ka matlab us din. Dono alag hain.
+I will have merged. I will merged mat bolo. Have participle se pehle aata hai. By Friday ka matlab Friday tak, Friday ko bhi ho sakta hai. On Friday ka matlab us din. Dono alag hain.
 
 ### 2.2 Paanch roop
 
@@ -65,7 +65,7 @@ Office: "I will have deployed the fix before the demo." — Demo se pehle fix de
 
 "I will merged the branch by Friday" mat bolo. "I will have merged the branch by Friday" bolo.
 
-Will ke baad have aur participle chahiye. Will merged dono hisse gira deta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Will ke baad have aur participle chahiye. Will merged have gira deta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -79,13 +79,13 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "I will merged the branch by Friday" bol dete hain. Aap "I will have merged the branch by Friday" bolo. Will ke baad have aur participle chahiye. Will merged dono hisse gira deta hai.
+Log "I will merged the branch by Friday" bol dete hain. Aap "I will have merged the branch by Friday" bolo. Will ke baad have aur participle chahiye. Will merged have gira deta hai.
 
 ### 5.2 Sahi line bolo
 
 :::speak
 voice: en-US
-line: I will have merged the branch by Friday | Will ke baad have aur participle chahiye. Will merged dono hisse gira deta hai.
+line: I will have merged the branch by Friday | Will ke baad have aur participle chahiye. Will merged have gira deta hai.
 :::
 
 Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
@@ -172,14 +172,14 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: I will have merged the branch by Friday. Will ke baad have aur participle chahiye. Will merged dono hisse gira deta hai.
+**Jawab:** Model: I will have merged the branch by Friday. Will ke baad have aur participle chahiye. Will merged have gira deta hai.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I will have merged the branch by Friday
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Will ke baad have aur participle chahiye. Will merged dono hisse gira deta hai.
+**Edges:** Will ke baad have aur participle chahiye. Will merged have gira deta hai.
 :::
 
 6. Do line bolo: fact, phir ek detail.
@@ -214,13 +214,13 @@ Line ke hisse kis order mein aate hain?
 ---
 Will have plus past participle. I will have merged. I will merged mat bolo. Have participle se pehle aata hai.
 
-By Friday ka matlab Friday aane se pehle khatam. On Friday ka matlab us din. Dono alag hain.
+By Friday ka matlab Friday tak, Friday ko bhi ho sakta hai. On Friday ka matlab us din. Dono alag hain.
 :::
 
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-Will ke baad have aur participle chahiye. Will merged dono hisse gira deta hai. Sahi line: "I will have merged the branch by Friday".
+Will ke baad have aur participle chahiye. Will merged have gira deta hai. Sahi line: "I will have merged the branch by Friday".
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

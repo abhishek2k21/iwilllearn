@@ -38,11 +38,11 @@ Key authentication mein private key kabhi network par nahi jaati. Asli private k
 
 Key rotate karte waqt pehle nayi public key jodein, purana session khula rakh kar naya session test karein, aur tabhi purani key hatayein. `Permission denied (publickey)` ka matlab hai ki server ne key accept nahi ki.
 
-SSH kisi bhi aisi private key ko ignore kar deta hai jise group ya others padh sakein (`UNPROTECTED PRIVATE KEY FILE`), isliye private key aur `authorized_keys` par `chmod 600`, `~/.ssh` par `700` lagayein, aur home directory ko others ke liye writable na rakhein. `644` public key ke liye sahi hai par private key ke liye galat—`cp` ke baad `ls -l` zaroor check karein kyunki `umask 022` nayi file ko `644` bana deta hai.
+SSH kisi bhi aisi private key ko ignore kar deta hai jise group ya others padh sakein (`UNPROTECTED PRIVATE KEY FILE`), isliye private key aur `authorized_keys` par `chmod 600`, `~/.ssh` par `700` lagayein, aur home directory ko others ke liye writable na rakhein. Theek se kahein to: client private key ka mode enforce karta hai, jabki `authorized_keys` par `600` safe recommendation hai; server ka `StrictModes` check key login tab mana karta hai jab home, `~/.ssh`, ya `authorized_keys` group- ya world-writable ho, aur yahi failure log galat key samajh lete hain. `644` public key ke liye sahi hai par private key ke liye galat—`cp` ke baad `ls -l` zaroor check karein kyunki `umask 022` nayi file ko `644` bana deta hai.
 
 ### Config aur jump host
 
-`~/.ssh/config` mein `Host demo` ke neeche `HostName`, `User`, `IdentityFile`, aur `Port` likh dene se sirf `ssh demo` chalana kaafi hota hai. Specific `Host` blocks ko `Host *` se upar rakhein kyunki SSH pehle match ko chunta hai; auth fail hone par `ssh -v` se dekhein kaun si key try hui.
+`~/.ssh/config` mein `Host demo` ke neeche `HostName`, `User`, `IdentityFile`, aur `Port` likh dene se sirf `ssh demo` chalana kaafi hota hai. Specific `Host` blocks ko `Host *` se upar rakhein kyunki zyadaatar options ke liye SSH pehli mili value rakhta hai aur baad walon ko ignore karta hai; `IdentityFile` exception hai aur jama hota rehta hai, isliye `IdentitiesOnly yes` hai taaki client har jaani hui key offer na kare; auth fail hone par `ssh -v` se dekhein kaun si key try hui.
 
 Kyunki app servers ke private IPs seedha nahi khulte, isliye `ssh -J bastion dev@10.0.0.8` ya config mein `ProxyJump` se pehle *bastion* (jump host) par connect karte hain. Dono jagah auth hota hai aur encryption seedhe final host tak jaati hai—private key aapke laptop par hi rehti hai, bastion par copy nahi hoti (`10.0.0.8` ek example private IP hai). Agent forwarding (`ssh -A`) ke bajay `ProxyJump` chunein taaki remote server aapki local keys use na kar sake.
 
@@ -50,7 +50,7 @@ Kyunki app servers ke private IPs seedha nahi khulte, isliye `ssh -J bastion dev
 | --- | --- | --- |
 | Kya hai | Server account ka secret, har login pe check | Private file aapke paas, public line server pe |
 | Syntax | Prompt pe password | `ssh-keygen -t ed25519` aur `authorized_keys` |
-| Kab use karo | Chhota demo jahan key abhi nahi | Roz ka login, taaki password server pe store na ho |
+| Kab use karo | Chhota demo jahan key abhi nahi | Roz ka login; guess ya leak hone wala shared secret nahi |
 | Speed ya memory | Har session naya secret bhejta hai | Ek baar setup, phir signature |
 | Common pitfall | Password chat mein reh jaata hai | Private file `644` pe SSH use ignore kar deta hai |
 

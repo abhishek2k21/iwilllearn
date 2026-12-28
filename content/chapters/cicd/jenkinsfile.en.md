@@ -20,7 +20,7 @@ If the job config lives only in the Jenkins UI, a pull request does not show the
 
 A Jenkinsfile is the text file that keeps the pipeline in the repo as code. In the declarative form, the outer block is `pipeline`, and inside it the places for `agent`, `stages`, and `post` are fixed. A stage is a named phase, and a step is a single action inside that phase.
 
-In a small example, the Build stage prints one message with `echo`, the Test stage prints a second message, and `post always` prints a finished line after every run. The `echo` step does not compile anything; it just shows where a step sits. Scripted Groovy is a more advanced shape for later, so your first file should stay declarative.
+In a small example, the Build stage prints one message with `echo`, the Test stage prints a second message, and `post always` prints a finished line at the end of the run, pass or fail. The `echo` step does not compile anything; it just shows where a step sits. Scripted Groovy is a more advanced shape for later, so your first file should stay declarative.
 
 ## How it works
 
@@ -36,7 +36,7 @@ A secret does not belong in this file. A credential id is a topic for the later 
 
 In a declarative pipeline you know where `agent` is written, where a `stage` goes, and where `post` goes. That fixed map lets a beginner read the file at once. A scripted pipeline is full Groovy. It is powerful, but you choose the places yourself, so a review has to hunt for a hidden agent.
 
-`agent any` means the scheduler may give the work to any free agent. That is fine at the start because the machine choice does not weigh the file down. The limit is that the agent must have the tool the step needs. A linux label is the topic of the next chapter. For now, do not hide `any` inside a stage. The agent block stays directly inside `pipeline`.
+`agent any` means the scheduler may give the work to any free agent. That is fine at the start because the machine choice does not weigh the file down. The limit is that the agent must have the tool the step needs. A linux label is the topic of the next chapter. In this sample the agent block sits directly inside `pipeline`. A stage can carry its own `agent` later, for example when one stage needs a different machine; that is valid declarative, just not needed yet. One warning about `any`: if the controller's built-in node still has executors, `any` can land the build on the controller itself, so set the built-in node's executor count to 0.
 
 Keep your first file declarative until Build and Test look straightforward. Save the scripted form for later, when the fixed structure actually gets in the way of a step.
 
@@ -48,11 +48,11 @@ Inside every stage there is a `steps` block. One step is one action. In the samp
 
 Read `echo` as a placeholder. In your repo, replace it with a test command that exits non-zero on failure. Until the braces and the order are clear, do not add a large command. The file has to be structurally sound first.
 
-### post always runs after every run
+### post always runs pass or fail
 
 The `post` block comes after `stages`. A step inside `always` still runs when Build or Test fails. That is why a finished message sits here. The idea of cleanup sits here too, because a middle step can be skipped on failure. If the workspace leaves old files behind, the next run can treat them as fresh tests. The sample has no delete command, only a finished echo.
 
-`success` runs only on a green run, and `failure` runs only on a red run. If you put a victory message in `always`, a failed build looks like a win too. When the message should differ based on the outcome, use `success` or `failure` instead of `always`. Start by writing the message form of `always`, and add a delete step only when leftover workspace files start causing false test results.
+`success` runs only on a green run, and `failure` runs only on a red run. Yellow (UNSTABLE) and grey (ABORTED) have their own conditions, `unstable` and `aborted`, so `failure` does not catch them. One edge: if the run dies before an agent is allocated, or the controller restarts mid-run, `post` may never execute, so never put the only copy of a critical cleanup there. If you put a victory message in `always`, a failed build looks like a win too. When the message should differ based on the outcome, use `success` or `failure` instead of `always`. Start by writing the message form of `always`, and add a delete step only when leftover workspace files start causing false test results.
 
 | | Declarative | Scripted |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ The first line is Build, the second is Test, and the third is `always`. `Finishe
 Try it yourself. Why does `post always` run on a red run, and why does `success` not?
 
 :::answer
-`always` runs after every run, whether a stage passed or failed, so cleanup or a finished message stays here. `success` runs only on a green run. A victory message in `always` makes a failed build look like a win.
+`always` runs at the end of the run, whether a stage passed or failed, so cleanup or a finished message stays here. `success` runs only on a green run. A victory message in `always` makes a failed build look like a win.
 :::
 
 ## Common mistakes
@@ -127,7 +127,7 @@ Try it yourself. Why does `post always` run on a red run, and why does `success`
 - **Repo.** The Jenkinsfile puts the pipeline in review with the same change.
 - **Declarative.** The places for `agent`, `stages`, and `post` are fixed.
 - **Stage.** The name shows the phase. A step is one action inside it, such as `echo`.
-- **Post.** `always` runs after both green and red. `success` runs only on green.
+- **Post.** `always` runs after both green and red. `success` runs only on green, `failure` only on red; UNSTABLE and ABORTED have their own conditions.
 - **Braces.** Every open needs a close. Balance does not mean the tools are installed.
 
 In the next chapter, Jenkins agents, you will read the controller, the agent, and a label.
@@ -143,7 +143,7 @@ Inside `pipeline` you have `agent`, `stages`, and `post`. `agent any` may give t
 2. Why are `post always` and `post success` different?
 
 :::answer
-`always` runs after every run, red or green. `success` runs only on green. If you put a victory message in `always`, a failed build looks like a win too. Work such as cleanup belongs in `always`, because a middle step can be skipped on failure. The sample has only a finished echo.
+`always` runs at the end, red or green. `success` runs only on green. If you put a victory message in `always`, a failed build looks like a win too. Work such as cleanup belongs in `always`, because a middle step can be skipped on failure. The sample has only a finished echo.
 :::
 
 ## Interview Q&A

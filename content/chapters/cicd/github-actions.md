@@ -14,7 +14,7 @@ interview:
 
 ## Why it matters
 
-Bina workflow ke har pull request pe alag command chalti hai, aur agar runner pe JDK na ho to jo test laptop pe green tha woh yahan red ho jaata hai—ya phir aap checkout step hi bhool jaate ho. Asli job mein `.github/workflows` ki file har push aur pull request pe wahi steps chalati hai. Interviewer aksar trigger, permissions, aur `uses` versus `run` ke baare mein poochta hai. Yeh chapter wahi YAML padhna sikhata hai; yeh site Actions start nahi karti hai.
+Bina workflow ke har pull request pe alag command chalti hai, aur agar runner laptop se alag JDK utha le to jo test laptop pe green tha woh yahan red ho jaata hai. GitHub ki images mein kai JDK pehle se hote hain, risk missing JDK ka nahi, galat version ka hai—ya phir aap checkout step hi bhool jaate ho. Asli job mein `.github/workflows` ki file har push aur pull request pe wahi steps chalati hai. Interviewer aksar trigger, permissions, aur `uses` versus `run` ke baare mein poochta hai. Yeh chapter wahi YAML padhna sikhata hai; yeh site Actions start nahi karti hai.
 
 ## Definition
 
@@ -26,13 +26,13 @@ Chhota example `order-service-ci` hai, jo `main` par `push` aur `pull_request` k
 
 ### Teen naam mix mat karo
 
-Workflow file ka naam `order-service-ci` hai, uske andar ek hi job `build` hai, aur job ke andar steps ki list hai. Yeh teen layers alag hain: Jenkins mein pipeline, stage, aur step the, jabki yahan workflow, job, aur step hain. Naam alag hain, lekin idea lagbhag wahi hai. Ek job ek runner pe chalti hai; doosri job parallel chal sakti hai, lekin is sample mein ek hi hai taaki list seedhi dikhe.
+Workflow file `.github/workflows` ke andar `ci.yml` hai, aur `order-service-ci` sirf uska display `name:` hai, uske andar ek hi job `build` hai, aur job ke andar steps ki list hai. Yeh teen layers alag hain: Jenkins mein pipeline, stage, aur step the, jabki yahan workflow, job, aur step hain. Naam alag hain, lekin idea lagbhag wahi hai. Ek job ek runner pe chalti hai; doosri job parallel chal sakti hai, lekin is sample mein ek hi hai taaki list seedhi dikhe.
 
 Step ya to `uses` se ek action bulata hai, ya `run` se ek shell command. Sample mein dono tarah ke steps hain. `uses` kisi aur ki likhi hui action ko version ke saath bulata hai. `run` aapka command hai. Dono ko ek line mein mat mila dena. Action tab lo jab kaam common ho, jaise checkout. Command tab likho jab test aapka ho.
 
 ### Runner aapka laptop nahi hai
 
-`runs-on: ubuntu-latest` GitHub-hosted runner maangta hai. Jo command yahan chalegi woh us fresh machine pe chalegi, aapke installed tools pe nahi. Isliye JDK step alag se hai. Laptop pe Java hona kaafi nahi. `ubuntu-latest` ek moving label hai. GitHub use ek current Ubuntu image se jodta hai, aur image time ke saath badalti hai. Shuruat ke liye yeh theek hai. Baad mein pinned image tab sochna jab ek update ne build todi ho. Abhi label padhna kaafi hai.
+`runs-on: ubuntu-latest` GitHub-hosted runner maangta hai. Jo command yahan chalegi woh us fresh machine pe chalegi, aapke installed tools pe nahi. Isliye JDK step alag se hai. Image mein kai JDK pehle se hote hain, lekin `setup-java` exact version aur distribution pin karta hai, taaki laptop aur runner ek hi JDK pe hon. `ubuntu-latest` ek moving label hai. GitHub use ek current Ubuntu image se jodta hai, aur image time ke saath badalti hai. Shuruat ke liye yeh theek hai. Baad mein pinned image tab sochna jab ek update ne build todi ho. Abhi label padhna kaafi hai.
 
 Fail hua step agla step rok deta hai, bilkul Jenkins ki tarah. Echo hamesha zero exit deta hai, isliye aakhri step gate nahi ban sakta. Apni repo mein yahan wahi command likho jo fail pe non-zero de: zero exit job ko green karta hai, aur non-zero exit job ko red karta hai. Hamesha green rehne wale echo se yeh mat maan lena ki poora test suite pass ho gaya.
 
@@ -44,23 +44,23 @@ Fail hua step agla step rok deta hai, bilkul Jenkins ki tarah. Echo hamesha zero
 
 ### checkout aur setup-java
 
-`actions/checkout@v4` runner pe repo laata hai. Bina is step ke baad ki commands ko code dikhta hi nahi. `actions/setup-java@v4` Temurin distribution se Java 21 lagata hai. `java-version: "21"` is site ke JDK se match karti hai, kisi account id se nahi. `@v4` major version pin hai. Woh moving tag hai, commit SHA nahi. Shuruat mein v4 theek hai. Baad mein teams kabhi SHA pin karti hain taaki action update chupke se na badle. Abhi itna jaanna kaafi hai ki `uses` ek action ko bulata hai.
+`actions/checkout@v5` runner pe repo laata hai. Bina is step ke baad ki commands ko code dikhta hi nahi. `actions/setup-java@v5` Temurin distribution se Java 21 select karta hai, aur agar image mein woh exact build na ho to download kar leta hai. `java-version: "21"` is site ke JDK se match karti hai, kisi account id se nahi. `@v5` major version pin hai. Woh moving tag hai, commit SHA nahi. v5 current major hai; purana major ab bhi chalta hai, lekin nayi file current pe shuru karo. Baad mein teams kabhi SHA pin karti hain taaki action update chupke se na badle. Abhi itna jaanna kaafi hai ki `uses` ek action ko bulata hai.
 
 YAML mein tabs nahi hone chahiye. Indent do spaces ka hai. Site ka parser yahi simple subset padhta hai. Tab daaloge to file runner tak pahunche bina fail ho sakti hai. Koi account id, asli bucket, ya token value is file mein nahi hai.
 
 | | `uses` | `run` |
 | --- | --- | --- |
 | Kya hai | Ek published action ko bulata hai | Runner pe aapki shell command |
-| Syntax | `uses: actions/checkout@v4` | `run: echo "unit tests passed"` |
+| Syntax | `uses: actions/checkout@v5` | `run: echo "unit tests passed"` |
 | Kab use karo | Checkout ya JDK jaisa common kaam | Apni test command |
 | Speed ya memory | Action download, phir uska kaam | Sirf aapki process |
-| Common pitfall | `@v4` ko SHA samajh lena | Echo hamesha zero, gate nahi |
+| Common pitfall | `@v5` ko SHA samajh lena | Echo hamesha zero, gate nahi |
 
 Checkout aur JDK ke liye `uses` choose karo, aur test ke liye `run`, kyunki suite aapki command hai aur echo gate nahi ban sakta.
 
 ### Jenkins se milta-julta idea
 
-Dono tools ka idea ek hai: fixed order, fail par rukna, secret file se bahar, aur wahi tests har change pe. Jenkins agent hai, Actions runner hai. Jenkins stage hai, Actions job aur step hai. Interview mein tool ka naam badal kar bhi gate same rakho. Is course ne Jenkins ya Actions start nahi kiye. Aapne files padhi hain. Jab tool ho, ek chhoti repo pe hello workflow chalao aur phir echo ko asli test se badlo. Usse pehle password YAML mein mat daalna.
+Dono tools ka idea ek hai: fixed order, fail par rukna, secret file se bahar, aur wahi tests har change pe. Jenkins agent Actions runner jaisa hai. Jenkins stage sabse kareeb Actions job ke hai, aur job ke andar ke steps stage ke andar ke steps jaise hain. Interview mein tool ka naam badal kar bhi gate same rakho. Is course ne Jenkins ya Actions start nahi kiye. Aapne files padhi hain. Jab tool ho, ek chhoti repo pe hello workflow chalao aur phir echo ko asli test se badlo. Usse pehle password YAML mein mat daalna.
 
 Example output teen lines dikhata hai: checkout, JDK 21, aur unit tests passed. Yeh steps ka order hai. Live log mein timestamps aur download lines extra hoti hain. Order match karo, har extra line nahi.
 
@@ -84,9 +84,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -113,7 +113,7 @@ Default token repo padh sakta hai, likh nahi sakta. Checkout aur tests ke liye r
 ## Common mistakes
 
 - Checkout bhool dena. Baad ki command ko repo dikhti hi nahi.
-- Laptop pe Java hone ko kaafi maan lena. Runner fresh machine hai, JDK step alag se chahiye.
+- Laptop pe Java hone ko kaafi maan lena. Runner image mein JDK pehle se hote hain, lekin default aapka wala na ho sakta hai, isliye JDK step exact wala pin karta hai.
 - Sirf `push` pe test rakhna. Pull request pe bug chhup jaata hai.
 - `permissions` ko write kar dena jab sirf test chal raha ho. Token ko kam hak do.
 - Echo ko suite ka pass samajhna. Echo hamesha zero exit deta hai.
@@ -147,7 +147,7 @@ Echo hamesha zero exit deta hai, chahe suite fail honi chahiye thi. Zero job ko 
 :::qa
 GitHub Actions workflow ke teen hisson ko kaise bolo ge?
 ---
-Workflow YAML file hai jo .github/workflows mein rehti hai aur trigger se start hoti hai. Job uske andar steps ka group hai, aur ek job ek runner pe chalti hai. Step ya to uses se action bulata hai, jaise checkout, ya run se shell command. Runner Jenkins agent jaisa hai. Fail hua step agla step rok deta hai. Secret file mein nahi, GitHub secret store mein rehta hai.
+Workflow YAML file hai jo .github/workflows mein rehti hai aur trigger se start hoti hai. Job uske andar steps ka group hai, aur ek job ek runner pe chalti hai. Step ya to uses se action bulata hai, jaise checkout, ya run se shell command. Runner Jenkins agent jaisa hai. Default mein fail hua step agla step rok deta hai, jab tak uspe `if: always()` na ho. Secret file mein nahi, GitHub secret store mein rehta hai.
 :::
 
 :::qa
@@ -163,7 +163,7 @@ Read token ko repo padhne deta hai, likhne nahi. Checkout aur tests ke liye itna
 :::
 
 :::qa
-actions/checkout@v4 SHA pin kyun nahi hai?
+actions/checkout@v5 SHA pin kyun nahi hai?
 ---
-@v4 major version ka moving tag hai, ek commit SHA nahi. Shuruat mein yeh theek hai, kyunki checkout ka kaam common hai. Baad mein team SHA pin kar sakti hai taaki action ka update chupke se build na tode. Bina checkout ke baad ki command ko code dikhta hi nahi. setup-java isi tarah Temurin se Java 21 lagata hai, kyunki runner pe JDK pehle se nahi hota.
+@v5 major version ka moving tag hai, ek commit SHA nahi. Shuruat mein yeh theek hai, kyunki checkout ka kaam common hai. Baad mein team SHA pin kar sakti hai taaki action ka update chupke se build na tode. Bina checkout ke baad ki command ko code dikhta hi nahi. setup-java isi tarah Temurin se Java 21 select karta hai; image mein kai JDK pehle se hote hain, aur yeh step exact wala pin karta hai taaki build image ke default pe na tike.
 :::

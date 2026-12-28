@@ -3,7 +3,7 @@ title: Presentations
 slug: presentations
 section: english
 code: none
-description: "Today I will show why checkout failed, what we changed, and what I need from you Three parts: why checkout failed, what changed, and what you need from them. Do not read the slide. The slide holds a number. Your mouth holds the line. One number is enough. Finish on time."
+description: "Today I will show why checkout failed, what we changed, and what I need from you. Three parts: why checkout failed, what changed, and what you need from them. Do not read the slide. The slide holds a number. Your mouth holds the line. One number is enough. Finish on time."
 tags: [expert, career, english]
 interview:
   prompt: "You have two minutes in a review to present a release that failed last week. Open with why it failed, what you changed, and what you need from the room."
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I will take eight minutes, then questions. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. A head shake is not a sentence.
+**Answer:** Model: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Checkout failed for an hour. We rolled back. I need a decision on the tax rule
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

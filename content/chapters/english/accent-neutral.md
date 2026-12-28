@@ -71,7 +71,7 @@ Film accent mein words girte hain. Clear ending se kaam chalta hai.  Yeh charact
 
 Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I sent the test results" bolo. Har vowel ko full school sound mat do. Support suh-PORT hai.
+Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I sent the test results" bolo. Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
 
 ## 5. Galtiyan jo chhodni hain
 
@@ -186,19 +186,19 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Do line bolo: fact, phir ek detail.
 
 :::answer
-**Jawab:** Model: I sent the test results. Please hold the release. Har vowel ko full school sound mat do. Support suh-PORT hai.
+**Jawab:** Model: I sent the test results. Please hold the release. Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I sent the test results. Please hold the release.
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Har vowel ko full school sound mat do. Support suh-PORT hai.
+**Edges:** Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I sent the test results" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Har vowel ko full school sound mat do. Support suh-PORT hai.
+Aaj office mein ek colleague ko "I sent the test results" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
 
 ## Q&A
 

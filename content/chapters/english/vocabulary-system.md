@@ -37,13 +37,13 @@ Word: Ek naya shabd. Line: Us shabd wali ek line. Who: Kaun sunega. Tomorrow: Ka
 
 Collocation ke saath rakho.
 
-Deadline akela nahi, meet a deadline. Receipt akela nahi, I need a receipt. Ek shabd, ek pair. Das lines ek hafte ki limit hai. Gyarahvi aaye to sabse kamzori line hatao. Zyada collect karna bhoolne ka tarika hai.
+Deadline akela nahi, meet a deadline. Receipt akela nahi, I need a receipt. Ek shabd, ek pair. Das lines ek hafte ki limit hai. Gyarahvi aaye to sabse kamzor line hatao. Zyada collect karna bhoolne ka tarika hai.
 
 ### 2.2 Doosra hissa
 
 Das lines ek hafte ki limit hai.
 
-Das lines ek hafte ki limit hai. Gyarahvi aaye to sabse kamzori line hatao. Zyada collect karna bhoolne ka tarika hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I will keep ten lines, not fifty loose words" pe wapas aao.
+Das lines ek hafte ki limit hai. Gyarahvi aaye to sabse kamzor line hatao. Zyada collect karna bhoolne ka tarika hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I will keep ten lines, not fifty loose words" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: I raised a bug and I will follow up tomorrow. Agar ending gir jaye to line do baar bolo.
@@ -144,17 +144,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: I will say ten lines this week, one each day where I can. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I will say ten lines this week, one each day where I can. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: I will say ten lines this week, one each day where I can
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -215,7 +215,7 @@ Line ke hisse kis order mein aate hain?
 ---
 Collocation ke saath rakho. Deadline akela nahi, meet a deadline. Receipt akela nahi, I need a receipt. Ek shabd, ek pair.
 
-Das lines ek hafte ki limit hai. Gyarahvi aaye to sabse kamzori line hatao. Zyada collect karna bhoolne ka tarika hai.
+Das lines ek hafte ki limit hai. Gyarahvi aaye to sabse kamzor line hatao. Zyada collect karna bhoolne ka tarika hai.
 :::
 
 :::qa

@@ -3,7 +3,7 @@ title: "Why We Freeze"
 slug: why-we-freeze
 section: english
 code: none
-description: "Let me think. The point is the refund test A thinking line, then the point. The cure for a freeze is not silence. A freeze happens when you translate a full Hindi sentence, check the grammar, and the other person has already moved on. Three causes: translation, fear, and the search for a perfect line."
+description: "Let me think. The point is the refund test. A thinking line, then the point. The cure for a freeze is not silence. A freeze happens when you translate a full Hindi sentence, check the grammar, and the other person has already moved on. Three causes: translation, fear, and the search for a perfect line."
 tags: [fluency, career, english]
 interview:
   prompt: "The interviewer asks a question and your mind goes blank for two seconds. Use a thinking line, then give your point, instead of long silence or apology."
@@ -129,7 +129,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: I need a second. The blocker is access. If an ending drops, say the line twice.
@@ -142,17 +142,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Let me think. The point is the refund test. A head shake is not a sentence.
+**Answer:** Model: Let me think. The point is the refund test. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Let me think. The point is the refund test
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.

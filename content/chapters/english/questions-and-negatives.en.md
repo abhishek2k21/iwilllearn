@@ -3,7 +3,7 @@ title: "Questions and Negatives"
 slug: questions-and-negatives
 section: english
 code: none
-description: "Where do you sit? Where do you sit. Do sits in the middle. Where you sit is missing the helping verb. Present questions take do or does. Past questions take did. Does she work here, not She work here as a question. Negative: I do not have access. Not I have not access."
+description: "Where do you sit? Where do you sit. Do sits in the middle. Where you sit is missing the helping verb. Present questions with a main verb take do or does; be and modals move themselves: Are you free? Can you help? Past questions with a main verb take did. Does she work here, not She work here as a question. Negative: I do not have access. Not I have not access."
 tags: [grammar, career, english]
 interview:
   prompt: "HR asks whether you have access to a laptop and whether your current manager knows you are interviewing. Ask one clarifying question back and answer both parts clearly."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Where do you sit?" Where do you sit. Do sits in the middle. Where you sit is missing the helping verb. Present questions take do or does. Past questions take did. Does she work here, not She work here as a question. Negative: I do not have access. Not I have not access. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "Where do you sit?" Where do you sit. Do sits in the middle. Where you sit is missing the helping verb. Present questions with a main verb take do or does; be and modals move themselves: Are you free? Can you help? Past questions with a main verb take did. Does she work here, not She work here as a question. Negative: I do not have access. Not I have not access. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Why you did not come" into "Why did you not come". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Where do you sit?" Where do you sit. Do sits in the middle. Where you sit is missing the helping verb.
 
-Present questions take do or does. Past questions take did. Does she work here, not She work here as a question. Negative: I do not have access. Not I have not access. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Present questions with a main verb take do or does; be and modals move themselves: Are you free? Can you help? Past questions with a main verb take did. Does she work here, not She work here as a question. Negative: I do not have access. Not I have not access. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -35,7 +35,7 @@ Do: Do you have the build? I, you, we, they. Does: Does she have access? He, she
 
 ### 2.1 The pieces
 
-Question word, then do, does, or did, then the subject, then the verb.
+Question word, then do, does, or did, then the subject, then the verb. Two exceptions: be and modals move themselves (Where are you?), and a subject question needs no do (Who called?). Two exceptions: be and modals move themselves (Where are you?), and a subject question needs no do (Who called?).
 
 Where do you sit? Why did you not come? Yes or no: Do you have the build? A confirmation is different: You have the build, right? That is not the main form. He, she, and it take does. Does she have access? Do not say Do she. The negative uses does not as well. She does not have access.
 
@@ -111,7 +111,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. Say the line first.** Say this first: "Where do you sit?" Where do you sit. Do sits in the middle. Where you sit is missing the helping verb.
-- **2. How the line is built.** Question word, then do, does, or did, then the subject, then the verb.
+- **2. How the line is built.** Question word, then do, does, or did, then the subject, then the verb. Two exceptions: be and modals move themselves (Where are you?), and a subject question needs no do (Who called?). Two exceptions: be and modals move themselves (Where are you?), and a subject question needs no do (Who called?).
 - **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
 - **4. The mistake and the repair.** Do not keep "Why you did not come". Keep "Why did you not come".
 - **5. Edge.** Do not change your city or your job in this first pass.
@@ -205,7 +205,7 @@ Today, say "Where do you sit?" to a colleague in the office, then add one detail
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "Where do you sit?" Where do you sit. Do sits in the middle. Where you sit is missing the helping verb. Present questions take do or does. Past questions take did. Does she work here, not She work here as a question. Negative: I do not have access. Not I have not access.
+Keep this line ready: "Where do you sit?" Where do you sit. Do sits in the middle. Where you sit is missing the helping verb. Present questions with a main verb take do or does; be and modals move themselves: Are you free? Can you help? Past questions with a main verb take did. Does she work here, not She work here as a question. Negative: I do not have access. Not I have not access.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::
@@ -213,7 +213,7 @@ If you stop in the middle, say "Let me think." and come back to the same line. D
 :::qa
 In what order do the pieces of the line come?
 ---
-Question word, then do, does, or did, then the subject, then the verb. Where do you sit? Why did you not come? Yes or no: Do you have the build? A confirmation is different: You have the build, right? That is not the main form.
+Question word, then do, does, or did, then the subject, then the verb. Two exceptions: be and modals move themselves (Where are you?), and a subject question needs no do (Who called?). Two exceptions: be and modals move themselves (Where are you?), and a subject question needs no do (Who called?). Where do you sit? Why did you not come? Yes or no: Do you have the build? A confirmation is different: You have the build, right? That is not the main form.
 
 He, she, and it take does. Does she have access? Do not say Do she. The negative uses does not as well. She does not have access.
 :::

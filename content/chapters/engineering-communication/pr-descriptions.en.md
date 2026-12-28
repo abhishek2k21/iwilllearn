@@ -3,12 +3,12 @@ title: "PR Descriptions"
 slug: pr-descriptions
 section: engineering-communication
 code: none
-description: "What, why, how to test. The tax bug charged twice. Tests are in the PR What, why, how to test. The tax bug charged twice. The tests are in the PR. The title names the problem. The body has why and the test steps. A screenshot when the UI changes."
+description: "What, why, how to test. The title names the problem; the body gives the why, the test steps, and the risk."
 tags: [communication, career, english]
 interview:
   prompt: "In 90 seconds, walk an interviewer through the PR description you would write for a fix where a tax bug charged some customers twice. Cover the title, the why, and how you tested it."
   junior: "Title is fix tax bug. In description I will write that I fixed the tax calculation issue and all test cases are passing, please review and merge it when you get time."
-  senior: "My title names the problem, not the file: stop double tax charge on retried checkout. The body gives the why in two lines, then how I tested it: a regression test reproducing the double charge, the full checkout suite green, and a screenshot only if UI changed. A reviewer should verify it in five minutes."
+  senior: "My title names the problem, not the file: stop double tax charge on retried checkout. The body gives the why in two lines, then how I tested it: a regression test reproducing the double charge, the full checkout suite green, and a screenshot only if UI changed. A reviewer should be able to start verifying without asking what changed; the time depends on the diff."
 ---
 
 ## Introduction

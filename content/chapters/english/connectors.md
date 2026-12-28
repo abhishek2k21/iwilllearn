@@ -3,17 +3,17 @@ title: Connectors
 slug: connectors
 section: english
 code: none
-description: "Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However naya sentence shuru karta hai. Then order. For example example."
+description: "Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However aksar naya sentence shuru karta hai. Then order dikha sakta hai. For example example."
 tags: [intermediate, career, english]
 interview:
-  prompt: "Explain in 90 seconds why the release was held, using so for the result, because for the reason, although for contrast, and however to start a new sentence."
+  prompt: "Explain in 90 seconds why the release was held, using so for the result, because for the reason, although for contrast, and however for a contrast."
   junior: "Tests failed, release stopped, team worked, build passed, we shipped, everything finished."
   senior: "The refund tests failed, so we held the release. We held it because users could be charged twice. Although the fix was small, it touched payments. However, the build is green now, so we can ship this evening."
 ---
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However naya sentence shuru karta hai. Then order. For example example. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However aksar naya sentence shuru karta hai. Then order dikha sakta hai. For example example. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Although the tests failed, but I held the release" ki jagah "Although the tests failed, I held the release". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +23,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai.
 
-So result. Because reason. Although contrast, bina but ke. However naya sentence shuru karta hai. Then order. For example example. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+So result. Because reason. Although contrast, bina but ke. However aksar naya sentence shuru karta hai. Then order dikha sakta hai. For example example. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
 Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
 
-So: Tests failed, so I held it. Because: I held it because the tests failed. Although: Although it failed, we learned the gap. However: Naya sentence. However, the logs were noisy. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+So: Tests failed, so I held it. Because: I held it because the tests failed. Although: Although it failed, we learned the gap. However: Aksar naya sentence. However, the logs were noisy. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
 
 ## 2. Line kaise banti hai
 
@@ -37,7 +37,7 @@ So: Tests failed, so I held it. Because: I held it because the tests failed. Alt
 
 Although the tests failed, I held the release.
 
-Although ... but mat bolo. Ek connector kaafi hai. Because aur so ek hi baat ko do taraf se kahte hain. Reason pehle ho to so. Result pehle ho to because. However ke baad comma. The tests passed. However, the logs were noisy. And however ek saath nahi.
+Although ... but mat bolo. Ek connector kaafi hai. Because aur so ek hi baat ko do taraf se kahte hain. Reason pehle, so ke saath: The tests failed, so I held it. Because bhi pehle aa sakta hai: Because the tests failed, I held it. However sentence shuru kare to uske baad comma: However, the logs were noisy. However beech mein bhi aa sakta hai: The logs, however, were noisy.
 
 ### 2.2 Doosra hissa
 
@@ -71,7 +71,7 @@ Although aur but dono contrast hain. Ek kaafi hai.  Yeh character ki galti nahi 
 
 Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "The tests failed, so I held the release" bolo. Then sirf time order hai, reason nahi. So reason-result hai. Dono ko ek mat samjho.
+Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "The tests failed, so I held the release" bolo. Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
 
 ## 5. Galtiyan jo chhodni hain
 
@@ -186,26 +186,26 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Do line bolo: fact, phir ek detail.
 
 :::answer
-**Jawab:** Model: The tests failed, so I held the release. I held the release because the tests failed. Then sirf time order hai, reason nahi. So reason-result hai. Dono ko ek mat samjho.
+**Jawab:** Model: The tests failed, so I held the release. I held the release because the tests failed. Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: The tests failed, so I held the release. I held the release because the tests failed.
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Then sirf time order hai, reason nahi. So reason-result hai. Dono ko ek mat samjho.
+**Edges:** Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "The tests failed, so I held the release" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Then sirf time order hai, reason nahi. So reason-result hai. Dono ko ek mat samjho.
+Aaj office mein ek colleague ko "The tests failed, so I held the release" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
 
 ## Q&A
 
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However naya sentence shuru karta hai. Then order. For example example.
+Pehli line yeh rakho: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However aksar naya sentence shuru karta hai. Then order dikha sakta hai. For example example.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::

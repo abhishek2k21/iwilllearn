@@ -131,7 +131,7 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 
 ### 7.1 Left line mat bolo
 
-"Hello hello am I audible?" mat bolo. "Can you hear me?" bolo. Audible bhaari hai, hello hello shor.
+"Hello hello, am I audible?" ki jagah "Can you hear me?" bolo. Ek chhota sawal kaafi hai.
 
 "Your accent is funny." mat bolo. "Could you say that last word again?" bolo. Accent ka mazaak band karo.
 
@@ -247,7 +247,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: I will speak slowly. Please stop me if a word is unclear. Agar ending gir jaye to line do baar bolo.
@@ -260,17 +260,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: Can you hear me? If not, I will rejoin. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Can you hear me? If not, I will rejoin. Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Can you hear me? If not, I will rejoin
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.

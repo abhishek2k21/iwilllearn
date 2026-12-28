@@ -3,17 +3,17 @@ title: Connectors
 slug: connectors
 section: english
 code: none
-description: "The tests failed, so I held the release The tests failed, and that is why the release was held. So shows the result. So shows the result. Because shows the reason. Although shows contrast, without a following but. However starts a new sentence. Then shows order. For example marks an example."
+description: "The tests failed, so I held the release The tests failed, and that is why the release was held. So shows the result. So shows the result. Because shows the reason. Although shows contrast, without a following but. However often starts a new sentence. Then can show order. For example marks an example."
 tags: [intermediate, career, english]
 interview:
-  prompt: "Explain in 90 seconds why the release was held, using so for the result, because for the reason, although for contrast, and however to start a new sentence."
+  prompt: "Explain in 90 seconds why the release was held, using so for the result, because for the reason, although for contrast, and however for a contrast."
   junior: "Tests failed, release stopped, team worked, build passed, we shipped, everything finished."
   senior: "The refund tests failed, so we held the release. We held it because users could be charged twice. Although the fix was small, it touched payments. However, the build is green now, so we can ship this evening."
 ---
 
 ## Introduction
 
-The first line in this chapter is: "The tests failed, so I held the release". The tests failed, and that is why the release was held. So shows the result. So shows the result. Because shows the reason. Although shows contrast, without a following but. However starts a new sentence. Then shows order. For example marks an example. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "The tests failed, so I held the release". The tests failed, and that is why the release was held. So shows the result. So shows the result. Because shows the reason. Although shows contrast, without a following but. However often starts a new sentence. Then can show order. For example marks an example. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Although the tests failed, but I held the release" into "Although the tests failed, I held the release". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,13 +23,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "The tests failed, so I held the release". The tests failed, and that is why the release was held. So shows the result.
 
-So shows the result. Because shows the reason. Although shows contrast, without a following but. However starts a new sentence. Then shows order. For example marks an example. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+So shows the result. Because shows the reason. Although shows contrast, without a following but. However often starts a new sentence. Then can show order. For example marks an example. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
 Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
 
-So: The tests failed, so I held it. Because: I held it because the tests failed. Although: Although it failed, we learned the gap. However: A new sentence. However, the logs were noisy. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The tests failed, so I held the release" again.
+So: The tests failed, so I held it. Because: I held it because the tests failed. Although: Although it failed, we learned the gap. However: Often a new sentence. However, the logs were noisy. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The tests failed, so I held the release" again.
 
 ## 2. How the line is built
 
@@ -37,7 +37,7 @@ So: The tests failed, so I held it. Because: I held it because the tests failed.
 
 Although the tests failed, I held the release.
 
-Do not say although and but together. One connector is enough. Because and so tell the same link from two sides. If the reason comes first, use so. If the result comes first, use because. Put a comma after however. The tests passed. However, the logs were noisy. Do not put and in front of however.
+Do not say although and but together. One connector is enough. Because and so tell the same link from two sides. Reason first with so: The tests failed, so I held it. Because can also come first: Because the tests failed, I held it. When however starts a sentence, put a comma after it: However, the logs were noisy. However can also sit in the middle: The logs, however, were noisy.
 
 ### 2.2 The second piece
 
@@ -71,7 +71,7 @@ Although and but both mark contrast. One of them is enough.  The line comes from
 
 Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
 
-If you stall on the repair, say "Let me think." and then "The tests failed, so I held the release". Then is only time order, not a reason. So is reason and result. Do not treat them as the same word.
+If you stall on the repair, say "Let me think." and then "The tests failed, so I held the release". Then often shows time order; it can also mean therefore. So links reason and result. Do not treat them as the same word.
 
 ## 5. Mistakes to drop
 
@@ -186,26 +186,26 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: The tests failed, so I held the release. I held the release because the tests failed. Then is only time order, not a reason. So is reason and result. Do not treat them as the same word.
+**Answer:** Model: The tests failed, so I held the release. I held the release because the tests failed. Then often shows time order; it can also mean therefore. So links reason and result. Do not treat them as the same word.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: The tests failed, so I held the release. I held the release because the tests failed.
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Then is only time order, not a reason. So is reason and result. Do not treat them as the same word.
+**Edges:** Then often shows time order; it can also mean therefore. So links reason and result. Do not treat them as the same word.
 :::
 
 ## Assignment
 
-Today, say "The tests failed, so I held the release" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Then is only time order, not a reason. So is reason and result. Do not treat them as the same word.
+Today, say "The tests failed, so I held the release" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Then often shows time order; it can also mean therefore. So links reason and result. Do not treat them as the same word.
 
 ## Q&A
 
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "The tests failed, so I held the release". The tests failed, and that is why the release was held. So shows the result. So shows the result. Because shows the reason. Although shows contrast, without a following but. However starts a new sentence. Then shows order. For example marks an example.
+Keep this line ready: "The tests failed, so I held the release". The tests failed, and that is why the release was held. So shows the result. So shows the result. Because shows the reason. Although shows contrast, without a following but. However often starts a new sentence. Then can show order. For example marks an example.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

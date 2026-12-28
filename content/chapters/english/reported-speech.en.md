@@ -3,7 +3,7 @@ title: "Reported Speech"
 slug: reported-speech
 section: english
 code: none
-description: "Priya said that the logs were empty You are reporting Priya's words. Said that. Not said me. In a standup, bring someone else's point with said that or told me that. Use a direct quote when the exact words matter."
+description: "Priya said that the logs were empty. You are reporting Priya's words. Said that. Not said me. In a standup, bring someone else's point with said that or told me that. Use a direct quote when the exact words matter."
 tags: [intermediate, career, english]
 interview:
   prompt: "In standup, relay what Priya told you about the empty logs yesterday. Report her words without quoting the whole conversation or saying said me."
@@ -51,7 +51,7 @@ Tomorrow in their mouth can become the next day in yours: She said she would dep
 
 A four-line turn is enough. Do not look at notes.
 
-Here is the turn: Priya said that the logs were empty. She told me the build was red. Ravi said he would deploy tomorrow. I asked whether the tests had passed. Then ask: What did she say about the logs? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Priya said that the logs were empty. She told me the build was red. Ravi said he would deploy the next day. I asked whether the tests had passed. Then ask: What did she say about the logs? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
 
 ### 3.2 Who is listening
 
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: My manager said that the demo stays on Friday. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: He told me that the build was red. A head shake is not a sentence.
+**Answer:** Model: He told me that the build was red. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: He told me that the build was red
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -239,7 +239,7 @@ How do I say this outside work, without office words?
 ---
 Use this outside, with a driver, a shop, or a stranger. Say: "The driver said that the bridge was closed". Use this at home, with family or the people you live with. Say: "She said dinner was ready".
 
-You can also use the short turn: Priya said that the logs were empty She told me the build was red Ravi said he would deploy tomorrow I asked whether the tests had passed
+You can also use the short turn: Priya said that the logs were empty She told me the build was red Ravi said he would deploy the next day I asked whether the tests had passed
 :::
 
 :::qa

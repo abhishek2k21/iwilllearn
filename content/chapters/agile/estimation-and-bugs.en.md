@@ -18,7 +18,7 @@ Hours feel exact and then slip. A point only says whether this story is bigger t
 
 ## Definition
 
-A story point is a number that compares this story with work you have already built. It is not hours. A bug is a break in something that should have worked. Severity says how bad the break is. Priority says when you will fix it. The English terms are story point, bug, severity, and priority. One bug can be high severity and medium priority at the same time.
+A story point is a relative number for effort, complexity, and uncertainty, compared with work you have already built. It is not hours. A bug is a break in something that should have worked. Severity says how bad the break is. Priority says when you will fix it. The English terms are story point, bug, severity, and priority. One bug can be high severity and medium priority at the same time.
 
 Tiny example: a status page has been built before, so you call refund status a 3. The page says failed after the money has gone, so the harm is high. The bug that hits every shopper is fixed first, so this bug's priority can stay medium.
 
@@ -38,7 +38,7 @@ A bug is something that should have worked and did not. The page says refund fai
 
 ### Priority is time
 
-Priority asks when the fix will happen. A high severity bug can have medium priority when that path is rare and a different bug is stopping every shopper today. The every-shopper bug is fixed first. The rare one stays written as high severity, so the harm is not forgotten. Keep only priority and the harm of the rare bug disappears. Keep only severity and today's release stops while you grab the rare crash first. The product owner sets priority, because this is what users need this week. The team states the severity. The two talk. Neither quietly overwrites the other's word.
+Priority asks when the fix will happen. A high severity bug can have medium priority when that path is rare and a different bug is stopping every shopper today. The every-shopper bug is fixed first. The rare one stays written as high severity, so the harm is not forgotten. Keep only priority and the harm of the rare bug disappears. Keep only severity and today's release stops while you grab the rare crash first. Priority is usually owned with the product owner, because it is about user value this week; severity is usually assessed by whoever reproduced the bug, often QA. Teams vary, so agree the owner. The two talk. Neither quietly overwrites the other's word.
 
 | | Severity | Priority |
 | --- | --- | --- |

@@ -3,7 +3,7 @@ title: "Scripts: Intro, Standup, Bug"
 slug: scripts-intro-standup-bug
 section: english
 code: none
-description: "I am Kabir, a tester in Pune. My blocker is the refund test Kabir, a tester in Pune. The blocker is the refund test. Two scripts, an introduction and a standup. Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts."
+description: "I am Kabir, a tester in Pune. My blocker is the refund test. Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report. Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts."
 tags: [practice, career, english]
 interview:
   prompt: "Give your thirty-second intro, then one standup update with a blocker, then report a refund bug in two lines. Keep each script short and in order."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Two scripts, an introduction and a standup. Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report. Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Yesterday I did many things, today also many things, blocker is there" into "Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -21,7 +21,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 ### 1.1 The line in your mouth
 
-Say this first: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Two scripts, an introduction and a standup.
+Say this first: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report.
 
 Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
@@ -96,7 +96,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 
 :::speak
 voice: en-US
-line: I am Kabir, a tester in Pune. My blocker is the refund test. | Kabir, a tester in Pune. The blocker is the refund test. Two scripts, an introduction and a standup.
+line: I am Kabir, a tester in Pune. My blocker is the refund test. | Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report.
 line: My blocker is access to the logs. I need it before noon. | Use this with a teammate or a manager.
 line: I am Kabir. I need to reach the gate by 6. | Use this outside, with a driver, a shop, or a stranger.
 line: Today I fixed a small leak. Tomorrow the rent. | Use this at home, with family or the people you live with.
@@ -110,7 +110,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Two scripts, an introduction and a standup.
+- **1. Say the line first.** Say this first: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report.
 - **2. How the line is built.** Introduction: name, city, role, current work.
 - **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
 - **4. The mistake and the repair.** Do not keep "Yesterday I did many things, today also many things, blocker is there". Keep "Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs".
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** Do not change your city or your job in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the office version of the line.
 
 :::answer
 **Answer:** Model: My blocker is access to the logs. I need it before noon. If an ending drops, say the line twice.
@@ -144,17 +144,17 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Edges:** If an ending drops, say the line twice.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the right line, clearly.
 
 :::answer
-**Answer:** Model: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs. A head shake is not a sentence.
+**Answer:** Model: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs. Say it once, clearly, and stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say it once, clearly, and stop.
 :::
 
 4. Turn it into a question.
@@ -205,7 +205,7 @@ Today, say "I am Kabir, a tester in Pune. My blocker is the refund test" to a co
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Two scripts, an introduction and a standup. Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts.
+Keep this line ready: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report. Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

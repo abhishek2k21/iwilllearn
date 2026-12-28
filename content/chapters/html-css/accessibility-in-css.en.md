@@ -54,7 +54,7 @@ In a chart or a status pill, keep a pattern or a label with the color. Changing 
 
 :focus matches every focus, including a mouse click. :focus-visible matches when the browser should show a ring, usually from the keyboard. A mouse user does not need a ring on every click. A keyboard user needs a ring on every stop. So put the ring on :focus-visible. The sample sets outline to 3px solid #0b57d0 and outline-offset to 2px. Outline paints outside the box and does not change the width. A border does change it, so changing border width on focus shifts the layout.
 
-Write outline none or outline 0 only when the same rule has another visible ring. Many resets put that line on every element and leave a keyboard user in the dark. The browser's default outline is better than a bare none. Your own ring should pass contrast against the background too. A light ring on a dark button, a dark ring on a light page. The specificity of :focus-visible is the same as a class, because it is a pseudo-class. A later .action rule can beat it if that rule sets outline none afterward. Watch the order.
+Write outline none or outline 0 only when the same rule has another visible ring. Many resets put that line on every element and leave a keyboard user in the dark. The browser's default outline is better than a bare none. Your own ring should pass contrast against the background too. A light ring on a dark button, a dark ring on a light page. The specificity of :focus-visible is the same as a class, because it is a pseudo-class, so .action:focus-visible counts two classes and beats a later plain .action rule. A later rule of equal or higher specificity setting outline none would still win, so watch for that.
 
 ### 2.2 Focus order
 

@@ -36,7 +36,7 @@ When you lack direct write access to a repo, you push your branch to a *fork* (y
 
 The PR description explains the problem, the change, and how it was tested—it lives on the host and complements rather than replaces commit messages. Reviewers leave inline comments; pushing new commits updates or outdates those threads on the host, while `git commit` itself never resolves a comment. Approvals represent human sign-off, and how many are required is a team policy.
 
-CI runs automated checks on every push or PR update. A green check means the configured script passed, not that the software is bug-free—weak tests can still pass, so human review remains essential. Branch protection rules on the host block direct pushes, force pushes, and merges to `main` until required approvals and checks pass (you can still commit locally, though pushing directly to `main` will be rejected). Never try to bypass protection with `--force`. The sample workflow below simply runs `echo demo`, and this site does not execute CI jobs.
+CI runs automated checks on every push or PR update. A green check means the configured script passed, not that the software is bug-free—weak tests can still pass, so human review remains essential. Branch protection rules on the host block direct pushes, force pushes, and merges to `main` until required approvals and checks pass (you can still commit locally, though pushing directly to `main` will be rejected). Know the gaps an interviewer probes: repository admins can bypass classic branch protection unless "do not allow bypassing" is enforced, required status checks match by exact job name so renaming a job silently un-requires it, a `CODEOWNERS` file can demand review from the owning team, and rulesets are the newer mechanism replacing classic protection. Never try to bypass protection with `--force`. One CI trap: on a `pull_request` event, `actions/checkout` checks out the temporary merge commit of the PR into its base (`refs/pull/N/merge`), not the branch head, so tests run on the merged result; pass the head SHA explicitly only when you truly want the unmerged code. The sample workflow below simply runs `echo demo`, and this site does not execute CI jobs.
 
 ### Three styles and the next branch
 
@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: unit
         run: echo demo
 ```

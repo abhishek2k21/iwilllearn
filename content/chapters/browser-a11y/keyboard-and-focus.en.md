@@ -21,7 +21,7 @@ Retire this slip before it becomes a habit. Book is a div that only listens for 
 
 ### 1.1 Actions
 
-The keys is the idea to name first. Tab and shift-tab move focus. Enter and Space activate a button. Escape closes. Click is a pointer event, not a key. Ola prints next, activate, and rejected. A control that only has a click listener is invisible to this path. Arrow keys belong inside a list, not as a replacement for tab across the page. When you speak, keep tab separate from click.
+The keys is the idea to name first. Tab and shift-tab move focus. On a button, Enter activates on key-down and Space on key-up; a link takes Enter only, a checkbox Space. Escape closes only layers built to close on Escape. Click is a pointer event, not a key. Ola prints next, activate, and rejected. A control that only has a click listener is invisible to this path. Arrow keys belong inside a list, not as a replacement for tab across the page. When you speak, keep tab separate from click.
 
 Retire this slip before it becomes a habit. The book control is a div with a click handler. Tab never lands there, and Enter does nothing. Use a button so tab and enter both work. Ola Book should be a real button. Tab moves. Enter activates. A click-only div is rejected.
 
@@ -60,7 +60,7 @@ Say the trap out loud so you can hear it. The stylesheet sets outline to none on
 
 ### 2.1 Return
 
-One case you can retell is enough to show that you understand Focus return. Remember the opener. While the dialog is open, focus stays inside. On close, focus goes back to that opener. Ola prints back:book, inside, and rejected. Move focus into the dialog when it opens, not onto the page behind. Escape should close and then return focus. When you speak, keep inside separate from back.
+One case you can retell is enough to show that you understand Focus return. Remember the opener. While a modal dialog is open, focus stays inside (native `<dialog>`/inert helps); a non-modal popover should not trap. If the opener is gone on close, return focus to a sensible nearby control, not nowhere. On close, focus goes back to that opener. Ola prints back:book, inside, and rejected. Move focus into the dialog when it opens, not onto the page behind. Escape should close and then return focus. When you speak, keep inside separate from back.
 
 Write the wrong move down, then replace it. The dialog closes and focus falls on the body, so the next tab starts at the logo. The opener was forgotten. Save book and focus it on close. Ola should return to Book, not to the top of the page. I trap focus while the dialog is open and I return it to the opener.
 
@@ -139,8 +139,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. Keys.** The keys is the idea to name first. Tab and shift-tab move focus. Enter and Space activate a button. Escape closes. Click is a pointer event, not a key. Ola prints next, activate, and rejected. A control that only has a click listener is invisible to this path. Arrow keys belong inside a list, not as a replacement for tab across the page. When you speak, keep tab separate from click.
-- **2. A dialog.** One case you can retell is enough to show that you understand Focus return. Remember the opener. While the dialog is open, focus stays inside. On close, focus goes back to that opener. Ola prints back:book, inside, and rejected. Move focus into the dialog when it opens, not onto the page behind. Escape should close and then return focus. When you speak, keep inside separate from back.
+- **1. Keys.** The keys is the idea to name first. Tab and shift-tab move focus. On a button, Enter activates on key-down and Space on key-up; a link takes Enter only, a checkbox Space. Escape closes only layers built to close on Escape. Click is a pointer event, not a key. Ola prints next, activate, and rejected. A control that only has a click listener is invisible to this path. Arrow keys belong inside a list, not as a replacement for tab across the page. When you speak, keep tab separate from click.
+- **2. A dialog.** One case you can retell is enough to show that you understand Focus return. Remember the opener. While a modal dialog is open, focus stays inside (native `<dialog>`/inert helps); a non-modal popover should not trap. If the opener is gone on close, return focus to a sensible nearby control, not nowhere. On close, focus goes back to that opener. Ola prints back:book, inside, and rejected. Move focus into the dialog when it opens, not onto the page behind. Escape should close and then return focus. When you speak, keep inside separate from back.
 - **3. Order.** Source order is the idea to name first. Focus follows source order. Make that order match the screen. A positive tabIndex creates a second, surprising order. Ola should tab from pickup to drop to Book, in that visual order. tabIndex 0 only adds an element that is not focusable by default, such as a custom control you could not avoid. CSS order and flex reversal can split visual order from tab order. Fix the source. When you speak, keep source order separate from a positive tabIndex.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Say how tab and enter differ, say focus returns from a dialog, and say the ring stays. Ola's two files show the key labels and the return label. Mention a skip link if the header is long. Do not say the page is keyboard ready because it has buttons somewhere. When you speak, keep the path separate from a click handler.
 - **5. Edge.** A div that only listens for click does not run from tab.

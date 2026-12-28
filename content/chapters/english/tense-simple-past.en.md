@@ -3,7 +3,7 @@ title: "Simple Past"
 slug: tense-simple-past
 section: english
 code: none
-description: "I booked the ticket yesterday The ticket was booked yesterday. That day is finished. Use it for a finished action with a clear time: yesterday, last week, in 2022, or this morning once the morning is over. Do not add have when you name the day."
+description: "I booked the ticket yesterday. The ticket was booked yesterday. That day is finished. Use it for a finished action with a clear time: yesterday, last week, in 2022, or this morning once the morning is over. Do not add have when you name the day."
 tags: [tense, career, english]
 interview:
   prompt: "Tell HR about a ticket you booked and a course you finished, with finished times like yesterday and last week. Keep it in simple past throughout."

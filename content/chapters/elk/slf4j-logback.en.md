@@ -24,7 +24,7 @@ Your business logic asks SLF4J's `LoggerFactory` for a logger, and whichever bin
 
 ### 1.2 The pattern
 
-A standard Logback pattern like `%level cid=%X{cid} %msg` pulls `cid` from MDC (Mapped Diagnostic Context), a thread-local map for the active request. Because MDC belongs to the Logback library, our hand-rolled program prints `cid` directly. Keep your pattern concise—`level`, `cid`, `service`, and `msg` are enough—and save stack traces for `ERROR` lines rather than every `INFO`.
+A standard Logback pattern like `%level cid=%X{cid} %msg` pulls `cid` from MDC (Mapped Diagnostic Context), a thread-local map for the active request. MDC is part of the SLF4J API itself (`org.slf4j.MDC`); Logback only reads it for the pattern. Our hand-rolled program has no SLF4J jar, so it prints `cid` directly. In real code you write `log.info("order placed id={}", id)` with placeholders instead of string joining, and `MDC.put("cid", cid)` at the request start with `MDC.clear()` in a `finally`, because a pooled thread that keeps the old cid leaks it into the next request; async handoffs must copy the context explicitly. Keep your pattern concise—`level`, `cid`, `service`, and `msg` are enough—and save stack traces for `ERROR` lines rather than every `INFO`.
 
 This is a hand-rolled logger. The site does not ship a Logback jar, so the program prints one line directly.
 
@@ -289,7 +289,7 @@ When you add the jar later, the line should still contain the cid. Do not let a 
 :::qa
 Why did the program not run MDC?
 ---
-MDC is a Logback class and the jar is not here. The idea is a map on the request thread that holds the cid. The hand-rolled logger prints that cid directly.
+MDC is an SLF4J API class (`org.slf4j.MDC`) and neither jar is here; Logback merely renders it through `%X`. The idea is a map on the request thread that holds the cid. The hand-rolled logger prints that cid directly.
 
 The pattern %X{cid} reads that map. The layouts docs are linked. That class does not execute here.
 :::

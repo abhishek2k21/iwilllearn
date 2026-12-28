@@ -30,7 +30,7 @@ For example, `feature/menu` and `main` can point to the exact same commit while 
 
 `git switch` succeeds when your working tree is clean or when your uncommitted edits apply cleanly on the target branch; otherwise, Git aborts to protect your work. Commit first or set edits aside with `git stash`, keeping in mind that `git stash` is a local stack where `git stash pop` can itself hit conflicts—never treat a stash as a long-term backup.
 
-While `git checkout` still works, it historically mixed switching branches with restoring files, making it easy to overwrite a file by mistake. Modern Git separates them: `git switch` changes branches, and `git restore --source=HEAD -- menu.txt` resets a file to the last commit (without `--source`, `restore` reads from the index, which can discard unstaged edits; placing `--` before the path stops Git from treating it as a branch name).
+While `git checkout` still works, it historically mixed switching branches with restoring files, making it easy to overwrite a file by mistake. Modern Git separates them: `git switch` changes branches, and `git restore --source=HEAD -- menu.txt` resets the working-tree file to the last commit, but a staged version stays staged unless you also pass `--staged` (without `--source`, `restore` reads from the index, which can discard unstaged edits; placing `--` before the path stops Git from treating it as a branch name).
 
 ### Fast-forward and `--no-ff`
 
@@ -48,7 +48,7 @@ Running `git merge-base main feature/menu` prints that common ancestor ID (multi
 
 When a fast-forward is impossible and no conflicts occur, Git writes a new merge commit whose tree is the combined result, with the current branch as its first parent and the incoming branch as its second. Both the working tree and index update automatically without needing a separate `git commit` (pass `--no-commit` if you want to test before committing). The default merge strategy is `ort`, which replaced the older `recursive` strategy.
 
-Two parents matter later for `git revert` and `git bisect`. Reverting a merge commit requires `-m 1` to tell Git which parent is the mainline release line—picking the wrong `-m` reverses the intended direction, which is why you merge features into `main` so `main` stays the first parent. Finally, `git branch -d feature/menu` deletes the label only if Git sees it as merged, whereas `-D` forces deletion without checking; because the merge commit keeps the commits reachable, deleting the branch label does not delete the code. To delete the remote branch, run `git push origin --delete feature/menu`.
+Two parents matter later for `git revert` and `git bisect`. Reverting a merge commit requires `-m 1` to tell Git which parent is the mainline release line—picking the wrong `-m` reverses the intended direction, which is why the final merge usually goes feature into `main`, so `main` stays the first parent. That does not forbid updating a stale feature branch by merging `main` into it or rebasing it; teams do that routinely, and the first-parent line that matters is the one on `main` at the end. Finally, `git branch -d feature/menu` deletes the label only if Git sees it as merged into its upstream branch if one is set, otherwise into the current `HEAD`, whereas `-D` forces deletion without checking; because the merge commit keeps the commits reachable, deleting the branch label does not delete the code. To delete the remote branch, run `git push origin --delete feature/menu`.
 
 | | Fast-forward | `--no-ff` merge commit |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ A fast-forward only moves the `main` label to the feature tip. The objects alrea
 - Treating a branch as a copy of the files. A new ref stores only a commit id.
 - Calling every merge a merge commit. A fast-forward only moves a pointer.
 - Mixing file restore and branch switch in `git checkout`. `switch` and `restore` are separate.
-- Merging `main` into the feature and spoiling the first parent. The release line should be the first parent.
+- Merging the feature into `main` the wrong way round at release time, so the release line is not the first parent. Updating a stale feature from `main` mid-work is normal and is not this mistake.
 - Running `-D` with no merge. Without a ref, those commits can become unreachable quickly.
 
 ## Summary
@@ -155,5 +155,5 @@ The first tree is the merge base, the second is the current branch, and the thir
 :::qa
 What do the two parents of a merge commit mean?
 ---
-The first parent is the branch you were on, often `main`. The second parent is the branch that was merged. `git log --first-parent` shows only the first line. `git revert` on a merge commit asks for `-m 1` so the undo treats the first parent as the mainline. The wrong number can turn history around. Merge the feature into the release branch, not the other way. `-d` removes a merged label, and the merge commit keeps the code reachable.
+The first parent is the branch you were on, often `main`. The second parent is the branch that was merged. `git log --first-parent` shows only the first line. `git revert` on a merge commit asks for `-m 1` so the undo treats the first parent as the mainline. The wrong number can turn history around. At release time merge the feature into the release branch, not the other way; updating the feature from `main` while you work is a separate, normal move. `-d` removes a merged label, and the merge commit keeps the code reachable.
 :::

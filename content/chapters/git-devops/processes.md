@@ -26,15 +26,15 @@ Chhote example se samjhein: `sleep 30 &` shell ko free kar ke ek background job 
 
 ### List, parent, aur PID 1
 
-`ps -ef` Unix style mein `UID`, `PID`, `PPID`, `TIME`, aur `CMD` dikhata hai: `TTY` par `?` ka matlab hai koi terminal nahi juda, aur `TIME` CPU time hai, wall clock nahi. `ps aux` CPU aur memory ka ek snapshot deta hai (jabki `top` live view hai). Kyunki process khatam hone par PID reuse hota hai, signal bhejne se pehle hamesha `CMD` padhein—aur normal user sirf apne processes ko signal bhej sakta hai jabki `root` kisi ko bhi.
+`ps -ef` Unix style mein `UID`, `PID`, `PPID`, `TIME`, aur `CMD` dikhata hai: `TTY` par `?` ka matlab hai koi terminal nahi juda, aur `TIME` CPU time hai, wall clock nahi. `ps aux` CPU aur memory ka ek snapshot deta hai (jabki `top` live view hai); uska `%CPU` process ki poori zindagi ka average hai, abhi ka load nahi, isliye pehle busy phir idle process ab bhi bada number dikha sakta hai. Kyunki process khatam hone par PID reuse hota hai, signal bhejne se pehle hamesha `CMD` padhein—aur normal user sirf apne processes ko signal bhej sakta hai jabki `root` kisi ko bhi.
 
-`pgrep` naam se PID dhoondhta hai aur `pkill` seedha signal bhejta hai, jo broad pattern par khatarnak ho sakta hai—isliye pehle `pgrep` ki list dekhein, phir ek PID ko signal karein. PID `1` ko chhod kar har process ka ek parent hota hai jo uske exit status ka wait karta hai (`pstree -p` tree dikhata hai); PID `1` ko kabhi `kill -9` na bhejein kyunki woh userspace ki root hai.
+`pgrep` naam se PID dhoondhta hai aur `pkill` seedha signal bhejta hai, jo broad pattern par khatarnak ho sakta hai—isliye pehle `pgrep` ki list dekhein, phir ek PID ko signal karein. PID `1` ko chhod kar har process ka ek parent hota hai jo uske exit status ka wait karta hai (`pstree -p` tree dikhata hai); PID `1` khaas hai: kernel use sirf wahi signals deta hai jinke liye usne handler lagaya ho, isliye jis container mein app bina SIGTERM handler ke PID 1 hai, woh `docker stop` ko grace period khatam hone aur SIGKILL aane tak ignore karta rehta hai. Wahi ignored TERM aam hang hai; ilaaj hai sahi init ya app mein handler.
 
 ### Foreground, background, aur signal
 
 `sleep 30` shell ko roke rakhta hai, jabki `sleep 30 &` turant prompt wapas de deta hai. `jobs` is shell ke jobs (`[1] Running`) dikhata hai, `fg %1` use foreground mein laata hai, aur `bg %1` ruke hue job ko background mein chalata hai—yeh job numbers sirf usi shell ke hote hain jabki `ps` har terminal par PID dikhata hai.
 
-Ctrl-C foreground process ko `SIGINT` bhejta hai (aksar exit), Ctrl-Z `SIGTSTP` bhej kar use memory mein pause karta hai jab tak `fg` ya `bg` na ho, aur Ctrl-D signal nahi balki `EOF` hai. Shell band hone par children ko `SIGHUP` milta hai jab tak aap `nohup` na lagayein, par `&` ya `nohup` crash hone par process ko dubara restart nahi karte.
+Ctrl-C foreground process ko `SIGINT` bhejta hai (aksar exit), Ctrl-Z `SIGTSTP` bhej kar use memory mein pause karta hai jab tak `fg` ya `bg` na ho, aur Ctrl-D signal nahi balki `EOF` hai. Login shell band hone par uske jobs ko `SIGHUP` milta hai jab shell uske liye set ho (interactive shell jobs ko dubara bhejti hai, aur `huponexit` login shells ko cover karta hai); non-login shell ka aam background child aksar bach jaata hai, isliye `nohup` aur `disown` un cases ke liye hain jahan woh nahi bachega, par `&` ya `nohup` crash hone par process ko dubara restart nahi karte.
 
 `kill 4242` aur `kill -15 4242` dono `SIGTERM` bhejte hain taaki program files band kar ke aur buffers flush kar ke exit kare. `kill -9` kernel se turant process hatwata hai jisse files adhoori reh sakti hain. Hamesha pehle `15` bhejein, kuch seconds wait karein, `ps -p` check karein, aur tabhi `9` chalayein (`kill -l` signals dikhata hai: `1` HUP, `2` INT, `9` KILL, `15` TERM). Dhyan rahe ki safal `kill` aksar kuch print nahi karta, isliye hamesha `ps` dubara chalayein.
 
@@ -42,7 +42,7 @@ Ctrl-C foreground process ko `SIGINT` bhejta hai (aksar exit), Ctrl-Z `SIGTSTP` 
 
 *Zombie* (`Z` ya `defunct`) ek khatam ho chuka process hai jiska exit status kernel tab tak rakhta hai jab tak parent `wait` na kare. Yeh CPU ya memory almost nahi leta—sirf ek PID slot rakhta hai—aur `kill -9` is par kaam nahi karta kyunki yeh pehle se dead hai; iske liye parent ko wait karna hota hai ya exit karna hota hai taaki PID `1` ise reap kar le.
 
-*Orphan* ek zinda, chalta hua process hai jiska parent mar chuka hai aur jise PID `1` adopt kar leta hai; zombie ke ulta, orphan par `kill -15` normal exit kara sakta hai (`ps` ka `STAT` column yeh farq dikhata hai). Threads ek hi address space share karte hain, isliye aam control ke liye PID kaafi hai.
+*Orphan* ek zinda, chalta hua process hai jiska parent mar chuka hai aur jise sabse kareebi subreaper, ya uske namespace ka PID `1`, adopt kar leta hai; zombie ke ulta, orphan par `kill -15` normal exit kara sakta hai (`ps` ka `STAT` column yeh farq dikhata hai). Threads ek hi address space share karte hain, isliye aam control ke liye PID kaafi hai.
 
 Sahi sequence yaad rakhein: `ps` se `PID` aur `CMD` dekhein, `id` se apna user check karein, `kill -15` bhejein, 2–3 seconds rukein, aur `ps -p` dubara check karne ke baad hi `9` sochein (aur `Z` par kabhi `9` na bhejein). Yahan `4242` sirf ek tutorial PID hai.
 

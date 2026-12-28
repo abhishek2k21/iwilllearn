@@ -2,7 +2,7 @@
 title: "A Board"
 slug: jira-board
 section: agile
-description: "Board pe card to do, in progress, in review, aur done se guzarta hai. Ek waqt pe ek card in progress. Jira ek product hai, idea nahi."
+description: "Board pe card to do, in progress, in review, aur done se guzarta hai. WIP limit tay karta hai ki ek waqt pe kitne card in progress honge. Jira ek product hai, idea nahi."
 tags: ["board", "jira", "wip"]
 code: none
 template: concept
@@ -30,7 +30,7 @@ To do mein woh cards hain jo shuru nahi hue. Upar wala card agla pull hai, kyunk
 
 ### Ek card in progress
 
-Ek insaan ek waqt pe ek card In progress rakhta hai. Do adhoore card chhupa dete hain ki kaun sa atka hai. Wajah focus hai. Dimagh card badle to pehle card ki detail chhoot jati hai. Isliye limit ek hai. Column bhari ho to aap naya card pull nahi karte. Aap pehla khatam karte ho, ya review mein madad karte ho. Yeh rule isliye hai kyunki shuru kiya hua kaam, khatam kiye hue kaam se zyada, board ko dheema karta hai. Teen card ek saath se teeno late hote hain. Ek card se ek slice is hafte users tak pahunchta hai.
+Aam shuruaat ek insaan par lagbhag ek card hai, par limit team ki hoti hai aur tune hoti hai: pair, blocked card ya review help par number alag ho sakta hai. Do adhoore card chhupa dete hain ki kaun sa atka hai. Wajah focus hai. Dimagh card badle to pehle card ki detail chhoot jati hai. Isliye limit ek hai. Column bhari ho to aap naya card pull nahi karte. Aap pehla khatam karte ho, ya review mein madad karte ho. Yeh rule isliye hai kyunki shuru kiya hua kaam, khatam kiye hue kaam se zyada, board ko dheema karta hai. Teen card ek saath se teeno late hote hain. Ek card se ek slice is hafte users tak pahunchta hai.
 
 ### Jira product hai, idea nahi
 
@@ -86,7 +86,7 @@ Card Done se wapas aata hai, In progress ya In review mein. Done tab hai jab che
 ## Summary
 
 - **Columns.** To do, In progress, In review, aur Done batate hain card kahan hai.
-- **Ek card.** Ek insaan ek waqt pe ek card In progress rakhta hai.
+- **Ek card.** Aam shuruaat ek insaan par lagbhag ek card hai, par limit team ki hoti hai aur tune hoti hai: pair, blocked card ya review help par number alag ho sakta hai.
 - **Done.** Acceptance check pass ho. Sirf push done nahi hai.
 - **Jira.** Ek board product hai. Idea deewar pe bhi chalta hai.
 - **Sach.** Fail check pe card wapas aata hai. Busy dikhne ke liye Done nahi likhte.

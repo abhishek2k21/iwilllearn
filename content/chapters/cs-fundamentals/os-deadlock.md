@@ -53,7 +53,7 @@ link: l1 | ta | Held by Thread A
 
 | Strategy | Condition targeted | Runtime cost | Real-world usage |
 | --- | --- | --- | --- |
-| Lock ordering | Breaks Circular Wait | Zero runtime overhead | Kernel locks, multi-account transfers |
+| Lock ordering | Breaks Circular Wait | Near-zero (a sort/compare) | Kernel locks, multi-account transfers |
 | `tryLock` + timeout | Breaks Hold and Wait | Retry / backoff overhead | Distributed locks, high-contention code |
 | Banker's Algorithm | Avoids unsafe state | High (needs max demand upfront) | Embedded / static resource systems |
 | Wait-for graph + abort | Recovers after cycle forms | Periodic cycle detection scan | Databases (PostgreSQL, MySQL InnoDB) |
@@ -105,6 +105,7 @@ Is `jstack` output mein cycle bilkul saaf hai: `"worker-1"` ne `<0x0000000712008
 - **Lock ordering.** Sabse practical prevention hai ki har thread multiple locks ko hamesha ek fixed global order (jaise ascending ID) mein acquire kare.
 - **Deadlock vs Livelock.** Deadlock mein threads permanently blocked rehte hain, jabki livelock mein threads active rehkar ek doosre ke liye yield karte rehte hain bina aage badhe.
 - **Production debugging.** `jstack <pid>` (ya database wait-for graphs) se `waiting to lock` aur `locked` addresses dekh kar exact circular cycle pakda jaata hai.
+ **Sudhaar:** Ek non-reentrant lock ek hi thread do baar le to self-deadlock ho sakta hai; deadlocked thread hamesha `BLOCKED` nahi hota, kai locks par `WAITING` hota hai.
 
 ## Practice
 

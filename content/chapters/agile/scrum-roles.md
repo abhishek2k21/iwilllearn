@@ -18,9 +18,9 @@ Bina roles ke sab log bolte hain aur koi order decide nahi karta. Team wait kart
 
 ## Definition
 
-Scrum teen kaam alag rakhta hai. Product owner kaam ko order karta hai. Team slice banati hai. Scrum master blockers hatata hai aur kaam karne ka tarika bachata hai. English mein in naam ko product owner, team, aur scrum master kehte hain. Scrum master task assign nahi karta aur backlog rank nahi karta. Woh boss nahi hai.
+Scrum teen accountabilities rakhta hai, teen log nahi: Developers aam taur par kai log hote hain. Product owner kaam ko order karta hai. Team slice banati hai. Scrum master blockers hatata hai aur kaam karne ka tarika bachata hai. English mein in naam ko product owner, team, aur scrum master kehte hain. Scrum master task assign nahi karta aur backlog rank nahi karta. Woh boss nahi hai.
 
-Chhota example: refund status list ke top pe hai. Team kehti hai receipt is hafte nahi samayegi. Scrum master test account ka block hatata hai. Teen lines, teen log, teen alag faisle.
+Chhota example: refund status list ke top pe hai. Team kehti hai receipt is hafte nahi samayegi. Scrum master test account ka block hatata hai. Teen lines, teen accountabilities, teen alag faisle.
 
 ## How it works
 

@@ -3,7 +3,7 @@ title: "Restaurant Ordering"
 slug: restaurant-ordering
 section: english
 code: none
-description: "Veg thali, kam teekha. Please ke saath. Restaurant ya Zomato pickup counter. Order, ek preference, bill. I will take one water mat bolo."
+description: "Veg thali, kam teekha. Please ke saath. Restaurant ya Zomato pickup counter. Order, ek preference, bill. One water ki jagah a bottle of water bolo."
 tags: [daily, career, english]
 interview:
   prompt: "You are at a restaurant counter with a client visiting from abroad. Order a veg thali, less spicy, ask for water, and ask for the bill politely."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I will have the veg thali, less spicy, please". Veg thali, kam teekha. Please ke saath. Restaurant ya Zomato pickup counter. Order, ek preference, bill. I will take one water mat bolo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Is chapter ki pehli line yeh hai: "I will have the veg thali, less spicy, please". Veg thali, kam teekha. Please ke saath. Restaurant ya Zomato pickup counter. Order, ek preference, bill. One water ki jagah a bottle of water bolo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Give me bill" ki jagah "Could we get the bill, please?" Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,7 +23,7 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I will have the veg thali, less spicy, please". Veg thali, kam teekha. Please ke saath.
 
-Restaurant ya Zomato pickup counter. Order, ek preference, bill. I will take one water mat bolo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Restaurant ya Zomato pickup counter. Order, ek preference, bill. One water ki jagah a bottle of water bolo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
@@ -65,7 +65,7 @@ Office: "I will have whatever is quick. I have a meeting at two." — Jo jaldi a
 
 "Give me bill" mat bolo. "Could we get the bill, please?" bolo.
 
-Give me order hai. Could we get polite hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Bina please ke give me sakht lag sakta hai. Could we get polite hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
 
 ### 4.2 Zor se repair
 
@@ -79,7 +79,7 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 ### 5.1 Slip aur fix
 
-Log "I will take one coffee." bol dete hain. Aap "I will have a coffee." bolo. Have order ke liye.
+Log "I will take one coffee." bol dete hain. Aap "I will have a coffee." bolo. Order ke liye have ya get sabse natural hai. I will take a coffee bhi sunai deta hai, khaas kar US mein.
 
 Log "Give me bill." bol dete hain. Aap "Could we get the bill, please?" bolo. Polite form.
 
@@ -89,7 +89,7 @@ Log "I am having hunger." bol dete hain. Aap "I am hungry." bolo. Hunger noun ha
 
 :::speak
 voice: en-US
-line: I will have a coffee. | Have order ke liye.
+line: I will have a coffee. | Order ke liye have ya get sabse natural hai. I will take a coffee bhi sunai deta hai, khaas kar US mein.
 line: Could we get the bill, please? | Polite form.
 line: I am hungry. | Hunger noun hai, hungry adjective.
 :::
@@ -131,9 +131,9 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 
 ### 7.1 Left line mat bolo
 
-"I will take one water." mat bolo. "Water, please." bolo. Take yahan lungaa hai.
+"I will take one water." mat bolo. "Water, please." ya "a bottle of water" bolo. Problem one water hai, take nahi.
 
-"Give me the bill." mat bolo. "Could we get the bill, please?" bolo. Give me sakht hai.
+"Give me the bill." mat bolo. "Could we get the bill, please?" bolo. Bina please ke give me sakht lag sakta hai.
 
 "How much rate of thali?" mat bolo. "How much is the thali?" bolo. Rate translate hai.
 
@@ -144,7 +144,7 @@ Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah 
 :::speak
 voice: en-US
 line: Water, please. | Take yahan lungaa hai.
-line: Could we get the bill, please? | Give me sakht hai.
+line: Could we get the bill, please? | Bina please ke give me sakht lag sakta hai.
 line: Rate translate hai.
 line: Could you make it less spicy? | Do less spicy adhura translate hai.
 :::
@@ -247,7 +247,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: I will have whatever is quick. I have a meeting at two. Agar ending gir jaye to line do baar bolo.
@@ -260,17 +260,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: Could we get the bill, please? Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Could we get the bill, please? Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Could we get the bill, please?
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.
@@ -289,14 +289,14 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Galat line ko repair karo.
 
 :::answer
-**Jawab:** Model: Could we get the bill, please? Give me order hai. Could we get polite hai.
+**Jawab:** Model: Could we get the bill, please? Bina please ke give me sakht lag sakta hai. Could we get polite hai.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: Could we get the bill, please?
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Give me order hai. Could we get polite hai.
+**Edges:** Bina please ke give me sakht lag sakta hai. Could we get polite hai.
 :::
 
 6. Do line bolo: fact, phir ek detail.
@@ -321,7 +321,7 @@ Aaj office mein ek colleague ko "I will have the veg thali, less spicy, please" 
 :::qa
 Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
 ---
-Pehli line yeh rakho: "I will have the veg thali, less spicy, please". Veg thali, kam teekha. Please ke saath. Restaurant ya Zomato pickup counter. Order, ek preference, bill. I will take one water mat bolo.
+Pehli line yeh rakho: "I will have the veg thali, less spicy, please". Veg thali, kam teekha. Please ke saath. Restaurant ya Zomato pickup counter. Order, ek preference, bill. One water ki jagah a bottle of water bolo.
 
 Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
 :::
@@ -337,7 +337,7 @@ Galat order aaye to calm raho. This is not what I ordered. I asked for less spic
 :::qa
 Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
 ---
-Give me order hai. Could we get polite hai. Sahi line: "Could we get the bill, please?"
+Bina please ke give me sakht lag sakta hai. Could we get polite hai. Sahi line: "Could we get the bill, please?"
 
 Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
 :::

@@ -14,11 +14,11 @@ interview:
 
 ## Why it matters
 
-Archive ke bina agli stage ke paas wahi bytes nahi rehti, aur deploy machine dubara compile karke alag file bana sakti hai. Isse test wali jar aur deploy hone wali jar alag-alag ho jaati hain. Asli job mein build ek baar hoti hai, aur phir wahi artifact aage jaata hai. Interviewer aksar archive path, empty match, aur fingerprint ke baare mein poochta hai. Yeh chapter usi saved file ke baare mein sikhata hai; Jenkins yahan start nahi hota.
+Ek hi pipeline run ki stages ek workspace share karti hain, isliye agli stage ke paas wahi bytes pehle se hoti hai; khatra baad ka hai. Archive ke bina file workspace cleanup ya agent ke saath mar jaati hai, aur phir deploy job dubara compile karke alag file bana sakti hai. Isse test wali jar aur deploy hone wali jar alag-alag ho jaati hain. Asli job mein build ek baar hoti hai, aur phir wahi artifact aage jaata hai. Interviewer aksar archive path, empty match, aur fingerprint ke baare mein poochta hai. Yeh chapter usi saved file ke baare mein sikhata hai; Jenkins yahan start nahi hota.
 
 ## Definition
 
-Artifact woh file hai jo pipeline banati aur save karti hai, taaki baad wala step ya koi insaan wahi bytes download kar sake. Jar, zip, ya test report artifact ho sakte hain. Yeh source code nahi hai, kyunki source git mein rehta hai; artifact ek specific build number se juda hota hai.
+Artifact woh file hai jo pipeline banati aur save karti hai, taaki baad wala step ya koi insaan wahi bytes download kar sake. Jar, zip, ya test report artifact ho sakte hain. Yeh aam taur par build output hota hai, source tree nahi, kyunki source git mein rehta hai; artifact ek specific build number se juda hota hai. Source ka tarball bhi artifact ki tarah archive ho sakta hai, lekin tab woh ek commit ki saved copy hai, jeeta-jaagta repo nahi.
 
 Iska chhota example `build/app.txt` hai, jahan `sh` pehle directory banata hai aur usme `demo` likhta hai. `archiveArtifacts` us path ko save karta hai, aur `fingerprint: true` file ka checksum record karta hai. Yeh text file asli jar nahi hai, balki sirf pattern dikhane ke liye hai, aur isme koi customer data nahi hai.
 
@@ -26,7 +26,7 @@ Iska chhota example `build/app.txt` hai, jahan `sh` pehle directory banata hai a
 
 ### Bytes save hoti hain, folder ki kahani nahi
 
-Sirf log dekh kar kaam poora nahi maana jaata; saved file hi asli saboot hoti hai. Agar pipeline ke end pe koi jar, zip, ya report archive nahi hoti, to agli stage ke paas rakhne ko kuch nahi hota. Demo order service mein `app.txt` wahi receipt hai jo aage jayegi. Source ko artifact mat bolo, kyunki source badalta rehta hai, jabki artifact us build ka product hai. Agar beech mein tool ka version badal gaya ho, to same git sha par bhi do builds alag-alag files bana sakti hain, isliye file ko build se jod kar rakho.
+Sirf log dekh kar kaam poora nahi maana jaata; saved file hi asli saboot hoti hai. Agar pipeline ke end pe koi jar, zip, ya report archive nahi hoti, to workspace ke baad kuch nahi bachta: build page se download nahi, baad wali deploy job ke liye file nahi, rollback ke liye kuch nahi. Demo order service mein `app.txt` wahi receipt hai jo aage jayegi. Jeete-jaagte source tree ko artifact se confuse mat karo, kyunki source badalta rehta hai, jabki artifact us build ka saved product hai. Agar beech mein tool ka version badal gaya ho, to same git sha par bhi do builds alag-alag files bana sakti hain, isliye file ko build se jod kar rakho.
 
 Sahi aadat yeh hai: ek baar build karo, artifact save karo, aur deploy wahi file use kare. Production machine pe dubara compile mat karo, kyunki dubara compile karne se test wali file aur ship wali file alag ho sakti hain. Aap maan loge ki tests ne yahi bytes check ki thi, jabki tests ne doosri file dekhi thi. Yeh rule simple hai, aur isse release ki badi galtiyan rukti hain.
 
@@ -38,7 +38,7 @@ Sahi aadat yeh hai: ek baar build karo, artifact save karo, aur deploy wahi file
 
 ### Fingerprint checksum hai
 
-`fingerprint: true` Jenkins se kehta hai ki file ka checksum record karo, taaki baad mein dikhe ki yeh bytes kis build se aayi. Yeh deploy nahi hai; yeh file ki identity hai. Bina fingerprint ke bhi archive ho sakta hai, lekin track karna mushkil hota hai. Checksum secret nahi hai—woh file ke contents ka hash hai, password nahi. Sample file mein sirf shabd `demo` hai, jabki asli jar ka hash bhi build log mein aa sakta hai, isliye secret file mein hona hi nahi chahiye.
+`fingerprint: true` Jenkins se kehta hai ki file ka checksum record karo, taaki baad mein dikhe ki yeh bytes kis build se aayi. Yeh deploy nahi hai; yeh file ki identity hai. Bina fingerprint ke bhi archive ho sakta hai, lekin track karna mushkil hota hai. Checksum secret nahi hai—woh file ke contents ka hash hai, password nahi. Sample file mein sirf shabd `demo` hai, aur fingerprint sirf identity saabit karta hai, contents nahi chhupata, isliye secret file mein hona hi nahi chahiye.
 
 Artifact mein password file, private key, ya customer export mat daalna. Archive aksar team download kar sakti hai. Jo bhi pattern mein aa gaya woh save ho jaata hai. Test report ko rakhna useful hai, kyunki log scroll mein detail kho jaati hai. Report mein bhi sensitive line aa sakti hai agar test ne use print kiya. Pehle tests ko secret print karne se roko, phir report archive karo.
 
@@ -89,7 +89,7 @@ Pehli line batati hai ki path archive hua. Doosri line checksum ki hai. `Finishe
 Khud try karo. Deploy stage dubara `sh` se build kyun nahi karti?
 
 :::answer
-Doosri build alag bytes bana sakti hai. Tests ne pehli file dekhi, aur ship doosri file le jaata hai. Sahi pipeline ek baar build karti hai, `archiveArtifacts` se save karti hai, aur deploy wahi file download karta hai. Path khali ho to archive fail hona chahiye.
+Doosri build alag bytes bana sakti hai. Tests ne pehli file dekhi, aur ship doosri file le jaata hai. Sahi pipeline ek baar build karti hai, `archiveArtifacts` se save karti hai, aur deploy wahi file use karta hai. Sirf archive karne se file agli job tak khud nahi jaati: ek pipeline ke andar workspace mein woh pehle se hai, jobs ke beech use explicitly laana padta hai, jaise Copy Artifact plugin se, aur ek hi run ki stages ya agents ke beech file dene ka halka tool `stash`/`unstash` hai. Path khali ho to archive fail hona chahiye.
 :::
 
 ## Common mistakes
@@ -102,7 +102,7 @@ Doosri build alag bytes bana sakti hai. Tests ne pehli file dekhi, aur ship doos
 
 ## Summary
 
-- **Artifact.** Saved file hai, source nahi. Build number se judi hoti hai.
+- **Artifact.** Saved file hai, aam taur par build output, jeeta-jaagta source tree nahi. Build number se judi hoti hai.
 - **Ek baar.** Build ek baar hoti hai. Deploy wahi bytes leta hai.
 - **Path.** `archiveArtifacts` workspace ke relative path ko save karta hai. Khali match fail hona chahiye.
 - **Fingerprint.** Checksum record hota hai, taaki pata chale file kis build se aayi.

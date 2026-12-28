@@ -65,7 +65,7 @@ Office: "I will get back to you by four with the numbers." Street: "I will retur
 
 Do not keep "I am having two years of experience". Keep "I have two years of experience".
 
-Experience is something you hold. Am having is for a meal in progress, not for years. Do not say "Please do the needful". Say "Please reset the password and reply here". Needful does not name the action. Say the action. Do not say "Please revert back". Say "Please reply on this thread". Revert can mean turn back. Reply is direct. Back is extra. Do not say "Can we prepone the call". Say "Can we move the call earlier". Prepone is not understood in many places. Move it earlier is clear. Do not say "Let us discuss about the plan". Say "Let us discuss the plan". Discuss does not take about. Do not say "Please return back the laptop". Say "Please return the laptop". Return already means send it back. Back says it twice. The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience. Do not say "Please do the needful". Say "Please reset the password and reply here". Needful does not name the action. Say the action. Do not say "Please revert back". Say "Please reply on this thread". Revert can mean turn back. Reply is direct. Back is extra. Do not say "Can we prepone the call". Say "Can we move the call earlier". Prepone is not understood in many places. Move it earlier is clear. Do not say "Let us discuss about the plan". Say "Let us discuss the plan". Discuss does not take about. Do not say "Please return back the laptop". Say "Please return the laptop". Return already means send it back. Back says it twice. The line comes from translating word for word, and the repair is to keep the right line in your mouth.
 
 ### 4.2 Repair it out loud
 
@@ -79,7 +79,7 @@ Read the wrong line out loud once, then the right line twice. The second time is
 
 ### 5.1 The slip and the fix
 
-People say "I am having two years of experience". Say "I have two years of experience" instead. Experience is something you hold. Am having is for a meal in progress, not for years.
+People say "I am having two years of experience". Say "I have two years of experience" instead. Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience.
 
 People say "Please do the needful". Say "Please reset the password and reply here" instead. Needful does not name the action. Say the action.
 
@@ -95,7 +95,7 @@ People say "Please return back the laptop". Say "Please return the laptop" inste
 
 :::speak
 voice: en-US
-line: I have two years of experience | Experience is something you hold. Am having is for a meal in progress, not for years.
+line: I have two years of experience | Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience.
 line: Please reset the password and reply here | Needful does not name the action. Say the action.
 line: Please reply on this thread | Revert can mean turn back. Reply is direct. Back is extra.
 line: Can we move the call earlier | Prepone is not understood in many places. Move it earlier is clear.
@@ -187,14 +187,14 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. Repair the wrong line.
 
 :::answer
-**Answer:** Model: I have two years of experience. Experience is something you hold. Am having is for a meal in progress, not for years.
+**Answer:** Model: I have two years of experience. Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I have two years of experience
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Experience is something you hold. Am having is for a meal in progress, not for years.
+**Edges:** Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience.
 :::
 
 6. Say two lines: the fact, then one detail.
@@ -235,7 +235,7 @@ These lines are not a lack of intelligence. They are translation and office habi
 :::qa
 The wrong line feels close enough. People still understand me. Why change it?
 ---
-Experience is something you hold. Am having is for a meal in progress, not for years. The line to keep is: "I have two years of experience".
+Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience. The line to keep is: "I have two years of experience".
 
 A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
 :::

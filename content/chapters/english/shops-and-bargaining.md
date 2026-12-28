@@ -81,7 +81,7 @@ Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line ha
 
 Log "Do less price." bol dete hain. Aap "Can you lower the price?" bolo. Do less clear nahi.
 
-Log "What is the rate?" bol dete hain. Aap "How much is this?" bolo. How much seedha hai.
+Log "What is the rate?" bol dete hain. Aap "How much is this?" bolo. What is the rate per-unit price ke liye sahi hai. Ek cheez ke liye How much is this clearer hai.
 
 Log "I will see and come." bol dete hain. Aap "I will think about it and come back." bolo. Come back poora hai.
 
@@ -90,7 +90,7 @@ Log "I will see and come." bol dete hain. Aap "I will think about it and come ba
 :::speak
 voice: en-US
 line: Can you lower the price? | Do less clear nahi.
-line: How much is this? | How much seedha hai.
+line: How much is this? | What is the rate per-unit price ke liye sahi hai. Ek cheez ke liye How much is this clearer hai.
 line: I will think about it and come back. | Come back poora hai.
 :::
 
@@ -248,7 +248,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Apna naam ya sheher mat badlo is drill mein.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Office wali line bolo.
 
 :::answer
 **Jawab:** Model: The quote is higher than our budget. What can you do on the price? Agar ending gir jaye to line do baar bolo.
@@ -261,17 +261,17 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Edges:** Agar ending gir jaye to line do baar bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Sahi line saaf bolo.
 
 :::answer
-**Jawab:** Model: What is your best price for this? Sirf head shake kaafi nahi hai.
+**Jawab:** Model: What is your best price for this? Ek baar saaf bolo, phir ruko.
 
 1. Line ek baar dheere bolo.
 2. Line ek baar normal raftaar pe bolo.
 3. Yeh shabd clear rakho: What is your best price for this?
 4. Agar atak jao to Let me think bolo, phir line khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ek baar saaf bolo, phir ruko.
 :::
 
 4. Sawal banao.

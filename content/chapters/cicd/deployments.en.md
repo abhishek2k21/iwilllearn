@@ -32,7 +32,7 @@ The artifact chapter covered archiving; here you use that archived file. Do not 
 
 ### Only main
 
-`when { branch 'main' }` keeps the deploy stage off a feature branch. This is a pipeline rule. Git branch protection is still required, or someone can push straight to main if the repo allows it. Name both layers. A wrong branch string means the stage is always skipped, and it looks as if deploy is broken. Match the name first. The sample assumes `main`. If the default branch differs, change the string, not a secret.
+`when { branch 'main' }` keeps the deploy stage off a feature branch, but only in a Multibranch Pipeline job, where `BRANCH_NAME` exists. In a plain pipeline job the condition never matches and deploy silently never runs. This is a pipeline rule. Git branch protection is still required, or someone can push straight to main if the repo allows it. Name both layers. A wrong branch string means the stage is always skipped, and it looks as if deploy is broken. Match the name first. The sample assumes `main`. If the default branch differs, change the string, not a secret.
 
 Do not put input on a pull request. That wait blocks authors, and work like deploy should not happen on a pull request at all. Input sits only in the deploy stage on main. A feature branch never reaches that stage in this file, because `when` skips it first.
 
@@ -40,11 +40,11 @@ Do not put input on a pull request. That wait blocks authors, and work like depl
 
 `input message` holds the pipeline until a person proceeds. This is the Continuous Delivery click: the artifact is ready, but the deploy is not automatic. The sample message refers to a demo environment, not a live production site. This page did not wait, and the example output shows the input as an example line, whereas on live Jenkins the pipeline shows paused.
 
-Without a timeout that wait can last a long time. Keep the message clear at the start. First learn who says yes and which file moves. Then choose a timeout number, which is your decision, not a live metric. Whoever gives the input should appear in the log. The sample does not set a submitter. Give permission only to a deploy role on your team, not to every login. That is Jenkins security. One line in the file does not finish it.
+Without a timeout that wait can last a long time. Worse, in this sample `input` sits inside `steps` under a top-level `agent any`, so the run holds an executor and its workspace for the whole wait, blocking other builds. The production shape is `agent none` at the top, the approval as its own stage with no agent, and a per-stage agent only for the stage that does the work; wrap the wait in a `timeout` and name a `submitter` so only the deploy role can approve. Aborting the input marks the run ABORTED, not failed. Keep the message clear at the start. First learn who says yes and which file moves. Then choose a timeout number, which is your decision, not a live metric. Whoever gives the input should appear in the log. The sample does not set a submitter. Give permission only to a deploy role on your team, not to every login. That is Jenkins security. One line in the file does not finish it.
 
 ### The token is an id, not a value
 
-`credentials('demo-token-id')` looks up the secret in the store and binds it to `DEMO_TOKEN`. The file contains only the id. Write a real token in place of the id and it lands in git history. When you replace the placeholder, still do not write the value. Write a new id. Do not echo `DEMO_TOKEN`. The log is visible to the team. Masking sometimes misses. Let the command use the env var, and do not print it. The sample echo never touches the token.
+`credentials('demo-token-id')` looks up the secret in the store and binds it to `DEMO_TOKEN`. Bound in top-level `environment`, the value is present in every stage; scoping it to the one stage that needs it, or using `withCredentials` around the single command, shrinks the exposure. A username/password credential bound this way creates `DEMO_TOKEN_USR` and `DEMO_TOKEN_PSW` instead of one value. The file contains only the id. Write a real token in place of the id and it lands in git history. When you replace the placeholder, still do not write the value. Write a new id. Do not echo `DEMO_TOKEN`. The log is visible to the team. Masking sometimes misses. Let the command use the env var, and do not print it. The sample echo never touches the token.
 
 `demo-token-id` is not a real id from an account; it is a name for learning, and the id you create in your own Jenkins will be different. If you run the file as-is, you may see credential not found because that id is not in your store, which is expected. Create the id in the store first, then write that same id in the file, and never send the value in chat.
 
@@ -115,7 +115,7 @@ The file goes into git. A value can remain in history, a fork, and the log. `cre
 ## Summary
 
 - **File.** Deploy sends the artifact that was already tested and archived.
-- **main.** `when { branch 'main' }` keeps a feature branch out of this stage.
+- **main.** `when { branch 'main' }` keeps a feature branch out of this stage, in a Multibranch job where `BRANCH_NAME` is set.
 - **input.** The pipeline waits until a person says yes.
 - **Id.** The file contains `demo-token-id`. The value stays in the credential store.
 - **Rollback.** An automatic deploy comes when the old tested file can be put back.

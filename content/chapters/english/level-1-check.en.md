@@ -134,9 +134,9 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. What are you doing at this minute? Two lines.
 
 :::answer
-**Answer:** Model answer: I am reading a bug report. I am not in a meeting. The right-now line needs am, is, or are.
+**Answer:** Model answer: I am reading a bug report. I am not in a meeting. The present continuous line needs am, is, or are plus the ing form.
 
-1. The right-now line needs am, is, or are.
+1. The present continuous line needs am, is, or are plus the ing form.
 2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
 3. Then compare with the model: I am reading a bug report. I am not in a meeting.
 4. Mark one missing fact and say the full line again.
@@ -147,9 +147,9 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 3. What did you do yesterday evening? Three lines, in the past.
 
 :::answer
-**Answer:** Model answer: I left the office at seven. I took a cab home. I cooked dinner and slept by eleven. Do not put have with yesterday. A finished day stays in the past.
+**Answer:** Model answer: I left the office at seven. I took a cab home. I cooked dinner and slept by eleven. Do not use the present perfect (have/has plus participle) with yesterday. A finished day stays in the past simple.
 
-1. Do not put have with yesterday. A finished day stays in the past.
+1. Do not use the present perfect (have/has plus participle) with yesterday. A finished day stays in the past simple.
 2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
 3. Then compare with the model: I left the office at seven. I took a cab home. I cooked dinner and slept by eleven.
 4. Mark one missing fact and say the full line again.
