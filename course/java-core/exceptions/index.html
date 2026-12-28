@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=exceptions">exceptions</a> <a class="tag" href="../../../search/?tag=try">try</a> <a class="tag" href="../../../search/?tag=checked">checked</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-call-stack-par-checked-vs-unchecked-exceptions">Call stack par checked vs. unchecked exceptions</a></li><li><a href="#hi-finally-aur-try-with-resources-kyun-zaroori-hain"><code>finally</code> aur try-with-resources kyun zaroori hain</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lo aapka ek payment helper galat fee aane par <code>-1</code> return karta hai. Ab har caller ko yaad rakhna padega ki <code>-1</code> ka matlab error hai—aur jis din kisi ne <code>if (fee == -1)</code> check miss kiya, <code>-1</code> seedha bill ke total mein jud jayega. Upar se yeh bhi nahi pata chalta ki fail <em>kyun</em> hua.</p>
@@ -268,8 +270,10 @@ closed</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=exceptions">exceptions</a> <a class="tag" href="../../../search/?tag=try">try</a> <a class="tag" href="../../../search/?tag=checked">checked</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-checked-vs-unchecked-exceptions-on-the-call-stack">Checked vs. unchecked exceptions on the call stack</a></li><li><a href="#en-why-finally-and-try-with-resources-matter">Why <code>finally</code> and try-with-resources matter</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose a payment helper returns <code>-1</code> whenever someone passes a negative fee. Every caller now has to remember that <code>-1</code> means &quot;invalid&quot;—and the day someone forgets that <code>if (fee == -1)</code> check, <code>-1</code> gets added straight into the invoice total. Worse, you have no idea <em>why</em> it failed.</p>
@@ -435,6 +439,6 @@ closed</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

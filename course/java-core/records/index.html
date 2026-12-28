@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=record">record</a> <a class="tag" href="../../../search/?tag=equals">equals</a> <a class="tag" href="../../../search/?tag=tostring">tostring</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-header-se-compiler-andar-kya-kya-banata-hai">Ek header se compiler andar kya-kya banata hai</a></li><li><a href="#hi-record-vs-regular-class-vs-javabean">Record vs. regular class vs. JavaBean</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab bhi aapko 2-3 values pakadne ke liye ek chhoti class chahiye hoti hai—jaise API response, coordinate, ya kisi student ka score—to normal Java class mein constructor, <code>private final</code> fields, getters, <code>equals</code>, <code>hashCode</code>, aur <code>toString</code> sab haath se likhna padta hai. Agar <code>equals</code> mein ek field bhool gaye ya naya field jodkar <code>hashCode</code> update karna reh gaya, to <code>HashMap</code> aur <code>HashSet</code> mein ajeeb bugs aate hain. Java 16 mein <code>record</code> aaya taaki aap ek line mein data ka structure batao aur baaki saara boilerplate compiler khud sahi se likh de.</p>
@@ -222,8 +224,10 @@ true</code></pre></figure>
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=record">record</a> <a class="tag" href="../../../search/?tag=equals">equals</a> <a class="tag" href="../../../search/?tag=tostring">tostring</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-what-the-compiler-generates-from-one-header">What the compiler generates from one header</a></li><li><a href="#en-record-vs-regular-class-vs-javabean">Record vs. regular class vs. JavaBean</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Every time you need a small object just to hold two or three values—an API response, a coordinate, or a student's score—a normal Java class forces you to write a constructor, <code>private final</code> fields, getters, <code>equals</code>, <code>hashCode</code>, and <code>toString</code>. Miss just one field inside <code>equals</code> or forget to update <code>hashCode</code> when a new field is added, and you get silent bugs in <code>HashMap</code> or <code>HashSet</code>. Java 16 introduced <code>record</code> so you declare the shape once and let the compiler write all of that boilerplate reliably.</p>
@@ -343,6 +347,6 @@ true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

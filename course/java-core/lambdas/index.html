@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=lambda">lambda</a> <a class="tag" href="../../../search/?tag=effectively-final">effectively-final</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-target-typing-aur-single-abstract-method-rule-kaise-kaam-karte-hain">Target typing aur single-abstract-method rule kaise kaam karte hain</a></li><li><a href="#hi-captured-local-variables-ka-effectively-final-hona-kyun-zaroori-hai">Captured local variables ka effectively final hona kyun zaroori hai</a></li><li><a href="#hi-functionalinterface-this-aur-lambda-ko-argument-mein-pass-karna"><code>@FunctionalInterface</code>, <code>this</code>, aur lambda ko argument mein pass karna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Pichhle chapter mein <code>Greeting</code> ko ek-line ke kaam ke liye anonymous class se likhne mein paanch lines lag gayi thi: <code>new Greeting() { public String hello(String name) { ... } }</code>, aur asli kaam bas <code>&quot;Hello, &quot; + name</code> tha. Jab aapko sirf chhota sa behavior pass karna ho—jaise comparator, pass/fail check, ya fee rule—to itna class boilerplate asli logic ko chhupa deta hai.</p>
@@ -238,8 +240,10 @@ false</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=lambda">lambda</a> <a class="tag" href="../../../search/?tag=effectively-final">effectively-final</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-target-typing-and-the-single-abstract-method-rule-work">How target typing and the single-abstract-method rule work</a></li><li><a href="#en-why-captured-local-variables-must-be-effectively-final">Why captured local variables must be effectively final</a></li><li><a href="#en-functionalinterface-this-and-passing-a-lambda-as-an-argument"><code>@FunctionalInterface</code>, <code>this</code>, and passing a lambda as an argument</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>In the previous chapter, implementing a one-line <code>Greeting</code> with an anonymous class took five lines of <code>new Greeting() { public String hello(String name) { ... } }</code> just to return <code>&quot;Hello, &quot; + name</code>. When you only want to pass a small piece of behavior—a comparator, a pass/fail check, or a fee rule—all that class ceremony hides the actual logic.</p>
@@ -375,6 +379,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

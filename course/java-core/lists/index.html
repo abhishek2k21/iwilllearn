@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=arraylist">arraylist</a> <a class="tag" href="../../../search/?tag=linkedlist">linkedlist</a> <a class="tag" href="../../../search/?tag=iterator">iterator</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-type-safety-aur-arraylist-andar-se-kaise-grow-hoti-hai">Type safety aur <code>ArrayList</code> andar se kaise grow hoti hai</a></li><li><a href="#hi-memory-mein-arraylist-vs-linkedlist">Memory mein <code>ArrayList</code> vs. <code>LinkedList</code></a></li><li><a href="#hi-removeint-vs-removeobject-aur-listof"><code>remove(int)</code> vs. <code>remove(Object)</code> aur <code>List.of</code></a></li><li><a href="#hi-iterator-se-safe-removal-aur-arraysaslist-ka-trap"><code>Iterator</code> se safe removal aur <code>Arrays.asList</code> ka trap</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Fixed-size arrays tab turant atak jaate hain jab aapko pehle se pata na ho ki database query ya user form se kitne items aayenge. <code>ArrayList</code> <code>add</code> karne par apne aap grow hoti hai aur <code>get(index)</code> ko ab bhi O(1) direct jump par rakhti hai.</p>
@@ -317,8 +319,10 @@ visit B
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=arraylist">arraylist</a> <a class="tag" href="../../../search/?tag=linkedlist">linkedlist</a> <a class="tag" href="../../../search/?tag=iterator">iterator</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-type-safety-and-how-arraylist-grows-under-the-hood">Type safety and how <code>ArrayList</code> grows under the hood</a></li><li><a href="#en-arraylist-vs-linkedlist-in-memory"><code>ArrayList</code> vs. <code>LinkedList</code> in memory</a></li><li><a href="#en-removeint-vs-removeobject-and-listof"><code>remove(int)</code> vs. <code>remove(Object)</code> and <code>List.of</code></a></li><li><a href="#en-safe-removal-with-iterator-and-the-arraysaslist-trap">Safe removal with <code>Iterator</code> and the <code>Arrays.asList</code> trap</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Fixed-size arrays break down the moment you do not know upfront how many items are coming back from a database query or user form. <code>ArrayList</code> solves that by growing automatically on <code>add</code> while still giving you O(1) direct index reads with <code>get(index)</code>.</p>
@@ -533,6 +537,6 @@ visit B
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

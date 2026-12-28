@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=instanceof">instanceof</a> <a class="tag" href="../../../search/?tag=pattern">pattern</a> <a class="tag" href="../../../search/?tag=java-16">java-16</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-hi-step-mein-check-aur-binding">Ek hi step mein check aur binding</a></li><li><a href="#hi-flow-scoping-aur-else-mein-name-kyun-nahi-milta">Flow scoping aur <code>else</code> mein <code>name</code> kyun nahi milta</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Purane Java mein jab bhi aap <code>instanceof</code> likhte the, ek ajeeb si repetition karni padti thi: pehli line par poochho <code>if (value instanceof String)</code> aur agli hi line par likho <code>String name = (String) value;</code>. Do line ke code mein yeh chhoti baat lagti hai, par jab koi refactor karte waqt <code>if</code> ki condition badal de aur neeche cast update karna bhool jaaye, to code bina kisi error ke compile ho jaata hai aur seedha runtime par <code>ClassCastException</code> de kar phat jaata hai.</p>
@@ -204,8 +206,10 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=instanceof">instanceof</a> <a class="tag" href="../../../search/?tag=pattern">pattern</a> <a class="tag" href="../../../search/?tag=java-16">java-16</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-checking-and-binding-in-one-step">Checking and binding in one step</a></li><li><a href="#en-flow-scoping-and-why-else-rejects-name">Flow scoping and why <code>else</code> rejects <code>name</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Have you ever written an <code>instanceof</code> check and immediately thought, &quot;Why am I repeating the exact same type name on the very next line just to cast it?&quot; In older Java, you had to ask the runtime <code>if (value instanceof String)</code> and then manually write <code>String name = (String) value;</code>. That looks harmless in a two-line snippet, until someone changes the <code>if</code> condition during a refactor and forgets to update the cast—at which point the code still compiles cleanly and then blows up at runtime with a <code>ClassCastException</code>.</p>
@@ -307,6 +311,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

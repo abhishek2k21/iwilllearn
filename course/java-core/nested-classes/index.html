@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=nested">nested</a> <a class="tag" href="../../../search/?tag=inner">inner</a> <a class="tag" href="../../../search/?tag=anonymous">anonymous</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-inner-class-private-fields-kaise-padhti-hai-aur-memory-leak-kyun-kar-sakti-hai">Inner class <code>private</code> fields kaise padhti hai (aur memory leak kyun kar sakti hai)</a></li><li><a href="#hi-static-nested-classes-safer-default-kyun-hain"><code>static</code> nested classes safer default kyun hain</a></li><li><a href="#hi-anonymous-classes-local-classes-aur-effectively-final-rule">Anonymous classes, local classes, aur effectively final rule</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lo aapke paas ek <code>Desk</code> class hai aur do chhote helpers hain: ek <code>Counter</code> jise <code>Desk</code> ka <code>private int cups</code> padhna hai, aur ek <code>Slip</code> jo bina <code>Desk</code> object ke sirf <code>Desk</code> ke naam ke neeche rehna chahta hai. In chhoti classes ko package mein alag-alag files mein failane se codebase clutter hota hai, aur <code>Counter</code> ko bahar rakhne par woh <code>Desk</code> ke <code>private</code> fields nahi padh payega.</p>
@@ -258,8 +260,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=nested">nested</a> <a class="tag" href="../../../search/?tag=inner">inner</a> <a class="tag" href="../../../search/?tag=anonymous">anonymous</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-an-inner-class-sees-private-fields-and-why-it-can-leak-memory">How an inner class sees <code>private</code> fields (and why it can leak memory)</a></li><li><a href="#en-why-static-nested-classes-are-the-safer-default">Why <code>static</code> nested classes are the safer default</a></li><li><a href="#en-anonymous-classes-local-classes-and-the-effectively-final-rule">Anonymous classes, local classes, and the effectively final rule</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose you have a <code>Desk</code> class and two small helpers: a <code>Counter</code> that needs to read <code>Desk</code>'s <code>private int cups</code>, and a <code>Slip</code> that belongs under <code>Desk</code>'s namespace without needing a <code>Desk</code> object at all. Scattering tiny helper classes across the package clutters your codebase, and putting <code>Counter</code> outside <code>Desk</code> cuts off its access to <code>private</code> fields.</p>
@@ -415,6 +419,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

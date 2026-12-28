@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=enum">enum</a> <a class="tag" href="../../../search/?tag=constants">constants</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-safe-kyun-hai-aur-ordinal-ek-trap-kyun-hai"><code>==</code> safe kyun hai aur <code>ordinal()</code> ek trap kyun hai</a></li><li><a href="#hi-fields-private-constructors-aur-inheritance-ke-rules">Fields, private constructors, aur inheritance ke rules</a></li><li><a href="#hi-values-se-loop-aur-switch-ke-saath-branching"><code>values()</code> se loop aur <code>switch</code> ke saath branching</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap day ya meal type ko <code>String</code> mein rakhte ho, to <code>&quot;Lunch&quot;</code> ya <code>&quot;lnch&quot;</code> jaisi typo bina kisi warning ke compile ho jaati hai aur baad mein production mein check miss kar deti hai. <code>int</code> codes (<code>1</code>, <code>2</code>) typos to rok dete hain, par logs mein bina matlab ke numbers chhodte hain aur koi bhi galti se <code>99</code> pass kar sakta hai.</p>
@@ -241,8 +243,10 @@ CLOSED: Archive ticket</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=enum">enum</a> <a class="tag" href="../../../search/?tag=constants">constants</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-is-safe-and-why-ordinal-is-a-trap">Why <code>==</code> is safe and why <code>ordinal()</code> is a trap</a></li><li><a href="#en-attaching-fields-private-constructors-and-inheritance-rules">Attaching fields, private constructors, and inheritance rules</a></li><li><a href="#en-iterating-with-values-and-branching-with-switch">Iterating with <code>values()</code> and branching with <code>switch</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you store a day or a meal type in a <code>String</code>, a typo like <code>&quot;Lunch&quot;</code> or <code>&quot;lnch&quot;</code> compiles without a single warning and only fails later when a check misses it. Switching to <code>int</code> codes (<code>1</code>, <code>2</code>) avoids typos, but leaves magic numbers in your logs and still lets someone pass <code>99</code>.</p>
@@ -381,6 +385,6 @@ CLOSED: Archive ticket</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
