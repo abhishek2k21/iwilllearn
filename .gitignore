@@ -1,0 +1,12 @@
+node_modules/
+tools/h2-*.jar
+tools/slf4j-*.jar
+assets/linkedin/*.gif
+assets/linkedin/*.mp4
+src/linkedin/*.gif
+src/linkedin/*.mp4
+projects/**/target/
+.DS_Store
+Thumbs.db
+.kilo/
+.vscode/
