@@ -6,6 +6,10 @@ description: "SSH is an encrypted remote login. The public key stays on the serv
 tags: ["ssh", "keys", "linux", "bastion"]
 code: none
 template: concept
+interview:
+  prompt: "You must give a new server access to deploy, and SSH rejects your key. In 90 seconds: explain the key pair, where each half lives, and why file permissions matter."
+  junior: "SSH uses public key on server and private key on our machine. If private key permission is too open, SSH rejects it for safety. We set chmod 600 on private key and it works."
+  senior: "The public key goes in the server authorized_keys; the private key never leaves my machine and proves identity by signing a challenge. SSH refuses a private key readable by others, so 600 is mandatory, and I use a separate key per server or deploy role so revoking one access does not lock me out everywhere."
 ---
 
 ## Why it matters

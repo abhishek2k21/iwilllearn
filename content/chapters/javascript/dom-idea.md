@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "DOM tree kya hai, aur plain objects se uska chhota model."
 tags: [javascript, dom, tree, concept-model]
+interview:
+  prompt: "A page rebuilds innerHTML on every keystroke, losing input focus and opening an XSS hole. In 90 seconds: what is the DOM tree, and how do you update it safely and efficiently?"
+  junior: "DOM is tree of nodes made from HTML. We select element and change textContent, and use createElement instead of innerHTML for user data."
+  senior: "The browser parses HTML into a node tree; JavaScript reads and mutates that tree, and layout and paint follow. textContent inserts user data as text, while innerHTML parses it as markup, which is the XSS hole. Rebuilding nodes destroys focus and listeners, so I update the smallest node that changed and batch writes. Guard: reading layout properties right after writes forces synchronous reflow, a classic jank source."
 ---
 
 ## Introduction

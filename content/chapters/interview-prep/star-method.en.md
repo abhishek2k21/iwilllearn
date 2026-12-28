@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "The suite took forty minutes. I split the flaky cases. It took eighteen Forty minutes, you split the flaky cases, eighteen minutes. Situation, action, result. STAR is situation, task, action, result. Do not make the task a lecture. Your work sits in the action."
 tags: [interview, career, english]
+interview:
+  prompt: "Answer in 90 seconds using STAR: your nightly test suite took forty minutes and you brought it to eighteen. Keep Situation and Task short and put the weight on your action and the result."
+  junior: "Our test suite was very slow and took forty minutes, so I worked hard on it and optimized many things. After my work it became much faster and the whole team was very happy."
+  senior: "Situation: the nightly checkout suite took forty minutes and people stopped trusting it. Task: make it fast enough to run on every merge. Action: I profiled the slowest cases and isolated the flaky ones instead of rerunning everything. Result: eighteen minutes, and the team started treating a red run as a real signal again."
 ---
 
 ## Introduction

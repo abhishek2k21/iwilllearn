@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "class, constructor, methods, aur extends."
 tags: [javascript, class, extends, super]
+interview:
+  prompt: "A team models users with classes but instanceof checks fail after objects cross an API boundary, and inheritance is three levels deep. In 90 seconds: what does class syntax really build, and when is composition better?"
+  junior: "Class has constructor and methods, extends creates child class and super calls parent. Objects from API are plain, so class methods are not present."
+  senior: "Classes are syntax over prototypes: methods live on the prototype and are shared, while constructor sets per-instance fields. JSON from an API is plain data with no methods, so behavior must be attached deliberately. Deep inheritance couples subclasses to parent internals; composition with small collaborating objects changes more safely. Guard: arrow-function fields bind this per instance but cost memory per object, unlike prototype methods."
 ---
 
 ## Introduction

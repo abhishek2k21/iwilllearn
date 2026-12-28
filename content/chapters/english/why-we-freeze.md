@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Sochne ki line, phir point. Freeze ka ilaaj khamoshi nahi hai. Freeze tab hota hai jab aap Hindi sentence poora translate karte ho, grammar check karte ho, aur tab tak doosra bol chuka hota hai. Teen kaaran: translation, dar, aur perfect line ki talaash."
 tags: [fluency, career, english]
+interview:
+  prompt: "The interviewer asks a question and your mind goes blank for two seconds. Use a thinking line, then give your point, instead of long silence or apology."
+  junior: "Sorry, I know this answer but suddenly I forgot everything. Give me some time, my mind is blank, actually I prepared this topic very well yesterday only."
+  senior: "That is a good question; let me think for a second. My point is this: I would first check the logs, because the error pattern tells us where to look."
 ---
 
 ## Introduction

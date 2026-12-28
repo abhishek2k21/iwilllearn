@@ -5,6 +5,10 @@ section: product-analytics
 code: none
 description: "Funnel ordered steps hain aur har step pe kitne log bache. 1000, 600, 200, 80 assumptions hain."
 tags: [funnel, analytics, product, assumptions]
+interview:
+  prompt: "Walk through a funnel in 90 seconds: 1000 visitors, 600 signups, 200 checkouts, 80 payments, all assumptions. Where is the biggest drop, and what must you check before calling it a conversion problem?"
+  junior: "Funnel shows 1000 to 80, so conversion is 8 percent which is low. Biggest drop is from checkout to payment, so we should fix payment page first to increase overall conversion rate."
+  senior: "The steps are ordered, so I read drops between consecutive steps: 1000 to 600 is the largest absolute loss, 200 to 80 the largest percentage loss. Before acting I check the time window and that events fire in order for the same users, and I keep the numbers labelled assumptions, not a faked real conversion rate."
 ---
 
 ## Introduction

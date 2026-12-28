@@ -5,6 +5,10 @@ section: monitoring
 code: none
 description: "An alert rings on a symptom, and for 10m reduces flap. 5 is a lesson threshold."
 tags: [alerts, prometheus, page, symptom]
+interview:
+  prompt: "Alerts flap every few minutes and on-call has muted the channel. In 90 seconds: design an alert on symptoms with a for duration and a sane threshold."
+  junior: "Alert should fire on user symptoms like high error rate, not CPU. We add for 10 minutes so short spikes do not alert. Threshold we set from normal baseline, not random number."
+  senior: "I alert on symptoms users feel, error ratio above 2 percent for 10 minutes, where the for duration filters brief spikes and deploys. Thresholds come from baseline data, every alert links a runbook and dashboard, and cause-based alerts like CPU stay as tickets; a muted channel means the design failed, not the on-call."
 ---
 
 ## Introduction

@@ -6,6 +6,10 @@ description: "A pull request is not a Git object. The host stores the review, th
 tags: ["git", "pull-request", "review", "ci"]
 code: none
 template: concept
+interview:
+  prompt: "A PR has green checks but the reviewer still blocks it. In 90 seconds: what does a pull request actually store, and how do merge commit, squash and rebase merge differ?"
+  junior: "Pull request is for code review on GitHub, it is not a Git object. Checks run, reviewer approves, then we merge. Squash makes one commit, merge commit keeps all commits with one extra commit."
+  senior: "A PR lives on the host, not in Git: it stores the review thread, checks and approval state around a branch comparison. Merge commit preserves full history, squash collapses to one clean commit but loses granularity, and rebase merge replays linearly; I squash small features, and green checks never replace a human reading the diff."
 ---
 
 ## Why it matters

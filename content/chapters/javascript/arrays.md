@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "Index, length, push, map, aur filter."
 tags: [javascript, arrays, map, filter]
+interview:
+  prompt: "A cart total is wrong after map and filter chains, and sorting mutates the original list shown elsewhere. In 90 seconds: which array methods copy, which mutate, and how do you build totals safely?"
+  junior: "map creates new array, filter selects items, and push adds to same array. We use reduce or loop for total and copy array before sorting."
+  senior: "map, filter, and slice return new arrays; push, splice, and sort mutate in place, and sort without a comparator sorts as strings, so 10 comes before 9. I copy before sorting when the original is shared, and use reduce or a plain loop for totals with an explicit initial value. Guard: assigning an array copies the reference, not the items, so two variables can mutate each other."
 ---
 
 ## Introduction

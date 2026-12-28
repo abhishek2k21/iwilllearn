@@ -5,6 +5,10 @@ section: english
 code: none
 description: "6 baje main drive kar raha hounga. Us waqt call mat karna. Future ke kisi clock time pe kaam chal raha hoga. This time tomorrow I will be in a review. Kisi ko batao ki us minute aap busy ho."
 tags: [tense, career, english]
+interview:
+  prompt: "HR wants to schedule a call at 6 p.m. tomorrow, but you will be driving then. Decline that slot using future continuous and offer a better time."
+  junior: "Tomorrow 6 o'clock I drive, so call is not possible that time. You keep call some other time, I will adjust somehow from my side."
+  senior: "At 6 tomorrow I will be driving, so I will not be able to talk properly. Could we do 7:30 instead? I will be home by then and free to speak."
 ---
 
 ## Introduction

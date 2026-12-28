@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "The feed asks for the next page with a cursor. The client keeps items, a cursor, a status, and a request id. An older request is stale. A first empty page is empty. A first error is an error, and a later error keeps the old rows. No next means the end."
 tags: [feed, cursor, stale, pagination]
+interview:
+  prompt: "Design an infinite feed where new posts arrive while the user scrolls and the API is slow. In 90 seconds: cursor or offset paging, duplicate and gap handling, virtualization, and failure recovery?"
+  junior: "We fetch page 1, 2, 3 as user scrolls near bottom and append items. If some items repeat, we can remove duplicates by id in frontend."
+  senior: "I use cursor pagination because offset pages shift when inserts happen, causing duplicates and gaps. Client keeps items, cursor, status, and a request id so stale pages are dropped, and ids are deduped in a Set as a guard. Rendering is windowed past a few hundred rows to protect scroll FPS, with skeleton and retry that resumes from the last cursor instead of restarting. Trade-off: cursors cannot jump to page 10, which a feed does not need."
 ---
 
 ## Introduction

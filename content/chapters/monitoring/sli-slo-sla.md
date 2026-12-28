@@ -5,6 +5,10 @@ section: monitoring
 code: none
 description: "SLI measurement hai, SLO target hai, SLA customer promise hai. 99.9 lesson assumption hai."
 tags: [sli, slo, sla, reliability]
+interview:
+  prompt: "Product promises 100 percent uptime in a contract. In 90 seconds: separate SLI, SLO and SLA, and explain error budget with a number."
+  junior: "SLI is measured value like success ratio, SLO is our internal target like 99.9 percent, SLA is contract promise to customer with penalty. 100 percent is not realistic, some downtime budget always needed."
+  senior: "The SLI is the measurement, say successful requests over total; the SLO is the internal target, 99.9 percent monthly, leaving about 43 minutes of error budget; the SLA is the contractual promise with penalties, set looser than the SLO. When budget burns fast, feature releases pause, which turns reliability into a shared decision."
 ---
 
 ## Introduction

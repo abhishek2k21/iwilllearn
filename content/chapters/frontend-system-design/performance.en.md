@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "The first paint waits on a late hero or a blocking script. Image and script lesson byte limits differ. A route split keeps checkout code off the home page. Let a third party and a font arrive later. The numbers are a lesson, not a shop score."
 tags: [performance, lcp, bundle, split]
+interview:
+  prompt: "Your product page has LCP of 4.5 seconds and INP of 600 ms on mobile. In 90 seconds: how do you find the real bottleneck and fix paint, bytes, and interaction cost in priority order?"
+  junior: "We will optimize images, add lazy loading, and use a CDN. Also we can reduce JavaScript and maybe use caching to make page fast overall."
+  senior: "I measure first with field data split by device, then attack the LCP element: preload the hero, inline critical CSS, and defer non-critical scripts. For INP I break long tasks over 50 ms, move heavy work off the click handler, and give instant visual feedback. Budgets guard regressions in CI, for example LCP under 2.5 seconds at p75. Trade-off: every optimization costs complexity, so I fix the measured bottleneck, not everything."
 ---
 
 ## Introduction

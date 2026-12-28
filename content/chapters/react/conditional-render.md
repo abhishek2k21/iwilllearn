@@ -5,6 +5,10 @@ section: react
 code: js
 description: "if aur ternary is render ka description chunte hain. loading, empty, aur ready alag hain. count && label zero ko 0 dikha sakta hai."
 tags: [react, conditional, ternary, empty]
+interview:
+  prompt: "Your orders screen flashes a spinner, then an empty message, then data, and sometimes shows a stray 0. In 90 seconds: how do you model loading, error, empty, and ready so exactly one branch renders?"
+  junior: "We use if conditions and ternary operators for loading and data. For count we write count && label so label shows only when count exists."
+  senior: "I model status as one explicit value, loading, error, empty, or ready, and branch on it once, so impossible combinations cannot render. The stray 0 comes from count && label when count is 0, because React renders the falsy number; I use count > 0 instead. Trade-off: a status enum is slightly more code than booleans, but three booleans allow 8 combinations, most of them bugs."
 ---
 
 ## Introduction

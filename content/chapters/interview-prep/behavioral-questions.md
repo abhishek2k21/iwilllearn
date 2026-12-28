@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "Ship date pe asahmati. Red test dikhaya. Monday ko ship hua. Conflict, failure, deadline, manager se asahmati. Har jawab mein aapne kya kiya, team ko zero mat karo."
 tags: [interview, career, english]
+interview:
+  prompt: "Answer in 90 seconds: tell me about a time you disagreed with your team about a ship date. Show what you personally did, without making the team sound useless."
+  junior: "Once our team wanted to ship but I felt it was not ready. There was a lot of discussion and finally we shipped after some days and everything went fine in the end."
+  senior: "We disagreed on shipping Friday; I thought a failing checkout test was a real risk, not flaky. I showed the red run and the exact failing case instead of arguing opinions, we held to Monday, fixed it, and shipped clean. I owned the evidence, the team owned the decision together."
 ---
 
 ## Introduction

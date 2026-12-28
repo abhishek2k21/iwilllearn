@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "A promise: an object for a later value or a failure. then and catch."
 tags: [javascript, promise, then, catch]
+interview:
+  prompt: "Nested then chains swallow errors, and a payment promise resolving twice confuses a new hire. In 90 seconds: explain promise states, chaining, and where catch belongs."
+  junior: "Promise has pending, fulfilled, and rejected states. then handles success, catch handles error, and returning value from then passes to next then."
+  senior: "A promise settles exactly once, pending to fulfilled or rejected, and later resolve calls are ignored. Each then returns a new promise, so returning a value or another promise flattens into the chain, and one catch at the end handles failures from any earlier step. Throwing inside then rejects the chain. Guard: a catch in the middle that does not rethrow silently converts failure into success for downstream steps."
 ---
 
 ## Introduction

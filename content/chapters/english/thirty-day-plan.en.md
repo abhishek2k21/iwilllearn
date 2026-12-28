@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Week one is sounds and a daily line. Week four is a real call Week one is sounds and a daily line. Week four is a real call. Thirty days, week by week. Ten minutes a day. Week 1 a foundation line. Week 2 a past story and plans. Week 3 tone and disagreement. Week 4 one call with a client shape or an interview shape, even with a practice partner."
 tags: [practice, career, english]
+interview:
+  prompt: "You have thirty days before interviews. Lay out your spoken-English plan week by week, ending with one real or practice call in week four."
+  junior: "In thirty days I will study English daily and learn grammar and vocabulary and speaking also, and by end I will become fluent for interview somehow."
+  senior: "Week one: sounds and daily lines. Week two: past stories and plans. Week three: tone and disagreeing politely. Week four: one real practice call, ten minutes a day throughout, so the interview is not my first conversation."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "Contrast, focus, reduced motion, target size, aur visually hidden."
 tags: [css, accessibility, focus, contrast]
+interview:
+  prompt: "Your design uses light grey text, removes focus outlines, and animates everything. In 90 seconds: contrast ratios, focus visibility, reduced motion, and target sizes you would enforce?"
+  junior: "Text should have good contrast and focus outline should be visible. We should respect reduced motion and make buttons big enough to tap."
+  senior: "Body text needs at least 4.5 to 1 contrast, large text 3 to 1, and color alone never carries meaning. Focus gets a clear focus-visible ring, never outline none without replacement. prefers-reduced-motion disables non-essential animation, and touch targets aim for 44 px. Trade-off: brand palettes often fail contrast, so I adjust lightness for text while keeping brand color for large surfaces."
 ---
 
 ## Introduction

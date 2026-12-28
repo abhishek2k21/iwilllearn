@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Aap mute pe ho. Main rukta hoon. Sharminda mat karo. Doosre desh ki team. Dheere bolo, time zone bolo, aakhri line repeat karo. Slang ki bheed mat lagao."
 tags: [daily, career, english]
+interview:
+  prompt: "On a video call with a team abroad, someone is on mute and time zones are confusing the plan. Handle both politely and repeat the final decision line."
+  junior: "You are mute, unmute please, we cannot hear anything. And meeting time is 5, your time or my time I don't know, somebody please confirm fast."
+  senior: "You are on mute, no hurry, we will wait. To avoid confusion, let us say 5 p.m. India time, which is 7:30 a.m. your time. So, to repeat the decision: we ship on Thursday."
 ---
 
 ## Introduction

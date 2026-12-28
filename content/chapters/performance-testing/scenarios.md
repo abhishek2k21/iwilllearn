@@ -6,6 +6,10 @@ description: "Scenario ek path hai jo chune hue count pe chalta hai. Path same r
 tags: ["scenario", "load", "soak"]
 code: none
 template: concept
+interview:
+  prompt: "One load test at 50 users passes, but launch day expects a spike. In 90 seconds: how do load, stress, soak, and spike scenarios differ on the same path?"
+  junior: "We will run load test with maximum users we expect. If it passes at peak load, all other scenarios will also pass."
+  senior: "The path stays the same and the count question changes: load checks expected traffic, stress pushes past the limit to find breaking behaviour, soak holds moderate load for hours to expose leaks, spike jumps suddenly to test autoscaling and queues. Numbers like 10, 50, 100 users are scenario settings tied to a forecast, not magic. Passing at peak for five minutes says nothing about a four-hour soak, so each scenario earns its own run."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I will be driving at 6, so call me after 8 At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be in a review. Tell people you will be busy at that minute."
 tags: [tense, career, english]
+interview:
+  prompt: "HR wants to schedule a call at 6 p.m. tomorrow, but you will be driving then. Decline that slot using future continuous and offer a better time."
+  junior: "Tomorrow 6 o'clock I drive, so call is not possible that time. You keep call some other time, I will adjust somehow from my side."
+  senior: "At 6 tomorrow I will be driving, so I will not be able to talk properly. Could we do 7:30 instead? I will be home by then and free to speak."
 ---
 
 ## Introduction

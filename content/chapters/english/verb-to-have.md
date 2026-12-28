@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Mere paas do saal ka experience hai. I am having two years mat bolo. Have possession, experience, relation, aur ek question ke liye hai. I have a question. I have a sister. She has the receipt. Lunch ke dauran I am having lunch alag meaning hai, experience pe mat lagao."
 tags: [grammar, career, english]
+interview:
+  prompt: "Tell HR about your experience and one question you have. Use have for experience and possession, not I am having two years."
+  junior: "I am having two years of experience and I am having one question also. My sister is having same experience, she is also searching job currently."
+  senior: "I have two years of experience in backend development, and I have one question about the team structure. My sister has similar experience and is also looking for a role."
 ---
 
 ## Introduction

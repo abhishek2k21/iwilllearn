@@ -6,6 +6,10 @@ description: "Git file ke bytes, folder ki listing, aur har save ko alag objects
 tags: ["git", "blob", "tree", "commit"]
 code: none
 template: concept
+interview:
+  prompt: "A teammate asks why Git is fast and how it detects corruption. In 90 seconds: explain blobs, trees and commits, and why the id comes from the content."
+  junior: "Git stores files as blobs and folders as trees, and commit points to a tree. Id is a hash of content, so if content changes, id also changes. That is why corruption is detected."
+  senior: "Git is content-addressed: a blob holds file bytes, a tree lists names pointing to blobs and subtrees, and a commit points to one tree plus parents. The SHA id hashes the content, so identical files deduplicate to one object and any corruption changes the hash; the trade-off is history rewrites change every descendant id."
 ---
 
 ## Why it matters

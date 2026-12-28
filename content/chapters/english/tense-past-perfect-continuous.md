@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Standup se pehle do ghante se debug chal raha tha. Past ke ek point tak duration. I had been tracking the parcel for two days before it arrived. Kitni der, aur kis past moment tak."
 tags: [tense, career, english]
+interview:
+  prompt: "Tell the interviewer how long you had been debugging before standup yesterday, and what finally changed after standup."
+  junior: "From morning I debug for two hours and then standup came and after standup also I debug and finally issue got solved in afternoon time."
+  senior: "Before standup, I had been debugging the timeout for two hours without a lead. After standup, a teammate pointed me to the connection pool, and that was where the problem was."
 ---
 
 ## Introduction

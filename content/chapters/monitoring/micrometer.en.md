@@ -4,6 +4,10 @@ slug: micrometer
 section: monitoring
 description: "Micrometer records metrics inside an app. Here a plain Java concept model stands in, with no jar."
 tags: [micrometer, java, counter, metrics]
+interview:
+  prompt: "You need timers and counters in a Spring Boot app without vendor lock-in. In 90 seconds: what does Micrometer do, and how do tags help or hurt?"
+  junior: "Micrometer is a metrics library inside app, we record timers and counters with it. Tags like endpoint and status help filter data. Too many tag values create too many series, so careful."
+  senior: "Micrometer is a facade: code records timers, counters and gauges once, and a registry exports them to Prometheus or another backend. Tags like endpoint and status make slices queryable, but a tag with user ids explodes cardinality into millions of series and can crash the metrics server, so tag values must be bounded."
 ---
 
 ## Introduction

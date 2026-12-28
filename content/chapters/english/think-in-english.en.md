@@ -5,6 +5,10 @@ section: english
 code: none
 description: "The word I want is the paper that proves I paid If the word does not come, describe it. If receipt is gone, say the paper that proves I paid. This is the emergency, not the ten-minute daily habit in the expert chapter. In the second you freeze, build a small English line. Do not translate a Hindi paragraph."
 tags: [fluency, career, english]
+interview:
+  prompt: "Mid-answer, the word receipt escapes you. Do not freeze or switch languages; describe the thing in simple English and keep the answer moving."
+  junior: "That paper, what we call it, the one which shop gives after payment, I am not getting that word now, sorry, my mind became blank suddenly."
+  senior: "I kept the paper that proves I paid, and I sent a photo of it to finance. The amount matched, so the reimbursement went through the same week."
 ---
 
 ## Introduction

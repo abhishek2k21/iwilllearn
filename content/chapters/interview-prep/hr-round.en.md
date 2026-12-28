@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "I am Kabir, a tester in Pune. My notice period is thirty days Kabir, a tester in Pune, thirty days notice. Plain, with no long apology. HR asks name, city, role, notice, location, and why you are leaving. Salary only when they ask."
 tags: [interview, career, english]
+interview:
+  prompt: "Answer the HR round opener in 90 seconds: introduce yourself, your city and current role, your notice period, and why you are looking to change. Keep it direct, no long apology."
+  junior: "Myself Kabir, I am from Pune and working as a tester. My notice period is thirty days. I am looking for change because I want better growth and better opportunities in my career."
+  senior: "I am Kabir, based in Pune, working as a tester on checkout regression. My notice period is thirty days and I am open to the location in the job description. I am changing because I want deeper backend and automation work than my current role offers, and this role matches that."
 ---
 
 ## Introduction

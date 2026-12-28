@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "We disagreed on the ship date. I showed the red refund test. We shipped on Monday A disagreement on the ship date, the red test as evidence, Monday as the result. Conflict, failure, a deadline, a disagreement with a manager. In every answer, what you did. Do not set the team to zero."
 tags: [interview, career, english]
+interview:
+  prompt: "Answer in 90 seconds: tell me about a time you disagreed with your team about a ship date. Show what you personally did, without making the team sound useless."
+  junior: "Once our team wanted to ship but I felt it was not ready. There was a lot of discussion and finally we shipped after some days and everything went fine in the end."
+  senior: "We disagreed on shipping Friday; I thought a failing checkout test was a real risk, not flaky. I showed the red run and the exact failing case instead of arguing opinions, we held to Monday, fixed it, and shipped clean. I owned the evidence, the team owned the decision together."
 ---
 
 ## Introduction

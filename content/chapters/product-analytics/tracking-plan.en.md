@@ -5,6 +5,10 @@ section: product-analytics
 code: none
 description: "A tracking plan writes event names and properties ahead of time so reports do not mix."
 tags: [analytics, tracking, events, product]
+interview:
+  prompt: "In 90 seconds, design the tracking plan for a checkout button: event name, properties, exactly when it fires, and who owns changes. Say what breaks if every developer names events their own way."
+  junior: "We will add an event on button click like checkout_clicked and send user id. Developers can add events as needed in their code and later we will see reports in the analytics tool."
+  senior: "The plan is written before code: a verb-object name like checkout_completed, properties such as order value and payment method, fired only after payment succeeds, not on click. One owner versions changes to the plan. Without it, three names for one action split the data and every funnel quietly undercounts."
 ---
 
 ## Introduction

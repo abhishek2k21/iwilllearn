@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "Form, label, input, choices, aur browser checks ka zero se matlab."
 tags: [html, forms, label, input]
+interview:
+  prompt: "A form submits empty fields, labels are not clickable, and mobile shows the wrong keyboard for email. In 90 seconds: how do label association, input types, name attributes, and native validation work together?"
+  junior: "Form has label and input, label for attribute connects to input id. Required and type email give browser validation before submit happens."
+  senior: "Each label binds to its input with for and id, making the label clickable and giving the field its accessible name. Correct input types bring the right mobile keyboard and free validation, name attributes decide what actually submits, and required plus pattern catch basics before JavaScript. Trade-off: native validation bubbles are hard to style and localize, so serious forms layer custom messages while keeping native semantics."
 ---
 
 ## Introduction

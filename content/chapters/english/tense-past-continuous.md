@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Main review kar raha tha, tab call shuru hui. Lambi action beech mein kati. Past mein jo chal raha tha, aur beech mein kuch hua. When the call started, I was reviewing. Dono ko simple past mat bana dena agar ek lambi hai aur ek chhoti."
 tags: [tense, career, english]
+interview:
+  prompt: "Explain what you were doing when the incident call started yesterday. Show the long action in progress and the short action that interrupted it."
+  junior: "Yesterday I reviewed the code and the call started and then I joined the call and after that we discussed the incident for one hour."
+  senior: "I was reviewing a pull request when the incident call started. I joined immediately, and we spent the next hour tracing the failing payment flow."
 ---
 
 ## Introduction

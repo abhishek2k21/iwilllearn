@@ -6,6 +6,10 @@ description: "A JMeter plan is an XML file. The thread group holds 10 threads an
 tags: ["jmeter", "sampler", "thread-group"]
 code: none
 template: concept
+interview:
+  prompt: "You need a repeatable load check for GET /cards/1 in CI. In 90 seconds: what shape does a JMeter plan take, and why run it from the CLI?"
+  junior: "JMeter GUI is easy, we record requests and press run. Results we can see in graphs and share screenshot with team."
+  senior: "The plan is an XML file: a thread group sets users and ramp, say 10 threads over 5 seconds, a sampler sends GET /cards/1, and results save to a .jtl file for analysis. CLI mode runs the same plan headlessly in CI, because the GUI itself consumes resources and skews numbers. Ramp matters: 10 users at once is a spike, spread over 5 seconds is arrival behaviour, and the report must say which one ran."
 ---
 
 ## Why it matters

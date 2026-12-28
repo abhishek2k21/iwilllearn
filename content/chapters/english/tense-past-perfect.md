@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Pull request se pehle test ho chuka tha. Dono past hain, pehli action had se. Jab order matter kare. I had checked the size before I ordered. Agar order clear hai to simple past bhi chal sakta hai, lekin had doubt hata deta hai."
 tags: [tense, career, english]
+interview:
+  prompt: "Explain the order clearly: you tested the fix before you raised the pull request, and the deploy had already happened before users complained."
+  junior: "I raised pull request and I tested before that only. Deploy happened and users complained after, but testing was done from my side properly."
+  senior: "I had tested the fix before I raised the pull request. The deploy had already gone out before users started complaining, which told us the bug was in the new code."
 ---
 
 ## Introduction

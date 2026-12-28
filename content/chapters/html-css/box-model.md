@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "Content, padding, border, margin, box-sizing, aur margin collapse."
 tags: [css, box-model, margin, padding]
+interview:
+  prompt: "Two 50 percent columns with padding overflow their row, and vertical margins collapse unpredictably. In 90 seconds: explain content, padding, border, margin, and why border-box is the default fix?"
+  junior: "Box has content, padding, border, and margin. With border-box, width includes padding and border, so layout calculation becomes easy and predictable."
+  senior: "Under content-box, declared width excludes padding and border, so two 50 percent columns plus padding exceed 100 percent and wrap. border-box includes padding and border in width, making percentage layouts predictable, which is why global resets set it. Adjacent vertical margins collapse to the larger one, not the sum. Guard: margins on children can collapse through a parent with no padding or border, shifting whole sections."
 ---
 
 ## Introduction

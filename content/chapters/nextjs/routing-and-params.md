@@ -5,6 +5,10 @@ section: nextjs
 code: js
 description: "params.id path ki train identity hai. searchParams filter hai aur array ho sakta hai. Khaali id not-found hai. Client ko id prop se milti hai."
 tags: [nextjs, params, searchParams, not-found]
+interview:
+  prompt: "A train page reads params.id and searchParams filters, but ids arrive empty, filters arrive as arrays, and bad ids crash. In 90 seconds: how do you parse, validate, and respond with not-found correctly?"
+  junior: "params.id gives train id from URL and searchParams gives filter values. We check id exists and show not-found page if train is not found."
+  senior: "Path params are identity and query params are view options; both arrive as strings or string arrays, never trusted types. I validate the id shape first, take the first value for single filters deliberately, and call notFound for unknown ids instead of rendering a broken page. Trade-off: passing params deep into client components forces client rendering, so I read them on the server and pass plain values down."
 ---
 
 ## Introduction

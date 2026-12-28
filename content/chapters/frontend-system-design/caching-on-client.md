@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "Memory hit tab hai jab body expire na hui ho. Stale purani body hai. Miss ka matlab key nahi mili. Draft local storage mein reh sakta hai. Token aur password wahan nahi. Menu key mein city honi chahiye. Personal cart menu cache nahi hai."
 tags: [cache, memory, local-storage, stale]
+interview:
+  prompt: "Your SPA refetches the same profile and catalogue on every route change, yet users sometimes see stale prices. In 90 seconds: what lives in memory, localStorage, or HTTP cache, and how do you bound staleness?"
+  junior: "We will store API responses in localStorage so pages load fast. When data changes on server, user can refresh and get new data eventually."
+  senior: "I split by sensitivity and lifetime: server state in a query cache with a short staleTime, drafts in localStorage, and static assets in HTTP cache with hashed names. Prices get a TTL near 60 seconds plus revalidation on focus, while tokens never sit in localStorage because any XSS can read them. Trade-off is freshness versus requests, so each key carries its own TTL and an explicit invalidation on mutation."
 ---
 
 ## Introduction

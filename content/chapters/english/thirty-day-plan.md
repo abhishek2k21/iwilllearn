@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Pehla hafta sounds aur roz ki line. Chautha hafta ek asli call. Tees din, hafta hafta. Roz das minute. Hafta 1 foundation line. Hafta 2 past story aur plans. Hafta 3 tone aur disagree. Hafta 4 client ya interview ki ek call, chahe practice partner ho."
 tags: [practice, career, english]
+interview:
+  prompt: "You have thirty days before interviews. Lay out your spoken-English plan week by week, ending with one real or practice call in week four."
+  junior: "In thirty days I will study English daily and learn grammar and vocabulary and speaking also, and by end I will become fluent for interview somehow."
+  senior: "Week one: sounds and daily lines. Week two: past stories and plans. Week three: tone and disagreeing politely. Week four: one real practice call, ten minutes a day throughout, so the interview is not my first conversation."
 ---
 
 ## Introduction

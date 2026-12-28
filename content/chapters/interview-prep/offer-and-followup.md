@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "Baat ke liye shukriya. Interest hai. Offer padh ke kal shaam tak reply. Interview ke baad chhota note. Offer aaye to padho, ek din lo, phir likh ke jawab. Phone pe haan mat bolo."
 tags: [interview, career, english]
+interview:
+  prompt: "Say this in 90 seconds: you just received an offer on a call and you are interested, but you have not read the written terms. Respond without accepting on the spot, and say what your follow-up note looks like."
+  junior: "Thank you so much for the offer, I am very happy and I accept it. Please send the letter and I will join on the date mentioned. I am really excited to start working with your team."
+  senior: "Thank you, I am interested, and I want to read the written offer properly before I answer. I will reply by tomorrow evening. After any interview I also send a short note the same day: thanks, one specific thing from our conversation, and my interest. Decisions go in writing, never a rushed yes on a call."
 ---
 
 ## Introduction

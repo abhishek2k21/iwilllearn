@@ -5,6 +5,10 @@ section: product-analytics
 code: none
 description: "Cohort woh group hai jo same starting event ek hi time window mein share kare. 100 log assumption hain."
 tags: [cohort, analytics, retention, product]
+interview:
+  prompt: "In 90 seconds, define a cohort and explain how you would compare two signup cohorts fairly, using 100 users as a labelled assumption. Say how a cohort differs from a plain segment."
+  junior: "Cohort means a group of users, like users from India or premium users. We compare their retention and see which group is performing better, then focus on that group for growth."
+  senior: "A cohort shares the same starting event in the same time window, for example 100 users who signed up in week one, labelled as an assumption. I compare cohorts at the same age, day 7 against day 7, not calendar dates. A segment is just a property filter; a cohort has a shared start, which is what makes retention comparable."
 ---
 
 ## Introduction

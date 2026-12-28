@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Lunch ke baad update bhejunga. Decision ab hai, kaam baad mein. Will promise, decision, ya offer ke liye. Going to us plan ke liye jo pehle se soch liya ho. I am going to take Friday off. Dono future hain."
 tags: [tense, career, english]
+interview:
+  prompt: "Decide on the spot to send an update after lunch, and mention your already-planned Friday leave. Show the difference between will and going to."
+  junior: "After lunch I am going to send update, decision I took just now. And Friday I will take leave, plan I made last week only, tickets also booked."
+  senior: "I will send the update after lunch; I have just decided that now. On Friday, I am going to take leave, which I planned last week, so I will hand over my tasks on Thursday."
 ---
 
 ## Introduction

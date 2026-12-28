@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "SSR means the server builds HTML before the browser draws. CSR starts from an empty shell. Hydration attaches handlers to that HTML. Static HTML is built ahead of time. Streaming sends a slow part later. Personal HTML does not go into a shared cache."
 tags: [ssr, csr, hydration, static]
+interview:
+  prompt: "One site has a public catalogue, a logged-in dashboard, and a flash-sale page. In 90 seconds: which rendering strategy for each, and how do hydration cost and SEO change your choice?"
+  junior: "We can use SSR for everything because server rendering is fast and good for SEO. Dashboard also SSR so first load will be quick for users."
+  senior: "Catalogue pages get static generation with revalidation for cheap CDN hits and SEO, the dashboard is client-rendered behind auth where SEO is worthless and interactivity dominates, and the sale page uses SSR or edge rendering for fresh stock. Hydration cost is the hidden tax: shipping 300 KB of JS to re-attach handlers can erase SSR gains, so I keep interactive islands small. Trade-off is freshness versus cacheability, decided per route, not per site."
 ---
 
 ## Introduction

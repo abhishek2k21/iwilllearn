@@ -5,6 +5,10 @@ section: product-analytics
 code: none
 description: "A/B control aur variant hai. 10 percent aur 11 percent illustration hain, result nahi."
 tags: [ab-test, experiment, analytics, product]
+interview:
+  prompt: "Your A/B test shows control at 10 percent conversion and variant at 11 percent after two days. In 90 seconds: do you ship it? Cover randomisation, the one metric, and why peeking early misleads."
+  junior: "Variant is 11 percent and control is 10, so variant is better by one percent. We should ship it quickly so more users get the benefit and conversion increases for the company."
+  senior: "Not yet: 10 versus 11 is an illustration, not a result, until the sample is large enough that the gap is unlikely to be noise. Users must be randomised, one primary metric decided before launch, and no peeking and stopping the moment it looks good, because early peeks manufacture false wins."
 ---
 
 ## Introduction

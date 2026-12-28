@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I work in Pune This names your job and your city as a habit, not as a task you are doing this second. Use the simple present for a habit, a job that is still true, or a fact that does not belong to one minute."
 tags: [tense, career, english]
+interview:
+  prompt: "Describe your current job and daily routine: where you work, what your team does every day, and one fact that is generally true."
+  junior: "I am working in Pune and my team is doing standup every day at 10. I am handling backend work and usually I am writing Java code daily."
+  senior: "I work in Pune as a backend developer. My team does standup at 10 every day, and I usually write Java services and review pull requests."
 ---
 
 ## Introduction

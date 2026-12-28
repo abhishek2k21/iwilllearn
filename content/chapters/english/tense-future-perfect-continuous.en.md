@@ -5,6 +5,10 @@ section: english
 code: none
 description: "By June I will have been working on this service for a year By June the work will have lasted a year, and it will still be your work. Use it for how long an action will have been going on by a future point. By March I will have been investing through this account for a year. That is a person's line, not a private company fact."
 tags: [tense, career, english]
+interview:
+  prompt: "By June, you will complete one year on this service. Tell HR how long you will have been working on it and what that year gave you."
+  junior: "In June I am completing one year in this service and I am working on it from long time, so I know many things about this service now."
+  senior: "By June, I will have been working on this service for a full year. That year taught me its failure patterns, so I can now debug most incidents without escalating."
 ---
 
 ## Introduction

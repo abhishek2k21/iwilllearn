@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Report khatam ho chuki hai, aur uska result abhi maayne rakhta hai. Pehle hua, ab result hai. I have sent the receipt. I have never worked in Delhi. Yesterday mat lagana. Yesterday simple past hai."
 tags: [tense, career, english]
+interview:
+  prompt: "Update HR: you sent the documents, the result matters now, and you have never worked in Delhi. Use present perfect without adding yesterday."
+  junior: "I have sent the documents yesterday and I have never worked in Delhi before. Documents are with you now, please check and tell me next step."
+  senior: "I have sent the documents, so you should have them now. I have never worked in Delhi; my experience so far is in Bengaluru and remote teams."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "Closure: function jo banne wali jagah ke variables yaad rakhti hai."
 tags: [javascript, closures, scope, let]
+interview:
+  prompt: "Loop-created buttons all alert the same final index, and a counter factory needs private state without a class. In 90 seconds: explain closures, var versus let in loops, and one production use."
+  junior: "Closure means inner function remembers outer variables. With var in loop all buttons share same i, but let gives each iteration its own copy."
+  senior: "A closure captures variables by reference from its defining scope, so a counter factory keeps count private and alive between calls. var is function-scoped, so every handler shares one i that ends at the final value; let creates a fresh binding per iteration. Production uses include debounce state, memoization caches, and module privacy. Guard: closures keep captured objects alive, so retaining a huge array in a long-lived handler leaks memory."
 ---
 
 ## Introduction

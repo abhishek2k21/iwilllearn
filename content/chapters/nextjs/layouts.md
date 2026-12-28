@@ -5,6 +5,10 @@ section: nextjs
 code: js
 description: "layout.js child page ke bahar ka UI hai aur page badalne pe mounted rehta hai. Nested layout section chrome rakhta hai. Root layout html aur body rakhta hai."
 tags: [nextjs, layout, children, nested]
+interview:
+  prompt: "Your dashboard header remounts and loses its search text on every navigation, and one section needs different chrome. In 90 seconds: how do nested layouts, templates, and route groups solve this?"
+  junior: "layout.js wraps child pages with common header and sidebar. Nested layouts add section UI, and layout stays mounted when page changes."
+  senior: "Layouts persist across navigation within their segment, so header state and scroll survive page changes; templates remount deliberately when fresh state per navigation is wanted. Nested layouts layer section chrome, and route groups organize folders without adding URL segments, letting marketing and dashboard have different shells. Trade-off: a layout cannot easily read search params of children, so data that changes per page belongs in the page."
 ---
 
 ## Introduction

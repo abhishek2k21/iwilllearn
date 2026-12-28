@@ -5,6 +5,10 @@ section: monitoring
 code: none
 description: "Grafana dashboards dikhata hai. Sample panels khali hain, isliye koi live number nahi."
 tags: [grafana, dashboard, metrics, prometheus]
+interview:
+  prompt: "On-call opens Grafana and cannot tell if the service is healthy. In 90 seconds: design the first row of panels and the role of datasource and time range."
+  junior: "Grafana connects to Prometheus as datasource and panels show graphs. First row we show request rate, error rate and latency. Time range we set to last one hour and compare with yesterday."
+  senior: "Grafana renders panels from a datasource like Prometheus; my first row is request rate, error ratio and p95 latency, the user-facing story, with saturation below. A shared time range and template variable per service keep panels comparable, and I annotate deploys on the graph so a spike next to a release explains itself."
 ---
 
 ## Introduction

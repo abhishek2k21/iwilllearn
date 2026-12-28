@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "Offer ke liye shukriya. Ek din chahiye padhne ke liye. Pehle minute mein haan nahi. Band pe baat karo, nakli competing offer mat banao. Fixed, bonus, aur joining bonus alag bolo."
 tags: [interview, career, english]
+interview:
+  prompt: "In 90 seconds, respond to an offer that is below your expectation. Ask for time, talk about the band, and cover fixed pay, bonus and joining date, without inventing a competing offer."
+  junior: "Sir, this salary is very less, I was expecting much more. Other companies are also offering me higher packages, so please increase it otherwise it will be difficult for me to join."
+  senior: "Thank you for the offer; I need a day to read it fully before I respond. On the numbers, I was expecting closer to the top of the band for this role given my checkout and automation experience. Could we look at fixed pay separately from bonus and joining bonus, so I can compare the real monthly figure?"
 ---
 
 ## Introduction

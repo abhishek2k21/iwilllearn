@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "Feed cursor se agli page maangta hai. Client items, cursor, status, aur request id rakhta hai. Purani request stale hai. Pehli khaali page empty hai. Pehli error error hai, baad ki error purani rows rakhti hai. next na ho to end hai."
 tags: [feed, cursor, stale, pagination]
+interview:
+  prompt: "Design an infinite feed where new posts arrive while the user scrolls and the API is slow. In 90 seconds: cursor or offset paging, duplicate and gap handling, virtualization, and failure recovery?"
+  junior: "We fetch page 1, 2, 3 as user scrolls near bottom and append items. If some items repeat, we can remove duplicates by id in frontend."
+  senior: "I use cursor pagination because offset pages shift when inserts happen, causing duplicates and gaps. Client keeps items, cursor, status, and a request id so stale pages are dropped, and ids are deduped in a Set as a guard. Rendering is windowed past a few hundred rows to protect scroll FPS, with skeleton and retry that resumes from the last cursor instead of restarting. Trade-off: cursors cannot jump to page 10, which a feed does not need."
 ---
 
 ## Introduction

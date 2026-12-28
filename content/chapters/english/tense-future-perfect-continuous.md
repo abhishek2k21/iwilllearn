@@ -5,6 +5,10 @@ section: english
 code: none
 description: "June tak is service pe ek saal ho chuka hoga, aur kaam tab bhi meri pehchan hoga. Future ke ek point tak kitni der se kaam chal raha hoga. By March I will have been investing through this account for a year. Yeh kisi company ka private fact nahi, ek insaan ki line hai."
 tags: [tense, career, english]
+interview:
+  prompt: "By June, you will complete one year on this service. Tell HR how long you will have been working on it and what that year gave you."
+  junior: "In June I am completing one year in this service and I am working on it from long time, so I know many things about this service now."
+  senior: "By June, I will have been working on this service for a full year. That year taught me its failure patterns, so I can now debug most incidents without escalating."
 ---
 
 ## Introduction

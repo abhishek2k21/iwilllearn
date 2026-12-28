@@ -5,6 +5,10 @@ section: nextjs
 code: js
 description: "Server component menu padh kar HTML bhejta hai. loading, error, empty, aur ready alag hain. Secret browser tak nahi jaata. Client fetch tab jab user type kare."
 tags: [nextjs, data, loading, server]
+interview:
+  prompt: "A Next.js menu page currently fetches in the browser, exposing an API key and showing a long spinner. In 90 seconds: how does server-component fetching change security, waterfalls, and loading states?"
+  junior: "We fetch data in server component with async await, so secret key stays on server and HTML comes ready. loading.js shows while data loads."
+  senior: "Server components fetch close to the database, keep secrets off the client, and stream HTML with loading.js covering the wait. The trap is waterfalls: awaiting three independent fetches in sequence triples latency, so I start them together with Promise.all or preload patterns. Empty and error results need explicit UI, not a crash. Trade-off: server fetching ties the page to request-time rendering unless caching is configured per fetch."
 ---
 
 ## Introduction

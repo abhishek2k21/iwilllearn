@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "What does a good first ninety days look like? What a good first ninety days looks like. Your question is about their work. Two questions at the end. Not leaves and salary in the first round, unless they open it."
 tags: [interview, career, english]
+interview:
+  prompt: "The interviewer asks: do you have any questions for us? In 90 seconds, ask two strong questions and name one topic you would not raise in the first round, and why."
+  junior: "Yes, I want to know about leaves, work from home policy and salary structure. Also what will be my role and what growth opportunities are there for me in this company in future?"
+  senior: "Two questions: what does good look like in the first ninety days for this role, and what is the hardest technical problem the team is working on right now? Both show I am picturing the actual work. I keep leaves and salary for later rounds unless they raise it, so the first impression is about the job."
 ---
 
 ## Introduction

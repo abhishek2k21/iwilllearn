@@ -5,6 +5,10 @@ section: react
 code: js
 description: "Fetch screen ki chaar states hain: loading, error, empty, aur ready. Purani request ka jawab stale hota hai. Fetch effect mein hota hai."
 tags: [react, fetch, loading, empty]
+interview:
+  prompt: "A search screen fires a fetch per keystroke and slow earlier responses overwrite newer results, with no error UI. In 90 seconds: how do you handle race conditions, cleanup, and the four screen states?"
+  junior: "We fetch in useEffect and set state when response comes. We add loading spinner and try-catch for error so user sees proper message."
+  senior: "Each request gets an AbortController and a sequence check in cleanup, so unmounting or a newer query cancels the old one and stale results are dropped. Status is explicit: loading, error with retry, empty, and ready are different screens, not one spinner. Trade-off: hand-rolled fetching repeats this logic everywhere, so past a couple of screens I use a query library with caching and dedupe built in."
 ---
 
 ## Introduction

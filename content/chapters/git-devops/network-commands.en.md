@@ -6,6 +6,10 @@ description: "An address picks the machine, a port picks the program, ss shows t
 tags: ["linux", "network", "ss", "curl"]
 code: none
 template: concept
+interview:
+  prompt: "The app is up but users get connection refused. In 90 seconds: how do ss and curl separate a listener problem from an HTTP problem?"
+  junior: "We check with ss if port is listening or not. Then curl the URL to see HTTP status code. If connection refused, app is not listening on that port or bound to wrong address."
+  senior: "An address picks the machine and a port picks the program; ss -tlnp shows whether anything listens and on which interface, since binding localhost only refuses external traffic. curl then separates transport from HTTP: exit code tells me connection failure, while a 502 or 500 status means something answered and the bug is upstream."
 ---
 
 ## Why it matters

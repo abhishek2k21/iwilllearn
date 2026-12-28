@@ -5,6 +5,10 @@ section: nextjs
 code: js
 description: "SSR means the server builds the HTML first. Hydration attaches clicks to that HTML. use client marks the file for state and events. A server component does not hold browser state."
 tags: [nextjs, ssr, hydration, use-client]
+interview:
+  prompt: "Half your Next.js page is static content, but one button needs state, and the bundle keeps growing. In 90 seconds: where do you draw the server and client boundary, and what does hydration cost?"
+  junior: "Server components render on server and client components use use client for state and events. We keep interactive parts as client components."
+  senior: "Server components ship zero JavaScript and can read secrets and databases; the use client boundary marks where state, effects, and handlers begin, and everything imported below it joins the client bundle. I push the boundary down to the smallest interactive leaf, passing server-rendered children through. Hydration then attaches handlers to existing HTML; a mismatch between server and client markup is a bug signal, often from dates or random values. Guard: one stray client import can pull a whole subtree into the bundle."
 ---
 
 ## Introduction

@@ -6,6 +6,10 @@ description: "Mode batata hai kaun read, write, ya execute kar sakta hai, aur di
 tags: ["linux", "chmod", "umask", "permissions"]
 code: none
 template: concept
+interview:
+  prompt: "Your deploy script says permission denied and a config with a password is world-readable. In 90 seconds: explain rwx for files versus directories, and fix both safely."
+  junior: "Permission denied means execute permission is missing, we give chmod +x to script. For password file we give 600 so only owner can read. Directory needs x permission to enter inside it."
+  senior: "Mode bits grant read, write, execute to owner, group and others; on a file x means run, on a directory x means traverse, and r alone only lists names. I chmod 700 the script for its owner and 600 the secret config, avoiding 777, which trades a five-minute fix for any local user reading credentials."
 ---
 
 ## Why it matters

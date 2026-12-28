@@ -5,6 +5,10 @@ section: monitoring
 code: none
 description: "Latency, traffic, errors, saturation. Sample lines lesson hain, live SRE numbers nahi."
 tags: [golden-signals, latency, sre, metrics]
+interview:
+  prompt: "A service feels slow but CPU looks fine. In 90 seconds: walk the four golden signals and say which you would page on."
+  junior: "Golden signals are latency, traffic, errors and saturation. CPU fine means saturation maybe memory or thread pool is full. We page on high errors and latency because users feel those directly."
+  senior: "Latency, traffic, errors and saturation: I check p95 latency split by success and failure, request rate for context, error ratio, and saturation like thread-pool queue or connection-pool wait, since CPU can look idle while threads block. I page on user-facing symptoms, errors and latency, and use saturation to explain why."
 ---
 
 ## Introduction

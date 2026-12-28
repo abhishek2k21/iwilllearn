@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "if, switch, for, while, break, aur continue."
 tags: [javascript, if, switch, loops]
+interview:
+  prompt: "A discount check treats the string 0 and empty array as truthy, and a switch falls through two cases. In 90 seconds: how do truthiness, strict comparison, and loop control cause these bugs?"
+  junior: "if checks condition and else runs otherwise. Empty string and zero are falsy, and switch case needs break else next case also runs."
+  senior: "Falsy values are a short fixed list: false, 0, empty string, null, undefined, and NaN; everything else, including empty array and the string 0, is truthy. I compare explicitly, like count === 0, instead of relying on truthiness for numbers. Switch needs break per case or deliberate fallthrough comments. Trade-off: clever one-line conditions save lines and cost debuggability; explicit branches win in business rules."
 ---
 
 ## Introduction

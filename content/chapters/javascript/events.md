@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "Event, listener, event object, aur bubbling ka model."
 tags: [javascript, events, listener, bubbling]
+interview:
+  prompt: "A list of 500 rows each has its own click listener, dynamically added rows do not respond, and a form submits unexpectedly. In 90 seconds: how does delegation with bubbling fix this?"
+  junior: "addEventListener attaches handler to element. Event bubbles up to parent, so one listener on list can handle clicks from all child rows."
+  senior: "Events bubble from target up through ancestors, so one listener on the list handles current and future rows, checking the closest row element from event.target. That replaces 500 listeners with 1 and survives re-renders. preventDefault stops native actions like form submit or link navigation. Trade-off: delegation needs care when nested interactive elements exist, so I check what was actually clicked before acting."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Let me think. The point is the refund test A thinking line, then the point. The cure for a freeze is not silence. A freeze happens when you translate a full Hindi sentence, check the grammar, and the other person has already moved on. Three causes: translation, fear, and the search for a perfect line."
 tags: [fluency, career, english]
+interview:
+  prompt: "The interviewer asks a question and your mind goes blank for two seconds. Use a thinking line, then give your point, instead of long silence or apology."
+  junior: "Sorry, I know this answer but suddenly I forgot everything. Give me some time, my mind is blank, actually I prepared this topic very well yesterday only."
+  senior: "That is a good question; let me think for a second. My point is this: I would first check the logs, because the error pattern tells us where to look."
 ---
 
 ## Introduction

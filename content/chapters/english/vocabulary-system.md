@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Das lines rakho, pachaas alag shabd nahi. Line hi yaad rehti hai. Naya shabd aaye to teen cheezein likho: shabd, ek line jismein woh kaam kare, aur kaun sunega. Kal woh line bolo. List mat padho."
 tags: [advanced, career, english]
+interview:
+  prompt: "HR asks how you learn new English words for work. Explain your system of keeping ten usable lines instead of memorising fifty single words."
+  junior: "I learn fifty new words daily from list and try to remember meanings, but in meeting time those words do not come in mind when I need them."
+  senior: "I keep ten lines, not fifty words. For each new word I write one line where it works and who will hear it, then I say that line the next day. Lines stay; lists do not."
 ---
 
 ## Introduction

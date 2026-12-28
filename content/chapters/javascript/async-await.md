@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "async function promise return karti hai. await uski value padhta hai."
 tags: [javascript, async, await, promise]
+interview:
+  prompt: "Three independent API calls are awaited one by one taking 3 seconds, and a rejected promise crashes the page silently. In 90 seconds: how do you parallelize, and where does error handling belong?"
+  junior: "async function returns promise and await waits for result. We wrap in try-catch for errors and use Promise.all for parallel calls to save time."
+  senior: "Sequential awaits serialize independent work, so I start the promises first and await Promise.all, cutting 3 seconds to roughly the slowest single call. try-catch around await handles rejection like synchronous code, and finally resets loading state. Trade-off: Promise.all fails fast on first rejection; when partial results are acceptable, allSettled is the right tool. Guard: forgetting await gives a promise object, not the value."
 ---
 
 ## Introduction

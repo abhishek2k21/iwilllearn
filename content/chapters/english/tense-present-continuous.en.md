@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I am working right now You are in the middle of the work at this minute. Use it for what is happening now, or for a temporary plan today. I am working from home today. Keep a daily habit in the simple present."
 tags: [tense, career, english]
+interview:
+  prompt: "Your manager pings to ask where you are and what you are doing right now. Answer for this minute, and separate it from your usual routine."
+  junior: "I work from home and I debug the payment issue. Every day I work like this only, today also same work is going on from morning."
+  senior: "I am working from home today, and right now I am debugging the payment issue. Normally I am in office on weekdays, but today is an exception."
 ---
 
 ## Introduction

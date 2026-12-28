@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "Object literal, dot aur bracket, method, aur this."
 tags: [javascript, objects, this, methods]
+interview:
+  prompt: "Copying a user object with spread still shares the nested address, and a method extracted to a variable loses this. In 90 seconds: explain references, shallow copy, and method call binding."
+  junior: "Object stores key value pairs. Spread copies top level only, nested object is shared. this depends on how function is called, dot call sets it."
+  senior: "Objects are references: assignment and spread copy the reference or the top level, so nested objects stay shared and mutations leak across copies. Deep copy needs structuredClone or manual mapping. this is set by the call form: obj.method binds obj, a bare extracted function gets undefined in strict mode. Guard: bracket notation is required for dynamic keys, and comparing objects with === compares identity, not contents."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "Thank you for the conversation. I am interested. I will read the offer and reply by tomorrow evening Thanks for the conversation. You are interested. You will read the offer and reply by tomorrow evening. A short note after the interview. When the offer comes, read it, take a day, answer in writing. Do not say yes on the phone."
 tags: [interview, career, english]
+interview:
+  prompt: "Say this in 90 seconds: you just received an offer on a call and you are interested, but you have not read the written terms. Respond without accepting on the spot, and say what your follow-up note looks like."
+  junior: "Thank you so much for the offer, I am very happy and I accept it. Please send the letter and I will join on the date mentioned. I am really excited to start working with your team."
+  senior: "Thank you, I am interested, and I want to read the written offer properly before I answer. I will reply by tomorrow evening. After any interview I also send a short note the same day: thanks, one specific thing from our conversation, and my interest. Decisions go in writing, never a rushed yes on a call."
 ---
 
 ## Introduction

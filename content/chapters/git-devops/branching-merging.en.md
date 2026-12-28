@@ -6,6 +6,10 @@ description: "A branch is a movable label, a fast-forward only moves the label, 
 tags: ["git", "branch", "merge", "fast-forward"]
 code: none
 template: concept
+interview:
+  prompt: "Two features finish the same day and one branch is far behind main. In 90 seconds: explain fast-forward versus three-way merge, and which you choose here and why."
+  junior: "Branch is just a pointer to a commit. If main did not move, merge is fast-forward. If both moved, Git creates a merge commit combining both changes. We should merge carefully and run tests."
+  senior: "A branch is a movable label; fast-forward just slides it when main has not diverged, giving linear history but no record of the feature boundary. When both sides moved, a three-way merge compares base, ours and theirs and writes a merge commit; for a stale branch I merge main in first, resolve, and test before landing."
 ---
 
 ## Why it matters

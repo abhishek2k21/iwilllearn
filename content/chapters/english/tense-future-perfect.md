@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Friday tak merge ho chuka hoga. Friday ko kaam beech mein nahi, khatam. Deadline tak result complete. By Friday, by the time you land, before the demo. I will have closed the ticket by noon."
 tags: [tense, career, english]
+interview:
+  prompt: "The demo is on Friday and your ticket must be closed before it. Promise the result using future perfect, with the deadline stated clearly."
+  junior: "Friday demo is there, before that I close the ticket, do not worry. By Friday my work finish and everything ready for demo from my side."
+  senior: "By Friday, I will have closed the ticket and merged the fix. By the time the demo starts, the change will already be tested, so there will be no last-minute rush."
 ---
 
 ## Introduction

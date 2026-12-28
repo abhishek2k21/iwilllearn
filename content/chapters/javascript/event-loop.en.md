@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "The call stack first, then a microtask. The line after await runs later."
 tags: [javascript, event-loop, microtask, call-stack]
+interview:
+  prompt: "Console logs print in a surprising order around promises and setTimeout, and a heavy loop freezes clicks. In 90 seconds: explain call stack, microtasks, and macrotasks with a concrete order."
+  junior: "JavaScript runs synchronous code first, then promise callbacks, then setTimeout. Microtask queue runs before timer queue after stack is empty."
+  senior: "The call stack runs to completion first; then all microtasks, promise reactions and queueMicrotask, drain before the next macrotask like a timer. So sync, promise, timeout is the order even with a 0 ms timer. A long synchronous loop blocks rendering and input because nothing else gets the thread; chunking work or moving it to a worker keeps the page responsive. Guard: endless microtasks starve timers and paint entirely."
 ---
 
 ## Introduction

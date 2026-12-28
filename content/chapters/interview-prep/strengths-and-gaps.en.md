@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "I am strong at finding the failing case. I am weak at system design. I am doing one problem a week A strength with proof, a gap with a name, and what you are doing about the gap. A strength needs an example. A gap needs what you are doing, not an excuse. Do not play a perfect person."
 tags: [interview, career, english]
+interview:
+  prompt: "In 90 seconds, answer: what is your strength and what is your weakness? Give one real example for the strength and say what you are actively doing about the gap."
+  junior: "My strength is I am hardworking and a quick learner. My weakness is sometimes I am a perfectionist and I focus too much on small things, but I am trying to improve it."
+  senior: "My strength is chasing a failing case to its root cause; I isolated the flaky checkout tests instead of just rerunning them. My gap is system design, so I practise one design problem a week and can show that work. A gap with a current plan sounds honest; perfectionist sounds like a script."
 ---
 
 ## Introduction

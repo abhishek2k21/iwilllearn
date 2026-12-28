@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "Jo sirf ek jagah padhe woh local hai. Jo do screens padhein woh lifted hai. Theme jaisa rare value context ho sakta hai. Fare server ki hai, draft client ki. City URL mein reh sakti hai. Do copies disagree karti hain."
 tags: [state, context, url, server]
+interview:
+  prompt: "Your app has theme, cart, filters, form drafts, and server data scattered in one global store, and every keystroke re-renders the page. In 90 seconds: how do you decide where each piece of state lives?"
+  junior: "We will keep everything in Redux or context so all components can access it easily. Then we use memo to stop extra re-renders where needed."
+  senior: "I classify first: server data belongs in a query cache, shareable filters in the URL, form drafts local to the form, and only truly global client state like theme or cart in a small store. Local state stays local because lifting everything makes every update broadcast widely. Trade-off: more homes means more concepts, but each has one owner and one invalidation story, and a keystroke then re-renders one component, not 200."
 ---
 
 ## Introduction

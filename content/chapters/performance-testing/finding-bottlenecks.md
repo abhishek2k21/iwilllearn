@@ -6,6 +6,10 @@ description: "Bottleneck woh hissa hai jis pe baaki wait karte hain. Pehle signa
 tags: ["bottleneck", "signal", "pool"]
 code: none
 template: concept
+interview:
+  prompt: "p95 latency doubles under load while CPU looks calm. In 90 seconds: how do you find the bottleneck instead of guessing a bigger server?"
+  junior: "Latency is high so server is slow. We will increase RAM and CPU of server and run test again to see improvement."
+  senior: "I read signals before naming a part: p95 up with database waits rising points at queries or connection pool, errors up with pool exhaustion points at threads queueing for connections. I change one variable, rerun the same scenario, and confirm the metric moved; guessing hardware first can mask a missing index at ten times the cost. Two lines of evidence, latency plus the saturated resource, are the minimum before I call something the bottleneck."
 ---
 
 ## Why it matters

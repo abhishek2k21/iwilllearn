@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I have been waiting since 9 The waiting started at 9 and is still going. It started earlier and it is still going. Since marks a point. For marks a length of time. I have been debugging for two hours."
 tags: [tense, career, english]
+interview:
+  prompt: "You have been waiting for a review since 9 a.m. and it is still pending. Tell your lead how long, using since or for correctly, and ask politely."
+  junior: "I am waiting from 9 o'clock for review and still review is not done. From three hours I wait, please do review fast, my work is stuck."
+  senior: "I have been waiting for the review since 9 a.m., so that is three hours now. Could you take a quick look when you get a moment? The release is blocked on it."
 ---
 
 ## Introduction

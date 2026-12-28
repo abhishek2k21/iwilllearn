@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "Tell me about yourself. I am Kabir, a tester in Pune. I own checkout regression About you: Kabir, Pune, a tester, you own checkout regression. Four model answers sit here. Do not copy them if the fact is not yours. Keep the shape. Change the fact."
 tags: [interview, career, english]
+interview:
+  prompt: "In 90 seconds, answer: tell me about yourself, for a tester in Pune who owns checkout regression. Then say one rule you follow so a model answer never becomes a lie in the room."
+  junior: "I am a tester from Pune with experience in testing. I have worked on many projects and I am a hardworking person who wants to grow in this company and learn new technologies."
+  senior: "I am Kabir, a tester in Pune, and checkout regression is mine: I keep the nightly suite green and isolate flaky cases. My rule for model answers is keep the shape, change the facts; if a number or project is not mine, I never say it, because follow-up questions expose borrowed facts in one minute."
 ---
 
 ## Introduction

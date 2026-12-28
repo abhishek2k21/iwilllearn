@@ -5,6 +5,10 @@ section: product-analytics
 code: none
 description: "Mixpanel events ke funnels aur retention dikhata hai. Google Analytics site aur app measure karta hai. Dono concept hain."
 tags: [mixpanel, google-analytics, product, tools]
+interview:
+  prompt: "In 90 seconds, explain how you would use an event-based tool like Mixpanel versus a page-based tool like Google Analytics on the same product, and what goes wrong if you mix the two boards."
+  junior: "Mixpanel and Google Analytics both show user data and graphs. We can use any one of them for funnels and retention, whichever is available, both give almost same reports for product."
+  senior: "I treat Mixpanel as events: named actions with properties, which suits funnels and retention on a tracking plan. Google Analytics is page and session measurement for site and app traffic. Mixing the boards breaks identity and definitions, so the same user counts differently in each and nobody trusts either number."
 ---
 
 ## Introduction

@@ -6,6 +6,10 @@ description: "The shebang tells the kernel to use bash, set -euo pipefail stops 
 tags: ["bash", "shell", "script", "exit-code"]
 code: none
 template: concept
+interview:
+  prompt: "A backup script reported success but copied nothing for a week. In 90 seconds: how do the shebang, set -euo pipefail and quoting prevent silent failure?"
+  junior: "We add set -euo pipefail so script stops on any error. Quotes we use around variables so spaces do not break arguments. Shebang line tells system to run script with bash."
+  senior: "The shebang picks bash, and set -euo pipefail makes the script exit on errors, unset variables and failed pipe stages instead of marching on with empty values. Quoting every variable keeps paths with spaces as one argument; I also log each step and check the backup file size, because exit 0 alone proved nothing here."
 ---
 
 ## Why it matters

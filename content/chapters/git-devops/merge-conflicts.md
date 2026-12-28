@@ -6,6 +6,10 @@ description: "Conflict ka matlab Git ne guess karne se mana kar diya, markers te
 tags: ["git", "conflict", "merge", "rebase"]
 code: none
 template: concept
+interview:
+  prompt: "A merge stops with conflict markers in a payment file an hour before release. In 90 seconds: what do the markers mean, and how do you resolve without losing either change?"
+  junior: "Conflict means both people changed same lines, Git cannot decide. Markers show our version and their version. We edit file manually, remove markers, then git add and commit to finish merge."
+  senior: "A conflict means both sides changed the same region and Git refused to guess; the markers separate ours from theirs against the common base. I read both intents, often checking git log for why each change was made, write the combined code, run the payment tests, then git add marks the path resolved before completing the merge."
 ---
 
 ## Why it matters

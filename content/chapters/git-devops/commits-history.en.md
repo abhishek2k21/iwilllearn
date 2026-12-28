@@ -6,6 +6,10 @@ description: "How to read the commit graph, what two dots and three dots change 
 tags: ["git", "log", "diff", "reflog"]
 code: none
 template: concept
+interview:
+  prompt: "You must find when a bug entered and recover a commit someone reset away. In 90 seconds: how do you read the graph, use two-dot versus three-dot diffs, and use the reflog?"
+  junior: "We can see git log graph to understand history. Two dots diff compares two branches, three dots compares from common base. Reflog shows old positions, so lost commit we can recover from there."
+  senior: "I read git log --graph to see branch topology, use two-dot diff for direct endpoint comparison and three-dot for what a branch changed since the merge base, which is what a PR shows. The reflog records local HEAD movements for about 90 days, so a reset-away commit is recoverable locally, but it never syncs to the remote."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "A performance test asks how the system behaves under a chosen load
 tags: ["performance", "load", "stress"]
 code: none
 template: concept
+interview:
+  prompt: "Functional tests all pass, so why spend time on performance tests before launch? In 90 seconds: what question do they answer that functional tests cannot?"
+  junior: "Performance testing checks speed of application. If pages load fast on my machine, performance is fine for users also."
+  senior: "Functional tests ask whether one user gets the right answer; performance tests ask how the system behaves at a chosen load, e.g. 100 concurrent users with error rate under 1 percent and p95 inside budget. Queues, pools, and locks only misbehave under concurrency, so single-user speed proves little. I define the load from expected traffic and the pass numbers before running; without that, a load test produces graphs, not a launch decision."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "Chhoti screen chhoti image file leti hai. Hero eager hota hai, neeche ki image lazy, doosra route split. Box ki height pehle se honi chahiye taaki text na kude. Lesson widths company ka CDN size nahi hain. Alt product ka naam hai."
 tags: [image, lazy, bundle, layout]
+interview:
+  prompt: "Your landing page ships a 2 MB hero image and 900 KB of JavaScript to mid-range phones. In 90 seconds: how do you cut image and bundle weight without hurting the first screen or layout stability?"
+  junior: "We will compress images and lazy load everything below. For JavaScript we can remove unused libraries and minify the bundle more."
+  senior: "I serve responsive srcset sizes in modern formats, eager-load only the hero with fetchpriority high, lazy-load below-fold images, and reserve aspect-ratio boxes so CLS stays near zero. Routes and heavy widgets are code-split so the home route carries only its own chunks, with a budget like 200 KB gzipped enforced in CI. Trade-off: too many chunks add request overhead, so I split at route and modal boundaries, not per component."
 ---
 
 ## Introduction

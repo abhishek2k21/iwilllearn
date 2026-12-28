@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "Flex container, axes, grow shrink basis, and alignment from zero."
 tags: [css, flexbox, layout, gap]
+interview:
+  prompt: "A toolbar must push actions right, cards in a row must equalize height, and one item overflows instead of shrinking. In 90 seconds: explain main and cross axes, grow, shrink, basis, and min-width traps?"
+  junior: "Flex container arranges items in row or column. justify-content aligns on main axis, align-items on cross axis, flex grow shares extra space."
+  senior: "Flex lays items along a main axis with alignment on both axes; grow distributes free space, shrink absorbs overflow, and basis sets the starting size. The overflow trap is min-width auto: items refuse to shrink below content size until min-width 0 is set. Trade-off: flex is one-dimensional, so page-level two-dimensional layout belongs to grid; forcing flex into grids creates fragile margin math."
 ---
 
 ## Introduction

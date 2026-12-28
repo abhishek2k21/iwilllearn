@@ -5,6 +5,10 @@ section: nextjs
 code: js
 description: "A server action runs on the server when the form submits. Name and amount are validated there. pending stops a double click. Success goes to a receipt."
 tags: [nextjs, server-action, form, pending]
+interview:
+  prompt: "A checkout form uses a server action, but double-clicks create two orders and invalid amounts reach the database. In 90 seconds: where do validation, pending state, and idempotency live?"
+  junior: "Server action runs on server when form submits. We validate name and amount there, and disable button while pending so double click is prevented."
+  senior: "The action re-validates everything server-side because client checks are only UX; amounts are parsed and range-checked before any write. Pending state disables resubmit, but that is not a guarantee, so the order write carries an idempotency key to make retries safe. Errors return as field-level state, not thrown pages. Trade-off: server actions simplify wiring but blur the API boundary, so auth checks must be inside every action."
 ---
 
 ## Introduction

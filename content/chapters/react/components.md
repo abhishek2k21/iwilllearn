@@ -5,6 +5,10 @@ section: react
 code: js
 description: "Component ek function hai jo input leta hai aur screen ke ek hisse ka description return karta hai. Chhote functions milkar page banate hain."
 tags: [react, component, tree, render]
+interview:
+  prompt: "A teammate builds one 900-line page component that fetches, formats, and renders everything. In 90 seconds: how do you split it into components, and what stays in the parent versus the children?"
+  junior: "We will break it into smaller components like header, list, and card so code is reusable. Each component will manage its own part of the UI."
+  senior: "I split by responsibility: a container owns data and state, presentational children receive props and render, so each piece is testable in isolation. Splitting too far creates prop drilling and scattered logic, so I stop when a child has one clear job and a stable props contract. Capitalized names matter because lowercase tags are treated as DOM elements. Guard: if a component needs more than about 7 props, the boundary is probably wrong."
 ---
 
 ## Introduction

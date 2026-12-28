@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Chhote kaam ko English mein bolo. Darwaza lock, badge chahiye. Translation nahi. Din mein das minute chhoti actions English mein socho. I am boiling water. I need the blue file. Badi baat ka Hindi se translation mat karo. Chhoti line seedha English mein banao."
 tags: [expert, career, english]
+interview:
+  prompt: "HR asks how you build fluency daily. Describe your ten-minute habit of narrating small actions in English instead of translating big thoughts."
+  junior: "I translate Hindi sentences in mind whole day and try to speak big English lines, but it becomes very heavy and I get tired and stop practice."
+  senior: "For ten minutes a day, I narrate small actions directly in English: I am boiling water, I need the blue file, the door is locked. Small lines first, no translation of big thoughts."
 ---
 
 ## Introduction

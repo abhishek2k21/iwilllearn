@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "Autocomplete sends a trimmed query and shows the hits for the latest id. An older response is stale. Spaces alone are empty-query. Empty hits are empty. Null is an error. Arrow keys move the active item and escape closes the list."
 tags: [autocomplete, debounce, stale, keyboard]
+interview:
+  prompt: "Design search autocomplete for a catalogue with 50 ms keystrokes and a 300 ms API. In 90 seconds: debounce, cancellation, stale responses, keyboard use, and what you show while loading or empty?"
+  junior: "We call the API on every keypress after a small debounce and show results in a dropdown. If response is slow, user can wait or type again."
+  senior: "I debounce around 200 ms, trim and skip empty queries, and tag each request with a sequence id plus AbortController so a slow earlier response can never overwrite newer results. The listbox keeps aria-activedescendant in sync for arrow keys, and loading, empty, and error are distinct states. Trade-off: longer debounce cuts server load but feels laggy, so I cache recent queries and cap suggestions at about 8."
 ---
 
 ## Introduction

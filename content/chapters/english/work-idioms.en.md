@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Let us get on the same page before the review Agree on the same facts before the review. One idiom. Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Know the meaning, then decide whether a client should hear it."
 tags: [advanced, career, english]
+interview:
+  prompt: "A client uses same page, circle back, and bandwidth in one call. Respond using one idiom correctly and check the meaning of another without pretending."
+  junior: "Yes yes, same page, circle back, bandwidth, all understood from my side. We will do deep dive and low-hanging fruit also, no problem at all, everything clear."
+  senior: "Before the review, let us get on the same page about scope. On bandwidth, could you clarify: do you mean team capacity this week? We can circle back on the rest tomorrow."
 ---
 
 ## Introduction

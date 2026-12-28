@@ -5,6 +5,10 @@ section: monitoring
 code: none
 description: "Counter badhta hai, gauge up-down hota hai, histogram buckets mein time rakhta hai."
 tags: [metrics, counter, gauge, histogram]
+interview:
+  prompt: "Your dashboard shows request count going down, which is impossible. In 90 seconds: explain counter, gauge and histogram, and the right query for each."
+  junior: "Counter only goes up, like total requests, and resets on restart, so we use rate function. Gauge goes up and down like memory. Histogram is for latency buckets and percentile calculation."
+  senior: "A counter only increases and resets on restart, so I query rate() over a window, never the raw value, which drops after every deploy. Gauges like queue depth are read as-is, and histograms bucket latencies so histogram_quantile gives p95; averaging latencies instead hides the slow tail users actually complain about."
 ---
 
 ## Introduction

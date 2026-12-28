@@ -6,6 +6,10 @@ description: "Rebase commits ko naye base pe replay karta hai, isliye id badalti
 tags: ["git", "rebase", "history", "force-with-lease"]
 code: none
 template: concept
+interview:
+  prompt: "Your feature branch is 30 commits behind main and the PR diff is unreadable. In 90 seconds: when do you rebase, what changes, and when is force-pushing dangerous?"
+  junior: "Rebase replays our commits on top of latest main, so history becomes clean and linear. Commit ids change because parent changes. Force push we should not do on shared branch, only our own branch."
+  senior: "Rebase replays my commits onto current main, producing new ids and a linear, reviewable history, at the cost of resolving conflicts per commit. I only rebase private branches and force-push with --force-with-lease, because rewriting a shared branch can drop a teammate's commits when they pull; public history gets merges, never rewrites."
 ---
 
 ## Why it matters

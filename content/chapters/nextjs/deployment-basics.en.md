@@ -5,6 +5,10 @@ section: nextjs
 code: js
 description: "Preview and production are different hosts. NEXT_PUBLIC can go to the client, and PAY_KEY stays on the server. Start happens after the build. The new host does not take traffic before health is ok. A secret does not go into git."
 tags: [nextjs, deploy, env, preview]
+interview:
+  prompt: "Your Next.js app works locally but production shows stale pages and a leaked payment key in the browser bundle. In 90 seconds: preview versus production, env variable rules, and what you verify after deploy?"
+  junior: "We deploy preview for testing and production for users. NEXT_PUBLIC variables go to browser, secret keys stay in server environment variables only."
+  senior: "Anything prefixed NEXT_PUBLIC is inlined into client JavaScript at build time, so a payment key there is public forever; secrets stay unprefixed and server-only. Preview and production get separate env values and hosts, and promotion reuses the tested build. After deploy I smoke-test key routes and check cache headers, because a green build says nothing about stale CDN pages. Guard: rotating a leaked key is mandatory, removing it from code is not enough."
 ---
 
 ## Introduction

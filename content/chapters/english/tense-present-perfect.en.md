@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I have finished the report The report is finished, and the result still matters now. Something happened earlier, and the result matters now. I have sent the receipt. I have never worked in Delhi. Do not add yesterday. Yesterday takes the simple past."
 tags: [tense, career, english]
+interview:
+  prompt: "Update HR: you sent the documents, the result matters now, and you have never worked in Delhi. Use present perfect without adding yesterday."
+  junior: "I have sent the documents yesterday and I have never worked in Delhi before. Documents are with you now, please check and tell me next step."
+  senior: "I have sent the documents, so you should have them now. I have never worked in Delhi; my experience so far is in Bengaluru and remote teams."
 ---
 
 ## Introduction

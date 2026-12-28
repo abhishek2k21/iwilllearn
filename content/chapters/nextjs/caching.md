@@ -5,6 +5,10 @@ section: nextjs
 code: js
 description: "Public catalogue cache ho sakta hai jab tak ttl khatam na ho. Cart aur token cache nahi hote. revalidate purana price hamesha nahi chhodta. Router cache back ko tez karta hai."
 tags: [nextjs, cache, revalidate, static]
+interview:
+  prompt: "Your Next.js catalogue serves a stale price for hours, while a cart page must never be cached. In 90 seconds: which cache layers exist, what revalidate does, and how do you keep private data out?"
+  junior: "Next.js caches fetch responses by default. We set revalidate time for catalogue, and use no-store for cart so user always sees fresh data."
+  senior: "There are layered caches: request memoization, the data cache, full route cache, and the client router cache, and a stale price can hide in any of them. Catalogue fetches get a revalidate window like 60 seconds or tag-based invalidation on price change; cart and token-bearing requests use no-store and dynamic rendering. Trade-off: aggressive caching cuts origin load massively but every cached layer needs an invalidation story, or freshness bugs ship."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Kal ticket book ki. Din khatam ho chuka hai. Jo ho chuka aur time clear hai: yesterday, last week, in 2022, this morning agar subah khatam ho chuki. Have mat lagao jab din ka naam ho."
 tags: [tense, career, english]
+interview:
+  prompt: "Tell HR about a ticket you booked and a course you finished, with finished times like yesterday and last week. Keep it in simple past throughout."
+  junior: "Yesterday I have booked the ticket and last week I have finished the course. Both things are done from my side, no pending work is there."
+  senior: "Yesterday I booked the ticket, and last week I finished the course. Both are done, so nothing from my side is pending."
 ---
 
 ## Introduction

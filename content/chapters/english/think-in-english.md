@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Jo shabd nahi aa raha, use describe karo. Receipt bhool jao to paper that proves I paid. Yeh emergency hai, level 4 wali das minute ki aadat nahi. Freeze ke second mein chhoti English line banao, Hindi paragraph translate mat karo."
 tags: [fluency, career, english]
+interview:
+  prompt: "Mid-answer, the word receipt escapes you. Do not freeze or switch languages; describe the thing in simple English and keep the answer moving."
+  junior: "That paper, what we call it, the one which shop gives after payment, I am not getting that word now, sorry, my mind became blank suddenly."
+  senior: "I kept the paper that proves I paid, and I sent a photo of it to finance. The amount matched, so the reimbursement went through the same week."
 ---
 
 ## Introduction

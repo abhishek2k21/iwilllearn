@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology, with a role, a name, and a state. A button has a name. A div is not a button. Tab skips what is hidden. Error text is separate from colour. The focus ring stays."
 tags: [a11y, focus, label, keyboard]
+interview:
+  prompt: "Your checkout modal looks fine but screen-reader and keyboard users cannot complete payment. In 90 seconds: how do you design roles, names, focus order, and announcements so the flow works without a mouse?"
+  junior: "We will add aria-labels everywhere and make sure tab works. Buttons will have text, and we will test with keyboard once before release."
+  senior: "I start with native elements so role and keyboard behavior come free, then give every control an accessible name and trap focus inside the modal, returning it to the opener on close. Status changes go to an aria-live region instead of moving focus. Trade-off: custom widgets cost far more than native ones, so I audit the full tab order and require zero keyboard traps before shipping."
 ---
 
 ## Introduction

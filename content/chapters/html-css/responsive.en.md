@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "Viewport, media queries, relative units, and mobile-first layout."
 tags: [css, responsive, viewport, media-query]
+interview:
+  prompt: "Your desktop site is unreadable on phones, zoom is disabled, and breakpoints are scattered at random widths. In 90 seconds: viewport setup, mobile-first media queries, and fluid units strategy?"
+  junior: "We add viewport meta tag and media queries for small screens. Using rem and percentage units helps layout adjust to different screen sizes."
+  senior: "The viewport meta makes layout width match the device; without it phones render a shrunken desktop page. I write mobile-first CSS with min-width queries adding complexity as space allows, use rem for type and spacing, and let fluid grids absorb most width changes. Zoom stays enabled for accessibility. Trade-off: device-based breakpoints age badly; content-based breakpoints, where the layout actually breaks, survive new devices."
 ---
 
 ## Introduction

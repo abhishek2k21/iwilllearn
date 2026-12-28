@@ -5,6 +5,10 @@ section: react
 code: js
 description: "Context provider ke neeche value deta hai, beech ke components ke bina. Fallback tab milta hai jab provider na ho. Theme aur user alag contexts rehne chahiye."
 tags: [react, context, provider, theme]
+interview:
+  prompt: "Theme, locale, and the current user are prop-drilled through six levels, but putting everything in context made the whole app re-render. In 90 seconds: what belongs in context and how do you limit re-renders?"
+  junior: "Context is for global data like theme and user, so we put shared values there and any component can read them without props passing."
+  senior: "Context fits low-frequency, widely read values like theme and locale; fast-changing state like form input or scroll position does not, because every consumer re-renders when the provider value identity changes. I split contexts by change frequency, memoize the provider value, and keep server data in a query cache instead. Guard: a missing provider should fail loudly with a clear error, not silently use a stale default."
 ---
 
 ## Introduction

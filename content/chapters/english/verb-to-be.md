@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Main meeting mein hoon. Yahan am zaroori hai. I in a meeting adhuri line hai. Be identity, place, aur state ke liye hai. I am a tester. The order is out for delivery. I am not free. He are mat bolo. He is bolo."
 tags: [grammar, career, english]
+interview:
+  prompt: "Introduce yourself and your availability: who you are, where you are, and that you are not free at 3 but are free at 4. Do not drop the verb be."
+  junior: "I a tester and I in a meeting now. I not free at 3, but 4 o'clock free, that time we can talk properly about this role."
+  senior: "I am a tester, and I am in a meeting right now. I am not free at 3, but I am free at 4, and we can talk properly about the role then."
 ---
 
 ## Introduction

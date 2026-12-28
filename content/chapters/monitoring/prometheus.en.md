@@ -5,6 +5,10 @@ section: monitoring
 code: none
 description: "Prometheus scrapes text exposition from targets. localhost:9464 is an example."
 tags: [prometheus, scrape, metrics, devops]
+interview:
+  prompt: "You must collect metrics from 50 services that keep restarting. In 90 seconds: explain pull scraping, intervals, and one weakness of the model."
+  junior: "Prometheus scrapes metrics from each service endpoint at fixed interval, like every 15 seconds. Services expose text format. Short-lived jobs are a problem because they may finish before scrape happens."
+  senior: "Prometheus pulls text exposition from targets on an interval, typically 15 seconds, discovering them via service discovery as instances churn. Pull makes target health itself a signal, up equals zero when a scrape fails; the weakness is short-lived batch jobs that exit before a scrape, which need a pushgateway or direct reporting instead."
 ---
 
 ## Introduction

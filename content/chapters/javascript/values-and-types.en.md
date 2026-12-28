@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "JavaScript values, primitives, typeof, and let versus const."
 tags: [javascript, types, typeof, const]
+interview:
+  prompt: "typeof null is object, NaN never equals itself, and const objects still mutate. In 90 seconds: which type checks do you trust in production code and how do you explain const?"
+  junior: "JavaScript has primitives like string, number, boolean. typeof tells type, let can change, const cannot be reassigned but object inside can change."
+  senior: "typeof is reliable for primitives except null, a historical bug, so null gets an explicit === check. NaN is the only value unequal to itself; Number.isNaN is the correct test. const fixes the binding, not the contents, so object fields still mutate unless frozen. Trade-off: defensive checks everywhere add noise; I validate once at input boundaries and trust types inside."
 ---
 
 ## Introduction

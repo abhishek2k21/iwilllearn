@@ -5,6 +5,10 @@ section: nextjs
 code: js
 description: "A page.js file in the app folder becomes a URL. [id] is a dynamic segment. loading.js and error.js are separate UI. A folder without page.js is not a route."
 tags: [nextjs, app-router, page, routing]
+interview:
+  prompt: "You are structuring a Next.js app with marketing pages, a dashboard, and per-product loading and error states. In 90 seconds: how do folders, page, layout, loading, and error files map to URLs and UI?"
+  junior: "In app router, folder becomes route and page.js inside it is the screen. loading.js shows spinner and error.js shows error for that segment."
+  senior: "Folders define segments and page.js makes a segment public; a folder without page.js is just organization. loading.js wraps the segment in Suspense so the shell paints while data loads, and error.js is a client boundary that catches render errors for that segment only, with reset to retry. Dynamic segments like [id] capture params. Guard: error.js does not catch errors in the layout above it, so boundaries must sit at the right level."
 ---
 
 ## Introduction

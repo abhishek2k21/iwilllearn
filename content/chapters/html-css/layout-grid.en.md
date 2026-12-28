@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "Grid tracks, lines, fr, minmax, and how it differs from flex."
 tags: [css, grid, layout, fr]
+interview:
+  prompt: "A dashboard needs a sidebar, fluid content, and cards that reflow without media queries. In 90 seconds: how do grid tracks, fr units, minmax, and auto-fit solve this, and when is flex still better?"
+  junior: "Grid defines rows and columns with tracks. fr unit shares available space, minmax sets minimum and maximum, and gap adds spacing between items."
+  senior: "Grid controls rows and columns together: fixed sidebar track, 1fr content, and repeat with auto-fit plus minmax so cards reflow by available width, no breakpoints needed. Gap replaces margin hacks. Flex remains better for one-dimensional rows like toolbars where content size should drive layout. Guard: a track with a large minimum can overflow small screens, so minmax lower bounds must respect the smallest viewport."
 ---
 
 ## Introduction

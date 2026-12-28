@@ -6,6 +6,10 @@ description: "A path leads to a file, rm removes a name, and the inode holds the
 tags: ["linux", "files", "inode", "find"]
 code: none
 template: concept
+interview:
+  prompt: "Disk is full but deleting a 10 GB log file freed nothing. In 90 seconds: explain paths, inodes and rm, and why the space is still held."
+  junior: "In Linux, rm removes the file name from directory, inode holds actual data. If a process still has file open, space is not freed until process closes it. So we restart process or truncate file."
+  senior: "A directory entry is just a name pointing to an inode, which holds the data blocks and metadata; rm unlinks the name, and blocks free only when the link count hits zero and no process holds it open. A running process writing to a deleted log keeps the space, so I truncate in place or restart it."
 ---
 
 ## Why it matters

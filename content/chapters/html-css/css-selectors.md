@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "Selector, declaration, cascade, aur specificity zero se."
 tags: [css, selector, cascade, specificity]
+interview:
+  prompt: "Styles lose to unexpected rules, the team reaches for important, and specificity wars grow. In 90 seconds: how do cascade, specificity, and source order decide the winner, and how do you keep it manageable?"
+  junior: "Selector chooses elements to style. ID is stronger than class, class stronger than tag, and later rule wins when specificity is equal."
+  senior: "Specificity ranks inline styles above ids, ids above classes, classes above elements; equal specificity falls to source order, and important overrides normal declarations. I keep specificity flat with single classes, avoid id selectors for styling, and reserve important for utilities. Trade-off: flat selectors need disciplined naming, but they make overrides predictable instead of an arms race nobody can unwind."
 ---
 
 ## Introduction

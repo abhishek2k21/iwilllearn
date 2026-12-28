@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "A memory hit exists while the body has not expired. Stale is the old body. A miss means the key was absent. A draft can stay in local storage. A token and a password do not. The menu key should include the city. A personal cart is not the menu cache."
 tags: [cache, memory, local-storage, stale]
+interview:
+  prompt: "Your SPA refetches the same profile and catalogue on every route change, yet users sometimes see stale prices. In 90 seconds: what lives in memory, localStorage, or HTTP cache, and how do you bound staleness?"
+  junior: "We will store API responses in localStorage so pages load fast. When data changes on server, user can refresh and get new data eventually."
+  senior: "I split by sensitivity and lifetime: server state in a query cache with a short staleTime, drafts in localStorage, and static assets in HTTP cache with hashed names. Prices get a TTL near 60 seconds plus revalidation on focus, while tokens never sit in localStorage because any XSS can read them. Trade-off is freshness versus requests, so each key carries its own TTL and an explicit invalidation on mutation."
 ---
 
 ## Introduction

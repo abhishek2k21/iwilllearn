@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I am locking the door. I need my badge Narrate the small action in English. Locking the door, needing the badge. Not a translation. For ten minutes a day, think small actions in English. I am boiling water. I need the blue file. Do not translate a big speech from Hindi. Build the small line in English directly."
 tags: [expert, career, english]
+interview:
+  prompt: "HR asks how you build fluency daily. Describe your ten-minute habit of narrating small actions in English instead of translating big thoughts."
+  junior: "I translate Hindi sentences in mind whole day and try to speak big English lines, but it becomes very heavy and I get tired and stop practice."
+  senior: "For ten minutes a day, I narrate small actions directly in English: I am boiling water, I need the blue file, the door is locked. Small lines first, no translation of big thoughts."
 ---
 
 ## Introduction

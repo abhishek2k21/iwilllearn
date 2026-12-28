@@ -5,6 +5,10 @@ section: react
 code: js
 description: "Effect paint ke baad chalta hai taaki subscription ya timer sync rahe, aur cleanup return kar sake. Rules of hooks: top level, same order, sirf component ya custom hook se."
 tags: [react, effect, useEffect, rules-of-hooks]
+interview:
+  prompt: "A chat component subscribes in useEffect, leaks listeners on every room change, and fetches data that could be derived during render. In 90 seconds: what belongs in an effect, and how do cleanup and dependencies work?"
+  junior: "useEffect runs after render for API calls and subscriptions. We add dependency array so it runs when values change, and cleanup removes listener."
+  senior: "Effects synchronize with external systems: subscriptions, timers, and network. Cleanup runs before re-running and on unmount, so each subscription is torn down exactly once. Derived values are computed during render, not stored via effect, which avoids an extra render pass. Dependencies must list everything the effect reads; a missing one is a stale-closure bug. Guard: if an effect only sets state from props, it probably should not exist."
 ---
 
 ## Introduction

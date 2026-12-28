@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "Arithmetic, strict equality, logical operators, and nullish coalescing."
 tags: [javascript, operators, equality, nullish]
+interview:
+  prompt: "Totals break because plus concatenates strings, == equates values across types, and a default value overrides a legitimate 0. In 90 seconds: which operators do you standardize on and why?"
+  junior: "Plus adds numbers but joins strings also. Triple equals checks type and value, and nullish coalescing gives default only for null or undefined."
+  senior: "I standardize on === so no coercion surprises, convert input to Number explicitly at the boundary, and use ?? for defaults because || also replaces 0 and empty string, which are often valid. Optional chaining guards possibly-missing nested data without hiding real bugs everywhere. Trade-off: explicit conversion is more code, but the alternative is debugging why 5 plus 3 printed 53 in production."
 ---
 
 ## Introduction

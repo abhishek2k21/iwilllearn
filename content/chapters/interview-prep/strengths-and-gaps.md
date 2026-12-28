@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "Strength: failing case. Gap: system design. Ab kya kar rahe ho: hafte mein ek problem. Strength ke saath ek example. Gap ke saath course ya practice, excuse nahi. Perfect insaan mat bano."
 tags: [interview, career, english]
+interview:
+  prompt: "In 90 seconds, answer: what is your strength and what is your weakness? Give one real example for the strength and say what you are actively doing about the gap."
+  junior: "My strength is I am hardworking and a quick learner. My weakness is sometimes I am a perfectionist and I focus too much on small things, but I am trying to improve it."
+  senior: "My strength is chasing a failing case to its root cause; I isolated the flaky checkout tests instead of just rerunning them. My gap is system design, so I practise one design problem a week and can show that work. A gap with a current plan sounds honest; perfectionist sounds like a script."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "Declaring a function, parameters, return, scope, and arrows."
 tags: [javascript, functions, return, arrow]
+interview:
+  prompt: "A pricing function returns undefined for some inputs, mutates its argument, and arrow versus regular this confuses the team. In 90 seconds: what makes a function predictable to call and test?"
+  junior: "Function takes parameters and returns value with return keyword. Arrow function is shorter and does not have its own this like normal function."
+  senior: "A predictable function returns a value on every path, does not mutate inputs, and depends only on its arguments, which makes it trivially testable. Missing return gives undefined, the most common silent bug. Arrow functions capture this from the surrounding scope, suiting callbacks; regular functions get this from the call site, suiting methods. Guard: default parameters only apply to undefined, not null, so null input still needs handling."
 ---
 
 ## Introduction

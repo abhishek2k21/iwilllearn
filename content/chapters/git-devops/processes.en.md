@@ -6,6 +6,10 @@ description: "A process is a running program, a PID identifies it, and SIGTERM a
 tags: ["linux", "process", "ps", "kill"]
 code: none
 template: concept
+interview:
+  prompt: "A Java service ignores shutdown and deploys hang. In 90 seconds: explain PID, SIGTERM versus SIGKILL, and what a clean shutdown should do with in-flight requests."
+  junior: "Process is a running program with a PID. SIGTERM asks it to stop cleanly, SIGKILL force kills immediately. We should first send SIGTERM, wait some time, then SIGKILL if still running."
+  senior: "Each process has a PID; SIGTERM is a catchable request, so the app can stop accepting traffic, drain in-flight requests and close connections, while SIGKILL cannot be caught and risks corrupting state mid-write. Orchestrators send TERM, wait a grace period like 30 seconds, then KILL; if deploys hang, the app is ignoring TERM or draining forever."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: product-analytics
 code: none
 description: "Retention batati hai starting group mein se kitne log wapas aaye. 100 aur 40 assumptions hain."
 tags: [retention, analytics, product, assumptions]
+interview:
+  prompt: "In 90 seconds, explain retention using a starting group of 100 users of whom 40 return, labelled as assumptions. Say who counts as retained and how retention differs from a funnel."
+  junior: "Retention means users keep coming back to the app. If 40 out of 100 users return, retention is good and product is successful. We should try to increase it with notifications and offers."
+  senior: "Retention is the share of a starting group who return for a defined event in a later window: 40 of 100, both assumptions, is 40 percent for that window. Who counts depends on the return event I choose, so I state it. A funnel tracks one journey's steps; retention tracks coming back over time."
 ---
 
 ## Introduction

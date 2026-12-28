@@ -5,6 +5,10 @@ section: interview-prep
 code: none
 description: "Pehle nabbe din ache kaise dikhte hain? Aapka sawal unke kaam ka hota hai. Interview ke aakhir mein do sawal. Leaves aur salary pehle round mein nahi, jab tak woh khud na layein."
 tags: [interview, career, english]
+interview:
+  prompt: "The interviewer asks: do you have any questions for us? In 90 seconds, ask two strong questions and name one topic you would not raise in the first round, and why."
+  junior: "Yes, I want to know about leaves, work from home policy and salary structure. Also what will be my role and what growth opportunities are there for me in this company in future?"
+  senior: "Two questions: what does good look like in the first ninety days for this role, and what is the hardest technical problem the team is working on right now? Both show I am picturing the actual work. I keep leaves and salary for later rounds unless they raise it, so the first impression is about the job."
 ---
 
 ## Introduction

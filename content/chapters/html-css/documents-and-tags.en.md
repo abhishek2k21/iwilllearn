@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "What an HTML document is, what an element and an attribute mean, and how tags nest."
 tags: [html, element, attribute, doctype]
+interview:
+  prompt: "A page renders in quirks mode, images lack alt, and unclosed tags nest the footer inside a section. In 90 seconds: what must a valid document skeleton contain and why does nesting matter?"
+  junior: "HTML document starts with doctype, html, head, and body. Tags open and close properly, attributes give extra info like src and alt for image."
+  senior: "Doctype triggers standards mode; head carries title, charset, and viewport; body carries content. Correct nesting matters because the parser repairs errors by guessing, and its guess moves elements, breaking layout and accessibility tree. Attributes like alt, lang, and href are part of meaning, not decoration. Guard: browsers never show HTML errors, so validation and testing catch what silent repair hides."
 ---
 
 ## Introduction

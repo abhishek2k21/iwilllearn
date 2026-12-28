@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I will send the update after lunch The decision is now. The update goes after lunch. Will is for a promise, a decision, or an offer. Going to is for a plan you already made. I am going to take Friday off. Both are future."
 tags: [tense, career, english]
+interview:
+  prompt: "Decide on the spot to send an update after lunch, and mention your already-planned Friday leave. Show the difference between will and going to."
+  junior: "After lunch I am going to send update, decision I took just now. And Friday I will take leave, plan I made last week only, tickets also booked."
+  senior: "I will send the update after lunch; I have just decided that now. On Friday, I am going to take leave, which I planned last week, so I will hand over my tasks on Thursday."
 ---
 
 ## Introduction

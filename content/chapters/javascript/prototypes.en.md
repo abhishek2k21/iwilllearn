@@ -5,6 +5,10 @@ section: javascript
 code: js
 description: "The prototype link, Object.create, lookup, and an own property."
 tags: [javascript, prototype, object-create, hasOwn]
+interview:
+  prompt: "Objects created with Object.create share defaults that change unexpectedly, and hasOwn checks confuse the team. In 90 seconds: explain prototype lookup, shadowing, and own versus inherited properties."
+  junior: "Prototype is link to parent object. Property lookup goes up chain if not found, and own property on object wins over prototype value."
+  senior: "Lookup walks the prototype chain until found or null; assigning creates an own property that shadows the inherited one without mutating the prototype. Mutating a shared prototype object, though, changes every inheritor at once, which is the surprise. hasOwn distinguishes own from inherited, important when iterating. Guard: adding properties to Object.prototype pollutes every object in the program and breaks unrelated code."
 ---
 
 ## Introduction

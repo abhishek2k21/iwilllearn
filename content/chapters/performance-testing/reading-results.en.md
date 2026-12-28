@@ -6,6 +6,10 @@ description: "A result row has samples, errors, and a percentile. p95 means 95 p
 tags: ["p95", "average", "errors"]
 code: none
 template: concept
+interview:
+  prompt: "Average response time looks fine but users complain the app feels slow. In 90 seconds: how do you read a result table, and what does p95 tell you?"
+  junior: "Average time is 200 milliseconds so performance is good. Some users may have slow internet, that is not our problem."
+  senior: "I read samples and error rate first, because fast errors make latency numbers meaningless, then p95: 95 percent of samples finished at or under that time, so the tail users feel is visible. An average hides the tail; ninety-nine fast calls and one 10-second call average out fine. I compare p95 against the agreed budget at the stated load, and report errors before times, never letting a good average bury failed requests."
 ---
 
 ## Why it matters

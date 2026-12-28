@@ -5,6 +5,10 @@ section: monitoring
 code: none
 description: "One panel holds only a PromQL query. There is no series value, so there is no live rate."
 tags: [grafana, dashboard, promql, starter]
+interview:
+  prompt: "You get one hour to build a first dashboard for a new service. In 90 seconds: which four panels, which queries, and what breaks first?"
+  junior: "We make panels for request rate, error rate, latency and saturation using PromQL queries. That covers golden signals. If metrics labels change, panels break and show no data, so naming must be stable."
+  senior: "Four panels matching the golden signals: rate of requests, error ratio, p95 latency from the histogram, and saturation like pool queue. Each panel is just a PromQL query, so stable metric names and labels are the contract; when a rename empties a panel I treat it as a breaking change and version dashboards in git."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "The right name instead of div: landmarks, article, and button versus link."
 tags: [html, semantic, landmarks, button]
+interview:
+  prompt: "A page is all divs: screen readers announce nothing useful, search engines guess structure, and a div button ignores the keyboard. In 90 seconds: which landmarks and elements replace divs, and button versus link?"
+  junior: "Semantic tags like header, nav, main, and footer describe meaning. Button is for action, link is for navigation to another page or place."
+  senior: "Landmarks header, nav, main, and footer let assistive tech jump by region; article and section structure content; heading levels outline the document. A button performs an action and is keyboard-operable natively, a link navigates and supports open-in-new-tab; a div with click does neither. Trade-off: semantics cost a little thought per element and repay it in accessibility, SEO, and free browser behavior."
 ---
 
 ## Introduction

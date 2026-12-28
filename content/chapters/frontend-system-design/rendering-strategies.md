@@ -5,6 +5,10 @@ section: frontend-system-design
 code: js
 description: "SSR ka matlab hai server browser ke draw se pehle HTML banaata hai. CSR khaali shell se shuru hota hai. Hydration us HTML pe handlers chipkaata hai. Static build pe banta hai. Streaming slow hisse ko baad mein bhejta hai. Personal HTML shared cache mein nahi jaata."
 tags: [ssr, csr, hydration, static]
+interview:
+  prompt: "One site has a public catalogue, a logged-in dashboard, and a flash-sale page. In 90 seconds: which rendering strategy for each, and how do hydration cost and SEO change your choice?"
+  junior: "We can use SSR for everything because server rendering is fast and good for SEO. Dashboard also SSR so first load will be quick for users."
+  senior: "Catalogue pages get static generation with revalidation for cheap CDN hits and SEO, the dashboard is client-rendered behind auth where SEO is worthless and interactivity dominates, and the sale page uses SSR or edge rendering for fresh stock. Hydration cost is the hidden tax: shipping 300 KB of JS to re-attach handlers can erase SSR gains, so I keep interactive islands small. Trade-off is freshness versus cacheability, decided per route, not per site."
 ---
 
 ## Introduction

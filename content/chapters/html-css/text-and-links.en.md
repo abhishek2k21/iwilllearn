@@ -5,6 +5,10 @@ section: html-css
 code: none
 description: "Sound HTML for headings, paragraphs, lists, links, emphasis, and images."
 tags: [html, headings, links, images]
+interview:
+  prompt: "Headings are chosen for font size, links say click here, and lists are faked with line breaks. In 90 seconds: how do heading hierarchy, descriptive links, and real lists affect users and search?"
+  junior: "Headings go h1 to h6 in order, paragraphs hold text, and links should describe destination. Lists use ul or ol tags for grouped items."
+  senior: "Heading level encodes outline, not size; CSS handles size, so skipping levels breaks screen-reader navigation. Link text must make sense out of context because users scan link lists, so click here fails. Real lists announce item counts and positions. Trade-off: none of this constrains visual design; it only requires choosing elements by meaning first and styling second."
 ---
 
 ## Introduction

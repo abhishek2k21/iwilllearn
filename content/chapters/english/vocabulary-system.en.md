@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I will keep ten lines, not fifty loose words Keep ten lines. Loose words do not stay. The line is what you can say. When a new word appears, write three things: the word, one line where it does work, and who will hear it. Say that line tomorrow. Do not reread a list."
 tags: [advanced, career, english]
+interview:
+  prompt: "HR asks how you learn new English words for work. Explain your system of keeping ten usable lines instead of memorising fifty single words."
+  junior: "I learn fifty new words daily from list and try to remember meanings, but in meeting time those words do not come in mind when I need them."
+  senior: "I keep ten lines, not fifty words. For each new word I write one line where it works and who will hear it, then I say that line the next day. Lines stay; lists do not."
 ---
 
 ## Introduction
