@@ -1622,4 +1622,140 @@
       revealBtn.disabled = true;
     });
   });
+
+  // 30-Min Interview Cram Generator: live API (/api/v1/cram) with localStorage fallback.
+  var cramRoot = document.querySelector("[data-cram]");
+  if (cramRoot) {
+    var sourceEl = cramRoot.querySelector("[data-cram-source]");
+    var summaryEl = cramRoot.querySelector("[data-cram-summary]");
+    var listEl = cramRoot.querySelector("[data-cram-list]");
+    var rootPrefix = cramRoot.getAttribute("data-root") || "../";
+    var indexUrl = cramRoot.getAttribute("data-index") || "../search-index.json";
+
+    function renderCramPlan(plan, sourceLabel) {
+      if (sourceEl) sourceEl.textContent = "Source: " + sourceLabel;
+      if (summaryEl) {
+        summaryEl.textContent = "Planned " + plan.totalMinutes + " / " + (plan.targetMinutes || 30) + " min (" + plan.items.length + " topic" + (plan.items.length === 1 ? "" : "s") + ")";
+      }
+      if (!listEl) return;
+      listEl.innerHTML = plan.items.map(function (item) {
+        var href = rootPrefix + "course/" + encodeURIComponent(item.courseSlug) + "/" + encodeURIComponent(item.chapterSlug) + "/";
+        return '<li><a href="' + esc(href) + '"><strong>' + esc(item.title) + "</strong></a> — " +
+          esc(String(item.estimatedMinutes)) + " min · <code>" + esc(item.courseSlug) + "/" + esc(item.chapterSlug) + "</code><br>" +
+          '<span class="muted">' + esc(item.reason || "") + "</span></li>";
+      }).join("");
+    }
+
+    function computeLocalPlan(indexItems) {
+      var localProgress = {};
+      var localQuizzes = [];
+      try {
+        localProgress = JSON.parse(localStorage.getItem("learn-progress") || "{}");
+        localQuizzes = JSON.parse(localStorage.getItem("learn-quiz-attempts") || "[]");
+      } catch (_e) {}
+
+      var candidates = {};
+      if (Array.isArray(localQuizzes)) {
+        localQuizzes.forEach(function (q) {
+          if (!q || !q.courseSlug || !q.chapterSlug) return;
+          var key = q.courseSlug + ":" + q.chapterSlug;
+          var wrong = Math.max(0, (q.total || 1) - (q.score || 0));
+          if (wrong > 0 && !candidates[key]) {
+            var wrongPct = Math.round((wrong * 100) / Math.max(1, q.total || 1));
+            candidates[key] = {
+              courseSlug: q.courseSlug,
+              chapterSlug: q.chapterSlug,
+              title: q.title || q.chapterSlug.replace(/-/g, " "),
+              estimatedMinutes: wrongPct >= 50 ? 8 : 6,
+              priorityScore: 60 + Math.min(40, Math.floor(wrongPct / 2)),
+              reason: "Local quiz weak spot (" + (q.score || 0) + "/" + (q.total || 1) + " correct)"
+            };
+          }
+        });
+      }
+
+      Object.keys(localProgress || {}).forEach(function (key) {
+        var entry = localProgress[key];
+        if (!entry || !entry.courseSlug || !entry.chapterSlug) return;
+        if (entry.status === "IN_PROGRESS" || entry.status === "NOT_STARTED") {
+          if (!candidates[key]) {
+            candidates[key] = {
+              courseSlug: entry.courseSlug,
+              chapterSlug: entry.chapterSlug,
+              title: entry.title || entry.chapterSlug.replace(/-/g, " "),
+              estimatedMinutes: 6,
+              priorityScore: entry.status === "IN_PROGRESS" ? 35 : 25,
+              reason: entry.status === "IN_PROGRESS" ? "In-progress locally" : "Not started yet"
+            };
+          }
+        }
+      });
+
+      var ranked = Object.keys(candidates).map(function (k) { return candidates[k]; })
+        .sort(function (a, b) { return b.priorityScore - a.priorityScore; });
+
+      var selected = [];
+      var totalMinutes = 0;
+      ranked.forEach(function (item) {
+        if (totalMinutes + item.estimatedMinutes <= 30) {
+          selected.push(item);
+          totalMinutes += item.estimatedMinutes;
+        }
+      });
+
+      if (!selected.length) {
+        var defaults = [
+          { courseSlug: "system-design", chapterSlug: "caching", title: "Caching & Stampede Prevention", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" },
+          { courseSlug: "system-design", chapterSlug: "consistent-hashing", title: "Consistent Hashing", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" },
+          { courseSlug: "spring", chapterSlug: "h2-and-postgres", title: "HikariCP & Postgres Migrations", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" },
+          { courseSlug: "spring", chapterSlug: "transactions", title: "Spring @Transactional Boundaries", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" },
+          { courseSlug: "system-design", chapterSlug: "circuit-breaker", title: "Circuit Breakers & HALF_OPEN", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" }
+        ];
+        if (Array.isArray(indexItems) && indexItems.length) {
+          defaults.forEach(function (d) {
+            var hit = indexItems.find(function (x) { return x.url && x.url.indexOf(d.courseSlug + "/" + d.chapterSlug) !== -1; });
+            if (hit && hit.title) d.title = hit.title;
+          });
+        }
+        selected = defaults;
+        totalMinutes = 30;
+      }
+
+      return { source: "local", targetMinutes: 30, totalMinutes: totalMinutes, items: selected };
+    }
+
+    var apiBase = "";
+    var token = "";
+    try {
+      apiBase = (window.__IWILLLEARN_API_BASE__ || localStorage.getItem("iwilllearn-api-base") || "").replace(/\/+$/, "");
+      token = localStorage.getItem("iwilllearn-token") || "";
+    } catch (_e) {}
+
+    function fallbackLocal(reasonLabel) {
+      fetch(indexUrl)
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .catch(function () { return []; })
+        .then(function (items) {
+          renderCramPlan(computeLocalPlan(items), reasonLabel);
+        });
+    }
+
+    if (apiBase && token) {
+      fetch(apiBase + "/api/v1/cram", {
+        headers: { Authorization: "Bearer " + token }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (plan) {
+          renderCramPlan(plan, "Live API (/api/v1/cram)");
+        })
+        .catch(function () {
+          fallbackLocal("Local Browser Storage (API unreachable — offline fallback)");
+        });
+    } else {
+      fallbackLocal("Local Browser Storage (offline fallback)");
+    }
+  }
 })();

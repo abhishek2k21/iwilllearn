@@ -769,6 +769,7 @@ export function layout({ title, description, titleEn, descriptionEn, depth, acti
     ["blog", "Blog", "blog/"],
     ["course", "Course", "course/"],
     ["search", "Search", "search/"],
+    ["cram", "Cram", "cram/"],
   ];
   const topLinks = nav
     .map(([id, label, href]) => {
@@ -1632,8 +1633,32 @@ export function renderSearch() {
   });
 }
 
+export function renderCram() {
+  const main = `<header class="page-head">
+      <p class="kicker">30-Min Interview Cram</p>
+      <h1><span class="lang-hi">30-minute interview cram plan</span><span class="lang-en">30-minute interview cram plan</span></h1>
+      <p class="lede"><span class="lang-hi">Aapke quiz weak spots aur adhure chapters se 30 minute ka focused plan. API na ho to local browser storage se chalta hai.</span><span class="lang-en">A focused 30-minute plan ranked from your quiz weak spots and incomplete chapters, with automatic local browser fallback.</span></p>
+    </header>
+    <div class="cram-box" data-cram data-index="../search-index.json" data-root="../">
+      <p class="muted" data-cram-source>Source: checking...</p>
+      <p class="muted" data-cram-summary></p>
+      <ul class="results" data-cram-list></ul>
+    </div>`;
+  return layout({
+    title: "30-Min Cram — Learn",
+    description: "30-minute personalized interview cram plan from weak spots and incomplete chapters.",
+    titleEn: "30-Min Cram — Learn",
+    descriptionEn: "30-minute personalized interview cram plan from weak spots and incomplete chapters.",
+    depth: 1,
+    active: "cram",
+    path: "cram/",
+    ogType: "website",
+    main,
+  });
+}
+
 export function cleanGenerated() {
-  for (const relPath of ["index.html", "search-index.json", "course", "blog", "search", "assets"]) {
+  for (const relPath of ["index.html", "search-index.json", "course", "blog", "search", "cram", "assets"]) {
     fs.rmSync(path.join(ROOT, relPath), { recursive: true, force: true });
   }
 }

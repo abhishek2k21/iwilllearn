@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hi-Latn" data-title-hi="30-Min Cram — Learn" data-title-en="30-Min Cram — Learn" data-desc-hi="30-minute personalized interview cram plan from weak spots and incomplete chapters." data-desc-en="30-minute personalized interview cram plan from weak spots and incomplete chapters.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("learn-theme"); } catch (error) { saved = null; }
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      var lang = null;
+      try { lang = localStorage.getItem("learn-lang"); } catch (error) { lang = null; }
+      var english = lang === "en";
+      if (english) document.documentElement.setAttribute("data-lang", "en");
+      document.documentElement.lang = english ? "en" : "hi-Latn";
+      if (document.documentElement.getAttribute("data-chapter") === "true") {
+        var side = null;
+        try { side = localStorage.getItem("learn-sidebar"); } catch (error) { side = null; }
+        if (side === "hidden") document.documentElement.classList.add("sidebar-hidden");
+      }
+    })();
+  </script>
+  <title>30-Min Cram — Learn</title>
+  <meta name="description" content="30-minute personalized interview cram plan from weak spots and incomplete chapters.">
+  <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/cram/">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="30-Min Cram — Learn">
+  <meta property="og:description" content="30-minute personalized interview cram plan from weak spots and incomplete chapters.">
+  <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/cram/">
+  <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <meta property="og:site_name" content="Learn · Abhishek Kumar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="30-Min Cram — Learn">
+  <meta name="twitter:description" content="30-minute personalized interview cram plan from weak spots and incomplete chapters.">
+  <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <script>
+    (function () {
+      var english = document.documentElement.getAttribute("data-lang") === "en";
+      var title = document.documentElement.getAttribute(english ? "data-title-en" : "data-title-hi");
+      if (title) document.title = title;
+      var desc = document.querySelector('meta[name="description"]');
+      var descText = document.documentElement.getAttribute(english ? "data-desc-en" : "data-desc-hi");
+      if (desc && descText) desc.setAttribute("content", descText);
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node && value) node.setAttribute("content", value);
+      }
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', descText);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', descText);
+    })();
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css?v=0e109e86">
+  
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-hi">Seedha content pe</span><span class="lang-en">Skip to content</span></a>
+  <div class="backdrop" data-backdrop hidden></div>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="../">
+        <span class="brand__mark">AK</span>
+        <span>
+          <span class="brand__name">Learn</span>
+          <span class="brand__sub">Abhishek Kumar</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Learn"><a href="../">Home</a><a href="../blog/">Blog</a><a href="../course/">Course</a><a href="../search/">Search</a><a href="../cram/" aria-current="page">Cram</a></nav>
+      <div class="top__tools">
+        <form class="header-search" data-header-search data-index="../search-index.json" data-root="../" role="search">
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <span class="header-search__field">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
+          </span>
+          <div class="header-results" data-header-results hidden></div>
+        </form>
+        <a class="tool portfolio-link" href="../../">Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="hi">Hinglish</button>
+          <button type="button" data-lang-set="en">English</button>
+        </div>
+        <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <p class="side-label">Site</p>
+      <ul class="side-links"><li><a href="../">Home</a></li><li><a href="../blog/">Blog</a></li><li><a href="../course/">Course</a></li><li><a href="../search/">Search</a></li><li><a href="../cram/" aria-current="page">Cram</a></li></ul>
+      <p class="side-label"><span class="lang-hi">Path</span><span class="lang-en">Tracks</span></p><ul class="chapter-nav"><li><a href="../#track-sde">SDE</a></li><li><a href="../#track-sdet">SDET</a></li><li><a href="../#track-frontend">Frontend</a></li><li><a href="../#track-devops">DevOps</a></li><li><a href="../#track-career">Career</a></li></ul>
+    </aside>
+    <main id="main">
+      <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
+      <header class="page-head">
+      <p class="kicker">30-Min Interview Cram</p>
+      <h1><span class="lang-hi">30-minute interview cram plan</span><span class="lang-en">30-minute interview cram plan</span></h1>
+      <p class="lede"><span class="lang-hi">Aapke quiz weak spots aur adhure chapters se 30 minute ka focused plan. API na ho to local browser storage se chalta hai.</span><span class="lang-en">A focused 30-minute plan ranked from your quiz weak spots and incomplete chapters, with automatic local browser fallback.</span></p>
+    </header>
+    <div class="cram-box" data-cram data-index="../search-index.json" data-root="../">
+      <p class="muted" data-cram-source>Source: checking...</p>
+      <p class="muted" data-cram-summary></p>
+      <ul class="results" data-cram-list></ul>
+    </div>
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot__inner">
+      <div>
+        <p>Abhishek Kumar · Learn</p>
+        <p><span class="lang-hi">Roz ka blog aur Java backend notes simple Hinglish mein.</span><span class="lang-en">Daily blog and Java backend notes in plain English.</span></p>
+      </div>
+      <p><a href="../../">Portfolio</a> · <a href="../blog/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+  <script src="../assets/site.js?v=9615de47" defer></script>
+</body>
+</html>
