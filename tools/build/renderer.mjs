@@ -1144,7 +1144,10 @@ export function courseListItem(section, index) {
   return `<li class="home-course" data-course-id="${esc(section.id)}" data-track="${esc(section.track || "sde")}"><a href="course/${esc(section.id)}/">${num}${name}${note}</a>${progress}</li>`;
 }
 
-export function renderHome(sections, posts) {
+export function renderHome(sections, posts, stats = {}) {
+  const totalChapters = stats.chapters ?? sections.reduce((sum, section) => sum + section.chapters.length, 0);
+  const totalCodeFiles = stats.codeFiles ?? 0;
+  const totalCourses = stats.courses ?? sections.length;
   const tracks = groupByTrack(sections);
   const featured = sections.find((section) => courseStatus(section) === "featured");
   const firstChapter = featured && featured.chapters.find((chapter) => chapter.written);
@@ -1191,15 +1194,47 @@ export function renderHome(sections, posts) {
           <span><strong><span class="lang-hi">${esc(posts[0].title)}</span><span class="lang-en">${esc(posts[0].enTitle || posts[0].title)}</span></strong><span><span class="lang-hi">${esc(posts[0].description)}</span><span class="lang-en">${esc(posts[0].enDescription || posts[0].description)}</span></span></span>
         </a></li></ul></article>`
     : "";
+  const statsRow = `<ul class="hero-stats" aria-label="Platform stats">
+      <li><strong>${esc(totalChapters)}</strong><span>${bi("chapters", "chapters")}</span></li>
+      <li><strong>${esc(totalCodeFiles)}</strong><span>${bi("CI-verified code files", "CI-verified code files")}</span></li>
+      <li><strong>${esc(totalCourses)}</strong><span>${bi("courses", "courses")}</span></li>
+    </ul>`;
+  const diffCards = `<section class="diff-section" aria-label="Platform differentiators">
+      <div class="diff-grid">
+        <a class="diff-card" href="course/spring/security-jwt/">
+          <strong>Live <code>code-ref</code></strong>
+          <span>${bi("Chapters seedha api/ ke real code se jude hain.", "Chapters embed live files from api/ with drift checks.")}</span>
+        </a>
+        <a class="diff-card" href="course/spring/h2-and-postgres/">
+          <strong>Zero-Lie CI Badge</strong>
+          <span>${bi("Har runnable code aur SQL CI me test hota hai.", "Every runnable Java & SQL snippet is verified in CI.")}</span>
+        </a>
+        <a class="diff-card" href="course/system-design/caching/">
+          <strong>Interview Mode</strong>
+          <span>${bi("90-second timer + Junior vs Senior phrasing.", "90-second senior prompt + Junior vs Senior reveal.")}</span>
+        </a>
+        <a class="diff-card" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs" target="_blank" rel="noopener">
+          <strong>Break &amp; Fix Labs</strong>
+          <span>${bi("HikariCP, N+1, aur HALF_OPEN Docker labs.", "Reproduce & fix real HikariCP, N+1, and breaker bugs.")}</span>
+        </a>
+        <a class="diff-card" href="cram/">
+          <strong>30-Min Cram</strong>
+          <span>${bi("Weak spots se 30-min personal revision plan.", "30-minute revision plan from quiz & progress gaps.")}</span>
+        </a>
+      </div>
+    </section>`;
   const main = `<section class="hero">
-      <p class="kicker">Learn</p>
-      <h1><span class="lang-hi">Java Core se shuru. Jo khula hai, woh padho.</span><span class="lang-en">Start with Java Core. Read what is open.</span></h1>
-      <p class="lede"><span class="lang-hi">Java Core, DSA, SQL, Spring Boot, System Design, aur SDE Projects khule hain. SDET path bhi khula hai: testing basics, UI, API, Test Frameworks, performance, CI, aur Desk suite. DevOps courses bhi khule hain. Jo card Coming soon kahe, use Ready mat samajhna.</span><span class="lang-en">Java Core, DSA, SQL, Spring Boot, System Design, and SDE Projects are open. The SDET path is open too: testing basics, UI, API, Test Frameworks, performance, CI, and the Desk suite. The DevOps courses are open as well. A card that says Coming soon is not Ready.</span></p>
+      <p class="kicker">iwilllearn</p>
+      <h1><span class="lang-hi">Backend engineering, Hinglish me — har code CI-verified.</span><span class="lang-en">Backend engineering in Hinglish &amp; English — every code snippet CI-verified.</span></h1>
+      <p class="lede"><span class="lang-hi">Java Core, DSA, SQL, Spring Boot, System Design, aur SDE Projects khule hain. SDET aur DevOps paths bhi khule hain. Jo card Coming soon kahe, use Ready mat samajhna.</span><span class="lang-en">Java Core, DSA, SQL, Spring Boot, System Design, and SDE Projects are open, alongside SDET and DevOps tracks. A card that says Coming soon is not Ready.</span></p>
+      ${statsRow}
       <div class="actions">
         <a class="btn" href="${esc(startHref)}"><span class="lang-hi">Yahin se shuru</span><span class="lang-en">Start here</span></a>
+        <a class="btn btn--ghost" href="cram/"><span class="lang-hi">30-Min Cram</span><span class="lang-en">30-Min Cram</span></a>
         <a class="btn btn--ghost" href="blog/"><span class="lang-hi">Blog kholo</span><span class="lang-en">Open the blog</span></a>
       </div>
     </section>
+    ${diffCards}
     ${goalPickerBlock()}
     ${featuredBlock}
     <p class="continue-row"><a class="btn btn--ghost" data-continue data-continue-course="${esc(featured ? featured.id : "")}" href="${esc(startHref)}"><span class="lang-hi">Jahan chhoda tha, wahan se</span><span class="lang-en">Continue where you left off</span></a></p>

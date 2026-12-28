@@ -1,11 +1,17 @@
 # iwilllearn
 
-**I will learn.** Backend engineering notes for freshers — Java, Spring,
-DSA, SQL, System Design and more — written in simple Hinglish + English,
-analogy first, with runnable code, production trade-offs, and failure modes
-in every chapter.
+Millions of engineering freshers understand backend logic fastest in **Hinglish**, yet get blocked by English-only documentation and unverified tutorials. **iwilllearn** teaches Java, Spring Boot, SQL, and System Design in **Hinglish + English** on one URL, with every runnable snippet and production lab verified in CI.
 
-Live site: https://abhishek2k21.github.io/iwilllearn/
+- **Live site:** https://abhishek2k21.github.io/iwilllearn/
+- **Scale:** 587 chapters · 622 Java files · 39 courses
+- **5 Differentiators:**
+  1. **Live `code-ref`:** Chapters embed real production files from `api/` with build-time drift checks (`tools/build/code-ref.mjs`).
+  2. **Zero-Lie CI Badge:** Every runnable Java/SQL block is compiled and output-checked in CI (`JDK 21` + SQLite + Playwright).
+  3. **Interview Mode:** 90-second timed prompt + Junior-vs-Senior phrasing reveal (`src/site.js`).
+  4. **Break & Fix Labs (`labs/`):** Docker-verified production failures (`hikaricp-pool-exhaustion`, `n-plus-one-queries`, `half-open-circuit-breaker`) with 2-line `fix.patch`.
+  5. **30-Min Cram (`/cram/`):** Ranks quiz mistakes and incomplete chapters via `GET /api/v1/cram` with automatic `localStorage` offline fallback.
+- **Roadmap:** Static site + Phase-2 Spring Boot 3.4.1 / PostgreSQL 16 / Redis 7 backend (`api/`, live) → cloud sandboxed lab execution → regional language expansion & college cohorts.
+- **License:** Open-core — code is `MIT`, learning content is `CC BY-SA 4.0` ([LICENSE](LICENSE)).
 
 ## How it works
 

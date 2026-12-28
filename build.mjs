@@ -299,7 +299,13 @@ async function main() {
   cleanGenerated();
   fs.cpSync(SRC, path.join(ROOT, "assets"), { recursive: true });
 
-  writePage("index.html", renderHome(sections, posts));
+  const totalChapters = sections.reduce((sum, section) => sum + section.chapters.length, 0);
+  const homeStats = {
+    chapters: totalChapters,
+    codeFiles: jobs.length,
+    courses: sections.length,
+  };
+  writePage("index.html", renderHome(sections, posts, homeStats));
   writePage("blog/index.html", withSidebar(renderBlogIndex(posts), trackNav(sections, 1)));
   posts.forEach((post, index) => {
     writePage(`blog/${post.slug}/index.html`, withSidebar(renderPost(post, posts, index), trackNav(sections, 2)));

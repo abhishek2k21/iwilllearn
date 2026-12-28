@@ -1741,3 +1741,46 @@ html:fullscreen .focus-exit-fab { display: inline-flex; align-items: center; }
 @media (prefers-reduced-motion: reduce) {
   .interview-mode, .interview-toggle { transition: none !important; animation: none !important; }
 }
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.15rem;
+}
+.hero-stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-raise);
+}
+.hero-stats strong {
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.hero-stats span { color: var(--muted); font-size: 0.9rem; }
+.diff-section { margin: 1.25rem 0 1.5rem; }
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+.diff-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-raise);
+  text-decoration: none;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.diff-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.diff-card strong { font-size: 0.95rem; color: var(--ink); }
+.diff-card span { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
