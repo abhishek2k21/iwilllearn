@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=kql">kql</a> <a class="tag" href="../../../search/?tag=search">search</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">During an incident you need only payment errors from the last hour. In 90 seconds: write the KQL thinking, field and value, and one common slip.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">In Kibana we write KQL like service is payment and level is ERROR, and set time range to last one hour. Common slip is searching text field when exact keyword field should be used.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">KQL filters field colon value, so service: payment and level: ERROR with a one-hour time picker narrows millions of lines to the incident slice. The common slip is querying an analysed text field for an exact id; I use the keyword sub-field, and save the working query so the next on-call starts from it.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-field-and-value">1. Field and value</a><ol><li><a href="#hi-11-colon">1.1 Colon</a></li><li><a href="#hi-12-and-or-not">1.2 and or not</a></li></ol></li><li><a href="#hi-2-not-a-count">2. Not a count</a><ol><li><a href="#hi-21-filter-only">2.1 Filter only</a></li><li><a href="#hi-22-time-range-is-separate">2.2 Time range is separate</a></li></ol></li><li><a href="#hi-3-common-slips">3. Common slips</a><ol><li><a href="#hi-31-field-names">3.1 Field names</a></li><li><a href="#hi-32-lucene-later">3.2 Lucene later</a></li></ol></li><li><a href="#hi-4-read-the-query">4. Read the query</a><ol><li><a href="#hi-41-three-parts">4.1 Three parts</a></li><li><a href="#hi-42-next-is-a-page">4.2 Next is a page</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>KQL ka matlab hai Kibana Query Language, jahan aap SQL ke bajaye <code>field: &quot;value&quot;</code> expressions ko <code>and</code>, <code>or</code>, aur <code>not</code> se jodkar logs filter karte ho. Full syntax ke liye aap <a href="https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql" rel="noopener noreferrer" target="_blank">KQL</a> docs dekh sakte ho, aur dhyaan rakho ki is page par har example sirf ek static filter hai, koi live cluster result nahi.</p>
@@ -227,10 +247,30 @@ hits not shown</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=kql">kql</a> <a class="tag" href="../../../search/?tag=search">search</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">During an incident you need only payment errors from the last hour. In 90 seconds: write the KQL thinking, field and value, and one common slip.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">In Kibana we write KQL like service is payment and level is ERROR, and set time range to last one hour. Common slip is searching text field when exact keyword field should be used.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">KQL filters field colon value, so service: payment and level: ERROR with a one-hour time picker narrows millions of lines to the incident slice. The common slip is querying an analysed text field for an exact id; I use the keyword sub-field, and save the working query so the next on-call starts from it.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-field-and-value">1. Field and value</a><ol><li><a href="#en-11-colon">1.1 Colon</a></li><li><a href="#en-12-and-or-not">1.2 and or not</a></li></ol></li><li><a href="#en-2-not-a-count">2. Not a count</a><ol><li><a href="#en-21-filter-only">2.1 Filter only</a></li><li><a href="#en-22-time-range-is-separate">2.2 Time range is separate</a></li></ol></li><li><a href="#en-3-common-slips">3. Common slips</a><ol><li><a href="#en-31-field-names">3.1 Field names</a></li><li><a href="#en-32-lucene-later">3.2 Lucene later</a></li></ol></li><li><a href="#en-4-read-the-query">4. Read the query</a><ol><li><a href="#en-41-three-parts">4.1 Three parts</a></li><li><a href="#en-42-next-is-a-page">4.2 Next is a page</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>KQL stands for Kibana Query Language, where you filter logs using <code>field: &quot;value&quot;</code> expressions joined by <code>and</code>, <code>or</code>, and <code>not</code> rather than SQL syntax. You can explore the official <a href="https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql" rel="noopener noreferrer" target="_blank">KQL</a> reference for full syntax, and remember that every example on this page is a static learning filter rather than a live cluster result.</p>

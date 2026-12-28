@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=dns">dns</a> <a class="tag" href="../../../search/?tag=tcp">tcp</a> <a class="tag" href="../../../search/?tag=tls">tls</a> <a class="tag" href="../../../search/?tag=http">http</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Interview classic: you type a URL and press Enter. In 90 seconds: walk cache, DNS, TCP, TLS, HTTP and rendering in order.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Browser checks cache, does DNS lookup for IP, opens TCP connection, does TLS handshake for HTTPS, sends HTTP request, server responds, browser parses HTML and paints page on screen.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The browser checks its cache, resolves DNS, opens TCP, negotiates TLS, sends the HTTP request and streams the response; parsing builds the DOM, CSS and scripts may block, then layout and paint show pixels. Each step can dominate: cold DNS plus two handshakes is why connection reuse and HTTP/2 multiplexing cut real load time.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-1-url-parsing-hsts-aur-dns-lookup">1. URL Parsing, HSTS, aur DNS Lookup</a></li><li><a href="#hi-2-tcp-tls-http-aur-browser-rendering">2. TCP, TLS, HTTP, aur Browser Rendering</a></li><li><a href="#hi-phase-breakdown-and-failure-modes">Phase breakdown and failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>&quot;What happens when you type a URL in the browser and press Enter?&quot; — yeh SDE interviews ka sabse classic systems question hai kyunki is ek sawal mein DNS, TCP, TLS, HTTP, load balancers, caching, aur browser rendering sab ek saath test ho jaate hain. Production mein jab page slow khulta hai, to yahi step-by-step timeline batati hai ki time DNS mein gaya, TLS mein, server TTFB mein, ya frontend rendering mein.</p>
@@ -173,10 +193,30 @@ code=200</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=dns">dns</a> <a class="tag" href="../../../search/?tag=tcp">tcp</a> <a class="tag" href="../../../search/?tag=tls">tls</a> <a class="tag" href="../../../search/?tag=http">http</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Interview classic: you type a URL and press Enter. In 90 seconds: walk cache, DNS, TCP, TLS, HTTP and rendering in order.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Browser checks cache, does DNS lookup for IP, opens TCP connection, does TLS handshake for HTTPS, sends HTTP request, server responds, browser parses HTML and paints page on screen.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The browser checks its cache, resolves DNS, opens TCP, negotiates TLS, sends the HTTP request and streams the response; parsing builds the DOM, CSS and scripts may block, then layout and paint show pixels. Each step can dominate: cold DNS plus two handshakes is why connection reuse and HTTP/2 multiplexing cut real load time.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-1-url-parsing-hsts-and-dns-lookup">1. URL Parsing, HSTS, and DNS Lookup</a></li><li><a href="#en-2-tcp-tls-http-and-browser-rendering">2. TCP, TLS, HTTP, and Browser Rendering</a></li><li><a href="#en-phase-breakdown-and-failure-modes">Phase breakdown and failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>&quot;What happens when you type a URL in the browser and press Enter?&quot; is the classic SDE systems interview question because it tests DNS, TCP, TLS, HTTP, load balancers, caching, and browser rendering in one continuous story. In production, that exact timeline tells you whether a slow page load is caused by DNS resolution, TLS negotiation, slow server TTFB, or frontend render-blocking scripts.</p>

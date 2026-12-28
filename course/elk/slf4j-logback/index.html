@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=slf4j">slf4j</a> <a class="tag" href="../../../search/?tag=logback">logback</a> <a class="tag" href="../../../search/?tag=logging">logging</a> <a class="tag" href="../../../search/?tag=java">java</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your service logs with System.out and you cannot change verbosity in production. In 90 seconds: explain SLF4J versus Logback, and what must never be logged.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">SLF4J is the logging API we code against, Logback is the implementation that writes logs. We can change level in config without code change. Passwords and tokens we should never log.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Code logs through the SLF4J API and Logback implements appenders, layout and levels, so swapping implementation or tuning verbosity is config, not a rewrite. I use parameterised messages to avoid string cost when disabled, and never log passwords, tokens or full card numbers, because logs get copied to systems with wider access.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-api-and-implementation">1. API and implementation</a><ol><li><a href="#hi-11-two-jars-one-habit">1.1 Two jars, one habit</a></li><li><a href="#hi-12-the-pattern">1.2 The pattern</a></li></ol></li><li><a href="#hi-2-jdk-stand-in">2. JDK stand-in</a><ol><li><a href="#hi-21-hand-rolled-line">2.1 Hand-rolled line</a></li><li><a href="#hi-22-javautillogging">2.2 java.util.logging</a></li></ol></li><li><a href="#hi-3-what-not-to-log">3. What not to log</a><ol><li><a href="#hi-31-no-secrets">3.1 No secrets</a></li><li><a href="#hi-32-one-line-one-event">3.2 One line, one event</a></li></ol></li><li><a href="#hi-4-read-the-xml">4. Read the XML</a><ol><li><a href="#hi-41-appender-and-root">4.1 Appender and root</a></li><li><a href="#hi-42-layout-docs">4.2 Layout docs</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>SLF4J ek logging facade (API) hai jise aapka application code call karta hai, jabki Logback uski ek implementation hai jo har log line ko pattern ke hisaab se format karti hai. Kyunki is site par Logback JAR maujood nahi hai, isliye runnable programs <code>java.util.logging</code> aur ek chhote hand-rolled logger ka use karte hain—zyada details ke liye JDK <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.logging/java/util/logging/Logger.html" rel="noopener noreferrer" target="_blank">Logger</a> docs dekh sakte ho.</p>
@@ -267,10 +287,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=slf4j">slf4j</a> <a class="tag" href="../../../search/?tag=logback">logback</a> <a class="tag" href="../../../search/?tag=logging">logging</a> <a class="tag" href="../../../search/?tag=java">java</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your service logs with System.out and you cannot change verbosity in production. In 90 seconds: explain SLF4J versus Logback, and what must never be logged.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">SLF4J is the logging API we code against, Logback is the implementation that writes logs. We can change level in config without code change. Passwords and tokens we should never log.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Code logs through the SLF4J API and Logback implements appenders, layout and levels, so swapping implementation or tuning verbosity is config, not a rewrite. I use parameterised messages to avoid string cost when disabled, and never log passwords, tokens or full card numbers, because logs get copied to systems with wider access.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-api-and-implementation">1. API and implementation</a><ol><li><a href="#en-11-two-jars-one-habit">1.1 Two jars, one habit</a></li><li><a href="#en-12-the-pattern">1.2 The pattern</a></li></ol></li><li><a href="#en-2-jdk-stand-in">2. JDK stand-in</a><ol><li><a href="#en-21-hand-rolled-line">2.1 Hand-rolled line</a></li><li><a href="#en-22-javautillogging">2.2 java.util.logging</a></li></ol></li><li><a href="#en-3-what-not-to-log">3. What not to log</a><ol><li><a href="#en-31-no-secrets">3.1 No secrets</a></li><li><a href="#en-32-one-line-one-event">3.2 One line, one event</a></li></ol></li><li><a href="#en-4-read-the-xml">4. Read the XML</a><ol><li><a href="#en-41-appender-and-root">4.1 Appender and root</a></li><li><a href="#en-42-layout-docs">4.2 Layout docs</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>SLF4J is a logging facade (API) that your application code calls, while Logback is an underlying implementation that formats and writes each log line according to a pattern. Because this site does not bundle the Logback JAR, the runnable programs use <code>java.util.logging</code> and a tiny hand-rolled logger instead—see the JDK <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.logging/java/util/logging/Logger.html" rel="noopener noreferrer" target="_blank">Logger</a> docs for details.</p>

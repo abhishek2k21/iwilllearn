@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jenkins">jenkins</a> <a class="tag" href="../../../search/?tag=deploy">deploy</a> <a class="tag" href="../../../search/?tag=credentials">credentials</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A deploy must go out Friday evening with a one-click way back. In 90 seconds: how do you deploy only a tested artifact from main, gate it, and roll back safely?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Deploy should happen from main branch after tests pass, with manual approval. If something breaks, we deploy previous version again. Secrets we keep in secret store, not in code file.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Only the tested artifact built from main deploys, behind a manual approval for production, with secrets injected from the store at runtime, never committed. Rollback redeploys the previous artifact version, and I check error rate for 15 minutes post-deploy; if the schema migrated incompatibly, rollback needs the expand-contract pattern, not just old code.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-wahi-file-jo-test-ho-chuki-hai">Wahi file jo test ho chuki hai</a></li><li><a href="#hi-sirf-main">Sirf main</a></li><li><a href="#hi-input-insaan-se-haan-maangta-hai">input insaan se haan maangta hai</a></li><li><a href="#hi-token-id-hai-value-nahi">Token id hai, value nahi</a></li><li><a href="#hi-file-upar-se-neeche">File upar se neeche</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar deploy dubara compile kare ya feature branch se chale, to users woh file dekhte hain jise tests ne kabhi nahi dekha. Aur agar token ki value file mein ho, to git history use pakad leti hai. Asli job mein deploy stage main branch par, kisi insaan ki haan ke baad, wahi artifact bhejti hai. Interviewer input, branch, aur credential id ke baare mein poochta hai. Yeh chapter wahi teen rules sikhata hai; yeh page koi asli deploy nahi karta.</p>
@@ -197,10 +217,30 @@ Finished: SUCCESS</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jenkins">jenkins</a> <a class="tag" href="../../../search/?tag=deploy">deploy</a> <a class="tag" href="../../../search/?tag=credentials">credentials</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A deploy must go out Friday evening with a one-click way back. In 90 seconds: how do you deploy only a tested artifact from main, gate it, and roll back safely?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Deploy should happen from main branch after tests pass, with manual approval. If something breaks, we deploy previous version again. Secrets we keep in secret store, not in code file.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Only the tested artifact built from main deploys, behind a manual approval for production, with secrets injected from the store at runtime, never committed. Rollback redeploys the previous artifact version, and I check error rate for 15 minutes post-deploy; if the schema migrated incompatibly, rollback needs the expand-contract pattern, not just old code.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-same-file-the-tests-already-saw">The same file the tests already saw</a></li><li><a href="#en-only-main">Only main</a></li><li><a href="#en-input-asks-a-person-to-say-yes">input asks a person to say yes</a></li><li><a href="#en-the-token-is-an-id-not-a-value">The token is an id, not a value</a></li><li><a href="#en-read-the-file-from-the-top">Read the file from the top</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If deploy compiles again or runs from a feature branch, users see a file the tests never saw, and if the token value is in the file, git history keeps it. Where you'll see this in a real job: the deploy stage sends that same artifact from main, after a person says yes. An interviewer often asks about <code>input</code>, the branch, and a credential id. This chapter teaches those three rules, and this page does not deploy anything.</p>

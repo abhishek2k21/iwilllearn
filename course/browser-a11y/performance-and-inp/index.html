@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=inp">inp</a> <a class="tag" href="../../../search/?tag=main-thread">main-thread</a> <a class="tag" href="../../../search/?tag=input">input</a> <a class="tag" href="../../../search/?tag=paint">paint</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Taps on your checkout button feel frozen for a second. In 90 seconds: explain INP, its three delay parts, and how you find the guilty one.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">INP measures time from tap to next paint showing result. Under 200 milliseconds is good. Delay can be input waiting, handler running long, or paint being slow. We profile to find which part is heavy.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">INP, Interaction to Next Paint, spans input delay waiting for the main thread, handler processing time, and presentation delay until the next frame paints; 200 ms or less is good, above 500 is poor. I profile the long task blocking the tap, then yield or split the handler and paint feedback first, so the user sees response immediately.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-band">1. Band</a><ol><li><a href="#hi-11-seema">1.1 Seema</a></li><li><a href="#hi-12-feedback">1.2 Feedback</a></li></ol></li><li><a href="#hi-2-teen-delays">2. Teen delays</a><ol><li><a href="#hi-21-causes">2.1 Causes</a></li><li><a href="#hi-22-handler">2.2 Handler</a></li></ol></li><li><a href="#hi-3-paint">3. Paint</a><ol><li><a href="#hi-31-presentation">3.1 Presentation</a></li><li><a href="#hi-32-trace">3.2 Trace</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>INP woh idea hai jiska naam pehle lena chahiye. INP, Interaction to Next Paint, tap ya key se us agle paint tak ka time hai jo result dikhaye. Public guidance 200 milliseconds ya usse kam ko good kehti hai. Is lesson mein PhonePe pay tap 180 aur 200 pe good, aur 600 pe poor print karta hai. Delay handler se pehle lamba task ho sakta hai, handler ke andar kaam, ya uske baad ka paint. Yeh milliseconds lesson inputs hain, measured company score nahi. Chhota pressed state jaldi dikhao. Bhaari sorting ko tap se hatao. Jab main thread busy ho to network ko ilzaam mat do. Bolte waqt input delay ko paint se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -251,10 +271,30 @@ rejected</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=inp">inp</a> <a class="tag" href="../../../search/?tag=main-thread">main-thread</a> <a class="tag" href="../../../search/?tag=input">input</a> <a class="tag" href="../../../search/?tag=paint">paint</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Taps on your checkout button feel frozen for a second. In 90 seconds: explain INP, its three delay parts, and how you find the guilty one.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">INP measures time from tap to next paint showing result. Under 200 milliseconds is good. Delay can be input waiting, handler running long, or paint being slow. We profile to find which part is heavy.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">INP, Interaction to Next Paint, spans input delay waiting for the main thread, handler processing time, and presentation delay until the next frame paints; 200 ms or less is good, above 500 is poor. I profile the long task blocking the tap, then yield or split the handler and paint feedback first, so the user sees response immediately.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-band">1. The band</a><ol><li><a href="#en-11-the-edge">1.1 The edge</a></li><li><a href="#en-12-feedback">1.2 Feedback</a></li></ol></li><li><a href="#en-2-three-delays">2. Three delays</a><ol><li><a href="#en-21-causes">2.1 Causes</a></li><li><a href="#en-22-the-handler">2.2 The handler</a></li></ol></li><li><a href="#en-3-paint">3. Paint</a><ol><li><a href="#en-31-presentation">3.1 Presentation</a></li><li><a href="#en-32-a-trace">3.2 A trace</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>INP is the idea to name first. INP, Interaction to Next Paint, is the time from a tap or a key until the next paint that shows the result. Public guidance calls 200 milliseconds or less good. A PhonePe pay tap in this lesson prints good for 180 and for 200, and poor for 600. The delay can be a long task before the handler, work inside the handler, or the paint after it. These milliseconds are lesson inputs, not a measured company score. Show a small pressed state quickly. Move heavy sorting off the tap. Do not blame the network when the main thread is busy. When you speak, keep input delay separate from paint.</p>

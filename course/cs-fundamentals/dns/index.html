@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=dns">dns</a> <a class="tag" href="../../../search/?tag=a-record">a-record</a> <a class="tag" href="../../../search/?tag=nxdomain">nxdomain</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You changed a server IP and some users still reach the old one hours later. In 90 seconds: explain resolver, root, TLD, authoritative, and TTL.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">DNS converts domain name to IP address. Resolver asks root, then TLD, then authoritative server. Answer is cached for TTL time, so old IP stays until TTL expires. Lower TTL before migration.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A recursive resolver walks root, TLD and authoritative nameservers, then caches the answer for its TTL, which is why users keep the old IP until expiry. Before a migration I lower TTL to 60 seconds a day ahead, accepting more query load, then raise it back; some resolvers ignore TTL, so overlap both servers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-recursive-resolution-hierarchy">Recursive Resolution Hierarchy</a></li><li><a href="#hi-dns-over-udp-vs-tcp-aur-caching">DNS over UDP vs TCP aur Caching</a></li><li><a href="#hi-common-dns-record-types">Common DNS record types</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar DNS down ho jaaye ya galat record cache ho jaaye, to aapka backend server <code>100%</code> healthy hone ke baad bhi users tak nahi pahunchta. Production migrations mein TTL kam na karna ghanton tak purane server par traffic bhejta rehta hai, aur microservice clusters mein DNS caching bugs stale IPs par requests fail kara dete hain. Interviewer DNS hierarchy, record types, TTL caching, aur <code>NXDOMAIN</code> vs timeout ka difference zaroor check karte hain.</p>
@@ -173,10 +193,30 @@ api.example.com.        298     IN      A       203.0.113.10</code></pre></figur
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=dns">dns</a> <a class="tag" href="../../../search/?tag=a-record">a-record</a> <a class="tag" href="../../../search/?tag=nxdomain">nxdomain</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You changed a server IP and some users still reach the old one hours later. In 90 seconds: explain resolver, root, TLD, authoritative, and TTL.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">DNS converts domain name to IP address. Resolver asks root, then TLD, then authoritative server. Answer is cached for TTL time, so old IP stays until TTL expires. Lower TTL before migration.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A recursive resolver walks root, TLD and authoritative nameservers, then caches the answer for its TTL, which is why users keep the old IP until expiry. Before a migration I lower TTL to 60 seconds a day ahead, accepting more query load, then raise it back; some resolvers ignore TTL, so overlap both servers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-recursive-resolution-hierarchy">Recursive Resolution Hierarchy</a></li><li><a href="#en-dns-over-udp-vs-tcp-and-caching">DNS over UDP vs TCP and Caching</a></li><li><a href="#en-common-dns-record-types">Common DNS record types</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If DNS fails or serves stale records, your backend can be <code>100%</code> healthy and still remain unreachable to users. Forgetting to lower TTL before a production migration keeps sending traffic to the old server for hours, and stale DNS caches inside microservice runtimes can cause mysterious connection failures. Interviewers test DNS hierarchy, record types, TTL caching, and the difference between <code>NXDOMAIN</code> and a network timeout.</p>

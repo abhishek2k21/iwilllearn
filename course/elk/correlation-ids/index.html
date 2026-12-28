@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=correlation-id">correlation-id</a> <a class="tag" href="../../../search/?tag=logging">logging</a> <a class="tag" href="../../../search/?tag=json">json</a> <a class="tag" href="../../../search/?tag=tracing">tracing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">One checkout request touches five services and the logs are impossible to follow. In 90 seconds: how does a correlation id fix this end to end?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We generate one unique id for each request and put it in every log line of all services. Then in Kibana we search that id and see full journey of the request in order.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The edge generates a correlation id, stores it in MDC so every log line carries it, and propagates it in a header on each downstream call. One Kibana query then reconstructs the request across services; I also return it in the error response, so a user report maps to exact logs in seconds.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-where-the-id-starts">1. Where the id starts</a><ol><li><a href="#hi-11-edge-then-services">1.1 Edge then services</a></li><li><a href="#hi-12-not-a-user-id">1.2 Not a user id</a></li></ol></li><li><a href="#hi-2-the-json-line">2. The JSON line</a><ol><li><a href="#hi-21-four-fields">2.1 Four fields</a></li><li><a href="#hi-22-one-line-per-event">2.2 One line per event</a></li></ol></li><li><a href="#hi-3-passing-it-on">3. Passing it on</a><ol><li><a href="#hi-31-copy-the-header">3.1 Copy the header</a></li><li><a href="#hi-32-missing-id">3.2 Missing id</a></li></ol></li><li><a href="#hi-4-read-the-json">4. Read the JSON</a><ol><li><a href="#hi-41-keys">4.1 Keys</a></li><li><a href="#hi-42-search-later">4.2 Search later</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Correlation ID ek single request ka unique naam hota hai, jise API gateway request aate hi banata hai aur header ke zariye har downstream service tak bhejta hai. Jab har service apni har log line mein wahi ID print karti hai, to aap checkout, payment, aur notification ke sabhi logs ek saath dhoondh sakte ho. Yahan <code>ord-1042</code> sirf ek placeholder hai, PhonePe ka koi asli payment ID nahi, aur yeh page Elasticsearch start nahi karti.</p>
@@ -234,10 +254,30 @@ msg order placed</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=correlation-id">correlation-id</a> <a class="tag" href="../../../search/?tag=logging">logging</a> <a class="tag" href="../../../search/?tag=json">json</a> <a class="tag" href="../../../search/?tag=tracing">tracing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">One checkout request touches five services and the logs are impossible to follow. In 90 seconds: how does a correlation id fix this end to end?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We generate one unique id for each request and put it in every log line of all services. Then in Kibana we search that id and see full journey of the request in order.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The edge generates a correlation id, stores it in MDC so every log line carries it, and propagates it in a header on each downstream call. One Kibana query then reconstructs the request across services; I also return it in the error response, so a user report maps to exact logs in seconds.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-where-the-id-starts">1. Where the id starts</a><ol><li><a href="#en-11-edge-then-services">1.1 Edge then services</a></li><li><a href="#en-12-not-a-user-id">1.2 Not a user id</a></li></ol></li><li><a href="#en-2-the-json-line">2. The JSON line</a><ol><li><a href="#en-21-four-fields">2.1 Four fields</a></li><li><a href="#en-22-one-line-per-event">2.2 One line per event</a></li></ol></li><li><a href="#en-3-passing-it-on">3. Passing it on</a><ol><li><a href="#en-31-copy-the-header">3.1 Copy the header</a></li><li><a href="#en-32-missing-id">3.2 Missing id</a></li></ol></li><li><a href="#en-4-read-the-json">4. Read the JSON</a><ol><li><a href="#en-41-keys">4.1 Keys</a></li><li><a href="#en-42-search-later">4.2 Search later</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A correlation ID is a unique identifier assigned to a single request when it enters your system at the API gateway and passed forward in a header to every downstream service. When every service prints that same ID on every log line, you can pull together checkout, payment, and notification logs for that request in one search. Here, <code>ord-1042</code> is simply a placeholder rather than a real PhonePe payment ID, and this page does not start Elasticsearch.</p>

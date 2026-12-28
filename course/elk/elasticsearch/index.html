@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=elasticsearch">elasticsearch</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=mapping">mapping</a> <a class="tag" href="../../../search/?tag=keyword">keyword</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Searches on your log index are slow and a field will not filter exactly. In 90 seconds: explain index, document and mapping, and keyword versus text.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Elasticsearch stores documents inside an index. Mapping defines field types. Keyword field is for exact filter like correlation id, text field is for full-text search on message. Wrong mapping makes queries slow or wrong.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">An index holds JSON documents across shards; the mapping fixes each field type at index time. Correlation ids must be keyword for exact term filters and aggregations, while messages are analysed text for full-text search; a wrong mapping cannot be changed in place, so fixing it means reindexing, which is why templates matter.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-index-and-document">1. Index and document</a><ol><li><a href="#hi-11-two-nouns">1.1 Two nouns</a></li><li><a href="#hi-12-keyword-versus-text">1.2 Keyword versus text</a></li></ol></li><li><a href="#hi-2-health-words-not-a-reading">2. Health words, not a reading</a><ol><li><a href="#hi-21-three-colors-as-names">2.1 Three colors as names</a></li><li><a href="#hi-22-no-invented-stats">2.2 No invented stats</a></li></ol></li><li><a href="#hi-3-write-path">3. Write path</a><ol><li><a href="#hi-31-create-empty">3.1 Create empty</a></li><li><a href="#hi-32-localhost-later">3.2 Localhost later</a></li></ol></li><li><a href="#hi-4-read-the-mapping">4. Read the mapping</a><ol><li><a href="#hi-41-five-fields">4.1 Five fields</a></li><li><a href="#hi-42-what-you-change">4.2 What you change</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Elasticsearch JSON documents ko store karta hai aur unhe fast search ke liye index karta hai. Index documents ka collection hota hai—ek database table jaisa, jahan har row ek JSON object (jaise ek log line) hoti hai—jiske baare mein aap <a href="https://www.elastic.co/docs/manage-data/data-store/index-basics" rel="noopener noreferrer" target="_blank">index basics</a> mein padh sakte ho. Yahan sab kuch seekhne ke liye static example hai, koi live cluster nahi.</p>
@@ -243,10 +263,30 @@ msg text
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=elasticsearch">elasticsearch</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=mapping">mapping</a> <a class="tag" href="../../../search/?tag=keyword">keyword</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Searches on your log index are slow and a field will not filter exactly. In 90 seconds: explain index, document and mapping, and keyword versus text.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Elasticsearch stores documents inside an index. Mapping defines field types. Keyword field is for exact filter like correlation id, text field is for full-text search on message. Wrong mapping makes queries slow or wrong.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">An index holds JSON documents across shards; the mapping fixes each field type at index time. Correlation ids must be keyword for exact term filters and aggregations, while messages are analysed text for full-text search; a wrong mapping cannot be changed in place, so fixing it means reindexing, which is why templates matter.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-index-and-document">1. Index and document</a><ol><li><a href="#en-11-two-nouns">1.1 Two nouns</a></li><li><a href="#en-12-keyword-versus-text">1.2 Keyword versus text</a></li></ol></li><li><a href="#en-2-health-words-not-a-reading">2. Health words, not a reading</a><ol><li><a href="#en-21-three-colors-as-names">2.1 Three colors as names</a></li><li><a href="#en-22-no-invented-stats">2.2 No invented stats</a></li></ol></li><li><a href="#en-3-write-path">3. Write path</a><ol><li><a href="#en-31-create-empty">3.1 Create empty</a></li><li><a href="#en-32-localhost-later">3.2 Localhost later</a></li></ol></li><li><a href="#en-4-read-the-mapping">4. Read the mapping</a><ol><li><a href="#en-41-five-fields">4.1 Five fields</a></li><li><a href="#en-42-what-you-change">4.2 What you change</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Elasticsearch stores JSON documents and indexes them for fast search. An index is a collection of documents—similar to a database table where each row is a JSON object, such as a single log line—as explained in <a href="https://www.elastic.co/docs/manage-data/data-store/index-basics" rel="noopener noreferrer" target="_blank">index basics</a>. Every example here is a static learning model rather than a live cluster.</p>

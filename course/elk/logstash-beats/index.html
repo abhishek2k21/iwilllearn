@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=filebeat">filebeat</a> <a class="tag" href="../../../search/?tag=logstash">logstash</a> <a class="tag" href="../../../search/?tag=beats">beats</a> <a class="tag" href="../../../search/?tag=logging">logging</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Logs sit on 30 servers and grep over SSH is your only search. In 90 seconds: explain Filebeat and Logstash roles, and what you would not ship.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Filebeat runs on each server, reads log files and ships them to Elasticsearch or Logstash. Logstash filters and parses in middle. We should not ship secrets or very huge debug logs.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Filebeat is a lightweight shipper tailing files with backpressure and at-least-once delivery; Logstash optionally parses and enriches in the middle before indexing. I ship structured JSON directly when possible to skip parsing cost, and drop health-check noise and secrets at source, because every shipped gigabyte is indexed, stored and paid for.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-ship-then-filter">1. Ship then filter</a><ol><li><a href="#hi-11-beat">1.1 Beat</a></li><li><a href="#hi-12-logstash">1.2 Logstash</a></li></ol></li><li><a href="#hi-2-the-two-files">2. The two files</a><ol><li><a href="#hi-21-filebeat-yaml">2.1 Filebeat YAML</a></li><li><a href="#hi-22-empty-cid-filter">2.2 Empty cid filter</a></li></ol></li><li><a href="#hi-3-what-not-to-ship">3. What not to ship</a><ol><li><a href="#hi-31-paths">3.1 Paths</a></li><li><a href="#hi-32-backpressure">3.2 Backpressure</a></li></ol></li><li><a href="#hi-4-read-both-samples">4. Read both samples</a><ol><li><a href="#hi-41-order">4.1 Order</a></li><li><a href="#hi-42-replace-later">4.2 Replace later</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Filebeat ek halka Beat agent hai jo log files se nayi lines tail karke aage ship karta hai, jabki Logstash beech mein ek pipeline ki tarah events ko filter ya enrich karta hai—jaise khali <code>cid</code> par <code>&quot;missing&quot;</code> likhna—aur phir unhe Elasticsearch tak bhejta hai. Zyada details ke liye <a href="https://www.elastic.co/docs/reference/beats/filebeat" rel="noopener noreferrer" target="_blank">Filebeat</a> aur <a href="https://www.elastic.co/docs/reference/logstash" rel="noopener noreferrer" target="_blank">Logstash</a> docs dekh sakte ho, aur dhyaan rahe ki yeh site koi live log cluster nahi chalati.</p>
@@ -260,10 +280,30 @@ no process started</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=filebeat">filebeat</a> <a class="tag" href="../../../search/?tag=logstash">logstash</a> <a class="tag" href="../../../search/?tag=beats">beats</a> <a class="tag" href="../../../search/?tag=logging">logging</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Logs sit on 30 servers and grep over SSH is your only search. In 90 seconds: explain Filebeat and Logstash roles, and what you would not ship.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Filebeat runs on each server, reads log files and ships them to Elasticsearch or Logstash. Logstash filters and parses in middle. We should not ship secrets or very huge debug logs.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Filebeat is a lightweight shipper tailing files with backpressure and at-least-once delivery; Logstash optionally parses and enriches in the middle before indexing. I ship structured JSON directly when possible to skip parsing cost, and drop health-check noise and secrets at source, because every shipped gigabyte is indexed, stored and paid for.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-ship-then-filter">1. Ship then filter</a><ol><li><a href="#en-11-beat">1.1 Beat</a></li><li><a href="#en-12-logstash">1.2 Logstash</a></li></ol></li><li><a href="#en-2-the-two-files">2. The two files</a><ol><li><a href="#en-21-filebeat-yaml">2.1 Filebeat YAML</a></li><li><a href="#en-22-empty-cid-filter">2.2 Empty cid filter</a></li></ol></li><li><a href="#en-3-what-not-to-ship">3. What not to ship</a><ol><li><a href="#en-31-paths">3.1 Paths</a></li><li><a href="#en-32-backpressure">3.2 Backpressure</a></li></ol></li><li><a href="#en-4-read-both-samples">4. Read both samples</a><ol><li><a href="#en-41-order">4.1 Order</a></li><li><a href="#en-42-replace-later">4.2 Replace later</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Filebeat is a lightweight Beat agent that tails log files for new lines and ships them forward, while Logstash acts as a middle-tier pipeline that can filter or enrich events—such as tagging missing <code>cid</code> values—before sending them to Elasticsearch. You can explore the official <a href="https://www.elastic.co/docs/reference/beats/filebeat" rel="noopener noreferrer" target="_blank">Filebeat</a> and <a href="https://www.elastic.co/docs/reference/logstash" rel="noopener noreferrer" target="_blank">Logstash</a> docs, and remember that this site does not start a live log cluster.</p>

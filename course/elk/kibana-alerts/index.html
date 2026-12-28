@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=alerts">alerts</a> <a class="tag" href="../../../search/?tag=threshold">threshold</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">The team got 200 log alerts last night and ignored all of them. In 90 seconds: design one actionable Kibana alert rule and how you tune it.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Alert rule is a filter plus threshold, like errors more than 20 in five minutes. Too many alerts means threshold is too low. We tune threshold based on normal traffic so only real problems alert.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A rule is a KQL filter plus a threshold over a window, for example payment errors above 20 in 5 minutes, routed to the owning team with a link to the exact query. I tune against two weeks of baseline and require the condition to hold across consecutive checks, because an alert nobody trusts is worse than none.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-rule-parts">1. Rule parts</a><ol><li><a href="#hi-11-schedule-and-window">1.1 Schedule and window</a></li><li><a href="#hi-12-threshold">1.2 Threshold</a></li></ol></li><li><a href="#hi-2-actionable">2. Actionable</a><ol><li><a href="#hi-21-someone-can-do-something">2.1 Someone can do something</a></li><li><a href="#hi-22-not-fired">2.2 Not fired</a></li></ol></li><li><a href="#hi-3-tune-without-drama">3. Tune without drama</a><ol><li><a href="#hi-31-change-one-number">3.1 Change one number</a></li><li><a href="#hi-32-silence-is-a-choice">3.2 Silence is a choice</a></li></ol></li><li><a href="#hi-4-read-the-json">4. Read the JSON</a><ol><li><a href="#hi-41-fields">4.1 Fields</a></li><li><a href="#hi-42-what-you-set">4.2 What you set</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Kibana alert ek rule hoti hai jo scheduled interval par ek KQL filter chalati hai aur matching logs ke count ko threshold se compare karti hai. Hamare sample mein interval 1 minute (<code>1m</code>), window 5 minutes (<code>5m</code>), aur threshold <code>20</code> hai—yeh teeno seekhne ke liye choices hain, koi measured spike nahi, jiske baare mein aap <a href="https://www.elastic.co/docs/explore-analyze/alerting" rel="noopener noreferrer" target="_blank">alerting</a> docs mein padh sakte ho.</p>
@@ -242,10 +262,30 @@ no fire count</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=alerts">alerts</a> <a class="tag" href="../../../search/?tag=threshold">threshold</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">The team got 200 log alerts last night and ignored all of them. In 90 seconds: design one actionable Kibana alert rule and how you tune it.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Alert rule is a filter plus threshold, like errors more than 20 in five minutes. Too many alerts means threshold is too low. We tune threshold based on normal traffic so only real problems alert.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A rule is a KQL filter plus a threshold over a window, for example payment errors above 20 in 5 minutes, routed to the owning team with a link to the exact query. I tune against two weeks of baseline and require the condition to hold across consecutive checks, because an alert nobody trusts is worse than none.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-rule-parts">1. Rule parts</a><ol><li><a href="#en-11-schedule-and-window">1.1 Schedule and window</a></li><li><a href="#en-12-threshold">1.2 Threshold</a></li></ol></li><li><a href="#en-2-actionable">2. Actionable</a><ol><li><a href="#en-21-someone-can-do-something">2.1 Someone can do something</a></li><li><a href="#en-22-not-fired">2.2 Not fired</a></li></ol></li><li><a href="#en-3-tune-without-drama">3. Tune without drama</a><ol><li><a href="#en-31-change-one-number">3.1 Change one number</a></li><li><a href="#en-32-silence-is-a-choice">3.2 Silence is a choice</a></li></ol></li><li><a href="#en-4-read-the-json">4. Read the JSON</a><ol><li><a href="#en-41-fields">4.1 Fields</a></li><li><a href="#en-42-what-you-set">4.2 What you set</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A Kibana alert rule evaluates a saved KQL filter on a schedule and compares the matching count against a threshold. In our sample, the check interval is 1 minute (<code>1m</code>), the lookback window is 5 minutes (<code>5m</code>), and the threshold is <code>20</code>—all three are lesson choices rather than a measured spike, as explained in <a href="https://www.elastic.co/docs/explore-analyze/alerting" rel="noopener noreferrer" target="_blank">alerting</a>.</p>

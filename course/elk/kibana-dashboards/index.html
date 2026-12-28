@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=dashboard">dashboard</a> <a class="tag" href="../../../search/?tag=saved-search">saved-search</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Management wants one screen showing service health from logs. In 90 seconds: what panels do you build, and why is a dashboard alone not alerting?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We make dashboard with panels for error count, request volume and top error messages. It shows health at a glance. But dashboard only shows when someone looks, alert is needed to notify automatically.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Panels answer questions: error rate over time, volume by service, top exception types, each a saved search or aggregation with a shared time range. A dashboard is passive, nobody watches it at 3 AM, so the same queries feed alert rules; I keep panels few and labelled with units so the screen reads in ten seconds.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-a-page-not-a-number">1. A page, not a number</a><ol><li><a href="#hi-11-panels">1.1 Panels</a></li><li><a href="#hi-12-columns">1.2 Columns</a></li></ol></li><li><a href="#hi-2-saved-search-json">2. Saved search JSON</a><ol><li><a href="#hi-21-what-is-in-the-file">2.1 What is in the file</a></li><li><a href="#hi-22-title-is-not-a-claim">2.2 Title is not a claim</a></li></ol></li><li><a href="#hi-3-how-you-use-it">3. How you use it</a><ol><li><a href="#hi-31-one-question">3.1 One question</a></li><li><a href="#hi-32-refresh">3.2 Refresh</a></li></ol></li><li><a href="#hi-4-read-the-json">4. Read the JSON</a><ol><li><a href="#hi-41-three-keys">4.1 Three keys</a></li><li><a href="#hi-42-later-chart">4.2 Later chart</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Kibana dashboard panels—jaise tables, time charts, ya filters—ka ek saved page hota hai jo aapko har outage mein wahi query dobara likhne se bachata hai. Hamare sample mein sirf ek saved search ke columns dikhaye gaye hain, koi chart number ya IRCTC ka live dashboard nahi, aur yaad rakho ki correlation ID har log line par hona chahiye.</p>
@@ -235,10 +255,30 @@ no hit count</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=dashboard">dashboard</a> <a class="tag" href="../../../search/?tag=saved-search">saved-search</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Management wants one screen showing service health from logs. In 90 seconds: what panels do you build, and why is a dashboard alone not alerting?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We make dashboard with panels for error count, request volume and top error messages. It shows health at a glance. But dashboard only shows when someone looks, alert is needed to notify automatically.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Panels answer questions: error rate over time, volume by service, top exception types, each a saved search or aggregation with a shared time range. A dashboard is passive, nobody watches it at 3 AM, so the same queries feed alert rules; I keep panels few and labelled with units so the screen reads in ten seconds.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-a-page-not-a-number">1. A page, not a number</a><ol><li><a href="#en-11-panels">1.1 Panels</a></li><li><a href="#en-12-columns">1.2 Columns</a></li></ol></li><li><a href="#en-2-saved-search-json">2. Saved search JSON</a><ol><li><a href="#en-21-what-is-in-the-file">2.1 What is in the file</a></li><li><a href="#en-22-title-is-not-a-claim">2.2 Title is not a claim</a></li></ol></li><li><a href="#en-3-how-you-use-it">3. How you use it</a><ol><li><a href="#en-31-one-question">3.1 One question</a></li><li><a href="#en-32-refresh">3.2 Refresh</a></li></ol></li><li><a href="#en-4-read-the-json">4. Read the JSON</a><ol><li><a href="#en-41-three-keys">4.1 Three keys</a></li><li><a href="#en-42-later-chart">4.2 Later chart</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A Kibana dashboard is a saved page of panels—such as tables, time charts, or filters—that saves your team from rebuilding the same query during every outage. Our sample shows only the columns of a saved search without any chart numbers or live IRCTC dashboard data, and remember to include a correlation ID on every log line.</p>

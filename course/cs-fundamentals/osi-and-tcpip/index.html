@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=osi">osi</a> <a class="tag" href="../../../search/?tag=tcpip">tcpip</a> <a class="tag" href="../../../search/?tag=layers">layers</a> <a class="tag" href="../../../search/?tag=network">network</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A junior memorised seven OSI layers but cannot debug a failed request. In 90 seconds: map OSI to the real TCP/IP stack and debug by layer.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">OSI has seven layers, TCP/IP has four layers and is what internet actually uses. Headers are added at each layer when sending and removed when receiving. We debug from physical up to application layer.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">OSI is a seven-layer reference map; the internet runs four-layer TCP/IP, link, internet, transport, application, encapsulating headers at each hop. For debugging I walk the stack: link and IP reachability first, then port and TLS, then HTTP, because an application error message is useless if packets never arrive.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-encapsulation-aur-decapsulation">Encapsulation aur Decapsulation</a></li><li><a href="#hi-l4-vs-l7-load-balancing-aur-routers">L4 vs L7 Load Balancing aur Routers</a></li><li><a href="#hi-osi-vs-tcpip-comparison">OSI vs TCP/IP comparison</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab production mein ek service doosri service se connect nahi ho paati, to debugging layer-by-layer hoti hai: kya cable/NIC link up hai (Layer 1/2), kya IP route aur ping chal raha hai (Layer 3), kya TCP port open hai (Layer 4), ya TLS/HTTP handshake fail ho raha hai (Layer 7)? OSI aur TCP/IP models aapko exact vocabulary dete hain taaki aap load balancers (L4 vs L7), firewalls, aur <code>tcpdump</code> packet captures ko sahi layer par diagnose kar sakein.</p>
@@ -169,10 +189,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=osi">osi</a> <a class="tag" href="../../../search/?tag=tcpip">tcpip</a> <a class="tag" href="../../../search/?tag=layers">layers</a> <a class="tag" href="../../../search/?tag=network">network</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A junior memorised seven OSI layers but cannot debug a failed request. In 90 seconds: map OSI to the real TCP/IP stack and debug by layer.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">OSI has seven layers, TCP/IP has four layers and is what internet actually uses. Headers are added at each layer when sending and removed when receiving. We debug from physical up to application layer.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">OSI is a seven-layer reference map; the internet runs four-layer TCP/IP, link, internet, transport, application, encapsulating headers at each hop. For debugging I walk the stack: link and IP reachability first, then port and TLS, then HTTP, because an application error message is useless if packets never arrive.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-encapsulation-and-decapsulation">Encapsulation and Decapsulation</a></li><li><a href="#en-l4-vs-l7-load-balancing-and-routers">L4 vs L7 Load Balancing and Routers</a></li><li><a href="#en-osi-vs-tcpip-comparison">OSI vs TCP/IP comparison</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When one service cannot reach another in production, debugging happens layer by layer: is the NIC/link up (Layer 1/2), is the IP route reachable (Layer 3), is the TCP port open (Layer 4), or is TLS/HTTP failing (Layer 7)? The OSI and TCP/IP models give you the exact vocabulary to reason about L4 vs L7 load balancers, firewalls, and <code>tcpdump</code> packet captures without guessing.</p>

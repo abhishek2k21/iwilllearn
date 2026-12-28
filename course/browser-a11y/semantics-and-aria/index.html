@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=aria">aria</a> <a class="tag" href="../../../search/?tag=semantics">semantics</a> <a class="tag" href="../../../search/?tag=live-region">live-region</a> <a class="tag" href="../../../search/?tag=landmark">landmark</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A developer adds ARIA roles to every div instead of using HTML elements. In 90 seconds: explain native-first, live regions, and why a wrong role is worse than none.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">First rule is use native HTML like button and nav, ARIA only when needed. Role alone does not give keyboard support. Live region polite for status, assertive for errors. Wrong role misleads screen reader users.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Native elements carry semantics, focus and keyboard handling; ARIA only changes what assistive tech announces, so role button on a div still needs tabindex and key handlers hand-built. Live regions are polite for status updates and assertive for errors, and a wrong role promises behaviour that does not exist, which is worse than plain text.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-pehle-html">1. Pehle HTML</a><ol><li><a href="#hi-11-teen-results">1.1 Teen results</a></li><li><a href="#hi-12-headings">1.2 Headings</a></li></ol></li><li><a href="#hi-2-live-regions">2. Live regions</a><ol><li><a href="#hi-21-teen-modes">2.1 Teen modes</a></li><li><a href="#hi-22-form">2.2 Form</a></li></ol></li><li><a href="#hi-3-landmarks">3. Landmarks</a><ol><li><a href="#hi-31-parts">3.1 Parts</a></li><li><a href="#hi-32-last-choice">3.2 Last choice</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Semantics woh idea hai jiska naam pehle lena chahiye. Semantics ka matlab element khud bataye ki woh kya hai. Button button hai. ARIA extra information hai accessibility tree ke liye jab native HTML kaafi na ho. Paytm pay control native:button, role wale div ke liye aria:button, aur khali div ke liye rejected print karta hai. Error assertive hai, shaant status polite hai, aur sajaawat off hai. Role keyboard behaviour nahi jodta. Ek main landmark aur asli heading outline use karo. Amount field se label jodo. Placeholder ko naam mat banao. Bolte waqt native HTML ko ARIA se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -251,10 +271,30 @@ off</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=aria">aria</a> <a class="tag" href="../../../search/?tag=semantics">semantics</a> <a class="tag" href="../../../search/?tag=live-region">live-region</a> <a class="tag" href="../../../search/?tag=landmark">landmark</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A developer adds ARIA roles to every div instead of using HTML elements. In 90 seconds: explain native-first, live regions, and why a wrong role is worse than none.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">First rule is use native HTML like button and nav, ARIA only when needed. Role alone does not give keyboard support. Live region polite for status, assertive for errors. Wrong role misleads screen reader users.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Native elements carry semantics, focus and keyboard handling; ARIA only changes what assistive tech announces, so role button on a div still needs tabindex and key handlers hand-built. Live regions are polite for status updates and assertive for errors, and a wrong role promises behaviour that does not exist, which is worse than plain text.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-html-first">1. HTML first</a><ol><li><a href="#en-11-three-results">1.1 Three results</a></li><li><a href="#en-12-headings">1.2 Headings</a></li></ol></li><li><a href="#en-2-live-regions">2. Live regions</a><ol><li><a href="#en-21-three-modes">2.1 Three modes</a></li><li><a href="#en-22-a-form">2.2 A form</a></li></ol></li><li><a href="#en-3-landmarks">3. Landmarks</a><ol><li><a href="#en-31-parts">3.1 Parts</a></li><li><a href="#en-32-the-last-choice">3.2 The last choice</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Semantics is the idea to name first. Semantics means the element says what it is. A button is a button. ARIA is extra information for the accessibility tree when native HTML is not enough. A Paytm pay control prints native:button, aria:button for a div with a role, and rejected for a plain div. An error is assertive, a quiet status is polite, and decoration is off. A role does not add keyboard behaviour. Use one main landmark and a real heading outline. Tie a label to the amount field. Do not use a placeholder as the name. When you speak, keep native HTML separate from ARIA.</p>
