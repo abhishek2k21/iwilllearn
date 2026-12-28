@@ -6,6 +6,10 @@ description: "Compose ek YAML se kai containers, network, aur volume start karta
 tags: ["docker", "compose", "yaml"]
 code: none
 template: concept
+interview:
+  prompt: "Your Spring Boot container crashes on startup in Docker Compose even though depends_on: postgres is set. In 90 seconds: why does it crash and how do you make Compose startup and data safe?"
+  junior: "depends_on starts Postgres first, so maybe Spring Boot needs a sleep script or restart: always until Postgres finishes booting."
+  senior: "depends_on only waits for container start, not TCP/DB readiness (~3–5s later). Add a pg_isready healthcheck on Postgres and use condition: service_healthy on the API service, mount a named volume for /var/lib/postgresql/data so restarts don't wipe data, and inject secrets via .env/environment rather than baking them into the Dockerfile."
 ---
 
 ## Why it matters

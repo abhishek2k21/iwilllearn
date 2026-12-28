@@ -6,6 +6,10 @@ description: "@RestControllerAdvice khali naam ko 400 aur {\"error\":\"name\"} b
 tags: [controller-advice, exception, error]
 template: concept
 code: java
+interview:
+  prompt: "Different controllers in your Spring Boot app return inconsistent error JSON, and validation failures return 500s. In 90 seconds: how do you standardize error handling?"
+  junior: "I write a global exception handler class with @ControllerAdvice and catch Exception.class to return a custom Map with message and status."
+  senior: "Use @RestControllerAdvice extending ResponseEntityExceptionHandler (or explicit @ExceptionHandler methods) returning RFC 9457 ProblemDetail with type, title, status, and traceId. Map MethodArgumentNotValidException to 400 with field-level errors, domain conflicts to 409, and keep a catch-all 500 handler that logs the stack trace via SLF4J without leaking internals."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Dependency injection hands a class the object it needs, and invers
 tags: [ioc, di, constructor]
 template: concept
 code: java
+interview:
+  prompt: "Your Spring Boot service has two PaymentGateway beans and a circular dependency between OrderService and UserService. In 90 seconds: why do you prefer constructor injection and how do you fix both issues?"
+  junior: "I use @Autowired on fields because it is shorter, and add @Lazy or @Primary to fix any startup errors."
+  senior: "Constructor injection guarantees immutable final fields, explicit dependencies, and plain JUnit testing without Spring context—and it surfaces circular dependencies immediately at boot instead of hiding them. Disambiguate multiple beans with @Qualifier (or @Primary for a true default), and break cycles by extracting a shared collaborator or domain event."
 ---
 
 ## Why it matters

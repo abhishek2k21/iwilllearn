@@ -5,6 +5,10 @@ section: system-design
 description: "Boli hui assumptions se QPS, storage, bandwidth aur machines ka estimate, powers of two aur ten ke saath, ek worked example mein."
 tags: ["estimation","assumption","storage"]
 code: java
+interview:
+  prompt: "You are designing a URL shortener with 50M daily active users. In 90 seconds: how do you estimate write QPS, read QPS, and 5-year storage without guessing?"
+  junior: "We will have millions of users so we need a big database and multiple servers. Each URL is small, maybe a few bytes, so 1 TB of storage should be enough for a few years."
+  senior: "Assume 50M DAU, 1% write once per day = 500K writes/day (~6 writes/s, ~18 peak at 3x), and 100:1 read-to-write = ~600 reads/s (~1,800 peak). At 500 bytes/record over 5 years: 500K * 365 * 5 ≈ 912M records ≈ 450 GB raw (1.35 TB with 3x replication), so one sharded/replicated Postgres or KV cluster suffices; I validate peak-to-average ratio before sizing."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "A queue is order slips on a spike: producers leave, workers pull, and a slip reappears if its worker vanishes. Drain math, visibility timeout, FIFO versus standard, and depth-based autoscaling."
 tags: [queue, backlog, visibility-timeout, fifo]
 code: java
+interview:
+  prompt: "Checkout calls are timing out because sending confirmation emails and updating analytics takes 3 seconds synchronously. In 90 seconds: how do you decouple this with a message queue safely?"
+  junior: "We put a Kafka or RabbitMQ queue in the middle so the API returns fast. A worker reads messages from the queue and sends the email in the background."
+  senior: "Write the order + outbox row in one DB transaction, publish asynchronously to Kafka partitioned by orderId, and return HTTP 202 in <50ms. Workers use at-least-once delivery with idempotency keys, exponential backoff, and a DLQ after 5 failures so poison pills never block a partition."
 ---
 
 ## Why it matters

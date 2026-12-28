@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=pod">pod</a> <a class="tag" href="../../../search/?tag=node">node</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your Spring Boot pod keeps getting OOMKilled (Exit 137) and restarted during rolling deploys. In 90 seconds: how do you configure memory limits, JVM flags, and probes?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We increase the Kubernetes memory limit and add a liveness probe on /actuator/health so Kubernetes restarts unhealthy pods.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Set memory requests == limits (e.g., 512Mi) with -XX:MaxRAMPercentage=75.0 so the JVM respects cgroup limits and leaves ~25% for metaspace/threads/off-heap. Separate /actuator/health/liveness from /readiness (with initialDelaySeconds/startupProbe for slow Spring boot) so a DB blip marks the pod unready instead of triggering a CrashLoopBackOff.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-ip-aur-shared-ports">Ek IP aur shared ports</a></li><li><a href="#hi-manifest">Manifest</a></li><li><a href="#hi-apply-get-aur-describe">apply, get, aur describe</a></li><li><a href="#hi-node-aur-context">Node aur context</a></li><li><a href="#hi-requests-limits-aur-qos">Requests, limits, aur QoS</a></li><li><a href="#hi-jab-pod-nahi-chalta">Jab pod nahi chalta</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Pod ke bina aap Kubernetes cluster pe apni app process start nahi kar sakte. Node woh machine hai jo pods chalati hai, aur pod woh unit hai jise scheduler us machine pe rakhta hai. Agar aap is farq ko samjhe bina node pe SSH karke seedha container chala doge, to agle restart pe Kubernetes use wapas nahi layega. Interviewer aksar shared IP, labels, aur <code>kubectl apply</code> ke baare mein poochta hai. Asli job mein aap ek chhota manifest dete ho, scheduler khud node chunta hai, aur aap pod ka IP kabhi client config mein nahi likhte.</p>
@@ -215,10 +235,30 @@ Events:
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=pod">pod</a> <a class="tag" href="../../../search/?tag=node">node</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your Spring Boot pod keeps getting OOMKilled (Exit 137) and restarted during rolling deploys. In 90 seconds: how do you configure memory limits, JVM flags, and probes?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We increase the Kubernetes memory limit and add a liveness probe on /actuator/health so Kubernetes restarts unhealthy pods.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Set memory requests == limits (e.g., 512Mi) with -XX:MaxRAMPercentage=75.0 so the JVM respects cgroup limits and leaves ~25% for metaspace/threads/off-heap. Separate /actuator/health/liveness from /readiness (with initialDelaySeconds/startupProbe for slow Spring boot) so a DB blip marks the pod unready instead of triggering a CrashLoopBackOff.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-one-ip-and-a-shared-port-table">One IP and a shared port table</a></li><li><a href="#en-the-manifest">The manifest</a></li><li><a href="#en-apply-get-and-describe">apply, get, and describe</a></li><li><a href="#en-the-node-and-the-context">The node and the context</a></li><li><a href="#en-requests-limits-and-qos">Requests, limits, and QoS</a></li><li><a href="#en-when-a-pod-does-not-run">When a pod does not run</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>You cannot start an application process on a Kubernetes cluster without a pod. A node is the machine that runs your workloads, and a pod is the smallest unit the scheduler places onto that machine. If you miss this distinction and SSH into a node to start a container directly, Kubernetes will not track or restore it on the next restart. In interviews, you will often be asked about the shared IP inside a pod, how labels work, and how <code>kubectl apply</code> behaves. Where you'll see this in a real job: you write a short manifest, let the scheduler pick a node, and never hardcode a pod IP into client configuration.</p>

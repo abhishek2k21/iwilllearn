@@ -6,6 +6,10 @@ description: "@Valid and @NotBlank reject a blank name before the method runs. T
 tags: [validation, notblank, valid]
 template: concept
 code: java
+interview:
+  prompt: "Invalid negative prices and malformed emails are reaching your service layer and failing with DB constraint 500s. In 90 seconds: how do you enforce Bean Validation cleanly?"
+  junior: "We check if fields are null or negative using if-statements inside the service method and throw a RuntimeException if something is wrong."
+  senior: "Annotate request record DTOs with Jakarta Bean Validation (@NotBlank, @Positive, @Email) and put @Valid on @RequestBody / @Validated on path/query params so invalid payloads fail fast at the controller boundary with 400 ProblemDetail. For cross-field or DB-state rules (like unique email), validate in the service and map to 409 Conflict."
 ---
 
 ## Why it matters

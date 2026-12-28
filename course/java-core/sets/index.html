@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=hashset">hashset</a> <a class="tag" href="../../../search/?tag=treeset">treeset</a> <a class="tag" href="../../../search/?tag=hashcode">hashcode</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You put mutable User objects into a HashSet, then update user.email and find set.contains(user) returns false. In 90 seconds: why did it vanish and how do HashSet vs TreeSet differ?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">HashSet uses hashCode and equals, so if the email changes the object no longer matches what was stored in the set.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">HashSet hashes into a bucket at insertion time (O(1) average); mutating a field used in hashCode()/equals() strands the object in the wrong bucket so contains()/remove() return false and leak memory. Use immutable keys/IDs in HashSet, LinkedHashSet for insertion order, or TreeSet (O(log N) Red-Black tree) when you need sorted range queries.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-bina-index-access-ke-deduplication">Bina index access ke deduplication</a></li><li><a href="#hi-hashset-ke-andar-hashcode-aur-equals-ko-trace-karna"><code>HashSet</code> ke andar <code>hashCode()</code> aur <code>equals()</code> ko trace karna</a></li><li><a href="#hi-hashset-vs-linkedhashset-vs-treeset"><code>HashSet</code> vs <code>LinkedHashSet</code> vs <code>TreeSet</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lo aap incoming webhook IDs ya active user tokens collect kar rahe ho, aur aapne unhe <code>ArrayList</code> mein daal diya. Ab har naya ID aane par yeh check karne ke liye ki yeh pehle aaya hai ya nahi, poori list scan karni padegi—har insert par O(n), jo bade data par bahut slow ho jaata hai. <code>Set</code> duplicates ko O(1) ya O(log n) mein apne aap rok deta hai.</p>
@@ -287,10 +307,30 @@ hash=2 tree=1</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=hashset">hashset</a> <a class="tag" href="../../../search/?tag=treeset">treeset</a> <a class="tag" href="../../../search/?tag=hashcode">hashcode</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You put mutable User objects into a HashSet, then update user.email and find set.contains(user) returns false. In 90 seconds: why did it vanish and how do HashSet vs TreeSet differ?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">HashSet uses hashCode and equals, so if the email changes the object no longer matches what was stored in the set.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">HashSet hashes into a bucket at insertion time (O(1) average); mutating a field used in hashCode()/equals() strands the object in the wrong bucket so contains()/remove() return false and leak memory. Use immutable keys/IDs in HashSet, LinkedHashSet for insertion order, or TreeSet (O(log N) Red-Black tree) when you need sorted range queries.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-deduplication-without-index-access">Deduplication without index access</a></li><li><a href="#en-tracing-hashcode-and-equals-inside-hashset">Tracing <code>hashCode()</code> and <code>equals()</code> inside <code>HashSet</code></a></li><li><a href="#en-hashset-vs-linkedhashset-vs-treeset"><code>HashSet</code> vs <code>LinkedHashSet</code> vs <code>TreeSet</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose you are collecting incoming webhook IDs or tracking active user tokens, and you drop them into an <code>ArrayList</code>. Every time a new ID arrives, checking whether you have already seen it requires scanning the entire list—O(n) per insert, which grinds to a halt as the list grows. A <code>Set</code> rejects duplicates automatically in O(1) or O(log n) time.</p>

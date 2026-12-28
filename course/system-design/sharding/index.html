@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=shard">shard</a> <a class="tag" href="../../../search/?tag=shard-key">shard-key</a> <a class="tag" href="../../../search/?tag=hot-shard">hot-shard</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your single Postgres primary hit 80% write CPU at 20K writes/sec. In 90 seconds: how do you pick a shard key and prevent hot shards and cross-shard joins?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We can shard the database by created_at date or split tables into multiple databases. When a query needs data from two shards, the application can query both and merge them.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I shard by high-cardinality tenant_id or user_id using hash/consistent partitioning rather than timestamp (which creates a hot tail shard). Co-locating a user's orders on the same shard keeps 95%+ queries single-shard (~5ms) while avoiding cross-shard scatter-gather; if a whale tenant hotspots, I add a salted sub-key.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-rows-rakhne-ke-teen-tareeke">Rows rakhne ke teen tareeke</a></li><li><a href="#hi-shard-key-chunna">Shard key chunna</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-capacity-aur-skew">Estimation: capacity aur skew</a></li><li><a href="#hi-code-mein-routing-aur-skew">Code mein routing aur skew</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek library room saari kitaabein rakhta hai, jab tak shelves aur counter saturate na hon. Sharding kai rooms kholta hai aur reader ko sahi room bhejta hai — sirf tab, jab reader ko room pata ho.</p>
@@ -233,10 +253,30 @@ shard 3 holds 2 users</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=shard">shard</a> <a class="tag" href="../../../search/?tag=shard-key">shard-key</a> <a class="tag" href="../../../search/?tag=hot-shard">hot-shard</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your single Postgres primary hit 80% write CPU at 20K writes/sec. In 90 seconds: how do you pick a shard key and prevent hot shards and cross-shard joins?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We can shard the database by created_at date or split tables into multiple databases. When a query needs data from two shards, the application can query both and merge them.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I shard by high-cardinality tenant_id or user_id using hash/consistent partitioning rather than timestamp (which creates a hot tail shard). Co-locating a user's orders on the same shard keeps 95%+ queries single-shard (~5ms) while avoiding cross-shard scatter-gather; if a whale tenant hotspots, I add a salted sub-key.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-three-ways-to-place-rows">Three ways to place rows</a></li><li><a href="#en-choosing-the-shard-key">Choosing the shard key</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-capacity-and-skew">Estimation: capacity and skew</a></li><li><a href="#en-routing-and-skew-in-code">Routing and skew in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>One library room holds every book until the shelves and the single counter saturate. Sharding opens several rooms and sends each reader to the room that owns their book — but only if the reader knows which room to ask.</p>

@@ -5,6 +5,10 @@ section: sql
 description: "Read EXPLAIN and EXPLAIN ANALYZE in PostgreSQL, MySQL, and SQLite, refresh stats with ANALYZE TABLE t, and avoid index-breaking expressions."
 tags: ["sql","explain","index","analyze","optimization"]
 code: none
+interview:
+  prompt: "A query filtering WHERE LOWER(email) = 'a@b.com' AND created_at >= '2026-01-01' takes 4 seconds on 10M rows despite an index on (email, created_at). In 90 seconds: how do you diagnose and fix it?"
+  junior: "We should run EXPLAIN and maybe add more indexes or increase database RAM so the query runs faster."
+  senior: "Run EXPLAIN (ANALYZE, BUFFERS) and check for Seq Scan: wrapping email in LOWER(email) makes the B-tree index non-sargable, and SELECT * forces extra heap fetches. Fix with a functional/expression index on LOWER(email) (or citext), keep equality columns before range columns in composite indexes, and use keyset pagination instead of high-OFFSET."
 ---
 
 ## Why it matters

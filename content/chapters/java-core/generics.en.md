@@ -5,6 +5,10 @@ section: java-core
 description: Generics add compile-time type safety with type parameters like <T> and bounds like <T extends Comparable<T>>, while compile-time type erasure removes <T> (leaving Signature metadata in bytecode).
 tags: [generics, erasure, bounds]
 template: concept
+interview:
+  prompt: "Why does List<Dog> not extend List<Animal> in Java, and when do you use <? extends T> vs <? super T>? Answer in 90 seconds."
+  junior: "Generics enforce type safety at compile time. Extends means subclasses and super means parent classes, so we use them when we want flexible types."
+  senior: "Java generics are invariant (unlike arrays) because if List<Dog> were a List<Animal>, you could insert a Cat and cause heap pollution at runtime (erasure). Follow PECS: Producer Extends (<? extends T> when reading T safely), Consumer Super (<? super T> when writing T safely), as in Collections.copy(dest<? super T>, src<? extends T>)."
 ---
 
 ## Why it matters

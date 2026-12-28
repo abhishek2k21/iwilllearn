@@ -5,6 +5,10 @@ section: system-design
 description: "50M daily users roz 20 messages bhejein to lagbhag 12,000 messages/s bante hain; ordering har conversation ki apni hoti hai, aur read receipts ke liye har user ka ek watermark kaafi hai."
 tags: [chat, websocket, fanout]
 code: java
+interview:
+  prompt: "Design 1-on-1 real-time chat for 10M concurrent users with offline delivery. In 90 seconds: how do you route messages across WebSocket servers and store history?"
+  junior: "Users connect via WebSocket to the server and we save messages in MySQL. When user A sends a message to B, the server looks up B's socket and sends it."
+  senior: "Gateway servers hold stateful WebSocket connections and register userId -> gatewayId in Redis (with heartbeats). Messages persist to Cassandra/ScyllaDB partitioned by (chat_id, bucket) with Snowflake IDs for ordering, then route via pub/sub to B's gateway (or push notification if offline) with client acks."
 ---
 
 ## Why it matters

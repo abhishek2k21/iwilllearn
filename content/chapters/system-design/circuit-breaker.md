@@ -5,6 +5,10 @@ section: system-design
 description: "Services ke liye ghar wala MCB: CLOSED, OPEN aur HALF_OPEN states, window ka hisaab, half-open permits, imaandaar fallback aur retry ka rishta."
 tags: ["breaker","failure","half-open"]
 code: java
+interview:
+  prompt: "A downstream tax API is hanging for 10 seconds per call and exhausting your caller threads. In 90 seconds: how does a circuit breaker protect your service, and what breaks in HALF_OPEN?"
+  junior: "We wrap the API call in a circuit breaker with a 50% failure threshold. When it opens, requests fail fast, and after a few seconds it lets requests through again."
+  senior: "Pair a 2s per-call timeout with a breaker (window=20 calls, failureThreshold=50%, cooldown=30s) so failing dependencies trip OPEN and fast-fail in <1ms. In HALF_OPEN, cap probe permits (e.g., 2) and always release permits in a finally block—otherwise an exception or interrupt wedges HALF_OPEN at 0 permits forever."
 ---
 
 ## Why it matters

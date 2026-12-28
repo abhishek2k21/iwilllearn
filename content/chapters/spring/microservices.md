@@ -6,6 +6,10 @@ description: "Order service pay service ko idempotency key ke saath call karti h
 tags: ["microservices", "restclient", "retry", "idempotency"]
 code: none
 template: concept
+interview:
+  prompt: "Your OrderService needs to save an order in Postgres and publish an OrderCreated event to Kafka atomically. In 90 seconds: how do you avoid dual-write inconsistency?"
+  junior: "Inside the @Transactional method we save the order to Postgres and then call kafkaTemplate.send(). If Kafka fails, the transaction rolls back."
+  senior: "Calling Kafka inside @Transactional risks holding DB locks during network waits or committing DB after a failed async send. Use the Transactional Outbox pattern: write the order + outbox row in one local DB transaction, let a relay publish to Kafka with an eventId header only after broker ack, and make consumers idempotent via a dedupe table."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "10M payments a day is about 116/s and 580/s at peak; idempotency keys stop retry charges, and a double-entry ledger keeps debits equal to credits."
 tags: [ledger, idempotency, webhook, reconciliation]
 code: java
+interview:
+  prompt: "A user clicks Pay, the PSP charges their card, but the network drops before your server saves the response. In 90 seconds: how do you prevent double-charges and reconcile state?"
+  junior: "We save the payment in the database before calling the payment gateway, and if it times out we ask the user to try again and check the status later."
+  senior: "Assign a deterministic Idempotency-Key per payment attempt, persist a PENDING ledger row (double-entry) before calling the PSP, and treat timeouts as UNKNOWN—never retry with a new key. Resolve via async PSP webhooks + a 15-minute reconciliation job, using optimistic locking on state transitions."
 ---
 
 ## Why it matters

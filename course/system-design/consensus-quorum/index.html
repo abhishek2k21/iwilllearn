@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=consensus">consensus</a> <a class="tag" href="../../../search/?tag=quorum">quorum</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You have a 5-node replicated store and 2 nodes lose network connectivity. In 90 seconds: how does quorum math (R + W &gt; N) keep reads consistent and prevent split-brain?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We write to the leader and replicate to followers. If 2 nodes go down, the other 3 can still work because most nodes are up, and we just read from any node.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">With N=5, Raft/quorum requires majority floor(5/2)+1 = 3 nodes (W=3, R=3 -&gt; R+W=6 &gt; 5), so the minority 2-node partition cannot elect a leader or accept writes (no split-brain). The trade-off is higher write latency (wait for 3 acks) and zero availability if 3 nodes fail.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-quorum-math-n-r-aur-w">Quorum math: N, R aur W</a></li><li><a href="#hi-r-w-n-ke-baad-bhi-stale-data-kab-milta-hai">R + W &gt; N ke baad bhi stale data kab milta hai</a></li><li><a href="#hi-raft-aur-paxos-unki-shape">Raft aur Paxos, unki shape</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-sizing-aur-commit-latency">Estimation: sizing aur commit latency</a></li><li><a href="#hi-code-mein-quorum-math">Code mein quorum math</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Paanch committee members sign karein tabhi decision count hota hai, aur wahi paanch log do kamron mein do majorities bana hi nahi sakte. Isi se nodes ek leader aur writes ke ek order par raazi hote hain, crash ya network split ke bawajood. Yeh na ho toh dono sides leader bankar takraane wali writes accept kar sakti hain: split-brain. Asli job mein: metadata stores, lock services, aur primary decide karne wala control plane.</p>
@@ -247,10 +267,30 @@ minority votes=2 leader=false</code></pre></figure>
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=consensus">consensus</a> <a class="tag" href="../../../search/?tag=quorum">quorum</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You have a 5-node replicated store and 2 nodes lose network connectivity. In 90 seconds: how does quorum math (R + W &gt; N) keep reads consistent and prevent split-brain?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We write to the leader and replicate to followers. If 2 nodes go down, the other 3 can still work because most nodes are up, and we just read from any node.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">With N=5, Raft/quorum requires majority floor(5/2)+1 = 3 nodes (W=3, R=3 -&gt; R+W=6 &gt; 5), so the minority 2-node partition cannot elect a leader or accept writes (no split-brain). The trade-off is higher write latency (wait for 3 acks) and zero availability if 3 nodes fail.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-quorum-math-n-r-and-w">Quorum math: N, R, and W</a></li><li><a href="#en-when-r-w-n-still-serves-stale-data">When R + W &gt; N still serves stale data</a></li><li><a href="#en-raft-and-paxos-the-shape">Raft and Paxos, the shape</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-sizing-and-commit-latency">Estimation: sizing and commit latency</a></li><li><a href="#en-quorum-math-in-code">Quorum math in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Five committee members must sign a decision before it counts, and the same five people cannot form two different majorities in two separate rooms. That one fact is how distributed nodes agree on a single leader and a single order of writes, even when some nodes crash or the network splits. Without it, two sides can both crown a leader and accept conflicting writes, which is split-brain. Where you'll see this in a real job: metadata stores, lock services, and the control plane that decides who the primary is.</p>

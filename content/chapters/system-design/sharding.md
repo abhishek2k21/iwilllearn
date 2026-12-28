@@ -5,6 +5,10 @@ section: system-design
 description: "Shard key ka chunav, range vs hash vs directory sharding, hot shard aur celebrity problem, resharding ki takleef, aur cross-shard joins aur transactions."
 tags: [shard, shard-key, hot-shard]
 code: java
+interview:
+  prompt: "Your single Postgres primary hit 80% write CPU at 20K writes/sec. In 90 seconds: how do you pick a shard key and prevent hot shards and cross-shard joins?"
+  junior: "We can shard the database by created_at date or split tables into multiple databases. When a query needs data from two shards, the application can query both and merge them."
+  senior: "I shard by high-cardinality tenant_id or user_id using hash/consistent partitioning rather than timestamp (which creates a hot tail shard). Co-locating a user's orders on the same shard keeps 95%+ queries single-shard (~5ms) while avoiding cross-shard scatter-gather; if a whale tenant hotspots, I add a salted sub-key."
 ---
 
 ## Why it matters

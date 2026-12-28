@@ -5,6 +5,10 @@ section: java-core
 description: A Stream processes collections via lazy intermediate operations (filter, map) and one terminal operation (reduce, collect), leaving the source unmutated by default.
 tags: [stream, filter, map, reduce]
 template: concept
+interview:
+  prompt: "A teammate converted a hot loop processing 500 items into parallelStream() and added side-effect mutations to an ArrayList. In 90 seconds: what breaks and when should you use Streams?"
+  junior: "parallelStream() uses multiple threads so it is faster for lists. We just need to be careful or use synchronized when adding elements."
+  senior: "Mutating a shared ArrayList inside parallelStream() causes race conditions and lost elements, and for 500 items ForkJoinPool splitting overhead makes parallel slower than a plain for-loop. Use sequential streams for readable filter/map/collect pipelines with pure stateless lambdas, and reserve parallelStream() for CPU-bound 100K+ element workloads."
 ---
 
 ## Why it matters

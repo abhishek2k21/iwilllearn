@@ -4,6 +4,10 @@ slug: graphs-bfs-dfs
 section: dsa
 description: Adjacency list, DFS, BFS, disconnected components, directed edges, and 2D grid graphs.
 tags: [graph, dfs, bfs]
+interview:
+  prompt: "Given a social graph of 1M users, find the shortest hop path between two users vs detect a cycle in a dependency graph. In 90 seconds: BFS vs DFS — which do you pick and what breaks without visited tracking?"
+  junior: "Both BFS and DFS traverse the graph in O(V + E). We can use DFS for both, just keeping a visited set so we don't loop forever."
+  senior: "Use BFS (queue) for unweighted shortest path because it explores level-by-level and guarantees the minimum hops on first visit in O(V + E). For directed cycle detection, a single visited set fails on diamond DAGs—use 3-state coloring (unvisited, visiting/in-stack, visited) in DFS, and mark visited on enqueue in BFS to avoid exponential duplicate pushes."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Pod sabse chhoti unit hai jo Kubernetes chalata hai. Node woh mach
 tags: ["kubernetes", "pod", "node"]
 code: none
 template: concept
+interview:
+  prompt: "Your Spring Boot pod keeps getting OOMKilled (Exit 137) and restarted during rolling deploys. In 90 seconds: how do you configure memory limits, JVM flags, and probes?"
+  junior: "We increase the Kubernetes memory limit and add a liveness probe on /actuator/health so Kubernetes restarts unhealthy pods."
+  senior: "Set memory requests == limits (e.g., 512Mi) with -XX:MaxRAMPercentage=75.0 so the JVM respects cgroup limits and leaves ~25% for metaspace/threads/off-heap. Separate /actuator/health/liveness from /readiness (with initialDelaySeconds/startupProbe for slow Spring boot) so a DB blip marks the pod unready instead of triggering a CrashLoopBackOff."
 ---
 
 ## Why it matters

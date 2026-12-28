@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=actuator">actuator</a> <a class="tag" href="../../../search/?tag=health">health</a> <a class="tag" href="../../../search/?tag=logging">logging</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A production Spring Boot pod is getting killed by Kubernetes during traffic spikes and you cannot trace requests across services. In 90 seconds: how do you configure probes, metrics, and logs?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We enable all Actuator endpoints in application.yml and add System.out.println or log.info in every controller to debug requests.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Expose only health (with separate /actuator/health/liveness and /readiness probes so DB blips don't restart pods), prometheus, and info—never dump env/heap publicly. Emit structured JSON logs via SLF4J/Logback with MDC traceId/spanId propagated across HTTP/Kafka, and track Micrometer p99 latency + HikariCP active connections.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-pom">Pehle pom</a></li><li><a href="#hi-sirf-health-kholo">Sirf health kholo</a></li><li><a href="#hi-metrics-aur-micrometer">Metrics aur Micrometer</a></li><li><a href="#hi-log-level">Log level</a></li><li><a href="#hi-cache-cacheable">Cache: @Cacheable</a></li><li><a href="#hi-async-scheduling-aur-events">Async, scheduling, aur events</a></li><li><a href="#hi-graceful-shutdown">Graceful shutdown</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho hospital ka monitor hai. Mareez ke andar kya ho raha hai, woh screen par dikhta hai — bina operation kiye. Actuator wahi monitor hai: service zinda hai ya nahi, kitni requests aayi, yeh bahar se dikhta hai. Par monitor ke saare button public kar doge toh koi bhi andar ki report padh lega.</p>
@@ -501,10 +521,30 @@ Meera
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=actuator">actuator</a> <a class="tag" href="../../../search/?tag=health">health</a> <a class="tag" href="../../../search/?tag=logging">logging</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A production Spring Boot pod is getting killed by Kubernetes during traffic spikes and you cannot trace requests across services. In 90 seconds: how do you configure probes, metrics, and logs?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We enable all Actuator endpoints in application.yml and add System.out.println or log.info in every controller to debug requests.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Expose only health (with separate /actuator/health/liveness and /readiness probes so DB blips don't restart pods), prometheus, and info—never dump env/heap publicly. Emit structured JSON logs via SLF4J/Logback with MDC traceId/spanId propagated across HTTP/Kafka, and track Micrometer p99 latency + HikariCP active connections.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-first-the-pom">First the pom</a></li><li><a href="#en-expose-only-health">Expose only health</a></li><li><a href="#en-metrics-and-micrometer">Metrics and Micrometer</a></li><li><a href="#en-log-level">Log level</a></li><li><a href="#en-cache-cacheable">Cache: @Cacheable</a></li><li><a href="#en-async-scheduling-and-events">Async, scheduling, and events</a></li><li><a href="#en-graceful-shutdown">Graceful shutdown</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of a hospital monitor. What is happening inside the patient shows on a screen — without operating. Actuator is that monitor: whether the service is alive and how many requests arrived is visible from outside. But put every monitor button in public and anyone can read the inside report.</p>

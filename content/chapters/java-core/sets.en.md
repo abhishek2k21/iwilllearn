@@ -5,6 +5,10 @@ section: java-core
 description: A Set stores unique values with no duplicates, while HashSet, LinkedHashSet, and TreeSet differ in ordering.
 tags: [hashset, treeset, hashcode]
 template: concept
+interview:
+  prompt: "You put mutable User objects into a HashSet, then update user.email and find set.contains(user) returns false. In 90 seconds: why did it vanish and how do HashSet vs TreeSet differ?"
+  junior: "HashSet uses hashCode and equals, so if the email changes the object no longer matches what was stored in the set."
+  senior: "HashSet hashes into a bucket at insertion time (O(1) average); mutating a field used in hashCode()/equals() strands the object in the wrong bucket so contains()/remove() return false and leak memory. Use immutable keys/IDs in HashSet, LinkedHashSet for insertion order, or TreeSet (O(log N) Red-Black tree) when you need sorted range queries."
 ---
 
 ## Why it matters

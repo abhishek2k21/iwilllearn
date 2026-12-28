@@ -6,6 +6,10 @@ description: "EC2 is a virtual machine. ami-placeholder is not a real AMI id, an
 tags: ["ec2", "aws", "ami"]
 code: none
 template: concept
+interview:
+  prompt: "You are deploying a stateless Spring Boot API on EC2 behind an ALB. In 90 seconds: how do you secure credentials, restrict network access, and survive an AZ outage?"
+  junior: "We put AWS access keys in application.yml on an EC2 instance, open port 8080 to 0.0.0.0/0, and keep an EBS snapshot for backup."
+  senior: "Never store static IAM keys on EC2—attach an IAM Instance Profile with least-privilege permissions. Place EC2 instances in private subnets across >=2 AZs behind an Auto Scaling Group + public ALB, restrict the instance Security Group to accept 8080 only from the ALB Security Group (never 0.0.0.0/0), and front RDS in private subnets."
 ---
 
 ## Why it matters

@@ -4,6 +4,10 @@ slug: sliding-window
 section: dsa
 description: The largest sum in a fixed window, and the longest substring with no repeated letter.
 tags: [sliding-window, substring]
+interview:
+  prompt: "Find the longest substring without repeating characters in a stream of 1M chars. In 90 seconds: how does a sliding window stay O(N), and what breaks if the input has negative numbers (for subarray sum)?"
+  junior: "We expand the right pointer and if we see a duplicate we reset the window from the start, checking all substrings in O(N^2) worst case."
+  senior: "Maintain a window [left, right] with a last-seen index map/array (int[128] for ASCII): on duplicate, jump left = Math.max(left, lastSeen[c] + 1) so each pointer moves at most N times -> O(N) time, O(1) ASCII space. Crucial guard: shrinking sliding window works only for monotonic conditions (positive numbers); negative numbers in subarray-sum require prefix-sum + HashMap instead."
 ---
 
 ## Why it matters

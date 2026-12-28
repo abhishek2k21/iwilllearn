@@ -5,6 +5,10 @@ section: system-design
 description: "Majority quorums, R + W > N and its caveats, Raft leader election and log replication, Paxos shape, and odd cluster sizing."
 tags: ["consensus", "quorum"]
 code: java
+interview:
+  prompt: "You have a 5-node replicated store and 2 nodes lose network connectivity. In 90 seconds: how does quorum math (R + W > N) keep reads consistent and prevent split-brain?"
+  junior: "We write to the leader and replicate to followers. If 2 nodes go down, the other 3 can still work because most nodes are up, and we just read from any node."
+  senior: "With N=5, Raft/quorum requires majority floor(5/2)+1 = 3 nodes (W=3, R=3 -> R+W=6 > 5), so the minority 2-node partition cannot elect a leader or accept writes (no split-brain). The trade-off is higher write latency (wait for 3 acks) and zero availability if 3 nodes fail."
 ---
 
 ## Why it matters

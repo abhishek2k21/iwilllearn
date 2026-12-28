@@ -4,6 +4,10 @@ slug: two-pointers
 section: dsa
 description: Sorted line ke dono ends se pair sum, palindrome check, aur same-direction slow/fast pointers.
 tags: [two-pointers, pair, palindrome]
+interview:
+  prompt: "Given a sorted array of 100K integers, find two numbers summing to target in O(1) extra space. In 90 seconds: why do two pointers beat hashing here, and how do you avoid duplicate pairs?"
+  junior: "We can use a HashMap to check target - num in O(N) time, or two nested loops if we cannot use extra memory."
+  senior: "On an already sorted array, opposite-end two pointers (left=0, right=n-1) achieve O(N) time and O(1) space (beating HashMap's O(N) memory and hash overhead). Move left++ when sum < target and right-- when sum > target; for 3Sum/unique pairs, skip adjacent equal elements after finding a match so duplicates never enter the result."
 ---
 
 ## Why it matters

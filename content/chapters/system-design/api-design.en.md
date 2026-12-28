@@ -5,6 +5,10 @@ section: system-design
 description: "Resource modelling, cursor vs offset pagination, idempotency keys, the ProblemDetail error shape, rate-limit headers, versioning and backward compatibility."
 tags: ["api","http","status"]
 code: java
+interview:
+  prompt: "Mobile clients are breaking whenever you add fields or retry POST /orders on flaky 4G. In 90 seconds: how do you design versioning, pagination, and safe retries?"
+  junior: "We put /v1/ in the URL and return all orders in a JSON array. If a POST fails, the mobile app can just retry the request until it gets 200 OK."
+  senior: "Use additive JSON evolution (never remove/rename fields in v1), cursor-based pagination (limit <= 100, O(1) seek vs OFFSET), and a client-generated Idempotency-Key header stored in Redis/DB for 24h on POSTs so 4G retries never double-charge; return RFC 9457 ProblemDetail on 4xx/5xx."
 ---
 
 ## Why it matters

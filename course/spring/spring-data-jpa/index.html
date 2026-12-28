@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jpa">jpa</a> <a class="tag" href="../../../search/?tag=entity">entity</a> <a class="tag" href="../../../search/?tag=repository">repository</a> <a class="tag" href="../../../search/?tag=page">page</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your GET /orders endpoint fires 101 SQL queries for 100 orders and opens DB connections during JSON serialization. In 90 seconds: how do you fix N+1 queries and connection hogging?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We can change the relationship to FetchType.EAGER so Hibernate loads everything together, and keep open-in-view enabled so lazy fields don't fail.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Never switch to EAGER globally (causes Cartesian explosion on unrelated queries). Disable spring.jpa.open-in-view=false so DB connections close before view/JSON rendering, and fix the specific query with @EntityGraph or JOIN FETCH (or batch_fetch_size=50 for paginated collections), reducing 101 queries to 1–2.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-row-aur-id">Row aur id</a></li><li><a href="#hi-do-tables">Do tables</a></li><li><a href="#hi-page">Page</a></li><li><a href="#hi-n1-query-count-sach-bolta-hai">N+1: query count sach bolta hai</a></li><li><a href="#hi-persistence-context-aur-dirty-checking">Persistence context aur dirty checking</a></li><li><a href="#hi-query-equalshashcode-version-auditing">@Query, equals/hashCode, @Version, auditing</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Counter par khada translator socho. Tum Java objects bolte ho; database rows aur SQL bolta hai. JPA translator hai, aur Spring Data translator ki roz wali lines tumhare liye likh deta hai.</p>
@@ -462,10 +482,30 @@ Meera</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jpa">jpa</a> <a class="tag" href="../../../search/?tag=entity">entity</a> <a class="tag" href="../../../search/?tag=repository">repository</a> <a class="tag" href="../../../search/?tag=page">page</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your GET /orders endpoint fires 101 SQL queries for 100 orders and opens DB connections during JSON serialization. In 90 seconds: how do you fix N+1 queries and connection hogging?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We can change the relationship to FetchType.EAGER so Hibernate loads everything together, and keep open-in-view enabled so lazy fields don't fail.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Never switch to EAGER globally (causes Cartesian explosion on unrelated queries). Disable spring.jpa.open-in-view=false so DB connections close before view/JSON rendering, and fix the specific query with @EntityGraph or JOIN FETCH (or batch_fetch_size=50 for paginated collections), reducing 101 queries to 1–2.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-row-and-the-id">The row and the id</a></li><li><a href="#en-two-tables">Two tables</a></li><li><a href="#en-the-page">The page</a></li><li><a href="#en-n1-the-query-count-tells-the-truth">N+1: the query count tells the truth</a></li><li><a href="#en-persistence-context-and-dirty-checking">Persistence context and dirty checking</a></li><li><a href="#en-query-equalshashcode-version-auditing">@Query, equals/hashCode, @Version, auditing</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of a translator at a counter. You speak Java objects; the database speaks rows and SQL. JPA is the translator, and Spring Data writes the translator's routine lines for you.</p>

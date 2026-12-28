@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=analyze">analyze</a> <a class="tag" href="../../../search/?tag=optimization">optimization</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A query filtering WHERE LOWER(email) = 'a@b.com' AND created_at &gt;= '2026-01-01' takes 4 seconds on 10M rows despite an index on (email, created_at). In 90 seconds: how do you diagnose and fix it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We should run EXPLAIN and maybe add more indexes or increase database RAM so the query runs faster.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Run EXPLAIN (ANALYZE, BUFFERS) and check for Seq Scan: wrapping email in LOWER(email) makes the B-tree index non-sargable, and SELECT * forces extra heap fetches. Fix with a functional/expression index on LOWER(email) (or citext), keep equality columns before range columns in composite indexes, and use keyset pagination instead of high-OFFSET.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-primary-key-search-vs-bina-index-wala-scan-dialect-sqlite-3">1. Primary key search vs bina index wala scan (Dialect: SQLite 3)</a></li><li><a href="#hi-2-lowername-plain-name-index-ko-kyun-skip-karta-hai-dialect-sqlite-3">2. <code>LOWER(name)</code> plain <code>name</code> index ko kyun skip karta hai (Dialect: SQLite 3)</a></li><li><a href="#hi-3-expression-index-se-isko-theek-karna-dialect-sqlite-3-postgresql-aur-mysql-8-mein-bhi-chalta-hai">3. Expression index se isko theek karna (Dialect: SQLite 3; PostgreSQL aur MySQL 8+ mein bhi chalta hai)</a></li><li><a href="#hi-4-postgresql-aur-mysql-mein-asli-explain-output-padhna-dialects-postgresql-mysql-8">4. PostgreSQL aur MySQL mein asli <code>EXPLAIN</code> output padhna (Dialects: PostgreSQL, MySQL 8+)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek query bilkul sahi rows lauta sakti hai aur phir bhi production server ko slow kar sakti hai. Chhah rows par full table scan microseconds mein khatam ho jaata hai, par ek crore rows par wahi plan disk I/O bhar deta hai aur har API request rok deta hai. Real-world engineering mein kisi slow endpoint par pehla kadam andaze se index lagana nahi balki <code>EXPLAIN</code> padhna hota hai; interviews mein PostgreSQL aur MySQL ka <code>EXPLAIN</code> padhna, function lagane par index kyun skip hota hai, aur planner stats refresh karne ka syntax poochha jaata hai.</p>
@@ -223,10 +243,30 @@ EXPLAIN SELECT name FROM dish WHERE id = 1;
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=analyze">analyze</a> <a class="tag" href="../../../search/?tag=optimization">optimization</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A query filtering WHERE LOWER(email) = 'a@b.com' AND created_at &gt;= '2026-01-01' takes 4 seconds on 10M rows despite an index on (email, created_at). In 90 seconds: how do you diagnose and fix it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We should run EXPLAIN and maybe add more indexes or increase database RAM so the query runs faster.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Run EXPLAIN (ANALYZE, BUFFERS) and check for Seq Scan: wrapping email in LOWER(email) makes the B-tree index non-sargable, and SELECT * forces extra heap fetches. Fix with a functional/expression index on LOWER(email) (or citext), keep equality columns before range columns in composite indexes, and use keyset pagination instead of high-OFFSET.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-primary-key-search-vs-unindexed-scan-dialect-sqlite-3">1. Primary key search vs unindexed scan (Dialect: SQLite 3)</a></li><li><a href="#en-2-why-lowername-skips-a-plain-name-index-dialect-sqlite-3">2. Why <code>LOWER(name)</code> skips a plain <code>name</code> index (Dialect: SQLite 3)</a></li><li><a href="#en-3-fixing-it-with-an-expression-index-dialect-sqlite-3-also-supported-in-postgresql-and-mysql-8">3. Fixing it with an expression index (Dialect: SQLite 3; also supported in PostgreSQL and MySQL 8+)</a></li><li><a href="#en-4-reading-real-explain-output-in-postgresql-and-mysql-dialects-postgresql-mysql-8">4. Reading real <code>EXPLAIN</code> output in PostgreSQL and MySQL (Dialects: PostgreSQL, MySQL 8+)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A query can return the exact right rows and still bring a production server to its knees. On six rows, a full table scan finishes in microseconds; on ten million rows, that same plan saturates disk I/O and stalls every API request. In real-world engineering, the first move on a slow endpoint is reading <code>EXPLAIN</code>, not guessing indexes; in interviews, you will be asked how to read <code>EXPLAIN</code> output in PostgreSQL and MySQL, why wrapping an indexed column in a function breaks index usage, and how refreshing planner statistics differs across engines.</p>

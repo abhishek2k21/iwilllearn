@@ -5,6 +5,10 @@ section: java-core
 description: start naye thread par kaam chalaata hai jabki run caller thread par rehta hai; synchronized compound updates bachata hai aur volatile visibility deta hai.
 tags: [thread, runnable, synchronized, volatile]
 template: concept
+interview:
+  prompt: "Two threads increment a shared counter 10,000 times using volatile int count, yet the final sum is ~14,200. In 90 seconds: why did volatile fail and how do you fix it?"
+  junior: "volatile makes the variable thread-safe by reading from main memory, so maybe the threads still had timing issues and we should use synchronized."
+  senior: "volatile guarantees visibility and happens-before ordering, NOT atomicity—count++ is a 3-step read-modify-write race. Use AtomicInteger (lock-free CAS) for single-variable counters, LongAdder under high contention (striped cells), or synchronized/ReentrantLock when updating multiple invariants together."
 ---
 
 ## Why it matters

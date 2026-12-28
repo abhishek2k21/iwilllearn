@@ -5,6 +5,10 @@ section: sql
 description: "Normalization ka matlab hai ek fact ek hi jagah rehta hai. Dosa ki 120 dish pe ek baar."
 tags: ["sql","normalization","3nf"]
 code: none
+interview:
+  prompt: "An orders table stores customer_name, customer_email, and comma-separated product_ids. In 90 seconds: which normal forms are violated, and when would you intentionally denormalize?"
+  junior: "Comma-separated values violate 1NF and duplicate customer info violates 2NF/3NF, so we should always normalize everything into 3NF tables."
+  senior: "Comma-separated product_ids violate 1NF (non-atomic, unindexable), and storing customer_email on every order violates 3NF (transitive dependency -> update anomalies). Normalize to 3NF with an order_items join table for write integrity, and selectively denormalize read-only snapshots (like unit_price_at_purchase or a precomputed order_count) only when read latency/join cost justifies sync overhead."
 ---
 
 ## Why it matters

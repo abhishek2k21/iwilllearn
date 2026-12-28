@@ -6,6 +6,10 @@ description: Test ek chhota program hai jo ek result lock karta hai, taaki agla 
 tags: [junit, mockito, webmvctest]
 template: concept
 code: java
+interview:
+  prompt: "Your Spring Boot test suite takes 4 minutes because every test uses @SpringBootTest. In 90 seconds: how do you split unit, slice, and integration tests?"
+  junior: "We use @SpringBootTest on all test classes with H2 database and Mockito mocks so everything runs with the real Spring context."
+  senior: "Keep 70%+ as plain JUnit 5 + Mockito unit tests (<50ms, no Spring context). Use @WebMvcTest with @MockitoBean for controller/security slices, @DataJpaTest with @ServiceConnection Testcontainers Postgres for real SQL/Flyway checks, and reserve @SpringBootTest for 2–3 end-to-end smoke flows."
 ---
 
 ## Why it matters

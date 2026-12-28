@@ -6,6 +6,10 @@ description: An entity is a row. findByName is the query for that name. The page
 tags: [jpa, entity, repository, page]
 template: concept
 code: java
+interview:
+  prompt: "Your GET /orders endpoint fires 101 SQL queries for 100 orders and opens DB connections during JSON serialization. In 90 seconds: how do you fix N+1 queries and connection hogging?"
+  junior: "We can change the relationship to FetchType.EAGER so Hibernate loads everything together, and keep open-in-view enabled so lazy fields don't fail."
+  senior: "Never switch to EAGER globally (causes Cartesian explosion on unrelated queries). Disable spring.jpa.open-in-view=false so DB connections close before view/JSON rendering, and fix the specific query with @EntityGraph or JOIN FETCH (or batch_fetch_size=50 for paginated collections), reducing 101 queries to 1–2."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "L4 vs L7 routing, round-robin, least-connections and consistent hashing, health-check damping, sticky sessions, draining, and making the balancer itself redundant."
 tags: ["load-balancer","round-robin","health-check"]
 code: java
+interview:
+  prompt: "Your stateless API pods behind an L7 load balancer are seeing uneven CPU and dropped requests during deploys. In 90 seconds: which routing algorithm and health checks do you configure?"
+  junior: "We use round-robin on the load balancer so every server gets equal requests. If a server crashes, the load balancer will detect it and stop sending traffic after a while."
+  senior: "For heterogeneous request costs I pick least-connections over round-robin so slow requests do not pile onto one pod. I pair HTTP /readyz readiness probes (every 5s, 2-failure threshold) with connection draining (30s pre-stop) during rolling deploys, avoiding L4-only checks that miss deadlocked app threads."
 ---
 
 ## Why it matters

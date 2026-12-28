@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=load-balancer">load-balancer</a> <a class="tag" href="../../../search/?tag=round-robin">round-robin</a> <a class="tag" href="../../../search/?tag=health-check">health-check</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your stateless API pods behind an L7 load balancer are seeing uneven CPU and dropped requests during deploys. In 90 seconds: which routing algorithm and health checks do you configure?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We use round-robin on the load balancer so every server gets equal requests. If a server crashes, the load balancer will detect it and stop sending traffic after a while.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">For heterogeneous request costs I pick least-connections over round-robin so slow requests do not pile onto one pod. I pair HTTP /readyz readiness probes (every 5s, 2-failure threshold) with connection draining (30s pre-stop) during rolling deploys, avoiding L4-only checks that miss deadlocked app threads.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-l4-vs-l7-balancer-kya-dekh-sakta-hai">L4 vs L7: balancer kya dekh sakta hai</a></li><li><a href="#hi-server-kaise-chunein-teen-algorithms-ek-table">Server kaise chunein: teen algorithms, ek table</a></li><li><a href="#hi-health-checks-flapping-aur-damping">Health checks, flapping aur damping</a></li><li><a href="#hi-sticky-sessions-aur-connection-draining">Sticky sessions aur connection draining</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-ek-failure-ki-gunjaish">Estimation: ek failure ki gunjaish</a></li><li><a href="#hi-code-mein-round-robin-aur-least-connections">Code mein round-robin aur least connections</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek reception desk hai jiske paas khaali rooms ki list hai: har guest desk se poochta hai, aur desk har guest ko us room mein bhejta hai jo sach mein khaali hai. Load balancer servers ke liye wahi desk hai, aur servers woh rooms hain.</p>
@@ -248,10 +268,30 @@ drain tick 3: new=0 left=0</code></pre></figure>
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=load-balancer">load-balancer</a> <a class="tag" href="../../../search/?tag=round-robin">round-robin</a> <a class="tag" href="../../../search/?tag=health-check">health-check</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your stateless API pods behind an L7 load balancer are seeing uneven CPU and dropped requests during deploys. In 90 seconds: which routing algorithm and health checks do you configure?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We use round-robin on the load balancer so every server gets equal requests. If a server crashes, the load balancer will detect it and stop sending traffic after a while.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">For heterogeneous request costs I pick least-connections over round-robin so slow requests do not pile onto one pod. I pair HTTP /readyz readiness probes (every 5s, 2-failure threshold) with connection draining (30s pre-stop) during rolling deploys, avoiding L4-only checks that miss deadlocked app threads.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-l4-vs-l7-what-the-balancer-can-see">L4 vs L7: what the balancer can see</a></li><li><a href="#en-choosing-a-server-three-algorithms-one-table">Choosing a server: three algorithms, one table</a></li><li><a href="#en-health-checks-flapping-and-damping">Health checks, flapping, and damping</a></li><li><a href="#en-sticky-sessions-and-connection-draining">Sticky sessions and connection draining</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-headroom-for-one-failure">Estimation: headroom for one failure</a></li><li><a href="#en-round-robin-and-least-connections-in-code">Round-robin and least connections in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>One reception desk with a list of free rooms: every guest asks the desk, and the desk sends each guest to a room that is actually free. A load balancer is that desk for servers, and the servers are the rooms.</p>

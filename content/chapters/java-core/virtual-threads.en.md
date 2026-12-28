@@ -6,6 +6,10 @@ description: "Virtual threads are lightweight JVM-managed threads (Java 21+) tha
 tags: ["virtual-thread", "join", "atomic"]
 code: java
 template: concept
+interview:
+  prompt: "You migrated a blocking Spring service to Java 21 virtual threads, but throughput collapsed under load. In 90 seconds: why does pinning happen and when do virtual threads NOT help?"
+  junior: "Virtual threads are lightweight so you can spawn millions of them, and they make both CPU and database tasks much faster."
+  senior: "Virtual threads unmount on blocking I/O so ~8 carrier threads can serve 100K+ concurrent waits, but in Java 21 entering a synchronized block or native call pins the virtual thread to its carrier platform thread—starving throughput. Replace synchronized around I/O with ReentrantLock, use a bounded semaphore/pool for downstream limits, and keep CPU-bound loops on platform thread pools."
 ---
 
 ## Why it matters

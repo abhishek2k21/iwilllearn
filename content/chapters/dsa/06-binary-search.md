@@ -4,6 +4,10 @@ slug: binary-search
 section: dsa
 description: Sorted list mein beech se dhoondho, aur lower bound, upper bound, aur first/last occurrence nikaalo.
 tags: [binary-search, lower-bound]
+interview:
+  prompt: "You are searching a sorted array of 10M elements and computing mid = (low + high) / 2. In 90 seconds: what bug lurks in that formula and how do you handle duplicates or binary search on answer?"
+  junior: "Binary search divides the array in half each step for O(log N) time. If there are duplicates, we can find the element and scan left or right."
+  senior: "(low + high) / 2 overflows 32-bit int when low + high > 2^31 - 1; always use low + (high - low) / 2. Scanning around duplicates degrades to O(N), so keep searching left/right on match to find first/last occurrence in strict O(log N), and use the same monotonic predicate pattern for binary-search-on-answer (e.g., min capacity to ship in D days)."
 ---
 
 ## Why it matters

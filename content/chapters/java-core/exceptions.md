@@ -5,6 +5,10 @@ section: java-core
 description: Exceptions throw, try/catch, finally, aur try-with-resources se failures cleanly signal karti hain. Checked exceptions declare karni padti hain; unchecked nahi.
 tags: [exceptions, try, checked]
 template: concept
+interview:
+  prompt: "A method catches Exception, logs it, and returns null; another wraps FileInputStream without try-with-resources. In 90 seconds: how do you handle checked vs unchecked exceptions and resource cleanup?"
+  junior: "We catch Exception so the app does not crash, and close files in a finally block so there are no leaks."
+  senior: "Never swallow Exception and return null (turns a failure into a delayed NullPointerException); use checked exceptions only when the caller can meaningfully recover, and unchecked domain exceptions otherwise. Always use try-with-resources (AutoCloseable) so streams close deterministically without masking the primary exception via suppressed exceptions."
 ---
 
 ## Why it matters

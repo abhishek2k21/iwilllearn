@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=chat">chat</a> <a class="tag" href="../../../search/?tag=websocket">websocket</a> <a class="tag" href="../../../search/?tag=fanout">fanout</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design 1-on-1 real-time chat for 10M concurrent users with offline delivery. In 90 seconds: how do you route messages across WebSocket servers and store history?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Users connect via WebSocket to the server and we save messages in MySQL. When user A sends a message to B, the server looks up B's socket and sends it.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Gateway servers hold stateful WebSocket connections and register userId -&gt; gatewayId in Redis (with heartbeats). Messages persist to Cassandra/ScyllaDB partitioned by (chat_id, bucket) with Snowflake IDs for ordering, then route via pub/sub to B's gateway (or push notification if offline) with client acks.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-api-aur-connection-design">API aur connection design</a></li><li><a href="#hi-ordering-har-conversation-ki-apni-global-nahi">Ordering: har conversation ki apni, global nahi</a></li><li><a href="#hi-delivery-states-imaandari-se">Delivery states, imaandari se</a></li><li><a href="#hi-read-receipts-aur-presence-scale-par">Read receipts aur presence scale par</a></li><li><a href="#hi-group-fan-out">Group fan-out</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Chat dekhne mein simple lagta hai: ek banda type karta hai, dusra dekh leta hai. Asli mushkil neeche hai: sahi order, offline sync, aur group fan-out bina flood ke. Asli job mein: app ke andar support chat, ya team messaging jahan &quot;seen&quot; ticks aur online dot expected hote hain.</p>
@@ -269,10 +289,30 @@ Bala unread after reading: 0</code></pre></figure>
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=chat">chat</a> <a class="tag" href="../../../search/?tag=websocket">websocket</a> <a class="tag" href="../../../search/?tag=fanout">fanout</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design 1-on-1 real-time chat for 10M concurrent users with offline delivery. In 90 seconds: how do you route messages across WebSocket servers and store history?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Users connect via WebSocket to the server and we save messages in MySQL. When user A sends a message to B, the server looks up B's socket and sends it.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Gateway servers hold stateful WebSocket connections and register userId -&gt; gatewayId in Redis (with heartbeats). Messages persist to Cassandra/ScyllaDB partitioned by (chat_id, bucket) with Snowflake IDs for ordering, then route via pub/sub to B's gateway (or push notification if offline) with client acks.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-api-and-connection-design">API and connection design</a></li><li><a href="#en-ordering-per-conversation-not-global">Ordering: per conversation, not global</a></li><li><a href="#en-delivery-states-honestly">Delivery states, honestly</a></li><li><a href="#en-read-receipts-and-presence-at-scale">Read receipts and presence at scale</a></li><li><a href="#en-group-fan-out">Group fan-out</a></li><li><a href="#en-trade-offs-in-production">Trade-offs in production</a></li><li><a href="#en-failure-modes">Failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Chat looks simple: one person types, the other person sees it. The hard parts hide underneath: messages must arrive in order, offline users must catch up later, and a group message must reach every member without flooding the system. Where you'll see this in a real job: a support chat inside an app, or team messaging where &quot;seen&quot; ticks and online dots are expected features.</p>

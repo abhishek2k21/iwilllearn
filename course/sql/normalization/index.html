@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=normalization">normalization</a> <a class="tag" href="../../../search/?tag=3nf">3nf</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">An orders table stores customer_name, customer_email, and comma-separated product_ids. In 90 seconds: which normal forms are violated, and when would you intentionally denormalize?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Comma-separated values violate 1NF and duplicate customer info violates 2NF/3NF, so we should always normalize everything into 3NF tables.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Comma-separated product_ids violate 1NF (non-atomic, unindexable), and storing customer_email on every order violates 3NF (transitive dependency -&gt; update anomalies). Normalize to 3NF with an order_items join table for write integrity, and selectively denormalize read-only snapshots (like unit_price_at_purchase or a precomputed order_count) only when read latency/join cost justifies sync overhead.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-2nf-decomposition-menu-split-dish-served">1) 2NF Decomposition: Menu Split (<code>dish</code> + <code>served</code>)</a></li><li><a href="#hi-2-3nf-decomposition-transitive-dependency-student-department-headname">2) 3NF Decomposition: Transitive Dependency (<code>student</code> -&gt; <code>department</code> -&gt; <code>head_name</code>)</a></li><li><a href="#hi-3-bcnf-decomposition-overlapping-candidate-keys-mentor-subject">3) BCNF Decomposition: Overlapping Candidate Keys (<code>mentor</code> -&gt; <code>subject</code>)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lijiye <code>dosa</code> ki price 120 rupaye hai, aur aapka menu table is <code>120</code> ko do alag rows mein store karta hai—ek baar Bengaluru ke liye aur ek baar Chennai ke liye. Agar aap ek row update karein aur doosri bhool jaayein, to aapka menu khud ko contradict karne lagta hai. Normalization isi tarah ki duplication ko khatam karta hai. Real-world job mein price, fee, ya address aksar do jagah likh diye jaate hain, jisse do reports alag-alag numbers dikhati hain; interviews mein aapse poochha jaata hai ki koi fact asal mein kis column par depend karta hai.</p>
@@ -330,10 +350,30 @@ ORDER BY sm.student_id;</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=normalization">normalization</a> <a class="tag" href="../../../search/?tag=3nf">3nf</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">An orders table stores customer_name, customer_email, and comma-separated product_ids. In 90 seconds: which normal forms are violated, and when would you intentionally denormalize?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Comma-separated values violate 1NF and duplicate customer info violates 2NF/3NF, so we should always normalize everything into 3NF tables.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Comma-separated product_ids violate 1NF (non-atomic, unindexable), and storing customer_email on every order violates 3NF (transitive dependency -&gt; update anomalies). Normalize to 3NF with an order_items join table for write integrity, and selectively denormalize read-only snapshots (like unit_price_at_purchase or a precomputed order_count) only when read latency/join cost justifies sync overhead.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-2nf-decomposition-menu-split-dish-served">1) 2NF Decomposition: Menu Split (<code>dish</code> + <code>served</code>)</a></li><li><a href="#en-2-3nf-decomposition-transitive-dependency-student-department-headname">2) 3NF Decomposition: Transitive Dependency (<code>student</code> -&gt; <code>department</code> -&gt; <code>head_name</code>)</a></li><li><a href="#en-3-bcnf-decomposition-overlapping-candidate-keys-mentor-subject">3) BCNF Decomposition: Overlapping Candidate Keys (<code>mentor</code> -&gt; <code>subject</code>)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose <code>dosa</code> costs 120 rupees, and your menu table stores that <code>120</code> on two separate rows—once for Bengaluru and once for Chennai. If you update one row and forget the other, your menu now contradicts itself. Normalization eliminates that kind of duplication. In a real-world job, a price, fee, or address gets duplicated across tables, causing two different reports to show two different numbers; in interviews, you will be asked which column a given fact actually depends on.</p>

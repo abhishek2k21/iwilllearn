@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=backlog">backlog</a> <a class="tag" href="../../../search/?tag=visibility-timeout">visibility-timeout</a> <a class="tag" href="../../../search/?tag=fifo">fifo</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Checkout calls are timing out because sending confirmation emails and updating analytics takes 3 seconds synchronously. In 90 seconds: how do you decouple this with a message queue safely?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We put a Kafka or RabbitMQ queue in the middle so the API returns fast. A worker reads messages from the queue and sends the email in the background.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Write the order + outbox row in one DB transaction, publish asynchronously to Kafka partitioned by orderId, and return HTTP 202 in &lt;50ms. Workers use at-least-once delivery with idempotency keys, exponential backoff, and a DLQ after 5 failures so poison pills never block a partition.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-queue-banaam-log-ya-stream">Queue banaam log ya stream</a></li><li><a href="#hi-standard-banaam-fifo-queues">Standard banaam FIFO queues</a></li><li><a href="#hi-visibility-timeout-aur-redelivery">Visibility timeout aur redelivery</a></li><li><a href="#hi-consumers-scale-karna-aur-uski-limits">Consumers scale karna, aur uski limits</a></li><li><a href="#hi-poison-messages-ek-jhalak">Poison messages, ek jhalak</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-drain-time-net-rate-hai">Estimation: drain time net rate hai</a></li><li><a href="#hi-code-mein-drain-hisaab">Code mein drain hisaab</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Bheed wale food counter par cashier khana nahi banata. Woh order slip par likh kar spike par lagata hai aur agle customer ko leta hai; cooks apni pace par slips uthate hain. Message queue wahi spike hai: producer kaam chhod kar chala jaata hai, consumers taiyaar hone par uthate hain.</p>
@@ -248,10 +268,30 @@ side effects with idempotency=1</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=backlog">backlog</a> <a class="tag" href="../../../search/?tag=visibility-timeout">visibility-timeout</a> <a class="tag" href="../../../search/?tag=fifo">fifo</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Checkout calls are timing out because sending confirmation emails and updating analytics takes 3 seconds synchronously. In 90 seconds: how do you decouple this with a message queue safely?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We put a Kafka or RabbitMQ queue in the middle so the API returns fast. A worker reads messages from the queue and sends the email in the background.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Write the order + outbox row in one DB transaction, publish asynchronously to Kafka partitioned by orderId, and return HTTP 202 in &lt;50ms. Workers use at-least-once delivery with idempotency keys, exponential backoff, and a DLQ after 5 failures so poison pills never block a partition.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-queue-versus-log-or-stream">Queue versus log or stream</a></li><li><a href="#en-standard-versus-fifo-queues">Standard versus FIFO queues</a></li><li><a href="#en-visibility-timeout-and-redelivery">Visibility timeout and redelivery</a></li><li><a href="#en-scaling-consumers-and-its-limits">Scaling consumers, and its limits</a></li><li><a href="#en-poison-messages-a-preview">Poison messages, a preview</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-drain-time-is-a-net-rate">Estimation: drain time is a net rate</a></li><li><a href="#en-drain-math-in-code">Drain math in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>At a busy food counter, the cashier does not cook. The cashier writes your order on a slip, pins it on a spike, and takes the next customer. Cooks pull slips at their own pace. A message queue is that spike: the producer leaves work and walks away, and consumers pull it when they are ready.</p>

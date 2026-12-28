@@ -5,6 +5,10 @@ section: system-design
 description: "Polite URL frontier, Bloom-filter dedup aur inverted index: 1 billion pages 30 din mein, lagbhag 386 pages per second, bina kisi host ko hammer kiye."
 tags: ["crawler", "frontier", "inverted-index", "bloom-filter"]
 code: java
+interview:
+  prompt: "You need to crawl and index 1B web pages without DDoSing small sites or re-crawling duplicates. In 90 seconds: how do you design the frontier and dedupe pipeline?"
+  junior: "We use BFS from seed URLs with multiple worker threads and store downloaded HTML in a database. Before fetching a URL, we check if it is already in our database."
+  senior: "Split the URL frontier into per-host queues with a politeness delay (>=1s/host) and priority score, separate from DNS-cached async fetchers. Dedupe URLs with a Bloom filter + disk hash set and content with SimHash/MD5 fingerprints, capping depth and redirects (max 5) to block infinite crawler traps."
 ---
 
 ## Why it matters

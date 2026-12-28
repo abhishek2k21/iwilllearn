@@ -5,6 +5,10 @@ section: java-core
 description: ArrayList O(1) index reads ke liye dynamically grow hoti hai, jabki LinkedList end operations ke liye nodes ki chain rakhti hai.
 tags: [arraylist, linkedlist, iterator]
 template: concept
+interview:
+  prompt: "Your service inserts and deletes from the middle of a 100K-element ArrayList on every request, causing latency spikes. In 90 seconds: ArrayList vs LinkedList — which do you pick and why?"
+  junior: "ArrayList is backed by an array so middle inserts are O(N), while LinkedList has O(1) insert/delete, so we should switch to LinkedList."
+  senior: "ArrayList gives O(1) random access and CPU cache locality (~24 bytes overhead total vs ~40 bytes per LinkedList node); LinkedList still pays O(N) pointer-chasing to find the middle index, so it's almost never faster in practice. Keep ArrayList for read-heavy/append workloads, or switch to ArrayDeque/HashSet/TreeMap if you actually need O(1) queue ends or O(log N) ordered removals."
 ---
 
 ## Why it matters

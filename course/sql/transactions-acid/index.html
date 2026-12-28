@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=transaction">transaction</a> <a class="tag" href="../../../search/?tag=acid">acid</a> <a class="tag" href="../../../search/?tag=isolation">isolation</a> <a class="tag" href="../../../search/?tag=deadlock">deadlock</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Two concurrent transfers read balance=1000, both check &gt;= 800, and both deduct 800 leaving -600 under READ COMMITTED. In 90 seconds: why did that happen and how do you prevent lost updates?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We wrap the select and update inside @Transactional so the database isolates them and rolls back if anything goes wrong.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Under READ COMMITTED, each SELECT sees the latest committed snapshot, so two transactions both read 1000 before either commits (write skew / lost update). Fix with pessimistic locking (SELECT ... FOR UPDATE), atomic conditional update (UPDATE accounts SET balance = balance - 800 WHERE id = ? AND balance &gt;= 800), or optimistic @Version retries—never SERIALIZABLE everywhere without retry handling.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-atomic-transfer-jo-roll-back-hua-dialect-sqlite-3-postgresql-mysql-compatible">1. Atomic transfer jo roll back hua (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-2-atomic-transfer-jo-commit-hua-dialect-sqlite-3-postgresql-mysql-compatible">2. Atomic transfer jo commit hua (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-3-savepoint-se-partial-undo-dialect-sqlite-3-postgresql-mysql-compatible">3. <code>SAVEPOINT</code> se partial undo (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-4-select-for-update-se-locking-aur-deadlock-se-bachav-dialect-postgresql-mysql-innodb">4. <code>SELECT ... FOR UPDATE</code> se locking aur deadlock se bachav (Dialect: PostgreSQL / MySQL InnoDB)</a></li><li><a href="#hi-5-h2-ke-saath-java-mein-concurrent-anomalies">5. H2 ke saath Java mein concurrent anomalies</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Do accounts ke beech paise transfer karte waqt ek se 30 ghatana aur doosre mein 30 jodna ek hi atomic unit hona chahiye. Agar beech mein server crash ho jaaye, to adhura transfer table mein nahi rehna chahiye. Production backends mein money transfers, seat bookings, aur inventory updates transactions par tikte hain—aur interviews mein isolation-level matrix, <code>SELECT ... FOR UPDATE</code>, aur deadlocks zaroor poochhe jaate hain.</p>
@@ -333,10 +353,30 @@ lost
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=transaction">transaction</a> <a class="tag" href="../../../search/?tag=acid">acid</a> <a class="tag" href="../../../search/?tag=isolation">isolation</a> <a class="tag" href="../../../search/?tag=deadlock">deadlock</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Two concurrent transfers read balance=1000, both check &gt;= 800, and both deduct 800 leaving -600 under READ COMMITTED. In 90 seconds: why did that happen and how do you prevent lost updates?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We wrap the select and update inside @Transactional so the database isolates them and rolls back if anything goes wrong.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Under READ COMMITTED, each SELECT sees the latest committed snapshot, so two transactions both read 1000 before either commits (write skew / lost update). Fix with pessimistic locking (SELECT ... FOR UPDATE), atomic conditional update (UPDATE accounts SET balance = balance - 800 WHERE id = ? AND balance &gt;= 800), or optimistic @Version retries—never SERIALIZABLE everywhere without retry handling.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-atomic-transfer-rolled-back-dialect-sqlite-3-compatible-with-postgresql-mysql">1. Atomic transfer rolled back (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-2-atomic-transfer-committed-dialect-sqlite-3-compatible-with-postgresql-mysql">2. Atomic transfer committed (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-3-partial-undo-with-savepoint-dialect-sqlite-3-compatible-with-postgresql-mysql">3. Partial undo with <code>SAVEPOINT</code> (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-4-locking-with-select-for-update-and-avoiding-deadlocks-dialect-postgresql-mysql-innodb">4. Locking with <code>SELECT ... FOR UPDATE</code> and avoiding deadlocks (Dialect: PostgreSQL / MySQL InnoDB)</a></li><li><a href="#en-5-concurrent-anomalies-in-java-with-h2">5. Concurrent anomalies in Java with H2</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When transferring money between two accounts, subtracting 30 from one and adding 30 to the other must happen as a single atomic unit. If the server crashes halfway through, a half-finished transfer must never remain in the table. In production backends, money transfers, seat reservations, and inventory deductions depend on transactions—and interviews routinely test the isolation-level matrix, <code>SELECT ... FOR UPDATE</code>, and how databases break deadlocks.</p>

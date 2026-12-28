@@ -5,6 +5,10 @@ section: sql
 description: "ACID transactions, isolation-level matrix, SELECT ... FOR UPDATE, aur deadlocks SQLite aur H2 ke saath samjhein."
 tags: ["sql","transaction","acid","isolation","deadlock"]
 code: java
+interview:
+  prompt: "Two concurrent transfers read balance=1000, both check >= 800, and both deduct 800 leaving -600 under READ COMMITTED. In 90 seconds: why did that happen and how do you prevent lost updates?"
+  junior: "We wrap the select and update inside @Transactional so the database isolates them and rolls back if anything goes wrong."
+  senior: "Under READ COMMITTED, each SELECT sees the latest committed snapshot, so two transactions both read 1000 before either commits (write skew / lost update). Fix with pessimistic locking (SELECT ... FOR UPDATE), atomic conditional update (UPDATE accounts SET balance = balance - 800 WHERE id = ? AND balance >= 800), or optimistic @Version retries—never SERIALIZABLE everywhere without retry handling."
 ---
 
 ## Why it matters

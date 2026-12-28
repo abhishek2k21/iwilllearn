@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=graph">graph</a> <a class="tag" href="../../../search/?tag=dfs">dfs</a> <a class="tag" href="../../../search/?tag=bfs">bfs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Given a social graph of 1M users, find the shortest hop path between two users vs detect a cycle in a dependency graph. In 90 seconds: BFS vs DFS — which do you pick and what breaks without visited tracking?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Both BFS and DFS traverse the graph in O(V + E). We can use DFS for both, just keeping a visited set so we don't loop forever.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Use BFS (queue) for unweighted shortest path because it explores level-by-level and guarantees the minimum hops on first visit in O(V + E). For directed cycle detection, a single visited set fails on diamond DAGs—use 3-state coloring (unvisited, visiting/in-stack, visited) in DFS, and mark visited on enqueue in BFS to avoid exponential duplicate pushes.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-adjacency-list">1. Adjacency list</a></li><li><a href="#hi-2-depth-first-search-dfs">2. Depth-first search (DFS)</a></li><li><a href="#hi-3-breadth-first-search-bfs">3. Breadth-first search (BFS)</a></li><li><a href="#hi-4-disconnected-directed-and-grid-graphs">4. Disconnected, directed, and grid graphs</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Is graph mein cycle hai: nodes <code>0</code>, <code>1</code>, <code>2</code>, aur <code>3</code> hain, aur undirected edges <code>0-1</code>, <code>0-2</code>, <code>1-3</code>, aur <code>2-3</code> hain. Har edge dono taraf chalti hai aur <code>0</code> se <code>3</code> tak seedhi edge nahi hai, isliye <code>3</code> tak aap <code>1</code> ya <code>2</code> ke raaste pahunch sakte hain.</p>
@@ -346,10 +366,30 @@ true</code></pre></figure></div></details>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=graph">graph</a> <a class="tag" href="../../../search/?tag=dfs">dfs</a> <a class="tag" href="../../../search/?tag=bfs">bfs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Given a social graph of 1M users, find the shortest hop path between two users vs detect a cycle in a dependency graph. In 90 seconds: BFS vs DFS — which do you pick and what breaks without visited tracking?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Both BFS and DFS traverse the graph in O(V + E). We can use DFS for both, just keeping a visited set so we don't loop forever.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Use BFS (queue) for unweighted shortest path because it explores level-by-level and guarantees the minimum hops on first visit in O(V + E). For directed cycle detection, a single visited set fails on diamond DAGs—use 3-state coloring (unvisited, visiting/in-stack, visited) in DFS, and mark visited on enqueue in BFS to avoid exponential duplicate pushes.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-adjacency-list">1. Adjacency list</a></li><li><a href="#en-2-depth-first-search-dfs">2. Depth-first search (DFS)</a></li><li><a href="#en-3-breadth-first-search-bfs">3. Breadth-first search (BFS)</a></li><li><a href="#en-4-disconnected-directed-and-grid-graphs">4. Disconnected, directed, and grid graphs</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>This graph has a cycle: the nodes are <code>0</code>, <code>1</code>, <code>2</code>, and <code>3</code>, and the undirected edges are <code>0-1</code>, <code>0-2</code>, <code>1-3</code>, and <code>2-3</code>. Because each edge runs both ways and there is no direct edge from <code>0</code> to <code>3</code>, you can reach <code>3</code> either through <code>1</code> or through <code>2</code>.</p>

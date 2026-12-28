@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=join">join</a> <a class="tag" href="../../../search/?tag=inner">inner</a> <a class="tag" href="../../../search/?tag=left">left</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your LEFT JOIN orders ON ... WHERE orders.status = 'PAID' query silently dropped all customers with no orders. In 90 seconds: why did that happen and how do you fix it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">LEFT JOIN keeps all left rows, so maybe there was a syntax issue or we should use RIGHT JOIN instead.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A WHERE clause on a nullable right-table column filters AFTER the join, turning the LEFT JOIN into an effective INNER JOIN because NULL != 'PAID'. Move the filter into the ON clause (LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'PAID') so unmatched users remain with NULL order columns, and index the foreign key to avoid nested-loop scans.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Dishes ek table mein rehti hain aur sales doosri table mein, isliye kitni plates biki hain yeh jaanne ke liye dono tables ko milana padta hai. Join do tables ki matching rows ko ek saath laata hai. Real-world job mein har sale sirf ek <code>dish_id</code> store karti hai aur screen par quantity ke saath dish ka naam dikhana hota hai; interviews mein poochha jaata hai ki output mein <code>dosa</code> do baar kyun aaya aur <code>paratha</code> ki quantity <code>0</code> ki jagah <code>NULL</code> kyun hai.</p>
@@ -265,10 +285,30 @@ JOIN order_item oi ON oi.order_id = o.id;</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=join">join</a> <a class="tag" href="../../../search/?tag=inner">inner</a> <a class="tag" href="../../../search/?tag=left">left</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your LEFT JOIN orders ON ... WHERE orders.status = 'PAID' query silently dropped all customers with no orders. In 90 seconds: why did that happen and how do you fix it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">LEFT JOIN keeps all left rows, so maybe there was a syntax issue or we should use RIGHT JOIN instead.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A WHERE clause on a nullable right-table column filters AFTER the join, turning the LEFT JOIN into an effective INNER JOIN because NULL != 'PAID'. Move the filter into the ON clause (LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'PAID') so unmatched users remain with NULL order columns, and index the foreign key to avoid nested-loop scans.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Dishes live in one table and sales live in another, so answering any question about plates sold requires combining both. A join pairs up matching rows across two tables into a single result set. In a real-world job, each sale row only stores a <code>dish_id</code>, and the UI needs the dish name next to the quantity; in interviews, you will be asked why <code>dosa</code> appears twice in the output and why <code>paratha</code>'s quantity is <code>NULL</code> instead of <code>0</code>.</p>

@@ -4,6 +4,10 @@ slug: trees
 section: dsa
 description: Binary tree par preorder, inorder, postorder, level order, height, aur diameter.
 tags: [tree, traversal, bfs]
+interview:
+  prompt: "You need to validate a Binary Search Tree and compute its height for 100K nodes. In 90 seconds: what is the classic BST validation bug and how do you avoid stack overflow on skewed trees?"
+  junior: "For every node we check left.val < node.val < right.val recursively, and compute 1 + max(height(left), height(right))."
+  senior: "Checking only immediate children fails when a right-subtree descendant violates an ancestor bound (e.g., 5 -> right 10 -> left 2). Pass (min, max) Long bounds down DFS (or check strictly increasing inorder traversal) in O(N) time, and on skewed trees (depth 100K) use iterative stack/BFS instead of recursion to prevent StackOverflowError."
 ---
 
 ## Why it matters

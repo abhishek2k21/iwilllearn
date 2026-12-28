@@ -4,6 +4,10 @@ slug: dynamic-programming
 section: dsa
 description: Stairs memo aur tabulation, 0/1 knapsack, Kadane, LCS, Coin Change, Edit Distance, aur LIS.
 tags: [dp, knapsack, stairs]
+interview:
+  prompt: "Your recursive Coin Change / Climbing Stairs solution times out at N=45. In 90 seconds: how do you move from recursion to O(N) space-optimized DP?"
+  junior: "Recursion recalculates the same values, so we add a HashMap to cache results and make it faster."
+  senior: "Identify overlapping subproblems and optimal substructure, memoize top-down in O(N) time/space, then convert to bottom-up tabulation to eliminate recursion stack overflow risk. Finally, when each state depends only on the last 1–2 rows/values (e.g., dp[i-1], dp[i-2]), compress space from O(N) to O(1) while guarding base cases (amount=0, impossible=INF)."
 ---
 
 ## Why it matters

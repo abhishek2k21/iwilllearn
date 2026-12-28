@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=idempotency">idempotency</a> <a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=key">key</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A client retries a POST /transfers request 3 times due to a 504 gateway timeout. In 90 seconds: how do you make the endpoint idempotent across concurrent retries?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We check in the database if the order already exists before inserting. If it exists, we return the existing record so it does not create a duplicate.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Require a client Idempotency-Key stored in a unique DB constraint (or Redis SET NX with 24h TTL) before executing side effects. If the same key arrives while IN_PROGRESS, return 409/wait rather than running twice; if COMPLETED, replay the stored response body and status, guarding against payload-mismatch reuse with a request hash.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-key-design-kaise-kaam-karta-hai">Key design kaise kaam karta hai</a></li><li><a href="#hi-kin-operations-ko-iski-zaroorat-hai">Kin operations ko iski zaroorat hai</a></li><li><a href="#hi-concurrent-duplicate-race">Concurrent duplicate race</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-yaad-ki-keemat">Estimation: yaad ki keemat</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Lift ka button picture hai: paanch baar dabao, lift ek baar aati hai, kyunki button ko yaad hai woh dab chuka hai. Payment API ko wahi yaad chahiye. Request timeout ho toh client ko pata nahi server ne charge kiya ya request dekhi hi nahi, isliye woh retry karta hai — aur bina yaad wala server ek tap par do baar charge karta hai.</p>
@@ -256,10 +276,30 @@ after POST twice, orders created=2</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=idempotency">idempotency</a> <a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=key">key</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A client retries a POST /transfers request 3 times due to a 504 gateway timeout. In 90 seconds: how do you make the endpoint idempotent across concurrent retries?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We check in the database if the order already exists before inserting. If it exists, we return the existing record so it does not create a duplicate.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Require a client Idempotency-Key stored in a unique DB constraint (or Redis SET NX with 24h TTL) before executing side effects. If the same key arrives while IN_PROGRESS, return 409/wait rather than running twice; if COMPLETED, replay the stored response body and status, guarding against payload-mismatch reuse with a request hash.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-how-the-key-design-works">How the key design works</a></li><li><a href="#en-which-operations-need-it">Which operations need it</a></li><li><a href="#en-the-concurrent-duplicate-race">The concurrent-duplicate race</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-what-the-memory-costs">Estimation: what the memory costs</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A lift button is the picture: press it five times and the lift still comes once, because the button remembers it was already pressed. A payment API needs the same memory. When a request times out, the client cannot tell whether the server charged the card or never saw the request, so it retries — and a server with no memory charges twice for one tap.</p>

@@ -6,6 +6,10 @@ description: Actuator exposes health and metrics endpoints, and this chapter ope
 tags: [actuator, health, logging]
 template: concept
 code: java
+interview:
+  prompt: "A production Spring Boot pod is getting killed by Kubernetes during traffic spikes and you cannot trace requests across services. In 90 seconds: how do you configure probes, metrics, and logs?"
+  junior: "We enable all Actuator endpoints in application.yml and add System.out.println or log.info in every controller to debug requests."
+  senior: "Expose only health (with separate /actuator/health/liveness and /readiness probes so DB blips don't restart pods), prometheus, and info—never dump env/heap publicly. Emit structured JSON logs via SLF4J/Logback with MDC traceId/spanId propagated across HTTP/Kafka, and track Micrometer p99 latency + HikariCP active connections."
 ---
 
 ## Why it matters

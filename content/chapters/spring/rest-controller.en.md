@@ -6,6 +6,10 @@ description: "@RestController and @GetMapping answer an HTTP GET with the body M
 tags: [rest, getmapping, controller]
 template: concept
 code: java
+interview:
+  prompt: "Your @RestController is returning JPA entities directly and exposing internal stack traces on 500s. In 90 seconds: how do you structure DTOs, status codes, and error responses cleanly?"
+  junior: "I return ResponseEntity from controller methods and use try-catch blocks in each method to return an error string when something fails."
+  senior: "Never expose @Entity classes directly—map to immutable Java record DTOs to prevent lazy-load serialization leaks and over-posting. Use 201 Created with Location header on POST, 204 on DELETE, and centralize errors in @RestControllerAdvice returning RFC 9457 ProblemDetail without stack traces in prod."
 ---
 
 ## Why it matters

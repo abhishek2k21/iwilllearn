@@ -6,6 +6,10 @@ description: H2 memory mein chalta hai, pehli id 1. Asli postgres profile env pl
 tags: [h2, postgres, datasource]
 template: concept
 code: java
+interview:
+  prompt: "Tests pass on H2 in-memory, but production Postgres fails at boot and your HikariCP pool times out under load. In 90 seconds: how do you align H2/Postgres schemas and size HikariCP?"
+  junior: "We set spring.jpa.hibernate.ddl-auto=update in production so tables stay synced, and increase HikariCP maximum-pool-size to 100 so requests don't wait."
+  senior: "Never use ddl-auto=update in prod—own the schema with Flyway migrations and set ddl-auto=validate, using Testcontainers Postgres for integration tests instead of H2 dialect guesses. Keep HikariCP small (e.g., 10–20 connections, ~2x CPU cores) with leak-detection-threshold=5000ms, and fix slow queries/external waits inside @Transactional rather than bloating the pool."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: sql
 description: "A join brings matching rows from two tables together."
 tags: ["sql","join","inner","left"]
 code: none
+interview:
+  prompt: "Your LEFT JOIN orders ON ... WHERE orders.status = 'PAID' query silently dropped all customers with no orders. In 90 seconds: why did that happen and how do you fix it?"
+  junior: "LEFT JOIN keeps all left rows, so maybe there was a syntax issue or we should use RIGHT JOIN instead."
+  senior: "A WHERE clause on a nullable right-table column filters AFTER the join, turning the LEFT JOIN into an effective INNER JOIN because NULL != 'PAID'. Move the filter into the ON clause (LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'PAID') so unmatched users remain with NULL order columns, and index the foreign key to avoid nested-loop scans."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "Client-generated idempotency keys, stored-response replay, TTL windows, concurrent-duplicate races, and fingerprint checks, with charge math."
 tags: ["idempotency","retry","key"]
 code: java
+interview:
+  prompt: "A client retries a POST /transfers request 3 times due to a 504 gateway timeout. In 90 seconds: how do you make the endpoint idempotent across concurrent retries?"
+  junior: "We check in the database if the order already exists before inserting. If it exists, we return the existing record so it does not create a duplicate."
+  senior: "Require a client Idempotency-Key stored in a unique DB constraint (or Redis SET NX with 24h TTL) before executing side effects. If the same key arrives while IN_PROGRESS, return 409/wait rather than running twice; if COMPLETED, replay the stored response body and status, guarding against payload-mismatch reuse with a request hash."
 ---
 
 ## Why it matters
