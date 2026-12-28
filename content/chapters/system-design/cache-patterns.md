@@ -110,7 +110,7 @@ public class WritePatternsDemo {
 
 ```output
 write-through price: cache=499 db=499
-write-around invoice: cache=77 db=77
+write-around invoice: cache=null db=77
 read invoice (miss) -> 77
 read invoice (hit) -> 77
 write-behind views: cache=1000 db=null pending=1

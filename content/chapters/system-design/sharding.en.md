@@ -123,14 +123,14 @@ public class ReshardDemo {
 
 ```output
 4 -> 5 shards: 80 of 100 keys move
-4 -> 8 shards: 50 of 100 keys move
+4 -> 8 shards: 48 of 100 keys move
 ```
 
 ## Dry run
 
 Routing each user: 1 % 4 = 1, 2 % 4 = 2, 3 % 4 = 3, 4 % 4 = 0, 5 % 4 = 1, 9 % 4 = 1, 42 % 4 = 2 (4 × 10 = 40, remainder 2), 55 % 4 = 3. The counts are [1, 3, 2, 2]: shard 1 holds users 1, 5, and 9 — three of eight users, while shard 0 holds one. With only eight users this is small-sample clustering, not a broken hash; with millions of well-spread ids the counts even out. The celebrity problem is different: even with perfect counts, one user's traffic can dominate its shard.
 
-In the resharding program, growing 4 → 5 shards moves 80 of 100 keys, because `key % 5` rarely equals `key % 4`. Doubling 4 → 8 moves 50 of 100: keys whose remainder mod 8 is under 4 keep their shard, the rest move. So "adding one shard" is the painful case for modulo, and it is exactly the case consistent hashing or logical shards are built to soften — adding one node to 4 there moves about 1/5 of keys, not 4/5.
+In the resharding program, growing 4 → 5 shards moves 80 of 100 keys, because `key % 5` rarely equals `key % 4`. Doubling 4 → 8 moves 48 of 100: keys whose remainder mod 8 is under 4 keep their shard, the rest move. It is not exactly half because 100 is not a multiple of 8 — residues 0–3 occur 13 times each (the extra keys 96–99), so 52 keys stay and 48 move. So "adding one shard" is the painful case for modulo, and it is exactly the case consistent hashing or logical shards are built to soften — adding one node to 4 there moves about 1/5 of keys, not 4/5.
 
 ## Common mistakes
 

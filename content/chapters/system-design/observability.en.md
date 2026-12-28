@@ -133,7 +133,7 @@ public class BurnRateDemo {
         long requests = 360_000;         // one hour of traffic
         long errors = 5_184;
         double errorRatio = (double) errors / requests;
-        double allowedRatio = 1.0 - slo; // 0.001
+        double allowedRatio = 1.0 - slo; // about 0.001
         double burnRate = errorRatio / allowedRatio;
         double budgetPercentInHour = burnRate * 1.0 / (30 * 24) * 100;
 
@@ -152,14 +152,14 @@ public class BurnRateDemo {
 error ratio=1.4400%
 burn rate=14.4x
 30-day budget spent in 1h=2.0%
-page=true
+page=false
 ```
 
 ## Dry run
 
 First: 20 × 4 × 5 = 400 base series; ten buckets multiply to 4,000. `user_id` multiplies by 100,000 users — 40,000,000 series from one label, others unchanged.
 
-Second program: 5,184 errors in 360,000 requests is a 1.44% error ratio. The SLO allows 0.1%, so the burn rate is 1.44 ÷ 0.1 = 14.4 times the sustainable pace. Sustained for one hour against a 30-day (720-hour) budget, that spends 14.4 ÷ 720 = 2.0% of the month's budget in an hour, which crosses the fast-burn paging threshold. Note what did not page anyone: the 5,184 individual error log lines. The ratio and its pace did.
+Second program: 5,184 errors in 360,000 requests is a 1.44% error ratio. The SLO allows 0.1%, so in exact arithmetic the burn rate is 1.44 ÷ 0.1 = 14.4 times the sustainable pace, and one hour at that pace spends 14.4 ÷ 720 = 2.0% of a 30-day (720-hour) budget. But the program prints `page=false`. In binary floating point, `1.0 - 0.999` is 0.0010000000000000009, slightly above 0.001, so `burnRate` is 14.399999999999986, just below the 14.4 threshold. The `%.1f` format rounds that to `14.4x` (and the budget to `2.0%`) for display, but the `>=` comparison uses the unrounded value. A burn sitting exactly on a paging threshold is decided by representation error; test alerts clearly above the threshold, not on it.
 
 ## Common mistakes
 
@@ -176,7 +176,7 @@ Second program: 5,184 errors in 360,000 requests is a 1.44% error ratio. The SLO
 - **Cardinality is multiplication.** 20 × 4 × 5 = 400 series; one `user_id` label makes it 40,000,000. Identifiers belong in logs and traces.
 - **RED for services, USE for resources.** Rate, errors, duration for requests; utilization, saturation, errors for the resources under them.
 - **Sample the interesting traces.** Tail sampling kept about 220 traces per second with every error present, where 1% head sampling kept 200 and almost no errors.
-- **Page on burn, not noise.** 14.4× burn for an hour spends 2% of a 30-day budget; that pages, while individual error lines do not.
+- **Page on burn, not noise.** Burn at the 14.4×-for-an-hour pace spends 2% of a 30-day budget and is the paging threshold, while individual error lines do not page. Do not rest a test exactly on the threshold: floating point put this program's burn just under it, so it printed `page=false`.
 
 Next, the CI/CD rollouts chapter looks at shipping changes safely once you can see their effect.
 

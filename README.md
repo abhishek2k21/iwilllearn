@@ -19,6 +19,16 @@ Do not hand-edit generated output (`index.html`, `course/`, `blog/`,
 `search/`, `assets/`, `search-index.json`, `sitemap.xml`). Edit source,
 rebuild, commit both.
 
+**CI-verified badge (Zero-Lie):** every chapter page carries a badge
+computed from the exact jobs the full CI build checks for that chapter —
+for example `✓ CI-verified: Java ×3 run (JDK 21) · SQL ×2 run`. Java is
+compiled with `--release 21` and run with output compared, SQL is executed
+in SQLite with output compared, JS is run, YAML/JSON is syntax-checked; any
+mismatch fails the build, so a wrong output cannot ship. The badge links to
+the [workflow runs](https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml).
+Concept-model and `code: none` chapters show a dashed chip saying the code
+is not executed instead of claiming verification.
+
 ## Local build
 
 ```sh

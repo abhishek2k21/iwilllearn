@@ -103,6 +103,10 @@ When a chapter teaches something the `api/` backend already implements, embed th
 
 The build reads those exact lines from the repo file, renders them as a highlighted code block, and links the header to the same lines on GitHub. `#L85` alone means one line; no fragment means the whole file. The quoted anchor is a drift guard and is required in practice: if the anchor substring is not inside the referenced range, the build fails, so a refactor that moves the code breaks the build instead of silently teaching the wrong lines. The build also fails when the file is missing, the range is out of bounds, or the range is empty. Embedded lines do not count toward the prose word cap, the same as code fences. Keep the range tight (one method or one config block), write one plain sentence above it saying what the reader is looking at, and put the same directive in both language files.
 
+## CI-verified badge (Zero-Lie)
+
+Every chapter page shows a badge under the title, computed from the exact jobs the full CI build checks for that chapter — never hand-written. `✓ CI-verified: Java ×3 run (JDK 21) · SQL ×2 run · YAML ×1 syntax` means those blocks are compiled/run in CI and their output is compared with the output printed in the chapter; a mismatch fails the build, so the page cannot ship with a lying output. The badge links to the GitHub Actions workflow runs. Chapters whose code is only a concept model, or that have `code: none`, get a dashed muted chip saying so instead of a verified claim. Do not write "verified" claims in prose that the badge does not back: if a block is illustrative or concept-model, the badge already says it is not run.
+
 ## Language, claims, pictures
 
 One language per file, as in Plain language. Talk to the reader as "you" or "aap". Do not open with "socho" or "imagine" unless the picture is the real mechanism. Never claim a company uses a structure internally.

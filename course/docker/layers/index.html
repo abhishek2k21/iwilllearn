@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Har Dockerfile instruction layer bana sakti hai. Cache tab reuse hoti hai jab instruction aur input same hon.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=layers">layers</a> <a class="tag" href="../../../search/?tag=cache">cache</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-read-only-stack-aur-history">Read-only stack aur history</a></li><li><a href="#hi-cache-kab-tut-ti-hai">Cache kab tut-ti hai</a></li><li><a href="#hi-delete-karne-se-layer-nahi-mit-ti">Delete karne se layer nahi mit-ti</a></li><li><a href="#hi-size-ka-hisaab-aur-prune-ki-safety">Size ka hisaab aur prune ki safety</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -187,6 +188,7 @@ abc123def456   2 minutes ago  ENTRYPOINT [&quot;java&quot; &quot;-jar&quot; &quo
       <p class="lede">Each Dockerfile instruction can make a layer. The cache is reused when the instruction and its input stay the same.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=layers">layers</a> <a class="tag" href="../../../search/?tag=cache">cache</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-read-only-stack-and-history">The read-only stack and history</a></li><li><a href="#en-when-the-cache-breaks">When the cache breaks</a></li><li><a href="#en-a-delete-does-not-erase-the-layer">A delete does not erase the layer</a></li><li><a href="#en-size-math-and-prune-safety">Size math and prune safety</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

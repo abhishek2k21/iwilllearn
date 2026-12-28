@@ -105,6 +105,7 @@ public class EventReplayDemo {
 after event 1 balance = 100
 after event 2 balance = 70
 snapshot at version 2, balance = 70
+after event 3 balance = 80
 replay from snapshot = 80
 projection lag = 3 events
 ```

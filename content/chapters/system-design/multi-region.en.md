@@ -145,7 +145,7 @@ public class ConflictMergeDemo {
 region A wrote 3 at t=100
 region B wrote 4 at t=101
 last-write-wins keeps: 4
-merged counter keeps: 6
+merged counter keeps:  6
 ```
 
 ## Dry run

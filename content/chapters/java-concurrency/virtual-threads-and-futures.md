@@ -123,7 +123,7 @@ import java.util.concurrent.CompletableFuture;
 public class FutureFallback {
     public static void main(String[] args) {
         // the failure becomes 25, then 15 is added
-        int score = CompletableFuture.supplyAsync(() -> {
+        int score = CompletableFuture.<Integer>supplyAsync(() -> {
                 throw new IllegalStateException("down");
             })
             .exceptionally(ex -> 25)

@@ -113,7 +113,7 @@ value A=5
 value B=6
 merged P=[4, 3, 2] N=[1, 1, 0] value=7
 merge(B,A) same value=7
-merge again with A, value=7
+merged again with A, value=7
 ```
 
 Line by line: `merge` is per-slot `Math.max` and nothing else. `value` sums `P` minus `N`. Merging in either order gives 7 (commutative), and merging the result with A's old state again still gives 7 (idempotent) — duplicate gossip cannot double-count. (Outputs here are hand-traced; every number follows from the arrays above.)

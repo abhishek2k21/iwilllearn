@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">IAM decide karta hai kaun si action allowed hai. Sample sirf s3:ListAllMyBuckets allow karta hai.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=iam">iam</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=policy">policy</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-teen-sawaal-kaun-kya-aur-kis-resource-par">Teen sawaal: kaun, kya, aur kis resource par</a></li><li><a href="#hi-resource-yahan-full-s3-admin-kyun-nahi-hai">Resource <code>*</code> yahan full S3 admin kyun nahi hai</a></li><li><a href="#hi-user-arns-aur-temporary-credentials">User ARNs aur temporary credentials</a></li><li><a href="#hi-root-account-roz-ke-kaam-se-door-rakho">Root account roz ke kaam se door rakho</a></li><li><a href="#hi-baad-mein-kya-jodoge">Baad mein kya jodoge</a></li><li><a href="#hi-request-ka-faisla-asal-mein-kaise-hota-hai">Request ka faisla asal mein kaise hota hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -198,6 +199,7 @@ aws iam simulate-principal-policy \
       <p class="lede">IAM decides which action is allowed. The sample allows only s3:ListAllMyBuckets.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=iam">iam</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=policy">policy</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-three-questions-who-what-on-which-resource">Three questions: who, what, on which resource</a></li><li><a href="#en-why-resource-is-not-full-s3-admin-here">Why Resource <code>*</code> is not full S3 admin here</a></li><li><a href="#en-user-arns-and-temporary-credentials">User ARNs and temporary credentials</a></li><li><a href="#en-keep-root-away-from-daily-work">Keep root away from daily work</a></li><li><a href="#en-what-you-add-later">What you add later</a></li><li><a href="#en-how-a-request-is-actually-decided">How a request is actually decided</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

@@ -210,7 +210,7 @@ async function main() {
     await ensureSlf4j();
     const needsSpring = jobs.some((job) => /org\.springframework/.test(job.code) && !needsJpaCode(job.code) && !needsTestCode(job.code) && !needsSecurityCode(job.code) && !needsActuatorCode(job.code));
     const needsJpa = jobs.some((job) => needsJpaCode(job.code));
-    const needsTest = jobs.some((job) => needsTestCode(job.code) && !needsSecurityCode(job.code));
+    const needsTest = jobs.some((job) => needsTestCode(job.code));
     const needsSecurity = jobs.some((job) => needsSecurityCode(job.code) && !needsActuatorCode(job.code));
     const needsActuator = jobs.some((job) => needsActuatorCode(job.code) && !needsSecurityCode(job.code));
     const needsService = jobs.some((job) => needsSecurityCode(job.code) && needsActuatorCode(job.code));

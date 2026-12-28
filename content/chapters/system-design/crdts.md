@@ -113,7 +113,7 @@ value A=5
 value B=6
 merged P=[4, 3, 2] N=[1, 1, 0] value=7
 merge(B,A) same value=7
-merge again with A, value=7
+merged again with A, value=7
 ```
 
 Line by line: `merge` har slot par `Math.max` hai, aur kuch nahi. `value` `P` ka sum minus `N` ka sum hai. Dono order mein merge 7 deta hai (commutative), aur result ko A ki purani state se dobara merge karne par bhi 7 rehta hai (idempotent) — duplicate gossip double-count nahi kar sakta. (Yahan output haath se trace kiye gaye hain; har number upar wale arrays se banta hai.)

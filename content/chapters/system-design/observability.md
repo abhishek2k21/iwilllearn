@@ -133,7 +133,7 @@ public class BurnRateDemo {
         long requests = 360_000;         // one hour of traffic
         long errors = 5_184;
         double errorRatio = (double) errors / requests;
-        double allowedRatio = 1.0 - slo; // 0.001
+        double allowedRatio = 1.0 - slo; // about 0.001
         double burnRate = errorRatio / allowedRatio;
         double budgetPercentInHour = burnRate * 1.0 / (30 * 24) * 100;
 
@@ -152,14 +152,14 @@ public class BurnRateDemo {
 error ratio=1.4400%
 burn rate=14.4x
 30-day budget spent in 1h=2.0%
-page=true
+page=false
 ```
 
 ## Dry run
 
 Pehla: 20 × 4 × 5 = 400 base series; das buckets 4,000 kar dete hain. `user_id` 100,000 users se guna — ek label se 40,000,000 series, baaki labels nahi badle.
 
-Doosra program: 360,000 requests mein 5,184 errors 1.44% error ratio hai. SLO 0.1% deta hai, toh burn rate 1.44 ÷ 0.1 = 14.4 guna sustainable pace. 30-din (720 ghante) budget ke khilaf ek ghanta, woh 14.4 ÷ 720 = 2.0% mahine ka budget ek ghante mein kharch karta hai, fast-burn paging threshold paar. Dhyaan do kisne page nahi kiya: 5,184 alag error log lines ne nahi. Ratio aur uski raftaar ne kiya.
+Doosra program: 360,000 requests mein 5,184 errors 1.44% error ratio hai. SLO 0.1% deta hai, toh exact hisaab mein burn rate 1.44 ÷ 0.1 = 14.4 guna sustainable pace hai, aur us pace par ek ghanta 30-din (720 ghante) budget ka 14.4 ÷ 720 = 2.0% kharch karta hai. Lekin program `page=false` print karta hai. Binary floating point mein `1.0 - 0.999` = 0.0010000000000000009 hai, 0.001 se thoda upar, isliye `burnRate` 14.399999999999986 banta hai, 14.4 threshold se just neeche. `%.1f` format use dikhane ke liye `14.4x` (aur budget ko `2.0%`) round kar deta hai, lekin `>=` comparison unrounded value par hota hai. Paging threshold par exactly baitha burn representation error se tay hota hai; alerts ko threshold par nahi, usse saaf upar test karo.
 
 ## Common mistakes
 
@@ -176,7 +176,7 @@ Doosra program: 360,000 requests mein 5,184 errors 1.44% error ratio hai. SLO 0.
 - **Cardinality guna hai.** 20 × 4 × 5 = 400 series; ek `user_id` label use 40,000,000 kar deta hai. Identifiers logs aur traces mein rehte hain.
 - **Services ke liye RED, resources ke liye USE.** Rate, errors, duration requests ke liye; utilization, saturation, errors unke neeche ke resources ke liye.
 - **Interesting traces sample karo.** Tail sampling lagbhag 220 traces per second rakhta hai har error ke saath, jahan 1% head sampling 200 rakhta hai aur lagbhag koi error nahi.
-- **Noise par nahi, burn par page karo.** Burn 14.4× ek ghante ke liye 30-din budget ka 2% kharch karta hai; woh page karta hai, alag error lines nahi.
+- **Noise par nahi, burn par page karo.** Ek ghante 14.4× burn pace 30-din budget ka 2% kharch karta hai aur wahi paging threshold hai; alag error lines page nahi karti. Test ko exactly threshold par mat rakho: floating point ne is program ka burn usse just neeche rakha, isliye `page=false` print hua.
 
 Agla, CI/CD rollouts: badlaav ka asar dikhne lage toh use surakshit bhejna.
 

@@ -123,14 +123,14 @@ public class ReshardDemo {
 
 ```output
 4 -> 5 shards: 80 of 100 keys move
-4 -> 8 shards: 50 of 100 keys move
+4 -> 8 shards: 48 of 100 keys move
 ```
 
 ## Dry run
 
 Route karo: 1, 5, 9 shard 1 par; 2, 42 shard 2 par; 3, 55 shard 3 par; 4 shard 0 par. Counts [1, 3, 2, 2] hain. Aath users mein yeh chhote sample ka jama hona hai, toota hash nahi; lakhon faili ids par counts barabar hote hain. Celebrity problem alag hai: perfect counts par bhi ek user ka traffic shard par haavi ho sakta hai.
 
-Resharding mein 4 → 5 jaana 80 keys hilata hai, kyunki `key % 5` kam hi `key % 4` ke barabar hota hai. Dugna 4 → 8, 50 hilata hai: remainder mod 8, 4 se kam wali rehti hain, baaki hilti hain. Modulo ke liye "ek shard jodna" takleef wala case hai — wahi jise consistent hashing ya logical shards naram karte hain: wahan 4 mein ek node jodne par lagbhag 1/5 keys hilti hain, 4/5 nahi.
+Resharding mein 4 → 5 jaana 80 keys hilata hai, kyunki `key % 5` kam hi `key % 4` ke barabar hota hai. Dugna 4 → 8, 48 hilata hai: remainder mod 8, 4 se kam wali rehti hain, baaki hilti hain. Exactly aadha nahi hai kyunki 100, 8 ka multiple nahi hai — residues 0–3, 13-13 baar aate hain (extra keys 96–99), isliye 52 keys rehti hain aur 48 hilti hain. Modulo ke liye "ek shard jodna" takleef wala case hai — wahi jise consistent hashing ya logical shards naram karte hain: wahan 4 mein ek node jodne par lagbhag 1/5 keys hilti hain, 4/5 nahi.
 
 ## Common mistakes
 

@@ -155,10 +155,10 @@ architecture: 20/25
 depth: 12/20
 trade-offs: 4/10
 communication: 10/10
-total: 74/100
+total: 71/100
 ```
 
-Hand-trace: clock 0 se shuru hota hai aur har step apna box jodta hai, isliye boundaries 5, 10, 20, 35, 40, 45 par aati hain — deep dive 20–35 chalta hai, sabse bada akela box. Rubric mein framing ko 20 × 4 / 5 = 16 milte hain aur trade-offs ko sirf 10 × 2 / 5 = 4; chhe hisse judkar 16 + 9 + 20 + 12 + 4 + 10 = 74 bante hain. Is candidate ne design achha kiya lekin costs kam bole, aur score dikhata hai bilkul kahan.
+Hand-trace: clock 0 se shuru hota hai aur har step apna box jodta hai, isliye boundaries 5, 10, 20, 35, 40, 45 par aati hain — deep dive 20–35 chalta hai, sabse bada akela box. Rubric mein framing ko 20 × 4 / 5 = 16 milte hain aur trade-offs ko sirf 10 × 2 / 5 = 4; chhe hisse judkar 16 + 9 + 20 + 12 + 4 + 10 = 71 bante hain. Is candidate ne design achha kiya lekin costs kam bole, aur score dikhata hai bilkul kahan.
 
 Khud try karo: round 45 ki jagah 60 minute ka hai. Kaun se boxes badhenge, aur kaun se wahi rahenge?
 

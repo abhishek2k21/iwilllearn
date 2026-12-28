@@ -155,10 +155,10 @@ architecture: 20/25
 depth: 12/20
 trade-offs: 4/10
 communication: 10/10
-total: 74/100
+total: 71/100
 ```
 
-Hand-trace: the clock starts at 0 and each step adds its box, so boundaries land at 5, 10, 20, 35, 40, 45 — the deep dive runs 20–35, the single largest box. In the rubric, framing earns 20 × 4 / 5 = 16 and trade-offs only 10 × 2 / 5 = 4; the six parts sum to 16 + 9 + 20 + 12 + 4 + 10 = 74. This candidate designed well but rarely named costs, and the score shows exactly where.
+Hand-trace: the clock starts at 0 and each step adds its box, so boundaries land at 5, 10, 20, 35, 40, 45 — the deep dive runs 20–35, the single largest box. In the rubric, framing earns 20 × 4 / 5 = 16 and trade-offs only 10 × 2 / 5 = 4; the six parts sum to 16 + 9 + 20 + 12 + 4 + 10 = 71. This candidate designed well but rarely named costs, and the score shows exactly where.
 
 Try it yourself: the round is 60 minutes instead of 45. Which boxes grow, and which stay?
 

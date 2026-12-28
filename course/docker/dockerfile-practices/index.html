@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Dockerfile image banata hai: pinned FROM, COPY, non-root USER, aur exec-form ENTRYPOINT.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=dockerfile">dockerfile</a> <a class="tag" href="../../../search/?tag=build">build</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-from-context-aur-copy">FROM, context, aur COPY</a></li><li><a href="#hi-user-ka-order">USER ka order</a></li><li><a href="#hi-exec-form-signal-kyun-bachata-hai">Exec form signal kyun bachata hai</a></li><li><a href="#hi-arg-env-aur-build-secrets">ARG, ENV, aur build secrets</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -187,6 +188,7 @@ ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]</code></pre
       <p class="lede">A Dockerfile builds an image: a pinned FROM, COPY, a non-root USER, and an exec-form ENTRYPOINT.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=dockerfile">dockerfile</a> <a class="tag" href="../../../search/?tag=build">build</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-from-the-context-and-copy">FROM, the context, and COPY</a></li><li><a href="#en-the-order-of-user">The order of USER</a></li><li><a href="#en-why-the-exec-form-keeps-the-signal">Why the exec form keeps the signal</a></li><li><a href="#en-arg-env-and-build-secrets">ARG, ENV, and build secrets</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

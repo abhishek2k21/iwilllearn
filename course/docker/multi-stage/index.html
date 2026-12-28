@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Build stage mein JDK rehta hai. Final stage sirf jar aur JRE copy karti hai, compiler nahi.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=multi-stage">multi-stage</a> <a class="tag" href="../../../search/?tag=dockerfile">dockerfile</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-do-from-do-alag-images">Do FROM, do alag images</a></li><li><a href="#hi-cache-stage-ke-andar-bhi-chalti-hai">Cache stage ke andar bhi chalti hai</a></li><li><a href="#hi-kya-copy-nahi-karna-chahiye">Kya copy nahi karna chahiye</a></li><li><a href="#hi-jre-ya-distroless-aur-size-ki-bachat">JRE ya distroless, aur size ki bachat</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -198,6 +199,7 @@ abc123def456   ENTRYPOINT [&quot;java&quot; &quot;-jar&quot; &quot;app.jar&quot;
       <p class="lede">The build stage keeps the JDK. The final stage copies only the jar and a JRE, not the compiler.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=multi-stage">multi-stage</a> <a class="tag" href="../../../search/?tag=dockerfile">dockerfile</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-two-from-lines-two-images">Two FROM lines, two images</a></li><li><a href="#en-the-cache-still-lives-inside-the-stage">The cache still lives inside the stage</a></li><li><a href="#en-what-not-to-copy">What not to copy</a></li><li><a href="#en-jre-or-distroless-and-the-size-saving">JRE or distroless, and the size saving</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Logs, exit code, aur inspect batate hain ki container kyun ruka. OOMKilled memory ki alag nishani hai.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=logs">logs</a> <a class="tag" href="../../../search/?tag=debug">debug</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-exit-code-aur-restart-loop">Exit code aur restart loop</a></li><li><a href="#hi-logs-stdout-par-hone-chahiye">Logs stdout par hone chahiye</a></li><li><a href="#hi-inspect-exec-aur-permanent-fix">Inspect, exec, aur permanent fix</a></li><li><a href="#hi-restart-policy-soch-kar-choose-karo">Restart policy soch kar choose karo</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -185,6 +186,7 @@ status=exited exit=137 oom=false</code></pre></figure>
       <p class="lede">Logs, the exit code, and inspect show why a container stopped. OOMKilled is a separate sign that memory did it.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=logs">logs</a> <a class="tag" href="../../../search/?tag=debug">debug</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-exit-code-and-a-restart">The exit code and a restart</a></li><li><a href="#en-logs-belong-on-stdout">Logs belong on stdout</a></li><li><a href="#en-inspect-exec-and-where-the-fix-is-written">Inspect, exec, and where the fix is written</a></li><li><a href="#en-restart-policies-picked-on-purpose">Restart policies, picked on purpose</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
