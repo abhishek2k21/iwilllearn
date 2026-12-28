@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Requirements se classes: best-fit spot allocation, entry time wala ticket, exit pe fee, aur do gate ek hi spot kyun nahi bech sakte.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=parking">parking</a> <a class="tag" href="../../../search/?tag=allocation">allocation</a> <a class="tag" href="../../../search/?tag=ticket">ticket</a> <a class="tag" href="../../../search/?tag=concurrency">concurrency</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-requirements-se-classes">Requirements se classes</a></li><li><a href="#hi-design-flow-pehle-park-phir-leave">Design flow: pehle park, phir leave</a></li><li><a href="#hi-race-do-gate-ek-spot">Race: do gate, ek spot</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -292,6 +293,7 @@ missing MH12XY1001</code></pre></figure>
       <p class="lede">Requirements to classes: best-fit spot allocation, a ticket with entry time, fee on exit, and why two gates must never sell the same spot.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=parking">parking</a> <a class="tag" href="../../../search/?tag=allocation">allocation</a> <a class="tag" href="../../../search/?tag=ticket">ticket</a> <a class="tag" href="../../../search/?tag=concurrency">concurrency</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-from-the-requirements">Classes from the requirements</a></li><li><a href="#en-design-flow-park-then-leave">Design flow: park, then leave</a></li><li><a href="#en-the-race-two-gates-one-spot">The race: two gates, one spot</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

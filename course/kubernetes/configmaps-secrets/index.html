@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">ConfigMap plain config hai. Secret sensitive bytes hai. Base64 encryption nahi hai, sirf encoding hai.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=configmap">configmap</a> <a class="tag" href="../../../search/?tag=secret">secret</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-keys-pod-tak-kaise-jaati-hain">Keys pod tak kaise jaati hain</a></li><li><a href="#hi-env-freeze-file-baad-mein-badal-sakti-hai">Env freeze, file baad mein badal sakti hai</a></li><li><a href="#hi-base64-value-ko-chhupata-nahi">Base64 value ko chhupata nahi</a></li><li><a href="#hi-teen-chhoti-baatein-jo-production-mein-kaat-ti-hain">Teen chhoti baatein jo production mein kaat-ti hain</a></li><li><a href="#hi-secret-ki-asal-hifazat">Secret ki asal hifazat</a></li><li><a href="#hi-jab-config-pod-tak-nahi-pahunchti">Jab config pod tak nahi pahunchti</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -230,6 +231,7 @@ spec:
       <p class="lede">A ConfigMap holds plain config. A Secret holds sensitive bytes. Base64 is encoding, not encryption.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=configmap">configmap</a> <a class="tag" href="../../../search/?tag=secret">secret</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-keys-reach-the-pod">How keys reach the pod</a></li><li><a href="#en-env-is-frozen-a-file-can-change-later">Env is frozen, a file can change later</a></li><li><a href="#en-base64-does-not-hide-the-value">Base64 does not hide the value</a></li><li><a href="#en-three-small-things-that-bite-in-production">Three small things that bite in production</a></li><li><a href="#en-what-really-protects-a-secret">What really protects a Secret</a></li><li><a href="#en-when-config-never-reaches-the-pod">When config never reaches the pod</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

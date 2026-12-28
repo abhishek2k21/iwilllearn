@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Liveness container restart karti hai. Readiness pod ko Service se hatati hai. Startup dheere boot ko time deti hai.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=probe">probe</a> <a class="tag" href="../../../search/?tag=readiness">readiness</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-liveness-sirf-atki-process-ke-liye">Liveness sirf atki process ke liye</a></li><li><a href="#hi-readiness-traffic-ka-gate-hai">Readiness traffic ka gate hai</a></li><li><a href="#hi-startup-http-tcp-aur-command">Startup, HTTP, TCP, aur command</a></li><li><a href="#hi-detection-ka-time-aur-band-hone-ka-time">Detection ka time aur band hone ka time</a></li><li><a href="#hi-jab-probe-hi-dikkat-ban-jaaye">Jab probe hi dikkat ban jaaye</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -216,6 +217,7 @@ demo-web-7d9f8b6c4-bbbbb    0/1     CrashLoopBackOff   4          3m</code></pre
       <p class="lede">Liveness restarts the container. Readiness removes the pod from the Service. A startup probe gives a slow boot time.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=probe">probe</a> <a class="tag" href="../../../search/?tag=readiness">readiness</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-liveness-is-only-for-a-stuck-process">Liveness is only for a stuck process</a></li><li><a href="#en-readiness-is-the-gate-for-traffic">Readiness is the gate for traffic</a></li><li><a href="#en-startup-http-tcp-and-a-command">Startup, HTTP, TCP, and a command</a></li><li><a href="#en-detection-time-and-shutdown-time">Detection time and shutdown time</a></li><li><a href="#en-when-the-probe-itself-is-the-problem">When the probe itself is the problem</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

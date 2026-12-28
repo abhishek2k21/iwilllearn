@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Stream by default source ko mutate kiye bina lazy intermediate operations (filter, map) aur ek terminal operation (reduce, collect) se collections process karta hai.</p>
       <ul class="meta">
         <li>7 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=stream">stream</a> <a class="tag" href="../../../search/?tag=filter">filter</a> <a class="tag" href="../../../search/?tag=map">map</a> <a class="tag" href="../../../search/?tag=reduce">reduce</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-lazy-evaluation-aur-single-use-rule-ko-trace-karna">Lazy evaluation aur single-use rule ko trace karna</a></li><li><a href="#hi-flatmap-se-nested-lists-flatten-karna-aur-short-circuiting"><code>flatMap</code> se nested lists flatten karna aur short-circuiting</a></li><li><a href="#hi-core-stream-operations-ek-nazar-mein">Core stream operations ek nazar mein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
@@ -268,6 +269,7 @@ Asha</code></pre></figure>
       <p class="lede">A Stream processes collections via lazy intermediate operations (filter, map) and one terminal operation (reduce, collect), leaving the source unmutated by default.</p>
       <ul class="meta">
         <li>6 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=stream">stream</a> <a class="tag" href="../../../search/?tag=filter">filter</a> <a class="tag" href="../../../search/?tag=map">map</a> <a class="tag" href="../../../search/?tag=reduce">reduce</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tracing-lazy-evaluation-and-the-single-use-rule">Tracing lazy evaluation and the single-use rule</a></li><li><a href="#en-flattening-nested-lists-with-flatmap-and-short-circuiting">Flattening nested lists with <code>flatMap</code> and short-circuiting</a></li><li><a href="#en-core-stream-operations-at-a-glance">Core stream operations at a glance</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>

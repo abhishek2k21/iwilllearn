@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Request set pe SCAN direction algorithm, cabin state machine, aur hall call ko do lift mein se sasti wali ko dena.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=elevator">elevator</a> <a class="tag" href="../../../search/?tag=scan">scan</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=dispatch">dispatch</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-classes-aur-cabin-state-machine">Classes aur cabin state machine</a></li><li><a href="#hi-design-flow-scan-sweep">Design flow: SCAN sweep</a></li><li><a href="#hi-dispatch-kaun-si-cabin-jawab-de">Dispatch: kaun si cabin jawab de?</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -291,6 +292,7 @@ call 0: A cost 7, B cost 9 -&gt; A</code></pre></figure>
       <p class="lede">SCAN direction algorithm over a request set, a cabin state machine, and dispatching a hall call to the cheaper of two lifts.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=elevator">elevator</a> <a class="tag" href="../../../search/?tag=scan">scan</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=dispatch">dispatch</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-and-the-cabin-state-machine">Classes and the cabin state machine</a></li><li><a href="#en-design-flow-the-scan-sweep">Design flow: the SCAN sweep</a></li><li><a href="#en-dispatch-which-cabin-answers">Dispatch: which cabin answers?</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

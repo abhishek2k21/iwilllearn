@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Rolling update naye pods Ready hone ke baad purane hataata hai. Readiness fail ho to rollout atak jaata hai.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=rollout">rollout</a> <a class="tag" href="../../../search/?tag=readiness">readiness</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-surge-aur-unavailable">Surge aur unavailable</a></li><li><a href="#hi-readiness-gate">Readiness gate</a></li><li><a href="#hi-history-aur-undo">History aur undo</a></li><li><a href="#hi-recreate">Recreate</a></li><li><a href="#hi-percent-ka-rounding-surge-upar-unavailable-neeche">Percent ka rounding: surge upar, unavailable neeche</a></li><li><a href="#hi-jab-rollout-atak-jaaye">Jab rollout atak jaaye</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -209,6 +210,7 @@ spec:
       <p class="lede">A rolling update removes old pods only after the new ones are Ready. If readiness fails, the rollout stops.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=rollout">rollout</a> <a class="tag" href="../../../search/?tag=readiness">readiness</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-surge-and-unavailable">Surge and unavailable</a></li><li><a href="#en-the-readiness-gate">The readiness gate</a></li><li><a href="#en-history-and-undo">History and undo</a></li><li><a href="#en-recreate">Recreate</a></li><li><a href="#en-percent-rounding-surge-up-unavailable-down">Percent rounding: surge up, unavailable down</a></li><li><a href="#en-when-a-rollout-gets-stuck">When a rollout gets stuck</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

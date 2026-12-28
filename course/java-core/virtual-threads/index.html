@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Virtual threads lightweight JVM-managed threads (Java 21+) hain jo zyada-tar blocking I/O (jaise socket I/O aur Thread.sleep) par wait karte waqt carrier thread chhod dete hain.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=virtual-thread">virtual-thread</a> <a class="tag" href="../../../search/?tag=join">join</a> <a class="tag" href="../../../search/?tag=atomic">atomic</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-startvirtualthread-carrier-unmounting-aur-join-ko-step-by-step-trace-karein"><code>startVirtualThread</code>, carrier unmounting, aur <code>join()</code> ko step-by-step trace karein</a></li><li><a href="#hi-carrier-thread-pinning-java-21-mein-synchronized-vs-reentrantlock">Carrier thread pinning (<code>Java 21</code> mein <code>synchronized</code> vs <code>ReentrantLock</code>)</a></li><li><a href="#hi-atomicinteger-ke-saath-shared-heap-state-safe-rakhna"><code>AtomicInteger</code> ke saath shared heap state safe rakhna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
@@ -209,6 +210,7 @@ worker.join(); <span class="tok-c">// main yahan rukta hai jab tak worker khatam
       <p class="lede">Virtual threads are lightweight JVM-managed threads (Java 21+) that yield their carrier thread on most blocking I/O (such as socket I/O and Thread.sleep).</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=virtual-thread">virtual-thread</a> <a class="tag" href="../../../search/?tag=join">join</a> <a class="tag" href="../../../search/?tag=atomic">atomic</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-stepping-through-startvirtualthread-carrier-unmounting-and-join">Stepping through <code>startVirtualThread</code>, carrier unmounting, and <code>join()</code></a></li><li><a href="#en-carrier-thread-pinning-synchronized-in-java-21-vs-reentrantlock">Carrier thread pinning (<code>synchronized</code> in Java 21 vs <code>ReentrantLock</code>)</a></li><li><a href="#en-sharing-heap-state-safely-with-atomicinteger">Sharing heap state safely with <code>AtomicInteger</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
