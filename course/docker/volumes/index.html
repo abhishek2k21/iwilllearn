@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Container ki writable layer data nahi bachati. Named volume aur bind mount data ko alag rakhte hain.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=volume">volume</a> <a class="tag" href="../../../search/?tag=bind-mount">bind-mount</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-writable-layer-data-kyun-nahi-bachaati">Writable layer data kyun nahi bachaati</a></li><li><a href="#hi-named-volume-aur-postgres-init">Named volume aur Postgres init</a></li><li><a href="#hi-bind-mount-tmpfs-aur-compose">Bind mount, tmpfs, aur Compose</a></li><li><a href="#hi-tmpfs-memory-hai-storage-nahi">tmpfs memory hai, storage nahi</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -191,6 +192,7 @@ local     pgdata</code></pre></figure>
       <p class="lede">A container's writable layer does not keep data. A named volume and a bind mount keep data apart from that layer.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=volume">volume</a> <a class="tag" href="../../../search/?tag=bind-mount">bind-mount</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-the-layer-is-not-the-data">Why the layer is not the data</a></li><li><a href="#en-a-named-volume-and-postgres-init">A named volume and Postgres init</a></li><li><a href="#en-bind-tmpfs-and-compose">Bind, tmpfs, and Compose</a></li><li><a href="#en-tmpfs-is-memory-not-storage">tmpfs is memory, not storage</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
