@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">wait lock chhod kar sota hai. notifyAll jagata hai. Condition while aur flag ke saath check hoti hai.</p>
       <ul class="meta">
         <li>13 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=wait">wait</a> <a class="tag" href="../../../search/?tag=notify">notify</a> <a class="tag" href="../../../search/?tag=monitor">monitor</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-wait-lock-chhodta-hai-notify-use-haath-mein-nahi-deta">wait lock chhodta hai, notify use haath mein nahi deta</a></li><li><a href="#hi-while-flag-aur-missed-signal">while, flag, aur missed signal</a></li><li><a href="#hi-notify-banam-notifyall-aur-lost-wakeup">notify banam notifyAll aur lost wakeup</a></li><li><a href="#hi-yeh-spin-se-kaise-alag-hai">Yeh spin se kaise alag hai</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -226,6 +227,7 @@
       <p class="lede">wait releases the lock and sleeps. notifyAll wakes the waiter. The condition is checked with a flag and a while loop.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=wait">wait</a> <a class="tag" href="../../../search/?tag=notify">notify</a> <a class="tag" href="../../../search/?tag=monitor">monitor</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-wait-releases-the-lock-notify-does-not-hand-it-over">wait releases the lock, notify does not hand it over</a></li><li><a href="#en-while-the-flag-and-a-missed-signal">while, the flag, and a missed signal</a></li><li><a href="#en-notify-versus-notifyall-and-the-lost-wakeup">notify versus notifyAll and the lost wakeup</a></li><li><a href="#en-how-this-differs-from-a-spin">How this differs from a spin</a></li><li><a href="#en-production-trade-offs">Production trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

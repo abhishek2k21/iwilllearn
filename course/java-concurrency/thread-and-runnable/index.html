@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Runnable task hai. start use schedule karta hai. run caller pe chalta hai. join worker ka wait karta hai.</p>
       <ul class="meta">
         <li>13 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=runnable">runnable</a> <a class="tag" href="../../../search/?tag=start">start</a> <a class="tag" href="../../../search/?tag=join">join</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-object-banta-hai-schedule-baad-mein-aata-hai">Pehle object banta hai, schedule baad mein aata hai</a></li><li><a href="#hi-chhah-thread-states-exact-naam">Chhah thread states, exact naam</a></li><li><a href="#hi-join-woh-wait-hai-jo-print-ko-stable-rakhta-hai">join woh wait hai jo print ko stable rakhta hai</a></li><li><a href="#hi-daemon-threads-process-ko-zinda-nahi-rakhti">Daemon threads process ko zinda nahi rakhti</a></li><li><a href="#hi-interrupt-request-karo-zabardasti-nahi">Interrupt: request karo, zabardasti nahi</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -233,6 +234,7 @@ restored, flag now true</code></pre></figure>
       <p class="lede">Runnable is the task. start schedules it. run stays on the caller. join waits for the worker.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=runnable">runnable</a> <a class="tag" href="../../../search/?tag=start">start</a> <a class="tag" href="../../../search/?tag=join">join</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-object-comes-first-the-schedule-comes-after">The object comes first, the schedule comes after</a></li><li><a href="#en-the-six-thread-states-exact-names">The six thread states, exact names</a></li><li><a href="#en-join-is-the-wait-that-keeps-the-print-stable">join is the wait that keeps the print stable</a></li><li><a href="#en-daemon-threads-do-not-keep-the-process-alive">Daemon threads do not keep the process alive</a></li><li><a href="#en-interrupts-ask-do-not-force">Interrupts: ask, do not force</a></li><li><a href="#en-production-trade-offs">Production trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

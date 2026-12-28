@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Virtual thread blocking kaam ke liye sasta worker hai. CompletableFuture result ko agli calculation se jodta hai, aur join print se pehle wait karta hai.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=virtual-thread">virtual-thread</a> <a class="tag" href="../../../search/?tag=completable-future">completable-future</a> <a class="tag" href="../../../search/?tag=carrier">carrier</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-carrier-unmount-aur-pinning">Carrier, unmount, aur pinning</a></li><li><a href="#hi-completablefuture-chain-hai">CompletableFuture chain hai</a></li><li><a href="#hi-stage-fail-ho-to-exceptionally-handle-whencomplete">Stage fail ho to: exceptionally, handle, whenComplete</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -182,7 +183,7 @@
 <span class="tok-k">public</span> <span class="tok-k">class</span> FutureFallback {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the failure becomes 25, then 15 is added</span>
-        <span class="tok-k">int</span> score = CompletableFuture.supplyAsync(() -&gt; {
+        <span class="tok-k">int</span> score = CompletableFuture.&lt;Integer&gt;supplyAsync(() -&gt; {
                 <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalStateException(<span class="tok-s">&quot;down&quot;</span>);
             })
             .exceptionally(ex -&gt; <span class="tok-n">25</span>)
@@ -223,6 +224,7 @@
       <p class="lede">A virtual thread is a cheap worker for blocking work. CompletableFuture connects a result to the next calculation, and join waits before the print.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=virtual-thread">virtual-thread</a> <a class="tag" href="../../../search/?tag=completable-future">completable-future</a> <a class="tag" href="../../../search/?tag=carrier">carrier</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-carrier-unmount-and-pinning">Carrier, unmount, and pinning</a></li><li><a href="#en-a-completablefuture-is-a-chain">A CompletableFuture is a chain</a></li><li><a href="#en-when-a-stage-fails-exceptionally-handle-whencomplete">When a stage fails: exceptionally, handle, whenComplete</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -287,7 +289,7 @@
 <span class="tok-k">public</span> <span class="tok-k">class</span> FutureFallback {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the failure becomes 25, then 15 is added</span>
-        <span class="tok-k">int</span> score = CompletableFuture.supplyAsync(() -&gt; {
+        <span class="tok-k">int</span> score = CompletableFuture.&lt;Integer&gt;supplyAsync(() -&gt; {
                 <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalStateException(<span class="tok-s">&quot;down&quot;</span>);
             })
             .exceptionally(ex -&gt; <span class="tok-n">25</span>)

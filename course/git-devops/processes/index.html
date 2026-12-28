@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Process chal raha program hai, PID se pehchanta hai, aur SIGTERM saaf exit maangta hai jabki SIGKILL mauka nahi deta.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=process">process</a> <a class="tag" href="../../../search/?tag=ps">ps</a> <a class="tag" href="../../../search/?tag=kill">kill</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-list-parent-aur-pid-1">List, parent, aur PID 1</a></li><li><a href="#hi-foreground-background-aur-signal">Foreground, background, aur signal</a></li><li><a href="#hi-zombie-orphan-aur-kaun-sa-process-aapka-hai">Zombie, orphan, aur kaun sa process aapka hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -178,6 +179,7 @@ ps -p 4242 -o pid,stat,cmd</code></pre></figure>
       <p class="lede">A process is a running program, a PID identifies it, and SIGTERM asks for a clean exit while SIGKILL gives no chance.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=process">process</a> <a class="tag" href="../../../search/?tag=ps">ps</a> <a class="tag" href="../../../search/?tag=kill">kill</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-list-the-parent-and-pid-1">The list, the parent, and PID 1</a></li><li><a href="#en-foreground-background-and-the-signal">Foreground, background, and the signal</a></li><li><a href="#en-zombie-orphan-and-which-process-is-yours">Zombie, orphan, and which process is yours</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>

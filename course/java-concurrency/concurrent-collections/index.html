@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">merge ek key pe 50 aur 50 jodta hai. putIfAbsent pehli value rakhta hai, aur null value reject hoti hai.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=concurrent-hash-map">concurrent-hash-map</a> <a class="tag" href="../../../search/?tag=merge">merge</a> <a class="tag" href="../../../search/?tag=put-if-absent">put-if-absent</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-merge-ek-key-pe-atomic-hai">merge ek key pe atomic hai</a></li><li><a href="#hi-putifabsent-aur-null">putIfAbsent aur null</a></li><li><a href="#hi-iterator-snapshot-nahi-hai">Iterator snapshot nahi hai</a></li><li><a href="#hi-compute-atomic-hai-lekin-function-chhota-rakho">compute: atomic hai, lekin function chhota rakho</a></li><li><a href="#hi-copyonwritearraylist-write-par-kharcha-read-muft">CopyOnWriteArrayList: write par kharcha, read muft</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -237,6 +238,7 @@ null rejected
       <p class="lede">merge adds 50 and 50 on one key. putIfAbsent keeps the first value, and a null value is rejected.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=concurrent-hash-map">concurrent-hash-map</a> <a class="tag" href="../../../search/?tag=merge">merge</a> <a class="tag" href="../../../search/?tag=put-if-absent">put-if-absent</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-merge-is-atomic-on-one-key">merge is atomic on one key</a></li><li><a href="#en-putifabsent-and-null">putIfAbsent and null</a></li><li><a href="#en-the-iterator-is-not-a-snapshot">The iterator is not a snapshot</a></li><li><a href="#en-compute-atomic-but-keep-the-function-short">compute: atomic, but keep the function short</a></li><li><a href="#en-copyonwritearraylist-pay-on-write-read-for-free">CopyOnWriteArrayList: pay on write, read for free</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
