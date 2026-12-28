@@ -93,6 +93,14 @@ Here is the complete `pom.xml` — copy it and this chapter's code runs with it.
 
 `management.endpoints.web.exposure.include=health` means only health is open over HTTP. Being on the classpath does not open an endpoint; if it is not in the include list, the URL returns `404`. `show-details=never` hides the inner details.
 
+In this repo's `api/` backend the exposure list really looks like this — health plus info, metrics, prometheus, with details off.
+
+:::code-ref api/src/main/resources/application.yml#L105-L118 "include: health"
+
+And in the security config, health/info are public while every other actuator endpoint is ADMIN only.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L131 "/actuator/**"
+
 Remember the health-body version difference. In this course's Boot 4.2.0 the body is `{"groups":["liveness","readiness"],"status":"UP"}` — the probe groups show even with details off. In the Boot 3.x interview baseline the usual body is just `{"status":"UP"}`; groups appear when probes are enabled. So never lock the whole string in a test; assert the `status` field — the string changes with the version. `liveness` means the process is alive, `readiness` means it can take traffic now.
 
 Exposure warning: `env` shows environment variables and property values, `heapdump` hands out a file of the whole memory that can hold secrets and passwords, `beans` and `threaddump` reveal the inner structure. Never put `include=*` in public. Whatever endpoint you open, keep it behind authentication or an internal network; usually only health stays open, with details off.

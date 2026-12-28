@@ -117,6 +117,14 @@ Poora `pom.xml` yeh hai — copy karke code ke saath chalega. Parent Boot 4.2.0 
 
 Access token 15 minute mein marega, toh user ko baar-baar login na karna pade isliye refresh token hota hai: lamba jeene wala, opaque (random) token, jo sirf naya access token lene ke kaam aata hai. Server uska hash store karta hai, plain token nahi. Har use par rotation hota hai: purana revoke, naya issue. Logout par revoke. Agar revoke kiya hua purana token phir aaye, toh chori maan kar user ke saare refresh token revoke kar do.
 
+Yeh chapter ke notes hain; asli production code is repo ke `api/` backend mein hai. Neeche access token issue karne wala asal method hai — `exp` aur signature dono wahi hain jo upar padhe.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/security/JwtService.java#L64-L77 "signWith"
+
+Aur yeh refresh rotation ka asal method hai: revoked token phir aaye toh poori family revoke, phir successor issue.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/security/RefreshTokenService.java#L85-L111 "revokeFamily"
+
 ```java RefreshTokens.java
 package dev.learn.library;
 

@@ -117,6 +117,14 @@ Here is the complete `pom.xml` — copy it and the code runs with it. The parent
 
 The access token dies in 15 minutes, so a refresh token avoids logging in again and again: a long-lived, opaque (random) token used only to get a new access token. The server stores its hash, not the plain token. Every use rotates it: old revoked, new issued. Logout revokes it. If a revoked old token shows up again, treat it as theft and revoke all of the user's refresh tokens.
 
+These are the chapter notes; the real production code lives in this repo's `api/` backend. Below is the actual method that issues the access token — the `exp` and signature are exactly what you read above.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/security/JwtService.java#L64-L77 "signWith"
+
+And this is the real refresh rotation method: a revoked token presented again revokes the whole family, then a successor is issued.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/security/RefreshTokenService.java#L85-L111 "revokeFamily"
+
 ```java RefreshTokens.java
 package dev.learn.library;
 

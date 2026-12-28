@@ -93,6 +93,16 @@ Cover the methods a fresher is asked to use, not a dump of the whole class. For 
 
 Every runnable fence is a complete `public` type whose name matches the file, with a comment, marked `run`, and followed by the output the program actually prints. JDK 21 is the check. `Scanner` input goes in the fence meta as `stdin:Meera` or `stdin:Meera|84` for a second line. Do not print a value that changes every run, such as a raw identity hash. Do not use brute / better / optimal on these chapters.
 
+## Live code references (`:::code-ref`)
+
+When a chapter teaches something the `api/` backend already implements, embed the real production file instead of copying code into the chapter. One line, no closing `:::`:
+
+```
+:::code-ref api/src/main/java/com/iwilllearn/api/security/RefreshTokenService.java#L85-L111 "revokeFamily"
+```
+
+The build reads those exact lines from the repo file, renders them as a highlighted code block, and links the header to the same lines on GitHub. `#L85` alone means one line; no fragment means the whole file. The quoted anchor is a drift guard and is required in practice: if the anchor substring is not inside the referenced range, the build fails, so a refactor that moves the code breaks the build instead of silently teaching the wrong lines. The build also fails when the file is missing, the range is out of bounds, or the range is empty. Embedded lines do not count toward the prose word cap, the same as code fences. Keep the range tight (one method or one config block), write one plain sentence above it saying what the reader is looking at, and put the same directive in both language files.
+
 ## Language, claims, pictures
 
 One language per file, as in Plain language. Talk to the reader as "you" or "aap". Do not open with "socho" or "imagine" unless the picture is the real mechanism. Never claim a company uses a structure internally.

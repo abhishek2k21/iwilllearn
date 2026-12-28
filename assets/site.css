@@ -940,6 +940,9 @@ a.is-done .tick::before { content: "✓ "; color: var(--accent); font-weight: 70
 }
 
 .code__lang { color: #b7ad9f; margin-right: auto; }
+.code__ref { color: #d9d0c4; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.code__ref:hover { color: #fff; }
+.code--ref .code__lang { margin-right: 0; }
 .code__copy {
   font: inherit;
   font-size: 0.78rem;

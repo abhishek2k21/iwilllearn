@@ -42,6 +42,10 @@ Khatarnak pattern hai read, decide, write alag-alag steps mein karna. Do concurr
 
 Fix yeh hai ki check-and-increment ek atomic step ho. Redis mein Lua script key wale node par poora chalta hai; beech mein doosre commands nahi ghuste, isliye koi request aadhi-updated ginti nahi padh sakti. Script ko expiry bhi usi step mein set karni chahiye. Alag `INCR`/`EXPIRE` mein beech ka crash counter bina expiry chhod sakta hai, caller key delete hone tak blocked.
 
+Yeh raha is repo ke `api/` backend ka asal Lua script — refill, consume, aur expiry ek hi atomic step mein.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/ratelimit/RateLimiterService.java#L37-L62 "HMGET"
+
 Do imaandar limits: clustered store mein script ki saari keys ek hi shard par honi chahiye, isliye ek caller, ek key. Aur atomicity durability nahi hai: asynchronous replication mein failover par naye increments kho sakte hain, budget thodi der dobara bhar jaata hai. Zyada tar quotas mein yeh chal jaata hai; exactness ka vaada mat karo.
 
 ### Clock skew: "abhi" kiski ghadi ka hai?

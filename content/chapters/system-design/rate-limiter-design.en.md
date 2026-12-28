@@ -42,6 +42,10 @@ The dangerous pattern is read, decide, write as separate steps. Two concurrent r
 
 The fix is to make check-and-increment one atomic step. In Redis, a Lua script runs to completion on the node holding the key before other commands interleave, so no request can read a half-updated count. The script should also set expiry in the same step. Separate `INCR`/`EXPIRE` commands risk a crash between them leaving a counter with no expiry, blocking that caller until the key is deleted.
 
+Here is the real Lua script from this repo's `api/` backend — refill, consume, and expiry in one atomic step.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/ratelimit/RateLimiterService.java#L37-L62 "HMGET"
+
 Two honest limits. First, in a clustered store, all keys a script touches must live on the same shard, so keep one caller to one key. Second, atomicity is not durability: if the store replicates asynchronously and fails over, the newest increments can be lost, and the budget briefly refills. For most quotas that small refill is acceptable; say so instead of promising exactness.
 
 ### Clock skew: whose "now" is it?

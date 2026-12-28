@@ -93,6 +93,14 @@ Poora `pom.xml` yeh hai — copy karke is chapter ka code chalega. Parent Boot 4
 
 `management.endpoints.web.exposure.include=health` ka matlab HTTP par sirf health khula hai. Classpath par hone se endpoint khul nahi jaata; include list mein na ho toh URL `404` deta hai. `show-details=never` andar ki details chhupata hai.
 
+Is repo ke `api/` backend mein exposure list asal mein aisi dikhti hai — health ke saath info, metrics, prometheus, aur details band.
+
+:::code-ref api/src/main/resources/application.yml#L105-L118 "include: health"
+
+Aur security config mein health/info public hain, baaki saare actuator endpoints sirf ADMIN ke liye.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L131 "/actuator/**"
+
 Health body ka version farq yaad rakho. Course Boot 4.2.0 mein body hai `{"groups":["liveness","readiness"],"status":"UP"}` — details band hon tab bhi probe groups dikhte hain. Interview baseline Boot 3.x mein aam body sirf `{"status":"UP"}` hoti hai; groups tab aate hain jab probes enable hon. Isliye test mein poori string lock mat karo, `status` field assert karo — version badalte hi string badal jaayegi. `liveness` matlab process zinda hai, `readiness` matlab ab traffic le sakta hai.
 
 Exposure ki chetaavni: `env` environment variables aur property values dikhata hai, `heapdump` poori memory ki file deta hai jisme secret aur password ho sakte hain, `beans` aur `threaddump` andar ki banawat batate hain. `include=*` kabhi public par mat lagao. Jo endpoint kholo, use authentication ya internal network ke peeche rakho; sirf health aam taur par khula rehta hai, woh bhi details band karke.
