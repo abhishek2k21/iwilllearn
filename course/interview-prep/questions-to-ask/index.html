@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Career</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">English: Zero to Expert</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Interview Preparation</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Resume, LinkedIn &amp; Job Hunt</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/agile/">Agile, Scrum &amp; Jira</a></li><li><span class="soon"><span class="nav-title">Engineering Communication</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">The interviewer asks: do you have any questions for us? In 90 seconds, ask two strong questions and name one topic you would not raise in the first round, and why.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">Yes, I want to know about leaves, work from home policy and salary structure. Also what will be my role and what growth opportunities are there for me in this company in future?</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">Two questions: what does good look like in the first ninety days for this role, and what is the hardest technical problem the team is working on right now? Both show I am picturing the actual work. I keep leaves and salary for later rounds unless they raise it, so the first impression is about the job.</p>
         </div>
       </div>
@@ -188,7 +188,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What does a good first ninety days look like? Why is this role open?" aria-label="Play: What does a good first ninety days look like? Why is this role open?">🔊</button><span class="speak__say">What does a good first ninety days look like? Why is this role open?</span><span class="speak__gloss">Salary pehle round mein deal ko sasta dikhata hai. Kaam ka sawal serious dikhata hai.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What does a good first ninety days look like? Why is this role open?" aria-label="Play: What does a good first ninety days look like? Why is this role open?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What does a good first ninety days look like? Why is this role open?</span><span class="speak__gloss">Salary pehle round mein deal ko sasta dikhata hai. Kaam ka sawal serious dikhata hai.</span></li></ul>
   </div>
 <p>Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.</p>
 <h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
@@ -200,7 +200,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What does a good first ninety days look like?" aria-label="Play: What does a good first ninety days look like?">🔊</button><span class="speak__say">What does a good first ninety days look like?</span><span class="speak__gloss">Nabbe din.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Why is this role open?" aria-label="Play: Why is this role open?">🔊</button><span class="speak__say">Why is this role open?</span><span class="speak__gloss">Kyun khula hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="How does design review work here?" aria-label="Play: How does design review work here?">🔊</button><span class="speak__say">How does design review work here?</span><span class="speak__gloss">Review.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What is the on-call like?" aria-label="Play: What is the on-call like?">🔊</button><span class="speak__say">What is the on-call like?</span><span class="speak__gloss">On-call.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Who would I work with in the first month?" aria-label="Play: Who would I work with in the first month?">🔊</button><span class="speak__say">Who would I work with in the first month?</span><span class="speak__gloss">Log.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What is still messy in this system?" aria-label="Play: What is still messy in this system?">🔊</button><span class="speak__say">What is still messy in this system?</span><span class="speak__gloss">Sach.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What would you want me to learn first?" aria-label="Play: What would you want me to learn first?">🔊</button><span class="speak__say">What would you want me to learn first?</span><span class="speak__gloss">Unki priority.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two questions. I will keep them short." aria-label="Play: I have two questions. I will keep them short.">🔊</button><span class="speak__say">I have two questions. I will keep them short.</span><span class="speak__gloss">Frame.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What does a good first ninety days look like?" aria-label="Play: What does a good first ninety days look like?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What does a good first ninety days look like?</span><span class="speak__gloss">Nabbe din.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Why is this role open?" aria-label="Play: Why is this role open?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Why is this role open?</span><span class="speak__gloss">Kyun khula hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="How does design review work here?" aria-label="Play: How does design review work here?"><span aria-hidden="true">🔊</span></button><span class="speak__say">How does design review work here?</span><span class="speak__gloss">Review.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What is the on-call like?" aria-label="Play: What is the on-call like?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What is the on-call like?</span><span class="speak__gloss">On-call.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Who would I work with in the first month?" aria-label="Play: Who would I work with in the first month?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Who would I work with in the first month?</span><span class="speak__gloss">Log.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What is still messy in this system?" aria-label="Play: What is still messy in this system?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What is still messy in this system?</span><span class="speak__gloss">Sach.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What would you want me to learn first?" aria-label="Play: What would you want me to learn first?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What would you want me to learn first?</span><span class="speak__gloss">Unki priority.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two questions. I will keep them short." aria-label="Play: I have two questions. I will keep them short."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have two questions. I will keep them short.</span><span class="speak__gloss">Frame.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -269,11 +269,11 @@
       <p class="interview-mode__prompt" lang="en">The interviewer asks: do you have any questions for us? In 90 seconds, ask two strong questions and name one topic you would not raise in the first round, and why.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">Yes, I want to know about leaves, work from home policy and salary structure. Also what will be my role and what growth opportunities are there for me in this company in future?</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">Two questions: what does good look like in the first ninety days for this role, and what is the hardest technical problem the team is working on right now? Both show I am picturing the actual work. I keep leaves and salary for later rounds unless they raise it, so the first impression is about the job.</p>
         </div>
       </div>
@@ -322,7 +322,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What does a good first ninety days look like? Why is this role open?" aria-label="Play: What does a good first ninety days look like? Why is this role open?">🔊</button><span class="speak__say">What does a good first ninety days look like? Why is this role open?</span><span class="speak__gloss">Salary in the first round makes the deal look cheap. A work question looks serious.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What does a good first ninety days look like? Why is this role open?" aria-label="Play: What does a good first ninety days look like? Why is this role open?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What does a good first ninety days look like? Why is this role open?</span><span class="speak__gloss">Salary in the first round makes the deal look cheap. A work question looks serious.</span></li></ul>
   </div>
 <p>Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.</p>
 <h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
@@ -334,7 +334,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What does a good first ninety days look like?" aria-label="Play: What does a good first ninety days look like?">🔊</button><span class="speak__say">What does a good first ninety days look like?</span><span class="speak__gloss">A planning question.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Why is this role open?" aria-label="Play: Why is this role open?">🔊</button><span class="speak__say">Why is this role open?</span><span class="speak__gloss">A honest question.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="How does design review work here?" aria-label="Play: How does design review work here?">🔊</button><span class="speak__say">How does design review work here?</span><span class="speak__gloss">How they build.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What is the on-call like?" aria-label="Play: What is the on-call like?">🔊</button><span class="speak__say">What is the on-call like?</span><span class="speak__gloss">The real load.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Who would I work with in the first month?" aria-label="Play: Who would I work with in the first month?">🔊</button><span class="speak__say">Who would I work with in the first month?</span><span class="speak__gloss">The team.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What is still messy in this system?" aria-label="Play: What is still messy in this system?">🔊</button><span class="speak__say">What is still messy in this system?</span><span class="speak__gloss">A mature question.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What would you want me to learn first?" aria-label="Play: What would you want me to learn first?">🔊</button><span class="speak__say">What would you want me to learn first?</span><span class="speak__gloss">Their order.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two questions. I will keep them short." aria-label="Play: I have two questions. I will keep them short.">🔊</button><span class="speak__say">I have two questions. I will keep them short.</span><span class="speak__gloss">Before you ask.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What does a good first ninety days look like?" aria-label="Play: What does a good first ninety days look like?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What does a good first ninety days look like?</span><span class="speak__gloss">A planning question.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Why is this role open?" aria-label="Play: Why is this role open?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Why is this role open?</span><span class="speak__gloss">A honest question.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="How does design review work here?" aria-label="Play: How does design review work here?"><span aria-hidden="true">🔊</span></button><span class="speak__say">How does design review work here?</span><span class="speak__gloss">How they build.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What is the on-call like?" aria-label="Play: What is the on-call like?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What is the on-call like?</span><span class="speak__gloss">The real load.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Who would I work with in the first month?" aria-label="Play: Who would I work with in the first month?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Who would I work with in the first month?</span><span class="speak__gloss">The team.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What is still messy in this system?" aria-label="Play: What is still messy in this system?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What is still messy in this system?</span><span class="speak__gloss">A mature question.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="What would you want me to learn first?" aria-label="Play: What would you want me to learn first?"><span aria-hidden="true">🔊</span></button><span class="speak__say">What would you want me to learn first?</span><span class="speak__gloss">Their order.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two questions. I will keep them short." aria-label="Play: I have two questions. I will keep them short."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have two questions. I will keep them short.</span><span class="speak__gloss">Before you ask.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

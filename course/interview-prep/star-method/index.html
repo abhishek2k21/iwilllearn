@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Career</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">English: Zero to Expert</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Interview Preparation</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Resume, LinkedIn &amp; Job Hunt</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/agile/">Agile, Scrum &amp; Jira</a></li><li><span class="soon"><span class="nav-title">Engineering Communication</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">Answer in 90 seconds using STAR: your nightly test suite took forty minutes and you brought it to eighteen. Keep Situation and Task short and put the weight on your action and the result.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">Our test suite was very slow and took forty minutes, so I worked hard on it and optimized many things. After my work it became much faster and the whole team was very happy.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">Situation: the nightly checkout suite took forty minutes and people stopped trusting it. Task: make it fast enough to run on every merge. Action: I profiled the slowest cases and isolated the flaky ones instead of rerunning everything. Result: eighteen minutes, and the team started treating a red run as a real signal again.</p>
         </div>
       </div>
@@ -188,7 +188,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split the flaky cases out of the nightly run. It went from forty minutes to eighteen" aria-label="Play: I split the flaky cases out of the nightly run. It went from forty minutes to eighteen">🔊</button><span class="speak__say">I split the flaky cases out of the nightly run. It went from forty minutes to eighteen</span><span class="speak__gloss">Synergised se interviewer ko kaam nahi dikhta.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split the flaky cases out of the nightly run. It went from forty minutes to eighteen" aria-label="Play: I split the flaky cases out of the nightly run. It went from forty minutes to eighteen"><span aria-hidden="true">🔊</span></button><span class="speak__say">I split the flaky cases out of the nightly run. It went from forty minutes to eighteen</span><span class="speak__gloss">Synergised se interviewer ko kaam nahi dikhta.</span></li></ul>
   </div>
 <p>Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.</p>
 <h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
@@ -200,7 +200,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The nightly suite took forty minutes." aria-label="Play: The nightly suite took forty minutes.">🔊</button><span class="speak__say">The nightly suite took forty minutes.</span><span class="speak__gloss">Situation.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I owned the task of cutting it." aria-label="Play: I owned the task of cutting it.">🔊</button><span class="speak__say">I owned the task of cutting it.</span><span class="speak__gloss">Task.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split stable cases from flaky ones." aria-label="Play: I split stable cases from flaky ones.">🔊</button><span class="speak__say">I split stable cases from flaky ones.</span><span class="speak__gloss">Action.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The lead reviewed the list." aria-label="Play: The lead reviewed the list.">🔊</button><span class="speak__say">The lead reviewed the list.</span><span class="speak__gloss">Team.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The nightly run then took eighteen minutes." aria-label="Play: The nightly run then took eighteen minutes.">🔊</button><span class="speak__say">The nightly run then took eighteen minutes.</span><span class="speak__gloss">Result.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The flaky cases run in the day now." aria-label="Play: The flaky cases run in the day now.">🔊</button><span class="speak__say">The flaky cases run in the day now.</span><span class="speak__gloss">Where they went.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="That is the short version." aria-label="Play: That is the short version.">🔊</button><span class="speak__say">That is the short version.</span><span class="speak__gloss">Stop.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I can go into the list if you want." aria-label="Play: I can go into the list if you want.">🔊</button><span class="speak__say">I can go into the list if you want.</span><span class="speak__gloss">Offer depth.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The nightly suite took forty minutes." aria-label="Play: The nightly suite took forty minutes."><span aria-hidden="true">🔊</span></button><span class="speak__say">The nightly suite took forty minutes.</span><span class="speak__gloss">Situation.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I owned the task of cutting it." aria-label="Play: I owned the task of cutting it."><span aria-hidden="true">🔊</span></button><span class="speak__say">I owned the task of cutting it.</span><span class="speak__gloss">Task.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split stable cases from flaky ones." aria-label="Play: I split stable cases from flaky ones."><span aria-hidden="true">🔊</span></button><span class="speak__say">I split stable cases from flaky ones.</span><span class="speak__gloss">Action.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The lead reviewed the list." aria-label="Play: The lead reviewed the list."><span aria-hidden="true">🔊</span></button><span class="speak__say">The lead reviewed the list.</span><span class="speak__gloss">Team.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The nightly run then took eighteen minutes." aria-label="Play: The nightly run then took eighteen minutes."><span aria-hidden="true">🔊</span></button><span class="speak__say">The nightly run then took eighteen minutes.</span><span class="speak__gloss">Result.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The flaky cases run in the day now." aria-label="Play: The flaky cases run in the day now."><span aria-hidden="true">🔊</span></button><span class="speak__say">The flaky cases run in the day now.</span><span class="speak__gloss">Where they went.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="That is the short version." aria-label="Play: That is the short version."><span aria-hidden="true">🔊</span></button><span class="speak__say">That is the short version.</span><span class="speak__gloss">Stop.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I can go into the list if you want." aria-label="Play: I can go into the list if you want."><span aria-hidden="true">🔊</span></button><span class="speak__say">I can go into the list if you want.</span><span class="speak__gloss">Offer depth.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -269,11 +269,11 @@
       <p class="interview-mode__prompt" lang="en">Answer in 90 seconds using STAR: your nightly test suite took forty minutes and you brought it to eighteen. Keep Situation and Task short and put the weight on your action and the result.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">Our test suite was very slow and took forty minutes, so I worked hard on it and optimized many things. After my work it became much faster and the whole team was very happy.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">Situation: the nightly checkout suite took forty minutes and people stopped trusting it. Task: make it fast enough to run on every merge. Action: I profiled the slowest cases and isolated the flaky ones instead of rerunning everything. Result: eighteen minutes, and the team started treating a red run as a real signal again.</p>
         </div>
       </div>
@@ -322,7 +322,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split the flaky cases out of the nightly run. It went from forty minutes to eighteen" aria-label="Play: I split the flaky cases out of the nightly run. It went from forty minutes to eighteen">🔊</button><span class="speak__say">I split the flaky cases out of the nightly run. It went from forty minutes to eighteen</span><span class="speak__gloss">Synergised does not show the work.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split the flaky cases out of the nightly run. It went from forty minutes to eighteen" aria-label="Play: I split the flaky cases out of the nightly run. It went from forty minutes to eighteen"><span aria-hidden="true">🔊</span></button><span class="speak__say">I split the flaky cases out of the nightly run. It went from forty minutes to eighteen</span><span class="speak__gloss">Synergised does not show the work.</span></li></ul>
   </div>
 <p>Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.</p>
 <h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
@@ -334,7 +334,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The nightly suite took forty minutes." aria-label="Play: The nightly suite took forty minutes.">🔊</button><span class="speak__say">The nightly suite took forty minutes.</span><span class="speak__gloss">The before.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I owned the task of cutting it." aria-label="Play: I owned the task of cutting it.">🔊</button><span class="speak__say">I owned the task of cutting it.</span><span class="speak__gloss">Your job.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split stable cases from flaky ones." aria-label="Play: I split stable cases from flaky ones.">🔊</button><span class="speak__say">I split stable cases from flaky ones.</span><span class="speak__gloss">What you did.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The lead reviewed the list." aria-label="Play: The lead reviewed the list.">🔊</button><span class="speak__say">The lead reviewed the list.</span><span class="speak__gloss">You did not hide them.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The nightly run then took eighteen minutes." aria-label="Play: The nightly run then took eighteen minutes.">🔊</button><span class="speak__say">The nightly run then took eighteen minutes.</span><span class="speak__gloss">The after.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The flaky cases run in the day now." aria-label="Play: The flaky cases run in the day now.">🔊</button><span class="speak__say">The flaky cases run in the day now.</span><span class="speak__gloss">The rest of the result.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="That is the short version." aria-label="Play: That is the short version.">🔊</button><span class="speak__say">That is the short version.</span><span class="speak__gloss">End the story.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I can go into the list if you want." aria-label="Play: I can go into the list if you want.">🔊</button><span class="speak__say">I can go into the list if you want.</span><span class="speak__gloss">Let them pull detail.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The nightly suite took forty minutes." aria-label="Play: The nightly suite took forty minutes."><span aria-hidden="true">🔊</span></button><span class="speak__say">The nightly suite took forty minutes.</span><span class="speak__gloss">The before.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I owned the task of cutting it." aria-label="Play: I owned the task of cutting it."><span aria-hidden="true">🔊</span></button><span class="speak__say">I owned the task of cutting it.</span><span class="speak__gloss">Your job.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I split stable cases from flaky ones." aria-label="Play: I split stable cases from flaky ones."><span aria-hidden="true">🔊</span></button><span class="speak__say">I split stable cases from flaky ones.</span><span class="speak__gloss">What you did.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The lead reviewed the list." aria-label="Play: The lead reviewed the list."><span aria-hidden="true">🔊</span></button><span class="speak__say">The lead reviewed the list.</span><span class="speak__gloss">You did not hide them.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The nightly run then took eighteen minutes." aria-label="Play: The nightly run then took eighteen minutes."><span aria-hidden="true">🔊</span></button><span class="speak__say">The nightly run then took eighteen minutes.</span><span class="speak__gloss">The after.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The flaky cases run in the day now." aria-label="Play: The flaky cases run in the day now."><span aria-hidden="true">🔊</span></button><span class="speak__say">The flaky cases run in the day now.</span><span class="speak__gloss">The rest of the result.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="That is the short version." aria-label="Play: That is the short version."><span aria-hidden="true">🔊</span></button><span class="speak__say">That is the short version.</span><span class="speak__gloss">End the story.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I can go into the list if you want." aria-label="Play: I can go into the list if you want."><span aria-hidden="true">🔊</span></button><span class="speak__say">I can go into the list if you want.</span><span class="speak__gloss">Let them pull detail.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

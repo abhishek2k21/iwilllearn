@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">Your desktop site is unreadable on phones, zoom is disabled, and breakpoints are scattered at random widths. In 90 seconds: viewport setup, mobile-first media queries, and fluid units strategy?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">We add viewport meta tag and media queries for small screens. Using rem and percentage units helps layout adjust to different screen sizes.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">The viewport meta makes layout width match the device; without it phones render a shrunken desktop page. I write mobile-first CSS with min-width queries adding complexity as space allows, use rem for type and spacing, and let fluid grids absorb most width changes. Zoom stays enabled for accessibility. Trade-off: device-based breakpoints age badly; content-based breakpoints, where the layout actually breaks, survive new devices.</p>
         </div>
       </div>
@@ -216,7 +216,7 @@ img {
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The viewport meta sets the width to the device width." aria-label="Play: The viewport meta sets the width to the device width.">🔊</button><span class="speak__say">The viewport meta sets the width to the device width.</span><span class="speak__gloss">Viewport meta device width set karta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not turn zoom off." aria-label="Play: Do not turn zoom off.">🔊</button><span class="speak__say">Do not turn zoom off.</span><span class="speak__gloss">Zoom band mat karo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write the small screen first, then min-width." aria-label="Play: Write the small screen first, then min-width.">🔊</button><span class="speak__say">Write the small screen first, then min-width.</span><span class="speak__gloss">Pehle chhoti screen, phir min-width.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A rem follows the root font size." aria-label="Play: A rem follows the root font size.">🔊</button><span class="speak__say">A rem follows the root font size.</span><span class="speak__gloss">rem root font ke saath badhta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A fluid image uses max-width 100 percent and height auto." aria-label="Play: A fluid image uses max-width 100 percent and height auto.">🔊</button><span class="speak__say">A fluid image uses max-width 100 percent and height auto.</span><span class="speak__gloss">Fluid image max-width 100 aur height auto.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Breakpoint tab jab content tute." aria-label="Play: Breakpoint tab jab content tute.">🔊</button><span class="speak__say">Breakpoint tab jab content tute.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The viewport meta sets the width to the device width." aria-label="Play: The viewport meta sets the width to the device width."><span aria-hidden="true">🔊</span></button><span class="speak__say">The viewport meta sets the width to the device width.</span><span class="speak__gloss">Viewport meta device width set karta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not turn zoom off." aria-label="Play: Do not turn zoom off."><span aria-hidden="true">🔊</span></button><span class="speak__say">Do not turn zoom off.</span><span class="speak__gloss">Zoom band mat karo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write the small screen first, then min-width." aria-label="Play: Write the small screen first, then min-width."><span aria-hidden="true">🔊</span></button><span class="speak__say">Write the small screen first, then min-width.</span><span class="speak__gloss">Pehle chhoti screen, phir min-width.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A rem follows the root font size." aria-label="Play: A rem follows the root font size."><span aria-hidden="true">🔊</span></button><span class="speak__say">A rem follows the root font size.</span><span class="speak__gloss">rem root font ke saath badhta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A fluid image uses max-width 100 percent and height auto." aria-label="Play: A fluid image uses max-width 100 percent and height auto."><span aria-hidden="true">🔊</span></button><span class="speak__say">A fluid image uses max-width 100 percent and height auto.</span><span class="speak__gloss">Fluid image max-width 100 aur height auto.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Breakpoint tab jab content tute." aria-label="Play: Breakpoint tab jab content tute."><span aria-hidden="true">🔊</span></button><span class="speak__say">Breakpoint tab jab content tute.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -285,11 +285,11 @@ img {
       <p class="interview-mode__prompt" lang="en">Your desktop site is unreadable on phones, zoom is disabled, and breakpoints are scattered at random widths. In 90 seconds: viewport setup, mobile-first media queries, and fluid units strategy?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">We add viewport meta tag and media queries for small screens. Using rem and percentage units helps layout adjust to different screen sizes.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">The viewport meta makes layout width match the device; without it phones render a shrunken desktop page. I write mobile-first CSS with min-width queries adding complexity as space allows, use rem for type and spacing, and let fluid grids absorb most width changes. Zoom stays enabled for accessibility. Trade-off: device-based breakpoints age badly; content-based breakpoints, where the layout actually breaks, survive new devices.</p>
         </div>
       </div>
@@ -366,7 +366,7 @@ img {
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The viewport meta sets the width to the device width." aria-label="Play: The viewport meta sets the width to the device width.">🔊</button><span class="speak__say">The viewport meta sets the width to the device width.</span><span class="speak__gloss">The viewport meta sets device width.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not turn zoom off." aria-label="Play: Do not turn zoom off.">🔊</button><span class="speak__say">Do not turn zoom off.</span><span class="speak__gloss">Leave zoom on.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write the small screen first, then min-width." aria-label="Play: Write the small screen first, then min-width.">🔊</button><span class="speak__say">Write the small screen first, then min-width.</span><span class="speak__gloss">Small screen first, then min-width.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A rem follows the root font size." aria-label="Play: A rem follows the root font size.">🔊</button><span class="speak__say">A rem follows the root font size.</span><span class="speak__gloss">rem follows the root font.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A fluid image uses max-width 100 percent and height auto." aria-label="Play: A fluid image uses max-width 100 percent and height auto.">🔊</button><span class="speak__say">A fluid image uses max-width 100 percent and height auto.</span><span class="speak__gloss">Fluid image: max-width 100 percent, height auto.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Add a breakpoint when the content breaks." aria-label="Play: Add a breakpoint when the content breaks.">🔊</button><span class="speak__say">Add a breakpoint when the content breaks.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The viewport meta sets the width to the device width." aria-label="Play: The viewport meta sets the width to the device width."><span aria-hidden="true">🔊</span></button><span class="speak__say">The viewport meta sets the width to the device width.</span><span class="speak__gloss">The viewport meta sets device width.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not turn zoom off." aria-label="Play: Do not turn zoom off."><span aria-hidden="true">🔊</span></button><span class="speak__say">Do not turn zoom off.</span><span class="speak__gloss">Leave zoom on.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write the small screen first, then min-width." aria-label="Play: Write the small screen first, then min-width."><span aria-hidden="true">🔊</span></button><span class="speak__say">Write the small screen first, then min-width.</span><span class="speak__gloss">Small screen first, then min-width.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A rem follows the root font size." aria-label="Play: A rem follows the root font size."><span aria-hidden="true">🔊</span></button><span class="speak__say">A rem follows the root font size.</span><span class="speak__gloss">rem follows the root font.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A fluid image uses max-width 100 percent and height auto." aria-label="Play: A fluid image uses max-width 100 percent and height auto."><span aria-hidden="true">🔊</span></button><span class="speak__say">A fluid image uses max-width 100 percent and height auto.</span><span class="speak__gloss">Fluid image: max-width 100 percent, height auto.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Add a breakpoint when the content breaks." aria-label="Play: Add a breakpoint when the content breaks."><span aria-hidden="true">🔊</span></button><span class="speak__say">Add a breakpoint when the content breaks.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
