@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=cassandra">cassandra</a> <a class="tag" href="../../../search/?tag=partition-key">partition-key</a> <a class="tag" href="../../../search/?tag=clustering">clustering</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-partition-key-node-chunti-hai">Partition key node chunti hai</a></li><li><a href="#hi-clustering-rows-ko-order-karti-hai">Clustering rows ko order karti hai</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Bina partition key ke aap yeh nahi bata sakte ki <code>user42</code> ke events kis node par rakhe hain. Clustering columns usi partition ke andar rows ka sort order disk par likh deti hain, isliye padhte waqt alag se sort karne ki zaroorat nahi padti. Interviewer in dono hisson ko alag-alag poochta hai, aur saath hi <code>ONE</code> aur <code>QUORUM</code> ka farak bhi poochta hai. Asli kaam mein ek user ki timeline usi node se aati hai jise partition key chunti hai, aur <code>DESC</code> order mein sabse naya event pehli row hota hai.</p>
@@ -197,8 +199,10 @@ WHERE user_id = 'user42' AND event_time &gt; '2026-12-09 10:30:00';</code></pre>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=cassandra">cassandra</a> <a class="tag" href="../../../search/?tag=partition-key">partition-key</a> <a class="tag" href="../../../search/?tag=clustering">clustering</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-partition-key-picks-the-node">The partition key picks the node</a></li><li><a href="#en-clustering-orders-the-rows">Clustering orders the rows</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Without a partition key, you cannot tell which node holds the events for <code>user42</code>. Clustering columns write the sort order of rows inside that partition straight to disk, so reads do not need a separate sort step. Interviewers ask you to separate those two concepts and often follow up on how <code>ONE</code> differs from <code>QUORUM</code>. In production, a user's timeline comes from the node picked by the partition key, and <code>DESC</code> ordering puts the newest event in the first row.</p>
@@ -293,6 +297,6 @@ WHERE user_id = 'user42' AND event_time &gt; '2026-12-09 10:30:00';</code></pre>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

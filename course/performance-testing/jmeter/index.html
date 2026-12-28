@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=jmeter">jmeter</a> <a class="tag" href="../../../search/?tag=sampler">sampler</a> <a class="tag" href="../../../search/?tag=thread-group">thread-group</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-cli-plan-ko-gui-ke-bina-chalati-hai">CLI plan ko GUI ke bina chalati hai</a></li><li><a href="#hi-thread-group-count-aur-ramp-alag-rakhta-hai">Thread group count aur ramp alag rakhta hai</a></li><li><a href="#hi-sampler-url-ko-chaar-hisson-mein-likhta-hai">Sampler URL ko chaar hisson mein likhta hai</a></li><li><a href="#hi-result-collector-row-ko-yaad-nahi-rehne-deta">Result collector row ko yaad nahi rehne deta</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Graph akela yeh nahi batata ki kitne threads chale, kaun sa URL maanga gaya, aur rows kis file mein girin. Bina plan file ke aap 180 ms ko kisi bhi request ka number bana dete ho. Interviewer thread group, sampler, aur listener alag poochta hai, aur non-GUI command bhi poochta hai. Asli job mein <code>desk.jmx</code> repo mein rehti hai, aur job wahi file CLI se chalati hai. Yeh page JMeter start nahi karta.</p>
@@ -191,8 +193,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=jmeter">jmeter</a> <a class="tag" href="../../../search/?tag=sampler">sampler</a> <a class="tag" href="../../../search/?tag=thread-group">thread-group</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-cli-runs-the-plan-without-the-window">The CLI runs the plan without the window</a></li><li><a href="#en-the-thread-group-keeps-count-and-ramp-apart">The thread group keeps count and ramp apart</a></li><li><a href="#en-the-sampler-writes-the-url-in-four-parts">The sampler writes the URL in four parts</a></li><li><a href="#en-the-result-collector-does-not-leave-the-row-as-a-memory">The result collector does not leave the row as a memory</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A graph by itself does not say how many threads ran, which URL was requested, or which file kept the rows. Without the plan file you can attach 180 ms to any request. An interviewer asks for the thread group, the sampler, and the listener as separate parts, and also asks for the non-GUI command. Where you'll see this in a real job: <code>desk.jmx</code> lives in the repo, and the job runs that file from the CLI. This page does not start JMeter.</p>
@@ -281,6 +285,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=grafana">grafana</a> <a class="tag" href="../../../search/?tag=dashboard">dashboard</a> <a class="tag" href="../../../search/?tag=promql">promql</a> <a class="tag" href="../../../search/?tag=starter">starter</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-one-query">1. One query</a><ol><li><a href="#hi-11-expr">1.1 Expr</a></li><li><a href="#hi-12-no-datapoints">1.2 No datapoints</a></li></ol></li><li><a href="#hi-2-four-panels-later">2. Four panels later</a><ol><li><a href="#hi-21-one-now">2.1 One now</a></li><li><a href="#hi-22-title">2.2 Title</a></li></ol></li><li><a href="#hi-3-when-it-breaks">3. When it breaks</a><ol><li><a href="#hi-31-no-data">3.1 No data</a></li><li><a href="#hi-32-labels">3.2 Labels</a></li></ol></li><li><a href="#hi-4-read-the-panel">4. Read the panel</a><ol><li><a href="#hi-41-json">4.1 JSON</a></li><li><a href="#hi-42-next-step">4.2 Next step</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Is starter dashboard mein ek single panel hai jismein sirf ek PromQL query rakhi gayi hai: <code>sum(rate(http_requests_total[5m]))</code>, jo request rate dikhati hai. Is file mein koi datapoint ya <code>12.4</code> jaisi live value nahi hai, aur <code>5m</code> window sirf seekhne ke liye ek choice hai, Amazon ka traffic nahi. Hamesha yaad rakho ki SLI ek measurement hai aur SLO ek target.</p>
@@ -235,8 +237,10 @@ no datapoint</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=grafana">grafana</a> <a class="tag" href="../../../search/?tag=dashboard">dashboard</a> <a class="tag" href="../../../search/?tag=promql">promql</a> <a class="tag" href="../../../search/?tag=starter">starter</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-one-query">1. One query</a><ol><li><a href="#en-11-expr">1.1 Expr</a></li><li><a href="#en-12-no-datapoints">1.2 No datapoints</a></li></ol></li><li><a href="#en-2-four-panels-later">2. Four panels later</a><ol><li><a href="#en-21-one-now">2.1 One now</a></li><li><a href="#en-22-title">2.2 Title</a></li></ol></li><li><a href="#en-3-when-it-breaks">3. When it breaks</a><ol><li><a href="#en-31-no-data">3.1 No data</a></li><li><a href="#en-32-labels">3.2 Labels</a></li></ol></li><li><a href="#en-4-read-the-panel">4. Read the panel</a><ol><li><a href="#en-41-json">4.1 JSON</a></li><li><a href="#en-42-next-step">4.2 Next step</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>This starter dashboard contains a single panel with one PromQL query: <code>sum(rate(http_requests_total[5m]))</code>, which represents a request rate. The file intentionally holds no datapoints or live values like <code>12.4</code>, and the <code>5m</code> window is simply a lesson choice rather than Amazon's live traffic. Keep in mind that an SLI is a measurement while an SLO is a target.</p>
@@ -359,6 +363,6 @@ no datapoint</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

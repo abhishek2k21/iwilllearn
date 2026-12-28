@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=opentelemetry">opentelemetry</a> <a class="tag" href="../../../search/?tag=span">span</a> <a class="tag" href="../../../search/?tag=trace">trace</a> <a class="tag" href="../../../search/?tag=sampling">sampling</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-span-log-ya-metric-sawaal-se-chuno">Span, log, ya metric: sawaal se chuno</a></li><li><a href="#hi-context-propagation-traceparent-aur-baggage">Context propagation: traceparent aur baggage</a></li><li><a href="#hi-sampling-head-vs-tail">Sampling: head vs tail</a></li><li><a href="#hi-cardinality-aur-span-attributes">Cardinality aur span attributes</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek checkout request paanch services se guzarta hai aur 900 ms leta hai. Metric sirf itna batata hai ki latency badh gayi hai, yeh nahi batata ki time kis hop mein gaya. Trace yeh bata sakta hai, lekin tabhi jab har service wahi trace id aage bhejti hai. Asli job mein: microservices incident mein pehla debugging step ek slow trace kholna hota hai aur lamba span dhoondhna hota hai.</p>
@@ -222,8 +224,10 @@ duration_ms=640 status=OK payment.method=card</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=opentelemetry">opentelemetry</a> <a class="tag" href="../../../search/?tag=span">span</a> <a class="tag" href="../../../search/?tag=trace">trace</a> <a class="tag" href="../../../search/?tag=sampling">sampling</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-span-log-or-metric-pick-by-question">Span, log, or metric: pick by question</a></li><li><a href="#en-context-propagation-traceparent-and-baggage">Context propagation: traceparent and baggage</a></li><li><a href="#en-sampling-head-vs-tail">Sampling: head vs tail</a></li><li><a href="#en-cardinality-and-span-attributes">Cardinality and span attributes</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>One checkout request crosses five services and takes 900 ms. A metric says latency rose; it cannot say which hop ate the time. A trace can, but only if every service passes the same trace id along. Where you'll see this in a real job: the first debugging step in any microservices incident is opening one slow trace and finding the long span.</p>
@@ -333,6 +337,6 @@ duration_ms=640 status=OK payment.method=card</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

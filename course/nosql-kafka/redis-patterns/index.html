@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=redis">redis</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=lock">lock</a> <a class="tag" href="../../../search/?tag=rate-limit">rate-limit</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-miss-phir-copy">Miss, phir copy</a></li><li><a href="#hi-lock-nx-px">Lock NX PX</a></li><li><a href="#hi-rate-window">Rate window</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Card ki fee database mein rehti hai, aur har request par wahi row padhne se database par load badh jaata hai—isliye cache pehli miss ke baad uski copy rakh leta hai. Agar do requests ek saath card update karein to ek update doosre ko overwrite kar sakti hai, jabki distributed lock ek waqt mein ek ko hi andar aane deta hai. Aur agar login har second sau baar aaye, to rate limit us burst ko rokta hai. Interviews mein cache miss, <code>NX</code>, aur rate window ke baare mein poocha jaata hai, aur asli kaam mein yeh teenon patterns session storage ke saath chalte hain.</p>
@@ -206,8 +208,10 @@ OK
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=redis">redis</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=lock">lock</a> <a class="tag" href="../../../search/?tag=rate-limit">rate-limit</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-miss-then-a-copy">Miss, then a copy</a></li><li><a href="#en-a-lock-with-nx-and-px">A lock with NX and PX</a></li><li><a href="#en-a-rate-window">A rate window</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Card fees live in the database, and hitting that row on every request quickly overloads it—so a cache holds a copy after the first miss. When two requests update the same card concurrently, one write can overwrite the other unless a distributed lock lets only one proceed at a time. And when login requests spike to a hundred per second, a rate limit caps the burst. Interviewers ask about cache misses, <code>NX</code>, and rate windows, and in production these three patterns sit right beside session storage.</p>
@@ -311,6 +315,6 @@ OK
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

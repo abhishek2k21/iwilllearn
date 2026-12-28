@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=jaeger">jaeger</a> <a class="tag" href="../../../search/?tag=tracing">tracing</a> <a class="tag" href="../../../search/?tag=sampling">sampling</a> <a class="tag" href="../../../search/?tag=storage">storage</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-architecture-collector-query-storage">Architecture: collector, query, storage</a></li><li><a href="#hi-storage-sizing-ka-hisaab">Storage sizing ka hisaab</a></li><li><a href="#hi-sampling-strategies">Sampling strategies</a></li><li><a href="#hi-trace-padhna-critical-path-aur-clock-skew">Trace padhna: critical path aur clock skew</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>OpenTelemetry spans banata hai, lekin log file mein pade spans raat 3 baje kisi ke kaam nahi aate. Aapko &quot;pichhle ghante ke slow checkout traces&quot; search karke span tree dekhna hota hai. Yahi Jaeger ka kaam hai. Asli job mein: alert fire hone ke baad aap Jaeger kholte ho, service aur error tag se filter karte ho, aur dekhte ho ki latency kis downstream span ki hai.</p>
@@ -197,8 +199,10 @@ longest span payment.charge duration_ms=640</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=jaeger">jaeger</a> <a class="tag" href="../../../search/?tag=tracing">tracing</a> <a class="tag" href="../../../search/?tag=sampling">sampling</a> <a class="tag" href="../../../search/?tag=storage">storage</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-architecture-collector-query-storage">Architecture: collector, query, storage</a></li><li><a href="#en-storage-sizing-math">Storage sizing math</a></li><li><a href="#en-sampling-strategies">Sampling strategies</a></li><li><a href="#en-reading-a-trace-critical-path-and-clock-skew">Reading a trace: critical path and clock skew</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>OpenTelemetry produces spans, but spans in a log file help nobody at 3 a.m. You need to search &quot;slow checkout traces in the last hour&quot; and see the span tree. That is Jaeger's job. Where you'll see this in a real job: after an alert fires, you open Jaeger, filter by service and error tag, and find which downstream span owns the latency.</p>
@@ -283,6 +287,6 @@ longest span payment.charge duration_ms=640</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

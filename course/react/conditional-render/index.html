@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=conditional">conditional</a> <a class="tag" href="../../../search/?tag=ternary">ternary</a> <a class="tag" href="../../../search/?tag=empty">empty</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-teen-branches">1. Teen branches</a><ol><li><a href="#hi-11-status-pehle">1.1 Status pehle</a></li><li><a href="#hi-12-if-ya-ternary">1.2 if ya ternary</a></li></ol></li><li><a href="#hi-2-zero-aur-and-and">2. Zero aur &amp;&amp;</a><ol><li><a href="#hi-21-falsy-left">2.1 Falsy left</a></li><li><a href="#hi-22-boolean-banao">2.2 Boolean banao</a></li></ol></li><li><a href="#hi-3-hooks-se-pehle">3. Hooks se pehle</a><ol><li><a href="#hi-31-order">3.1 Order</a></li><li><a href="#hi-32-ek-return">3.2 Ek return</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-do-misaal">4.1 Do misaal</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Conditional rendering ka matlab hai ki component current state ke hisaab se alag UI description return kare, <code>if</code> statements ya ternary expression use karke. Amazon cart request chalte waqt <code>loading</code> print karta hai, ready hone par agar item na ho to <code>empty</code>, aur item hone par <code>ready:Kindle</code>. Hamesha <code>item</code> padhne se pehle <code>status</code> check karo, kyunki loading ke dauran <code>null</code> item ka matlab khaali cart nahi hota. Isi tarah <code>&amp;&amp;</code> tabhi safe hai jab uski left side ek asli boolean ho, kyunki <code>0</code> falsy hota hai aur screen par literal <code>0</code> bankar dikh sakta hai. <code>if</code> branches aur <code>&amp;&amp;</code> shortcuts ko alag-alag samjho.</p>
@@ -252,8 +254,10 @@ items:2</code></pre></figure>
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=conditional">conditional</a> <a class="tag" href="../../../search/?tag=ternary">ternary</a> <a class="tag" href="../../../search/?tag=empty">empty</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-three-branches">1. Three branches</a><ol><li><a href="#en-11-status-first">1.1 Status first</a></li><li><a href="#en-12-if-or-ternary">1.2 if or ternary</a></li></ol></li><li><a href="#en-2-zero-and-and-and">2. Zero and &amp;&amp;</a><ol><li><a href="#en-21-a-falsy-left-side">2.1 A falsy left side</a></li><li><a href="#en-22-make-a-boolean">2.2 Make a boolean</a></li></ol></li><li><a href="#en-3-before-the-hooks">3. Before the hooks</a><ol><li><a href="#en-31-order">3.1 Order</a></li><li><a href="#en-32-one-return">3.2 One return</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-two-examples">4.1 Two examples</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Conditional rendering means a component returns a different UI description depending on current state, using <code>if</code> statements or a ternary expression. An Amazon cart prints <code>loading</code> while the request is in flight, <code>empty</code> when ready with no item, and <code>ready:Kindle</code> when an item exists. Always check <code>status</code> before reading <code>item</code>, because a <code>null</code> item during loading is not an empty cart. Similarly, <code>&amp;&amp;</code> is only safe when its left-hand side is a true boolean, because a count of <code>0</code> is falsy and renders as a literal <code>0</code>. Keep <code>if</code> branches distinct from <code>&amp;&amp;</code> shortcuts.</p>
@@ -393,6 +397,6 @@ items:2</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

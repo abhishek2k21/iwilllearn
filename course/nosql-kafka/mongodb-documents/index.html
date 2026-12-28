@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=mongodb">mongodb</a> <a class="tag" href="../../../search/?tag=document">document</a> <a class="tag" href="../../../search/?tag=embed">embed</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-document-ek-screen">Ek document, ek screen</a></li><li><a href="#hi-shared-fact-id-se-judta-hai">Shared fact id se judta hai</a></li><li><a href="#hi-array-ki-had">Array ki had</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Restaurant screen ko naam, menu, aur prices ek saath chahiye hote hain. Agar menu kisi alag collection mein ho to screen ko do reads karni padengi, aur agar shehar ka naam har restaurant mein copy kar dein to city rename karne par sau documents badalne padenge. Embed aur reference ka faisla isi trade-off ko solve karta hai. Interviews mein poocha jaata hai ki array kab document ke andar rahe aur ID kab bahar jaaye, aur asli kaam mein chhota menu usi restaurant document ke andar rehta hai jab woh sirf usi restaurant ka ho.</p>
@@ -199,8 +201,10 @@ db.cities.findOne({ _id: &quot;pune&quot; })</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=mongodb">mongodb</a> <a class="tag" href="../../../search/?tag=document">document</a> <a class="tag" href="../../../search/?tag=embed">embed</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-one-document-one-screen">One document, one screen</a></li><li><a href="#en-a-shared-fact-is-an-id">A shared fact is an id</a></li><li><a href="#en-the-size-of-the-array">The size of the array</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A restaurant screen needs the restaurant name, menu, and prices all at once. Putting the menu in a separate collection forces two reads per screen, whereas copying the city name into every restaurant means renaming a city touches a hundred documents. Deciding whether to embed or reference solves that trade-off. Interviewers ask when an array belongs inside a document versus when an ID belongs outside, and in production a small menu stays embedded when it belongs solely to that restaurant.</p>
@@ -297,6 +301,6 @@ db.cities.findOne({ _id: &quot;pune&quot; })</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
