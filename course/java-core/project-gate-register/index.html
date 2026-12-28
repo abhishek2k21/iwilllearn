@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=list">list</a> <a class="tag" href="../../../search/?tag=map">map</a> <a class="tag" href="../../../search/?tag=set">set</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Gate swipes repeat names, a fee lookup returns null, and the receipt must be sorted with a total. In 90 seconds: which collections hold what, and where is the trap?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Store swipes in a list, use a set for unique names, and map for fees. Sort names and add fees with get. If name missing, get returns null and maybe total becomes zero.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Keep the raw swipe list for audit, a HashSet or TreeSet for unique names (TreeSet gives sorted receipt directly), and a HashMap&lt;String,Integer&gt; for fees. Sum with getOrDefault(name, 0) because unboxing a null from get() throws NullPointerException on a missing fee. Trade-off: set loses duplicate counts, so if billing is per swipe, count occurrences in the map instead of deduplicating first and undercharging.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-raw-log-aur-unique-receipt-ko-alag-rakhna">Raw log aur unique receipt ko alag rakhna</a></li><li><a href="#hi-receipt-sort-karna-aur-fees-safely-nikaalna">Receipt sort karna aur fees safely nikaalna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lo subah gate par card swipes record ho rahe hain: Rahul, Meera, Rahul, Aman. Agar aap har swipe ko ek hi <code>List</code> mein rakh kar bill banaoge, to Rahul ko sirf do baar card tap karne par do baar charge lag jayega. Doosri taraf, agar sab kuch seedha <code>HashSet</code> mein daal doge, to yeh record kho doge ki kul 4 swipes hui thin, receipt ka alphabetical order bhi nahi milega, aur har insaan ki fee rakhne ki jagah bhi nahi hogi.</p>
@@ -230,10 +250,30 @@ false</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=list">list</a> <a class="tag" href="../../../search/?tag=map">map</a> <a class="tag" href="../../../search/?tag=set">set</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Gate swipes repeat names, a fee lookup returns null, and the receipt must be sorted with a total. In 90 seconds: which collections hold what, and where is the trap?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Store swipes in a list, use a set for unique names, and map for fees. Sort names and add fees with get. If name missing, get returns null and maybe total becomes zero.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Keep the raw swipe list for audit, a HashSet or TreeSet for unique names (TreeSet gives sorted receipt directly), and a HashMap&lt;String,Integer&gt; for fees. Sum with getOrDefault(name, 0) because unboxing a null from get() throws NullPointerException on a missing fee. Trade-off: set loses duplicate counts, so if billing is per swipe, count occurrences in the map instead of deduplicating first and undercharging.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-separating-the-raw-log-from-the-unique-receipt">Separating the raw log from the unique receipt</a></li><li><a href="#en-sorting-the-receipt-and-looking-up-fees-safely">Sorting the receipt and looking up fees safely</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose a campus gate records card swipes all morning: Rahul, Meera, Rahul, Aman. If you store those swipes in a single <code>List</code> and bill every entry, Rahul gets charged twice just for waving his card twice. On the other hand, if you throw everything into a <code>HashSet</code>, you lose the fact that four swipes actually happened, you lose alphabetical receipt order, and you still have nowhere to store each person's fee.</p>

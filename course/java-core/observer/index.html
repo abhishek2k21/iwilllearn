@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=observer">observer</a> <a class="tag" href="../../../search/?tag=subscriber">subscriber</a> <a class="tag" href="../../../search/?tag=notify">notify</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A price-drop desk must notify mail and SMS today, push tomorrow, without editing the desk each time. In 90 seconds: how do you structure it, and what happens if one channel throws?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We keep a list of subscribers and loop calling onDrop on each. Adding push means adding one class. If mail throws, we can add try-catch later; order probably does not matter much.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Desk holds a List&lt;Subscriber&gt; and drop() iterates it in join() registration order, knowing only the interface, so a third push channel is a new class plus join(), zero edits to drop(). Trade-off is a tiny list-iteration cost versus hardcoding mail and SMS calls. I wrap each onDrop() in try-catch so MailBox throwing cannot skip SmsBox, and I never assume a created subscriber was actually joined.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-registration-order-aur-loose-coupling">Registration order aur loose coupling</a></li><li><a href="#hi-observer-list-vs-direct-calls">Observer list vs direct calls</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho ek <code>Desk</code> hai jo news updates drop karta hai. Agar aapne <code>drop()</code> ke andar seedha <code>mail()</code> aur <code>sms()</code> hardcode kar diya, to kal jab Slack alert, push notification, ya audit log aayega tab har baar aapko <code>Desk</code> khol kar <code>drop()</code> edit karna padega.</p>
@@ -327,10 +347,30 @@ mail</code></pre></figure>
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=observer">observer</a> <a class="tag" href="../../../search/?tag=subscriber">subscriber</a> <a class="tag" href="../../../search/?tag=notify">notify</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A price-drop desk must notify mail and SMS today, push tomorrow, without editing the desk each time. In 90 seconds: how do you structure it, and what happens if one channel throws?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We keep a list of subscribers and loop calling onDrop on each. Adding push means adding one class. If mail throws, we can add try-catch later; order probably does not matter much.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Desk holds a List&lt;Subscriber&gt; and drop() iterates it in join() registration order, knowing only the interface, so a third push channel is a new class plus join(), zero edits to drop(). Trade-off is a tiny list-iteration cost versus hardcoding mail and SMS calls. I wrap each onDrop() in try-catch so MailBox throwing cannot skip SmsBox, and I never assume a created subscriber was actually joined.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-registration-order-and-loose-coupling">Registration order and loose coupling</a></li><li><a href="#en-observer-list-vs-direct-calls">Observer list vs direct calls</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Imagine a <code>Desk</code> that drops news updates. If you hardcode <code>mail()</code> and <code>sms()</code> directly inside <code>drop()</code>, then every time the team adds Slack alerts, push notifications, or an audit log, you have to reopen <code>Desk</code> and wire another method call into <code>drop()</code>.</p>

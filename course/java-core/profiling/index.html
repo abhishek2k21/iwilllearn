@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=profiler">profiler</a> <a class="tag" href="../../../search/?tag=jfr">jfr</a> <a class="tag" href="../../../search/?tag=jcmd">jcmd</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Production CPU is pegged and heap keeps growing. In 90 seconds: which tools do you reach for first, and how do you tell a CPU hotspot from a memory leak?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Restart with more heap and add logs to find slow method. Use jps to see process and maybe take heap dump. Flame graph shows memory and heap dump shows CPU, so check both.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">First jps/jcmd to get the real pid and Thread.print to see what threads are doing, then JFR or async-profiler for a CPU flame graph: wide frames are where samples burn, e.g. one method taking 60% width. For growth, a heap dump shows retained objects and dominators, not CPU. Trade-off: heap dumps pause and are huge, so capture one deliberately, and never guess or just raise heap, which only delays an OutOfMemoryError.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-asli-pid-nikaalna-aur-threadprint-padhna">Asli <code>&lt;pid&gt;</code> nikaalna aur <code>Thread.print</code> padhna</a></li><li><a href="#hi-cpu-flame-graphs-vs-heap-dumps-ko-trace-karein">CPU flame graphs vs heap dumps ko trace karein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab production mein Java service slow ho jaaye, to andaza lagana ki kaun sa method slow hoga lagbhag hamesha time barbaad karta hai. Aap ek <code>for</code> loop optimize karne mein lag jaoge aur asli bottleneck JSON serialization, lock contention, ya kisi chhipe hue allocation loop mein baitha hoga. Andaze ke bajay profilers aapko live JVM se jod kar saboot dikhate hain ki CPU kahan jal raha hai aur heap memory kaun bhar raha hai.</p>
@@ -220,10 +240,30 @@ asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=profiler">profiler</a> <a class="tag" href="../../../search/?tag=jfr">jfr</a> <a class="tag" href="../../../search/?tag=jcmd">jcmd</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Production CPU is pegged and heap keeps growing. In 90 seconds: which tools do you reach for first, and how do you tell a CPU hotspot from a memory leak?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Restart with more heap and add logs to find slow method. Use jps to see process and maybe take heap dump. Flame graph shows memory and heap dump shows CPU, so check both.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">First jps/jcmd to get the real pid and Thread.print to see what threads are doing, then JFR or async-profiler for a CPU flame graph: wide frames are where samples burn, e.g. one method taking 60% width. For growth, a heap dump shows retained objects and dominators, not CPU. Trade-off: heap dumps pause and are huge, so capture one deliberately, and never guess or just raise heap, which only delays an OutOfMemoryError.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-finding-the-real-pid-and-reading-threadprint">Finding the real <code>&lt;pid&gt;</code> and reading <code>Thread.print</code></a></li><li><a href="#en-tracing-cpu-flame-graphs-vs-heap-dumps">Tracing CPU flame graphs vs heap dumps</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When a Java service turns slow in production, guessing which method is the culprit almost always sends you in the wrong direction. You might rewrite a <code>for</code> loop while the real bottleneck is JSON serialization, lock contention, or a hidden allocation storm. Instead of guessing, profilers let you attach to a live JVM and see—with hard evidence—which call stacks are burning CPU and which objects are filling up the heap.</p>

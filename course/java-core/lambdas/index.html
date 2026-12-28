@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=lambda">lambda</a> <a class="tag" href="../../../search/?tag=effectively-final">effectively-final</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A sort comparator is written as a lambda, capturing and reassigning a local counter fails to compile, and this inside a lambda is not what a teammate expects. In 90 seconds: explain target typing, effectively final, and this.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Lambda is short method, it can be used anywhere method is expected. Counter reassign should work because lambda captures variable itself. This inside lambda refers to lambda object like anonymous class.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A lambda has no type of its own; it takes the target type from context and works only where that type has exactly one abstract method, annotation or not. Captured locals must be effectively final because the lambda captures a copy of the value, so reassigning counter later would stale the copy; AtomicInteger is the fix when mutation is real. this inside a lambda is the enclosing instance, unlike an anonymous class with its own this. Trade-off: lambdas keep small behaviour inline, like (a, b) -&gt; Integer.compare(a.marks, b.marks), but long ones hurt debugging and should be named methods.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-target-typing-aur-single-abstract-method-rule-kaise-kaam-karte-hain">Target typing aur single-abstract-method rule kaise kaam karte hain</a></li><li><a href="#hi-captured-local-variables-ka-effectively-final-hona-kyun-zaroori-hai">Captured local variables ka effectively final hona kyun zaroori hai</a></li><li><a href="#hi-functionalinterface-this-aur-lambda-ko-argument-mein-pass-karna"><code>@FunctionalInterface</code>, <code>this</code>, aur lambda ko argument mein pass karna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Pichhle chapter mein <code>Greeting</code> ko ek-line ke kaam ke liye anonymous class se likhne mein paanch lines lag gayi thi: <code>new Greeting() { public String hello(String name) { ... } }</code>, aur asli kaam bas <code>&quot;Hello, &quot; + name</code> tha. Jab aapko sirf chhota sa behavior pass karna ho—jaise comparator, pass/fail check, ya fee rule—to itna class boilerplate asli logic ko chhupa deta hai.</p>
@@ -240,10 +260,30 @@ false</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=lambda">lambda</a> <a class="tag" href="../../../search/?tag=effectively-final">effectively-final</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A sort comparator is written as a lambda, capturing and reassigning a local counter fails to compile, and this inside a lambda is not what a teammate expects. In 90 seconds: explain target typing, effectively final, and this.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Lambda is short method, it can be used anywhere method is expected. Counter reassign should work because lambda captures variable itself. This inside lambda refers to lambda object like anonymous class.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A lambda has no type of its own; it takes the target type from context and works only where that type has exactly one abstract method, annotation or not. Captured locals must be effectively final because the lambda captures a copy of the value, so reassigning counter later would stale the copy; AtomicInteger is the fix when mutation is real. this inside a lambda is the enclosing instance, unlike an anonymous class with its own this. Trade-off: lambdas keep small behaviour inline, like (a, b) -&gt; Integer.compare(a.marks, b.marks), but long ones hurt debugging and should be named methods.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-target-typing-and-the-single-abstract-method-rule-work">How target typing and the single-abstract-method rule work</a></li><li><a href="#en-why-captured-local-variables-must-be-effectively-final">Why captured local variables must be effectively final</a></li><li><a href="#en-functionalinterface-this-and-passing-a-lambda-as-an-argument"><code>@FunctionalInterface</code>, <code>this</code>, and passing a lambda as an argument</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>In the previous chapter, implementing a one-line <code>Greeting</code> with an anonymous class took five lines of <code>new Greeting() { public String hello(String name) { ... } }</code> just to return <code>&quot;Hello, &quot; + name</code>. When you only want to pass a small piece of behavior—a comparator, a pass/fail check, or a fee rule—all that class ceremony hides the actual logic.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=records">records</a> <a class="tag" href="../../../search/?tag=files">files</a> <a class="tag" href="../../../search/?tag=threads">threads</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A record is saved to file and read back, two threads add to one counter, and print must wait for both. In 90 seconds: what makes the total correct every run?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Write record to file and read it. Start two threads incrementing counter; synchronized maybe needed. Print after start calls, threads are fast so total should be complete.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Persist the record with try-with-resources and read it back to prove round-trip, using a relative path consciously. The counter increment is read-modify-write, so guard it with synchronized or AtomicInteger; unsynchronized, 2 threads x 10000 can lose updates and print under 20000. join() both threads before printing, otherwise main races ahead. Trade-off: a lock is simple and fine here; atomics scale better under contention.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-record-ko-relative-file-mein-likhna-aur-wapas-padhna">Record ko relative file mein likhna aur wapas padhna</a></li><li><a href="#hi-shared-counter-ko-lock-karna-aur-join-se-intezaar-karna">Shared counter ko lock karna aur <code>join</code> se intezaar karna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-sab-mila-kar-ek-service-flow-kaise-banta-hai">Sab mila kar ek service flow kaise banta hai</a></li><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Asli backend services mein koi ek feature akela kaam nahi karta. Ek hi request mein aap incoming data ko immutable <code>record</code> mein rakhte ho, <code>Files</code> se disk par ek line save karte ho, aur ek shared counter badhate ho jise multiple threads access kar rahi hoti hain—bina kisi race condition ke aur bina kisi aise absolute file path ke jo sirf aapke laptop par chale. Yeh mini-project teeno cheezon ko ek saath jodd kar dikhata hai.</p>
@@ -256,10 +276,30 @@ Note[name=Meera, fee=40]</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=records">records</a> <a class="tag" href="../../../search/?tag=files">files</a> <a class="tag" href="../../../search/?tag=threads">threads</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A record is saved to file and read back, two threads add to one counter, and print must wait for both. In 90 seconds: what makes the total correct every run?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Write record to file and read it. Start two threads incrementing counter; synchronized maybe needed. Print after start calls, threads are fast so total should be complete.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Persist the record with try-with-resources and read it back to prove round-trip, using a relative path consciously. The counter increment is read-modify-write, so guard it with synchronized or AtomicInteger; unsynchronized, 2 threads x 10000 can lose updates and print under 20000. join() both threads before printing, otherwise main races ahead. Trade-off: a lock is simple and fine here; atomics scale better under contention.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-writing-the-record-to-a-relative-file">Writing the record to a relative file</a></li><li><a href="#en-locking-the-shared-counter-and-waiting-with-join">Locking the shared counter and waiting with <code>join</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-how-the-pieces-form-one-service-flow">How the pieces form one service flow</a></li><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Real backend services rarely use just one Java feature in isolation. A single request might wrap incoming data in an immutable <code>record</code>, persist a line to disk with <code>Files</code>, and bump a shared counter accessed by multiple threads—without losing updates to a race condition or hardcoding a laptop-specific file path. Putting all three pieces together here shows how they fit cleanly without stepping on each other.</p>

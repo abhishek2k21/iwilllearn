@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=maven">maven</a> <a class="tag" href="../../../search/?tag=gradle">gradle</a> <a class="tag" href="../../../search/?tag=build">build</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A fresh machine cannot resolve dependencies, mvn test produces no jar, and Gradle silently skips JUnit 5 tests. In 90 seconds: explain coordinates, scopes, wrappers and each tool's build model.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Dependencies download from internet automatically, fresh machine just needs internet. mvn test should make jar because tests passed. Gradle skips tests because test code has no main method.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Both tools read committed config, pom.xml or build.gradle, and resolve dependencies by groupId, artifactId and version, with scope separating compile from test-only libraries. The wrapper, mvnw or gradlew, pins the tool version so a fresh machine builds identically. Maven runs a fixed lifecycle: mvn test stops before packaging, mvn package makes the jar. Gradle runs a task graph, more flexible but easier to misconfigure: it needs mavenCentral declared, having no default repository, and useJUnitPlatform, or JUnit 5 tests silently skip while the build stays green.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-coordinates-test-scopes-aur-build-wrappers-ko-samjhein">Coordinates, test scopes, aur build wrappers ko samjhein</a></li><li><a href="#hi-maven-ka-fixed-lifecycle-vs-gradle-ka-task-graph">Maven ka fixed lifecycle vs Gradle ka task graph</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek <code>Main.java</code> file par haath se <code>javac</code> chalana aasaan hai, par asli backend service mein Jackson, JUnit, SLF4J, aur Spring jaisi darjanon libraries lagti hain—aur har library ki apni sub-dependencies hoti hain. Agar aap <code>.jar</code> files manually download karke <code>-cp</code> flags lagayenge, to naye teammate ke laptop ya CI server par build turant toot jayega.</p>
@@ -226,10 +246,30 @@ test {
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=maven">maven</a> <a class="tag" href="../../../search/?tag=gradle">gradle</a> <a class="tag" href="../../../search/?tag=build">build</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A fresh machine cannot resolve dependencies, mvn test produces no jar, and Gradle silently skips JUnit 5 tests. In 90 seconds: explain coordinates, scopes, wrappers and each tool's build model.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Dependencies download from internet automatically, fresh machine just needs internet. mvn test should make jar because tests passed. Gradle skips tests because test code has no main method.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Both tools read committed config, pom.xml or build.gradle, and resolve dependencies by groupId, artifactId and version, with scope separating compile from test-only libraries. The wrapper, mvnw or gradlew, pins the tool version so a fresh machine builds identically. Maven runs a fixed lifecycle: mvn test stops before packaging, mvn package makes the jar. Gradle runs a task graph, more flexible but easier to misconfigure: it needs mavenCentral declared, having no default repository, and useJUnitPlatform, or JUnit 5 tests silently skip while the build stays green.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tracing-coordinates-test-scopes-and-build-wrappers">Tracing coordinates, test scopes, and build wrappers</a></li><li><a href="#en-mavens-fixed-lifecycle-vs-gradles-task-graph">Maven's fixed lifecycle vs Gradle's task graph</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Running <code>javac</code> by hand works fine when you have one <code>Main.java</code> file, but real backend services pull in dozens of libraries—Jackson for JSON, JUnit for tests, SLF4J for logging, Spring for web APIs—and each of those pulls in its own dependencies. If you download <code>.jar</code> files manually and pass <code>-cp</code> flags around, the build breaks the moment a teammate or CI server clones your repo.</p>

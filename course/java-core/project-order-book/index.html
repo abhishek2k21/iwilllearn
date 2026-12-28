@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=orders">orders</a> <a class="tag" href="../../../search/?tag=comparable">comparable</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Orders must print sorted by id, show a total, and answer amount-by-id fast. In 90 seconds: where do Comparable, list and map each earn their place?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Put orders in ArrayList and sort them; compareTo can compare rupees so big orders first. Total by adding amounts in int. For lookup loop the list or use map get.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Order implements Comparable on id, not rupees, because the book's natural order is id order; amount sorting belongs in a separate Comparator. Sort the ArrayList once, total in long so 100k orders cannot overflow int, and index a HashMap&lt;String,Integer&gt; for O(1) lookup instead of scanning. Guard getOrDefault: returning 0 for a missing id hides typos, so distinguish absent from a real zero-amount order.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-order-design-karna-aur-compareto-id-par-kyun-hai-rupees-par-kyun-nahi"><code>Order</code> design karna aur <code>compareTo</code> <code>id</code> par kyun hai, <code>rupees</code> par kyun nahi</a></li><li><a href="#hi-arraylistorder-sort-karna-aur-int-mein-total-jodna"><code>ArrayList&lt;Order&gt;</code> sort karna aur <code>int</code> mein total jodna</a></li><li><a href="#hi-hashmapstring-integer-se-fast-lookup-aur-getordefault-ka-jaal"><code>HashMap&lt;String, Integer&gt;</code> se fast lookup aur <code>getOrDefault</code> ka jaal</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-sab-mila-kar-order-book-kaise-banta-hai">Sab mila kar order book kaise banta hai</a></li><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho ek busy counter hai jahan log orders bolte ja rahe hain: <code>B 40</code>, <code>A 25</code>, <code>C 15</code>. Agar aap inhe bas ek list mein daalte raho, to receipt <code>id</code> ke order (<code>A</code>, <code>B</code>, <code>C</code>) mein print nahi hogi. Haath se doosri list maintain karna error-prone hai, aur har baar jab koi pooche &quot;Bhai, <code>B</code> kitne ka tha?&quot; to poori list scan karna time waste hai.</p>
@@ -241,10 +261,30 @@ C 15
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=orders">orders</a> <a class="tag" href="../../../search/?tag=comparable">comparable</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Orders must print sorted by id, show a total, and answer amount-by-id fast. In 90 seconds: where do Comparable, list and map each earn their place?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Put orders in ArrayList and sort them; compareTo can compare rupees so big orders first. Total by adding amounts in int. For lookup loop the list or use map get.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Order implements Comparable on id, not rupees, because the book's natural order is id order; amount sorting belongs in a separate Comparator. Sort the ArrayList once, total in long so 100k orders cannot overflow int, and index a HashMap&lt;String,Integer&gt; for O(1) lookup instead of scanning. Guard getOrDefault: returning 0 for a missing id hides typos, so distinguish absent from a real zero-amount order.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-designing-order-and-why-compareto-uses-id-not-rupees">Designing <code>Order</code> and why <code>compareTo</code> uses <code>id</code>, not <code>rupees</code></a></li><li><a href="#en-sorting-the-arraylistorder-and-summing-with-int">Sorting the <code>ArrayList&lt;Order&gt;</code> and summing with <code>int</code></a></li><li><a href="#en-fast-lookup-with-hashmapstring-integer-and-the-getordefault-trap">Fast lookup with <code>HashMap&lt;String, Integer&gt;</code> and the <code>getOrDefault</code> trap</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-how-both-programs-fit-together">How both programs fit together</a></li><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Picture a busy counter where orders are shouted out as <code>B 40</code>, <code>A 25</code>, <code>C 15</code>. If you just append them to a list, you cannot print a clean receipt ordered by ID (<code>A</code>, <code>B</code>, <code>C</code>). Keeping a second list by hand drifts out of sync, and scanning the list every time someone asks &quot;Wait, how much was <code>B</code>?&quot; wastes work.</p>

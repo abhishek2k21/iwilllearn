@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=factory">factory</a> <a class="tag" href="../../../search/?tag=thali">thali</a> <a class="tag" href="../../../search/?tag=object">object</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Callers scatter new VegThali() and new EggThali() everywhere, a typo like 'vegg' silently returns a default thali, and one caller casts the result back to EggThali. In 90 seconds: what does a factory buy you here?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Factory creates objects so caller does not use new keyword. If key is wrong, returning default thali is good because program does not crash. Casting is needed when we want specific methods of EggThali class.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A simple factory centralizes creation behind the Thali interface: callers ask create('veg') and never name a concrete class, so a new thali changes one place, not 20 call sites. An unknown key like 'vegg' must throw IllegalArgumentException; silently serving a default hides the bug. Casting back to EggThali re-couples the caller; needed behaviour belongs on the interface. This differs from a static factory method like List.of and from GoF Factory Method, where subclasses decide. Trade-off: a big switch factory becomes a bottleneck, so many types call for a registry of suppliers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-shared-interface-ke-peeche-new-ko-chhupana">Shared interface ke peeche <code>new</code> ko chhupana</a></li><li><a href="#hi-simple-factory-vs-static-factory-method-vs-gof-factory-method">Simple Factory vs Static Factory Method vs GoF Factory Method</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho aapne poore codebase mein 20 alag jagah <code>new VegThali()</code> likh diya. Agle mahine kitchen mein <code>EggThali</code> ya <code>PaneerThali</code> add hoti hai—ab aap 20 files dhoondh-dhoondh kar <code>if-else</code> aur <code>new</code> calls edit karne baithe ho.</p>
@@ -252,10 +272,30 @@ veg</code></pre></figure>
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=factory">factory</a> <a class="tag" href="../../../search/?tag=thali">thali</a> <a class="tag" href="../../../search/?tag=object">object</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Callers scatter new VegThali() and new EggThali() everywhere, a typo like 'vegg' silently returns a default thali, and one caller casts the result back to EggThali. In 90 seconds: what does a factory buy you here?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Factory creates objects so caller does not use new keyword. If key is wrong, returning default thali is good because program does not crash. Casting is needed when we want specific methods of EggThali class.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A simple factory centralizes creation behind the Thali interface: callers ask create('veg') and never name a concrete class, so a new thali changes one place, not 20 call sites. An unknown key like 'vegg' must throw IllegalArgumentException; silently serving a default hides the bug. Casting back to EggThali re-couples the caller; needed behaviour belongs on the interface. This differs from a static factory method like List.of and from GoF Factory Method, where subclasses decide. Trade-off: a big switch factory becomes a bottleneck, so many types call for a registry of suppliers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-centralizing-new-behind-a-shared-interface">Centralizing <code>new</code> behind a shared interface</a></li><li><a href="#en-simple-factory-vs-static-factory-method-vs-gof-factory-method">Simple Factory vs Static Factory Method vs GoF Factory Method</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose you scatter <code>new VegThali()</code> across twenty different files in your app. Next month, the kitchen adds <code>EggThali</code>, or maybe <code>PaneerThali</code>, and suddenly you are hunting through twenty files to update <code>if-else</code> blocks and <code>new</code> calls.</p>

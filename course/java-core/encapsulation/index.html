@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=encapsulation">encapsulation</a> <a class="tag" href="../../../search/?tag=private">private</a> <a class="tag" href="../../../search/?tag=invariant">invariant</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Fields are private, yet balance goes to -500 through a setter and a caller clears the internal list returned by a getter. In 90 seconds: why is private alone not encapsulation, and what do you change?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Private fields with getter and setter is encapsulation, so it is already done. Negative balance is caller's mistake, they should validate before calling setter. Returning list is fine because getter is only for reading.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Private only hides the field name; a blind setter still lets anyone write -500, so the guard is the validation rule inside the class. I replace setBalance with deposit and withdraw methods that enforce the invariant on every write, and validate in the constructor too, not just in main or a controller that other callers can bypass. A getter returning the internal List hands out a live handle, so I return an unmodifiable view or a defensive copy. Trade-off: a tighter API is slightly less convenient, but it makes invalid states unrepresentable instead of debugging them later.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-sirf-private-kaafi-nahivalidation-rule-hi-asli-guard-hai">Sirf <code>private</code> kaafi nahi—validation rule hi asli guard hai</a></li><li><a href="#hi-getters-int-aur-string-par-safe-kyun-hain-list-par-kyun-nahi">Getters <code>int</code> aur <code>String</code> par safe kyun hain, <code>List</code> par kyun nahi</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lo aapki <code>Wallet</code> class mein <code>balance</code> <code>public</code> (ya default) chhod diya gaya hai. Codebase mein koi bhi <code>card.balance = -10;</code> likh sakta hai aur achanak prepaid wallet mein negative rupaye dikhne lagenge. Agar aap <code>if (rupees &lt; 0)</code> ka check sirf <code>main</code> mein lagate ho, to bhi baat nahi banegi—agli baar koi doosra developer ya API endpoint <code>Wallet</code> ko touch karega aur check lagana bhool jayega.</p>
@@ -312,10 +332,30 @@ Overflow blocked</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=encapsulation">encapsulation</a> <a class="tag" href="../../../search/?tag=private">private</a> <a class="tag" href="../../../search/?tag=invariant">invariant</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Fields are private, yet balance goes to -500 through a setter and a caller clears the internal list returned by a getter. In 90 seconds: why is private alone not encapsulation, and what do you change?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Private fields with getter and setter is encapsulation, so it is already done. Negative balance is caller's mistake, they should validate before calling setter. Returning list is fine because getter is only for reading.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Private only hides the field name; a blind setter still lets anyone write -500, so the guard is the validation rule inside the class. I replace setBalance with deposit and withdraw methods that enforce the invariant on every write, and validate in the constructor too, not just in main or a controller that other callers can bypass. A getter returning the internal List hands out a live handle, so I return an unmodifiable view or a defensive copy. Trade-off: a tighter API is slightly less convenient, but it makes invalid states unrepresentable instead of debugging them later.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-private-alone-is-not-enoughvalidation-is-the-real-guard">Why <code>private</code> alone is not enough—validation is the real guard</a></li><li><a href="#en-why-getters-stay-safe-with-int-and-string-but-not-with-list">Why getters stay safe with <code>int</code> and <code>String</code>, but not with <code>List</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose your <code>Wallet</code> class leaves <code>balance</code> as a <code>public</code> (or package-default) field. Anyone in your codebase can write <code>card.balance = -10;</code> and suddenly a prepaid wallet owes negative rupees. Putting an <code>if (rupees &lt; 0)</code> check inside <code>main</code> does not save you either—the next teammate or API endpoint that touches <code>Wallet</code> will forget that check.</p>

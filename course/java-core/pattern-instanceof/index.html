@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=instanceof">instanceof</a> <a class="tag" href="../../../search/?tag=pattern">pattern</a> <a class="tag" href="../../../search/?tag=java-16">java-16</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Code does instanceof, then a cast, then uses the variable, and someone later changes the checked type but not the cast. In 90 seconds: how does pattern instanceof remove that bug class?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Pattern instanceof checks type and creates variable in one line, like if obj instanceof String s. It is shorter than casting. The variable can be used after the if also, like normal variable.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">if (obj instanceof String s) tests and binds s in one step, so there is no separate cast to drift out of sync and no ClassCastException path. Flow scoping means s exists only where the test provably passed, including the right side of &amp;&amp;, but not in else or after the if. Trade-off is minimal; the guard is remembering null fails instanceof, so s is never bound for null and no null check is needed first.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-hi-step-mein-check-aur-binding">Ek hi step mein check aur binding</a></li><li><a href="#hi-flow-scoping-aur-else-mein-name-kyun-nahi-milta">Flow scoping aur <code>else</code> mein <code>name</code> kyun nahi milta</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Purane Java mein jab bhi aap <code>instanceof</code> likhte the, ek ajeeb si repetition karni padti thi: pehli line par poochho <code>if (value instanceof String)</code> aur agli hi line par likho <code>String name = (String) value;</code>. Do line ke code mein yeh chhoti baat lagti hai, par jab koi refactor karte waqt <code>if</code> ki condition badal de aur neeche cast update karna bhool jaaye, to code bina kisi error ke compile ho jaata hai aur seedha runtime par <code>ClassCastException</code> de kar phat jaata hai.</p>
@@ -206,10 +226,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=instanceof">instanceof</a> <a class="tag" href="../../../search/?tag=pattern">pattern</a> <a class="tag" href="../../../search/?tag=java-16">java-16</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Code does instanceof, then a cast, then uses the variable, and someone later changes the checked type but not the cast. In 90 seconds: how does pattern instanceof remove that bug class?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Pattern instanceof checks type and creates variable in one line, like if obj instanceof String s. It is shorter than casting. The variable can be used after the if also, like normal variable.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">if (obj instanceof String s) tests and binds s in one step, so there is no separate cast to drift out of sync and no ClassCastException path. Flow scoping means s exists only where the test provably passed, including the right side of &amp;&amp;, but not in else or after the if. Trade-off is minimal; the guard is remembering null fails instanceof, so s is never bound for null and no null check is needed first.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-checking-and-binding-in-one-step">Checking and binding in one step</a></li><li><a href="#en-flow-scoping-and-why-else-rejects-name">Flow scoping and why <code>else</code> rejects <code>name</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Have you ever written an <code>instanceof</code> check and immediately thought, &quot;Why am I repeating the exact same type name on the very next line just to cast it?&quot; In older Java, you had to ask the runtime <code>if (value instanceof String)</code> and then manually write <code>String name = (String) value;</code>. That looks harmless in a two-line snippet, until someone changes the <code>if</code> condition during a refactor and forgets to update the cast—at which point the code still compiles cleanly and then blows up at runtime with a <code>ClassCastException</code>.</p>

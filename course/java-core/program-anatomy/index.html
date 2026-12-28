@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=main">main</a> <a class="tag" href="../../../search/?tag=println">println</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A beginner asks why everything sits inside a class and what each word of public static void main(String[] args) means. In 90 seconds: walk through it and print vs println.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Main is entry point and public static void is standard syntax we must write. String[] args takes input. Println prints with new line and print does not. Class is needed because Java is object oriented.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The JVM launcher needs a public entry it can call without constructing an object, hence public static; void because it returns nothing to the OS except exit code, and String[] args carries command-line tokens. Everything lives in a class because Java organizes code as types. println adds a newline, print does not, printf formats. Guard: main with wrong signature compiles fine as an overload but the launcher reports main method not found.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-java-har-cheez-ko-class-mein-kyun-rakhti-hai">Java har cheez ko class mein kyun rakhti hai?</a></li><li><a href="#hi-public-static-void-mainstring-args-ko-ek-ek-karke-samjho"><code>public static void main(String[] args)</code> ko ek-ek karke samjho</a></li><li><a href="#hi-print-vs-println-vs-printf"><code>print</code> vs <code>println</code> vs <code>printf</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Aapki <code>.java</code> file mein baaki sab kuch sahi ho, par agar aapne galti se <code>Main</code> ka <code>M</code> capital likh diya ya <code>String[] args</code> hata diya, to JVM program start hi nahi karegi. Isi tarah logs mein <code>println</code> ki jagah <code>print</code> laga diya to alag-alag log lines ek hi line mein chipak jaati hain.</p>
@@ -208,10 +228,30 @@ Rahul
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=main">main</a> <a class="tag" href="../../../search/?tag=println">println</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A beginner asks why everything sits inside a class and what each word of public static void main(String[] args) means. In 90 seconds: walk through it and print vs println.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Main is entry point and public static void is standard syntax we must write. String[] args takes input. Println prints with new line and print does not. Class is needed because Java is object oriented.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The JVM launcher needs a public entry it can call without constructing an object, hence public static; void because it returns nothing to the OS except exit code, and String[] args carries command-line tokens. Everything lives in a class because Java organizes code as types. println adds a newline, print does not, printf formats. Guard: main with wrong signature compiles fine as an overload but the launcher reports main method not found.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-java-wraps-everything-in-a-class">Why Java wraps everything in a class</a></li><li><a href="#en-breaking-down-public-static-void-mainstring-args-from-first-principles">Breaking down <code>public static void main(String[] args)</code> from first principles</a></li><li><a href="#en-print-vs-println-vs-printf"><code>print</code> vs <code>println</code> vs <code>printf</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Everything in your <code>.java</code> file can be spelled right, and the JVM will still refuse to start if you write <code>Main</code> with a capital <code>M</code> or drop <code>String[] args</code>. Similarly, calling <code>print</code> instead of <code>println</code> in a service glues separate log entries onto one unreadable line.</p>

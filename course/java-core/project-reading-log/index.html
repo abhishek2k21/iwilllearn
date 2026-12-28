@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=files">files</a> <a class="tag" href="../../../search/?tag=list">list</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Titles are written one per line to a file, read back, and searched for yes or no without leaking handles. In 90 seconds: describe the write, read and search flow.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Use FileWriter to write titles and BufferedReader to read lines into list. Search with contains. Close files at end of main; if exception comes, program will show error anyway.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Write with try-with-resources BufferedWriter, one title per line, then read back the same way into a List&lt;String&gt; so handles close even on IOException. Search with equals-based contains, deciding case sensitivity up front. Trade-off: line-per-title is simple but breaks if a title contains a newline, so real formats need escaping or CSV. Guard relative paths: they resolve against the working directory, not the source folder.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-list-ko-disk-par-likhna-phir-wapas-padhna">Pehle list ko disk par likhna, phir wapas padhna</a></li><li><a href="#hi-bina-crash-aur-bina-handle-leak-ke-search-karna">Bina crash aur bina handle leak ke search karna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jo <code>ArrayList</code> <code>main</code> khatam hote hi RAM se gayab ho jaaye, woh asli reading log nahi hai. Book titles ko save rakhne ke liye aapko unhein disk par ek file mein likhna hoga, wapas list mein padhna hoga, aur bina crash hue search karna hoga—chahe title mile ya na mile.</p>
@@ -251,10 +271,30 @@ no</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=files">files</a> <a class="tag" href="../../../search/?tag=list">list</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Titles are written one per line to a file, read back, and searched for yes or no without leaking handles. In 90 seconds: describe the write, read and search flow.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Use FileWriter to write titles and BufferedReader to read lines into list. Search with contains. Close files at end of main; if exception comes, program will show error anyway.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Write with try-with-resources BufferedWriter, one title per line, then read back the same way into a List&lt;String&gt; so handles close even on IOException. Search with equals-based contains, deciding case sensitivity up front. Trade-off: line-per-title is simple but breaks if a title contains a newline, so real formats need escaping or CSV. Guard relative paths: they resolve against the working directory, not the source folder.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-writing-the-list-to-disk-then-reading-it-back">Writing the list to disk, then reading it back</a></li><li><a href="#en-searching-without-crashing-or-leaking-handles">Searching without crashing or leaking handles</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>An <code>ArrayList</code> that disappears the moment <code>main</code> returns isn't much of a reading log. To make those book titles survive across runs, you have to persist them to a file, read them back cleanly into memory, and search them without crashing when a title isn't found.</p>

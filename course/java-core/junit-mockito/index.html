@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=mockito">mockito</a> <a class="tag" href="../../../search/?tag=test">test</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A fee service depends on a payment gateway; tests must prove a declined payment throws, charge is called once, and no receipt is sent. In 90 seconds: how do JUnit and Mockito divide this work?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We mock everything including fee service itself and check methods are called. assertThrows we pass fee(0) directly. If mock is null we create it with new. Verify is same as assert, both check result.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">JUnit runs tests and asserts outcomes; Mockito replaces the gateway so no real charge happens. @ExtendWith(MockitoExtension.class) initializes @Mock fields instead of leaving them null, and strict stubs flag unused stubbings. I stub charge to throw, then assertThrows(() -&gt; service.pay()), because calling pay() directly would throw before assertThrows sees it. assertEquals(expected, actual) order keeps failure messages readable. verify times(1) for charge and never() for the receipt check interactions, assertions check state, and I mock the dependency, never the class under test.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-aaa-pattern-junit-assertions-aur-assertthrows-lambda">AAA pattern, JUnit assertions, aur <code>assertThrows</code> lambda</a></li><li><a href="#hi-mockito-ke-mock-strict-stubs-verify-aur-spy-ko-trace-karein">Mockito ke <code>@Mock</code>, strict stubs, <code>verify</code>, aur <code>spy</code> ko trace karein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Shuruat mein hum sab &quot;testing&quot; ke naam par <code>main</code> chala kar console mein <code>System.out.println</code> dekh lete hain. Par jaise hi project mein 15–20 classes aati hain, har chhote change ke baad haath se 50 edge cases check karna namumkin ho jaata hai. Aur socho agar aapka method asli email bhejta ho, payment card charge karta ho, ya live database hit karta ho—har test run par woh sab chalana bilkul nahi chahenge.</p>
@@ -268,10 +288,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=mockito">mockito</a> <a class="tag" href="../../../search/?tag=test">test</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A fee service depends on a payment gateway; tests must prove a declined payment throws, charge is called once, and no receipt is sent. In 90 seconds: how do JUnit and Mockito divide this work?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We mock everything including fee service itself and check methods are called. assertThrows we pass fee(0) directly. If mock is null we create it with new. Verify is same as assert, both check result.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">JUnit runs tests and asserts outcomes; Mockito replaces the gateway so no real charge happens. @ExtendWith(MockitoExtension.class) initializes @Mock fields instead of leaving them null, and strict stubs flag unused stubbings. I stub charge to throw, then assertThrows(() -&gt; service.pay()), because calling pay() directly would throw before assertThrows sees it. assertEquals(expected, actual) order keeps failure messages readable. verify times(1) for charge and never() for the receipt check interactions, assertions check state, and I mock the dependency, never the class under test.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-structuring-tests-with-aaa-assertions-and-assertthrows">Structuring tests with AAA, assertions, and <code>assertThrows</code></a></li><li><a href="#en-tracing-mockitos-mock-strict-stubs-verify-and-spy">Tracing Mockito's <code>@Mock</code>, strict stubs, <code>verify</code>, and <code>spy</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When you are learning Java, &quot;testing&quot; usually means running <code>main</code>, staring at <code>System.out.println</code>, and hoping nothing broke. That falls apart the moment your project grows beyond a few classes—you cannot manually click through 50 edge cases after every small edit. Even worse, if the method you want to test sends an email, charges a card, or calls an external API, you definitely don't want that running every time your test suite executes.</p>

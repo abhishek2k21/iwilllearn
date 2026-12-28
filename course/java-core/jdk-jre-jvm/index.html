@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jdk">jdk</a> <a class="tag" href="../../../search/?tag=jre">jre</a> <a class="tag" href="../../../search/?tag=jvm">jvm</a> <a class="tag" href="../../../search/?tag=bytecode">bytecode</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A server gets .java files but no build, a jar compiled on Java 21 fails on a Java 17 runtime, and the same jar runs on Windows and Linux. In 90 seconds: separate javac, bytecode, JVM, JDK and JRE.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">javac is JVM which runs Java program. Jar fails because Java version is different, we should install same JDK everywhere. Java runs on all OS because bytecode is like exe file for all systems.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">javac, in the JDK, compiles .java to portable .class bytecode; the JVM in a runtime loads, verifies and executes it, interpreting first and JIT-compiling hot methods to native code, so Java is both compiled and interpreted. JDK means compiler, tools and runtime; JRE is the older name for runtime only. One jar runs on Windows and Linux because each OS has its own JVM for the same bytecode. But class files from Java 21 throw UnsupportedClassVersionError on 17, so I set the release target to production. A runtime-only server needs the built jar.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-java-seedha-exe-kyun-nahi-banati">Java seedha <code>.exe</code> kyun nahi banati?</a></li><li><a href="#hi-compiled-aur-interpreted-jvm-speed-kaise-laati-hai">Compiled <em>aur</em> interpreted: JVM speed kaise laati hai</a></li><li><a href="#hi-jdk-vs-jre-vs-jvm-kaun-kiske-andar-hai">JDK vs JRE vs JVM (kaun kiske andar hai)</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lo aapne sirf <code>HelloCampus.java</code> kisi runtime-only production server pe copy ki aur <code>java HelloCampus</code> chalaya—to woh seedha fail ho jayega. Kyun? Kyunki wahan <code>HelloCampus.class</code> bani hi nahi hai, aur <strong>JVM engine <code>.class</code> bytecode execute karti hai, raw <code>.java</code> text nahi</strong>.</p>
@@ -212,10 +232,30 @@ vmNamePresent=true</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jdk">jdk</a> <a class="tag" href="../../../search/?tag=jre">jre</a> <a class="tag" href="../../../search/?tag=jvm">jvm</a> <a class="tag" href="../../../search/?tag=bytecode">bytecode</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A server gets .java files but no build, a jar compiled on Java 21 fails on a Java 17 runtime, and the same jar runs on Windows and Linux. In 90 seconds: separate javac, bytecode, JVM, JDK and JRE.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">javac is JVM which runs Java program. Jar fails because Java version is different, we should install same JDK everywhere. Java runs on all OS because bytecode is like exe file for all systems.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">javac, in the JDK, compiles .java to portable .class bytecode; the JVM in a runtime loads, verifies and executes it, interpreting first and JIT-compiling hot methods to native code, so Java is both compiled and interpreted. JDK means compiler, tools and runtime; JRE is the older name for runtime only. One jar runs on Windows and Linux because each OS has its own JVM for the same bytecode. But class files from Java 21 throw UnsupportedClassVersionError on 17, so I set the release target to production. A runtime-only server needs the built jar.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-java-doesnt-compile-straight-to-exe">Why Java doesn't compile straight to <code>.exe</code></a></li><li><a href="#en-compiled-and-interpreted-how-the-jvm-makes-bytecode-fast">Compiled <em>and</em> interpreted: how the JVM makes bytecode fast</a></li><li><a href="#en-jdk-vs-jre-vs-jvm-what-sits-inside-what">JDK vs JRE vs JVM (what sits inside what)</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose you copy <code>HelloCampus.java</code> onto a production server with a runtime-only image, type <code>java HelloCampus</code>, and it blows up. Why? Because no <code>HelloCampus.class</code> exists there, and the <strong>JVM engine executes <code>.class</code> bytecode, not raw <code>.java</code> source files</strong>.</p>

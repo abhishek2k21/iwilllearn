@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=scanner">scanner</a> <a class="tag" href="../../../search/?tag=input">input</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">After nextInt, the next nextLine returns empty and the name is skipped. In 90 seconds: explain the newline trap and how many Scanners you keep.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Scanner reads input; nextInt reads number and nextLine reads name. Empty name is a Scanner bug, create new Scanner for name. Close scanner after each read to be clean.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">nextInt consumes digits but leaves the Enter newline buffered, so the following nextLine returns that empty remainder; consume it with one extra nextLine or read lines and parse. Keep exactly one Scanner on System.in for the program and do not close it, since closing closes System.in for everyone. Guard bad input: nextInt on text throws InputMismatchException and leaves the token, so handle or validate with hasNextInt.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-hi-scanner-rakho-aur-use-band-mat-karo">Ek hi Scanner rakho aur use band mat karo</a></li><li><a href="#hi-nextint-aur-nextline-ke-beech-ka-newline-trap"><code>nextInt()</code> aur <code>nextLine()</code> ke beech ka newline trap</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Code mein values hardcode karne se aap sirf ek hi case test kar paate ho. Lekin jaise hi aap terminal se live input lena shuru karte ho, lagbhag har koi ek ajeeb bug mein phans jaata hai: <code>nextInt()</code> se number padhne ke baad <code>nextLine()</code> call karte hi Java prompt skip karke empty string <code>&quot;&quot;</code> de deta hai.</p>
@@ -198,10 +218,30 @@
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=scanner">scanner</a> <a class="tag" href="../../../search/?tag=input">input</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">After nextInt, the next nextLine returns empty and the name is skipped. In 90 seconds: explain the newline trap and how many Scanners you keep.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Scanner reads input; nextInt reads number and nextLine reads name. Empty name is a Scanner bug, create new Scanner for name. Close scanner after each read to be clean.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">nextInt consumes digits but leaves the Enter newline buffered, so the following nextLine returns that empty remainder; consume it with one extra nextLine or read lines and parse. Keep exactly one Scanner on System.in for the program and do not close it, since closing closes System.in for everyone. Guard bad input: nextInt on text throws InputMismatchException and leaves the token, so handle or validate with hasNextInt.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-stick-to-one-scanner-and-leave-it-open">Stick to one Scanner and leave it open</a></li><li><a href="#en-the-newline-trap-between-nextint-and-nextline">The newline trap between <code>nextInt()</code> and <code>nextLine()</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Hardcoding values in your code only ever tests one scenario. The moment you start reading live input from the terminal, though, almost everyone hits the same weird bug: you call <code>nextInt()</code> to read a number, call <code>nextLine()</code> right after to read a name, and Java skips straight past the prompt with an empty string <code>&quot;&quot;</code>.</p>

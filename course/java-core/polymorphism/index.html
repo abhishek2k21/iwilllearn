@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=polymorphism">polymorphism</a> <a class="tag" href="../../../search/?tag=overriding">overriding</a> <a class="tag" href="../../../search/?tag=overloading">overloading</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A Shape variable holds a Circle, a field prints the parent value, and a static method ignores the child. In 90 seconds: explain which type decides what.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Polymorphism means parent reference calls child method at runtime. Fields also come from child object because object is Circle. Static methods are overridden too, so child version should run.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Method dispatch is runtime: Shape s = new Circle() calls Circle.area() because the object decides, after compile-time checks against Shape. Fields and static methods are bound by the declared variable type, so s.label and s.staticCall() use Shape versions; that mismatch is the classic trap. I avoid field hiding and calling statics through instances, and I downcast only after instanceof, since a blind cast to Circle throws ClassCastException for a Square.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-compile-time-check-vs-runtime-dispatch">Compile-time check vs runtime dispatch</a></li><li><a href="#hi-overriding-vs-overloading">Overriding vs overloading</a></li><li><a href="#hi-fields-variable-type-ko-kyun-follow-karte-hain">Fields variable type ko kyun follow karte hain</a></li><li><a href="#hi-casting-upcast-aur-downcast">Casting: upcast aur downcast</a></li><li><a href="#hi-static-methods-hide-hote-hain-override-nahi">Static methods hide hote hain, override nahi</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lo aap ek college gate scanner bana rahe ho. Aaj aapke paas student <code>Pass</code> aur <code>StaffPass</code> hai, aur kal ko koi <code>GuestPass</code> ya <code>VendorPass</code> bhi aa jaata hai. Agar aapka scanner loop ke andar <code>if/else</code> ya <code>instanceof</code> laga kar har pass ka type check karega, to har naya pass aane par aapko scanner ka code khol kar badalna padega.</p>
@@ -335,10 +355,30 @@ staff</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=polymorphism">polymorphism</a> <a class="tag" href="../../../search/?tag=overriding">overriding</a> <a class="tag" href="../../../search/?tag=overloading">overloading</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A Shape variable holds a Circle, a field prints the parent value, and a static method ignores the child. In 90 seconds: explain which type decides what.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Polymorphism means parent reference calls child method at runtime. Fields also come from child object because object is Circle. Static methods are overridden too, so child version should run.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Method dispatch is runtime: Shape s = new Circle() calls Circle.area() because the object decides, after compile-time checks against Shape. Fields and static methods are bound by the declared variable type, so s.label and s.staticCall() use Shape versions; that mismatch is the classic trap. I avoid field hiding and calling statics through instances, and I downcast only after instanceof, since a blind cast to Circle throws ClassCastException for a Square.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-compile-time-check-vs-runtime-dispatch">Compile-time check vs runtime dispatch</a></li><li><a href="#en-overriding-vs-overloading">Overriding vs overloading</a></li><li><a href="#en-why-fields-follow-the-variable-type">Why fields follow the variable type</a></li><li><a href="#en-casting-upcast-and-downcast">Casting: upcast and downcast</a></li><li><a href="#en-static-methods-are-hidden-not-overridden">Static methods are hidden, not overridden</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Imagine you are building a campus gate system. Today you have a student <code>Pass</code> and a <code>StaffPass</code>, and tomorrow someone adds a <code>GuestPass</code> and a <code>VendorPass</code>. If your gate scanner loops through cards using <code>if/else</code> or <code>instanceof</code> checks to decide which gate to open, you have to crack open and edit that scanner loop every single time a new pass type is invented.</p>

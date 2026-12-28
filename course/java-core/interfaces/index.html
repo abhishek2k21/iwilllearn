@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=interface">interface</a> <a class="tag" href="../../../search/?tag=implements">implements</a> <a class="tag" href="../../../search/?tag=default">default</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A class must be both Payable and Trackable, two interfaces give conflicting default methods, an implemented method without public fails, and an interface constant is shared by all objects. In 90 seconds: explain the interface rules at play.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Class can extend only one class, so it cannot be both Payable and Trackable, we need to merge interfaces. Default method conflict Java will pick first interface. Constant in interface is per object like normal field.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A class extends one superclass but implements many interfaces, so Payable plus Trackable is fine: multiple inheritance of type without state. Interface methods are implicitly public abstract, so implementations must be public or compilation fails. When two default methods clash, the class overrides and can delegate via Payable.super.pay(). Interface fields are implicitly public static final, one shared constant, not per-object state. Trade-off: defaults let an interface evolve without breaking implementers, but with no instance fields, shared state still needs an abstract class.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-implements-aur-public-kyun-zaroori-hai"><code>implements</code> aur <code>public</code> kyun zaroori hai</a></li><li><a href="#hi-default-static-private-methods-aur-diamond-problem"><code>default</code>, <code>static</code>, <code>private</code> methods, aur diamond problem</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek bus ticket mein <code>fare()</code> bhi hota hai kyunki uska paisa lagta hai, aur <code>label()</code> bhi hota hai kyunki use screen par print karna hota hai. Ab socho ek gift card ya invoice bhi <code>Payable</code> ho sakta hai bina ticket ke fields share kiye, aur ek gate ya user profile <code>Named</code> ho sakta hai bina kisi fare ke. Kyunki Java ek class ko sirf <strong>ek</strong> parent class <code>extends</code> karne deta hai, aap ek saath <code>Payable</code> abstract class aur <code>Named</code> abstract class dono ko extend nahi kar sakte.</p>
@@ -308,10 +328,30 @@ Paid: 25</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=interface">interface</a> <a class="tag" href="../../../search/?tag=implements">implements</a> <a class="tag" href="../../../search/?tag=default">default</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A class must be both Payable and Trackable, two interfaces give conflicting default methods, an implemented method without public fails, and an interface constant is shared by all objects. In 90 seconds: explain the interface rules at play.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Class can extend only one class, so it cannot be both Payable and Trackable, we need to merge interfaces. Default method conflict Java will pick first interface. Constant in interface is per object like normal field.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A class extends one superclass but implements many interfaces, so Payable plus Trackable is fine: multiple inheritance of type without state. Interface methods are implicitly public abstract, so implementations must be public or compilation fails. When two default methods clash, the class overrides and can delegate via Payable.super.pay(). Interface fields are implicitly public static final, one shared constant, not per-object state. Trade-off: defaults let an interface evolve without breaking implementers, but with no instance fields, shared state still needs an abstract class.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-implements-and-why-public-is-mandatory"><code>implements</code> and why <code>public</code> is mandatory</a></li><li><a href="#en-default-static-private-methods-and-the-diamond-problem"><code>default</code>, <code>static</code>, <code>private</code> methods, and the diamond problem</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A bus ticket has a <code>fare()</code> because you pay for it, and a <code>label()</code> because you print it on a screen. A gift card or an invoice might also be <code>Payable</code> without sharing any ticket fields, while a gate or a user profile might be <code>Named</code> without having a fare. Because Java only lets a class <code>extends</code> <strong>one</strong> parent class, you cannot inherit from both a <code>Payable</code> abstract class and a <code>Named</code> abstract class at the same time.</p>

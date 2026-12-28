@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=package">package</a> <a class="tag" href="../../../search/?tag=access">access</a> <a class="tag" href="../../../search/?tag=private">private</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Two libraries both have a User class, and a helper meant for one package is being called from everywhere. In 90 seconds: how do packages and access modifiers fix this?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Put classes in different packages so names do not clash. Make things private or public as needed; protected means subclasses can access. Package name should match folder so Java finds files.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Package is the namespace, so com.a.User and com.b.User coexist, and the folder path must match the package or compilation and class loading fail. Default to private, widen only as needed: package-private for same-package helpers, protected adds subclasses in other packages, public is API forever. Trade-off: every public member is a maintenance promise, so I keep the helper package-private instead of public just to silence one compile error.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-package-names-folder-paths-se-kyun-match-hote-hain">Package names folder paths se kyun match hote hain</a></li><li><a href="#hi-chaar-visibility-boundaries-ko-trace-karna">Chaar visibility boundaries ko trace karna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>private</code> ek file ke andar fields ko bacha leta hai, jo tab tak kaafi lagta hai jab tak aapka program 50 lines ka hai. Ab socho ek asli project jisme 40 files hain: <code>web</code> controller, <code>billing</code> calculator, aur <code>auth</code> service. Agar har class seedhe <code>Wallet.balance</code> ya <code>User.passwordHash</code> ko chhoo sake, to <code>web</code> ki ek galti <code>billing</code> ka data kharab kar degi.</p>
@@ -272,10 +292,30 @@ Java</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=package">package</a> <a class="tag" href="../../../search/?tag=access">access</a> <a class="tag" href="../../../search/?tag=private">private</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Two libraries both have a User class, and a helper meant for one package is being called from everywhere. In 90 seconds: how do packages and access modifiers fix this?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Put classes in different packages so names do not clash. Make things private or public as needed; protected means subclasses can access. Package name should match folder so Java finds files.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Package is the namespace, so com.a.User and com.b.User coexist, and the folder path must match the package or compilation and class loading fail. Default to private, widen only as needed: package-private for same-package helpers, protected adds subclasses in other packages, public is API forever. Trade-off: every public member is a maintenance promise, so I keep the helper package-private instead of public just to silence one compile error.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-package-names-mirror-your-folder-tree">Why package names mirror your folder tree</a></li><li><a href="#en-tracing-the-four-visibility-boundaries">Tracing the four visibility boundaries</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>private</code> protects a field inside one file, which feels enough when your entire program is fifty lines long. Now picture a real codebase with forty files: a <code>web</code> controller, a <code>billing</code> calculator, and an <code>auth</code> service. If every class can reach straight into <code>Wallet.balance</code> or <code>User.passwordHash</code>, one careless line in <code>web</code> silently corrupts <code>billing</code> state.</p>

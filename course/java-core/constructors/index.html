@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=constructor">constructor</a> <a class="tag" href="../../../search/?tag=new">new</a> <a class="tag" href="../../../search/?tag=overloading">overloading</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A class with void Student() leaves fields at 0 and null, new Student() stops compiling after a parameterized constructor is added, and name = name does nothing. In 90 seconds: explain each one.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">void constructor is also constructor, Java calls it automatically. Default constructor is always given by Java, so new Student() should work. name = name assigns value, maybe field is private so it is not updating.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A constructor has the class name and no return type; void makes it an ordinary method new never calls, leaving fields 0 and null. The compiler supplies a no-arg constructor only when I declare none, so adding Student(String) removes the free default and new Student() fails until I write it. name = name assigns the parameter to itself; this.name = name targets the field. I validate invariants in the constructor and chain overloads with this(...). Trade-off: many overloads get unreadable, where a factory or builder takes over.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-new-par-memory-mein-kya-hota-hai-aur-void-sab-kyun-bigaadta-hai"><code>new</code> par memory mein kya hota hai aur <code>void</code> sab kyun bigaadta hai</a></li><li><a href="#hi-compiler-ka-free-default-constructor-kab-gayab-hota-hai">Compiler ka free default constructor kab gayab hota hai</a></li><li><a href="#hi-flexible-object-creation-ke-liye-constructor-overloading">Flexible object creation ke liye Constructor Overloading</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho aapne <code>new Student()</code> se ek blank object banaya aur socha ki agli do lines mein <code>meera.name = &quot;Meera&quot;</code> aur <code>meera.marks = 86</code> set kar doge. Par agar kisi ne doosri line miss kar di, ya aadha-adhoora object kisi method ko pass kar diya to kya hoga? <code>marks</code> chup-chaap <code>0</code> reh jayega—jo asli zero number jaisa dikhega—aur <code>name</code> <code>null</code> reh kar aage <code>NullPointerException</code> de dega.</p>
@@ -259,10 +279,30 @@ Meera 3</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=constructor">constructor</a> <a class="tag" href="../../../search/?tag=new">new</a> <a class="tag" href="../../../search/?tag=overloading">overloading</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A class with void Student() leaves fields at 0 and null, new Student() stops compiling after a parameterized constructor is added, and name = name does nothing. In 90 seconds: explain each one.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">void constructor is also constructor, Java calls it automatically. Default constructor is always given by Java, so new Student() should work. name = name assigns value, maybe field is private so it is not updating.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A constructor has the class name and no return type; void makes it an ordinary method new never calls, leaving fields 0 and null. The compiler supplies a no-arg constructor only when I declare none, so adding Student(String) removes the free default and new Student() fails until I write it. name = name assigns the parameter to itself; this.name = name targets the field. I validate invariants in the constructor and chain overloads with this(...). Trade-off: many overloads get unreadable, where a factory or builder takes over.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-what-happens-in-memory-on-new-and-why-void-breaks-it">What happens in memory on <code>new</code> and why <code>void</code> breaks it</a></li><li><a href="#en-when-the-compilers-free-constructor-disappears">When the compiler's free constructor disappears</a></li><li><a href="#en-overloading-constructors-for-flexible-creation">Overloading constructors for flexible creation</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Imagine creating a <code>Student</code> object with <code>new Student()</code> and telling yourself you will set <code>meera.name = &quot;Meera&quot;</code> and <code>meera.marks = 86</code> on the next two lines. What happens when someone forgets line 2, or passes the half-built object to a method? <code>marks</code> silently stays <code>0</code>—which looks like a real zero score—and <code>name</code> stays <code>null</code> until it crashes with a <code>NullPointerException</code> somewhere far away.</p>

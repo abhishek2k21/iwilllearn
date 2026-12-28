@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=java-11">java-11</a> <a class="tag" href="../../../search/?tag=isBlank">isBlank</a> <a class="tag" href="../../../search/?tag=strip">strip</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Validation with !s.isEmpty() lets a string of spaces through, trim() leaves a Unicode space behind, and lines() counting surprises the team. In 90 seconds: what did Java 11 add here and which method belongs where?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">isEmpty and isBlank are same, both check string has nothing. trim removes all spaces from both ends, Unicode space is also space so it will remove. lines() splits and count includes last empty line always.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">isEmpty checks length zero, so two spaces pass it; isBlank checks that every character is whitespace, which is what form validation actually wants, though a null check is still needed first. trim only removes characters up to U+0020, so a Unicode space like U+2003 survives; strip is Unicode-aware and removes it. lines() returns a stream split on line terminators, handling CRLF as one break and not inventing a trailing empty line. Trade-off: these are small methods, but choosing the Unicode-correct one matters the moment input comes from real users pasting text instead of ASCII test data.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-isblank-woh-kaise-pakadta-hai-jo-isempty-chhod-deta-hai"><code>isBlank()</code> woh kaise pakadta hai jo <code>isEmpty()</code> chhod deta hai</a></li><li><a href="#hi-strip-vs-trim-aur-lines-ki-counting"><code>strip()</code> vs <code>trim()</code>, aur <code>lines()</code> ki counting</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho ek signup form mein user ne do baar spacebar dabaa kar <code>&quot;  &quot;</code> submit kar diya. Agar aapka backend <code>!name.isEmpty()</code> check karta hai, to Java dekhta hai length <code>2</code> hai, bolta hai &quot;Sab sahi hai!&quot; aur database mein ek invisible blank name save ho jaata hai. Java 11 se pehle log har jagah <code>name.trim().isEmpty()</code> likhte the—aur <code>trim()</code> bhi <code>U+2003</code> jaise Unicode spaces ko chhod deta tha.</p>
@@ -212,10 +232,30 @@ hello java 11</code></pre></figure>
       <ul class="meta">
         <li>4 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=java-11">java-11</a> <a class="tag" href="../../../search/?tag=isBlank">isBlank</a> <a class="tag" href="../../../search/?tag=strip">strip</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Validation with !s.isEmpty() lets a string of spaces through, trim() leaves a Unicode space behind, and lines() counting surprises the team. In 90 seconds: what did Java 11 add here and which method belongs where?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">isEmpty and isBlank are same, both check string has nothing. trim removes all spaces from both ends, Unicode space is also space so it will remove. lines() splits and count includes last empty line always.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">isEmpty checks length zero, so two spaces pass it; isBlank checks that every character is whitespace, which is what form validation actually wants, though a null check is still needed first. trim only removes characters up to U+0020, so a Unicode space like U+2003 survives; strip is Unicode-aware and removes it. lines() returns a stream split on line terminators, handling CRLF as one break and not inventing a trailing empty line. Trade-off: these are small methods, but choosing the Unicode-correct one matters the moment input comes from real users pasting text instead of ASCII test data.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-isblank-catches-what-isempty-misses">Why <code>isBlank()</code> catches what <code>isEmpty()</code> misses</a></li><li><a href="#en-strip-vs-trim-and-how-lines-counts"><code>strip()</code> vs <code>trim()</code>, and how <code>lines()</code> counts</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Picture a signup form where a user hits the spacebar twice and submits <code>&quot;  &quot;</code>. If your backend checks <code>!name.isEmpty()</code>, Java sees a string of length <code>2</code>, says &quot;Looks good!&quot; and saves an invisible blank name to your database. Before Java 11, everyone had to write <code>name.trim().isEmpty()</code> everywhere—and even <code>trim()</code> missed Unicode spaces like an em space (<code>U+2003</code>).</p>

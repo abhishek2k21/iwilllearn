@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=optional">optional</a> <a class="tag" href="../../../search/?tag=null">null</a> <a class="tag" href="../../../search/?tag=orelse">orelse</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A repository returns null for missing users and callers keep crashing; a fallback database call also runs even when the user exists. In 90 seconds: fix both with Optional.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Return Optional&lt;User&gt; and call get() after isPresent check. Use orElse with the database fallback so empty case is handled. Optional can also be used for fields and parameters to be safe everywhere.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Return Optional&lt;User&gt; so absence is in the type, then map/flatMap and finish with orElseGet(supplier), which runs lazily only when empty; orElse(dbCall()) evaluates eagerly even on a hit, wasting one query per call. Never blind get(), which throws NoSuchElementException on empty; use orElseThrow with a domain exception. Keep Optional for return values only, not fields or parameters, and use ofNullable when the value may be null.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-orelse-banaam-orelseget-ko-trace-karna"><code>orElse</code> banaam <code>orElseGet</code> ko trace karna</a></li><li><a href="#hi-map-flatmap-filter-aur-ifpresent-ke-saath-chaining"><code>map</code>, <code>flatMap</code>, <code>filter</code>, aur <code>ifPresent</code> ke saath chaining</a></li><li><a href="#hi-unwrapping-options-aur-design-rules">Unwrapping options aur design rules</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab koi lookup method record na milne par chupchaap <code>null</code> return kar deta hai, to method signature dekh kar caller ko koi warning nahi milti. Code aaram se compile ho jata hai, aur phir teen methods aage jaakar app <code>NullPointerException</code> se crash ho jaati hai.</p>
@@ -238,10 +258,30 @@ INVALID_DOMAIN</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=optional">optional</a> <a class="tag" href="../../../search/?tag=null">null</a> <a class="tag" href="../../../search/?tag=orelse">orelse</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A repository returns null for missing users and callers keep crashing; a fallback database call also runs even when the user exists. In 90 seconds: fix both with Optional.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Return Optional&lt;User&gt; and call get() after isPresent check. Use orElse with the database fallback so empty case is handled. Optional can also be used for fields and parameters to be safe everywhere.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Return Optional&lt;User&gt; so absence is in the type, then map/flatMap and finish with orElseGet(supplier), which runs lazily only when empty; orElse(dbCall()) evaluates eagerly even on a hit, wasting one query per call. Never blind get(), which throws NoSuchElementException on empty; use orElseThrow with a domain exception. Keep Optional for return values only, not fields or parameters, and use ofNullable when the value may be null.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tracing-orelse-vs-orelseget">Tracing <code>orElse</code> vs. <code>orElseGet</code></a></li><li><a href="#en-chaining-transformations-with-map-flatmap-filter-and-ifpresent">Chaining transformations with <code>map</code>, <code>flatMap</code>, <code>filter</code>, and <code>ifPresent</code></a></li><li><a href="#en-unwrapping-options-and-design-rules">Unwrapping options and design rules</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When a lookup method returns <code>null</code> for a missing record, nothing in the method signature warns the caller. Everything compiles cleanly, and then three methods downstream your app crashes with a <code>NullPointerException</code>.</p>

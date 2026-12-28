@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=inheritance">inheritance</a> <a class="tag" href="../../../search/?tag=extends">extends</a> <a class="tag" href="../../../search/?tag=super">super</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">StaffCard extends MessCard but new StaffCard('Meera') fails to compile, a print statement before super(name) also fails, and a Car extends Engine just to reuse code. In 90 seconds: explain the constructor rules and when inheritance is the wrong tool.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Child inherits everything from parent including constructor, so it should compile. Print before super is small thing, Java should allow. Extending Engine reuses code, that is main benefit of inheritance, so Car extends Engine is fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Constructors are never inherited: MessCard(String) does not become a StaffCard constructor, and the implicit super() fails because the parent has no no-arg constructor, so the child calls super(name) explicitly as its first statement; even a print before it is illegal. Inheritance must pass the is-a test: a StaffCard is a MessCard, but a Car has an Engine, so composition with a field fits there. Trade-off: inheritance gives free reuse but couples the child to parent internals, the fragile base class problem, so I favour composition unless substitutability is real.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-super-line-1-par-kyun-zaroori-hai-aur-chhodne-par-kya-hota-hai"><code>super(...)</code> line 1 par kyun zaroori hai aur chhodne par kya hota hai</a></li><li><a href="#hi-is-a-vs-has-a-kab-extend-karein-aur-kab-field-rakhein"><code>is-a</code> vs <code>has-a</code>: kab extend karein aur kab field rakhein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lo aapke paas <code>StudentCard</code> aur <code>StaffCard</code> dono classes hain, aur dono ko <code>label()</code> method chahiye jo cardholder ka naam return kare. Agar aap <code>label()</code> ko dono jagah copy-paste kar doge, to aage jab bhi formatting badalni hogi aapko do jagah edit karna padega—aur ek din dono alag ho jayenge.</p>
@@ -279,10 +299,30 @@ south</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=inheritance">inheritance</a> <a class="tag" href="../../../search/?tag=extends">extends</a> <a class="tag" href="../../../search/?tag=super">super</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">StaffCard extends MessCard but new StaffCard('Meera') fails to compile, a print statement before super(name) also fails, and a Car extends Engine just to reuse code. In 90 seconds: explain the constructor rules and when inheritance is the wrong tool.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Child inherits everything from parent including constructor, so it should compile. Print before super is small thing, Java should allow. Extending Engine reuses code, that is main benefit of inheritance, so Car extends Engine is fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Constructors are never inherited: MessCard(String) does not become a StaffCard constructor, and the implicit super() fails because the parent has no no-arg constructor, so the child calls super(name) explicitly as its first statement; even a print before it is illegal. Inheritance must pass the is-a test: a StaffCard is a MessCard, but a Car has an Engine, so composition with a field fits there. Trade-off: inheritance gives free reuse but couples the child to parent internals, the fragile base class problem, so I favour composition unless substitutability is real.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-super-must-be-line-1-and-what-happens-if-you-omit-it">Why <code>super(...)</code> must be line 1 and what happens if you omit it</a></li><li><a href="#en-is-a-vs-has-a-when-to-extend-and-when-to-use-a-field"><code>is-a</code> vs <code>has-a</code>: when to extend and when to use a field</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose you have <code>StudentCard</code> and <code>StaffCard</code>, and both need a <code>label()</code> method that returns the cardholder's name. If you copy-paste <code>label()</code> into both classes, every formatting change later has to be made twice—and sooner or later the two versions drift out of sync.</p>

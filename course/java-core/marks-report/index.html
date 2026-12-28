@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=arrays">arrays</a> <a class="tag" href="../../../search/?tag=loops">loops</a> <a class="tag" href="../../../search/?tag=input">input</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A marks report for 5 subjects shows lowest as 0, average loses its fraction, and 95 marks gets grade D. In 90 seconds: walk through how you structure this small program and fix each bug.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Lowest starting from 0 is correct because marks cannot be negative. Average of integers is integer, fraction is not important. Grade D for 95 because first condition matched, we can add more conditions to fix.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I split read, compute and print so logic is testable without typing input. Highest and lowest start from marks[0], not 0, because lowest initialized to 0 sticks there when all marks are positive. Average casts before dividing, (double) total / marks.length, so 437 over 5 gives 87.4, not 87; casting after integer division is too late. Grade checks run narrow to broad, &gt;= 90 before &gt;= 40, so 95 cannot land in D. I validate marks are 0 to 100 and print pass or fail per subject. Trade-off: an array fits exactly 5 subjects; a List handles a changing count.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-problem-ko-char-chhote-steps-mein-todo">Problem ko char chhote steps mein todo</a></li><li><a href="#hi-grade-bands-kaise-filter-hote-hain">Grade bands kaise filter hote hain</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ab tak humne jitne programs likhe, har ek sirf ek chhota kaam karta tha—kabhi input liya, kabhi loop chalaya, kabhi array print kiya. Lekin real-world programs aise tukdon mein nahi chalte. Ek report card ko input lena hai, use store karna hai, loop chala kar summary nikalni hai, decisions lene hain, aur final result print karna hai—sab ek saath.</p>
@@ -241,10 +261,30 @@ pass</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=arrays">arrays</a> <a class="tag" href="../../../search/?tag=loops">loops</a> <a class="tag" href="../../../search/?tag=input">input</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A marks report for 5 subjects shows lowest as 0, average loses its fraction, and 95 marks gets grade D. In 90 seconds: walk through how you structure this small program and fix each bug.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Lowest starting from 0 is correct because marks cannot be negative. Average of integers is integer, fraction is not important. Grade D for 95 because first condition matched, we can add more conditions to fix.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I split read, compute and print so logic is testable without typing input. Highest and lowest start from marks[0], not 0, because lowest initialized to 0 sticks there when all marks are positive. Average casts before dividing, (double) total / marks.length, so 437 over 5 gives 87.4, not 87; casting after integer division is too late. Grade checks run narrow to broad, &gt;= 90 before &gt;= 40, so 95 cannot land in D. I validate marks are 0 to 100 and print pass or fail per subject. Trade-off: an array fits exactly 5 subjects; a List handles a changing count.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-breaking-the-problem-into-clear-passes">Breaking the problem into clear passes</a></li><li><a href="#en-how-the-grade-ladder-filters-scores">How the grade ladder filters scores</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Up until now, every program we wrote did just one small job—read a number, run a loop, or print an array. Real programs never work in isolation like that. A report card has to take input, store it, walk through it to compute a summary, make decisions from those numbers, and format the final output—all in one clean flow.</p>

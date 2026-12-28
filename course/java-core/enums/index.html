@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=enum">enum</a> <a class="tag" href="../../../search/?tag=constants">constants</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Order status is stored as a String and typos pass silently, ordinal() values are saved in the database, and == is used to compare statuses. In 90 seconds: how do enums fix this, and is == safe here?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">String status is flexible, we can add new status anytime without code change. Ordinal is number of constant, saving it saves space in database. == compares reference so for enum we must use equals always.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">An enum fixes values at compile time, so Status.PAID cannot be mistyped like the string 'piad', and each constant is a singleton that can carry fields via a private constructor. With one instance per constant, == is safe and null-safe. Persisting ordinal() is the trap: inserting a constant shifts later ordinals and silently corrupts stored rows, so I save name() or an explicit code. valueOf needs the exact name or throws IllegalArgumentException. Trade-off: adding a status is a code change, but unknown values then fail loudly instead of flowing through.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-safe-kyun-hai-aur-ordinal-ek-trap-kyun-hai"><code>==</code> safe kyun hai aur <code>ordinal()</code> ek trap kyun hai</a></li><li><a href="#hi-fields-private-constructors-aur-inheritance-ke-rules">Fields, private constructors, aur inheritance ke rules</a></li><li><a href="#hi-values-se-loop-aur-switch-ke-saath-branching"><code>values()</code> se loop aur <code>switch</code> ke saath branching</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap day ya meal type ko <code>String</code> mein rakhte ho, to <code>&quot;Lunch&quot;</code> ya <code>&quot;lnch&quot;</code> jaisi typo bina kisi warning ke compile ho jaati hai aur baad mein production mein check miss kar deti hai. <code>int</code> codes (<code>1</code>, <code>2</code>) typos to rok dete hain, par logs mein bina matlab ke numbers chhodte hain aur koi bhi galti se <code>99</code> pass kar sakta hai.</p>
@@ -243,10 +263,30 @@ CLOSED: Archive ticket</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=enum">enum</a> <a class="tag" href="../../../search/?tag=constants">constants</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Order status is stored as a String and typos pass silently, ordinal() values are saved in the database, and == is used to compare statuses. In 90 seconds: how do enums fix this, and is == safe here?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">String status is flexible, we can add new status anytime without code change. Ordinal is number of constant, saving it saves space in database. == compares reference so for enum we must use equals always.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">An enum fixes values at compile time, so Status.PAID cannot be mistyped like the string 'piad', and each constant is a singleton that can carry fields via a private constructor. With one instance per constant, == is safe and null-safe. Persisting ordinal() is the trap: inserting a constant shifts later ordinals and silently corrupts stored rows, so I save name() or an explicit code. valueOf needs the exact name or throws IllegalArgumentException. Trade-off: adding a status is a code change, but unknown values then fail loudly instead of flowing through.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-is-safe-and-why-ordinal-is-a-trap">Why <code>==</code> is safe and why <code>ordinal()</code> is a trap</a></li><li><a href="#en-attaching-fields-private-constructors-and-inheritance-rules">Attaching fields, private constructors, and inheritance rules</a></li><li><a href="#en-iterating-with-values-and-branching-with-switch">Iterating with <code>values()</code> and branching with <code>switch</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you store a day or a meal type in a <code>String</code>, a typo like <code>&quot;Lunch&quot;</code> or <code>&quot;lnch&quot;</code> compiles without a single warning and only fails later when a check misses it. Switching to <code>int</code> codes (<code>1</code>, <code>2</code>) avoids typos, but leaves magic numbers in your logs and still lets someone pass <code>99</code>.</p>
