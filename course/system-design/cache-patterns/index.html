@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=patterns">patterns</a> <a class="tag" href="../../../search/?tag=stampede">stampede</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Product reads are 20,000 per second and the database is melting whenever a popular key expires. In 90 seconds: which cache pattern do you pick, and how do you survive expiry?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will put Redis in front with cache-aside and a TTL. On update we delete the key, and when it expires the next request will refill it from the database.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Cache-aside with delete-on-write and TTL as backstop, because reads are heavy and a cache outage then only slows reads. At 20,000 reads per second, a hit-ratio slip from 96% to 92% doubles database load from 800 to 1,600 QPS, so expiry needs single-flight: 2,000 requests for one expired key become 1 leader query and 1,999 shared results. Add TTL jitter, say 300 seconds plus 0-60, so 12,000 keys do not avalanche in one second, and split hot keys into suffixed copies.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-paanch-patterns-ek-table">Paanch patterns, ek table</a></li><li><a href="#hi-chaar-failures-aur-unke-ilaaj">Chaar failures aur unke ilaaj</a></li><li><a href="#hi-consistency-window-imaandaari-se">Consistency window, imaandaari se</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-misses-stampede-avalanche">Estimation: misses, stampede, avalanche</a></li><li><a href="#hi-code-mein-patterns">Code mein patterns</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Dukaan wala tez bikne wali cheezein front counter par rakhta hai aur baaki sab peeche godown mein. Counter tez hai lekin chhota hai, aur uska stock kuch der godown ke register se alag ho sakta hai. Cache pattern wahi niyam hai: counter kaun bharega, kaun update karega, aur register kab likha jaayega.</p>
@@ -294,10 +314,30 @@ db queries: 2</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=patterns">patterns</a> <a class="tag" href="../../../search/?tag=stampede">stampede</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Product reads are 20,000 per second and the database is melting whenever a popular key expires. In 90 seconds: which cache pattern do you pick, and how do you survive expiry?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will put Redis in front with cache-aside and a TTL. On update we delete the key, and when it expires the next request will refill it from the database.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Cache-aside with delete-on-write and TTL as backstop, because reads are heavy and a cache outage then only slows reads. At 20,000 reads per second, a hit-ratio slip from 96% to 92% doubles database load from 800 to 1,600 QPS, so expiry needs single-flight: 2,000 requests for one expired key become 1 leader query and 1,999 shared results. Add TTL jitter, say 300 seconds plus 0-60, so 12,000 keys do not avalanche in one second, and split hot keys into suffixed copies.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-five-patterns-one-table">Five patterns, one table</a></li><li><a href="#en-four-failures-and-their-mitigations">Four failures and their mitigations</a></li><li><a href="#en-the-consistency-window-honestly">The consistency window, honestly</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-misses-stampede-avalanche">Estimation: misses, stampede, avalanche</a></li><li><a href="#en-patterns-in-code">Patterns in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A shopkeeper keeps fast-selling items on the front counter and everything else in the back godown. The counter is quick but small, and its stock can differ from the godown register for a while. A cache pattern is the rule for who fills that counter, who updates it, and when the register is written.</p>

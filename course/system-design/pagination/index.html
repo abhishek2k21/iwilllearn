@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=pagination">pagination</a> <a class="tag" href="../../../search/?tag=offset">offset</a> <a class="tag" href="../../../search/?tag=cursor">cursor</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">An infinite feed repeats items and page 5001 is very slow. In 90 seconds: why does offset cause both problems, and what cursor design replaces it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Use LIMIT and OFFSET with ORDER BY created_at, plus COUNT(*) for total pages. Add an index and deep pages should be as fast as page one.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Offset counts positions, so inserts shift pages into duplicates and gaps, and offset 100,000 at page size 20 touches 100,020 rows to return 20. Use a keyset cursor over a stable unique pair such as (created_at, id) in both ORDER BY and the cursor condition; the same depth then reads 21 rows, using limit plus one for has_more instead of COUNT(*). The trade-off is no jump-to-page, so keep capped offset for small bounded lists, and validate or sign opaque cursors.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-offset-banam-cursor-ek-table">Offset banam cursor, ek table</a></li><li><a href="#hi-drift-badlav-ke-neeche-duplicates-aur-gaps">Drift: badlav ke neeche duplicates aur gaps</a></li><li><a href="#hi-deep-offset-kul-ginti-aur-cursor-opacity">Deep offset, kul ginti aur cursor opacity</a></li><li><a href="#hi-offset-kab-theek-hai">Offset kab theek hai</a></li><li><a href="#hi-failure-modes-aur-ilaaj">Failure modes aur ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-chhui-hui-rows">Estimation: chhui hui rows</a></li><li><a href="#hi-code-mein-drift">Code mein drift</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Register ko har baar upar se ginkar padhna page 2 par kaam karta hai, page 5,000 par fail hota hai — aur beech mein line insert ho jaaye toh ek line do baar padh lete ho. Pagination ki wahi do problems hain: deep pages dheemi, aur badalta data pages ko drift karata hai.</p>
@@ -283,10 +303,30 @@ next page candidate id: 5</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=pagination">pagination</a> <a class="tag" href="../../../search/?tag=offset">offset</a> <a class="tag" href="../../../search/?tag=cursor">cursor</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">An infinite feed repeats items and page 5001 is very slow. In 90 seconds: why does offset cause both problems, and what cursor design replaces it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Use LIMIT and OFFSET with ORDER BY created_at, plus COUNT(*) for total pages. Add an index and deep pages should be as fast as page one.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Offset counts positions, so inserts shift pages into duplicates and gaps, and offset 100,000 at page size 20 touches 100,020 rows to return 20. Use a keyset cursor over a stable unique pair such as (created_at, id) in both ORDER BY and the cursor condition; the same depth then reads 21 rows, using limit plus one for has_more instead of COUNT(*). The trade-off is no jump-to-page, so keep capped offset for small bounded lists, and validate or sign opaque cursors.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-offset-versus-cursor-one-table">Offset versus cursor, one table</a></li><li><a href="#en-drift-duplicates-and-gaps-under-change">Drift: duplicates and gaps under change</a></li><li><a href="#en-deep-offset-total-count-and-cursor-opacity">Deep offset, total count, and cursor opacity</a></li><li><a href="#en-when-offset-is-fine">When offset is fine</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-rows-touched">Estimation: rows touched</a></li><li><a href="#en-drift-in-code">Drift in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Reading a long register by counting from the top every time works for page 2 and fails for page 5,000 — and if someone inserts a line while you count, you read one line twice. Pagination has the same two problems: deep pages get slow, and changing data makes pages drift.</p>

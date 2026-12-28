@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=delivery">delivery</a> <a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a> <a class="tag" href="../../../search/?tag=dedup">dedup</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A payment message times out after the debit may have committed. In 90 seconds: do you retry, and how do you promise the customer is charged exactly once in effect?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will retry the message until the broker confirms delivery, because losing a payment is worse. The broker's exactly-once feature should prevent duplicate charges.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A lost ack looks identical to a lost message, so I choose at-least-once delivery plus an idempotent consumer: 1 send and 2 retries can deliver 3 times, but recording the message id in the same transaction as the debit makes the effect happen once. The dedup window is the real scope, so its TTL must outlive retention and DLQ replay; at a million messages a day and 64 bytes per key, 30 days is about 1.92 GB before overhead. External effects go after commit with the provider idempotency key.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-teen-guarantees-ek-table">Teen guarantees, ek table</a></li><li><a href="#hi-transport-akele-exactly-once-kyun-nahi-de-sakta">Transport akele exactly-once kyun nahi de sakta</a></li><li><a href="#hi-ack-ka-samay-failure-tay-karta-hai">Ack ka samay failure tay karta hai</a></li><li><a href="#hi-dedup-store-aur-uski-window">Dedup store aur uski window</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-deliveries-effects-dedup-storage">Estimation: deliveries, effects, dedup storage</a></li><li><a href="#hi-code-mein-retries">Code mein retries</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Courier darwaza khatkhatata hai, parcel deta hai, aur signature maangta hai. Signature wali slip wapas aate hue kho jaaye toh bhejne wala nahi jaan sakta ki parcel pahuncha ya gayab ho gaya. Dobara bhejna do parcel ka risk hai; kabhi na bhejna zero ka. Har message system isi uncertainty mein rehta hai, kyunki acknowledgement bhi message ki tarah kho sakta hai.</p>
@@ -246,10 +266,30 @@ replay day 10, TTL 30: effects=1</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=delivery">delivery</a> <a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a> <a class="tag" href="../../../search/?tag=dedup">dedup</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A payment message times out after the debit may have committed. In 90 seconds: do you retry, and how do you promise the customer is charged exactly once in effect?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will retry the message until the broker confirms delivery, because losing a payment is worse. The broker's exactly-once feature should prevent duplicate charges.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A lost ack looks identical to a lost message, so I choose at-least-once delivery plus an idempotent consumer: 1 send and 2 retries can deliver 3 times, but recording the message id in the same transaction as the debit makes the effect happen once. The dedup window is the real scope, so its TTL must outlive retention and DLQ replay; at a million messages a day and 64 bytes per key, 30 days is about 1.92 GB before overhead. External effects go after commit with the provider idempotency key.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-the-three-guarantees-one-table">The three guarantees, one table</a></li><li><a href="#en-why-transport-alone-cannot-promise-exactly-once">Why transport alone cannot promise exactly-once</a></li><li><a href="#en-ack-timing-decides-the-failure-you-get">Ack timing decides the failure you get</a></li><li><a href="#en-the-dedup-store-and-its-window">The dedup store and its window</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-deliveries-effects-dedup-storage">Estimation: deliveries, effects, dedup storage</a></li><li><a href="#en-retries-in-code">Retries in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A courier knocks, hands over a parcel, and asks for a signature. If the signature slip is lost on the way back, the sender cannot tell whether the parcel arrived or vanished. Sending again risks two parcels; never sending again risks zero. Every message system lives inside that same uncertainty, because an acknowledgement can be lost just like a message.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=consistency">consistency</a> <a class="tag" href="../../../search/?tag=quorum">quorum</a> <a class="tag" href="../../../search/?tag=stale">stale</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Users sometimes see an older profile after saving, and occasionally go backwards to an even older version. In 90 seconds: what consistency do you promise, and how do quorums enforce it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will use eventual consistency with replicas so writes are fast and data syncs soon. Users may see old data briefly, but it should catch up and be fine for profiles.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Choose per data: linearizable or quorum reads for saves the user must see, eventual for feeds. With N=5, R=3 and W=3 overlap because 3+3 is greater than 5, tolerating 2 dead replicas each way, at the cost of waiting for the slowest of three answers. Read-repair and anti-entropy converge lagging replicas, and a last-seen version token stops reads going backwards from version 10 to 8. On a minority partition I fail writes rather than silently weakening the quorum.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-spectrum-keemat-ke-saath">Spectrum, keemat ke saath</a></li><li><a href="#hi-tunable-consistency-quorums">Tunable consistency: quorums</a></li><li><a href="#hi-replicas-ek-kaise-hote-hain-read-repair-aur-anti-entropy">Replicas ek kaise hote hain: read-repair aur anti-entropy</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-har-quorum-setting-kya-jhelti-hai">Estimation: har quorum setting kya jhelti hai</a></li><li><a href="#hi-code-mein-quorum-read-aur-read-repair">Code mein quorum read aur read-repair</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Branch ke notice boards ek price list dikhate hain, lekin courier unhe alag time par update karta hai; kuch der do branches alag prices dikhati hain. Consistency model us gap ka vaada hai: purani price kaun dekhe, kitni der, kis order mein.</p>
@@ -246,10 +266,30 @@ client token now v11</code></pre></figure>
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=consistency">consistency</a> <a class="tag" href="../../../search/?tag=quorum">quorum</a> <a class="tag" href="../../../search/?tag=stale">stale</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Users sometimes see an older profile after saving, and occasionally go backwards to an even older version. In 90 seconds: what consistency do you promise, and how do quorums enforce it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will use eventual consistency with replicas so writes are fast and data syncs soon. Users may see old data briefly, but it should catch up and be fine for profiles.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Choose per data: linearizable or quorum reads for saves the user must see, eventual for feeds. With N=5, R=3 and W=3 overlap because 3+3 is greater than 5, tolerating 2 dead replicas each way, at the cost of waiting for the slowest of three answers. Read-repair and anti-entropy converge lagging replicas, and a last-seen version token stops reads going backwards from version 10 to 8. On a minority partition I fail writes rather than silently weakening the quorum.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-the-spectrum-priced">The spectrum, priced</a></li><li><a href="#en-tunable-consistency-quorums">Tunable consistency: quorums</a></li><li><a href="#en-how-replicas-converge-read-repair-and-anti-entropy">How replicas converge: read-repair and anti-entropy</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-what-each-quorum-setting-tolerates">Estimation: what each quorum setting tolerates</a></li><li><a href="#en-quorum-read-and-read-repair-in-code">Quorum read and read-repair in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Branch notice boards show the same price list, but the courier updates them at different times, so two branches honestly show different prices. A consistency model is your promise about that gap: who may see the old price, for how long, and in what order.</p>

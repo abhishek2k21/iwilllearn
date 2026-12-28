@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=stateless">stateless</a> <a class="tag" href="../../../search/?tag=session">session</a> <a class="tag" href="../../../search/?tag=autoscale">autoscale</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Pods crash and log users out, and a traffic spike queues requests. In 90 seconds: where does session state live, what signal scales the fleet, and what breaks next?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Turn on sticky sessions so users stay on their pod, then autoscale on CPU. More pods will fix both the logouts and the spike.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Externalise sessions to a shared store or signed token so any pod serves any user; 2 million sessions at about 1 KB is roughly 2 GB in Redis, so keep values small with TTLs. At 500 RPS per pod, 3,000 RPS needs 6 pods plus headroom, scaled on RPS or queue age rather than CPU for I/O-bound work, with cooldowns against flapping and draining before scale-in kills a pod. Cap replicas by downstream limits: 10 new pods opening 50 database connections each add 500 against a 400-connection database, so count pods times pool size and use a pooler.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-session-kahan-rahe-teen-options">Session kahan rahe: teen options</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-pods-queue-aur-session-memory">Estimation: pods, queue aur session memory</a></li><li><a href="#hi-code-mein-session-routing">Code mein session routing</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Guest ki file ek hi clerk ki drawer mein ho, toh sirf wahi clerk use serve kar sakta hai. Ek server ki memory mein rakha login session bhi aisa hi hota hai.</p>
@@ -247,10 +267,30 @@ peak 3000 rps, 500 per pod -&gt; 6 pods</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=stateless">stateless</a> <a class="tag" href="../../../search/?tag=session">session</a> <a class="tag" href="../../../search/?tag=autoscale">autoscale</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Pods crash and log users out, and a traffic spike queues requests. In 90 seconds: where does session state live, what signal scales the fleet, and what breaks next?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Turn on sticky sessions so users stay on their pod, then autoscale on CPU. More pods will fix both the logouts and the spike.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Externalise sessions to a shared store or signed token so any pod serves any user; 2 million sessions at about 1 KB is roughly 2 GB in Redis, so keep values small with TTLs. At 500 RPS per pod, 3,000 RPS needs 6 pods plus headroom, scaled on RPS or queue age rather than CPU for I/O-bound work, with cooldowns against flapping and draining before scale-in kills a pod. Cap replicas by downstream limits: 10 new pods opening 50 database connections each add 500 against a 400-connection database, so count pods times pool size and use a pooler.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-where-the-session-lives-three-options">Where the session lives: three options</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-pods-queue-and-session-memory">Estimation: pods, queue, and session memory</a></li><li><a href="#en-session-routing-in-code">Session routing in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A hotel guest's file sits in one clerk's drawer, so only that clerk can serve the guest. If the clerk goes home, the guest starts again. A login session stored in one server's memory works the same way.</p>

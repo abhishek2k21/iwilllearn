@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=chunks">chunks</a> <a class="tag" href="../../../search/?tag=blob">blob</a> <a class="tag" href="../../../search/?tag=delta">delta</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design file sync for 10 MB files edited on flaky connections. In 90 seconds: how do chunking, dedup, and resumable upload fit together, and what decides conflicts?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will upload the whole file to object storage and keep its name and size in the database. If the upload fails the user retries, and the newest timestamp wins on conflict.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Split into 4 MB content-hashed chunks in blob storage with a small metadata manifest of ordered hashes, so a 10 MB file is 3 chunks and one changed chunk re-uploads 4 MB instead of 10, a 60% saving. Identical chunks dedup by hash with reference counts, uploads resume per chunk, and metadata publishes only after blobs land so readers never point at missing bytes. Conflicts use server versions and base-version checks, never client clocks, with conflict copies for binary files; per-user encryption is traded against dedup.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-kaise-kaam-karta-hai">Kaise kaam karta hai</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-chunks-metadata-dedup">Estimation: chunks, metadata, dedup</a></li><li><a href="#hi-code-mein-chunking-aur-delta-sync">Code mein chunking aur delta sync</a></li><li><a href="#hi-code-mein-dedup-aur-reference-counts">Code mein dedup aur reference counts</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>File ko godown mein rakhe numbered pages samjho, aur office mein ek index card. Card par naam, owner aur page list hai; pages mein asli content hai. Ek page badlo toh sirf wahi page badlo, phir card update karo. Cloud drive bilkul aise hi kaam karta hai.</p>
@@ -286,10 +306,30 @@ stored after delete MB: 12</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=chunks">chunks</a> <a class="tag" href="../../../search/?tag=blob">blob</a> <a class="tag" href="../../../search/?tag=delta">delta</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design file sync for 10 MB files edited on flaky connections. In 90 seconds: how do chunking, dedup, and resumable upload fit together, and what decides conflicts?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will upload the whole file to object storage and keep its name and size in the database. If the upload fails the user retries, and the newest timestamp wins on conflict.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Split into 4 MB content-hashed chunks in blob storage with a small metadata manifest of ordered hashes, so a 10 MB file is 3 chunks and one changed chunk re-uploads 4 MB instead of 10, a 60% saving. Identical chunks dedup by hash with reference counts, uploads resume per chunk, and metadata publishes only after blobs land so readers never point at missing bytes. Conflicts use server versions and base-version checks, never client clocks, with conflict copies for binary files; per-user encryption is traded against dedup.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-chunks-metadata-dedup">Estimation: chunks, metadata, dedup</a></li><li><a href="#en-chunking-and-delta-sync-in-code">Chunking and delta sync in code</a></li><li><a href="#en-dedup-and-reference-counts-in-code">Dedup and reference counts in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of a file as numbered pages in a godown, with one index card in the office. The card holds name, owner, and page list; pages hold content. Edit one page, replace only that page, then update the card. A cloud drive works the same way.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=latency">latency</a> <a class="tag" href="../../../search/?tag=throughput">throughput</a> <a class="tag" href="../../../search/?tag=capacity">capacity</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Average latency looks fine but users complain the page is slow, and adding servers did not raise throughput as expected. In 90 seconds: which numbers do you look at and why?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will check average response time and add more servers or threads to increase throughput. If the average is low, most users should be having a fast experience.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I look at p50, p95, and p99, because fan-out amplifies the tail: a page calling 100 services each with a 1% slow chance has about a 63% chance at least one call is slow. Little's law links the rest: at 500 requests per second and 200 ms latency, 100 requests are in flight, so throughput needs concurrency or lower latency, not just more boxes. If arrivals run at 720 per second against 500 served, the backlog grows 220 per second, so I bound queues and shed load before latency explodes.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-percentiles-aur-tail-latency">Percentiles aur tail latency</a></li><li><a href="#hi-littles-law-aur-queues">Little's Law aur queues</a></li><li><a href="#hi-bandwidth-delay-product">Bandwidth-delay product</a></li><li><a href="#hi-har-engineer-ke-numbers">Har engineer ke numbers</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Highway par ek car ka travel time aur har ghante guzarne wali cars ki ginti alag measurements hain. Lanes badhane se cars per hour badhti hain, kisi ek trip ka time nahi ghatta; tez sadak trip chhoti karti hai, lanes nahi badhati.</p>
@@ -233,10 +253,30 @@ drain seconds at 200/s spare: 11</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=latency">latency</a> <a class="tag" href="../../../search/?tag=throughput">throughput</a> <a class="tag" href="../../../search/?tag=capacity">capacity</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Average latency looks fine but users complain the page is slow, and adding servers did not raise throughput as expected. In 90 seconds: which numbers do you look at and why?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will check average response time and add more servers or threads to increase throughput. If the average is low, most users should be having a fast experience.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I look at p50, p95, and p99, because fan-out amplifies the tail: a page calling 100 services each with a 1% slow chance has about a 63% chance at least one call is slow. Little's law links the rest: at 500 requests per second and 200 ms latency, 100 requests are in flight, so throughput needs concurrency or lower latency, not just more boxes. If arrivals run at 720 per second against 500 served, the backlog grows 220 per second, so I bound queues and shed load before latency explodes.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-percentiles-and-tail-latency">Percentiles and tail latency</a></li><li><a href="#en-littles-law-and-queues">Little's Law and queues</a></li><li><a href="#en-bandwidth-delay-product">Bandwidth-delay product</a></li><li><a href="#en-numbers-every-engineer-should-know">Numbers every engineer should know</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>On a highway, one car's travel time and the number of cars passing per hour are different measurements. Adding lanes raises cars per hour without shortening any single trip; a faster road shortens trips without adding lanes.</p>

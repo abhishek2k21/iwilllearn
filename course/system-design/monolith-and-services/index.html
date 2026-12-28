@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=monolith">monolith</a> <a class="tag" href="../../../search/?tag=microservices">microservices</a> <a class="tag" href="../../../search/?tag=modular-monolith">modular-monolith</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">One team is launching a new product and wants ten microservices on day one. In 90 seconds: what do you build first, when do you split, and what costs appear after the split?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Microservices scale and deploy better, so split every feature into its own service now. Keep one shared database so joins stay easy, and call services whenever data is needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Start with a modular monolith: one deploy, in-memory calls, strict module boundaries and owned data. A four-service chain adds 4 hops x 4 ms = 16 ms before work, and five 99.9% services multiply to about 99.50%, roughly 43.7 hours down a year. Split by strangler fig only when team, deploy cadence or scaling pressure is real; guard partial failure with timeouts, idempotent retries and circuit breakers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-teen-shapes-ek-table">Teen shapes, ek table</a></li><li><a href="#hi-microservices-asal-mein-keemat-kab-dete-hain">Microservices asal mein keemat kab dete hain</a></li><li><a href="#hi-distributed-monolith-ka-jaal">Distributed monolith ka jaal</a></li><li><a href="#hi-strangler-fig-surakshit-baantna-kaise">Strangler fig: surakshit baantna kaise</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-hops-aur-availability">Estimation: hops aur availability</a></li><li><a href="#hi-code-mein-availability-chain">Code mein availability chain</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek dukaan, saare counter ek chhat ke neeche: customer ek baar andar aata hai, aur dukaan-daar kamre ke paar muft mein awaaz de deta hai. Bazaar mein alag-alag dukaanen: har dukaan apne time khulti hai aur apna staff rakhti hai, lekin customer ko ab dukaanon ke beech chalna padta hai, aur ek dukaan band ho toh kaam atak jaata hai. Program ko services mein baantna exactly yahi trade hai.</p>
@@ -236,10 +256,30 @@ chain of 5 at 99.9% -&gt; 99.50% up, 43.7 h down/year</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=monolith">monolith</a> <a class="tag" href="../../../search/?tag=microservices">microservices</a> <a class="tag" href="../../../search/?tag=modular-monolith">modular-monolith</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">One team is launching a new product and wants ten microservices on day one. In 90 seconds: what do you build first, when do you split, and what costs appear after the split?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Microservices scale and deploy better, so split every feature into its own service now. Keep one shared database so joins stay easy, and call services whenever data is needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Start with a modular monolith: one deploy, in-memory calls, strict module boundaries and owned data. A four-service chain adds 4 hops x 4 ms = 16 ms before work, and five 99.9% services multiply to about 99.50%, roughly 43.7 hours down a year. Split by strangler fig only when team, deploy cadence or scaling pressure is real; guard partial failure with timeouts, idempotent retries and circuit breakers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-three-shapes-one-table">Three shapes, one table</a></li><li><a href="#en-when-microservices-actually-pay">When microservices actually pay</a></li><li><a href="#en-the-distributed-monolith-trap">The distributed monolith trap</a></li><li><a href="#en-strangler-fig-how-to-split-safely">Strangler fig: how to split safely</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-hops-and-availability">Estimation: hops and availability</a></li><li><a href="#en-availability-chain-in-code">Availability chain in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>One shop with every counter under one roof: the customer walks in once, and the shopkeeper shouts across the room for free. Separate shops in a bazaar: each opens at its own time and hires its own staff, but the customer now walks between shops, and if one shop is shut, the errand fails. Splitting a program into services is exactly this trade.</p>

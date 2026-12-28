@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=interview">interview</a> <a class="tag" href="../../../search/?tag=estimates">estimates</a> <a class="tag" href="../../../search/?tag=trade-off">trade-off</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You get 45 minutes to design a system you have never seen. In 90 seconds: how do you structure the answer so the interviewer sees senior-level thinking?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will start drawing boxes for the client, load balancer, services, cache, and database, then add Kafka and sharding for scale. That covers the main components quickly.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I time-box it: 5 minutes clarifying scope and non-goals, 5 estimating QPS, storage, and read-write ratio with units, 10 on API, data model, and the box diagram, 15 deep-diving the one hard part, then 5 on bottlenecks and trade-offs, keeping a 5-minute buffer. Estimates drive choices instead of decoration, and I name what breaks first and what I gave up. If a hint changes scale, I revisit the estimate rather than defending the first diagram.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-paanch-steps-time-box-ke-saath">Paanch steps, time-box ke saath</a></li><li><a href="#hi-interviewer-score-kya-karta-hai">Interviewer score kya karta hai</a></li><li><a href="#hi-jin-trade-offs-par-aapko-ghaseeta-jaayega">Jin trade-offs par aapko ghaseeta jaayega</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Achha doctor dawai ka naam lene se pehle symptoms poochta hai aur vitals check karta hai. System design interview bhi waisa hi hai: pehle problem, phir measurements, sabse aakhir mein ilaaj.</p>
@@ -229,10 +249,30 @@ total: 71/100</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=interview">interview</a> <a class="tag" href="../../../search/?tag=estimates">estimates</a> <a class="tag" href="../../../search/?tag=trade-off">trade-off</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You get 45 minutes to design a system you have never seen. In 90 seconds: how do you structure the answer so the interviewer sees senior-level thinking?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will start drawing boxes for the client, load balancer, services, cache, and database, then add Kafka and sharding for scale. That covers the main components quickly.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I time-box it: 5 minutes clarifying scope and non-goals, 5 estimating QPS, storage, and read-write ratio with units, 10 on API, data model, and the box diagram, 15 deep-diving the one hard part, then 5 on bottlenecks and trade-offs, keeping a 5-minute buffer. Estimates drive choices instead of decoration, and I name what breaks first and what I gave up. If a hint changes scale, I revisit the estimate rather than defending the first diagram.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-five-steps-time-boxed">The five steps, time-boxed</a></li><li><a href="#en-what-interviewers-score">What interviewers score</a></li><li><a href="#en-trade-offs-you-will-be-pushed-on">Trade-offs you will be pushed on</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A good doctor asks about symptoms and checks vitals before naming a medicine. A system design interview works the same way: problem first, measurements second, treatment last.</p>

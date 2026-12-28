@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=lease">lease</a> <a class="tag" href="../../../search/?tag=election">election</a> <a class="tag" href="../../../search/?tag=split-brain">split-brain</a> <a class="tag" href="../../../search/?tag=fencing">fencing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Only one node may run the billing job, but the leader froze in a long GC pause. In 90 seconds: how do you elect a replacement without two leaders writing?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Nodes can heartbeat the leader and elect a new one if it stops responding. The old leader will notice it lost leadership when it wakes up and stop running the job.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Majority voting elects at most one leader per term, 2 of 3 or 3 of 5 nodes, and a lease bounds how long it may lead without renewal, renewed well inside expiry such as every 3 seconds for a 10-second lease. The GC-pause trap is that the old leader wakes believing it still leads, so every write carries a monotonic fencing token: storage that has seen token 42 rejects the stale leader's token 41. The price is availability, since a minority partition gets no leader by design.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-election-ko-majority-chahiye">Election ko majority chahiye</a></li><li><a href="#hi-heartbeat-timeout-lease-teen-alag-cheezein">Heartbeat, timeout, lease — teen alag cheezein</a></li><li><a href="#hi-gc-pause-wala-jaal-aur-fencing-token">GC-pause wala jaal aur fencing token</a></li><li><a href="#hi-etcd-aur-zookeeper-kaise-karte-hain">etcd aur ZooKeeper kaise karte hain</a></li><li><a href="#hi-failure-modes">Failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek microphone aur teen speakers samjho. Bolna sirf usi ko chahiye jiske haath mein mic hai; do log mic utha lein toh do speech ek saath sunegi. Tasveer sahi hai: kai machines reads de sakti hain, par ek kaam — primary copy likhna, raat ki billing — sirf ek ko karna chahiye.</p>
@@ -244,10 +264,30 @@ partition of 3 can elect: true</code></pre></figure>
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=lease">lease</a> <a class="tag" href="../../../search/?tag=election">election</a> <a class="tag" href="../../../search/?tag=split-brain">split-brain</a> <a class="tag" href="../../../search/?tag=fencing">fencing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Only one node may run the billing job, but the leader froze in a long GC pause. In 90 seconds: how do you elect a replacement without two leaders writing?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Nodes can heartbeat the leader and elect a new one if it stops responding. The old leader will notice it lost leadership when it wakes up and stop running the job.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Majority voting elects at most one leader per term, 2 of 3 or 3 of 5 nodes, and a lease bounds how long it may lead without renewal, renewed well inside expiry such as every 3 seconds for a 10-second lease. The GC-pause trap is that the old leader wakes believing it still leads, so every write carries a monotonic fencing token: storage that has seen token 42 rejects the stale leader's token 41. The price is availability, since a minority partition gets no leader by design.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-election-needs-a-majority">Election needs a majority</a></li><li><a href="#en-heartbeat-timeout-lease-three-different-things">Heartbeat, timeout, lease — three different things</a></li><li><a href="#en-the-gc-pause-trap-and-fencing-tokens">The GC-pause trap and fencing tokens</a></li><li><a href="#en-how-etcd-and-zookeeper-do-it">How etcd and ZooKeeper do it</a></li><li><a href="#en-failure-modes">Failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Picture one microphone and three speakers. Only the person holding the mic should talk; if two people grab a mic each, the room hears two speeches at once. The picture is exact: many machines can serve reads, but for one job — writing the primary copy, running the nightly billing — exactly one should act.</p>

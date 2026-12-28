@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=trade-off">trade-off</a> <a class="tag" href="../../../search/?tag=decision">decision</a> <a class="tag" href="../../../search/?tag=latency">latency</a> <a class="tag" href="../../../search/?tag=consistency">consistency</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A teammate proposes caching and read replicas to make everything faster. In 90 seconds: how do you judge the trade, put numbers on both sides, and know when to revisit?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Caching and replicas are standard wins, so add both everywhere. Faster reads are the goal and stale data is a minor detail users will not notice.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Name the gain, the loss and the requirement each side serves. For 100 reads at 40 ms origin and 2 ms cache, an 80% hit rate cuts total read work from 4,000 ms to 960 ms, an average of 9.6 ms, but a 30-second TTL permits reads up to 30 seconds stale, so never cache balances or seat locks. Prefer reversible choices until measurement forces a one-way door like a shard key, measure stale complaints as well as hit rate after shipping, and set a revisit trigger for when load or team size flips the trade.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-classic-trade-offs-ek-table">Classic trade-offs, ek table</a></li><li><a href="#hi-ek-decision-framework-jo-dobara-use-ho">Ek decision framework jo dobara use ho</a></li><li><a href="#hi-reversible-vs-one-way-decisions">Reversible vs one-way decisions</a></li><li><a href="#hi-cost-aur-complexity-bhi-axes-hain-baad-ki-baat-nahi">Cost aur complexity bhi axes hain, baad ki baat nahi</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-cache-ka-trade-numbers-mein">Estimation: cache ka trade numbers mein</a></li><li><a href="#hi-code-mein-decision-score-karna">Code mein decision score karna</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Gali wala shortcut das minute bachaata hai, lekin baarish mein woh keechad ban jaata hai aur joote keemat chukaate hain. Main road dheemi hai aur hamesha sookhi rehti hai. Koi raasta &quot;better&quot; nahi hai; har raasta time ko risk se badalta hai, aur sahi choice din par depend karti hai. System design ki choices bhi aise hi kaam karti hain, bas keemat stale data, paiso, ya raat 3 baje ke page mein chukaani padti hai.</p>
@@ -236,10 +256,30 @@ reads 10/s: saved 200 ms/s, paid 500 ms/s, net -300 ms/s</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=trade-off">trade-off</a> <a class="tag" href="../../../search/?tag=decision">decision</a> <a class="tag" href="../../../search/?tag=latency">latency</a> <a class="tag" href="../../../search/?tag=consistency">consistency</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A teammate proposes caching and read replicas to make everything faster. In 90 seconds: how do you judge the trade, put numbers on both sides, and know when to revisit?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Caching and replicas are standard wins, so add both everywhere. Faster reads are the goal and stale data is a minor detail users will not notice.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Name the gain, the loss and the requirement each side serves. For 100 reads at 40 ms origin and 2 ms cache, an 80% hit rate cuts total read work from 4,000 ms to 960 ms, an average of 9.6 ms, but a 30-second TTL permits reads up to 30 seconds stale, so never cache balances or seat locks. Prefer reversible choices until measurement forces a one-way door like a shard key, measure stale complaints as well as hit rate after shipping, and set a revisit trigger for when load or team size flips the trade.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-classic-trade-offs-one-table">Classic trade-offs, one table</a></li><li><a href="#en-a-decision-framework-you-can-reuse">A decision framework you can reuse</a></li><li><a href="#en-reversible-vs-one-way-decisions">Reversible vs one-way decisions</a></li><li><a href="#en-cost-and-complexity-are-axes-not-afterthoughts">Cost and complexity are axes, not afterthoughts</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-the-cache-trade-in-numbers">Estimation: the cache trade in numbers</a></li><li><a href="#en-scoring-the-decision-in-code">Scoring the decision in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>The gali shortcut saves ten minutes, but in the rain it turns to mud and your shoes pay. The main road is slower and always dry. Neither route is &quot;better&quot;; each trades time against risk, and the right choice depends on the day. System design choices work the same way, except the price is paid in stale data, money, or 3 a.m. pages.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=nosql">nosql</a> <a class="tag" href="../../../search/?tag=postgres">postgres</a> <a class="tag" href="../../../search/?tag=jsonb">jsonb</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">An orders screen lists 100 orders with buyer names, product names get renamed, and money moves between accounts. In 90 seconds: SQL, document store, or both, and why?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">NoSQL scales and SQL does not, so embed buyer and product data in every order document. Reads become one lookup and there is no schema to manage.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Choose by access pattern. A SQL join lists 100 orders with buyer names in 1 query, embedding also reads in 1, but a naive app-side join makes 101 queries; embedding loses on writes, because renaming a product copied into 50,000 order documents needs 50,000 updates versus 1 row, and 10,000,000 copies of a 20-byte name add about 200 MB. Keep joins, ad-hoc queries and multi-row money transactions relational, use document or key-value stores for one known key path, consider Postgres JSONB as the middle path, and embed only snapshots that may stay old.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-paanch-families-ek-table">Paanch families, ek table</a></li><li><a href="#hi-scaling-imaandaari-se">Scaling, imaandaari se</a></li><li><a href="#hi-joins-embedding-aur-duplication">Joins, embedding aur duplication</a></li><li><a href="#hi-transactions-aur-consistency">Transactions aur consistency</a></li><li><a href="#hi-postgres-jsonb-kab-kaafi-hai">Postgres JSONB kab kaafi hai</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-join-versus-embed">Estimation: join versus embed</a></li><li><a href="#hi-code-mein-join-versus-embed">Code mein join versus embed</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek school office har fact ka alag register rakhta hai: student, fee, receipt, roll number se mila kar. Doosra har student ki ek folder rakhta hai, saari slips usi mein. Pehla har naya sawaal registers mila kar jawab deta hai; doosra ek folder kholta hai, lekin naam badle toh har copy wali folder theek karni padti hai.</p>
@@ -263,10 +283,30 @@ sql txn after crash: A=1000 B=500 total=1500</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=nosql">nosql</a> <a class="tag" href="../../../search/?tag=postgres">postgres</a> <a class="tag" href="../../../search/?tag=jsonb">jsonb</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">An orders screen lists 100 orders with buyer names, product names get renamed, and money moves between accounts. In 90 seconds: SQL, document store, or both, and why?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">NoSQL scales and SQL does not, so embed buyer and product data in every order document. Reads become one lookup and there is no schema to manage.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Choose by access pattern. A SQL join lists 100 orders with buyer names in 1 query, embedding also reads in 1, but a naive app-side join makes 101 queries; embedding loses on writes, because renaming a product copied into 50,000 order documents needs 50,000 updates versus 1 row, and 10,000,000 copies of a 20-byte name add about 200 MB. Keep joins, ad-hoc queries and multi-row money transactions relational, use document or key-value stores for one known key path, consider Postgres JSONB as the middle path, and embed only snapshots that may stay old.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-five-families-one-table">Five families, one table</a></li><li><a href="#en-scaling-honestly">Scaling, honestly</a></li><li><a href="#en-joins-embedding-and-duplication">Joins, embedding, and duplication</a></li><li><a href="#en-transactions-and-consistency">Transactions and consistency</a></li><li><a href="#en-when-postgres-jsonb-is-enough">When Postgres JSONB is enough</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-join-versus-embed">Estimation: join versus embed</a></li><li><a href="#en-join-versus-embed-in-code">Join versus embed in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A school office keeps one register per fact: a student register, a fee register, a receipt book, and it cross-checks them by roll number. Another office keeps one folder per student, with every slip already inside. The first office can answer any new question by matching registers; the second opens one folder and is done, but a name change must be fixed in every folder that copied it.</p>

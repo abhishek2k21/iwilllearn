@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=websocket">websocket</a> <a class="tag" href="../../../search/?tag=sse">sse</a> <a class="tag" href="../../../search/?tag=polling">polling</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You need live notifications and two-way chat for 200,000 connected users. In 90 seconds: WebSocket, SSE or polling for each, and how do connections survive deploys?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Use WebSockets for everything and sticky sessions so each user stays on one server. Heartbeats and reconnect handling can be added later if drops appear.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Pick SSE for server-to-client notifications, with browser reconnect and Last-Event-ID replay, and WebSockets only where clients also stream, like chat. At an assumed 16 KB per connection, 200,000 connections need 3,125 MiB, about 8 nodes at 25,000 each; 25-second heartbeats add 8,000 pings/s and must sit below proxy idle timeouts. Deliver through pub/sub instead of sticky pinning, sequence events per channel to drop duplicates and replay gaps, bound slow-consumer queues, and jitter reconnects so a dead node's 25,000 clients return at about 833/s over 30 seconds, not at once.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-chaar-transports">Chaar transports</a></li><li><a href="#hi-connections-scale-karna-per-connection-memory">Connections scale karna: per connection memory</a></li><li><a href="#hi-sticky-sessions-banam-pubsub-fanout">Sticky sessions banam pub/sub fanout</a></li><li><a href="#hi-heartbeat-idle-timeouts-aur-reconnect-storms">Heartbeat, idle timeouts aur reconnect storms</a></li><li><a href="#hi-ordering-aur-miss-hue-events">Ordering aur miss hue events</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-connections-heartbeats-fanout">Estimation: connections, heartbeats, fanout</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Delivery status refresh karke dekhna parcel ke liye baar-baar darwaze jaane jaisa hai: zyada-tar chakkar khaali, parcel dekhne ke turant baad bhi aa sakta hai. Realtime transports baar-baar checking ko ek connection se badalte hain jisse server kuch hote hi push kare.</p>
@@ -246,10 +266,30 @@ lastSeen=104</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=websocket">websocket</a> <a class="tag" href="../../../search/?tag=sse">sse</a> <a class="tag" href="../../../search/?tag=polling">polling</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You need live notifications and two-way chat for 200,000 connected users. In 90 seconds: WebSocket, SSE or polling for each, and how do connections survive deploys?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Use WebSockets for everything and sticky sessions so each user stays on one server. Heartbeats and reconnect handling can be added later if drops appear.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Pick SSE for server-to-client notifications, with browser reconnect and Last-Event-ID replay, and WebSockets only where clients also stream, like chat. At an assumed 16 KB per connection, 200,000 connections need 3,125 MiB, about 8 nodes at 25,000 each; 25-second heartbeats add 8,000 pings/s and must sit below proxy idle timeouts. Deliver through pub/sub instead of sticky pinning, sequence events per channel to drop duplicates and replay gaps, bound slow-consumer queues, and jitter reconnects so a dead node's 25,000 clients return at about 833/s over 30 seconds, not at once.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-the-four-transports">The four transports</a></li><li><a href="#en-scaling-connections-memory-per-connection">Scaling connections: memory per connection</a></li><li><a href="#en-sticky-sessions-versus-pubsub-fanout">Sticky sessions versus pub/sub fanout</a></li><li><a href="#en-heartbeat-idle-timeouts-and-reconnect-storms">Heartbeat, idle timeouts, and reconnect storms</a></li><li><a href="#en-ordering-and-missed-events">Ordering and missed events</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-connections-heartbeats-fanout">Estimation: connections, heartbeats, fanout</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Refreshing delivery status every few seconds is like walking to the door again and again for the parcel: most trips find nothing, and it can arrive just after you looked. Realtime transports replace repeated checking with a connection the server pushes through the moment something happens.</p>

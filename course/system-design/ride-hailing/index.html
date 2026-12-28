@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=dispatch">dispatch</a> <a class="tag" href="../../../search/?tag=geohash">geohash</a> <a class="tag" href="../../../search/?tag=surge">surge</a> <a class="tag" href="../../../search/?tag=eta">eta</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A city has 100,000 drivers and riders need the nearest car fast. In 90 seconds: how do location updates, geo-search and assignment work without double-booking a driver?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Store every driver ping in the database, query all drivers, sort by straight-line distance and assign the closest available one to the rider.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Keep only the latest location in an in-memory geo-index with neighbour-cell search, then rank candidates by road ETA, not straight-line distance. Pings every 4 seconds are 25,000 writes/s against about 120 ride requests/s at peak, and storing every ping would be about 216 GB a day, so expire locations after roughly 15 seconds and persist trip events instead. Expand the search radius in steps to trade pickup distance against match speed, and claim the driver with one atomic conditional update plus a 15-second offer TTL so two riders cannot win the same car.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-geo-index-geohash-quadtree-s2-aur-h3">Geo-index: geohash, quadtree, S2 aur H3</a></li><li><a href="#hi-matching-radius-badhana-aur-atomic-claim">Matching: radius badhana aur atomic claim</a></li><li><a href="#hi-eta-dispatch-nahi-hai">ETA dispatch nahi hai</a></li><li><a href="#hi-surge-pricing-imaandaari-se">Surge pricing, imaandaari se</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-ilaaj">Failure modes aur ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ride hailing ko seconds mein jawab dena hai: is rider ko kaun sa paas wala driver mile? Locations turant purani hoti hain, aur do riders ek hi car chaah sakte hain. Asli job mein yeh cab, delivery dispatch aur paas ki dukaan khojne mein dikhta hai.</p>
@@ -291,10 +311,30 @@ surge 2.50x, fare 50000 paise</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=dispatch">dispatch</a> <a class="tag" href="../../../search/?tag=geohash">geohash</a> <a class="tag" href="../../../search/?tag=surge">surge</a> <a class="tag" href="../../../search/?tag=eta">eta</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A city has 100,000 drivers and riders need the nearest car fast. In 90 seconds: how do location updates, geo-search and assignment work without double-booking a driver?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Store every driver ping in the database, query all drivers, sort by straight-line distance and assign the closest available one to the rider.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Keep only the latest location in an in-memory geo-index with neighbour-cell search, then rank candidates by road ETA, not straight-line distance. Pings every 4 seconds are 25,000 writes/s against about 120 ride requests/s at peak, and storing every ping would be about 216 GB a day, so expire locations after roughly 15 seconds and persist trip events instead. Expand the search radius in steps to trade pickup distance against match speed, and claim the driver with one atomic conditional update plus a 15-second offer TTL so two riders cannot win the same car.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-geo-index-geohash-quadtree-s2-and-h3">Geo-index: geohash, quadtree, S2 and H3</a></li><li><a href="#en-matching-radius-expansion-and-the-atomic-claim">Matching: radius expansion and the atomic claim</a></li><li><a href="#en-eta-is-not-dispatch">ETA is not dispatch</a></li><li><a href="#en-surge-pricing-honestly">Surge pricing, honestly</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ride hailing must answer one question in seconds: which nearby driver should get this rider? Drivers move constantly, so their locations are stale the moment they are stored. Two riders can also want the same car at the same moment. Where you'll see this in a real job: cab and delivery dispatch, nearby-store search, and any system that matches moving supply to waiting demand.</p>
