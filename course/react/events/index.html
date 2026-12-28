@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=events">events</a> <a class="tag" href="../../../search/?tag=onClick">onClick</a> <a class="tag" href="../../../search/?tag=preventDefault">preventDefault</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-click">1. Click</a><ol><li><a href="#hi-11-handler">1.1 Handler</a></li><li><a href="#hi-12-function-pass-karo">1.2 Function pass karo</a></li></ol></li><li><a href="#hi-2-submit">2. Submit</a><ol><li><a href="#hi-21-default-action">2.1 Default action</a></li><li><a href="#hi-22-amount-turant-lo">2.2 Amount turant lo</a></li></ol></li><li><a href="#hi-3-state-se-jod">3. State se jod</a><ol><li><a href="#hi-31-setter-handler-mein">3.1 Setter handler mein</a></li><li><a href="#hi-32-bubble">3.2 Bubble</a></li></ol></li><li><a href="#hi-4-kaise-bolen">4. Kaise bolen</a><ol><li><a href="#hi-41-do-sentences">4.1 Do sentences</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Event handler ek aisa function hai jise React tab call karta hai jab user koi action kare—jaise click ya form submit—jab UI pehle hi describe ho chuki ho. Paytm pay button ek click event pass karta hai, aur hamara sample <code>narrowed:click:pay</code> tabhi print karta hai jab <code>event.type</code> <code>&quot;click&quot;</code> ho. Function reference pass karne ke liye <code>onClick={pay}</code> likho, <code>onClick={pay()}</code> nahi—warna woh render ke dauran hi turant chal jayega. Effect paint ke baad sync karta hai, jabki handler user ke action ka wait karta hai, aur yeh file usi check ko model karti hai. Event handlers aur effects ko alag-alag samjho.</p>
@@ -250,8 +252,10 @@ rejected</code></pre></figure>
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=events">events</a> <a class="tag" href="../../../search/?tag=onClick">onClick</a> <a class="tag" href="../../../search/?tag=preventDefault">preventDefault</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-a-click">1. A click</a><ol><li><a href="#en-11-the-handler">1.1 The handler</a></li><li><a href="#en-12-pass-a-function">1.2 Pass a function</a></li></ol></li><li><a href="#en-2-submit">2. Submit</a><ol><li><a href="#en-21-the-default-action">2.1 The default action</a></li><li><a href="#en-22-take-the-amount-now">2.2 Take the amount now</a></li></ol></li><li><a href="#en-3-connect-to-state">3. Connect to state</a><ol><li><a href="#en-31-setter-in-the-handler">3.1 Setter in the handler</a></li><li><a href="#en-32-bubbling">3.2 Bubbling</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-two-sentences">4.1 Two sentences</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>An event handler is a function React calls when the user performs an action—such as a click or a form submit—after the UI has already been described. A Paytm pay button receives a click event, and our sample prints <code>narrowed:click:pay</code> only when <code>event.type</code> is <code>&quot;click&quot;</code>. Pass the function reference as <code>onClick={pay}</code> rather than calling it with <code>onClick={pay()}</code>, which would execute immediately during render. Unlike an effect that syncs after paint, an event handler simply waits for user input, and this file models that check. Keep event handlers distinct from effects.</p>
@@ -389,6 +393,6 @@ rejected</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

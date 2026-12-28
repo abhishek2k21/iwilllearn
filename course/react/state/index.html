@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=state">state</a> <a class="tag" href="../../../search/?tag=useState">useState</a> <a class="tag" href="../../../search/?tag=hook">hook</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-hook">1. Hook</a><ol><li><a href="#hi-11-naam-use-se">1.1 Naam use se</a></li><li><a href="#hi-12-value-aur-setter">1.2 Value aur setter</a></li></ol></li><li><a href="#hi-2-do-values">2. Do values</a><ol><li><a href="#hi-21-alag-slots">2.1 Alag slots</a></li><li><a href="#hi-22-function-setter">2.2 Function setter</a></li></ol></li><li><a href="#hi-3-props-aur-state">3. Props aur state</a><ol><li><a href="#hi-31-kaun-yaad-rakhta-hai">3.1 Kaun yaad rakhta hai</a></li><li><a href="#hi-32-pehli-value">3.2 Pehli value</a></li></ol></li><li><a href="#hi-4-screen-update">4. Screen update</a><ol><li><a href="#hi-41-naya-render">4.1 Naya render</a></li><li><a href="#hi-42-model-ki-seema">4.2 Model ki seema</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Hook ek aisa function hai jiska naam <code>use</code> se shuru hota hai. Yeh component ko renders ke beech koi value yaad rakhne ya render ke bahar kisi cheez se judne deta hai, aur React in hooks ke call order par bharosa karta hai. Zomato quantity control <code>useState</code> hook use karta hai taaki count ek render se agle render tak bana rahe; hamara sample <code>1</code>, phir <code>2</code>, phir <code>3</code> print karta hai, jo us getter-aur-setter pair ko model karta hai. Hooks ko hamesha component ke top level par call karo, kisi <code>if</code> ke andar nahi, kyunki call order hi React ki memory hai. Hooks ko aam helper functions se alag samjho.</p>
@@ -258,8 +260,10 @@ console.log(qtyState.get() + &quot;:&quot; + spice.get());</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=state">state</a> <a class="tag" href="../../../search/?tag=useState">useState</a> <a class="tag" href="../../../search/?tag=hook">hook</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-a-hook">1. A hook</a><ol><li><a href="#en-11-a-name-that-starts-with-use">1.1 A name that starts with use</a></li><li><a href="#en-12-value-and-setter">1.2 Value and setter</a></li></ol></li><li><a href="#en-2-two-values">2. Two values</a><ol><li><a href="#en-21-separate-slots">2.1 Separate slots</a></li><li><a href="#en-22-a-function-setter">2.2 A function setter</a></li></ol></li><li><a href="#en-3-props-and-state">3. Props and state</a><ol><li><a href="#en-31-who-remembers">3.1 Who remembers</a></li><li><a href="#en-32-the-first-value">3.2 The first value</a></li></ol></li><li><a href="#en-4-the-screen-update">4. The screen update</a><ol><li><a href="#en-41-a-new-render">4.1 A new render</a></li><li><a href="#en-42-limit-of-the-model">4.2 Limit of the model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A hook is a function whose name starts with <code>use</code>. It lets a component remember a value across renders or connect to something outside render, and React relies on the exact call order of these hooks. A Zomato quantity control uses <code>useState</code> so the count survives from one render to the next; our sample prints <code>1</code>, then <code>2</code>, then <code>3</code>, modelling that getter-and-setter pair. Always call hooks at the top level of your component, never inside an <code>if</code>, because React uses call order as its memory. Keep hooks distinct from ordinary helper functions.</p>
@@ -405,6 +409,6 @@ console.log(qtyState.get() + &quot;:&quot; + spice.get());</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

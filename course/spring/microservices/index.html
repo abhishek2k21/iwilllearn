@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=microservices">microservices</a> <a class="tag" href="../../../search/?tag=restclient">restclient</a> <a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-har-service-apna-data">Har service apna data</a></li><li><a href="#hi-dependencies-poora-pom">Dependencies: poora pom</a></li><li><a href="#hi-pehle-idempotency-phir-retry">Pehle idempotency, phir retry</a></li><li><a href="#hi-retry-bounded-backoff-aur-jitter-ke-saath-code-mein-wired">Retry: bounded, backoff aur jitter ke saath, code mein wired</a></li><li><a href="#hi-circuit-breaker-fail-fast-aur-imaandaar-fallback">Circuit breaker: fail fast aur imaandaar fallback</a></li><li><a href="#hi-order-service-asli-call-chain">Order service: asli call chain</a></li><li><a href="#hi-saga-do-services-mein-ek-transaction-nahi-hota">Saga: do services mein ek transaction nahi hota</a></li><li><a href="#hi-kafka-aur-outbox-aage-ka-topic-shape-yahan">Kafka aur outbox: aage ka topic, shape yahan</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Analogy: ek badi dukaan mein khana, mithaas, billing ek counter par hai; billing wala bimaar pade to poori dukaan rukti hai. Alag chhoti dukaanon mein ek band ho tab bhi baaki bikta hai. Microservices wahi hain: har service ka apna kaam aur data, beech mein network call.</p>
@@ -575,8 +577,10 @@ $ curl -s -X POST localhost:8080/orders -H 'Content-Type: application/json' \
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=microservices">microservices</a> <a class="tag" href="../../../search/?tag=restclient">restclient</a> <a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-each-service-keeps-its-own-data">Each service keeps its own data</a></li><li><a href="#en-dependencies-the-full-pom">Dependencies: the full pom</a></li><li><a href="#en-idempotency-first-then-retry">Idempotency first, then retry</a></li><li><a href="#en-retry-bounded-with-backoff-and-jitter-wired-in-code">Retry: bounded, with backoff and jitter, wired in code</a></li><li><a href="#en-circuit-breaker-fail-fast-honest-fallback">Circuit breaker: fail fast, honest fallback</a></li><li><a href="#en-order-service-a-real-call-chain">Order service: a real call chain</a></li><li><a href="#en-saga-no-single-transaction-across-two-services">Saga: no single transaction across two services</a></li><li><a href="#en-kafka-and-the-outbox-a-later-topic-the-shape-here">Kafka and the outbox: a later topic, the shape here</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Analogy: one big shop sells food, sweets and billing at one counter; billing falls sick, the shop stops. Separate small shops keep selling when one closes. Microservices are those shops: own job, own data, a network call between.</p>
@@ -1049,6 +1053,6 @@ $ curl -s -X POST localhost:8080/orders -H 'Content-Type: application/json' \
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

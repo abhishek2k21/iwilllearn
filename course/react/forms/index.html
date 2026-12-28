@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=forms">forms</a> <a class="tag" href="../../../search/?tag=controlled">controlled</a> <a class="tag" href="../../../search/?tag=submit">submit</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-value-aur-change">1. Value aur change</a><ol><li><a href="#hi-11-controlled">1.1 Controlled</a></li><li><a href="#hi-12-uncontrolled">1.2 Uncontrolled</a></li></ol></li><li><a href="#hi-2-submit">2. Submit</a><ol><li><a href="#hi-21-trim">2.1 Trim</a></li><li><a href="#hi-22-reload-rokna">2.2 Reload rokna</a></li></ol></li><li><a href="#hi-3-errors">3. Errors</a><ol><li><a href="#hi-31-field-ke-paas">3.1 Field ke paas</a></li><li><a href="#hi-32-double-submit">3.2 Double submit</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-hisse">4.1 Teen hisse</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Controlled input apni value React state se dikhata hai aur <code>onChange</code> ke zariye har keystroke wapas state mein likhta hai, jisse React hi single source of truth rehta hai. Hamara IRCTC naam field <code>narrowed:Asha</code> print karta hai aur <code>Asha</code> ko save rakhta hai, jabki koi <code>submit</code> event use overwrite nahi karta. Agar input typing ignore kar raha ho, to <code>value</code> set hai lekin <code>onChange</code> missing hai—dono ka saath hona zaroori hai. Asli JSX mein aap <code>value={name}</code> aur <code>onChange={(event) =&gt; setName(event.target.value)}</code> likhte ho, jise hamara Node model dikhata hai.</p>
@@ -248,8 +250,10 @@ ok:Asha</code></pre></figure>
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=forms">forms</a> <a class="tag" href="../../../search/?tag=controlled">controlled</a> <a class="tag" href="../../../search/?tag=submit">submit</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-value-and-change">1. Value and change</a><ol><li><a href="#en-11-controlled">1.1 Controlled</a></li><li><a href="#en-12-uncontrolled">1.2 Uncontrolled</a></li></ol></li><li><a href="#en-2-submit">2. Submit</a><ol><li><a href="#en-21-trim">2.1 Trim</a></li><li><a href="#en-22-stop-the-reload">2.2 Stop the reload</a></li></ol></li><li><a href="#en-3-errors">3. Errors</a><ol><li><a href="#en-31-next-to-the-field">3.1 Next to the field</a></li><li><a href="#en-32-double-submit">3.2 Double submit</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-parts">4.1 Three parts</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A controlled input displays its value from React state and writes every keystroke back into state via <code>onChange</code>, making React the single source of truth. Our IRCTC name field prints <code>narrowed:Asha</code> and keeps <code>Asha</code>, while a stray <code>submit</code> event does not overwrite it. If an input ignores keystrokes, <code>value</code> is set without an <code>onChange</code> handler—both are required together. In real JSX, you write <code>value={name}</code> and <code>onChange={(event) =&gt; setName(event.target.value)}</code>, which our Node model represents cleanly.</p>
@@ -385,6 +389,6 @@ ok:Asha</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

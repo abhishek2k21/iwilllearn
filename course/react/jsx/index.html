@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=jsx">jsx</a> <a class="tag" href="../../../search/?tag=create-element">create-element</a> <a class="tag" href="../../../search/?tag=expression">expression</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-tags-aur-call">1. Tags aur call</a><ol><li><a href="#hi-11-syntax">1.1 Syntax</a></li><li><a href="#hi-12-children">1.2 Children</a></li></ol></li><li><a href="#hi-2-expressions">2. Expressions</a><ol><li><a href="#hi-21-curly-braces">2.1 Curly braces</a></li><li><a href="#hi-22-classname">2.2 className</a></li></ol></li><li><a href="#hi-3-text-safe-rehta-hai">3. Text safe rehta hai</a><ol><li><a href="#hi-31-escape">3.1 Escape</a></li><li><a href="#hi-32-ek-parent">3.2 Ek parent</a></li></ol></li><li><a href="#hi-4-roz-ka-padhna">4. Roz ka padhna</a><ol><li><a href="#hi-41-line-padhna">4.1 Line padhna</a></li><li><a href="#hi-42-model-ki-seema">4.2 Model ki seema</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>JSX ek aisi syntax hai jo JavaScript ke andar HTML jaise tags likhne deti hai, aur compiler un tags ko ek function call mein badal deta hai jo element banata hai. Myntra title ko aise likha ja sakta hai: <code>function Title(props) { return &lt;h2&gt;{props.name}&lt;/h2&gt;; }</code>, jo ek <code>h2</code> element banata hai aur product ka naam uske andar rakhta hai. Neeche diya gaya sample JSX parse nahi karta, balki seedha <code>createElement</code> call karta hai aur <code>h2</code> aur <code>Kurta</code> print karta hai—yahi compiled call ki asli shape hai. Kyunki CI bina JSX compiler ke plain Node chalati hai, executable model plain JavaScript mein hai aur tag syntax prose mein inline code ke roop mein rakha gaya hai. Samjhate waqt source file ke tags aur unse banne wale function call ko hamesha alag-alag samjho.</p>
@@ -243,8 +245,10 @@ in stock</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=jsx">jsx</a> <a class="tag" href="../../../search/?tag=create-element">create-element</a> <a class="tag" href="../../../search/?tag=expression">expression</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-tags-and-a-call">1. Tags and a call</a><ol><li><a href="#en-11-the-syntax">1.1 The syntax</a></li><li><a href="#en-12-children">1.2 Children</a></li></ol></li><li><a href="#en-2-expressions">2. Expressions</a><ol><li><a href="#en-21-curly-braces">2.1 Curly braces</a></li><li><a href="#en-22-classname">2.2 className</a></li></ol></li><li><a href="#en-3-text-stays-text">3. Text stays text</a><ol><li><a href="#en-31-escape">3.1 Escape</a></li><li><a href="#en-32-one-parent">3.2 One parent</a></li></ol></li><li><a href="#en-4-reading-it-daily">4. Reading it daily</a><ol><li><a href="#en-41-reading-a-line">4.1 Reading a line</a></li><li><a href="#en-42-limit-of-the-model">4.2 Limit of the model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>JSX is a syntax that lets you write HTML-like tags inside JavaScript, and a compiler turns those tags into a function call that builds an element. A Myntra title can be written as <code>function Title(props) { return &lt;h2&gt;{props.name}&lt;/h2&gt;; }</code>, which declares an <code>h2</code> element and places the product name inside it. The runnable sample below does not parse JSX directly; instead, it calls <code>createElement</code> and prints <code>h2</code> and <code>Kurta</code>, which is the exact shape of that compiled call. Because CI runs plain Node without a JSX compiler, the executable model uses plain JavaScript while the tag syntax stays in prose as inline code. When explaining this, always distinguish the tags you write in source files from the function call they compile into.</p>
@@ -375,6 +379,6 @@ in stock</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
