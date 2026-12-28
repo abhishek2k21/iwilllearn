@@ -1646,50 +1646,145 @@
       }).join("");
     }
 
+    // Local storage formats written elsewhere in this file (keep in sync):
+    //   learn-quiz-attempts: { "course/slug": { answered: { idx: { ok, optIdx } } } }
+    //                        (legacy: [{ courseSlug, chapterSlug, score, total, title? }])
+    //   learn-quiz-scores:   { "course/slug": { best, total } }
+    //   learn-done:          ["course/slug", ...]
+    //   learn-sr:            { "course/slug": { stage, lastAt, dueAt } }  (1-3-7d review)
+    //   learn-progress:      { key: { courseSlug, chapterSlug, status, title? } }
+    //                        (nothing writes this today; read if present for forward compat)
     function computeLocalPlan(indexItems) {
-      var localProgress = {};
-      var localQuizzes = [];
-      try {
-        localProgress = JSON.parse(localStorage.getItem("learn-progress") || "{}");
-        localQuizzes = JSON.parse(localStorage.getItem("learn-quiz-attempts") || "[]");
-      } catch (_e) {}
+      function readLocal(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_e) {
+          return fallback;
+        }
+      }
+
+      var titles = {};
+      if (Array.isArray(indexItems)) {
+        indexItems.forEach(function (item) {
+          if (item && item.url) titles[item.url] = item.titleEn || item.title || "";
+        });
+      }
+      function titleFor(courseSlug, chapterSlug, fallbackTitle) {
+        return titles["course/" + courseSlug + "/" + chapterSlug + "/"] ||
+          fallbackTitle || chapterSlug.replace(/-/g, " ");
+      }
+      function splitId(id) {
+        if (typeof id !== "string") return null;
+        var at = id.indexOf("/");
+        if (at <= 0 || at === id.length - 1) return null;
+        return { courseSlug: id.slice(0, at), chapterSlug: id.slice(at + 1) };
+      }
+
+      var done = {};
+      readDone().forEach(function (id) { done[id] = true; });
 
       var candidates = {};
-      if (Array.isArray(localQuizzes)) {
-        localQuizzes.forEach(function (q) {
-          if (!q || !q.courseSlug || !q.chapterSlug) return;
-          var key = q.courseSlug + ":" + q.chapterSlug;
-          var wrong = Math.max(0, (q.total || 1) - (q.score || 0));
-          if (wrong > 0 && !candidates[key]) {
-            var wrongPct = Math.round((wrong * 100) / Math.max(1, q.total || 1));
-            candidates[key] = {
-              courseSlug: q.courseSlug,
-              chapterSlug: q.chapterSlug,
-              title: q.title || q.chapterSlug.replace(/-/g, " "),
-              estimatedMinutes: wrongPct >= 50 ? 8 : 6,
-              priorityScore: 60 + Math.min(40, Math.floor(wrongPct / 2)),
-              reason: "Local quiz weak spot (" + (q.score || 0) + "/" + (q.total || 1) + " correct)"
-            };
+      function addCandidate(courseSlug, chapterSlug, fields) {
+        if (!courseSlug || !chapterSlug) return;
+        var key = courseSlug + "/" + chapterSlug;
+        var prev = candidates[key];
+        if (prev && prev.priorityScore >= fields.priorityScore) return;
+        candidates[key] = {
+          courseSlug: courseSlug,
+          chapterSlug: chapterSlug,
+          title: titleFor(courseSlug, chapterSlug, fields.title),
+          estimatedMinutes: fields.estimatedMinutes,
+          priorityScore: fields.priorityScore,
+          reason: fields.reason
+        };
+      }
+      function addWeak(courseSlug, chapterSlug, score, total, title) {
+        var wrong = Math.max(0, total - score);
+        if (!wrong || total <= 0) return;
+        var wrongPct = Math.round((wrong * 100) / total);
+        addCandidate(courseSlug, chapterSlug, {
+          title: title,
+          estimatedMinutes: wrongPct >= 50 ? 8 : 6,
+          priorityScore: 60 + Math.min(40, Math.floor(wrongPct / 2)),
+          reason: "Local quiz weak spot (" + score + "/" + total + " correct)"
+        });
+      }
+
+      // Quiz attempts: current object format, plus legacy array format.
+      var attempts = readLocal("learn-quiz-attempts", {});
+      var scores = readLocal("learn-quiz-scores", {});
+      if (Array.isArray(attempts)) {
+        var latestLegacy = {};
+        attempts.forEach(function (q) {
+          if (q && q.courseSlug && q.chapterSlug) {
+            latestLegacy[q.courseSlug + "/" + q.chapterSlug] = q;
+          }
+        });
+        Object.keys(latestLegacy).forEach(function (key) {
+          var q = latestLegacy[key];
+          addWeak(q.courseSlug, q.chapterSlug, q.score || 0, q.total || 1, q.title);
+        });
+      } else if (attempts && typeof attempts === "object") {
+        Object.keys(attempts).forEach(function (id) {
+          var parts = splitId(id);
+          var attempt = attempts[id];
+          if (!parts || !attempt || !attempt.answered || typeof attempt.answered !== "object") return;
+          var answeredIdx = Object.keys(attempt.answered);
+          if (!answeredIdx.length) return;
+          var correct = answeredIdx.filter(function (idx) {
+            return attempt.answered[idx] && attempt.answered[idx].ok === true;
+          }).length;
+          var recordedTotal = scores && scores[id] ? scores[id].total : 0;
+          var total = Math.max(answeredIdx.length, recordedTotal || 0);
+          if (correct < total) {
+            addWeak(parts.courseSlug, parts.chapterSlug, correct, total);
+          } else if (!done[id] && answeredIdx.length >= (recordedTotal || 3)) {
+            // Quiz fully passed but chapter not ticked done: finish it off.
+            addCandidate(parts.courseSlug, parts.chapterSlug, {
+              estimatedMinutes: 6,
+              priorityScore: 35,
+              reason: "Quiz passed locally, chapter not marked done"
+            });
           }
         });
       }
 
-      Object.keys(localProgress || {}).forEach(function (key) {
-        var entry = localProgress[key];
-        if (!entry || !entry.courseSlug || !entry.chapterSlug) return;
-        if (entry.status === "IN_PROGRESS" || entry.status === "NOT_STARTED") {
-          if (!candidates[key]) {
-            candidates[key] = {
-              courseSlug: entry.courseSlug,
-              chapterSlug: entry.chapterSlug,
-              title: entry.title || entry.chapterSlug.replace(/-/g, " "),
+      // Spaced-repetition reviews that are due (1-3-7d plan). Applies even to
+      // done chapters: review is the point. Weak spots above outrank it.
+      var sr = readSr();
+      var now = Date.now();
+      Object.keys(sr).forEach(function (id) {
+        var parts = splitId(id);
+        var entry = sr[id];
+        if (!parts || !entry || typeof entry.dueAt !== "number" || entry.dueAt > now) return;
+        addCandidate(parts.courseSlug, parts.chapterSlug, {
+          estimatedMinutes: 6,
+          priorityScore: 50,
+          reason: "1-3-7d spaced review due"
+        });
+      });
+
+      // learn-progress, if anything ever writes it. Done chapters excluded.
+      var localProgress = readLocal("learn-progress", {});
+      if (localProgress && typeof localProgress === "object" && !Array.isArray(localProgress)) {
+        Object.keys(localProgress).forEach(function (key) {
+          var entry = localProgress[key];
+          if (!entry || typeof entry !== "object") return;
+          var parts = entry.courseSlug && entry.chapterSlug
+            ? { courseSlug: entry.courseSlug, chapterSlug: entry.chapterSlug }
+            : splitId(key);
+          if (!parts || done[parts.courseSlug + "/" + parts.chapterSlug]) return;
+          if (entry.status === "IN_PROGRESS" || entry.status === "NOT_STARTED") {
+            addCandidate(parts.courseSlug, parts.chapterSlug, {
+              title: entry.title,
               estimatedMinutes: 6,
               priorityScore: entry.status === "IN_PROGRESS" ? 35 : 25,
               reason: entry.status === "IN_PROGRESS" ? "In-progress locally" : "Not started yet"
-            };
+            });
           }
-        }
-      });
+        });
+      }
 
       var ranked = Object.keys(candidates).map(function (k) { return candidates[k]; })
         .sort(function (a, b) { return b.priorityScore - a.priorityScore; });
@@ -1711,12 +1806,9 @@
           { courseSlug: "spring", chapterSlug: "transactions", title: "Spring @Transactional Boundaries", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" },
           { courseSlug: "system-design", chapterSlug: "circuit-breaker", title: "Circuit Breakers & HALF_OPEN", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" }
         ];
-        if (Array.isArray(indexItems) && indexItems.length) {
-          defaults.forEach(function (d) {
-            var hit = indexItems.find(function (x) { return x.url && x.url.indexOf(d.courseSlug + "/" + d.chapterSlug) !== -1; });
-            if (hit && hit.title) d.title = hit.title;
-          });
-        }
+        defaults.forEach(function (d) {
+          d.title = titleFor(d.courseSlug, d.chapterSlug, d.title);
+        });
         selected = defaults;
         totalMinutes = 30;
       }
