@@ -6,6 +6,10 @@ description: "O(1) get aur put ke liye HashMap plus doubly linked list, exact ev
 tags: ["lru", "cache", "evict", "linked-list"]
 code: java
 template: concept
+interview:
+  prompt: "Design an in-memory cache holding at most 10,000 entries where get and put must both be O(1), and the least recently used entry is evicted. Walk me through it in 90 seconds, including edge cases."
+  junior: "I will use a HashMap for fast lookup and remove the oldest entry when size crosses capacity. LinkedHashMap can also do this if we configure it properly in Java."
+  senior: "I pair a HashMap from key to node with a doubly linked list ordered by recency, so get and put are both O(1): lookup, unlink, and move the node to the head. On insert beyond capacity, say 10,000, I evict the tail and delete its map entry too, keeping both structures in sync. Updating an existing key must move it to head without evicting anyone, and dummy head and tail nodes remove null checks; the trade-off is extra memory per entry and no thread safety unless I add locking, which then costs throughput."
 ---
 
 ## Why it matters

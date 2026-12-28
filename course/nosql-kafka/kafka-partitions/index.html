@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=partition">partition</a> <a class="tag" href="../../../search/?tag=key">key</a> <a class="tag" href="../../../search/?tag=offset">offset</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Order events for the same customer must stay in sequence, but one big customer is slowing down all consumers. In 90 seconds, explain how partitions and keys work and how you would fix the hot partition.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Kafka splits a topic into partitions for parallel processing, and offset is the message number. I will increase partitions and consumers, then ordering and speed both will improve.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Each partition is its own ordered log with offsets starting at 0, and the key decides the partition, so one customer key keeps order but also pins all that traffic to one consumer, creating a hot partition. Adding partitions helps parallelism only up to consumer count, and changing the count remaps keys, breaking per-key order across the change. I would pick a higher-cardinality key or split the hot customer with a sub-key, keep retries idempotent to avoid reordering, and monitor per-partition lag, not just total lag.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-do-tukde-do-offsets">Do tukde, do offsets</a></li><li><a href="#hi-key-partition-chunti-hai">Key partition chunti hai</a></li><li><a href="#hi-hot-partition-ek-key-ek-slice-ko-overload-kar-sakti-hai">Hot partition: ek key ek slice ko overload kar sakti hai</a></li><li><a href="#hi-partition-count-ek-trade-off-hai-free-dial-nahi">Partition count ek trade-off hai, free dial nahi</a></li><li><a href="#hi-retries-order-bigaad-sakte-hain-jab-tak-producer-idempotent-na-ho">Retries order bigaad sakte hain, jab tak producer idempotent na ho</a></li><li><a href="#hi-failure-modes-aur-unke-fix">Failure modes aur unke fix</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek topic kai machines par chal sake, isliye use kai ordered hisson mein baanta jaata hai. Jab do hisse hon to sirf &quot;offset 0&quot; bolna adhoora hai, kyunki har hisse ka apna offset 0 hota hai. Agar ek hi order ke events alag-alag hisson mein chale jaayein to order toot jaata hai. Interviews mein key aur partition ke baare mein poocha jaata hai, aur asli kaam mein order ID ko key banaya jaata hai taaki <code>created</code> hamesha <code>paid</code> se pehle usi partition mein rahe.</p>
@@ -193,10 +213,30 @@ paid</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kafka">kafka</a> <a class="tag" href="../../../search/?tag=partition">partition</a> <a class="tag" href="../../../search/?tag=key">key</a> <a class="tag" href="../../../search/?tag=offset">offset</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Order events for the same customer must stay in sequence, but one big customer is slowing down all consumers. In 90 seconds, explain how partitions and keys work and how you would fix the hot partition.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Kafka splits a topic into partitions for parallel processing, and offset is the message number. I will increase partitions and consumers, then ordering and speed both will improve.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Each partition is its own ordered log with offsets starting at 0, and the key decides the partition, so one customer key keeps order but also pins all that traffic to one consumer, creating a hot partition. Adding partitions helps parallelism only up to consumer count, and changing the count remaps keys, breaking per-key order across the change. I would pick a higher-cardinality key or split the hot customer with a sub-key, keep retries idempotent to avoid reordering, and monitor per-partition lag, not just total lag.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-two-slices-two-offsets">Two slices, two offsets</a></li><li><a href="#en-the-key-chooses-the-partition">The key chooses the partition</a></li><li><a href="#en-the-hot-partition-one-key-can-overload-one-slice">The hot partition: one key can overload one slice</a></li><li><a href="#en-partition-count-is-a-trade-off-not-a-free-dial">Partition count is a trade-off, not a free dial</a></li><li><a href="#en-retries-can-reorder-unless-the-producer-is-idempotent">Retries can reorder, unless the producer is idempotent</a></li><li><a href="#en-failure-modes-and-fixes">Failure modes and fixes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A topic can span multiple machines by splitting into several ordered slices. Saying &quot;offset 0&quot; alone is ambiguous when there are multiple slices, because each slice starts its own offset at 0. Ordering also breaks if events for the same order land on different slices. Interviewers ask how keys map to partitions, and in production you use the order ID as the key so <code>created</code> always lands ahead of <code>paid</code> on the same partition.</p>

@@ -5,9 +5,9 @@ section: dsa
 description: Search a sorted list from the middle, and find lower bound, upper bound, and first/last occurrence.
 tags: [binary-search, lower-bound]
 interview:
-  prompt: "You are searching a sorted array of 10M elements and computing mid = (low + high) / 2. In 90 seconds: what bug lurks in that formula and how do you handle duplicates or binary search on answer?"
-  junior: "Binary search divides the array in half each step for O(log N) time. If there are duplicates, we can find the element and scan left or right."
-  senior: "(low + high) / 2 overflows 32-bit int when low + high > 2^31 - 1; always use low + (high - low) / 2. Scanning around duplicates degrades to O(N), so keep searching left/right on match to find first/last occurrence in strict O(log N), and use the same monotonic predicate pattern for binary-search-on-answer (e.g., min capacity to ship in D days)."
+  prompt: "Search a sorted array and also find the first occurrence of a duplicated value. In 90 seconds: your loop invariant, mid calculation, and how lower bound differs from exact search."
+  junior: "We check middle element, if target is bigger we search right half else left half. It is O(log n). For first occurrence we continue searching left when we find it."
+  senior: "Invariant: the answer, if present, stays inside lo to hi, and each comparison discards half, giving O(log n) time and O(1) space, about 30 steps for a billion elements. Compute mid as lo plus (hi minus lo) divided by 2 to avoid overflow. Exact search returns minus 1 when lo passes hi; lower bound uses a half-open window and returns the insertion point, which also gives first and last occurrence. It only works on sorted data, so unsorted input silently returns wrong answers."
 ---
 
 ## Why it matters

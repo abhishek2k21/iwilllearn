@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Two concurrent transfers read balance=1000, both check &gt;= 800, and both deduct 800 leaving -600 under READ COMMITTED. In 90 seconds: why did that happen and how do you prevent lost updates?</p>
+      <p class="interview-mode__prompt" lang="en">Two users book the last seat or transfer money at the same time. In 90 seconds: ACID, isolation level choice, SELECT FOR UPDATE, and how you avoid deadlocks.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">We wrap the select and update inside @Transactional so the database isolates them and rolls back if anything goes wrong.</p>
+          <p lang="en">Transaction means all operations succeed or all rollback. ACID is atomicity, consistency, isolation, durability. We can use SELECT FOR UPDATE to lock the row so other user waits.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Under READ COMMITTED, each SELECT sees the latest committed snapshot, so two transactions both read 1000 before either commits (write skew / lost update). Fix with pessimistic locking (SELECT ... FOR UPDATE), atomic conditional update (UPDATE accounts SET balance = balance - 800 WHERE id = ? AND balance &gt;= 800), or optimistic @Version retries—never SERIALIZABLE everywhere without retry handling.</p>
+          <p lang="en">Wrap debit and credit in one transaction so atomicity and durability hold, with constraints keeping consistency. READ COMMITTED, the Postgres default, blocks dirty reads but still allows non-repeatable reads, so for the last seat I lock the row with SELECT FOR UPDATE and re-check availability after acquiring it; the second transaction waits instead of overwriting, preventing lost update. Trade-off is lower concurrency and possible deadlock, so lock rows in a fixed id order, keep transactions short, and retry on serialization or deadlock abort.</p>
         </div>
       </div>
     </section>
@@ -365,15 +365,15 @@ lost
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Two concurrent transfers read balance=1000, both check &gt;= 800, and both deduct 800 leaving -600 under READ COMMITTED. In 90 seconds: why did that happen and how do you prevent lost updates?</p>
+      <p class="interview-mode__prompt" lang="en">Two users book the last seat or transfer money at the same time. In 90 seconds: ACID, isolation level choice, SELECT FOR UPDATE, and how you avoid deadlocks.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">We wrap the select and update inside @Transactional so the database isolates them and rolls back if anything goes wrong.</p>
+          <p lang="en">Transaction means all operations succeed or all rollback. ACID is atomicity, consistency, isolation, durability. We can use SELECT FOR UPDATE to lock the row so other user waits.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Under READ COMMITTED, each SELECT sees the latest committed snapshot, so two transactions both read 1000 before either commits (write skew / lost update). Fix with pessimistic locking (SELECT ... FOR UPDATE), atomic conditional update (UPDATE accounts SET balance = balance - 800 WHERE id = ? AND balance &gt;= 800), or optimistic @Version retries—never SERIALIZABLE everywhere without retry handling.</p>
+          <p lang="en">Wrap debit and credit in one transaction so atomicity and durability hold, with constraints keeping consistency. READ COMMITTED, the Postgres default, blocks dirty reads but still allows non-repeatable reads, so for the last seat I lock the row with SELECT FOR UPDATE and re-check availability after acquiring it; the second transaction waits instead of overwriting, preventing lost update. Trade-off is lower concurrency and possible deadlock, so lock rows in a fixed id order, keep transactions short, and retry on serialization or deadlock abort.</p>
         </div>
       </div>
     </section>

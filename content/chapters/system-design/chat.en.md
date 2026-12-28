@@ -6,9 +6,9 @@ description: "50M daily users sending 20 messages a day is about 12,000 messages
 tags: [chat, websocket, fanout]
 code: java
 interview:
-  prompt: "Design 1-on-1 real-time chat for 10M concurrent users with offline delivery. In 90 seconds: how do you route messages across WebSocket servers and store history?"
-  junior: "Users connect via WebSocket to the server and we save messages in MySQL. When user A sends a message to B, the server looks up B's socket and sends it."
-  senior: "Gateway servers hold stateful WebSocket connections and register userId -> gatewayId in Redis (with heartbeats). Messages persist to Cassandra/ScyllaDB partitioned by (chat_id, bucket) with Snowflake IDs for ordering, then route via pub/sub to B's gateway (or push notification if offline) with client acks."
+  prompt: "Design chat for 50 million daily users sending 20 messages a day. In 90 seconds, cover ordering, offline delivery, and read receipts without a row per receipt."
+  junior: "We will use WebSockets so messages come in real time and store messages in a database with timestamp. When user comes online, we fetch messages and show seen status from a table."
+  senior: "That load is 1 billion messages a day, about 12,000 per second average, so gateways hold WebSocket connections and route by user. The server assigns a per-conversation sequence number, because client clocks disagree and a global counter would bottleneck every send. Offline messages sync by last-seen sequence, retries carry a client message ID for dedupe, and read receipts are one watermark per user per conversation."
 ---
 
 ## Why it matters

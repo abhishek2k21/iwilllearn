@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">You need to validate a Binary Search Tree and compute its height for 100K nodes. In 90 seconds: what is the classic BST validation bug and how do you avoid stack overflow on skewed trees?</p>
+      <p class="interview-mode__prompt" lang="en">Print a binary tree in preorder, inorder, postorder and level order. In 90 seconds: what changes between them, what space does each use, and what breaks on a skewed tree?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">For every node we check left.val &lt; node.val &lt; right.val recursively, and compute 1 + max(height(left), height(right)).</p>
+          <p lang="en">Preorder is root left right, inorder is left root right, postorder is left right root. Level order uses queue. All traversals are O(n) time.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Checking only immediate children fails when a right-subtree descendant violates an ancestor bound (e.g., 5 -&gt; right 10 -&gt; left 2). Pass (min, max) Long bounds down DFS (or check strictly increasing inorder traversal) in O(N) time, and on skewed trees (depth 100K) use iterative stack/BFS instead of recursion to prevent StackOverflowError.</p>
+          <p lang="en">The three depth-first orders are the same recursion, only the visit position moves: before, between, or after the children, so each is O(n) time with O(h) call-stack space where h is height. Level order swaps recursion for a queue, O(n) time but O(w) space for the widest level. The edge case is a skewed tree where h equals n, so recursion can overflow the stack; then use an explicit stack or iterative walk, and always return on null instead of printing it.</p>
         </div>
       </div>
     </section>
@@ -412,15 +412,15 @@ false</code></pre></figure></div></details>
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">You need to validate a Binary Search Tree and compute its height for 100K nodes. In 90 seconds: what is the classic BST validation bug and how do you avoid stack overflow on skewed trees?</p>
+      <p class="interview-mode__prompt" lang="en">Print a binary tree in preorder, inorder, postorder and level order. In 90 seconds: what changes between them, what space does each use, and what breaks on a skewed tree?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">For every node we check left.val &lt; node.val &lt; right.val recursively, and compute 1 + max(height(left), height(right)).</p>
+          <p lang="en">Preorder is root left right, inorder is left root right, postorder is left right root. Level order uses queue. All traversals are O(n) time.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Checking only immediate children fails when a right-subtree descendant violates an ancestor bound (e.g., 5 -&gt; right 10 -&gt; left 2). Pass (min, max) Long bounds down DFS (or check strictly increasing inorder traversal) in O(N) time, and on skewed trees (depth 100K) use iterative stack/BFS instead of recursion to prevent StackOverflowError.</p>
+          <p lang="en">The three depth-first orders are the same recursion, only the visit position moves: before, between, or after the children, so each is O(n) time with O(h) call-stack space where h is height. Level order swaps recursion for a queue, O(n) time but O(w) space for the widest level. The edge case is a skewed tree where h equals n, so recursion can overflow the stack; then use an explicit stack or iterative walk, and always return on null instead of printing it.</p>
         </div>
       </div>
     </section>

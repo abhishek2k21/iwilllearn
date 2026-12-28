@@ -5,6 +5,10 @@ section: java-core
 description: Local variables stack par, objects heap par rehte hain (jab tak JIT escape analysis optimize na kare), final assignment lock karta hai, finally exit par chalta hai (JVM halt ke alawa), aur finalize deprecated hai.
 tags: [stack, heap, final, gc]
 template: concept
+interview:
+  prompt: "Production throws OutOfMemoryError after two days, a static list keeps growing, and a teammate suggests System.gc calls and doubling the heap. In 90 seconds: where is the memory going, and what do you do?"
+  junior: "Objects are stored in heap and local variables in stack, garbage collector removes unused objects. If memory is full we increase heap size with Xmx and call System.gc to free memory, and finalize method can clean resources before object removal."
+  senior: "Local references live in stack frames, but the objects live on the heap, and the collector only reclaims what is unreachable from GC roots like active stack frames and static fields. A growing static list is a root, so its contents stay live forever; that is a leak, not a sizing problem, and doubling a 512 MB heap only delays the crash while lengthening GC pauses. I take a heap dump, find the retaining path, and bound the structure with a size cap or TTL. System.gc is only a hint that can cause stop-the-world pauses, and finalize is deprecated, so resources close via try-with-resources."
 ---
 
 ## Why it matters

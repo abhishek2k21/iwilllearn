@@ -6,9 +6,9 @@ description: "Normalization ka matlab hai ek fact ek hi jagah rehta hai. Dosa ki
 tags: ["sql","normalization","3nf"]
 code: none
 interview:
-  prompt: "An orders table stores customer_name, customer_email, and comma-separated product_ids. In 90 seconds: which normal forms are violated, and when would you intentionally denormalize?"
-  junior: "Comma-separated values violate 1NF and duplicate customer info violates 2NF/3NF, so we should always normalize everything into 3NF tables."
-  senior: "Comma-separated product_ids violate 1NF (non-atomic, unindexable), and storing customer_email on every order violates 3NF (transitive dependency -> update anomalies). Normalize to 3NF with an order_items join table for write integrity, and selectively denormalize read-only snapshots (like unit_price_at_purchase or a precomputed order_count) only when read latency/join cost justifies sync overhead."
+  prompt: "A menu table stores dish, city and price, and prices now disagree between cities. In 90 seconds: which anomaly is this, which normal form fixes it, and when would you denormalize?"
+  junior: "Normalization removes duplicate data. 1NF means atomic values, 2NF removes partial dependency, 3NF removes transitive dependency. We split into separate tables with primary and foreign keys."
+  senior: "Price depends only on dish, not on the full key dish plus city, so that partial dependency violates 2NF and creates update, insertion and deletion anomalies: change price in one city row and reports disagree. Split dish(id, price) from served(dish_id, city) with a foreign key, so each fact lives once; 3NF further removes transitive dependencies and BCNF requires every determinant to be a superkey. Trade-off is more joins on reads, so denormalize only for measured hot read paths, accepting write-side duplication risk."
 ---
 
 ## Why it matters

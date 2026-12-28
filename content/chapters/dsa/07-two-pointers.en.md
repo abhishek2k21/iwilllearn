@@ -5,9 +5,9 @@ section: dsa
 description: Find a pair from both ends of a sorted list, check a palindrome, and use same-direction slow/fast pointers.
 tags: [two-pointers, pair, palindrome]
 interview:
-  prompt: "Given a sorted array of 100K integers, find two numbers summing to target in O(1) extra space. In 90 seconds: why do two pointers beat hashing here, and how do you avoid duplicate pairs?"
-  junior: "We can use a HashMap to check target - num in O(N) time, or two nested loops if we cannot use extra memory."
-  senior: "On an already sorted array, opposite-end two pointers (left=0, right=n-1) achieve O(N) time and O(1) space (beating HashMap's O(N) memory and hash overhead). Move left++ when sum < target and right-- when sum > target; for 3Sum/unique pairs, skip adjacent equal elements after finding a match so duplicates never enter the result."
+  prompt: "Given a sorted array, check if any pair sums to a target in 90 seconds: explain which pointer moves and why, what breaks if the array is unsorted, and the cost if you must sort first."
+  junior: "I will take two pointers from both ends. If sum is less than target I move left, if more I move right. It is O(n) because we traverse only once."
+  senior: "Sorted order is the mechanism: if a[i] plus a[j] is below target, a[i] cannot pair with any smaller right partner, so i retires forever, and symmetrically for j. That gives O(n) time and O(1) extra space, but only if input is already sorted; sorting first costs O(n log n) and loses original indexes, so for unsorted data a hash set is usually better. Guard i less than j so an element never pairs with itself."
 ---
 
 ## Why it matters

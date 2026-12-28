@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">A user clicks Pay, the PSP charges their card, but the network drops before your server saves the response. In 90 seconds: how do you prevent double-charges and reconcile state?</p>
+      <p class="interview-mode__prompt" lang="en">Design payments for 10 million transactions a day. In 90 seconds, cover double-charge prevention, the ledger, and a webhook that arrives twice or out of order.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">We save the payment in the database before calling the payment gateway, and if it times out we ask the user to try again and check the status later.</p>
+          <p lang="en">We will call the payment gateway API to charge the card and update payment status in our database. Webhook will confirm success, and we will store transaction details for records.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Assign a deterministic Idempotency-Key per payment attempt, persist a PENDING ledger row (double-entry) before calling the PSP, and treat timeouts as UNKNOWN—never retry with a new key. Resolve via async PSP webhooks + a 15-minute reconciliation job, using optimistic locking on state transitions.</p>
+          <p lang="en">Average load is only about 116 payments per second, 580 at peak, so correctness beats raw scale. One idempotency key per checkout, stored with fingerprint and result, is also sent to the PSP so retries never double-charge. Money moves as double-entry ledger lines in paise that sum to zero, status changes only on verified webhooks, and duplicate or out-of-order webhooks are deduped by event ID and reconciled daily.</p>
         </div>
       </div>
     </section>
@@ -356,15 +356,15 @@ charges: 2, status: CAPTURED</code></pre></figure>
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">A user clicks Pay, the PSP charges their card, but the network drops before your server saves the response. In 90 seconds: how do you prevent double-charges and reconcile state?</p>
+      <p class="interview-mode__prompt" lang="en">Design payments for 10 million transactions a day. In 90 seconds, cover double-charge prevention, the ledger, and a webhook that arrives twice or out of order.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">We save the payment in the database before calling the payment gateway, and if it times out we ask the user to try again and check the status later.</p>
+          <p lang="en">We will call the payment gateway API to charge the card and update payment status in our database. Webhook will confirm success, and we will store transaction details for records.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Assign a deterministic Idempotency-Key per payment attempt, persist a PENDING ledger row (double-entry) before calling the PSP, and treat timeouts as UNKNOWN—never retry with a new key. Resolve via async PSP webhooks + a 15-minute reconciliation job, using optimistic locking on state transitions.</p>
+          <p lang="en">Average load is only about 116 payments per second, 580 at peak, so correctness beats raw scale. One idempotency key per checkout, stored with fingerprint and result, is also sent to the PSP so retries never double-charge. Money moves as double-entry ledger lines in paise that sum to zero, status changes only on verified webhooks, and duplicate or out-of-order webhooks are deduped by event ID and reconciled daily.</p>
         </div>
       </div>
     </section>

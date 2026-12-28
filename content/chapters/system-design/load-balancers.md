@@ -6,9 +6,9 @@ description: "L4 vs L7 routing, round-robin, least-connections aur consistent ha
 tags: ["load-balancer","round-robin","health-check"]
 code: java
 interview:
-  prompt: "Your stateless API pods behind an L7 load balancer are seeing uneven CPU and dropped requests during deploys. In 90 seconds: which routing algorithm and health checks do you configure?"
-  junior: "We use round-robin on the load balancer so every server gets equal requests. If a server crashes, the load balancer will detect it and stop sending traffic after a while."
-  senior: "For heterogeneous request costs I pick least-connections over round-robin so slow requests do not pile onto one pod. I pair HTTP /readyz readiness probes (every 5s, 2-failure threshold) with connection draining (30s pre-stop) during rolling deploys, avoiding L4-only checks that miss deadlocked app threads."
+  prompt: "Your API runs on 20 stateless servers behind one address. In 90 seconds, choose L4 or L7, the routing algorithm, and what happens when a server dies mid-deploy."
+  junior: "We will put a load balancer in front and use round-robin so all servers get equal requests. If one server goes down, the balancer will send traffic to the remaining servers."
+  senior: "For an HTTP API I pick L7, because path and header routing enables canary releases, accepting parsing cost and TLS termination there. I use least-connections since request times vary, health checks with damping so a flapping server does not rejoin instantly, and connection draining on deploy. The balancer itself runs as a redundant pair, so it is not a single point of failure."
 ---
 
 ## Why it matters

@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Different controllers in your Spring Boot app return inconsistent error JSON, and validation failures return 500s. In 90 seconds: how do you standardize error handling?</p>
+      <p class="interview-mode__prompt" lang="en">Your API returns a blank-name error as 400, a missing card as 500 with a stack trace, and every controller formats errors differently. In 90 seconds: how do you fix the error handling in one place?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">I write a global exception handler class with @ControllerAdvice and catch Exception.class to return a custom Map with message and status.</p>
+          <p lang="en">We can add try catch in each controller and return an error message with proper status code. For missing card we throw exception and Spring will handle it, maybe we set status 404 on the exception.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Use @RestControllerAdvice extending ResponseEntityExceptionHandler (or explicit @ExceptionHandler methods) returning RFC 9457 ProblemDetail with type, title, status, and traceId. Map MethodArgumentNotValidException to 400 with field-level errors, domain conflicts to 409, and keep a catch-all 500 handler that logs the stack trace via SLF4J without leaking internals.</p>
+          <p lang="en">I put one RestControllerAdvice bean in front of all controllers, with a specific handler per failure: validation becomes 400, a missing card becomes 404, and only truly unexpected faults become 500. Every handler returns the same shape, ideally ProblemDetail from RFC 9457, so clients branch on status and fields instead of parsing text. I never catch broad Exception and relabel it as a client error, because that hides bugs; the 500 path logs the stack trace server-side with a correlation id and returns no internals to the caller.</p>
         </div>
       </div>
     </section>
@@ -332,15 +332,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Different controllers in your Spring Boot app return inconsistent error JSON, and validation failures return 500s. In 90 seconds: how do you standardize error handling?</p>
+      <p class="interview-mode__prompt" lang="en">Your API returns a blank-name error as 400, a missing card as 500 with a stack trace, and every controller formats errors differently. In 90 seconds: how do you fix the error handling in one place?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">I write a global exception handler class with @ControllerAdvice and catch Exception.class to return a custom Map with message and status.</p>
+          <p lang="en">We can add try catch in each controller and return an error message with proper status code. For missing card we throw exception and Spring will handle it, maybe we set status 404 on the exception.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Use @RestControllerAdvice extending ResponseEntityExceptionHandler (or explicit @ExceptionHandler methods) returning RFC 9457 ProblemDetail with type, title, status, and traceId. Map MethodArgumentNotValidException to 400 with field-level errors, domain conflicts to 409, and keep a catch-all 500 handler that logs the stack trace via SLF4J without leaking internals.</p>
+          <p lang="en">I put one RestControllerAdvice bean in front of all controllers, with a specific handler per failure: validation becomes 400, a missing card becomes 404, and only truly unexpected faults become 500. Every handler returns the same shape, ideally ProblemDetail from RFC 9457, so clients branch on status and fields instead of parsing text. I never catch broad Exception and relabel it as a client error, because that hides bugs; the 500 path logs the stack trace server-side with a correlation id and returns no internals to the caller.</p>
         </div>
       </div>
     </section>

@@ -6,9 +6,9 @@ description: "Queue counter par lagi order slips jaisi hai: producer chhod kar c
 tags: [queue, backlog, visibility-timeout, fifo]
 code: java
 interview:
-  prompt: "Checkout calls are timing out because sending confirmation emails and updating analytics takes 3 seconds synchronously. In 90 seconds: how do you decouple this with a message queue safely?"
-  junior: "We put a Kafka or RabbitMQ queue in the middle so the API returns fast. A worker reads messages from the queue and sends the email in the background."
-  senior: "Write the order + outbox row in one DB transaction, publish asynchronously to Kafka partitioned by orderId, and return HTTP 202 in <50ms. Workers use at-least-once delivery with idempotency keys, exponential backoff, and a DLQ after 5 failures so poison pills never block a partition."
+  prompt: "A report API takes 30 seconds per export and traffic spikes 10x at month end. In 90 seconds, design the queue, size the workers, and handle a worker crash."
+  junior: "We will put export jobs in a message queue and workers will process them in background. The API will respond quickly and users can download the report when it is ready."
+  senior: "The API stores the job, enqueues it, and returns 202 immediately; the wait moves to a measurable backlog. If 3,000 jobs arrive and workers finish 50 per second, drain time is 60 seconds, so I autoscale on queue depth and oldest-message age. Visibility timeout must exceed job time, consumers are idempotent for redelivery, and poison jobs go to a dead-letter queue."
 ---
 
 ## Why it matters

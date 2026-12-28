@@ -6,9 +6,9 @@ description: "Shard key choice, range vs hash vs directory sharding, hot shards 
 tags: [shard, shard-key, hot-shard]
 code: java
 interview:
-  prompt: "Your single Postgres primary hit 80% write CPU at 20K writes/sec. In 90 seconds: how do you pick a shard key and prevent hot shards and cross-shard joins?"
-  junior: "We can shard the database by created_at date or split tables into multiple databases. When a query needs data from two shards, the application can query both and merge them."
-  senior: "I shard by high-cardinality tenant_id or user_id using hash/consistent partitioning rather than timestamp (which creates a hot tail shard). Co-locating a user's orders on the same shard keeps 95%+ queries single-shard (~5ms) while avoiding cross-shard scatter-gather; if a whale tenant hotspots, I add a salted sub-key."
+  prompt: "A user table outgrew one database at 500 million rows and 20,000 writes per second. In 90 seconds, pick a shard key and explain which queries get expensive."
+  junior: "We can shard the database by country or by date so data is divided among servers. Each server handles its part, and we can add more shards when data grows in future."
+  senior: "I shard by user_id with hashing, because it has high cardinality, writes spread evenly, and my hot queries already carry user_id, so they route to one shard. The trade-off is email lookup and cross-user joins become scatter-gather across all shards. I avoid timestamp, which sends every new write to one hot shard, and I plan resharding with virtual shards before I need it."
 ---
 
 ## Why it matters

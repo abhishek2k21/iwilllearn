@@ -6,6 +6,10 @@ description: "Pool task leta hai. Future.get result ka wait karta hai. shutdown 
 tags: ["executor", "future", "shutdown"]
 code: java
 template: concept
+interview:
+  prompt: "Your API calls three slow downstream services per request and response time keeps growing under load. In 90 seconds, explain how you would use ExecutorService, size the pool, and what happens when it saturates."
+  junior: "I will create a fixed thread pool with Executors.newFixedThreadPool and submit tasks. Future.get will give results, and more threads will make the API faster under load."
+  senior: "I submit each downstream call to a bounded pool and collect results with Future.get under a timeout, so one slow call cannot hang the request forever. For CPU work I size near core count; for blocking I/O I allow more, say 32 threads, but the queue must be bounded too, because an unbounded queue hides overload until memory or latency explodes. On saturation I reject or shed load with a clear fallback, and I always shutdown the pool so worker threads do not keep the JVM alive."
 ---
 
 ## Why it matters

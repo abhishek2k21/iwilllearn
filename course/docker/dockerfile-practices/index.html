@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=dockerfile">dockerfile</a> <a class="tag" href="../../../search/?tag=build">build</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your Java service image rebuilt overnight and now fails in production, and the container ignores SIGTERM during deploys. In 90 seconds, walk me through the Dockerfile you would ship and why each line is there.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I would use FROM openjdk latest, copy the jar, and run java -jar app.jar in CMD. Latest gives newest fixes, and it works on my machine, so the image should be fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I pin the base, ideally by digest, use a JRE not a full JDK to cut size and attack surface, and order COPY so dependency layers stay cached. I switch to a non-root USER after setup, keep secrets out of layers via .dockerignore and build secrets, and use exec-form ENTRYPOINT so Java is PID 1 and receives SIGTERM directly instead of a shell swallowing it; then I verify with a stop test that shutdown finishes inside the grace period, say 10 seconds.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-from-context-aur-copy">FROM, context, aur COPY</a></li><li><a href="#hi-user-ka-order">USER ka order</a></li><li><a href="#hi-exec-form-signal-kyun-bachata-hai">Exec form signal kyun bachata hai</a></li><li><a href="#hi-arg-env-aur-build-secrets">ARG, ENV, aur build secrets</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar Dockerfile na ho to image sirf ek laptop par rehti hai, aur team ka koi doosra member use dubara build nahi kar sakta. Interviews mein pinned <code>FROM</code>, non-root <code>USER</code>, aur exec form ke baare mein pucha jaata hai. Asli job mein code review ke dauran teen cheezein check hoti hain: base image <code>latest</code> to nahi hai, process root par to nahi chal raha, aur start command shell form mein to nahi hai. Dhyan rahe ki build success hone ka matlab sirf image banna hai, container chalna nahi. Is chapter mein hum Dockerfile ka roz ka structure samjhenge—pinned base image se lekar start command tak.</p>
@@ -191,10 +211,30 @@ ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]</code></pre
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=dockerfile">dockerfile</a> <a class="tag" href="../../../search/?tag=build">build</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your Java service image rebuilt overnight and now fails in production, and the container ignores SIGTERM during deploys. In 90 seconds, walk me through the Dockerfile you would ship and why each line is there.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I would use FROM openjdk latest, copy the jar, and run java -jar app.jar in CMD. Latest gives newest fixes, and it works on my machine, so the image should be fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I pin the base, ideally by digest, use a JRE not a full JDK to cut size and attack surface, and order COPY so dependency layers stay cached. I switch to a non-root USER after setup, keep secrets out of layers via .dockerignore and build secrets, and use exec-form ENTRYPOINT so Java is PID 1 and receives SIGTERM directly instead of a shell swallowing it; then I verify with a stop test that shutdown finishes inside the grace period, say 10 seconds.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-from-the-context-and-copy">FROM, the context, and COPY</a></li><li><a href="#en-the-order-of-user">The order of USER</a></li><li><a href="#en-why-the-exec-form-keeps-the-signal">Why the exec form keeps the signal</a></li><li><a href="#en-arg-env-and-build-secrets">ARG, ENV, and build secrets</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Without a Dockerfile, an image lives only on one laptop and nobody else on the team can reproduce it. In interviews, you will be asked about pinning <code>FROM</code>, running as a non-root <code>USER</code>, and using the exec form. Where you'll see this in a real job is during code review, where reviewers check three things: whether the base uses <code>latest</code>, whether the process runs as root, and whether the start command uses shell form. Keep in mind that a successful build only creates an image; it does not mean a container is running. This chapter covers the everyday structure of a Dockerfile, from the pinned base image to the start command.</p>

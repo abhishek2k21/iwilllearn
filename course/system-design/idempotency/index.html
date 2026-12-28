@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">A client retries a POST /transfers request 3 times due to a 504 gateway timeout. In 90 seconds: how do you make the endpoint idempotent across concurrent retries?</p>
+      <p class="interview-mode__prompt" lang="en">A payment POST times out and the client retries. In 90 seconds, explain how you guarantee one charge, including two retries arriving at the same moment.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">We check in the database if the order already exists before inserting. If it exists, we return the existing record so it does not create a duplicate.</p>
+          <p lang="en">We can check in the database if payment already exists for that order before charging again. If it exists, we return success, otherwise we process the payment normally.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Require a client Idempotency-Key stored in a unique DB constraint (or Redis SET NX with 24h TTL) before executing side effects. If the same key arrives while IN_PROGRESS, return 409/wait rather than running twice; if COMPLETED, replay the stored response body and status, guarding against payload-mismatch reuse with a request hash.</p>
+          <p lang="en">The client generates one idempotency key per checkout attempt and reuses it on every retry. I store key, request fingerprint, and full response under a unique constraint, so a concurrent duplicate blocks or replays the stored result instead of charging twice. Same key with a different fingerprint gets rejected, and I keep keys at least 24 hours, matching the client retry window.</p>
         </div>
       </div>
     </section>
@@ -288,15 +288,15 @@ after POST twice, orders created=2</code></pre></figure>
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">A client retries a POST /transfers request 3 times due to a 504 gateway timeout. In 90 seconds: how do you make the endpoint idempotent across concurrent retries?</p>
+      <p class="interview-mode__prompt" lang="en">A payment POST times out and the client retries. In 90 seconds, explain how you guarantee one charge, including two retries arriving at the same moment.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">We check in the database if the order already exists before inserting. If it exists, we return the existing record so it does not create a duplicate.</p>
+          <p lang="en">We can check in the database if payment already exists for that order before charging again. If it exists, we return success, otherwise we process the payment normally.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Require a client Idempotency-Key stored in a unique DB constraint (or Redis SET NX with 24h TTL) before executing side effects. If the same key arrives while IN_PROGRESS, return 409/wait rather than running twice; if COMPLETED, replay the stored response body and status, guarding against payload-mismatch reuse with a request hash.</p>
+          <p lang="en">The client generates one idempotency key per checkout attempt and reuses it on every retry. I store key, request fingerprint, and full response under a unique constraint, so a concurrent duplicate blocks or replays the stored result instead of charging twice. Same key with a different fingerprint gets rejected, and I keep keys at least 24 hours, matching the client retry window.</p>
         </div>
       </div>
     </section>

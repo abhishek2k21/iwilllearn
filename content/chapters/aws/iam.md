@@ -6,6 +6,10 @@ description: "IAM decide karta hai kaun si action allowed hai. Sample sirf s3:Li
 tags: ["iam", "aws", "policy"]
 code: none
 template: concept
+interview:
+  prompt: "A developer asks for administrator access just to read one S3 bucket, and last month a leaked key was used from another country. In 90 seconds, explain how you would grant access safely in AWS."
+  junior: "I will create an IAM user, give S3 full access policy, and share the access key with the developer. Later we can reduce permissions if there is any problem in production."
+  senior: "IAM decides by principal, action, and resource: anything not explicitly allowed is denied, and an explicit Deny wins over Allow. So I grant only the needed actions, like s3:GetObject on one bucket prefix, never a wildcard resource for data access, and prefer short-lived role credentials over long-lived user keys because a leaked key works until revoked. Root stays locked away with MFA, and I add a guard such as a permission boundary plus CloudTrail alerts so one bad policy cannot widen access silently."
 ---
 
 ## Why it matters

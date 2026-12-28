@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=stack">stack</a> <a class="tag" href="../../../search/?tag=heap">heap</a> <a class="tag" href="../../../search/?tag=final">final</a> <a class="tag" href="../../../search/?tag=gc">gc</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Production throws OutOfMemoryError after two days, a static list keeps growing, and a teammate suggests System.gc calls and doubling the heap. In 90 seconds: where is the memory going, and what do you do?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Objects are stored in heap and local variables in stack, garbage collector removes unused objects. If memory is full we increase heap size with Xmx and call System.gc to free memory, and finalize method can clean resources before object removal.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Local references live in stack frames, but the objects live on the heap, and the collector only reclaims what is unreachable from GC roots like active stack frames and static fields. A growing static list is a root, so its contents stay live forever; that is a leak, not a sizing problem, and doubling a 512 MB heap only delays the crash while lengthening GC pauses. I take a heap dump, find the retaining path, and bound the structure with a size cap or TTL. System.gc is only a hint that can cause stop-the-world pauses, and finalize is deprecated, so resources close via try-with-resources.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-stack-frame-heap-aur-gc-roots-ko-trace-karna">Stack frame, heap, aur GC roots ko trace karna</a></li><li><a href="#hi-heap-generations-metaspace-aur-sizing-flags">Heap generations, Metaspace, aur sizing flags</a></li><li><a href="#hi-final-finally-aur-finalize-ka-asli-farak"><code>final</code>, <code>finally</code>, aur <code>finalize</code> ka asli farak</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab koi Java service <code>StackOverflowError</code> ya <code>OutOfMemoryError</code> ke saath crash hoti hai, to andaze se fix nahi hota—aapko dekhna padta hai ki JVM memory ka kaun sa hissa bhara aur kyun. Saath hi <code>final</code>, <code>finally</code>, aur <code>finalize</code> dekhne mein ek jaise lagte hain, par Java mein teenon ka kaam bilkul alag hai.</p>
@@ -208,10 +228,30 @@ finally</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=stack">stack</a> <a class="tag" href="../../../search/?tag=heap">heap</a> <a class="tag" href="../../../search/?tag=final">final</a> <a class="tag" href="../../../search/?tag=gc">gc</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Production throws OutOfMemoryError after two days, a static list keeps growing, and a teammate suggests System.gc calls and doubling the heap. In 90 seconds: where is the memory going, and what do you do?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Objects are stored in heap and local variables in stack, garbage collector removes unused objects. If memory is full we increase heap size with Xmx and call System.gc to free memory, and finalize method can clean resources before object removal.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Local references live in stack frames, but the objects live on the heap, and the collector only reclaims what is unreachable from GC roots like active stack frames and static fields. A growing static list is a root, so its contents stay live forever; that is a leak, not a sizing problem, and doubling a 512 MB heap only delays the crash while lengthening GC pauses. I take a heap dump, find the retaining path, and bound the structure with a size cap or TTL. System.gc is only a hint that can cause stop-the-world pauses, and finalize is deprecated, so resources close via try-with-resources.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tracing-the-stack-frame-the-heap-and-gc-roots">Tracing the stack frame, the heap, and GC roots</a></li><li><a href="#en-heap-generations-metaspace-and-sizing-flags">Heap generations, Metaspace, and sizing flags</a></li><li><a href="#en-untangling-final-finally-and-finalize">Untangling <code>final</code>, <code>finally</code>, and <code>finalize</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When a production Java service crashes with <code>StackOverflowError</code> or <code>OutOfMemoryError</code>, you cannot fix it by guessing—you have to know which region of JVM memory ran out and why. On top of that, <code>final</code>, <code>finally</code>, and <code>finalize</code> look like siblings by name, yet they belong to three completely different parts of Java.</p>

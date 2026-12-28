@@ -6,9 +6,9 @@ description: "10M payments a day is about 116/s and 580/s at peak; idempotency k
 tags: [ledger, idempotency, webhook, reconciliation]
 code: java
 interview:
-  prompt: "A user clicks Pay, the PSP charges their card, but the network drops before your server saves the response. In 90 seconds: how do you prevent double-charges and reconcile state?"
-  junior: "We save the payment in the database before calling the payment gateway, and if it times out we ask the user to try again and check the status later."
-  senior: "Assign a deterministic Idempotency-Key per payment attempt, persist a PENDING ledger row (double-entry) before calling the PSP, and treat timeouts as UNKNOWN—never retry with a new key. Resolve via async PSP webhooks + a 15-minute reconciliation job, using optimistic locking on state transitions."
+  prompt: "Design payments for 10 million transactions a day. In 90 seconds, cover double-charge prevention, the ledger, and a webhook that arrives twice or out of order."
+  junior: "We will call the payment gateway API to charge the card and update payment status in our database. Webhook will confirm success, and we will store transaction details for records."
+  senior: "Average load is only about 116 payments per second, 580 at peak, so correctness beats raw scale. One idempotency key per checkout, stored with fingerprint and result, is also sent to the PSP so retries never double-charge. Money moves as double-entry ledger lines in paise that sum to zero, status changes only on verified webhooks, and duplicate or out-of-order webhooks are deduped by event ID and reconciled daily."
 ---
 
 ## Why it matters

@@ -7,9 +7,9 @@ tags: [ioc, di, constructor]
 template: concept
 code: java
 interview:
-  prompt: "Your Spring Boot service has two PaymentGateway beans and a circular dependency between OrderService and UserService. In 90 seconds: why do you prefer constructor injection and how do you fix both issues?"
-  junior: "I use @Autowired on fields because it is shorter, and add @Lazy or @Primary to fix any startup errors."
-  senior: "Constructor injection guarantees immutable final fields, explicit dependencies, and plain JUnit testing without Spring context—and it surfaces circular dependencies immediately at boot instead of hiding them. Disambiguate multiple beans with @Qualifier (or @Primary for a true default), and break cycles by extracting a shared collaborator or domain event."
+  prompt: "Your service uses field injection, a unit test cannot swap its payment client, and startup now fails because two beans implement the same interface. In 90 seconds: what do you change, and why?"
+  junior: "Field injection is easy because Spring fills it with Autowired. For two beans we can add Primary on one, and in the test we can use reflection or start Spring to set the field."
+  senior: "I move required dependencies into the constructor and mark them final, so the object cannot exist half-built and a plain test can pass a fake without Spring or reflection. The container still creates one shared singleton instance, so the bean must stay stateless. For two candidates I use Qualifier at the injection point to name the intended one, reserving Primary for a true default. If that exposes a circular dependency, I split the shared work into a third bean instead of hiding the cycle with lazy injection."
 ---
 
 ## Why it matters

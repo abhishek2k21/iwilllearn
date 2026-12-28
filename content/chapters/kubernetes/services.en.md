@@ -6,6 +6,10 @@ description: "A Service gives pods one stable name and a virtual IP. The selecto
 tags: ["kubernetes", "service", "clusterip"]
 code: none
 template: concept
+interview:
+  prompt: "Pods keep getting new IPs after every restart, yet other services still reach your app by one name, and sometimes that name resolves but requests hang. Explain in 90 seconds how a Service routes traffic and how you would debug the hang."
+  junior: "Service gives a stable IP and load balances between pods. If it is not working, I will check the port number and restart the pods, then it should start working again."
+  senior: "A Service is a stable ClusterIP and DNS name; its selector matches pod labels, and only ready pods become endpoints, so clients use the Service port while traffic forwards to targetPort even as pod IPs churn. ClusterIP stays internal, NodePort opens a node port in the 30000 range, and LoadBalancer pays for a cloud load balancer. If the name resolves but hangs, I check endpoints first: an empty list means a selector typo or failing readiness, not a DNS problem."
 ---
 
 ## Why it matters

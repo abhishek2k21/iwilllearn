@@ -6,9 +6,9 @@ description: "ACID transactions, isolation-level matrix, SELECT ... FOR UPDATE, 
 tags: ["sql","transaction","acid","isolation","deadlock"]
 code: java
 interview:
-  prompt: "Two concurrent transfers read balance=1000, both check >= 800, and both deduct 800 leaving -600 under READ COMMITTED. In 90 seconds: why did that happen and how do you prevent lost updates?"
-  junior: "We wrap the select and update inside @Transactional so the database isolates them and rolls back if anything goes wrong."
-  senior: "Under READ COMMITTED, each SELECT sees the latest committed snapshot, so two transactions both read 1000 before either commits (write skew / lost update). Fix with pessimistic locking (SELECT ... FOR UPDATE), atomic conditional update (UPDATE accounts SET balance = balance - 800 WHERE id = ? AND balance >= 800), or optimistic @Version retries—never SERIALIZABLE everywhere without retry handling."
+  prompt: "Two users book the last seat or transfer money at the same time. In 90 seconds: ACID, isolation level choice, SELECT FOR UPDATE, and how you avoid deadlocks."
+  junior: "Transaction means all operations succeed or all rollback. ACID is atomicity, consistency, isolation, durability. We can use SELECT FOR UPDATE to lock the row so other user waits."
+  senior: "Wrap debit and credit in one transaction so atomicity and durability hold, with constraints keeping consistency. READ COMMITTED, the Postgres default, blocks dirty reads but still allows non-repeatable reads, so for the last seat I lock the row with SELECT FOR UPDATE and re-check availability after acquiring it; the second transaction waits instead of overwriting, preventing lost update. Trade-off is lower concurrency and possible deadlock, so lock rows in a fixed id order, keep transactions short, and retry on serialization or deadlock abort."
 ---
 
 ## Why it matters

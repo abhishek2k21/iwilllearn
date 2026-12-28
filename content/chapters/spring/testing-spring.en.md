@@ -7,9 +7,9 @@ tags: [junit, mockito, webmvctest]
 template: concept
 code: java
 interview:
-  prompt: "Your Spring Boot test suite takes 4 minutes because every test uses @SpringBootTest. In 90 seconds: how do you split unit, slice, and integration tests?"
-  junior: "We use @SpringBootTest on all test classes with H2 database and Mockito mocks so everything runs with the real Spring context."
-  senior: "Keep 70%+ as plain JUnit 5 + Mockito unit tests (<50ms, no Spring context). Use @WebMvcTest with @MockitoBean for controller/security slices, @DataJpaTest with @ServiceConnection Testcontainers Postgres for real SQL/Flyway checks, and reserve @SpringBootTest for 2–3 end-to-end smoke flows."
+  prompt: "Your suite is slow because every test boots the full application, yet a Postgres-specific query still failed in production after passing on H2. In 90 seconds: how do you restructure the tests?"
+  junior: "SpringBootTest is safest because it loads everything like production, so we keep it for all tests. For database we use DataJpaTest with H2, it is same SQL mostly, and mocking repository will cover remaining cases."
+  senior: "I match the test slice to the risk: Mockito unit tests for service logic, where the mock only supplies data and the assertion is on the real result, never the stub. WebMvcTest covers routes, JSON fields and status codes with the repository stubbed, importing the security config when I claim a 403 rule is tested. DataJpaTest on H2 suits basic derived queries, but dialect-specific SQL needs Testcontainers with real Postgres and Replace.NONE, otherwise assertions quietly run on H2 while the container sits unused. Full SpringBootTest stays rare, for wiring only, so the suite runs on each commit."
 ---
 
 ## Why it matters

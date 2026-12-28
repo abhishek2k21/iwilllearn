@@ -6,9 +6,9 @@ description: Exceptions throw, try/catch, finally, aur try-with-resources se fai
 tags: [exceptions, try, checked]
 template: concept
 interview:
-  prompt: "A method catches Exception, logs it, and returns null; another wraps FileInputStream without try-with-resources. In 90 seconds: how do you handle checked vs unchecked exceptions and resource cleanup?"
-  junior: "We catch Exception so the app does not crash, and close files in a finally block so there are no leaks."
-  senior: "Never swallow Exception and return null (turns a failure into a delayed NullPointerException); use checked exceptions only when the caller can meaningfully recover, and unchecked domain exceptions otherwise. Always use try-with-resources (AutoCloseable) so streams close deterministically without masking the primary exception via suppressed exceptions."
+  prompt: "A file-reading method catches Exception with an empty block, sometimes leaves the file open, and a return inside finally hides the real error. In 90 seconds: how do you rewrite its failure handling?"
+  junior: "We catch Exception so program does not crash, and close file in finally block. Return in finally is okay because finally always executes, and checked exception we can declare throws Exception on method to handle all cases."
+  senior: "An empty catch swallows the failure and lets corrupted state keep running, so I catch the specific exception I can handle, log or wrap it with its cause preserved, and let programming bugs surface as unchecked exceptions. Resources go in try-with-resources, which closes all 2 files in reverse order even when the read throws, so no manual close can be skipped. Nothing returns from finally, because that silently overrides the try result and any exception in flight. Checked exceptions are for recoverable conditions the caller must decide on, declared narrowly, never a blanket throws Exception."
 ---
 
 ## Why it matters

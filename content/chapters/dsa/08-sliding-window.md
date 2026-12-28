@@ -5,9 +5,9 @@ section: dsa
 description: Fixed window ka sabse bada sum, aur sabse lambi substring bina repeat letter ke.
 tags: [sliding-window, substring]
 interview:
-  prompt: "Find the longest substring without repeating characters in a stream of 1M chars. In 90 seconds: how does a sliding window stay O(N), and what breaks if the input has negative numbers (for subarray sum)?"
-  junior: "We expand the right pointer and if we see a duplicate we reset the window from the start, checking all substrings in O(N^2) worst case."
-  senior: "Maintain a window [left, right] with a last-seen index map/array (int[128] for ASCII): on duplicate, jump left = Math.max(left, lastSeen[c] + 1) so each pointer moves at most N times -> O(N) time, O(1) ASCII space. Crucial guard: shrinking sliding window works only for monotonic conditions (positive numbers); negative numbers in subarray-sum require prefix-sum + HashMap instead."
+  prompt: "Find the maximum sum of any k consecutive numbers, and the longest substring without repeating characters. In 90 seconds: how does the window slide, and when does the left edge jump?"
+  junior: "We maintain a window and add new element and remove old element, so we do not sum again and again. For substring we use set and remove duplicates. Complexity is O(n)."
+  senior: "Fixed window keeps a running sum: add a[i], subtract a[i-k], an O(1) update instead of re-summing k elements, so total O(n) time and O(1) space versus O(nk) brute force. For the variable window, store last seen index per character and jump left past the previous copy, never restarting at zero. Guard k greater than n and k less than 1, and only move left forward, otherwise a stale index outside the window shrinks it wrongly."
 ---
 
 ## Why it matters

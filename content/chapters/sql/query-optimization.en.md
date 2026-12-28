@@ -6,9 +6,9 @@ description: "Read EXPLAIN and EXPLAIN ANALYZE in PostgreSQL, MySQL, and SQLite,
 tags: ["sql","explain","index","analyze","optimization"]
 code: none
 interview:
-  prompt: "A query filtering WHERE LOWER(email) = 'a@b.com' AND created_at >= '2026-01-01' takes 4 seconds on 10M rows despite an index on (email, created_at). In 90 seconds: how do you diagnose and fix it?"
-  junior: "We should run EXPLAIN and maybe add more indexes or increase database RAM so the query runs faster."
-  senior: "Run EXPLAIN (ANALYZE, BUFFERS) and check for Seq Scan: wrapping email in LOWER(email) makes the B-tree index non-sargable, and SELECT * forces extra heap fetches. Fix with a functional/expression index on LOWER(email) (or citext), keep equality columns before range columns in composite indexes, and use keyset pagination instead of high-OFFSET."
+  prompt: "An endpoint query is slow on a table with ten million rows. In 90 seconds: your first steps with EXPLAIN, how you read the plan, and two common reasons an index is not used."
+  junior: "We will run EXPLAIN to see if index is used or full table scan is happening. If scan is there, we create index on the column used in WHERE clause. Also avoid SELECT star."
+  senior: "Do not guess an index first: run EXPLAIN, and EXPLAIN ANALYZE for real rows and timing, checking Seq Scan versus Index Scan in Postgres or type ALL versus ref or range in MySQL, plus estimated versus actual rows. A plain index is skipped when a function wraps the column, like LOWER(name), unless an expression index exists, and stale statistics can make the planner choose a scan, so refresh with ANALYZE or ANALYZE TABLE in MySQL. Trade-off: each index speeds reads but slows writes and uses storage, so verify the plan changed after adding one."
 ---
 
 ## Why it matters

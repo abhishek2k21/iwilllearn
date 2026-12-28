@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Your service inserts and deletes from the middle of a 100K-element ArrayList on every request, causing latency spikes. In 90 seconds: ArrayList vs LinkedList — which do you pick and why?</p>
+      <p class="interview-mode__prompt" lang="en">Removing items inside a for-each loop throws ConcurrentModificationException, remove(1) deleted the wrong element from a List of Integer, and random access on a LinkedList is slow. In 90 seconds: explain and fix each one.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">ArrayList is backed by an array so middle inserts are O(N), while LinkedList has O(1) insert/delete, so we should switch to LinkedList.</p>
+          <p lang="en">For-each loop is not allowing remove, so we can use normal for loop with index. Remove 1 removes value 1 from list, maybe list was sorted differently. LinkedList is faster for insert and delete, so we should use it for large data.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">ArrayList gives O(1) random access and CPU cache locality (~24 bytes overhead total vs ~40 bytes per LinkedList node); LinkedList still pays O(N) pointer-chasing to find the middle index, so it's almost never faster in practice. Keep ArrayList for read-heavy/append workloads, or switch to ArrayDeque/HashSet/TreeMap if you actually need O(1) queue ends or O(log N) ordered removals.</p>
+          <p lang="en">The for-each iterator detects structural change behind its back, so I remove through Iterator.remove or use removeIf. On a List of Integer, remove(1) picks the index overload and deletes the second element; deleting the value needs Integer.valueOf(1). ArrayList reads by index in O(1) and grows by about 1.5 times, making appends amortized O(1), while LinkedList walks nodes in O(n) for get and pays extra pointer memory per element. So ArrayList is my default, presized when roughly 10000 elements are coming, and LinkedList only for a measured end-only queue workload.</p>
         </div>
       </div>
     </section>
@@ -351,15 +351,15 @@ visit B
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Your service inserts and deletes from the middle of a 100K-element ArrayList on every request, causing latency spikes. In 90 seconds: ArrayList vs LinkedList — which do you pick and why?</p>
+      <p class="interview-mode__prompt" lang="en">Removing items inside a for-each loop throws ConcurrentModificationException, remove(1) deleted the wrong element from a List of Integer, and random access on a LinkedList is slow. In 90 seconds: explain and fix each one.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">ArrayList is backed by an array so middle inserts are O(N), while LinkedList has O(1) insert/delete, so we should switch to LinkedList.</p>
+          <p lang="en">For-each loop is not allowing remove, so we can use normal for loop with index. Remove 1 removes value 1 from list, maybe list was sorted differently. LinkedList is faster for insert and delete, so we should use it for large data.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">ArrayList gives O(1) random access and CPU cache locality (~24 bytes overhead total vs ~40 bytes per LinkedList node); LinkedList still pays O(N) pointer-chasing to find the middle index, so it's almost never faster in practice. Keep ArrayList for read-heavy/append workloads, or switch to ArrayDeque/HashSet/TreeMap if you actually need O(1) queue ends or O(log N) ordered removals.</p>
+          <p lang="en">The for-each iterator detects structural change behind its back, so I remove through Iterator.remove or use removeIf. On a List of Integer, remove(1) picks the index overload and deletes the second element; deleting the value needs Integer.valueOf(1). ArrayList reads by index in O(1) and grows by about 1.5 times, making appends amortized O(1), while LinkedList walks nodes in O(n) for get and pays extra pointer memory per element. So ArrayList is my default, presized when roughly 10000 elements are coming, and LinkedList only for a measured end-only queue workload.</p>
         </div>
       </div>
     </section>

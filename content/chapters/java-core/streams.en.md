@@ -6,9 +6,9 @@ description: A Stream processes collections via lazy intermediate operations (fi
 tags: [stream, filter, map, reduce]
 template: concept
 interview:
-  prompt: "A teammate converted a hot loop processing 500 items into parallelStream() and added side-effect mutations to an ArrayList. In 90 seconds: what breaks and when should you use Streams?"
-  junior: "parallelStream() uses multiple threads so it is faster for lists. We just need to be careful or use synchronized when adding elements."
-  senior: "Mutating a shared ArrayList inside parallelStream() causes race conditions and lost elements, and for 500 items ForkJoinPool splitting overhead makes parallel slower than a plain for-loop. Use sequential streams for readable filter/map/collect pipelines with pure stateless lambdas, and reserve parallelStream() for CPU-bound 100K+ element workloads."
+  prompt: "A pipeline of filter and map prints nothing, reusing the same stream throws IllegalStateException, and a search over a million rows should stop at the first match. In 90 seconds: explain what the stream is actually doing."
+  junior: "Stream processes the list with filter and map, maybe terminal operation is missing so nothing runs. We can store stream in variable and reuse it for count and collect, and use parallel stream to make search faster."
+  senior: "Intermediate operations like filter and map are lazy: they only record a recipe; nothing runs until a terminal operation such as collect or count pulls elements through, one at a time, without mutating the source. A stream is single-use, so after the terminal call I build a fresh pipeline instead of reusing the variable. For the search I use anyMatch or findFirst, which short-circuit at the first match, not after scanning all million rows. Lambdas stay free of side effects, and sorted, distinct and groupingBy are stateful and buffer elements, costing memory a plain filter does not."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Har partition ka offset 0 se shuru hota hai. Same key same partiti
 tags: ["kafka", "partition", "key", "offset"]
 code: none
 template: concept
+interview:
+  prompt: "Order events for the same customer must stay in sequence, but one big customer is slowing down all consumers. In 90 seconds, explain how partitions and keys work and how you would fix the hot partition."
+  junior: "Kafka splits a topic into partitions for parallel processing, and offset is the message number. I will increase partitions and consumers, then ordering and speed both will improve."
+  senior: "Each partition is its own ordered log with offsets starting at 0, and the key decides the partition, so one customer key keeps order but also pins all that traffic to one consumer, creating a hot partition. Adding partitions helps parallelism only up to consumer count, and changing the count remaps keys, breaking per-key order across the change. I would pick a higher-cardinality key or split the hot customer with a sub-key, keep retries idempotent to avoid reordering, and monitor per-partition lag, not just total lag."
 ---
 
 ## Why it matters

@@ -5,9 +5,9 @@ section: dsa
 description: Preorder, inorder, postorder, level order, height, and diameter on a binary tree.
 tags: [tree, traversal, bfs]
 interview:
-  prompt: "You need to validate a Binary Search Tree and compute its height for 100K nodes. In 90 seconds: what is the classic BST validation bug and how do you avoid stack overflow on skewed trees?"
-  junior: "For every node we check left.val < node.val < right.val recursively, and compute 1 + max(height(left), height(right))."
-  senior: "Checking only immediate children fails when a right-subtree descendant violates an ancestor bound (e.g., 5 -> right 10 -> left 2). Pass (min, max) Long bounds down DFS (or check strictly increasing inorder traversal) in O(N) time, and on skewed trees (depth 100K) use iterative stack/BFS instead of recursion to prevent StackOverflowError."
+  prompt: "Print a binary tree in preorder, inorder, postorder and level order. In 90 seconds: what changes between them, what space does each use, and what breaks on a skewed tree?"
+  junior: "Preorder is root left right, inorder is left root right, postorder is left right root. Level order uses queue. All traversals are O(n) time."
+  senior: "The three depth-first orders are the same recursion, only the visit position moves: before, between, or after the children, so each is O(n) time with O(h) call-stack space where h is height. Level order swaps recursion for a queue, O(n) time but O(w) space for the widest level. The edge case is a skewed tree where h equals n, so recursion can overflow the stack; then use an explicit stack or iterative walk, and always return on null instead of printing it."
 ---
 
 ## Why it matters

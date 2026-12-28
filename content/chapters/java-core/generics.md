@@ -6,9 +6,9 @@ description: Generics <T> aur bounds (<T extends Comparable<T>>) ke saath compil
 tags: [generics, erasure, bounds]
 template: concept
 interview:
-  prompt: "Why does List<Dog> not extend List<Animal> in Java, and when do you use <? extends T> vs <? super T>? Answer in 90 seconds."
-  junior: "Generics enforce type safety at compile time. Extends means subclasses and super means parent classes, so we use them when we want flexible types."
-  senior: "Java generics are invariant (unlike arrays) because if List<Dog> were a List<Animal>, you could insert a Cat and cause heap pollution at runtime (erasure). Follow PECS: Producer Extends (<? extends T> when reading T safely), Consumer Super (<? super T> when writing T safely), as in Collections.copy(dest<? super T>, src<? extends T>)."
+  prompt: "A method taking List of Number rejects a List of Integer, a raw list lets a wrong type in and crashes later with ClassCastException, and new T does not compile. In 90 seconds: explain all three."
+  junior: "Generics give type safety, so List of Integer should be accepted where Number is expected because Integer extends Number. Raw list is old style but works, and new T fails because compiler does not know which constructor to call."
+  senior: "Generics are invariant, so List of Integer is not a List of Number, otherwise code could add a Double through the Number view and corrupt the list. I use wildcards with PECS: extends when the method only reads Numbers out, super when it only writes Integers in. A raw list switches off compile-time checks, so the wrong type enters silently and explodes as ClassCastException far from the mistake, raw types never pass review. Erasure explains new T: after checking, type arguments are removed and one Box class serves every T at runtime, so the JVM cannot construct a T it no longer knows."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Deployment ek pod template se fixed count zinda rakhta hai. Ek pod
 tags: ["kubernetes", "deployment", "replica"]
 code: none
 template: concept
+interview:
+  prompt: "You deploy a new version of a service running 3 replicas and users see errors for two minutes, then it recovers. Explain in 90 seconds how a Deployment rolls out, self-heals, and how you would prevent that error window."
+  junior: "Deployment creates 3 pods and if one dies Kubernetes makes a new one. For update, it replaces pods one by one, so there should be no downtime if replicas are more than one."
+  senior: "The Deployment controller drives actual state toward replicas through a ReplicaSet, replacing dead pods to hold the count. A rolling update bounds surge and unavailability, say maxUnavailable 0 with maxSurge 1, so capacity never drops below 3, at the cost of one extra pod during rollout. That only helps if readiness probes gate traffic, because a running but unready pod still takes requests; I also set a progress deadline and keep kubectl rollout undo ready if the new ReplicaSet stalls."
 ---
 
 ## Why it matters

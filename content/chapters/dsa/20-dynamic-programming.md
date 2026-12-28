@@ -5,9 +5,9 @@ section: dsa
 description: Stairs memo aur tabulation, 0/1 knapsack, Kadane, LCS, Coin Change, Edit Distance, aur LIS.
 tags: [dp, knapsack, stairs]
 interview:
-  prompt: "Your recursive Coin Change / Climbing Stairs solution times out at N=45. In 90 seconds: how do you move from recursion to O(N) space-optimized DP?"
-  junior: "Recursion recalculates the same values, so we add a HashMap to cache results and make it faster."
-  senior: "Identify overlapping subproblems and optimal substructure, memoize top-down in O(N) time/space, then convert to bottom-up tabulation to eliminate recursion stack overflow risk. Finally, when each state depends only on the last 1–2 rows/values (e.g., dp[i-1], dp[i-2]), compress space from O(N) to O(1) while guarding base cases (amount=0, impossible=INF)."
+  prompt: "Count ways to climb n stairs taking 1 or 2 steps, and solve 0/1 knapsack. In 90 seconds: state, recurrence, memo versus tabulation, and why knapsack capacity loops backwards."
+  junior: "DP means we store previous results so we do not calculate again. Stairs answer is ways of n-1 plus ways of n-2. Knapsack we take item or skip item and take maximum."
+  senior: "Define state first: ways(n) equals ways(n-1) plus ways(n-2), and knapsack dp[c] is best value within capacity c. Memoization fills states top-down, tabulation bottom-up; both turn exponential recursion into O(n) for stairs, where only two variables are needed for O(1) space. Knapsack is O(items times capacity) and must iterate capacity backwards, otherwise one item is reused in the same round like unbounded knapsack. Guard overflow: stairs counts exceed 32-bit int by n equals 46, so use long."
 ---
 
 ## Why it matters

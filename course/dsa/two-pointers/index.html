@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Given a sorted array of 100K integers, find two numbers summing to target in O(1) extra space. In 90 seconds: why do two pointers beat hashing here, and how do you avoid duplicate pairs?</p>
+      <p class="interview-mode__prompt" lang="en">Given a sorted array, check if any pair sums to a target in 90 seconds: explain which pointer moves and why, what breaks if the array is unsorted, and the cost if you must sort first.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">We can use a HashMap to check target - num in O(N) time, or two nested loops if we cannot use extra memory.</p>
+          <p lang="en">I will take two pointers from both ends. If sum is less than target I move left, if more I move right. It is O(n) because we traverse only once.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">On an already sorted array, opposite-end two pointers (left=0, right=n-1) achieve O(N) time and O(1) space (beating HashMap's O(N) memory and hash overhead). Move left++ when sum &lt; target and right-- when sum &gt; target; for 3Sum/unique pairs, skip adjacent equal elements after finding a match so duplicates never enter the result.</p>
+          <p lang="en">Sorted order is the mechanism: if a[i] plus a[j] is below target, a[i] cannot pair with any smaller right partner, so i retires forever, and symmetrically for j. That gives O(n) time and O(1) extra space, but only if input is already sorted; sorting first costs O(n log n) and loses original indexes, so for unsorted data a hash set is usually better. Guard i less than j so an element never pairs with itself.</p>
         </div>
       </div>
     </section>
@@ -327,15 +327,15 @@ false</code></pre></figure>
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Given a sorted array of 100K integers, find two numbers summing to target in O(1) extra space. In 90 seconds: why do two pointers beat hashing here, and how do you avoid duplicate pairs?</p>
+      <p class="interview-mode__prompt" lang="en">Given a sorted array, check if any pair sums to a target in 90 seconds: explain which pointer moves and why, what breaks if the array is unsorted, and the cost if you must sort first.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">We can use a HashMap to check target - num in O(N) time, or two nested loops if we cannot use extra memory.</p>
+          <p lang="en">I will take two pointers from both ends. If sum is less than target I move left, if more I move right. It is O(n) because we traverse only once.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">On an already sorted array, opposite-end two pointers (left=0, right=n-1) achieve O(N) time and O(1) space (beating HashMap's O(N) memory and hash overhead). Move left++ when sum &lt; target and right-- when sum &gt; target; for 3Sum/unique pairs, skip adjacent equal elements after finding a match so duplicates never enter the result.</p>
+          <p lang="en">Sorted order is the mechanism: if a[i] plus a[j] is below target, a[i] cannot pair with any smaller right partner, so i retires forever, and symmetrically for j. That gives O(n) time and O(1) extra space, but only if input is already sorted; sorting first costs O(n log n) and loses original indexes, so for unsorted data a hash set is usually better. Guard i less than j so an element never pairs with itself.</p>
         </div>
       </div>
     </section>

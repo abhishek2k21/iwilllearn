@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Checkout calls are timing out because sending confirmation emails and updating analytics takes 3 seconds synchronously. In 90 seconds: how do you decouple this with a message queue safely?</p>
+      <p class="interview-mode__prompt" lang="en">A report API takes 30 seconds per export and traffic spikes 10x at month end. In 90 seconds, design the queue, size the workers, and handle a worker crash.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">We put a Kafka or RabbitMQ queue in the middle so the API returns fast. A worker reads messages from the queue and sends the email in the background.</p>
+          <p lang="en">We will put export jobs in a message queue and workers will process them in background. The API will respond quickly and users can download the report when it is ready.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Write the order + outbox row in one DB transaction, publish asynchronously to Kafka partitioned by orderId, and return HTTP 202 in &lt;50ms. Workers use at-least-once delivery with idempotency keys, exponential backoff, and a DLQ after 5 failures so poison pills never block a partition.</p>
+          <p lang="en">The API stores the job, enqueues it, and returns 202 immediately; the wait moves to a measurable backlog. If 3,000 jobs arrive and workers finish 50 per second, drain time is 60 seconds, so I autoscale on queue depth and oldest-message age. Visibility timeout must exceed job time, consumers are idempotent for redelivery, and poison jobs go to a dead-letter queue.</p>
         </div>
       </div>
     </section>
@@ -280,15 +280,15 @@ side effects with idempotency=1</code></pre></figure>
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Checkout calls are timing out because sending confirmation emails and updating analytics takes 3 seconds synchronously. In 90 seconds: how do you decouple this with a message queue safely?</p>
+      <p class="interview-mode__prompt" lang="en">A report API takes 30 seconds per export and traffic spikes 10x at month end. In 90 seconds, design the queue, size the workers, and handle a worker crash.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">We put a Kafka or RabbitMQ queue in the middle so the API returns fast. A worker reads messages from the queue and sends the email in the background.</p>
+          <p lang="en">We will put export jobs in a message queue and workers will process them in background. The API will respond quickly and users can download the report when it is ready.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Write the order + outbox row in one DB transaction, publish asynchronously to Kafka partitioned by orderId, and return HTTP 202 in &lt;50ms. Workers use at-least-once delivery with idempotency keys, exponential backoff, and a DLQ after 5 failures so poison pills never block a partition.</p>
+          <p lang="en">The API stores the job, enqueues it, and returns 202 immediately; the wait moves to a measurable backlog. If 3,000 jobs arrive and workers finish 50 per second, drain time is 60 seconds, so I autoscale on queue depth and oldest-message age. Visibility timeout must exceed job time, consumers are idempotent for redelivery, and poison jobs go to a dead-letter queue.</p>
         </div>
       </div>
     </section>

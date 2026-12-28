@@ -5,6 +5,10 @@ section: system-design
 description: "Single-leader, multi-leader aur leaderless replication, sync vs async, replication lag, session guarantees, aur failover split-brain."
 tags: ["replication","replica","lag"]
 code: java
+interview:
+  prompt: "Users place an order, refresh, and see it missing, though reads run on replicas. In 90 seconds, explain replication lag and fix the read-your-writes problem."
+  junior: "We will use master-slave replication for scaling reads. Writes go to master and reads go to slaves, and if one slave fails, another slave can take its place for availability."
+  senior: "The leader commits to its WAL and followers replay it, so a follower 40 ms behind honestly does not have the new order yet. At 5,000 writes per second that lag is about 200 writes at risk if the leader dies. I route the confirmation read to the leader, or wait for the follower to reach the write LSN, and keep catalog reads on replicas where staleness is acceptable."
 ---
 
 ## Why it matters

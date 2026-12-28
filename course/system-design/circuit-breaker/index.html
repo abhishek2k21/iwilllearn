@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">A downstream tax API is hanging for 10 seconds per call and exhausting your caller threads. In 90 seconds: how does a circuit breaker protect your service, and what breaks in HALF_OPEN?</p>
+      <p class="interview-mode__prompt" lang="en">A recommendations service starts timing out and is exhausting your API threads. In 90 seconds, design the circuit breaker and its fallback.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">We wrap the API call in a circuit breaker with a 50% failure threshold. When it opens, requests fail fast, and after a few seconds it lets requests through again.</p>
+          <p lang="en">We will add a circuit breaker with Resilience4j. If the service fails many times, the breaker opens and we return a default response until the service becomes healthy again.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Pair a 2s per-call timeout with a breaker (window=20 calls, failureThreshold=50%, cooldown=30s) so failing dependencies trip OPEN and fast-fail in &lt;1ms. In HALF_OPEN, cap probe permits (e.g., 2) and always release permits in a finally block—otherwise an exception or interrupt wedges HALF_OPEN at 0 permits forever.</p>
+          <p lang="en">I open the breaker when failures exceed 50 percent over a 20-call window, with a minimum call count so 4 early failures do not trip it, and I count timeouts and 5xx, not client 400s. While open, calls fast-fail to a cached or empty recommendation instead of holding threads. After cooldown, only 3 half-open probes test recovery, so a still-broken service is not flooded.</p>
         </div>
       </div>
     </section>
@@ -300,15 +300,15 @@ fixed version: permits left=3, probe failures=3, decision=reopen</code></pre></f
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">A downstream tax API is hanging for 10 seconds per call and exhausting your caller threads. In 90 seconds: how does a circuit breaker protect your service, and what breaks in HALF_OPEN?</p>
+      <p class="interview-mode__prompt" lang="en">A recommendations service starts timing out and is exhausting your API threads. In 90 seconds, design the circuit breaker and its fallback.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">We wrap the API call in a circuit breaker with a 50% failure threshold. When it opens, requests fail fast, and after a few seconds it lets requests through again.</p>
+          <p lang="en">We will add a circuit breaker with Resilience4j. If the service fails many times, the breaker opens and we return a default response until the service becomes healthy again.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Pair a 2s per-call timeout with a breaker (window=20 calls, failureThreshold=50%, cooldown=30s) so failing dependencies trip OPEN and fast-fail in &lt;1ms. In HALF_OPEN, cap probe permits (e.g., 2) and always release permits in a finally block—otherwise an exception or interrupt wedges HALF_OPEN at 0 permits forever.</p>
+          <p lang="en">I open the breaker when failures exceed 50 percent over a 20-call window, with a minimum call count so 4 early failures do not trip it, and I count timeouts and 5xx, not client 400s. While open, calls fast-fail to a cached or empty recommendation instead of holding threads. After cooldown, only 3 half-open probes test recovery, so a still-broken service is not flooded.</p>
         </div>
       </div>
     </section>

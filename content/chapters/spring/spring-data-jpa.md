@@ -7,9 +7,9 @@ tags: [jpa, entity, repository, page]
 template: concept
 code: java
 interview:
-  prompt: "Your GET /orders endpoint fires 101 SQL queries for 100 orders and opens DB connections during JSON serialization. In 90 seconds: how do you fix N+1 queries and connection hogging?"
-  junior: "We can change the relationship to FetchType.EAGER so Hibernate loads everything together, and keep open-in-view enabled so lazy fields don't fail."
-  senior: "Never switch to EAGER globally (causes Cartesian explosion on unrelated queries). Disable spring.jpa.open-in-view=false so DB connections close before view/JSON rendering, and fix the specific query with @EntityGraph or JOIN FETCH (or batch_fetch_size=50 for paginated collections), reducing 101 queries to 1–2."
+  prompt: "Listing 100 orders with their items fires over 100 SQL queries and the page takes seconds. In 90 seconds: what is happening, and how do you fix it without loading the whole database?"
+  junior: "This is the N plus 1 problem because items are lazy loaded in a loop. We can make the relation eager fetching, then JPA will load orders and items together in one query and it will be fast."
+  senior: "One query loads 100 orders and then each lazy items collection fires its own query, so 101 round trips. Eager is the wrong fix because it loads items on every order query forever, and ManyToOne already defaults to eager, which is why I write LAZY explicitly on both sides. For this screen I fetch exactly what it needs with JOIN FETCH or EntityGraph, or a DTO projection, and I count queries in a test so N plus 1 cannot return silently. With pagination I page the ids first, because fetch-joining a collection with a page limit can pull far more rows into memory than the page size suggests."
 ---
 
 ## Why it matters

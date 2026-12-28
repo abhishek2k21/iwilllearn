@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Your recursive Coin Change / Climbing Stairs solution times out at N=45. In 90 seconds: how do you move from recursion to O(N) space-optimized DP?</p>
+      <p class="interview-mode__prompt" lang="en">Count ways to climb n stairs taking 1 or 2 steps, and solve 0/1 knapsack. In 90 seconds: state, recurrence, memo versus tabulation, and why knapsack capacity loops backwards.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">Recursion recalculates the same values, so we add a HashMap to cache results and make it faster.</p>
+          <p lang="en">DP means we store previous results so we do not calculate again. Stairs answer is ways of n-1 plus ways of n-2. Knapsack we take item or skip item and take maximum.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Identify overlapping subproblems and optimal substructure, memoize top-down in O(N) time/space, then convert to bottom-up tabulation to eliminate recursion stack overflow risk. Finally, when each state depends only on the last 1–2 rows/values (e.g., dp[i-1], dp[i-2]), compress space from O(N) to O(1) while guarding base cases (amount=0, impossible=INF).</p>
+          <p lang="en">Define state first: ways(n) equals ways(n-1) plus ways(n-2), and knapsack dp[c] is best value within capacity c. Memoization fills states top-down, tabulation bottom-up; both turn exponential recursion into O(n) for stairs, where only two variables are needed for O(1) space. Knapsack is O(items times capacity) and must iterate capacity backwards, otherwise one item is reused in the same round like unbounded knapsack. Guard overflow: stairs counts exceed 32-bit int by n equals 46, so use long.</p>
         </div>
       </div>
     </section>
@@ -482,15 +482,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Your recursive Coin Change / Climbing Stairs solution times out at N=45. In 90 seconds: how do you move from recursion to O(N) space-optimized DP?</p>
+      <p class="interview-mode__prompt" lang="en">Count ways to climb n stairs taking 1 or 2 steps, and solve 0/1 knapsack. In 90 seconds: state, recurrence, memo versus tabulation, and why knapsack capacity loops backwards.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">Recursion recalculates the same values, so we add a HashMap to cache results and make it faster.</p>
+          <p lang="en">DP means we store previous results so we do not calculate again. Stairs answer is ways of n-1 plus ways of n-2. Knapsack we take item or skip item and take maximum.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Identify overlapping subproblems and optimal substructure, memoize top-down in O(N) time/space, then convert to bottom-up tabulation to eliminate recursion stack overflow risk. Finally, when each state depends only on the last 1–2 rows/values (e.g., dp[i-1], dp[i-2]), compress space from O(N) to O(1) while guarding base cases (amount=0, impossible=INF).</p>
+          <p lang="en">Define state first: ways(n) equals ways(n-1) plus ways(n-2), and knapsack dp[c] is best value within capacity c. Memoization fills states top-down, tabulation bottom-up; both turn exponential recursion into O(n) for stairs, where only two variables are needed for O(1) space. Knapsack is O(items times capacity) and must iterate capacity backwards, otherwise one item is reused in the same round like unbounded knapsack. Guard overflow: stairs counts exceed 32-bit int by n equals 46, so use long.</p>
         </div>
       </div>
     </section>

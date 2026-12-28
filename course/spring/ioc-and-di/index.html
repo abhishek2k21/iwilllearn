@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Your Spring Boot service has two PaymentGateway beans and a circular dependency between OrderService and UserService. In 90 seconds: why do you prefer constructor injection and how do you fix both issues?</p>
+      <p class="interview-mode__prompt" lang="en">Your service uses field injection, a unit test cannot swap its payment client, and startup now fails because two beans implement the same interface. In 90 seconds: what do you change, and why?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">I use @Autowired on fields because it is shorter, and add @Lazy or @Primary to fix any startup errors.</p>
+          <p lang="en">Field injection is easy because Spring fills it with Autowired. For two beans we can add Primary on one, and in the test we can use reflection or start Spring to set the field.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Constructor injection guarantees immutable final fields, explicit dependencies, and plain JUnit testing without Spring context—and it surfaces circular dependencies immediately at boot instead of hiding them. Disambiguate multiple beans with @Qualifier (or @Primary for a true default), and break cycles by extracting a shared collaborator or domain event.</p>
+          <p lang="en">I move required dependencies into the constructor and mark them final, so the object cannot exist half-built and a plain test can pass a fake without Spring or reflection. The container still creates one shared singleton instance, so the bean must stay stateless. For two candidates I use Qualifier at the injection point to name the intended one, reserving Primary for a true default. If that exposes a circular dependency, I split the shared work into a third bean instead of hiding the cycle with lazy injection.</p>
         </div>
       </div>
     </section>
@@ -366,15 +366,15 @@ true</code></pre></figure>
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Your Spring Boot service has two PaymentGateway beans and a circular dependency between OrderService and UserService. In 90 seconds: why do you prefer constructor injection and how do you fix both issues?</p>
+      <p class="interview-mode__prompt" lang="en">Your service uses field injection, a unit test cannot swap its payment client, and startup now fails because two beans implement the same interface. In 90 seconds: what do you change, and why?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">I use @Autowired on fields because it is shorter, and add @Lazy or @Primary to fix any startup errors.</p>
+          <p lang="en">Field injection is easy because Spring fills it with Autowired. For two beans we can add Primary on one, and in the test we can use reflection or start Spring to set the field.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Constructor injection guarantees immutable final fields, explicit dependencies, and plain JUnit testing without Spring context—and it surfaces circular dependencies immediately at boot instead of hiding them. Disambiguate multiple beans with @Qualifier (or @Primary for a true default), and break cycles by extracting a shared collaborator or domain event.</p>
+          <p lang="en">I move required dependencies into the constructor and mark them final, so the object cannot exist half-built and a plain test can pass a fake without Spring or reflection. The container still creates one shared singleton instance, so the bean must stay stateless. For two candidates I use Qualifier at the injection point to name the intended one, reserving Primary for a true default. If that exposes a circular dependency, I split the shared work into a third bean instead of hiding the cycle with lazy injection.</p>
         </div>
       </div>
     </section>

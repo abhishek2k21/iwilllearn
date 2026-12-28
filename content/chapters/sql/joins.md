@@ -6,9 +6,9 @@ description: "Join do tables ki matching rows ko saath lata hai."
 tags: ["sql","join","inner","left"]
 code: none
 interview:
-  prompt: "Your LEFT JOIN orders ON ... WHERE orders.status = 'PAID' query silently dropped all customers with no orders. In 90 seconds: why did that happen and how do you fix it?"
-  junior: "LEFT JOIN keeps all left rows, so maybe there was a syntax issue or we should use RIGHT JOIN instead."
-  senior: "A WHERE clause on a nullable right-table column filters AFTER the join, turning the LEFT JOIN into an effective INNER JOIN because NULL != 'PAID'. Move the filter into the ON clause (LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'PAID') so unmatched users remain with NULL order columns, and index the foreign key to avoid nested-loop scans."
+  prompt: "Show every dish with its sold quantity, including dishes never sold, and explain a report where totals doubled after a join. In 90 seconds: join type, NULL handling, and the fan-out trap."
+  junior: "INNER JOIN gives only matching rows and LEFT JOIN gives all rows from left table. If no match, right side columns become NULL. We join on dish id equal to sale dish id."
+  senior: "LEFT JOIN keeps every dish and fills qty with NULL when unsold, so use COALESCE(qty, 0) for display but remember NULL is not zero in aggregates. The doubled total is fan-out: joining orders to order items repeats the parent row once per child, so SUM of the parent total counts it many times; aggregate the child first or sum distinct parent values carefully. Also guard the join condition itself: a missing ON in some dialects becomes a cross join, 1000 by 1000 rows equals a million."
 ---
 
 ## Why it matters

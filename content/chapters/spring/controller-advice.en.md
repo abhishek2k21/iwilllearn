@@ -7,9 +7,9 @@ tags: [controller-advice, exception, error]
 template: concept
 code: java
 interview:
-  prompt: "Different controllers in your Spring Boot app return inconsistent error JSON, and validation failures return 500s. In 90 seconds: how do you standardize error handling?"
-  junior: "I write a global exception handler class with @ControllerAdvice and catch Exception.class to return a custom Map with message and status."
-  senior: "Use @RestControllerAdvice extending ResponseEntityExceptionHandler (or explicit @ExceptionHandler methods) returning RFC 9457 ProblemDetail with type, title, status, and traceId. Map MethodArgumentNotValidException to 400 with field-level errors, domain conflicts to 409, and keep a catch-all 500 handler that logs the stack trace via SLF4J without leaking internals."
+  prompt: "Your API returns a blank-name error as 400, a missing card as 500 with a stack trace, and every controller formats errors differently. In 90 seconds: how do you fix the error handling in one place?"
+  junior: "We can add try catch in each controller and return an error message with proper status code. For missing card we throw exception and Spring will handle it, maybe we set status 404 on the exception."
+  senior: "I put one RestControllerAdvice bean in front of all controllers, with a specific handler per failure: validation becomes 400, a missing card becomes 404, and only truly unexpected faults become 500. Every handler returns the same shape, ideally ProblemDetail from RFC 9457, so clients branch on status and fields instead of parsing text. I never catch broad Exception and relabel it as a client error, because that hides bugs; the 500 path logs the stack trace server-side with a correlation id and returns no internals to the caller."
 ---
 
 ## Why it matters

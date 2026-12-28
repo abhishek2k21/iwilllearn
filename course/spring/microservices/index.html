@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Your OrderService needs to save an order in Postgres and publish an OrderCreated event to Kafka atomically. In 90 seconds: how do you avoid dual-write inconsistency?</p>
+      <p class="interview-mode__prompt" lang="en">The order service calls the payment service, the reply times out, and a retry charges the customer twice while the payment service is already struggling. In 90 seconds: what is your call design?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">Inside the @Transactional method we save the order to Postgres and then call kafkaTemplate.send(). If Kafka fails, the transaction rolls back.</p>
+          <p lang="en">We should add retry with three attempts so payment succeeds if network fails once. Also add circuit breaker, and if payment is down we can return paid as fallback so order flow does not break for user.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Calling Kafka inside @Transactional risks holding DB locks during network waits or committing DB after a failed async send. Use the Transactional Outbox pattern: write the order + outbox row in one local DB transaction, let a relay publish to Kafka with an eventId header only after broker ack, and make consumers idempotent via a dedupe table.</p>
+          <p lang="en">Idempotency comes before retry: the charge carries an idempotency key, so a repeated call returns the first result instead of charging twice. Then I retry at most 3 attempts with backoff doubling from 200 milliseconds plus jitter, and never retry a 4xx, because resending a wrong request only adds load. A circuit breaker fails fast once failures pile up, and the fallback stays honest with a pending state, never a fake paid. Across services there is no shared transaction, so I use a saga plus an outbox row in the local transaction, marked published only after the broker acknowledges.</p>
         </div>
       </div>
     </section>
@@ -610,15 +610,15 @@ $ curl -s -X POST localhost:8080/orders -H 'Content-Type: application/json' \
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Your OrderService needs to save an order in Postgres and publish an OrderCreated event to Kafka atomically. In 90 seconds: how do you avoid dual-write inconsistency?</p>
+      <p class="interview-mode__prompt" lang="en">The order service calls the payment service, the reply times out, and a retry charges the customer twice while the payment service is already struggling. In 90 seconds: what is your call design?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">Inside the @Transactional method we save the order to Postgres and then call kafkaTemplate.send(). If Kafka fails, the transaction rolls back.</p>
+          <p lang="en">We should add retry with three attempts so payment succeeds if network fails once. Also add circuit breaker, and if payment is down we can return paid as fallback so order flow does not break for user.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Calling Kafka inside @Transactional risks holding DB locks during network waits or committing DB after a failed async send. Use the Transactional Outbox pattern: write the order + outbox row in one local DB transaction, let a relay publish to Kafka with an eventId header only after broker ack, and make consumers idempotent via a dedupe table.</p>
+          <p lang="en">Idempotency comes before retry: the charge carries an idempotency key, so a repeated call returns the first result instead of charging twice. Then I retry at most 3 attempts with backoff doubling from 200 milliseconds plus jitter, and never retry a 4xx, because resending a wrong request only adds load. A circuit breaker fails fast once failures pile up, and the fallback stays honest with a pending state, never a fake paid. Across services there is no shared transaction, so I use a saga plus an outbox row in the local transaction, marked published only after the broker acknowledges.</p>
         </div>
       </div>
     </section>

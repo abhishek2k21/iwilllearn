@@ -6,6 +6,10 @@ description: "Dockerfile image banata hai: pinned FROM, COPY, non-root USER, aur
 tags: ["docker", "dockerfile", "build"]
 code: none
 template: concept
+interview:
+  prompt: "Your Java service image rebuilt overnight and now fails in production, and the container ignores SIGTERM during deploys. In 90 seconds, walk me through the Dockerfile you would ship and why each line is there."
+  junior: "I would use FROM openjdk latest, copy the jar, and run java -jar app.jar in CMD. Latest gives newest fixes, and it works on my machine, so the image should be fine."
+  senior: "I pin the base, ideally by digest, use a JRE not a full JDK to cut size and attack surface, and order COPY so dependency layers stay cached. I switch to a non-root USER after setup, keep secrets out of layers via .dockerignore and build secrets, and use exec-form ENTRYPOINT so Java is PID 1 and receives SIGTERM directly instead of a shell swallowing it; then I verify with a stop test that shutdown finishes inside the grace period, say 10 seconds."
 ---
 
 ## Why it matters

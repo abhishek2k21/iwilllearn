@@ -6,9 +6,9 @@ description: "The home MCB for services: CLOSED, OPEN, and HALF_OPEN states, win
 tags: ["breaker","failure","half-open"]
 code: java
 interview:
-  prompt: "A downstream tax API is hanging for 10 seconds per call and exhausting your caller threads. In 90 seconds: how does a circuit breaker protect your service, and what breaks in HALF_OPEN?"
-  junior: "We wrap the API call in a circuit breaker with a 50% failure threshold. When it opens, requests fail fast, and after a few seconds it lets requests through again."
-  senior: "Pair a 2s per-call timeout with a breaker (window=20 calls, failureThreshold=50%, cooldown=30s) so failing dependencies trip OPEN and fast-fail in <1ms. In HALF_OPEN, cap probe permits (e.g., 2) and always release permits in a finally block—otherwise an exception or interrupt wedges HALF_OPEN at 0 permits forever."
+  prompt: "A recommendations service starts timing out and is exhausting your API threads. In 90 seconds, design the circuit breaker and its fallback."
+  junior: "We will add a circuit breaker with Resilience4j. If the service fails many times, the breaker opens and we return a default response until the service becomes healthy again."
+  senior: "I open the breaker when failures exceed 50 percent over a 20-call window, with a minimum call count so 4 early failures do not trip it, and I count timeouts and 5xx, not client 400s. While open, calls fast-fail to a cached or empty recommendation instead of holding threads. After cooldown, only 3 half-open probes test recovery, so a still-broken service is not flooded."
 ---
 
 ## Why it matters

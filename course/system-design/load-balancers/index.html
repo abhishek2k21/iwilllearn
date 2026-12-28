@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Your stateless API pods behind an L7 load balancer are seeing uneven CPU and dropped requests during deploys. In 90 seconds: which routing algorithm and health checks do you configure?</p>
+      <p class="interview-mode__prompt" lang="en">Your API runs on 20 stateless servers behind one address. In 90 seconds, choose L4 or L7, the routing algorithm, and what happens when a server dies mid-deploy.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">We use round-robin on the load balancer so every server gets equal requests. If a server crashes, the load balancer will detect it and stop sending traffic after a while.</p>
+          <p lang="en">We will put a load balancer in front and use round-robin so all servers get equal requests. If one server goes down, the balancer will send traffic to the remaining servers.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">For heterogeneous request costs I pick least-connections over round-robin so slow requests do not pile onto one pod. I pair HTTP /readyz readiness probes (every 5s, 2-failure threshold) with connection draining (30s pre-stop) during rolling deploys, avoiding L4-only checks that miss deadlocked app threads.</p>
+          <p lang="en">For an HTTP API I pick L7, because path and header routing enables canary releases, accepting parsing cost and TLS termination there. I use least-connections since request times vary, health checks with damping so a flapping server does not rejoin instantly, and connection draining on deploy. The balancer itself runs as a redundant pair, so it is not a single point of failure.</p>
         </div>
       </div>
     </section>
@@ -280,15 +280,15 @@ drain tick 3: new=0 left=0</code></pre></figure>
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Your stateless API pods behind an L7 load balancer are seeing uneven CPU and dropped requests during deploys. In 90 seconds: which routing algorithm and health checks do you configure?</p>
+      <p class="interview-mode__prompt" lang="en">Your API runs on 20 stateless servers behind one address. In 90 seconds, choose L4 or L7, the routing algorithm, and what happens when a server dies mid-deploy.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">We use round-robin on the load balancer so every server gets equal requests. If a server crashes, the load balancer will detect it and stop sending traffic after a while.</p>
+          <p lang="en">We will put a load balancer in front and use round-robin so all servers get equal requests. If one server goes down, the balancer will send traffic to the remaining servers.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">For heterogeneous request costs I pick least-connections over round-robin so slow requests do not pile onto one pod. I pair HTTP /readyz readiness probes (every 5s, 2-failure threshold) with connection draining (30s pre-stop) during rolling deploys, avoiding L4-only checks that miss deadlocked app threads.</p>
+          <p lang="en">For an HTTP API I pick L7, because path and header routing enables canary releases, accepting parsing cost and TLS termination there. I use least-connections since request times vary, health checks with damping so a flapping server does not rejoin instantly, and connection draining on deploy. The balancer itself runs as a redundant pair, so it is not a single point of failure.</p>
         </div>
       </div>
     </section>

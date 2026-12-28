@@ -7,9 +7,9 @@ tags: [actuator, health, logging]
 template: concept
 code: java
 interview:
-  prompt: "A production Spring Boot pod is getting killed by Kubernetes during traffic spikes and you cannot trace requests across services. In 90 seconds: how do you configure probes, metrics, and logs?"
-  junior: "We enable all Actuator endpoints in application.yml and add System.out.println or log.info in every controller to debug requests."
-  senior: "Expose only health (with separate /actuator/health/liveness and /readiness probes so DB blips don't restart pods), prometheus, and info—never dump env/heap publicly. Emit structured JSON logs via SLF4J/Logback with MDC traceId/spanId propagated across HTTP/Kafka, and track Micrometer p99 latency + HikariCP active connections."
+  prompt: "To debug production, a teammate wants all Actuator endpoints exposed, user ids as metric tags, and DEBUG logging everywhere. In 90 seconds: what do you allow, and what do you refuse?"
+  junior: "Actuator is for monitoring, so exposing all endpoints helps debugging, health and metrics and env all useful. Adding user id in metric tag helps find slow user, and debug logs give full details in production."
+  senior: "I expose only health publicly, because env and heapdump leak property values, secrets and memory contents; anything richer goes on a separate management port behind authentication. Liveness and readiness stay distinct, so a failing dependency makes the instance unready without restarting a healthy process. Metrics stay low-cardinality: a user id tag means 10000 users create 10000 time series and swell memory, so ids belong in logs, not tags. Production logs run at INFO with no secrets or personal data, and graceful shutdown lets in-flight requests finish on deploy."
 ---
 
 ## Why it matters

@@ -5,9 +5,9 @@ section: dsa
 description: Adjacency list, DFS, BFS, disconnected components, directed edges, aur 2D grid graphs.
 tags: [graph, dfs, bfs]
 interview:
-  prompt: "Given a social graph of 1M users, find the shortest hop path between two users vs detect a cycle in a dependency graph. In 90 seconds: BFS vs DFS — which do you pick and what breaks without visited tracking?"
-  junior: "Both BFS and DFS traverse the graph in O(V + E). We can use DFS for both, just keeping a visited set so we don't loop forever."
-  senior: "Use BFS (queue) for unweighted shortest path because it explores level-by-level and guarantees the minimum hops on first visit in O(V + E). For directed cycle detection, a single visited set fails on diamond DAGs—use 3-state coloring (unvisited, visiting/in-stack, visited) in DFS, and mark visited on enqueue in BFS to avoid exponential duplicate pushes."
+  prompt: "Traverse a graph with cycles using BFS and DFS. In 90 seconds: adjacency list choice, when you mark visited, why BFS gives shortest path in unweighted graphs, and disconnected nodes."
+  junior: "We store graph in adjacency list. DFS goes deep using recursion or stack, BFS uses queue level by level. We maintain visited array so we do not visit again."
+  senior: "Adjacency list stores only real edges, so traversal is O(n plus e) instead of scanning an n-by-n matrix. Mark visited when a node is enqueued or first reached, not when popped, otherwise the same node enters the queue many times through different neighbours. BFS expands by distance layers, so first arrival is the shortest unweighted path; DFS is cheaper on memory for deep graphs but gives no shortest path. Loop over all vertices as starts, or disconnected components are silently missed."
 ---
 
 ## Why it matters

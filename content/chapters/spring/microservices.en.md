@@ -7,9 +7,9 @@ tags: ["microservices", "restclient", "retry", "idempotency"]
 code: none
 template: concept
 interview:
-  prompt: "Your OrderService needs to save an order in Postgres and publish an OrderCreated event to Kafka atomically. In 90 seconds: how do you avoid dual-write inconsistency?"
-  junior: "Inside the @Transactional method we save the order to Postgres and then call kafkaTemplate.send(). If Kafka fails, the transaction rolls back."
-  senior: "Calling Kafka inside @Transactional risks holding DB locks during network waits or committing DB after a failed async send. Use the Transactional Outbox pattern: write the order + outbox row in one local DB transaction, let a relay publish to Kafka with an eventId header only after broker ack, and make consumers idempotent via a dedupe table."
+  prompt: "The order service calls the payment service, the reply times out, and a retry charges the customer twice while the payment service is already struggling. In 90 seconds: what is your call design?"
+  junior: "We should add retry with three attempts so payment succeeds if network fails once. Also add circuit breaker, and if payment is down we can return paid as fallback so order flow does not break for user."
+  senior: "Idempotency comes before retry: the charge carries an idempotency key, so a repeated call returns the first result instead of charging twice. Then I retry at most 3 attempts with backoff doubling from 200 milliseconds plus jitter, and never retry a 4xx, because resending a wrong request only adds load. A circuit breaker fails fast once failures pile up, and the fallback stays honest with a pending state, never a fake paid. Across services there is no shared transaction, so I use a saga plus an outbox row in the local transaction, marked published only after the broker acknowledges."
 ---
 
 ## Why it matters

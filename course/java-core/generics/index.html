@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">Why does List&lt;Dog&gt; not extend List&lt;Animal&gt; in Java, and when do you use &lt;? extends T&gt; vs &lt;? super T&gt;? Answer in 90 seconds.</p>
+      <p class="interview-mode__prompt" lang="en">A method taking List of Number rejects a List of Integer, a raw list lets a wrong type in and crashes later with ClassCastException, and new T does not compile. In 90 seconds: explain all three.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">Generics enforce type safety at compile time. Extends means subclasses and super means parent classes, so we use them when we want flexible types.</p>
+          <p lang="en">Generics give type safety, so List of Integer should be accepted where Number is expected because Integer extends Number. Raw list is old style but works, and new T fails because compiler does not know which constructor to call.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Java generics are invariant (unlike arrays) because if List&lt;Dog&gt; were a List&lt;Animal&gt;, you could insert a Cat and cause heap pollution at runtime (erasure). Follow PECS: Producer Extends (&lt;? extends T&gt; when reading T safely), Consumer Super (&lt;? super T&gt; when writing T safely), as in Collections.copy(dest&lt;? super T&gt;, src&lt;? extends T&gt;).</p>
+          <p lang="en">Generics are invariant, so List of Integer is not a List of Number, otherwise code could add a Double through the Number view and corrupt the list. I use wildcards with PECS: extends when the method only reads Numbers out, super when it only writes Integers in. A raw list switches off compile-time checks, so the wrong type enters silently and explodes as ClassCastException far from the mistake, raw types never pass review. Erasure explains new T: after checking, type arguments are removed and one Box class serves every T at runtime, so the JVM cannot construct a T it no longer knows.</p>
         </div>
       </div>
     </section>
@@ -295,15 +295,15 @@ Aman</code></pre></figure>
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">Why does List&lt;Dog&gt; not extend List&lt;Animal&gt; in Java, and when do you use &lt;? extends T&gt; vs &lt;? super T&gt;? Answer in 90 seconds.</p>
+      <p class="interview-mode__prompt" lang="en">A method taking List of Number rejects a List of Integer, a raw list lets a wrong type in and crashes later with ClassCastException, and new T does not compile. In 90 seconds: explain all three.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">Generics enforce type safety at compile time. Extends means subclasses and super means parent classes, so we use them when we want flexible types.</p>
+          <p lang="en">Generics give type safety, so List of Integer should be accepted where Number is expected because Integer extends Number. Raw list is old style but works, and new T fails because compiler does not know which constructor to call.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Java generics are invariant (unlike arrays) because if List&lt;Dog&gt; were a List&lt;Animal&gt;, you could insert a Cat and cause heap pollution at runtime (erasure). Follow PECS: Producer Extends (&lt;? extends T&gt; when reading T safely), Consumer Super (&lt;? super T&gt; when writing T safely), as in Collections.copy(dest&lt;? super T&gt;, src&lt;? extends T&gt;).</p>
+          <p lang="en">Generics are invariant, so List of Integer is not a List of Number, otherwise code could add a Double through the Number view and corrupt the list. I use wildcards with PECS: extends when the method only reads Numbers out, super when it only writes Integers in. A raw list switches off compile-time checks, so the wrong type enters silently and explodes as ClassCastException far from the mistake, raw types never pass review. Erasure explains new T: after checking, type arguments are removed and one Box class serves every T at runtime, so the JVM cannot construct a T it no longer knows.</p>
         </div>
       </div>
     </section>

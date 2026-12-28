@@ -7,9 +7,9 @@ tags: [rest, getmapping, controller]
 template: concept
 code: java
 interview:
-  prompt: "Your @RestController is returning JPA entities directly and exposing internal stack traces on 500s. In 90 seconds: how do you structure DTOs, status codes, and error responses cleanly?"
-  junior: "I return ResponseEntity from controller methods and use try-catch blocks in each method to return an error string when something fails."
-  senior: "Never expose @Entity classes directly—map to immutable Java record DTOs to prevent lazy-load serialization leaks and over-posting. Use 201 Created with Location header on POST, 204 on DELETE, and centralize errors in @RestControllerAdvice returning RFC 9457 ProblemDetail without stack traces in prod."
+  prompt: "A GET endpoint returns a record but the client receives a view error instead of JSON, and a new file-upload endpoint must reject oversized files. In 90 seconds: how do you build this controller properly?"
+  junior: "We put RestController on the class and GetMapping on the method, so Spring returns the object as JSON with 200. For upload we take MultipartFile and save it with the original file name."
+  senior: "RestController is Controller plus ResponseBody, so the return value is written to the HTTP body and serialized, not resolved as a view name. I return ResponseEntity when the status is not plain 200, for example 201 after creating a resource, and let headers come in through RequestHeader with a default only when absence is valid. For uploads I set a multipart size limit, check the content type, and store under a generated name, never the user supplied filename, so path traversal and overwrites cannot happen."
 ---
 
 ## Why it matters

@@ -6,9 +6,9 @@ description: "Estimate QPS, storage, bandwidth, and machines from stated assumpt
 tags: ["estimation","assumption","storage"]
 code: java
 interview:
-  prompt: "You are designing a URL shortener with 50M daily active users. In 90 seconds: how do you estimate write QPS, read QPS, and 5-year storage without guessing?"
-  junior: "We will have millions of users so we need a big database and multiple servers. Each URL is small, maybe a few bytes, so 1 TB of storage should be enough for a few years."
-  senior: "Assume 50M DAU, 1% write once per day = 500K writes/day (~6 writes/s, ~18 peak at 3x), and 100:1 read-to-write = ~600 reads/s (~1,800 peak). At 500 bytes/record over 5 years: 500K * 365 * 5 ≈ 912M records ≈ 450 GB raw (1.35 TB with 3x replication), so one sharded/replicated Postgres or KV cluster suffices; I validate peak-to-average ratio before sizing."
+  prompt: "Estimate capacity for a photo app with 10 million daily users uploading 2 photos a day. In 90 seconds, give QPS, storage per year, and machines, stating every assumption."
+  junior: "10 million users means a lot of traffic, so we will need many servers and a big database. We can add more servers later when load increases and use cloud auto-scaling."
+  senior: "I state assumptions first: 10M daily users, 2 uploads each, 2 MB per photo. That is 20M uploads a day, about 230 per second average and maybe 700 at peak, and 40 TB a day before replication, roughly 15 PB a year, so object storage with 3 copies, not the database. If an assumption is challenged, I redo the multiplication instead of defending the answer."
 ---
 
 ## Why it matters

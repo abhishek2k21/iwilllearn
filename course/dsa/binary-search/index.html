@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">You are searching a sorted array of 10M elements and computing mid = (low + high) / 2. In 90 seconds: what bug lurks in that formula and how do you handle duplicates or binary search on answer?</p>
+      <p class="interview-mode__prompt" lang="en">Search a sorted array and also find the first occurrence of a duplicated value. In 90 seconds: your loop invariant, mid calculation, and how lower bound differs from exact search.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">Binary search divides the array in half each step for O(log N) time. If there are duplicates, we can find the element and scan left or right.</p>
+          <p lang="en">We check middle element, if target is bigger we search right half else left half. It is O(log n). For first occurrence we continue searching left when we find it.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">(low + high) / 2 overflows 32-bit int when low + high &gt; 2^31 - 1; always use low + (high - low) / 2. Scanning around duplicates degrades to O(N), so keep searching left/right on match to find first/last occurrence in strict O(log N), and use the same monotonic predicate pattern for binary-search-on-answer (e.g., min capacity to ship in D days).</p>
+          <p lang="en">Invariant: the answer, if present, stays inside lo to hi, and each comparison discards half, giving O(log n) time and O(1) space, about 30 steps for a billion elements. Compute mid as lo plus (hi minus lo) divided by 2 to avoid overflow. Exact search returns minus 1 when lo passes hi; lower bound uses a half-open window and returns the insertion point, which also gives first and last occurrence. It only works on sorted data, so unsorted input silently returns wrong answers.</p>
         </div>
       </div>
     </section>
@@ -354,15 +354,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">You are searching a sorted array of 10M elements and computing mid = (low + high) / 2. In 90 seconds: what bug lurks in that formula and how do you handle duplicates or binary search on answer?</p>
+      <p class="interview-mode__prompt" lang="en">Search a sorted array and also find the first occurrence of a duplicated value. In 90 seconds: your loop invariant, mid calculation, and how lower bound differs from exact search.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">Binary search divides the array in half each step for O(log N) time. If there are duplicates, we can find the element and scan left or right.</p>
+          <p lang="en">We check middle element, if target is bigger we search right half else left half. It is O(log n). For first occurrence we continue searching left when we find it.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">(low + high) / 2 overflows 32-bit int when low + high &gt; 2^31 - 1; always use low + (high - low) / 2. Scanning around duplicates degrades to O(N), so keep searching left/right on match to find first/last occurrence in strict O(log N), and use the same monotonic predicate pattern for binary-search-on-answer (e.g., min capacity to ship in D days).</p>
+          <p lang="en">Invariant: the answer, if present, stays inside lo to hi, and each comparison discards half, giving O(log n) time and O(1) space, about 30 steps for a billion elements. Compute mid as lo plus (hi minus lo) divided by 2 to avoid overflow. Exact search returns minus 1 when lo passes hi; lower bound uses a half-open window and returns the insertion point, which also gives first and last occurrence. It only works on sorted data, so unsorted input silently returns wrong answers.</p>
         </div>
       </div>
     </section>

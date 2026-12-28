@@ -131,15 +131,15 @@
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
-      <p class="interview-mode__prompt" lang="en">A query filtering WHERE LOWER(email) = 'a@b.com' AND created_at &gt;= '2026-01-01' takes 4 seconds on 10M rows despite an index on (email, created_at). In 90 seconds: how do you diagnose and fix it?</p>
+      <p class="interview-mode__prompt" lang="en">An endpoint query is slow on a table with ten million rows. In 90 seconds: your first steps with EXPLAIN, how you read the plan, and two common reasons an index is not used.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (kamzor)</h3>
-          <p lang="en">We should run EXPLAIN and maybe add more indexes or increase database RAM so the query runs faster.</p>
+          <p lang="en">We will run EXPLAIN to see if index is used or full table scan is happening. If scan is there, we create index on the column used in WHERE clause. Also avoid SELECT star.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (mazboot)</h3>
-          <p lang="en">Run EXPLAIN (ANALYZE, BUFFERS) and check for Seq Scan: wrapping email in LOWER(email) makes the B-tree index non-sargable, and SELECT * forces extra heap fetches. Fix with a functional/expression index on LOWER(email) (or citext), keep equality columns before range columns in composite indexes, and use keyset pagination instead of high-OFFSET.</p>
+          <p lang="en">Do not guess an index first: run EXPLAIN, and EXPLAIN ANALYZE for real rows and timing, checking Seq Scan versus Index Scan in Postgres or type ALL versus ref or range in MySQL, plus estimated versus actual rows. A plain index is skipped when a function wraps the column, like LOWER(name), unless an expression index exists, and stale statistics can make the planner choose a scan, so refresh with ANALYZE or ANALYZE TABLE in MySQL. Trade-off: each index speeds reads but slows writes and uses storage, so verify the plan changed after adding one.</p>
         </div>
       </div>
     </section>
@@ -255,15 +255,15 @@ EXPLAIN SELECT name FROM dish WHERE id = 1;
         <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
       </div>
       <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
-      <p class="interview-mode__prompt" lang="en">A query filtering WHERE LOWER(email) = 'a@b.com' AND created_at &gt;= '2026-01-01' takes 4 seconds on 10M rows despite an index on (email, created_at). In 90 seconds: how do you diagnose and fix it?</p>
+      <p class="interview-mode__prompt" lang="en">An endpoint query is slow on a table with ten million rows. In 90 seconds: your first steps with EXPLAIN, how you read the plan, and two common reasons an index is not used.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h3>Junior phrasing (weak)</h3>
-          <p lang="en">We should run EXPLAIN and maybe add more indexes or increase database RAM so the query runs faster.</p>
+          <p lang="en">We will run EXPLAIN to see if index is used or full table scan is happening. If scan is there, we create index on the column used in WHERE clause. Also avoid SELECT star.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h3>Senior phrasing (strong)</h3>
-          <p lang="en">Run EXPLAIN (ANALYZE, BUFFERS) and check for Seq Scan: wrapping email in LOWER(email) makes the B-tree index non-sargable, and SELECT * forces extra heap fetches. Fix with a functional/expression index on LOWER(email) (or citext), keep equality columns before range columns in composite indexes, and use keyset pagination instead of high-OFFSET.</p>
+          <p lang="en">Do not guess an index first: run EXPLAIN, and EXPLAIN ANALYZE for real rows and timing, checking Seq Scan versus Index Scan in Postgres or type ALL versus ref or range in MySQL, plus estimated versus actual rows. A plain index is skipped when a function wraps the column, like LOWER(name), unless an expression index exists, and stale statistics can make the planner choose a scan, so refresh with ANALYZE or ANALYZE TABLE in MySQL. Trade-off: each index speeds reads but slows writes and uses storage, so verify the plan changed after adding one.</p>
         </div>
       </div>
     </section>
