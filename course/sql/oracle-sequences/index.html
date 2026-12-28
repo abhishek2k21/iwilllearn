@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=oracle">oracle</a> <a class="tag" href="../../../search/?tag=sequence">sequence</a> <a class="tag" href="../../../search/?tag=nextval">nextval</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-nextval-table-ke-bahar-rehta-hai">NEXTVAL table ke bahar rehta hai</a></li><li><a href="#hi-gap-roll-back-se-wapas-nahi-aata">Gap roll back se wapas nahi aata</a></li><li><a href="#hi-identity-postgres-sequences-aur-autoincrement">Identity, Postgres sequences, aur AUTO_INCREMENT</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Next primary key ke liye <code>max(id) + 1</code> use karna concurrency mein toot jaata hai, kyunki do sessions ek hi maximum padh kar same ID par takra sakte hain. Sequence is problem ko solve karta hai—yeh table ki rows se alag reh kar har call ko agla number deta hai, taaki ek saath chalne wale sessions ko hamesha alag IDs milein. Real-world job mein Oracle inserts explicitly <code>card_seq.NEXTVAL</code> (ya 12c+ identity) likhte hain, PostgreSQL standalone sequences (<code>nextval('card_seq')</code>) aur column-level <code>GENERATED ALWAYS AS IDENTITY</code> dono support karta hai, aur MySQL <code>AUTO_INCREMENT</code> use karta hai; interviews mein aapse <code>NEXTVAL</code>, <code>GENERATED ALWAYS AS IDENTITY</code>, aur <code>AUTO_INCREMENT</code> ke beech farak poochha jaata hai.</p>
@@ -219,8 +221,10 @@ CREATE TABLE my_cards (
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=oracle">oracle</a> <a class="tag" href="../../../search/?tag=sequence">sequence</a> <a class="tag" href="../../../search/?tag=nextval">nextval</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-nextval-lives-outside-the-table">NEXTVAL lives outside the table</a></li><li><a href="#en-a-gap-does-not-come-back-after-roll-back">A gap does not come back after roll back</a></li><li><a href="#en-identity-postgres-sequences-and-autoincrement">Identity, Postgres sequences, and AUTO_INCREMENT</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Using <code>max(id) + 1</code> to pick the next primary key breaks under concurrency: two sessions can read the same maximum and collide on the exact same ID. A sequence solves this by handing out the next number independently of the table's rows, so concurrent sessions always receive distinct IDs. In a real-world job, Oracle inserts write <code>card_seq.NEXTVAL</code> (or 12c+ identity) explicitly, PostgreSQL supports both standalone sequences (<code>nextval('card_seq')</code>) and <code>GENERATED ALWAYS AS IDENTITY</code>, and MySQL uses column-level <code>AUTO_INCREMENT</code>; in interviews, you are expected to distinguish <code>NEXTVAL</code>, <code>GENERATED ALWAYS AS IDENTITY</code>, and <code>AUTO_INCREMENT</code>.</p>
@@ -337,6 +341,6 @@ CREATE TABLE my_cards (
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

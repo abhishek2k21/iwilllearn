@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=transaction">transaction</a> <a class="tag" href="../../../search/?tag=rollback">rollback</a> <a class="tag" href="../../../search/?tag=proxy">proxy</a></li>
       </ul>
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A @Transactional method calls another @Transactional method in the same class and the inner rollback does not happen. In 90 seconds: why, and how do you fix propagation properly?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Spring transaction should rollback automatically when exception comes. Maybe annotation is missing or exception is checked, so we add rollbackFor and it will work for inner method also.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Self-invocation bypasses the proxy, so the inner annotation is never seen \u2014 propagation settings cannot help. I move the inner work to a separate bean or use ObjectProvider, then choose REQUIRED versus REQUIRES_NEW deliberately, remembering checked exceptions do not roll back by default.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-proxy">Proxy</a></li><li><a href="#hi-thisboth">this.both()</a></li><li><a href="#hi-propagation-join-naya-ya-savepoint">Propagation: join, naya, ya savepoint</a></li><li><a href="#hi-isolation-doosre-transactions-kya-dekh-sakte-hain">Isolation: doosre transactions kya dekh sakte hain</a></li><li><a href="#hi-private-methods-aur-proxy-ki-limits">Private methods aur proxy ki limits</a></li><li><a href="#hi-readonly">readOnly</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Bank transfer socho. Paisa ek account se nikalta hai aur doosre mein jaata hai; doosra hissa fail ho to pehla hissa khud ko undo kare. Aadha transfer, koi transfer na hone se bura hai.</p>
@@ -326,8 +348,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=transaction">transaction</a> <a class="tag" href="../../../search/?tag=rollback">rollback</a> <a class="tag" href="../../../search/?tag=proxy">proxy</a></li>
       </ul>
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A @Transactional method calls another @Transactional method in the same class and the inner rollback does not happen. In 90 seconds: why, and how do you fix propagation properly?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Spring transaction should rollback automatically when exception comes. Maybe annotation is missing or exception is checked, so we add rollbackFor and it will work for inner method also.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Self-invocation bypasses the proxy, so the inner annotation is never seen \u2014 propagation settings cannot help. I move the inner work to a separate bean or use ObjectProvider, then choose REQUIRED versus REQUIRES_NEW deliberately, remembering checked exceptions do not roll back by default.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-proxy">The proxy</a></li><li><a href="#en-thisboth">this.both()</a></li><li><a href="#en-propagation-join-start-new-or-savepoint">Propagation: join, start new, or savepoint</a></li><li><a href="#en-isolation-what-other-transactions-may-see">Isolation: what other transactions may see</a></li><li><a href="#en-private-methods-and-the-proxys-limits">Private methods and the proxy's limits</a></li><li><a href="#en-readonly">readOnly</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of a bank transfer. Money leaves one account and enters another; if the second half fails, the first half must undo itself. Half a transfer is worse than no transfer.</p>
@@ -551,6 +595,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

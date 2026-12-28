@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=payments">payments</a> <a class="tag" href="../../../search/?tag=ledger">ledger</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-requirements">Requirements</a></li><li><a href="#hi-estimates">Estimates</a></li><li><a href="#hi-high-level-design">High-level design</a></li><li><a href="#hi-deep-dive">Deep dive</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Mobile network par jo payment request timeout ho jaati hai, client ya gateway use lagbhag pakka retry karega. Agar aapka backend har baar HTTP request aane par naya charge insert kar de, toh &quot;Pay&quot; button ke ek hi click par customer se teen baar paise kat sakte hain.</p>
@@ -172,8 +174,10 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=payments">payments</a> <a class="tag" href="../../../search/?tag=ledger">ledger</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-requirements">Requirements</a></li><li><a href="#en-estimates">Estimates</a></li><li><a href="#en-high-level-design">High-level design</a></li><li><a href="#en-deep-dive">Deep dive</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A payment request that times out over a mobile connection will almost certainly be retried by the client or gateway. If your backend inserts a new charge every time that HTTP request arrives, a customer can be charged three times for a single click of the &quot;Pay&quot; button.</p>
@@ -233,6 +237,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

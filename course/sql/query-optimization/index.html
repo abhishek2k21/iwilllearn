@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=analyze">analyze</a> <a class="tag" href="../../../search/?tag=optimization">optimization</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-primary-key-search-vs-bina-index-wala-scan-dialect-sqlite-3">1. Primary key search vs bina index wala scan (Dialect: SQLite 3)</a></li><li><a href="#hi-2-lowername-plain-name-index-ko-kyun-skip-karta-hai-dialect-sqlite-3">2. <code>LOWER(name)</code> plain <code>name</code> index ko kyun skip karta hai (Dialect: SQLite 3)</a></li><li><a href="#hi-3-expression-index-se-isko-theek-karna-dialect-sqlite-3-postgresql-aur-mysql-8-mein-bhi-chalta-hai">3. Expression index se isko theek karna (Dialect: SQLite 3; PostgreSQL aur MySQL 8+ mein bhi chalta hai)</a></li><li><a href="#hi-4-postgresql-aur-mysql-mein-asli-explain-output-padhna-dialects-postgresql-mysql-8">4. PostgreSQL aur MySQL mein asli <code>EXPLAIN</code> output padhna (Dialects: PostgreSQL, MySQL 8+)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek query bilkul sahi rows lauta sakti hai aur phir bhi production server ko slow kar sakti hai. Chhah rows par full table scan microseconds mein khatam ho jaata hai, par ek crore rows par wahi plan disk I/O bhar deta hai aur har API request rok deta hai. Real-world engineering mein kisi slow endpoint par pehla kadam andaze se index lagana nahi balki <code>EXPLAIN</code> padhna hota hai; interviews mein PostgreSQL aur MySQL ka <code>EXPLAIN</code> padhna, function lagane par index kyun skip hota hai, aur planner stats refresh karne ka syntax poochha jaata hai.</p>
@@ -221,8 +223,10 @@ EXPLAIN SELECT name FROM dish WHERE id = 1;
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=analyze">analyze</a> <a class="tag" href="../../../search/?tag=optimization">optimization</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-primary-key-search-vs-unindexed-scan-dialect-sqlite-3">1. Primary key search vs unindexed scan (Dialect: SQLite 3)</a></li><li><a href="#en-2-why-lowername-skips-a-plain-name-index-dialect-sqlite-3">2. Why <code>LOWER(name)</code> skips a plain <code>name</code> index (Dialect: SQLite 3)</a></li><li><a href="#en-3-fixing-it-with-an-expression-index-dialect-sqlite-3-also-supported-in-postgresql-and-mysql-8">3. Fixing it with an expression index (Dialect: SQLite 3; also supported in PostgreSQL and MySQL 8+)</a></li><li><a href="#en-4-reading-real-explain-output-in-postgresql-and-mysql-dialects-postgresql-mysql-8">4. Reading real <code>EXPLAIN</code> output in PostgreSQL and MySQL (Dialects: PostgreSQL, MySQL 8+)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A query can return the exact right rows and still bring a production server to its knees. On six rows, a full table scan finishes in microseconds; on ten million rows, that same plan saturates disk I/O and stalls every API request. In real-world engineering, the first move on a slow endpoint is reading <code>EXPLAIN</code>, not guessing indexes; in interviews, you will be asked how to read <code>EXPLAIN</code> output in PostgreSQL and MySQL, why wrapping an indexed column in a function breaks index usage, and how refreshing planner statistics differs across engines.</p>
@@ -341,6 +345,6 @@ EXPLAIN SELECT name FROM dish WHERE id = 1;
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

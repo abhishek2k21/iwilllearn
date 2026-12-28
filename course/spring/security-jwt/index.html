@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=security">security</a> <a class="tag" href="../../../search/?tag=jwt">jwt</a> <a class="tag" href="../../../search/?tag=authentication">authentication</a></li>
       </ul>
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your JWT access token is stolen. In 90 seconds: how does your Spring Security design limit the damage, and why is signature verification not authorization?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">JWT is signed so nobody can change it, and we check roles in token. If token is stolen, user can logout and we blacklist token. Expiry is set to one day for good user experience.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Access tokens live 15 minutes; refresh tokens rotate on every use with reuse detection, so a replayed refresh token revokes the whole family. Signature verification only proves authentication \u2014 who you are; authorization is the separate role check on each endpoint, returning 403, not 401.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-do-sawal-authentication-aur-authorization">Do sawal: authentication aur authorization</a></li><li><a href="#hi-password-user-aur-role">Password, user, aur role</a></li><li><a href="#hi-token-iat-exp-aur-secret">Token: iat, exp, aur secret</a></li><li><a href="#hi-refresh-token">Refresh token</a></li><li><a href="#hi-hand-rolled-jwt-banam-oauth2">Hand-rolled JWT banam OAuth2</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho library ka gate hai aur ek band kamra hai. Gate par pehchaan card dikhana ek baat hai, band kamre ki chaabi hona doosri baat hai. Chapter 23 ki API abhi khuli hai — koi bhi POST bhej sakta hai. Is chapter mein gate bhi lagega aur kamre ki chaabi bhi.</p>
@@ -821,8 +843,30 @@ admin</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=security">security</a> <a class="tag" href="../../../search/?tag=jwt">jwt</a> <a class="tag" href="../../../search/?tag=authentication">authentication</a></li>
       </ul>
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your JWT access token is stolen. In 90 seconds: how does your Spring Security design limit the damage, and why is signature verification not authorization?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">JWT is signed so nobody can change it, and we check roles in token. If token is stolen, user can logout and we blacklist token. Expiry is set to one day for good user experience.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Access tokens live 15 minutes; refresh tokens rotate on every use with reuse detection, so a replayed refresh token revokes the whole family. Signature verification only proves authentication \u2014 who you are; authorization is the separate role check on each endpoint, returning 403, not 401.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-two-questions-authentication-and-authorization">Two questions: authentication and authorization</a></li><li><a href="#en-password-user-and-role">Password, user, and role</a></li><li><a href="#en-token-iat-exp-and-the-secret">Token: iat, exp, and the secret</a></li><li><a href="#en-refresh-token">Refresh token</a></li><li><a href="#en-hand-rolled-jwt-versus-oauth2">Hand-rolled JWT versus OAuth2</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of a library gate and a locked room. Showing an ID card at the gate is one thing; holding the key to the locked room is another. Chapter 23's API is still open — anyone can POST. This chapter adds both the gate and the room key.</p>
@@ -1541,6 +1585,6 @@ admin</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

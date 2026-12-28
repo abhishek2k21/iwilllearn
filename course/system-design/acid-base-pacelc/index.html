@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=acid">acid</a> <a class="tag" href="../../../search/?tag=base">base</a> <a class="tag" href="../../../search/?tag=pacelc">pacelc</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-acid-akshar-dar-akshar">ACID, akshar dar akshar</a></li><li><a href="#hi-base-imaandaari-se">BASE, imaandaari se</a></li><li><a href="#hi-pacelc-ki-else-branch">PACELC ki else branch</a></li><li><a href="#hi-acid-versus-base-versus-pacelc-ek-table">ACID versus BASE versus PACELC, ek table</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-wait-karne-ki-keemat">Estimation: wait karne ki keemat</a></li><li><a href="#hi-code-mein-atomicity">Code mein atomicity</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek ledger book vaada kar sakti hai ki transfer poora hoga ya hoga hi nahi, kyunki dono lines ek haath likhta hai. Teen branches ke notice board ki copies yeh vaada saste mein nahi kar sakti: saari copies update karke jawab dena slow hai, local copy se kal ka notice dikh sakta hai. ACID pehle vaade ka naam hai, BASE dheele stance ka, PACELC shaant dinon wali choice ka bhi. Inhe milana interview trap hai. Asli job mein: ek database mein money transfer, replica se profile read.</p>
@@ -233,8 +235,10 @@ one-at-a-time writes/s: EL 500 EC 100</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=acid">acid</a> <a class="tag" href="../../../search/?tag=base">base</a> <a class="tag" href="../../../search/?tag=pacelc">pacelc</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-acid-letter-by-letter">ACID, letter by letter</a></li><li><a href="#en-base-honestly">BASE, honestly</a></li><li><a href="#en-the-else-branch-of-pacelc">The else branch of PACELC</a></li><li><a href="#en-acid-versus-base-versus-pacelc-one-table">ACID versus BASE versus PACELC, one table</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-the-price-of-waiting">Estimation: the price of waiting</a></li><li><a href="#en-atomicity-in-code">Atomicity in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>One ledger book in one shop can promise that a transfer either fully happens or not at all, because one hand writes both lines. Copies of a notice board in three branches cannot promise that so cheaply: updating all copies before answering is slow, and answering from the local copy can show yesterday's notice. ACID names the first promise, BASE names a looser second stance, and PACELC names the choice you make on quiet days too, not only during a split. Mixing these words up is a classic interview trap. Where you'll see this in a real job: a money transfer inside one database, and a profile read served from a replica.</p>
@@ -365,6 +369,6 @@ one-at-a-time writes/s: EL 500 EC 100</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=btree">btree</a> <a class="tag" href="../../../search/?tag=covering-index">covering-index</a></li>
       </ul>
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A query filtering on city and sorting by created_at is slow on a 50-million-row table. In 90 seconds: which index do you create, and what does it cost you?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We create index on city and created_at columns so query becomes fast. Index uses B-tree and database can search quickly instead of full table scan. Too many indexes slow down writes.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A composite index on (city, created_at) serves equality first, then ordering, so the database avoids both scan and sort \u2014 I would confirm with EXPLAIN. The cost is write amplification and storage on every insert, so I index for measured query patterns, not every column.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-primary-key-vs-bina-index-wala-column-dialect-sqlite-3">1. Primary key vs bina index wala column (Dialect: SQLite 3)</a></li><li><a href="#hi-2-create-index-se-secondary-index-banana-dialect-sqlite-3-create-index-standard-sql-hai">2. <code>CREATE INDEX</code> se secondary index banana (Dialect: SQLite 3; <code>CREATE INDEX</code> standard SQL hai)</a></li><li><a href="#hi-3-composite-covering-index-dialect-sqlite-3">3. Composite covering index (Dialect: SQLite 3)</a></li><li><a href="#hi-4-category-price-par-leftmost-prefix-miss-dialect-sqlite-3">4. <code>(category, price)</code> par leftmost-prefix miss (Dialect: SQLite 3)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>id = 4</code> ya <code>category = 'north'</code> dhoondhne ke liye poori table scan karna chhah dishes par chal jaata hai, par laakhon rows par database atak jaata hai. Indexes sorted B-tree ki madad se seedhe matching keys par jump karne dete hain. Real-world backends mein yeh jaanna zaroori hai ki kaun sa <code>CREATE INDEX</code> lagana hai, composite aur covering index kab kaam aate hain, aur writes par kya cost aati hai; interviews mein InnoDB, PostgreSQL, aur SQLite ke primary vs secondary lookup aur leftmost-prefix rule zaroor poochhe jaate hain.</p>
@@ -242,8 +264,30 @@ SCAN dish</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=btree">btree</a> <a class="tag" href="../../../search/?tag=covering-index">covering-index</a></li>
       </ul>
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A query filtering on city and sorting by created_at is slow on a 50-million-row table. In 90 seconds: which index do you create, and what does it cost you?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We create index on city and created_at columns so query becomes fast. Index uses B-tree and database can search quickly instead of full table scan. Too many indexes slow down writes.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A composite index on (city, created_at) serves equality first, then ordering, so the database avoids both scan and sort \u2014 I would confirm with EXPLAIN. The cost is write amplification and storage on every insert, so I index for measured query patterns, not every column.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-primary-key-vs-unindexed-column-dialect-sqlite-3">1. Primary key vs unindexed column (Dialect: SQLite 3)</a></li><li><a href="#en-2-adding-a-secondary-index-with-create-index-dialect-sqlite-3-create-index-is-standard-sql">2. Adding a secondary index with <code>CREATE INDEX</code> (Dialect: SQLite 3; <code>CREATE INDEX</code> is standard SQL)</a></li><li><a href="#en-3-composite-covering-index-dialect-sqlite-3">3. Composite covering index (Dialect: SQLite 3)</a></li><li><a href="#en-4-leftmost-prefix-miss-on-category-price-dialect-sqlite-3">4. Leftmost-prefix miss on <code>(category, price)</code> (Dialect: SQLite 3)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Scanning every row in a table to find <code>id = 4</code> or <code>category = 'north'</code> is fine on six dishes, but it grinds to a halt at millions of rows. Indexes let the database jump straight to matching keys using a sorted B-tree. In real-world backends, knowing <em>which</em> <code>CREATE INDEX</code> to add—and when a composite index, covering index, or write-overhead trade-off applies—is essential; in interviews, you will be asked how primary-key and secondary-index lookups actually work in InnoDB, PostgreSQL, and SQLite, and why the leftmost-prefix rule matters.</p>
@@ -383,6 +427,6 @@ SCAN dish</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
