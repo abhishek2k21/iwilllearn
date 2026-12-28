@@ -21,7 +21,7 @@ Sample YAML mein `99.9` objective aur `30d` window dono sirf seekhne ke assumpti
 
 ### 1.1 SLI
 
-Ek simple SLI success ratio hai: successful requests divided by total requests, jahan `5xx` errors aur timeouts denominator mein aate hain aur `2xx` ko good maana jata hai (jab tak product ki definition alag na ho). Sample mein koi percentage number nahi likha gaya hai kyunki yahan koi live data measure nahi hua.
+Ek simple SLI success ratio hai: successful requests divided by total requests, jahan `5xx` errors aur timeouts bad gine jaate hain aur `2xx` ko good maana jata hai (jab tak product ki definition alag na ho). `4xx` ki policy explicitly decide karke likh do: client errors aam taur par dono taraf se bahar rehte hain, kyunki missing page maangta user aapka outage nahi hai, lekin deploy ke baad `401` ya `404` ka spike aapka bug ho sakta hai client-error ke bhesh mein. Latency SLI wahi shape hai alag good ke saath: un requests ka hissa jo us threshold se tez hain jo user mehsoos karta hai. Sample mein koi percentage number nahi likha gaya hai kyunki yahan koi live data measure nahi hua.
 
 SLI ko total signups jaise vanity metrics se alag rakho, kyunki signups growth batate hain, reliability nahi. Shuruat mein ek clear SLI rakho, aur hamesha yaad rakho ki SLI ek measurement hai jabki SLO ek target hai.
 

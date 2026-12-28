@@ -39,7 +39,8 @@ Yeh file plain Node hai. kind field branch chunti hai, aur print usi branch ka r
 function read(result) {
   if (result.kind === "paid") return "narrowed:paid:" + result.id;
   if (result.kind === "failed") return "narrowed:failed:" + result.reason;
-  return "narrowed:pending";
+  if (result.kind === "pending") return "narrowed:pending";
+  return "rejected";
 }
 console.log(read({ kind: "paid", id: "p9" }));
 console.log(read({ kind: "failed", reason: "bank" }));
@@ -118,7 +119,7 @@ Galat move likh lo, phir use badal do. Yeh isliye karo. Code value ko naye naam 
 
 ### 4.2 Safe kaam andar
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Scope of a narrow hai. Narrow us block tak rehta hai jiski woh pehredari karta hai, aur block ke baad ki lines phir se wide union dekhti hain. PhonePe receipt id ko paid block ke andar format kar sakti hai, aur block khatam hone ke baad us id ko format nahi karna chahiye. if body ke gird box banao. Har field read jo narrow maange use box ke andar hona chahiye. Yahi rule pehle chapter ki price addition ka hai. Safe kaam us branch ke andar rehta hai jisne type prove ki. Bolte waqt block ke andar ko block ke baad se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Scope of a narrow hai. Narrow wahan rehta hai jahan control flow use prove kare: guarded block ke andar, aur block ke baad bhi jab doosri branches pehle return ya throw kar chuki hon. Jo lines wide union ke saath ab bhi pahunch sakti hain, woh phir se wide union dekhti hain. PhonePe receipt id ko paid block ke andar format kar sakti hai, aur block khatam hone ke baad us id ko format nahi karna chahiye. if body ke gird box banao. Har field read jo narrow maange use box ke andar hona chahiye. Yahi rule pehle chapter ki price addition ka hai. Safe kaam us branch ke andar rehta hai jisne type prove ki. Bolte waqt block ke andar ko block ke baad se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Helper ko wide union ke saath call kiya jaata hai, aur helper maan leta hai ki value pehle se paid hai. Narrow caller mein prove hua tha, lekin use paid-only argument bankar neeche nahi bheja gaya. Helper ko paid branch ke andar se call karo, ya helper ko apna kind test do. Jo receipt helper id padhe use sirf tab call karo jab kind paid ho, ya woh khud kind check kare. Narrow helper mein leak nahi hota. Helper ko test chahiye, ya call branch ke andar ho.
 

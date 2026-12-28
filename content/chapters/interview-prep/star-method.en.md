@@ -3,7 +3,7 @@ title: "STAR Method"
 slug: star-method
 section: interview-prep
 code: none
-description: "The suite took forty minutes. I split the flaky cases. It took eighteen Forty minutes, you split the flaky cases, eighteen minutes. Situation, action, result. STAR is situation, task, action, result. Do not make the task a lecture. Your work sits in the action."
+description: "Situation, task, action, result. Keep situation and task short; your work sits in the action, the proof in the result."
 tags: [interview, career, english]
 interview:
   prompt: "Answer in 90 seconds using STAR: your nightly test suite took forty minutes and you brought it to eighteen. Keep Situation and Task short and put the weight on your action and the result."

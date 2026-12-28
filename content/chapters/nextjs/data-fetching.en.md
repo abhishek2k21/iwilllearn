@@ -62,6 +62,7 @@ This file is a concept model, not the real React or Next runtime. A server data 
 function view(state) {
   if (state.status === "loading") return "loading";
   if (state.status === "error") return "error:" + state.message;
+  if (state.status !== "ready") return "rejected";
   if (!state.items || state.items.length === 0) return "empty";
   return "ready:" + state.items.join(",");
 }

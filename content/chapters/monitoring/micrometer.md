@@ -20,7 +20,7 @@ Hamare examples mein `PlainCounter` do baar increment hokar `orders_placed_total
 
 ### 1.1 What the jar does
 
-Asli Micrometer mein aap `Counter.builder(...)` se metric ka naam dete ho aur `increment()` call karte ho, jabki registry us value ko store karke `/metrics` par expose karti hai. Yahan builder class nahi hai, isliye humne ek simple `int` variable use kiya hai aur code mein `concept-model` comment lagaya hai.
+Asli Micrometer mein aap `Counter.builder("orders.placed").register(registry)` se metric register karte ho aur `increment()` call karte ho, jabki registry us value ko store karti hai. Prometheus registry ka `scrape()` sirf text format karta hai; use HTTP par serve kisi ko karna padta hai, aur Spring Boot Actuator mein woh endpoint `/actuator/prometheus` hai, generic `/metrics` nahi. Naam Prometheus ke liye badalte hain: dots underscores bante hain aur counter ko `_total` suffix milta hai agar missing ho. Yahan builder class nahi hai, isliye humne ek simple `int` variable use kiya hai aur code mein `concept-model` comment lagaya hai.
 
 Concept-model ka matlab bas itna hai ki yeh code bina library JAR ke idea ko compile karke dikhata hai. `orders_placed_total 2` output fixed hai kyunki humne do increments likhe hain—yahan koi live request nahi aayi hai.
 
@@ -54,7 +54,7 @@ Metric label mein kabhi `order_id` mat daalna, kyunki har naye order se ek nayi 
 
 ### 2.1 Count and time
 
-Asli Micrometer timer observation count aur total duration dono track karta hai, saath mein histogram buckets bhi rakhta hai. `PlainTimer` sirf do lines—count `1` aur `40 ms`—print karta hai, jo ek fixed sample hai, kisi live checkout ki measurement nahi.
+Asli Micrometer timer observation count aur total duration track karta hai, lekin default mein uske paas histogram buckets nahi hote: percentiles aur buckets tabhi aate hain jab aap `publishPercentileHistogram()` ya SLO buckets se opt in karo, aur client-side percentiles instances ke beech aggregate nahi hote, isliye histogram roop matter karta hai. `PlainTimer` sirf do lines—count `1` aur `40 ms`—print karta hai, jo ek fixed sample hai, kisi live checkout ki measurement nahi.
 
 Humne `System.nanoTime()` ke bajaye fixed `40` isliye print kiya hai kyunki `nanoTime()` har run par badal jata hai, jabki fixed literal se lesson output stable rehta hai. Metric labels mein secrets ya account IDs kabhi mat daalna.
 

@@ -116,7 +116,7 @@ Do not send a class over JSON. Methods will drop. Send data fields, and build ag
 
 class Cart {} is in the temporal dead zone, like let, until the line runs. new Cart() above it is an error. function Cart() {} can run from above. Copy-paste breaks on that difference. The sample writes the class first, then new. Keep that order when you export too. A class expression const Cart = class {} is also missing before the line. Keep one style: a class declaration, near the top of the file, then the uses.
 
-A static method is on the constructor, not on the instance. Cart.from(data) is called on the class without a particular new at the call. this inside static is the class, not an instance. The sample does not use static. Know that add is an instance method. The wrong call Cart.add(1) can set this to the class and will not update count the way you think. Always call from the instance. The sample calls cart.add, not Cart.add.
+A static method is on the constructor, not on the instance. Cart.from(data) is called on the class without a particular new at the call. this inside static is the class, not an instance. The sample does not use static. Know that add is an instance method. The wrong call Cart.add(1) throws a TypeError, because add lives on Cart.prototype, not on the class itself, so Cart.add is undefined. Always call from the instance. The sample calls cart.add, not Cart.add.
 
 ## 4. A small class
 
@@ -225,7 +225,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 1. Write new after the class.
 2. A class expression is also missing earlier.
-3. Cart.add can give the wrong this.
+3. Cart.add is undefined and throws a TypeError; add is on the prototype.
 
 **Edges:** A static method is not on the instance.
 :::
@@ -281,6 +281,6 @@ What breaks because a class is not hoisted?
 ---
 Writing new before the class line is a TDZ error. A function declaration would run. A class would not. The sample keeps the class first and new after.
 
-On a static method, this is the class. Do not run an instance method as Cart.add. cart.add is right.
+On a static method, this is the class. An instance method is not on the class, so Cart.add throws; cart.add is right.
 :::
 

@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
 - **4. Galti aur repair.** "My weakness is I work too hard" mat bolo. "I am weak at whiteboard design. I practise one problem a week out loud" bolo.
 - **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+ **Sudhaar:** Role ke centre wali gap bina plan ke mat chuno; central hai to concrete progress dikhao.
 
 ## Practice Questions
 

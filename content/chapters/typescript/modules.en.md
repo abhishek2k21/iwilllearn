@@ -3,7 +3,7 @@ title: Modules
 slug: modules
 section: typescript
 code: js
-description: "One file is one module. The export surface is what the outside sees. A type import is erased, and a value function remains at runtime."
+description: "A file with imports or exports is a module (a file with neither is a global script). The export surface is what the outside sees. A type import is erased, and a value function remains at runtime."
 tags: [typescript, modules, export, import-type]
 interview:
   prompt: "Circular imports make values undefined at startup, and type-only imports pull heavy code into the bundle. In 90 seconds: how do module boundaries, named exports, and import type keep this sane?"
@@ -80,7 +80,7 @@ In review, hunt for this pattern first. The cycle is left in place because a luc
 
 ### 3.1 Export a type
 
-Exporting a type is the idea to name first. You can export a type alias so other files share a shape, and that alias is erased from the JavaScript that runs. The Amazon sample prints alias:erased, then narrowed:A1 for a real SKU string, and rejected for an empty one. Look in the bundle for the type name. Absence is erasure, not a missing file. The function readSku is a value, so it stays. The guard inside it is the runtime narrow. When you speak, keep a type export separate from a value export.
+Exporting a type is the idea to name first. You can export a type alias so other files share a shape, and that alias is erased from the JavaScript that runs. The Amazon sample prints narrowed:A1 for a real SKU string, rejected for an empty one, and alias:erased last. Look in the bundle for the type name. Absence is erasure, not a missing file. The function readSku is a value, so it stays. The guard inside it is the runtime narrow. When you speak, keep a type export separate from a value export.
 
 Retire this slip before it becomes a habit. Code calls Sku(A1) because the type was exported next to the function. A type is not a function. After erasure there is nothing to call. Call the value function, and use the type only in annotations. An Amazon SKU checker is readSku, a function. Sku as a type only tells the checker what a good string is. I call functions. I do not call types, because types are erased.
 
@@ -147,7 +147,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 - **1. A file is a module.** Privacy is the idea to name first. Names that are not exported stay in the file, so a caller cannot reach the array and change it behind add. The Amazon sample adds rice then dal and prints narrowed:1, narrowed:2, and count:2 without ever showing the array. Search the return value. If it is the array itself, the privacy is already gone. This privacy is a runtime fact of the closure. The exported type of add is still a compile-time annotation on that function. When you speak, keep the closure separate from the exported function.
 - **2. Boundaries.** One case you can retell is enough to show that you understand One direction. Cart should not import pay if pay already imports cart. One direction keeps the graph readable. An Amazon pay module can receive a total number from the cart, and the cart does not need to know how the charge is sent. Draw an arrow for each import. If two arrows form a loop, the boundary is tangled. A third file can hold a shared type alias. Both modules import that file, and neither imports the other. When you speak, keep one direction separate from a loop.
-- **3. Types across files.** Exporting a type is the idea to name first. You can export a type alias so other files share a shape, and that alias is erased from the JavaScript that runs. The Amazon sample prints alias:erased, then narrowed:A1 for a real SKU string, and rejected for an empty one. Look in the bundle for the type name. Absence is erasure, not a missing file. The function readSku is a value, so it stays. The guard inside it is the runtime narrow. When you speak, keep a type export separate from a value export.
+- **3. Types across files.** Exporting a type is the idea to name first. You can export a type alias so other files share a shape, and that alias is erased from the JavaScript that runs. The Amazon sample prints narrowed:A1 for a real SKU string, rejected for an empty one, and alias:erased last. Look in the bundle for the type name. Absence is erasure, not a missing file. The function readSku is a value, so it stays. The guard inside it is the runtime narrow. When you speak, keep a type export separate from a value export.
 - **4. An everyday habit.** One case you can retell is enough to show that you understand A small surface. A small surface is the shortest list of exports that lets callers do their job without seeing storage. An Amazon product page can ask the cart for a count and never import the array that stores rice and dal. Delete an export in your head. If no caller breaks, the export was not part of the real surface. A smaller surface also makes the compile-time types easier, because there are fewer shapes to import. When you speak, keep operations separate from storage.
 - **5. Edge.** Exporting everything removes the benefit of hiding.
 

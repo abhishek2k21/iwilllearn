@@ -19,7 +19,7 @@ Preventing double charges requires two guarantees working together: an idempoten
 
 ## Requirements
 
-The system must execute a charge exactly once per customer payment action. Any retry carrying the same idempotency key must return the original result without calling the card network or moving money a second time.
+The system must record exactly one ledger outcome per customer payment action; the external charge itself is exactly-once only if the gateway honours the same idempotency key, otherwise reconciliation resolves the ambiguous case. Any retry carrying the same idempotency key must return the original result without calling the card network or moving money a second time.
 
 Every financial movement must be recorded in an immutable, append-only ledger rather than overwriting a balance column in place. Once the ledger entry commits, the order service must be notified reliably. Designing the external card network or bank settlement rails is out of scope for this case.
 

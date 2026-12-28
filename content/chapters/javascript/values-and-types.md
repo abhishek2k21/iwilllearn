@@ -23,7 +23,7 @@ Primitive ek aisi value hai jo object nahi hai. string, number, boolean, undefin
 
 Ek statement `const dish = "idli"` naam dish ko string idli se jodti hai. Naam aap choose karte ho. Value data hai. Quotes ke andar ka text string hai. Bina quotes ke 40 number hai. true aur false boolean hain, haan aur na. Unhe quotes mein mat likho, warna woh string ban jayenge. `const price = 40` number hai. `const price = "40"` string hai. Dono print hone pe milte se lagte hain, lekin type alag hai. Baad ke operators chapter mein `===` yeh farak pakdega.
 
-Naam camelCase mein rakho, jaise upiId, aur space mat daalo. Naam number se shuru nahi ho sakta. const aur let keywords hain, unhe naam mat banao. Agar naam declare hi na ho aur aap use padho, to strict mode mein error aata hai. File ke upar 'use strict' likhna zaroori nahi jab code module ho, lekin assignment to undeclared name phir bhi galat habit hai. Pehle naam banao, phir value do, phir print karo. Yahi teen kadam har chhoti file ka skeleton hai.
+Naam camelCase mein rakho, jaise upiId, aur space mat daalo. Naam number se shuru nahi ho sakta. const aur let keywords hain, unhe naam mat banao. Agar naam declare hi na ho aur aap use padho, to har mode mein ReferenceError aata hai (sirf undeclared naam par typeof safe hai). Undeclared naam par assignment sloppy mode mein chup chaap global bana deta hai aur strict mode aur modules mein error deta hai, modules hamesha strict hote hain. Dono par bharosa mat karo. Pehle naam banao, phir value do, phir print karo. Yahi teen kadam har chhoti file ka skeleton hai.
 
 Yeh file teen values print karti hai: string, number, aur boolean. Node ise chalata hai, browser nahi.
 
@@ -96,9 +96,9 @@ object
 
 ### 3.2 bigint aur symbol
 
-bigint bahut bade integer ke liye hai. `20n` ek bigint hai. Use normal number se mix nahi kar sakte bina convert kiye. symbol ek unique key hai jo property name ban sakti hai aur doosri symbol se kabhi equal nahi hoti. Dono real hain aur shuruati pages pe rare hain. Unhe yaad rakho taaki `typeof` ki poori list adhuri na lage: string, number, bigint, boolean, undefined, symbol, object, aur function. null us list mein object ke neeche chhupa hai. Woh alag type hai jiska typeof jhoot bolta hai.
+bigint bahut bade integer ke liye hai. `20n` ek bigint hai. Use normal number se mix nahi kar sakte bina convert kiye. Symbol() se bani symbol ek unique key hai jo property name ban sakti hai aur doosri Symbol() result se kabhi equal nahi hoti; Symbol.for(name) shared-registry wala exception hai, jahan wahi naam wahi symbol deta hai. Dono real hain aur shuruati pages pe rare hain. Unhe yaad rakho taaki `typeof` ki poori list adhuri na lage: string, number, bigint, boolean, undefined, symbol, object, aur function. null us list mein object ke neeche chhupa hai. Woh alag type hai jiska typeof jhoot bolta hai.
 
-bigint tab chahiye jab integer 2^53 se bada ho, jaise kuch scientific ids. Payment amounts us range mein nahi aate, isliye number ya integer paise kaafi hain. symbol tab chahiye jab aap ek property chahte ho jo doosri file ke string key se takraaye nahi. Dono ko pehli file mein force mat karo. Unka naam jaan lo, sample mein unhe chhod do, aur jab koi purani code unhe use kare to pehchaan lo. typeof 20n bigint hota hai. typeof Symbol() symbol hota hai.
+bigint tab chahiye jab integer number ki safe range se bahar ho, matlab magnitude mein 2^53 minus 1 se bada, jaise kuch scientific ids. Payment amounts us range mein nahi aate, isliye number ya integer paise kaafi hain. symbol tab chahiye jab aap ek property chahte ho jo doosri file ke string key se takraaye nahi. Dono ko pehli file mein force mat karo. Unka naam jaan lo, sample mein unhe chhod do, aur jab koi purani code unhe use kare to pehchaan lo. typeof 20n bigint hota hai. typeof Symbol() symbol hota hai.
 
 ## 4. let aur const
 

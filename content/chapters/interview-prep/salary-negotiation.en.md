@@ -3,7 +3,7 @@ title: "Salary Negotiation"
 slug: salary-negotiation
 section: interview-prep
 code: none
-description: "Thank you for the offer. I would like a day to read it Thank them. Take a day to read the offer. Do not say yes in the first minute. Talk about the band. Do not invent a competing offer. Separate fixed pay, bonus, and joining bonus."
+description: "Take time to read the offer, talk about the band, and separate fixed pay, bonus, and joining bonus. Never invent a competing offer."
 tags: [interview, career, english]
 interview:
   prompt: "In 90 seconds, respond to an offer that is below your expectation. Ask for time, talk about the band, and cover fixed pay, bonus and joining date, without inventing a competing offer."
@@ -37,13 +37,13 @@ Thanks: Thanks. One day. Band: The fixed pay band. Else: Joining bonus if fixed 
 
 The number you hoped for, based on the band you already discussed, is higher on fixed pay.
 
-If fixed stays, talk about the joining bonus. Do not lie about current salary. If you do not want to share it, say you would rather talk about the band for this role.
+If fixed stays, talk about the joining bonus. Do not lie about current salary. Sharing it is your choice in many places, though some employers ask for payslips later; you can say you would rather talk about the band for this role.
 
 ### 2.2 The second piece
 
 Do not lie about current salary.
 
-Do not lie about current salary. If you do not want to share it, say you would rather talk about the band for this role. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Thank you for the offer. I would like a day to read it".
+Do not lie about current salary. Sharing it is your choice in many places, though some employers ask for payslips later; you can say you would rather talk about the band for this role. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Thank you for the offer. I would like a day to read it".
 
 ## 3. Three situations, one fact
 
@@ -215,7 +215,7 @@ In what order do the pieces of the line come?
 ---
 The number you hoped for, based on the band you already discussed, is higher on fixed pay. If fixed stays, talk about the joining bonus.
 
-Do not lie about current salary. If you do not want to share it, say you would rather talk about the band for this role.
+Do not lie about current salary. Sharing it is your choice in many places, though some employers ask for payslips later; you can say you would rather talk about the band for this role.
 :::
 
 :::qa

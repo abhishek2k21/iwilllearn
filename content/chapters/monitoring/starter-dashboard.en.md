@@ -27,7 +27,7 @@ Do not confuse `5m` with a `p95` percentile—it is a range vector window. There
 
 ### 1.2 No datapoints
 
-The Grafana panel JSON defines a `targets` array with `refId: "A"` and an `expr` string, without any `snapshotData` or `values` keys. That is why there is no live rate claim here, and the example output notes that it is query-only.
+The Grafana panel JSON defines a `targets` array with `refId: "A"` and an `expr` string, without any `snapshotData` or `values` keys. It is a panel fragment, not an importable dashboard: a real export also carries `gridPos`, a datasource reference, and panel options. The `5m` window also needs at least two samples inside it, so it must stay comfortably larger than your scrape interval. That is why there is no live rate claim here, and the example output notes that it is query-only.
 
 If you take a screenshot of your own running Grafana panel, it will display your real data, which belongs to your environment rather than this static course.
 
@@ -51,7 +51,7 @@ The Amazon card on the homepage is not a chart of their store traffic. Keep usin
 
 If your panel renders empty, check three things: the metric name matches what your app exports, the Prometheus target is `up`, and the underlying metric is actually a counter. Never assume an empty panel means zero traffic—and note that none of these checks ran here since no server is running.
 
-Applying `rate()` to a gauge produces a query error or a meaningless chart. Always double-check the metric type first, and never put secrets or account IDs in labels.
+Applying `rate()` to a gauge produces no error, just a meaningless chart, because PromQL cannot know the series was a gauge; that silence is exactly why the type check is yours. Always double-check the metric type first, and never put secrets or account IDs in labels.
 
 ### 3.2 Labels
 
@@ -227,7 +227,7 @@ When a number appears it will be yours. The course will not repeat it.
 :::qa
 Why does rate belong on a counter?
 ---
-A counter rises, and rate computes its speed. rate on a gauge gives a bad graph. The sample expr uses a counter name.
+A counter rises, and rate computes its speed. rate on a gauge gives a bad graph and no error to warn you. The sample expr uses a counter name.
 
 sum adds many instances. Do not add by (user).
 :::

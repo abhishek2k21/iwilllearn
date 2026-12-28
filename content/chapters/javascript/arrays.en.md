@@ -98,7 +98,7 @@ reduce accumulates one number or object. prices.reduce((sum, price) => sum + pri
 
 slice(start, end) does not include end. slice(1, 3) takes indexes 1 and 2. A negative index counts from the end. slice(-1) is a new array of the last item. splice(start, deleteCount) changes the same array and returns the removed items. splice(1, 1) removes index 1. That is dangerous when two names share one array. The sample does not use splice. In the assignment, use slice to build a new array of the first two prices and show the old join unchanged.
 
-includes searches with ===. prices.includes(25) is true. indexOf gives the first index, or -1 when it is missing. find returns the item. findIndex returns the index. On a list of objects, includes looks at identity, not the data inside. Two different { id: 1 } objects do not match with includes. Then write find((item) => item.id === 1). That connects to the objects chapter. For now includes is enough on numbers and strings. Copy before sort, because sort changes the original.
+includes searches with SameValueZero, which is like === except NaN matches NaN (indexOf uses ===, so it never finds NaN). prices.includes(25) is true. indexOf gives the first index, or -1 when it is missing. find returns the item. findIndex returns the index. On a list of objects, includes looks at identity, not the data inside. Two different { id: 1 } objects do not match with includes. Then write find((item) => item.id === 1). That connects to the objects chapter. For now includes is enough on numbers and strings. Copy before sort, because sort changes the original.
 
 ## 4. A wrong index
 

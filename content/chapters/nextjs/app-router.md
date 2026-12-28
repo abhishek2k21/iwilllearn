@@ -51,7 +51,7 @@ console.log(route("app/orders/[id]/page.js"));
 
 ### 1.2 Dynamic id
 
-Tools se pehle picture ka naam lo. Naam A segment hai. [id] naam ka folder ek dynamic segment hai. URL use asli id se bharta hai, jaise 1042. Myntra us folder ko pattern /orders/:id se map karta hai. Page ko params.id milta hai. Poori URL string haath se mat todo agar framework params de chuka ho. Agla routing chapter us id ko padhta hai. Yeh chapter sirf dikhata hai file kahan rehti hai. Bolte waqt folder ka naam ko asli id se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam A segment hai. [id] naam ka folder ek dynamic segment hai. URL use asli id se bharta hai, jaise 1042. Myntra us folder ko pattern /orders/:id se map karta hai. Page ko params milta hai (Next.js 15 se Promise, isliye await karo) aur phir params.id padhta hai. Poori URL string haath se mat todo agar framework params de chuka ho. Agla routing chapter us id ko padhta hai. Yeh chapter sirf dikhata hai file kahan rehti hai. Bolte waqt folder ka naam ko asli id se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Folder ka naam bina brackets ke id hai, isliye sirf literal path /orders/id maujood hai. Bina brackets ke naam fixed text hai, param nahi. Folder ka naam [id] rakho. Myntra order 1042 404 ho jayega agar folder literal id ho. Square brackets param banate hain. Plain folder naam literal hai.
 

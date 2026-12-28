@@ -3,7 +3,7 @@ title: "Questions to Ask"
 slug: questions-to-ask
 section: interview-prep
 code: none
-description: "What does a good first ninety days look like? What a good first ninety days looks like. Your question is about their work. Two questions at the end. Not leaves and salary in the first round, unless they open it."
+description: "Ask about the work: the first ninety days, why the role is open, and the hardest problem. Two good questions beat a list."
 tags: [interview, career, english]
 interview:
   prompt: "The interviewer asks: do you have any questions for us? In 90 seconds, ask two strong questions and name one topic you would not raise in the first round, and why."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "What does a good first ninety days look like?" What a good first ninety days looks like. Your question is about their work. Two questions at the end. Not leaves and salary in the first round, unless they open it. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "What does a good first ninety days look like?" What a good first ninety days looks like. Your question is about their work. Two questions at the end. Salary band, location, and leave basics are fair to confirm with the recruiter early so neither side wastes rounds; save detailed negotiation for later. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "What is the salary and how many leaves" into "What does a good first ninety days look like? Why is this role open?" Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "What does a good first ninety days look like?" What a good first ninety days looks like. Your question is about their work.
 
-Two questions at the end. Not leaves and salary in the first round, unless they open it. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Two questions at the end. Salary band, location, and leave basics are fair to confirm with the recruiter early so neither side wastes rounds; save detailed negotiation for later. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -205,7 +205,7 @@ Today, say "What does a good first ninety days look like?" to a colleague in the
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "What does a good first ninety days look like?" What a good first ninety days looks like. Your question is about their work. Two questions at the end. Not leaves and salary in the first round, unless they open it.
+Keep this line ready: "What does a good first ninety days look like?" What a good first ninety days looks like. Your question is about their work. Two questions at the end. Salary band, location, and leave basics are fair to confirm with the recruiter early so neither side wastes rounds; save detailed negotiation for later.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

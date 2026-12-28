@@ -21,7 +21,7 @@ The `time` block (`from: now-1h` to `to: now`) simply defines the UI query windo
 
 ### 1.1 Page
 
-A Grafana dashboard JSON contains a `title`, `timezone`, `schemaVersion`, `panels`, and `time` range. Here, `schemaVersion: 39` refers to Grafana's internal JSON model version rather than your application data, and `panels: []` indicates that no charts are configured yet. The output shown below is purely an example, as this site does not start a Grafana or Prometheus process.
+A Grafana dashboard JSON contains a `title`, `timezone`, `schemaVersion`, `panels`, and `time` range. Here, `schemaVersion: 39` refers to Grafana's internal JSON model version rather than your application data; it is an older model version, current Grafana writes a higher number and migrates older dashboards on import, so do not hand-edit it to match a tutorial, and `panels: []` indicates that no charts are configured yet. The output shown below is purely an example, as this site does not start a Grafana or Prometheus process.
 
 Setting `timezone` to `browser` tells Grafana to display timestamps in the viewer's local time rather than treating it as a metric measurement. There are no annotations or alert counts in this starter file, and every value remains a learning placeholder rather than a live production system.
 
@@ -35,7 +35,7 @@ The goal of this starter dashboard is simply to establish a valid JSON structure
 
 ### 2.1 Prometheus source
 
-In this architecture, Grafana does not store metrics itself; instead, it queries Prometheus through a configured datasource connection. A datasource `uid` such as `PROM` is typically a placeholder name, and this empty sample omits the `uid` completely so you do not accidentally point to a nonexistent connection.
+In this architecture, Grafana does not store metrics itself; instead, it queries Prometheus through a configured datasource connection. A datasource `uid` such as `PROM` is typically a placeholder name, and this empty sample omits the `uid` completely so you do not accidentally point to a nonexistent connection. In provisioned setups the datasource itself is defined as code with a stable uid, and rate queries should use `$__rate_interval` so the window follows the panel's step instead of a hardcoded range that breaks when you zoom out.
 
 If a dashboard points to the wrong datasource, panels will render blank—which you should never mistake for zero traffic. Always test your datasource connection before debugging individual panels, and treat any percentages in lesson examples as assumptions rather than a company's live SLO.
 

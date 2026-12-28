@@ -124,6 +124,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Ship or not.** Jab sample poori ho aur primary metric better ho aur guardrail na toote, tab ship socho. Is page pe woh condition true nahi hui, kyunki test hua hi nahi. Winner line nahi hai. A/B mein chhota farak bhi sample size maangta hai. Winner mat likho.
 - **4. Read the note.** Text file control, variant, aur label rakhegi: illustration, not a measured result, no winner. Example output wahi kehta hai. Koi p-value nahi. User ki personal detail event mein mat daalna. City ya count kaafi hai jab plan yeh kehe.
 - **5. Edge.** 100 logon pe noise ho sakta hai.
+ **Sudhaar:** Fixed-sample plan mein beech mein peek karke winner ghoshit karna galat hai; sequential design uska planned exception hai. 10% se 11% ek percentage point hai, 10% relative lift. Sample-ratio mismatch aur power/MDE bhi check karo.
 
 ## Practice Questions
 

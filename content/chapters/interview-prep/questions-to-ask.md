@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **4. Galti aur repair.** "What is the salary and how many leaves" mat bolo. "What does a good first ninety days look like? Why is this role open?" bolo.
 - **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
 - **5. Edge.** Agar ending gir jaye to line do baar bolo.
+ **Sudhaar:** Salary band, location aur leave ki basic baat recruiter se shuru mein confirm karna theek hai; detail negotiation baad mein.
 
 ## Practice Questions
 

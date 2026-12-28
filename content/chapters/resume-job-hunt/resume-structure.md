@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **4. Galti aur repair.** "Objective: to work in a challenging environment" mat bolo. "SDET, Pune. Automation, API testing, Java" bolo.
 - **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
 - **5. Edge.** Agar ending gir jaye to line do baar bolo.
+ **Sudhaar:** Ek page shuruaat mein achha default hai; do relevant page ek bhare hue page se behtar hain. Dus saal wali line rule of thumb hai, rule nahi.
 
 ## Practice Questions
 

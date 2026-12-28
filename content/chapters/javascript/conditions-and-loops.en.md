@@ -8,14 +8,14 @@ tags: [javascript, if, switch, loops]
 interview:
   prompt: "A discount check treats the string 0 and empty array as truthy, and a switch falls through two cases. In 90 seconds: how do truthiness, strict comparison, and loop control cause these bugs?"
   junior: "if checks condition and else runs otherwise. Empty string and zero are falsy, and switch case needs break else next case also runs."
-  senior: "Falsy values are a short fixed list: false, 0, empty string, null, undefined, and NaN; everything else, including empty array and the string 0, is truthy. I compare explicitly, like count === 0, instead of relying on truthiness for numbers. Switch needs break per case or deliberate fallthrough comments. Trade-off: clever one-line conditions save lines and cost debuggability; explicit branches win in business rules."
+  senior: "Falsy values are a short fixed list: false, 0, -0, 0n, empty string, null, undefined, and NaN; everything else, including empty array and the string 0, is truthy. I compare explicitly, like count === 0, instead of relying on truthiness for numbers. Switch needs break per case or deliberate fallthrough comments. Trade-off: clever one-line conditions save lines and cost debuggability; explicit branches win in business rules."
 ---
 
 ## Introduction
 
 A program does not stay in a straight line when it decides or repeats. if chooses one branch. A loop repeats one job while a condition stays true. In this chapter you will write if, else if, switch, for, and while. break stops the loop at once. continue skips only this iteration and moves to the next. The sample files show both on a fare and on a list of fares.
 
-A condition wants a boolean, but JavaScript treats any value as truthy or falsy. 0, an empty string, null, undefined, NaN, and false are falsy. Other values are truthy, including an empty array. So if (fare) is wrong when a fare of 0 is valid. Write if (fare > 0). switch uses strict equality. A for index should be let, not var, so each iteration has its own block binding.
+A condition wants a boolean, but JavaScript treats any value as truthy or falsy. 0, -0, 0n, an empty string, null, undefined, NaN, and false are falsy. Other values are truthy, including an empty array. So if (fare) is wrong when a fare of 0 is valid. Write if (fare > 0). switch uses strict equality. A for index should be let, not var, so each iteration has its own block binding.
 
 ## 1. if and else
 
@@ -55,9 +55,9 @@ NaN is falsy and it is also false in comparisons. if (NaN < 0) does not enter, a
 
 ### 2.1 case and break
 
-switch compares one value to several cases, with strict equality. switch (city) { case "Pune": ... break; } runs only when city is exactly "Pune". "pune" will not match. If you skip break, execution falls into the next case. Sometimes that is on purpose, when two cases share one body. Most of the time it is a bug. Write break at the end of each case unless you mark the fall-through with a comment. default comes last and is for an unknown city.
+switch compares one value to several cases, with strict equality. switch (city) { case "Pune": ... break; } runs only when city is exactly "Pune". "pune" will not match. If you skip break, execution falls into the next case. Sometimes that is on purpose, when two cases share one body. Most of the time it is a bug. Write break at the end of each case unless you mark the fall-through with a comment. default is for an unknown city; it usually comes last, though the language does not require that position.
 
-switch is weak for ranges. You cannot write fare < 100 as a case, because a case is a value, not a test. Keep ranges in if else if. switch is clear when one string or number has a fixed list: "card", "upi", "cash". Each case can be its own block, with curly braces, so a let stays inside that case. Without a block, let can collide with the next case. Use switch for a fixed list and if for a range. Do not force one onto the other.
+switch is weak for ranges. A case is an expression compared with ===, so switch (true) with case fare < 100 can work, but it reads worse than if else if. Keep ranges in if else if. switch is clear when one string or number has a fixed list: "card", "upi", "cash". Each case can be its own block, with curly braces, so a let stays inside that case. Without a block, let can collide with the next case. Use switch for a fixed list and if for a range. Do not force one onto the other.
 
 ### 2.2 When if is better
 
@@ -141,7 +141,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. if and else.** After if, the test sits in parentheses and the body sits in curly braces. For a fare of 120, the first test fare < 100 is false. else if fare < 200 is true, so city prints and else is skipped. Only one branch runs. Write tests from top to bottom, smaller to larger, so the first win is the right one. If you write the large test first, the small one never arrives. The sample IfElse.js shows these three bands: short, city, and long.
-- **2. switch.** switch compares one value to several cases, with strict equality. switch (city) { case "Pune": ... break; } runs only when city is exactly "Pune". "pune" will not match. If you skip break, execution falls into the next case. Sometimes that is on purpose, when two cases share one body. Most of the time it is a bug. Write break at the end of each case unless you mark the fall-through with a comment. default comes last and is for an unknown city.
+- **2. switch.** switch compares one value to several cases, with strict equality. switch (city) { case "Pune": ... break; } runs only when city is exactly "Pune". "pune" will not match. If you skip break, execution falls into the next case. Sometimes that is on purpose, when two cases share one body. Most of the time it is a bug. Write break at the end of each case unless you mark the fall-through with a comment. default is for an unknown city; it usually comes last, though the language does not require that position.
 - **3. Loops.** A for loop has three parts: init, test, and update. for (let i = 0; i < fares.length; i += 1) runs the index from 0 up to one less than length. The last index is length - 1, because arrays start at 0. The loop stops when the test is false. The update happens after the body. while keeps only the test. while (left > 0) runs until you decrease left inside. If you forget to decrease it, the loop never stops. The update slot is visible in for, so for is safer for an index loop.
 - **4. break and continue.** continue does not kill the loop. It jumps to the update, in a for, and the next iteration starts. In a while it goes back to the test, so forgetting the update before continue inside a while can make an infinite loop. In a for the update slot runs by itself, so continue is safe. That is why the sample keeps continue inside for. 0 is skipped, 40 and 15 are added, and the total is 55. If you write break instead of continue, the total is only 40 and 15 never appears. The difference between the two keywords is clear from the output.
 - **5. Edge.** Without braces the next line can sit outside the if.
@@ -237,7 +237,7 @@ Write tests from smaller to larger. Always use braces. Without braces the next s
 :::qa
 What is the difference between truthy and a boolean?
 ---
-if treats any value as truthy or falsy. The falsy list is short: false, 0, an empty string, null, undefined, and NaN. An empty array is truthy.
+if treats any value as truthy or falsy. The falsy list is short: false, 0, -0, 0n, an empty string, null, undefined, and NaN. An empty array is truthy.
 
 If 0 is valid, do not write if (fare). Write if (fare > 0) or !== undefined. The string "0" is truthy. It is not the number.
 :::
@@ -247,7 +247,7 @@ Why is switch strict?
 ---
 A case matches with ===. "Pune" and "pune" differ. Without break the next case runs too. default is for the unknown.
 
-A range cannot be a case. Keep fare < 100 in if. A fixed list of strings is clear in switch. Keep let inside a case block.
+A range case needs the switch (true) trick and reads badly. Keep fare < 100 in if. A fixed list of strings is clear in switch. Keep let inside a case block.
 :::
 
 :::qa

@@ -90,7 +90,7 @@ A queue kept in memory is not part of this picture. The row is the truth. After 
 
 The token table has these columns: id, student id, state, and created time. The state is one of three values: open, served, or cancelled. The database writes the created time. A clock in memory does not.
 
-The unique rule sits on the student id together with the open state. That means one student can have only one open row. Served and cancelled rows can repeat, because yesterday's token and today's token are different rows.
+The unique rule is a partial unique index on student id where state is open (in MySQL, a generated open-student column that is null for closed rows). A plain unique(student, state) would be wrong: the second served row would collide with the first. The partial rule means one student can have only one open row, while served and cancelled rows repeat freely.
 
 Run a short day instead of guessing. Meera issues and receives id 1. Meera issues again and receives id 1 again. Arun issues and receives id 2. Next marks id 1 served, because Meera arrived first. Meera cannot cancel now, because the state is served. Arun cancels. Arun issues again and receives a new id.
 
@@ -149,7 +149,7 @@ The first blank counts rows that moved on from the open state. The second blank 
 :::qa
 What happens on a second issue?
 ---
-The same open token comes back. A new row is not created. The unique key sits on the student and the open state, so the database stops a second open row. On that error you read the old row and return the same id. This still works when two requests arrive together and your earlier if-check would have treated both as new.
+The same open token comes back. A new row is not created. The partial unique index on the student where state is open stops a second open row, while closed rows repeat. On that error you read the old row and return the same id. This still works when two requests arrive together and your earlier if-check would have treated both as new.
 :::
 
 :::qa

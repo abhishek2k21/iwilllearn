@@ -124,6 +124,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Building one.** Agar sign_up event plan mein na ho to cohort ban hi nahi sakta. Pehle tracking plan, phir cohort. Yahi order hai. Sample assume karta hai ki naam maujood hain.
 - **4. Read the note.** Text file definition, event, window, aur 100 assumption likhegi. Example output definition plus assumption kehta hai, not Netflix subscribers. Event ka naam tracking plan se aana chahiye. Naya naam andaaz se mat banao. Aage badhne se pehle placeholder aur asli value ka farak yaad rakho.
 - **5. Edge.** Ek cohort par funnel baad mein.
+ **Sudhaar:** Sirf city filter segment hai; cohort aam taur par shared start event/time se bandha hota hai, par behavioural cohort bhi hote hain, isliye rule saaf likho.
 
 ## Practice Questions
 

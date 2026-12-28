@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A good alert names a user-facing symptom, such as high checkout errors, rather than an internal cause like 80% disk usage. When an alert describes a symptom, an on-call engineer can immediately take action to help the user, whereas cause-based alerts often get ignored because they do not always mean anyone is impacted. In our sample rule `CheckoutErrorsHigh`, the expression is `checkout_errors > 5`, where `5` is simply a lesson threshold rather than a measured PhonePe error count. You can also check the official documentation link to verify the exact metric type name yourself.
+A good alert names a user-facing symptom, such as high checkout errors, rather than an internal cause like 80% disk usage. When an alert describes a symptom, an on-call engineer can immediately take action to help the user, whereas cause-based alerts often get ignored because they do not always mean anyone is impacted. In our sample rule `CheckoutErrorsHigh`, the expression is `checkout_errors > 5`, where `5` is simply a lesson threshold rather than a measured PhonePe error count. Read the metric name critically: if `checkout_errors` were a cumulative counter, `> 5` would stay true forever after the fifth error in history, so a real rule alerts on an error ratio, errors divided by total requests over a window, exactly as the senior answer says. Treat the sample as a gauge of recent errors, and write the ratio form in production. You can also check the official documentation link to verify the exact metric type name yourself.
 
 The `for: 10m` clause means the condition must stay true for 10 consecutive minutes before Prometheus fires the alert, which helps reduce noisy flapping. Like the threshold, `10m` is just a lesson choice, and this page does not start Prometheus or fire any real alert. Alert rules live alongside your Prometheus configuration, and the guiding principle is simple: an alert should only ring when a human can take meaningful action, not on every minor wiggle.
 
@@ -41,7 +41,7 @@ On the other hand, setting `for` too high means you will learn about a real outa
 
 ### 2.2 Threshold 5
 
-The `5` in `checkout_errors > 5` is a round lesson number, whereas your real production threshold should come from a baseline table for your service. Notice that the `expr` value is wrapped in quotes so the greater-than sign (`>`) is not parsed as a YAML block scalar fold, and you can verify metric types using the official docs.
+The `5` in `checkout_errors > 5` is a round lesson number, whereas your real production threshold should come from a baseline table for your service. Notice that the `expr` value is wrapped in quotes; a `>` in the middle of a plain scalar parses fine unquoted, but quoting PromQL is a safe habit because colons and braces in real expressions do break plain scalars. You can verify metric types using the official docs.
 
 Avoid changing both the threshold and the `for` duration at the same time, because you will not be able to tell which adjustment actually reduced noise. Make one change at a time with a clear reason behind it. There are no before-and-after percentages shown here, and the rule remains a learning example rather than a production configuration.
 
@@ -65,7 +65,7 @@ The rule name `CheckoutErrorsHigh` will appear directly in logs and alert notifi
 
 When reading the YAML, check five key parts: the alert name, the quoted `expr` string, the `for: 10m` wait, the `severity: page` label, and the `summary` annotation. The example output notes that the alert has not fired and treats `5` as a lesson threshold. Always check whether the underlying metric is a counter, gauge, or histogram before acting on its value.
 
-YAML relies on consistent two-space indentation, and `expr` is quoted so the parser does not misinterpret the `>` character as a folded block. The output below is purely an example, as this site does not run Grafana or Prometheus.
+YAML relies on consistent two-space indentation, and `expr` is quoted out of habit; the `>` alone would parse, but real PromQL colons and braces would not. The output below is purely an example, as this site does not run Grafana or Prometheus.
 
 ### 4.2 Connect to SLO
 
@@ -232,7 +232,7 @@ Why is 5 not production?
 ---
 It is a round lesson number. Your threshold will come from your table. It is not a PhonePe error count.
 
-The expr is in quotes so YAML does not treat > as a fold.
+The expr is quoted as a habit; a mid-scalar > parses fine, but colons and braces in real PromQL do not. And if the metric were a cumulative counter, > 5 would never clear, which is why production alerts on the error ratio.
 :::
 
 :::qa

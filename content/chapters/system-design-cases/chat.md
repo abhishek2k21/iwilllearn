@@ -36,7 +36,7 @@ Maan lete hain 5,000 messages per second aa rahe hain aur har message ki body av
 | Latest message id | 55 |
 | Unread | 15 |
 
-Unread tracking ke liye, maan lo reader ka cursor message ID 40 par hai aur thread mein latest message ID 55 hai. Toh unread count seedha 55 minus 40, yaani 15 hai—har unread message ke liye alag row ke bajaye bas ek integer per reader per conversation. Dhyan rahe ki 1 MB/s sirf body bytes hain; metadata, socket frames, aur push payloads iske upar aate hain.
+Unread tracking ke liye, maan lo reader ka cursor message ID 40 par hai aur thread mein latest message ID 55 hai. Toh unread count seedha 55 minus 40, yaani 15 hai—har unread message ke liye alag row ke bajaye bas ek integer per reader per conversation. Yeh subtraction tabhi exact hai jab message IDs per conversation dense hon (bina gap wali sequence); global ya sparse IDs par cursor se bade id wali rows count karo. Dhyan rahe ki 1 MB/s sirf body bytes hain; metadata, socket frames, aur push payloads iske upar aate hain.
 
 ## High-level design
 

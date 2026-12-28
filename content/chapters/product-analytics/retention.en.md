@@ -43,7 +43,7 @@ If you change 40 to 39, the lesson is the same. There is no research paper here 
 
 Count only people who start that week. If you mix old users, the meaning of 40 breaks. Write the rule in one line. The sample assumes this rule and does not measure it. Do not put a personal detail in the event. A city or a count is enough when the plan says so.
 
-Churn is the reverse question: how many did not come back. On the assumption, 60 of 100 did not. Call that an assumption too. It is not live churn. A funnel is ordered steps. A cohort is a group with the same start. Do not call them the same thing. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
+Not returning in this window is not automatically churn: churn needs its own definition and window, and users can return later (resurrection). On the assumption, 60 of 100 did not return in week 1. Call that an assumption too. It is not live churn. A funnel is ordered steps. A cohort is a group with the same start. Do not call them the same thing. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
 
 ## 3. Curves without a chart
 

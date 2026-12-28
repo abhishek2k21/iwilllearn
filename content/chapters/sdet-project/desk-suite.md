@@ -50,7 +50,7 @@ Constructor `WebDriver` leta hai aur use field mein rakhta hai. Page khud browse
 ### CardApiTest status aur name maangta hai
 
 ```java
-given().baseUri("https://example.com").when().get("/cards/1").then().statusCode(200).body("name", equalTo("Meera"));
+given().baseUri(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com")).when().get("/cards/1").then().statusCode(200).body("name", equalTo("Meera"));
 ```
 
 `given` base URI rakhta hai. `when` GET karta hai. `then` status 200 aur body ka `name` Meera maangta hai. Teen hisse isliye alag hain taaki fail yeh kahe ki status galat tha ya name galat tha. `equalTo` Hamcrest se aata hai, jo REST Assured saath laati hai. Schema ki required field yahi `name` hai. Test usi field ko padhta hai.
@@ -117,8 +117,8 @@ class LoginTest {
         options.addArguments("--headless=new");
         WebDriver driver = new ChromeDriver(options);
         try {
-            driver.get("https://example.com/login");
-            new LoginPage(driver).signIn("meera@example.com", "desk-pass");
+            driver.get(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com") + "/login");
+            new LoginPage(driver).signIn(System.getenv("DESK_EMAIL"), System.getenv("DESK_PASSWORD"));
             String heading = driver.findElement(By.id("heading")).getText();
             assertEquals("Cards", heading);
         } finally {
@@ -142,7 +142,7 @@ class CardApiTest {
     @Test
     void cardNameIsMeera() {
         given()
-            .baseUri("https://example.com")
+            .baseUri(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com"))
         .when()
             .get("/cards/1")
         .then()
@@ -170,6 +170,10 @@ Schema aur pom neeche hain.
   <groupId>desk</groupId>
   <artifactId>desk-suite</artifactId>
   <version>1.0.0</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
@@ -247,10 +251,11 @@ Page object assert ya naam chhupane lagta hai. Test heading khud nahi padhta, au
 - **Folders.** Page, UI test, API test, schema, pom, aur workflow alag path pe hain.
 - **LoginPage.** Constructor `WebDriver` leta hai. `signIn` `By.id` aur `sendKeys` use karta hai, aur `"Meera"` return nahi karta.
 - **LoginTest.** `ChromeOptions` headless hai. Assert heading text `"Cards"` maangta hai.
-- **CardApiTest.** `given().baseUri("https://example.com").when().get("/cards/1")` status 200 aur name Meera maangta hai.
+- **CardApiTest.** `given().baseUri(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com")).when().get("/cards/1")` status 200 aur name Meera maangta hai.
 - **Workflow.** Push pe `mvn -B test` chalti hai. Surefire `3.5.2` tests dhoondhti hai.
 
 Yeh SDET track yahin khatam hota hai.
+ **Sudhaar:** `DESK_BASE_URL` apne test app par rakho: `example.com` par na `/login` hai na `/cards/1`, isliye suite waisi ki waisi fail hogi. Password code mein nahi, environment variable mein rakho. `card-schema.json` abhi sirf documentation hai, test use validate nahi karta; uske liye JSON-schema validator dependency aur assertion chahiye. Click ke baad heading ke liye explicit wait rakho, turant mat padho. Page object ka next page/value return karna normal hai; assert page class ke andar chhupana galat hai.
 
 ## Practice
 
@@ -289,5 +294,5 @@ ChromeOptions banate ho aur addArguments("--headless=new") lagate ho. new Chrome
 :::qa
 CardApiTest kaun si chain maangti hai?
 ---
-given().baseUri("https://example.com").when().get("/cards/1").then().statusCode(200).body("name", equalTo("Meera")). given setup hai, when GET hai, then checks hain. Status 200 akela name ko pass nahi karta. equalTo Meera schema ki required field ko check karta hai. Dono asserts then pe hain.
+given().baseUri(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com")).when().get("/cards/1").then().statusCode(200).body("name", equalTo("Meera")). given setup hai, when GET hai, then checks hain. Status 200 akela name ko pass nahi karta. equalTo Meera schema ki required field ko check karta hai. Dono asserts then pe hain.
 :::

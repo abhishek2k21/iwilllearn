@@ -36,7 +36,7 @@ Assume 5,000 messages per second with an average body size of 200 bytes, which e
 | Latest message id | 55 |
 | Unread | 15 |
 
-For unread tracking, suppose a reader's cursor is at message ID 40 and the latest message in the thread is ID 55. The unread count is simply 55 minus 40, or 15—one integer per reader per conversation rather than 15 separate unread rows. Note that the 1 MB/s estimate covers message bodies only; metadata, socket frames, and push payloads sit on top of it.
+For unread tracking, suppose a reader's cursor is at message ID 40 and the latest message in the thread is ID 55. The unread count is simply 55 minus 40, or 15—one integer per reader per conversation rather than 15 separate unread rows. This subtraction is exact only when message IDs are dense per conversation (a per-conversation sequence with no gaps from deletes or other threads); with global or sparse IDs, count rows where id is greater than the cursor instead. Note that the 1 MB/s estimate covers message bodies only; metadata, socket frames, and push payloads sit on top of it.
 
 ## High-level design
 

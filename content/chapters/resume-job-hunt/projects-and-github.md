@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **4. Galti aur repair.** "I have many repos. Please look around" mat bolo. "Start with this repo. The README has the run steps. It is a refund test harness" bolo.
 - **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
 - **5. Edge.** Agar ending gir jaye to line do baar bolo.
+ **Sudhaar:** Mazboot project pin karo; khaali repo private kar sakte ho, delete karna aam taur par zaroori nahi.
 
 ## Practice Questions
 

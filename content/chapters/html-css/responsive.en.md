@@ -56,7 +56,7 @@ A browser text-size setting can change the root font. If you write html { font-s
 
 ### 2.1 min-width
 
-A media query is a condition. @media (min-width: 40rem) is true when the viewport is 40rem wide or wider. 40rem is 40 times the root font. If the root is 16px, that is about 640px. If the root grows, the breakpoint grows too, which is a good thing. This pattern is called mobile-first. Base rules, outside any query, are for the small screen: one column and a gap of 12px. Inside the query, the only change is what the large screen adds: two columns. Do not hide the small screen inside the query.
+A media query is a condition. @media (min-width: 40rem) is true when the viewport is 40rem wide or wider. 40rem is 40 times the initial font size. If that is 16px, that is about 640px. A larger user font setting grows the breakpoint too, which is a good thing; setting html font-size in CSS does not move a media-query rem, because media queries use the initial value. This pattern is called mobile-first. Base rules, outside any query, are for the small screen: one column and a gap of 12px. Inside the query, the only change is what the large screen adds: two columns. Do not hide the small screen inside the query.
 
 max-width is the reverse pattern, desktop-first. You write the large screen and then undo it for the small one. That can work, but the undo gets long. min-width additions stay short. Keep queries in source order, from a smaller breakpoint toward a larger one, so a later query can beat an earlier one at the same specificity. A query does not change specificity. .stack inside the query weighs the same as .stack outside it. The one that comes later wins when both match.
 
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. The viewport.** The meta tag with name viewport and content width=device-width, initial-scale=1 belongs in the head. Without it, a mobile browser keeps a layout viewport near 980px and shrinks the page to fit. The text stops being comfortable to read. device-width matches the layout width to the device's CSS pixels. initial-scale 1 is the starting zoom. Those two values belong on almost every page. Do not put them in the body. meta is a head element, and it is void, as the first chapter said.
-- **2. Media queries.** A media query is a condition. @media (min-width: 40rem) is true when the viewport is 40rem wide or wider. 40rem is 40 times the root font. If the root is 16px, that is about 640px. If the root grows, the breakpoint grows too, which is a good thing. This pattern is called mobile-first. Base rules, outside any query, are for the small screen: one column and a gap of 12px. Inside the query, the only change is what the large screen adds: two columns. Do not hide the small screen inside the query.
+- **2. Media queries.** A media query is a condition. @media (min-width: 40rem) is true when the viewport is 40rem wide or wider. 40rem is 40 times the initial font size. If that is 16px, that is about 640px. A larger user font setting grows the breakpoint too, which is a good thing; setting html font-size in CSS does not move a media-query rem, because media queries use the initial value. This pattern is called mobile-first. Base rules, outside any query, are for the small screen: one column and a gap of 12px. Inside the query, the only change is what the large screen adds: two columns. Do not hide the small screen inside the query.
 - **3. Relative units.** rem is the root em. 1.25rem is 1.25 times the root font. Writing heading and paragraph font-size, and a section gap, in rem builds one scale. em multiplies the current font. Padding of 0.5em inside a button grows with that button's own font. Nested em gets hard: a parent at 1.2em and a child at 1.2em become 1.44 together. So keep spacing that belongs to the page scale in rem. Keep spacing that belongs to this component's font in em.
 - **4. Mobile first.** Writing mobile-first does not mean fixing the phone later. It means writing the CSS that looks right with no query first. One column, a font someone can read, buttons a finger can press. Then a min-width query uses the space a large screen gives. If you design on a desktop and then build the phone with max-width, you often hide things. Hiding with display: none can remove content from the accessibility tree. In mobile-first you add. You do not remove.
 - **5. Edge.** user-scalable=no blocks zoom. Do not write it.
@@ -155,7 +155,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 :::answer
 **Answer:** The base CSS is the small screen. The query only adds for a wider screen.
 
-1. 40rem is 40 times the root font.
+1. 40rem is 40 times the initial font size.
 2. Specificity does not change inside a query.
 3. A later query wins at the same weight.
 
@@ -235,7 +235,7 @@ A query does not change specificity. If the selector is the same, the later decl
 :::qa
 Why not lock 40rem into px?
 ---
-rem grows with the root font. If the user enlarges the font, the breakpoint grows too, so the layout stays with it. 640px matches only when the root is 16px.
+A media-query rem follows the initial font size. If the user enlarges their font setting, the breakpoint grows too, so the layout stays with it. 640px matches only when that initial size is 16px, and an html font-size rule does not move it.
 
 font-size 16px on html can override the user's setting. Leave the root at 100 percent. Keep only a hairline border in px.
 :::

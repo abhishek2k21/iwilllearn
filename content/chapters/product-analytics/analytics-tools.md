@@ -106,7 +106,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 
 :::speak
 voice: en-US
-line: Mixpanel is for events. GA4 is for pages and sessions. | Mixpanel events ke liye hai. GA4 pages aur sessions ke liye.
+line: Mixpanel is for product events. GA4 is event-based too, centred on acquisition and site measurement. | Mixpanel events ke liye hai. GA4 pages aur sessions ke liye.
 line: Earlier counts were assumptions, not tool results. | Pehle ke counts assumptions the, tool results nahi.
 line: Do not paste an API key into the lesson. | API key lesson mein paste mat karo.
 line: Pick one source of truth for an event. | Ek event ka ek source of truth chuno.
@@ -123,6 +123,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Concept, not a login.** Hum screenshot nahi laga rahe kyunki usme live number hota jo humne measure nahi kiya. Concept naam aur docs kaafi hain. Jab aap login karo, number aapka hoga.
 - **4. Read the note.** Text note do tools ke roles likhti hai aur kehti hai no dashboard number. Example output concept only. Docs links upar hain. Funnel ordered steps hai. Cohort same start wala group hai. Dono ko ek mat bolo.
 - **5. Edge.** Tool number invent nahi karta jab data na ho.
+ **Sudhaar:** GA4 bhi event-based hai: page view `page_view` event hai aur session events se banta hai. Mixpanel product events ke liye bana hai, GA4 acquisition/site measurement mein mazboot hai.
 
 ## Practice Questions
 

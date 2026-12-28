@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
 - **4. Galti aur repair.** "I will take whatever you give, please" mat bolo. "Thank you. I would like a day to read it. The fixed pay I was hoping for is higher" bolo.
 - **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+ **Sudhaar:** Current salary par jhooth mat bolo; share karna kai jagah aapki marzi hai, par kuch employer baad mein payslip maangte hain.
 
 ## Practice Questions
 

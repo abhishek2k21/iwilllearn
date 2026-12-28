@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Metric ek aisa named number hota hai jo time ke saath badalta hai, aur Prometheus mein iske teen common types hote hain. Counter sirf upar badhta hai—jaise ab tak kitni requests aayi hain—jabki gauge upar aur neeche dono ja sakta hai, jaise queue ki current length. Histogram values ko buckets mein rakhta hai, jaise request complete hone mein kitna time laga. Zyada detail ke liye [metric types](https://prometheus.io/docs/concepts/metric_types/) docs dekh sakte ho, aur dhyaan rakho ki yahan diye numbers sirf lesson lines hain, koi live server scrape nahi.
+Metric ek aisa named number hota hai jo time ke saath badalta hai, aur Prometheus mein iske chaar types hote hain: counter, gauge, histogram, aur summary. Yeh chapter pehle teen sikhata hai; summary quantiles client side par nikalta hai, jo instances ke beech aggregate nahi hote, isliye aam taur par histogram behtar hai. Counter sirf upar badhta hai—jaise ab tak kitni requests aayi hain—jabki gauge upar aur neeche dono ja sakta hai, jaise queue ki current length. Histogram values ko buckets mein rakhta hai, jaise request complete hone mein kitna time laga. Zyada detail ke liye [metric types](https://prometheus.io/docs/concepts/metric_types/) docs dekh sakte ho, aur dhyaan rakho ki yahan diye numbers sirf lesson lines hain, koi live server scrape nahi.
 
 Sample text mein `http_requests_total 3` aur `checkout_queue 4` sirf types samjhane ke liye likhe gaye hain. Yahan koi server scrape nahi hua, yeh Zerodha ka live queue size nahi hai, aur `3` aur `4` sirf seekhne ke liye placeholder numbers hain.
 
@@ -43,7 +43,7 @@ Temperature jaise gauges zero ya usse neeche ja sakte hain, lekin queue ki lengt
 
 Histogram request duration ko buckets mein baant kar rakhta hai, jaise `0.1` second se kam ya `0.5` second se kam, jisse aap baad mein percentiles nikal sakte ho. Sample text mein histogram ka `TYPE` comment diya gaya hai lekin bucket lines nahi hain, taaki aap pehle counter aur gauge par dhyan de sakein—isliye yahan koi `p99` number nahi hai.
 
-Average duration aksar dhokha deta hai kyunki ek hi bahut slow request pure average ko upar kheench leti hai, jabki histogram us slow request ko alag bucket mein dikhata hai. Jab aapke paas real bucket data aaye tab percentiles calculate karo.
+Average duration dono taraf dhokha deta hai: ek bahut slow request pure average ko upar kheench leti hai, aur theek dikhta mean bhi ek buri slow tail chhupa sakta hai, kyunki zyadaatar fast requests un kuch slow walon ko dilute kar deti hain jinpar user shikayat karta hai. Histogram us tail ko alag buckets mein dikhata hai. Exposition mein histogram cumulative `_bucket` series ki tarah aata hai `le` labels ke saath, aakhir mein `le="+Inf"`, saath mein `_sum` aur `_count`. Jab aapke paas real bucket data aaye tab percentiles calculate karo.
 
 ## 3. Exposition text
 
@@ -205,7 +205,7 @@ Paper pe teen lines likho: ek counter orders_total 2, ek gauge queue 1, aur ek s
 ## Q&A
 
 :::qa
-Teen metric types kaun se hain?
+Metric types kaun se hain?
 ---
 Counter sirf badhta hai, gauge up-down hota hai, histogram buckets mein values rakhta hai. Naam type batata hai.
 

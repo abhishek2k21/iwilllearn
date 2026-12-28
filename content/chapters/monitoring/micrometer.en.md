@@ -14,13 +14,13 @@ interview:
 
 Micrometer is a Java instrumentation library that lets an application record counters, gauges, and timers so that systems like Prometheus can scrape them. Because this site does not include the Micrometer JAR, two plain Java programs model the core idea instead. You can check the official [Micrometer](https://docs.micrometer.io/micrometer/reference/) documentation for the full API, and always verify the metric type before interpreting any number.
 
-In our examples, `PlainCounter` increments twice and prints `orders_placed_total 2`, where `2` is a hardcoded choice rather than a live payment count. Similarly, `PlainTimer` prints `checkout_ms 40`, where `40` is a static sample value; the Paytm card is just a homepage reference, and no Grafana or Prometheus process is running here.
+In our examples, `PlainCounter` increments twice and prints `orders_placed_total 2`, where `2` is a hardcoded choice rather than a live payment count. Similarly, `PlainTimer` prints `checkout_ms 40`, where `40` is a static sample value and the name is a model shortcut: real Prometheus exposition from a timer uses seconds, as `_count`, `_sum`, and `_bucket` series, not a `_ms` gauge; the Paytm card is just a homepage reference, and no Grafana or Prometheus process is running here.
 
 ## 1. Library versus model
 
 ### 1.1 What the jar does
 
-In real Micrometer, you register a metric using `Counter.builder(...)` and call `increment()`, while a meter registry tracks the value and exposes it as text on `/metrics`. Because the builder class is not present here, we use a plain `int` variable and mark the code with a `concept-model` comment.
+In real Micrometer, you register a metric using `Counter.builder("orders.placed").register(registry)` and call `increment()`, while a meter registry tracks the value. The Prometheus registry's `scrape()` only formats text; something must serve it over HTTP, and in Spring Boot Actuator that endpoint is `/actuator/prometheus`, not a generic `/metrics`. Names are converted for Prometheus: dots become underscores and a counter gains the `_total` suffix if it is missing. Because the builder class is not present here, we use a plain `int` variable and mark the code with a `concept-model` comment.
 
 Calling it a concept model simply means the code compiles to demonstrate the idea without bundling the library. The output `orders_placed_total 2` is deterministic because we wrote two increments—no live HTTP requests arrived, and every number remains a learning placeholder.
 
@@ -54,7 +54,7 @@ Never put an `order_id` inside a metric label, because every unique order would 
 
 ### 2.1 Count and time
 
-A real Micrometer timer tracks both an observation count and a total duration, along with histogram buckets. `PlainTimer` simply prints two lines—a count of `1` and `40 ms`—using a chosen constant rather than measuring a real checkout.
+A real Micrometer timer tracks an observation count and a total duration, but it has no histogram buckets by default: percentiles and buckets appear only when you opt in with `publishPercentileHistogram()` or SLO buckets, and client-side percentiles cannot be aggregated across instances, which is why the histogram form matters. `PlainTimer` simply prints two lines—a count of `1` and `40 ms`—using a chosen constant rather than measuring a real checkout.
 
 We print a fixed `40` instead of calling `System.nanoTime()` because `nanoTime()` changes on every run, whereas a fixed literal keeps the lesson output deterministic. As always, never put secrets or account IDs into metric labels.
 
@@ -88,7 +88,7 @@ Once you have the real Micrometer JAR, `timer.record(...)` will capture actual d
 
 ### 3.1 Registry
 
-A Micrometer `PrometheusMeterRegistry` formats your recorded metrics into Prometheus exposition text, often served on a port like `9464` as shown in the previous chapter. No HTTP server runs here; these programs simply write to standard output.
+A Micrometer `PrometheusMeterRegistry` formats your recorded metrics into Prometheus exposition text; the registry itself opens no port. In Spring Boot the text is served by Actuator on the app's own port, while `9464` in the scrape chapter is just that lesson's example target port, a number more associated with OpenTelemetry exporters than with Micrometer. No HTTP server runs here; these programs simply write to standard output.
 
 Binders—such as JVM memory metrics—automatically add extra system metrics, though none are included in this sample. Enable binders only when your dashboards actually need them, because every extra series adds to your cardinality budget.
 
@@ -150,9 +150,9 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. Library versus model.** In real Micrometer you give a name with Counter.builder and call increment. A registry holds the number. Text comes out on /metrics. The builder class is not here, so there is an int variable. The comment says concept-model. The docs link is there so you can check the metric type name yourself.
+- **1. Library versus model.** In real Micrometer you give a name with Counter.builder and call increment. A registry holds the number. In Spring Boot the text comes out on /actuator/prometheus. The builder class is not here, so there is an int variable. The comment says concept-model. The docs link is there so you can check the metric type name yourself.
 - **2. Timer stand-in.** A real timer keeps both a count and a total time, with histogram buckets. PlainTimer only prints two lines: count 1 and 40 ms. We chose 40. No checkout time was measured. If the sample has a percent, treat it as an assumption, not a company's SLO. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
-- **3. Where it meets Prometheus.** A Micrometer registry can be a Prometheus meter registry that builds the text. The port is often 9464, the lesson port from the previous chapter. No HTTP server ran here. The programs only write a line to stdout.
+- **3. Where it meets Prometheus.** A Micrometer registry can be a Prometheus meter registry that builds the text. 9464 was only the scrape chapter's example target port; the registry opens no port itself. No HTTP server ran here. The programs only write a line to stdout.
 - **4. Read the programs.** PlainCounter's comment is concept-model. The class name matches the file. The output is one line. The expected fence is that same line. This is not a scrape.
 - **5. Edge.** The builder class is not here.
 
@@ -271,7 +271,7 @@ The sample has no label at all.
 :::qa
 Why is the registry not shown here?
 ---
-It is a library class. We used an int. A real registry builds /metrics text. Port 9464 is a lesson port. No server ran.
+It is a library class. We used an int. A real registry builds exposition text, served in Spring Boot at /actuator/prometheus. Port 9464 was a lesson target, not a Micrometer default. No server ran.
 
 A binder adds extra metrics. Turn them on when a dashboard asks.
 :::

@@ -15,7 +15,7 @@ interview:
 
 Flexbox ek direction ka layout hai. Aap container pe `display: flex` likhte ho, aur uske seedhe bacche flex items ban jaate hain. Woh ek main axis pe line mein baithte hain. Doosri direction cross axis hai, jo alignment ke liye hai. Yeh block flow se alag hai. Flex items ke margins collapse nahi karte. Gap hamesha add hota hai. Isliye cart ki teen cheezein barabar gap ke saath ek row mein aa sakti hain, bina float ke.
 
-Flex container ke andar ka HTML wahi rehta hai. List ab bhi list hai, chahe `list-style: none` bullets hata de. CSS dikhawa badalti hai, ul ka matlab nahi. Items ko size dene ke liye `flex` shorthand hai: grow, shrink, aur basis. `flex: 1` ka matlab `1 1 0%` hai, grow ek, shrink ek, basis zero. Yeh chapter un teen numbers ko alag se samjhata hai, taaki aap shorthand ko andha copy na karo.
+Flex container ke andar ka HTML wahi rehta hai. List HTML mein ab bhi list hai, chahe `list-style: none` bullets hata de; ek caveat hai ki Safari VoiceOver ke saath list-style none par list semantics hata sakta hai, isliye woh announcement matter kare to role=list wapas jodo. CSS dikhawa badalti hai, ul ka matlab nahi. Items ko size dene ke liye `flex` shorthand hai: grow, shrink, aur basis. `flex: 1` ka matlab `1 1 0%` hai, grow ek, shrink ek, basis zero. Yeh chapter un teen numbers ko alag se samjhata hai, taaki aap shorthand ko andha copy na karo.
 
 ## 1. Flex container
 
@@ -23,7 +23,7 @@ Flex container ke andar ka HTML wahi rehta hai. List ab bhi list hai, chahe `lis
 
 `display: flex` us element ko flex container banata hai. Sirf uske direct children flex items hote hain. Agar aap li ke andar ek span rakhte ho, span flex item nahi hota. li hota hai. Container ki default direction row hai, yaani items left se right ek line mein, writing mode ke hisaab se. `flex-direction: column` unhe upar se neeche karti hai. Reverse values order ko visual tareeke se ulta karte hain. DOM order mat badlo sirf reverse se, kyunki screen reader DOM order padhta hai.
 
-ul ke default margin aur padding row ko andar dhakel dete hain. Sample unhe zero karti hai aur bullets hataati hai. Yeh sirf dikhawa hai. List semantics rehtee hain. Items ke beech `gap: 12px` hai. Gap margin nahi hai. Woh collapse nahi karta, flex mein bhi nahi aur grid mein bhi nahi. Har item ke margin ko aapas mein jodne ki zarurat nahi. Gap container ki property hai. Justify-content space-between bhi items ko door karta hai, lekin extra jagah ko edges pe nahi, beech mein baantta hai. Gap uske saath bhi rehta hai.
+ul ke default margin aur padding row ko andar dhakel dete hain. Sample unhe zero karti hai aur bullets hataati hai. Yeh sirf dikhawa hai, introduction wale Safari list-style caveat ke saath. Items ke beech `gap: 12px` hai. Gap margin nahi hai. Woh collapse nahi karta, flex mein bhi nahi aur grid mein bhi nahi. Har item ke margin ko aapas mein jodne ki zarurat nahi. Gap container ki property hai. Justify-content space-between bhi items ko door karta hai, lekin extra jagah ko edges pe nahi, beech mein baantta hai. Gap uske saath bhi rehta hai.
 
 Yeh teen items ki ek row hai, list ke andar. CSS unhe flex items banati hai. File run nahi hoti.
 

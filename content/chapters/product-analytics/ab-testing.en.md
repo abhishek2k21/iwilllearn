@@ -41,7 +41,7 @@ If you see 10 and 11 on 100 people, that can be noise. How large a sample you ne
 
 ### 2.2 Do not peek
 
-Declaring a winner by peeking in the middle is wrong. Sometimes the variant looks ahead only by luck. Write the stop rule first: this much sample or this much time. The sample here does not give that number. The output below is an example shape. Mixpanel or GA does not start here.
+Declaring a winner by peeking in the middle under a fixed-sample plan is wrong; sequential designs with alpha-spending are the planned exception. Also check randomisation health (sample-ratio mismatch), power/minimum detectable effect, and note 10% to 11% is one percentage point, a 10% relative lift. Sometimes the variant looks ahead only by luck. Write the stop rule first: this much sample or this much time. The sample here does not give that number. The output below is an example shape. Mixpanel or GA does not start here.
 
 Picking the best of many metrics is also like peeking. One primary metric. The rest are notes. The docs link is there so you can check the tool name yourself. This remains only a learning example, not a number from a live system, so do not treat the copy as production. Before you move on, separate a placeholder from a real value.
 

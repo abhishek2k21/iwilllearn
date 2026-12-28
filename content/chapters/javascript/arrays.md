@@ -98,7 +98,7 @@ reduce ek number ya object jama karta hai. prices.reduce((sum, price) => sum + p
 
 slice(start, end) end ko shamil nahi karta. slice(1, 3) index 1 aur 2 leta hai. Negative index aakhir se hai. slice(-1) aakhri item ka naya array hai. splice(start, deleteCount) usi array ko badalta hai aur hataye gaye items return karta hai. splice(1, 1) index 1 hataata hai. Yeh dangerous hai jab do naam ek array share karte hon. Sample splice use nahi karti. Aap assignment mein slice se pehle do prices ka naya array banao aur purana join same dikhao.
 
-includes value === se dhoondhta hai. prices.includes(25) true hai. indexOf pehla index deta hai, na mile to -1. find item return karta hai, findIndex index. Objects ki list pe includes identity dekhta hai, andar ka data nahi. { id: 1 } do alag objects includes mein nahi milte. Tab find((item) => item.id === 1) likho. Yeh objects chapter se judta hai. Abhi numbers aur strings pe includes kaafi hai. Sort se pehle copy banao, kyunki sort original ko badalta hai.
+includes SameValueZero se dhoondhta hai, jo === jaisa hai lekin NaN ko NaN se match karta hai (indexOf === use karta hai, isliye NaN kabhi nahi milta). prices.includes(25) true hai. indexOf pehla index deta hai, na mile to -1. find item return karta hai, findIndex index. Objects ki list pe includes identity dekhta hai, andar ka data nahi. { id: 1 } do alag objects includes mein nahi milte. Tab find((item) => item.id === 1) likho. Yeh objects chapter se judta hai. Abhi numbers aur strings pe includes kaafi hai. Sort se pehle copy banao, kyunki sort original ko badalta hai.
 
 ## 4. Galat index
 

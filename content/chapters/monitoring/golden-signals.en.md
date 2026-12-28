@@ -57,13 +57,13 @@ A `HELP` comment is optional in Prometheus exposition format; the sample include
 
 Calculating a `p99` percentile requires histogram buckets, which this sample intentionally omits—so there is no `200 ms` `p99` or Swiggy latency figure here. As a reminder, never put secrets or account IDs into metric labels, and note that Prometheus is not running on this page.
 
-Avoid using average latency as your primary golden signal, because a single outlier request can pull the mean upward and hide what most users experience. Once you have real bucket data, percentiles give a much clearer picture; until then, always verify the metric type before reading the value.
+Avoid using average latency as your primary golden signal, because one outlier pulls the mean upward and a comfortable mean can still hide the slow tail users actually feel. Once you have real bucket data, percentiles give a much clearer picture; until then, always verify the metric type before reading the value.
 
 ## 4. Read the text
 
 ### 4.1 Lines
 
-Reading the sample from top to bottom, you see a `TYPE` histogram comment, a `HELP` line, and two counter lines. The example output confirms these are static lesson lines with no live scrape, so do not divide `1` by `3` and report it as a production error rate.
+Reading the sample from top to bottom, you see a histogram with its cumulative `le` buckets, `_sum`, and `_count`, then two counters, each with its own `HELP` and `TYPE`. The bucket counts are lesson lines too, chosen so the total matches the 3 requests. The example output confirms these are static lesson lines with no live scrape, so do not divide `1` by `3` and report it as a production error rate.
 
 In the dashboard chapter, you will place these signals into panels without inventing fake numbers. For now, focus on memorizing the four signal names and keeping placeholders clearly separated from real production values.
 
@@ -79,12 +79,21 @@ These samples are real commands and real config shapes. The output under them is
 
 ### 5.1 The file
 
-This golden signal sample lines is the shape of real config or exposition. If you see a number, treat it as a lesson line, not a live dashboard. This site does not start Prometheus or Grafana.
+These golden signal sample lines are the shape of real exposition, with lesson values. If you see a number, treat it as a lesson line, not a live dashboard. This site does not start Prometheus or Grafana.
 
 ```text signals.txt
+# HELP http_request_duration_seconds checkout duration, lesson lines
 # TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{le="0.1"} 2
+http_request_duration_seconds_bucket{le="0.5"} 3
+http_request_duration_seconds_bucket{le="+Inf"} 3
+http_request_duration_seconds_sum 0.9
+http_request_duration_seconds_count 3
 # HELP checkout_errors_total failed checkouts, sample line
+# TYPE checkout_errors_total counter
 checkout_errors_total 1
+# HELP http_requests_total all checkouts, sample line
+# TYPE http_requests_total counter
 http_requests_total 3
 ```
 

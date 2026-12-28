@@ -3,7 +3,7 @@ title: "Resume Structure"
 slug: resume-structure
 section: resume-job-hunt
 code: none
-description: "Name, role, city. Then skills, experience, education Name, the role you want, city. Then skills, experience, education. No photo and no personal detail. One page if you have fewer than ten years. Phone and email in the header. Remove a long objective paragraph."
+description: "Name, role, city, then skills, experience, education. No photo or personal details; length follows relevance, not a fixed page rule."
 tags: [job-hunt, career, english]
 interview:
   prompt: "In 90 seconds, walk through your one-page resume top to bottom: header, order of sections, and what personal details you leave out and why."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Name, role, city. Then skills, experience, education". Name, the role you want, city. Then skills, experience, education. No photo and no personal detail. One page if you have fewer than ten years. Phone and email in the header. Remove a long objective paragraph. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "Name, role, city. Then skills, experience, education". Name, the role you want, city. Then skills, experience, education. No photo and no personal detail. One page is a good default early on; two relevant pages beat one cramped page, and the ten-year line is a rule of thumb, not a rule. Phone and email in the header. Remove a long objective paragraph. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Objective: to work in a challenging environment" into "SDET, Pune. Automation, API testing, Java". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,7 +23,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Name, role, city. Then skills, experience, education". Name, the role you want, city. Then skills, experience, education. No photo and no personal detail.
 
-One page if you have fewer than ten years. Phone and email in the header. Remove a long objective paragraph. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+One page is a good default early on; two relevant pages beat one cramped page, and the ten-year line is a rule of thumb, not a rule. Phone and email in the header. Remove a long objective paragraph. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
 ### 1.2 Walk the flow
 
@@ -205,7 +205,7 @@ Today, say "Name, role, city. Then skills, experience, education" to a colleague
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "Name, role, city. Then skills, experience, education". Name, the role you want, city. Then skills, experience, education. No photo and no personal detail. One page if you have fewer than ten years. Phone and email in the header. Remove a long objective paragraph.
+Keep this line ready: "Name, role, city. Then skills, experience, education". Name, the role you want, city. Then skills, experience, education. No photo and no personal detail. One page is a good default early on; two relevant pages beat one cramped page, and the ten-year line is a rule of thumb, not a rule. Phone and email in the header. Remove a long objective paragraph.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::

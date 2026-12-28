@@ -15,7 +15,7 @@ interview:
 
 Flexbox is layout in one direction. You write display: flex on the container, and its direct children become flex items. They sit in a line on the main axis. The other direction is the cross axis, which is for alignment. This is different from block flow. Margins of flex items do not collapse. Gap always adds. That is why three things in a cart can sit in one row with an even gap, without floats.
 
-The HTML inside a flex container stays what it was. A list is still a list, even if list-style: none removes the bullets. CSS changes the look, not the meaning of ul. The flex shorthand gives items a size: grow, shrink, and basis. flex: 1 means 1 1 0%, grow one, shrink one, basis zero. This chapter explains those three numbers separately, so you do not copy the shorthand blind.
+The HTML inside a flex container stays what it was. A list is still a list in the HTML, even if list-style: none removes the bullets; one caveat is that Safari with VoiceOver can drop list semantics when list-style is none, so add role=list back if that announcement matters. CSS changes the look, not the meaning of ul. The flex shorthand gives items a size: grow, shrink, and basis. flex: 1 means 1 1 0%, grow one, shrink one, basis zero. This chapter explains those three numbers separately, so you do not copy the shorthand blind.
 
 ## 1. The flex container
 
@@ -23,7 +23,7 @@ The HTML inside a flex container stays what it was. A list is still a list, even
 
 display: flex turns that element into a flex container. Only its direct children become flex items. If you put a span inside an li, the span is not the flex item. The li is. The container's default direction is row, so items sit in one line from left to right, following the writing mode. flex-direction: column stacks them from top to bottom. The reverse values flip the visual order. Do not change the DOM order only with reverse, because a screen reader reads DOM order.
 
-The default margin and padding of ul push the row inward. The sample sets them to zero and removes the bullets. That is only appearance. The list semantics remain. gap: 12px sits between the items. Gap is not margin. It does not collapse, not in flex and not in grid. You do not need to add each item's margin to its neighbor. Gap is a property of the container. justify-content: space-between also pushes items apart, but it shares extra space between them, not outside the edges. Gap still sits there too.
+The default margin and padding of ul push the row inward. The sample sets them to zero and removes the bullets. That is only appearance, with the Safari list-style caveat from the introduction. gap: 12px sits between the items. Gap is not margin. It does not collapse, not in flex and not in grid. You do not need to add each item's margin to its neighbor. Gap is a property of the container. justify-content: space-between also pushes items apart, but it shares extra space between them, not outside the edges. Gap still sits there too.
 
 This is one row of three items, inside a list. CSS turns them into flex items. The file is not run.
 

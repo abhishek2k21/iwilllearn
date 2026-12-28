@@ -34,7 +34,7 @@ function pay(form) {
   const name = String(form.get("name") || "").trim();
   const amount = String(form.get("amount") || "").trim();
   if (!name) return "empty:name";
-  if (!amount || Number(amount) <= 0) return "empty:amount";
+  if (!amount || !Number.isFinite(Number(amount)) || Number(amount) <= 0) return "empty:amount";
   return "ok:" + name + ":" + amount;
 }
 console.log(pay(new Map()));
@@ -54,7 +54,7 @@ ok:Asha:50
 
 Give the picture a name before you touch the tools. The name is Keep the key. The action can use a server-only key. The form posts fields, not the key. Razorpay ok:Asha:50 does not include a secret in the printed result. If the key appears in the client bundle, the action file was imported by a client component. Mark server-only modules so a client import fails the build. When you speak, keep the key separate from the fields.
 
-Say the trap out loud so you can hear it. The action file is imported into a use client button for convenience. That pulls the server module toward the browser. Pass the action to the form as the action prop from a server component, or keep the form as a server form. A Razorpay button should submit fields, not bundle the key. The secret stays inside the server action. The form only posts fields.
+Say the trap out loud so you can hear it. A plain server module with the key is imported into a use client button for convenience. That does pull server code toward the browser and can leak or break the build. Importing a use server action file into a client component is different and supported: the client gets a reference, and the action body and its key stay on the server. A Razorpay button should submit fields, not bundle the key. The secret stays inside the server action. The form only posts fields.
 
 ## 2. Pending
 

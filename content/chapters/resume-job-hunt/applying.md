@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **4. Galti aur repair.** "I applied to 100 jobs last night" mat bolo. "I sent ten applications. Each note names one proof" bolo.
 - **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
 - **5. Edge.** Agar ending gir jaye to line do baar bolo.
+ **Sudhaar:** Dus applications shuruaati pace hai, sabit ratio nahi. Usi role par dobara apply tab karo jab profile sach mein mazboot ho ya nayi opening ho.
 
 ## Practice Questions
 

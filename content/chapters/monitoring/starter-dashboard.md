@@ -51,7 +51,7 @@ Homepage par Amazon card unke store traffic ka chart nahi hai. Jab tak aapki tea
 
 Agar panel khali dikhe to teen cheezein check karo: metric ka naam wahi hai jo app export kar raha hai, Prometheus target `up` hai, aur series sach mein ek counter hai. Khali panel ko kabhi zero traffic mat samajhna—aur yahan yeh checks nahi hue kyunki koi server nahi chal raha.
 
-Agar aap gauge par `rate()` laga doge to query error ya bekaar graph milega. Isliye hamesha pehle metric type verify karo aur labels mein secrets mat daalna.
+Agar aap gauge par `rate()` laga doge to koi error nahi milega, sirf bekaar graph milega, kyunki PromQL ko pata hi nahi ki series gauge thi; wahi khamoshi wajah hai ki type check aapka kaam hai. Isliye hamesha pehle metric type verify karo aur labels mein secrets mat daalna.
 
 ### 3.2 Labels
 

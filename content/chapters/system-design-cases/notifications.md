@@ -52,7 +52,7 @@ Har channel ko alag queue ya topic dene se email provider ka backlog ya outage k
 
 ## Deep dive
 
-Queue retries ke beech at-most-once user-facing delivery ensure karne ke liye pehle `event_id` persist karo aur delivery state ko `(event_id, channel)` par track karo. Jab worker job uthata hai, toh woh check karta hai ki `(event_id, channel)` pehle se sent mark toh nahi hai; agar hai, toh woh queue message ack karke provider call skip kar deta hai.
+Queue retries akele exactly-one user-facing delivery guarantee nahi kar sakte: worker provider ke bhejne ke baad, sent mark karne se pehle crash ho sakta hai, aur retry dobara bhej dega jab tak provider tumhari deduplication key na le. Pehle `event_id` persist karo aur delivery state ko `(event_id, channel)` par track karo. Jab worker job uthata hai, toh woh check karta hai ki `(event_id, channel)` pehle se sent mark toh nahi hai; agar hai, toh woh queue message ack karke provider call skip kar deta hai.
 
 Ek subtle race tab aati hai jab worker external email API call karne ke *baad* aur dedupe store mein done mark karne se *pehle* crash ho jaaye: retry par naive worker doosra email bhej dega. Is gap ko band karne ke liye provider call karne se pehle `(event_id, channel)` key ko `IN_PROGRESS` state mein claim karo (conditional insert ya Redis `SET NX` se), aur jab provider support kare toh `(event_id, channel)` ko provider ke `Idempotency-Key` header mein bhejo.
 

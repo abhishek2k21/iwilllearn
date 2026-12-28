@@ -116,7 +116,7 @@ Class ko JSON mein mat bhejo. Methods gir jayengi. Data fields bhejo, dusri tara
 
 class Cart {} let ki tarah temporal dead zone mein hai jab tak line na aa jaye. Upar new Cart() error hai. function Cart() {} upar se chal sakti hai. Is farak se copy-paste toot-ta hai. Sample class pehle likhti hai, phir new. Export karte waqt bhi order yahi rakho. Class expression const Cart = class {} bhi line se pehle nahi milti. Ek style rakho: declaration class, file ke top ke paas, phir uses.
 
-Static method instance pe nahi, constructor pe hota hai. Cart.from(data) new ke bina class se call hota hai. this static mein class hota hai, instance nahi. Sample static use nahi karti. Janiye ki add instance method hai. Galat call Cart.add(1) this ko class bana sakta hai aur count set nahi karega jaisa aap sochte ho. Hamesha instance se call karo. Sample cart.add karti hai, Cart.add nahi.
+Static method instance pe nahi, constructor pe hota hai. Cart.from(data) new ke bina class se call hota hai. this static mein class hota hai, instance nahi. Sample static use nahi karti. Janiye ki add instance method hai. Galat call Cart.add(1) TypeError throw karega, kyunki add Cart.prototype par hai, class par nahi, isliye Cart.add undefined hai. Hamesha instance se call karo. Sample cart.add karti hai, Cart.add nahi.
 
 ## 4. Chhoti class
 
@@ -225,7 +225,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 1. new ko class ke baad likho.
 2. Class expression bhi pehle nahi milti.
-3. Cart.add galat this de sakta hai.
+3. Cart.add undefined hai aur TypeError throw karta hai; add prototype par hai.
 
 **Edges:** Static method instance pe nahi hota.
 :::
@@ -281,6 +281,6 @@ class hoist na hone se kya toot-ta hai?
 ---
 new ko class line se pehle likhna TDZ error hai. function declaration chalegi, class nahi. Sample class pehle, new baad mein rakhti hai.
 
-Static method par this class hota hai. Instance method ko Cart.add se mat chalao. cart.add sahi hai.
+Static method par this class hota hai. Instance method class par nahi hota, isliye Cart.add throw karta hai; cart.add sahi hai.
 :::
 

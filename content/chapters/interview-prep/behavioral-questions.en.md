@@ -3,7 +3,7 @@ title: "Behavioral Questions"
 slug: behavioral-questions
 section: interview-prep
 code: none
-description: "We disagreed on the ship date. I showed the red refund test. We shipped on Monday A disagreement on the ship date, the red test as evidence, Monday as the result. Conflict, failure, a deadline, a disagreement with a manager. In every answer, what you did. Do not set the team to zero."
+description: "Conflict, failure, deadline, disagreement: in every answer show what you did, with evidence, without setting the team to zero."
 tags: [interview, career, english]
 interview:
   prompt: "Answer in 90 seconds: tell me about a time you disagreed with your team about a ship date. Show what you personally did, without making the team sound useless."

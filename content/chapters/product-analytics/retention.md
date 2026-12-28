@@ -122,6 +122,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Curves without a chart.** Sirf do points hain taaki curve na ban jaye jisme week 4 ka 12 percent jhoot ho. Hum week 4 ka number nahi dete. Aapka data dega. Neeche ka output example shape hai. Mixpanel ya GA yahan start nahi hote.
 - **4. Read the note.** Text file do lines aur label rakhegi. Example output assumptions only kehta hai. Koi cohort chart nahi, kyunki agla chapter group ko define karega.
 - **5. Edge.** Retention mein 100 log agle hafte laut te hain, assumption pe.
+ **Sudhaar:** Ek window mein na lautna apne aap churn nahi hai; churn ki apni definition/window hoti hai aur user baad mein laut sakta hai.
 
 ## Practice Questions
 

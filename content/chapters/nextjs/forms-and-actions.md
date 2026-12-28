@@ -34,7 +34,7 @@ function pay(form) {
   const name = String(form.get("name") || "").trim();
   const amount = String(form.get("amount") || "").trim();
   if (!name) return "empty:name";
-  if (!amount || Number(amount) <= 0) return "empty:amount";
+  if (!amount || !Number.isFinite(Number(amount)) || Number(amount) <= 0) return "empty:amount";
   return "ok:" + name + ":" + amount;
 }
 console.log(pay(new Map()));
@@ -54,7 +54,7 @@ ok:Asha:50
 
 Tools se pehle picture ka naam lo. Naam Keep the key hai. Action server-only key use kar sakti hai. Form fields post karta hai, key nahi. Razorpay ok:Asha:50 printed result mein secret nahi hai. Agar key client bundle mein dikhe, to action file client component ne import ki. Server-only modules mark karo taaki client import build fail kare. Bolte waqt key ko fields se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
-Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Action file convenience ke liye use client button mein import ho jaati hai. Yeh server module ko browser ki taraf kheenchta hai. Action ko server component se form ke action prop ki tarah do, ya form ko server form rehne do. Razorpay button fields submit kare, key bundle na kare. Secret server action ke andar rehta hai. Form sirf fields post karta hai.
+Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Key wala plain server module convenience ke liye use client button mein import ho jaata hai. Woh server code ko browser ki taraf kheenchta hai aur leak ya build break kar sakta hai. Use server action file ko client component mein import karna alag hai aur supported hai: client ko sirf reference milta hai, action ki body aur uski key server par rehti hai. Razorpay button fields submit kare, key bundle na kare. Secret server action ke andar rehta hai. Form sirf fields post karta hai.
 
 ## 2. Pending
 

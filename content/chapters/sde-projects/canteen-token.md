@@ -90,7 +90,7 @@ Memory mein ek queue rakhna diagram ka hissa nahi hai. Sach row hai. Process ban
 
 Token table ki columns yeh hain. Id, student id, state, created time. State teen values mein se ek hota hai. Open, served, ya cancelled. Created time database likhta hai, aapki memory ki ghadi nahi.
 
-Unique rule student id aur open state pe lagta hai. Matlab ek student ki ek hi open row ho sakti hai. Served aur cancelled rows kai ho sakti hain, kyunki kal ka token aur aaj ka token alag hain.
+Unique rule ek partial unique index hai: student id par, sirf jahan state open hai (MySQL me generated open-student column jo closed rows par null ho). Plain unique(student, state) galat hoga: doosri served row pehli se takra jayegi. Partial rule se ek student ki ek hi open row hoti hai, served aur cancelled rows aaram se repeat hoti hain.
 
 Ek chhota din seedha chalao. Meera issue karti hai aur id 1 paati hai. Meera dubara issue karti hai aur phir id 1 paati hai. Arun issue karta hai aur id 2 paata hai. Next id 1 ko served karta hai, kyunki Meera pehle aayi thi. Meera cancel nahi kar sakti ab, kyunki state served hai. Arun cancel karta hai. Arun phir issue karta hai aur naya id paata hai.
 
@@ -149,7 +149,7 @@ Pehli line mein ginati un rows ki hai jo state open se aage badhi. Doosri line m
 :::qa
 Dobara issue pe kya hota hai?
 ---
-Wahi open token wapas aata hai. Nayi row nahi banti. Unique key student aur open state pe lagi hoti hai, isliye doosri open row database rok deta hai. Aap us error pe purani row padh kar wahi id dete ho. Yeh tab kaam karta hai jab do requests ek saath aayein aur aapka pehle wala if check dono ko naya lagne de.
+Wahi open token wapas aata hai. Nayi row nahi banti. Partial unique index (student, jahan state open hai) doosri open row rok deta hai, closed rows repeat hoti rehti hain. Aap us error pe purani row padh kar wahi id dete ho. Yeh tab kaam karta hai jab do requests ek saath aayein aur aapka pehle wala if check dono ko naya lagne de.
 :::
 
 :::qa

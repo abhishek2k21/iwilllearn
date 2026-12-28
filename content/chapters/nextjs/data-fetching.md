@@ -62,6 +62,7 @@ Yeh file ek concept model hai, asli React ya Next runtime nahi. Server data scre
 function view(state) {
   if (state.status === "loading") return "loading";
   if (state.status === "error") return "error:" + state.message;
+  if (state.status !== "ready") return "rejected";
   if (!state.items || state.items.length === 0) return "empty";
   return "ready:" + state.items.join(",");
 }

@@ -3,7 +3,7 @@ title: "HR Round"
 slug: hr-round
 section: interview-prep
 code: none
-description: "I am Kabir, a tester in Pune. My notice period is thirty days Kabir, a tester in Pune, thirty days notice. Plain, with no long apology. HR asks name, city, role, notice, location, and why you are leaving. Salary only when they ask."
+description: "Name, city, role, notice, location, and why you are leaving, plainly and without a long apology."
 tags: [interview, career, english]
 interview:
   prompt: "Answer the HR round opener in 90 seconds: introduce yourself, your city and current role, your notice period, and why you are looking to change. Keep it direct, no long apology."

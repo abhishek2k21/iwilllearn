@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-A metric is a named numeric value that changes over time, and Prometheus organizes metrics into three core types. A counter only increases—tracking cumulative counts like total requests received—while a gauge can move both up and down to reflect current state, such as a queue length. A histogram groups observations into buckets, such as request durations. You can read more in the [metric types](https://prometheus.io/docs/concepts/metric_types/) documentation, and remember that every number here is a static lesson line rather than a live server scrape.
+A metric is a named numeric value that changes over time, and Prometheus organizes metrics into four types: counter, gauge, histogram, and summary. This chapter teaches the first three; a summary computes quantiles on the client side, which cannot be aggregated across instances, so histograms are usually preferred. A counter only increases—tracking cumulative counts like total requests received—while a gauge can move both up and down to reflect current state, such as a queue length. A histogram groups observations into buckets, such as request durations. You can read more in the [metric types](https://prometheus.io/docs/concepts/metric_types/) documentation, and remember that every number here is a static lesson line rather than a live server scrape.
 
 In our sample exposition, `http_requests_total 3` and `checkout_queue 4` are simple lines written to illustrate these types. No server was scraped, these are not Zerodha's live queue sizes, and `3` and `4` are purely placeholder values for learning.
 
@@ -27,7 +27,7 @@ Naming the metric `http_requests_total` with a `_total` suffix makes it clear th
 
 ### 1.2 Rate later
 
-Avoid looking at a raw counter total in an exposition file and calling it "3 requests per second"—`3` is a cumulative total, not a rate. You compute rates using the `rate()` function over a chosen window such as `5m`, which we will cover in the Prometheus chapter and did not run here.
+Avoid looking at a raw counter total in an exposition file and calling it "3 requests per second"—`3` is a cumulative total, not a rate. You compute rates using the `rate()` function over a chosen window such as `5m`, which we will cover in the Prometheus chapter and did not run here. `rate()` extrapolates to the window edges and handles counter resets; `increase()` is the same idea expressed as a total over the window, and `irate()` uses only the last two samples, which suits fast-changing gauges of rate but is noisy for alerts.
 
 A common mistake is dividing a counter's latest value by elapsed time without accounting for process restarts. That is why identifying the metric type first matters: picking the wrong type leads directly to misleading graphs.
 
@@ -43,7 +43,7 @@ While gauges like temperature can legitimately dip near or below zero, a queue l
 
 A histogram records observations like request durations into configurable buckets, such as under `0.1` seconds or under `0.5` seconds, which allows you to estimate percentiles later. Our sample includes a `TYPE` comment for a histogram without any bucket lines so that you can focus on counters and gauges first, meaning there is no `p99` value here.
 
-Average latency often hides real user pain because one slow outlier pulls the mean upward, whereas a histogram isolates that slow request in its own bucket. Once you have real bucket data from a live service, you can compute meaningful percentiles.
+Average latency often hides real user pain in both directions: one slow outlier pulls the mean upward, and a mean that looks fine can still hide a miserable slow tail, because most fast requests dilute the few slow ones users complain about. A histogram isolates that tail in its own buckets. In exposition a histogram appears as cumulative `_bucket` series with `le` labels, ending in `le="+Inf"`, plus `_sum` and `_count`. Once you have real bucket data from a live service, you can compute meaningful percentiles.
 
 ## 3. Exposition text
 
@@ -205,9 +205,9 @@ On paper, write three lines: a counter orders_total 2, a gauge queue 1, and one 
 ## Q&A
 
 :::qa
-What are the three metric types?
+What are the metric types?
 ---
-A counter only rises, a gauge goes up and down, and a histogram keeps values in buckets. The name should say the type.
+Four: a counter only rises, a gauge goes up and down, a histogram keeps values in buckets, and a summary computes client-side quantiles that do not aggregate across instances. The name should say the type.
 
 The sample 3 and 4 are lesson lines. There was no scrape.
 :::

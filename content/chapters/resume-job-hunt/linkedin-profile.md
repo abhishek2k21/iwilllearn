@@ -115,6 +115,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
 - **4. Galti aur repair.** "Seeking opportunities in a reputed organisation" mat bolo. "SDET. Checkout and API tests. Pune. Open to product companies" bolo.
 - **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+ **Sudhaar:** Open-to-work ki recruiters-only setting aur public badge dono poori tarah private nahi hain; company ke recruiter-tool wale log signal dekh sakte hain.
 
 ## Practice Questions
 

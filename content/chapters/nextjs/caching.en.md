@@ -7,7 +7,7 @@ description: "A public catalogue can be cached until the ttl ends. A cart and a 
 tags: [nextjs, cache, revalidate, static]
 interview:
   prompt: "Your Next.js catalogue serves a stale price for hours, while a cart page must never be cached. In 90 seconds: which cache layers exist, what revalidate does, and how do you keep private data out?"
-  junior: "Next.js caches fetch responses by default. We set revalidate time for catalogue, and use no-store for cart so user always sees fresh data."
+  junior: "Since Next.js 15, fetch is not cached by default, so we opt in with revalidate for the catalogue and keep the cart uncached so the user always sees fresh data."
   senior: "There are layered caches: request memoization, the data cache, full route cache, and the client router cache, and a stale price can hide in any of them. Catalogue fetches get a revalidate window like 60 seconds or tag-based invalidation on price change; cart and token-bearing requests use no-store and dynamic rendering. Trade-off: aggressive caching cuts origin load massively but every cached layer needs an invalidation story, or freshness bugs ship."
 ---
 
@@ -54,7 +54,7 @@ miss:menu-v2
 
 ### 1.2 revalidate
 
-Give the picture a name before you touch the tools. The name is revalidate. revalidate is the number of seconds you will serve the cached copy before asking for a new one. Flipkart can revalidate the catalogue every few minutes and revalidate a price page sooner. revalidate 0 means you do not want a long-lived shared copy. This is not the same as the browser's back-button cache. That is the router cache. When you speak, keep revalidate separate from the router cache.
+Give the picture a name before you touch the tools. The name is revalidate. revalidate is the number of seconds you will serve the cached copy before asking for a new one; the first request after that window can still receive the stale copy while a fresh one is generated in the background (stale-while-revalidate). Since Next.js 15 this caching is opt-in: a plain fetch is not cached by default. Flipkart can revalidate the catalogue every few minutes and revalidate a price page sooner. revalidate 0 means you do not want a long-lived shared copy. This is not the same as the browser's back-button cache. That is the router cache. When you speak, keep revalidate separate from the router cache.
 
 Say the trap out loud so you can hear it. Every page sets revalidate to a huge number because it made the demo fast. The demo hid the cost: stale prices and stale stock. Set revalidate per page from how fast that data changes. A Flipkart stock count should refresh sooner than a help article. revalidate matches how fast the data changes. One giant number is not a default.
 

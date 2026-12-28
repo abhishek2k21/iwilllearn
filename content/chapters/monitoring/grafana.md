@@ -21,7 +21,7 @@ Grafana aise dashboards dikhata hai jo Prometheus jaise data sources se metrics 
 
 ### 1.1 Page
 
-Dashboard JSON mein `title`, `timezone`, `schemaVersion`, `panels`, aur `time` hote hain. Yahan `schemaVersion: 39` Grafana ke apne JSON model ka version hai, aapka data nahi, aur `panels: []` ka matlab hai ki abhi koi chart configured nahi hai. Neeche diya gaya output sirf ek example hai, kyunki is site ne Grafana ya Prometheus start nahi kiya hai.
+Dashboard JSON mein `title`, `timezone`, `schemaVersion`, `panels`, aur `time` hote hain. Yahan `schemaVersion: 39` Grafana ke apne JSON model ka version hai, aapka data nahi; yeh purana model version hai, current Grafana bada number likhta hai aur purane dashboards ko import par migrate kar deta hai, isliye use tutorial se match karne ke liye haath se mat badlo, aur `panels: []` ka matlab hai ki abhi koi chart configured nahi hai. Neeche diya gaya output sirf ek example hai, kyunki is site ne Grafana ya Prometheus start nahi kiya hai.
 
 `timezone: "browser"` ka matlab hai ki timestamps viewer ke local time mein dikhenge; isse koi measurement mat samajhna. Is starter file mein koi annotation ya alert count nahi hai, aur har value sirf seekhne ke liye ek placeholder hai.
 

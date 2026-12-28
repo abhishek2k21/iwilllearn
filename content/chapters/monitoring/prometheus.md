@@ -41,7 +41,7 @@ Ek job ke andar kai targets ho sakte hain, lekin sample mein ek hi target rakha 
 
 ### 2.2 Timeout
 
-`scrape_timeout` hamesha `scrape_interval` se chhota hona chahiye. Sample mein timeout nahi likha gaya hai isliye yeh docs ke default par chalta hai; agar target interval se zyada time le le to scrape fail ho jati hai.
+`scrape_timeout` `scrape_interval` se bada nahi hona chahiye; Prometheus aisi config reject kar deta hai. Sample mein timeout nahi likha gaya hai, isliye 10 seconds ka default lagta hai, interval par capped; agar target timeout se zyada time le le to scrape fail ho jati hai aur us target ka `up` 0 padhta hai, wahi value jo refused connection deta hai, isliye app down maan ne se pehle target ka last error dekho. Default `metrics_path` `/metrics` hai, scrape na mile to samples lagbhag paanch minute mein stale ho jaate hain, aur local storage default mein 15 din rakhta hai.
 
 Failure ko chhupane ke liye timeout ko interval se bada mat karo, balki pehle apne target ko fast banao aur `/metrics` endpoint par heavy database calls mat chalao.
 
@@ -65,7 +65,7 @@ Relabeling rules bahut powerful hote hain, lekin shuruat mein woh galat target k
 
 YAML mein do spaces ki indentation use hui hai: upar `global.scrape_interval`, phir `scrape_configs` list, ek job, `static_configs`, aur ek target. Example output inhi cheezon ko confirm karta hai aur batata hai ki Prometheus process start nahi hua hai.
 
-Tabs YAML ko tod dete hain, aur YAML anchors se bhi bacho kyunki kai parsers unhe support nahi karte. Live Prometheus isse zyada keys accept karta hai, lekin yeh minimal shape bilkul valid hai.
+Tabs YAML ko tod dete hain. YAML anchors aur aliases Prometheus khud support karta hai, isliye is file mein woh legal hain; unhe padhne layak rakho, kyunki raat 3 baje debug karne wala insaan asli constraint hai. Alerting aur recording rules alag rule files mein rehti hain jinhe Prometheus load karta hai, aur Alertmanager routing, grouping, aur silences sambhalta hai; naya Prometheus remote-write aur OTLP receivers se pushed metrics bhi leta hai, isliye pull default model hai, ekmatra nahi. Live Prometheus isse zyada keys accept karta hai, lekin yeh minimal shape bilkul valid hai.
 
 ### 4.2 Replace
 

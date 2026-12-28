@@ -56,7 +56,7 @@ Browser ka text size setting root font ko badal sakta hai. Agar aap `html { font
 
 ### 2.1 min-width
 
-Media query ek condition hai. `@media (min-width: 40rem)` tab sach hai jab viewport 40rem ya usse chauda ho. 40rem root font ka 40 guna hai. Root 16px ho to yeh lagbhag 640px hai. Root badhe to breakpoint bhi badhta hai, jo achhi baat hai. Is pattern ko mobile-first kehte hain. Base rules ke bina query ke chhoti screen ke liye hain: ek column, gap 12px. Query ke andar sirf woh badlav hai jo badi screen jodti hai: do columns. Chhoti screen ko query ke andar chhupao mat.
+Media query ek condition hai. `@media (min-width: 40rem)` tab sach hai jab viewport 40rem ya usse chauda ho. 40rem initial font size ka 40 guna hai. Woh 16px ho to yeh lagbhag 640px hai. User ki badi font setting breakpoint ko bhi badhati hai, jo achhi baat hai; CSS mein html font-size set karne se media-query rem nahi hilta, kyunki media queries initial value use karti hain. Is pattern ko mobile-first kehte hain. Base rules ke bina query ke chhoti screen ke liye hain: ek column, gap 12px. Query ke andar sirf woh badlav hai jo badi screen jodti hai: do columns. Chhoti screen ko query ke andar chhupao mat.
 
 `max-width` ulta pattern hai, desktop-first. Aap badi screen likhte ho aur chhoti screen mein undo karte ho. Woh chal sakta hai, lekin undo lamba ho jata hai. min-width additions chhote rehte hain. Queries ko source order mein rakho, chhote breakpoint se bade ki taraf, taaki baad wali query pehle wali ko same specificity pe hara sake. Specificity query se nahi badalti. Query ke andar ka `.stack` bahar wale `.stack` jitna hi hai. Jo baad mein hai, woh jeetta hai jab dono match karein.
 
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 ## Summary
 
 - **1. Viewport.** `<meta name="viewport" content="width=device-width, initial-scale=1">` head mein likha jata hai. Bina iske mobile browser layout viewport ko lagbhag 980px rakhta hai aur page ko chhota karke fit karta hai. Text padhne layak nahi rehta. device-width layout width ko device ke CSS pixels se milata hai. initial-scale 1 shuruati zoom hai. Yeh do values almost har page pe chahiye. Inhe body mein mat daalo. Meta head ka element hai, void element, jaisa pehle chapter mein tha.
-- **2. Media queries.** Media query ek condition hai. `@media (min-width: 40rem)` tab sach hai jab viewport 40rem ya usse chauda ho. 40rem root font ka 40 guna hai. Root 16px ho to yeh lagbhag 640px hai. Root badhe to breakpoint bhi badhta hai, jo achhi baat hai. Is pattern ko mobile-first kehte hain. Base rules ke bina query ke chhoti screen ke liye hain: ek column, gap 12px. Query ke andar sirf woh badlav hai jo badi screen jodti hai: do columns. Chhoti screen ko query ke andar chhupao mat.
+- **2. Media queries.** Media query ek condition hai. `@media (min-width: 40rem)` tab sach hai jab viewport 40rem ya usse chauda ho. 40rem initial font size ka 40 guna hai. Woh 16px ho to yeh lagbhag 640px hai. User ki badi font setting breakpoint ko bhi badhati hai, jo achhi baat hai; CSS mein html font-size set karne se media-query rem nahi hilta, kyunki media queries initial value use karti hain. Is pattern ko mobile-first kehte hain. Base rules ke bina query ke chhoti screen ke liye hain: ek column, gap 12px. Query ke andar sirf woh badlav hai jo badi screen jodti hai: do columns. Chhoti screen ko query ke andar chhupao mat.
 - **3. Relative units.** `rem` root em hai. `1.25rem` root font ka 1.25 guna hai. Heading aur paragraph ke font-size, aur section ka gap, rem mein likhne se ek scale banta hai. `em` current font se multiply hota hai. Button ke andar padding `0.5em` button ke apne font ke saath badhti hai. Nested em mushkil ho jata hai: parent 1.2em aur child 1.2em milkar 1.44 ban jate hain. Isliye spacing jo page scale se judi ho rem mein rakho. Jo isi component ke font se judi ho em mein rakho.
 - **4. Mobile first.** Mobile-first likhne ka matlab phone ko baad mein fix karna nahi hai. Matlab pehle woh CSS likhna jo bina query ke theek dikhe. Ek column, font jo padh sake, buttons jo ungli se dab sake. Phir min-width query mein space use karo jo badi screen deti hai. Agar aap desktop pe design karke max-width se phone banate ho, to aap aksar cheezein chhupate ho. Chhupana `display: none` se content ko accessibility tree se hata sakta hai. Mobile-first mein aap jodte ho, hataate nahi.
 - **5. Edge.** user-scalable=no zoom rokta hai. Use mat likho.
@@ -155,7 +155,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 :::answer
 **Jawab:** Base CSS chhoti screen hai. Query badi screen pe sirf jodti hai.
 
-1. 40rem root font ka 40 guna hai.
+1. 40rem initial font size ka 40 guna hai.
 2. Specificity query se nahi badalti.
 3. Baad wali query same weight pe jeet-ti hai.
 
@@ -235,7 +235,7 @@ Query specificity nahi badalti. Same selector ho to baad wali declaration jeetti
 :::qa
 40rem ko px mein lock kyun nahi karte?
 ---
-rem root font ke saath badhta hai. User font badhaye to breakpoint bhi badhta hai, isliye layout saath chalta hai. 640px tab hi barabar hai jab root 16px ho.
+Media-query rem initial font size ke saath badhta hai. User apni font setting badhaye to breakpoint bhi badhta hai, isliye layout saath chalta hai. 640px tab hi barabar hai jab woh initial size 16px ho, aur html font-size rule use nahi hilata.
 
 html pe font-size 16px user ki setting ko override kar sakta hai. Root ko 100 percent chhodo. Sirf hairline border px mein rakho.
 :::

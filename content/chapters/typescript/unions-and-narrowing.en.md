@@ -39,7 +39,8 @@ This file is plain Node. The kind field picks the branch, and the print is that 
 function read(result) {
   if (result.kind === "paid") return "narrowed:paid:" + result.id;
   if (result.kind === "failed") return "narrowed:failed:" + result.reason;
-  return "narrowed:pending";
+  if (result.kind === "pending") return "narrowed:pending";
+  return "rejected";
 }
 console.log(read({ kind: "paid", id: "p9" }));
 console.log(read({ kind: "failed", reason: "bank" }));
@@ -118,7 +119,7 @@ Write the wrong move down, then replace it. The code assigns the value to a new 
 
 ### 4.2 Safe work stays inside
 
-Start with the definition, then place it on a real screen. This definition is Scope of a narrow. A narrow lasts for the block it guards, and the lines after the block see the wide union again. A PhonePe receipt may format an id inside the paid block, and it must not format that id after the block ends. Draw a box around the if body. Every field read that needs the narrow has to sit inside the box. This is the same rule as the price addition from the first chapter. The safe work lives inside the branch that proved the type. When you speak, keep inside the block separate from after the block.
+Start with the definition, then place it on a real screen. This definition is Scope of a narrow. A narrow lasts where control flow proves it: inside the guarded block, and also after the block when the other branches returned or threw early. Lines that can still be reached with the wide union see the wide union again. A PhonePe receipt may format an id inside the paid block, and it must not format that id after the block ends. Draw a box around the if body. Every field read that needs the narrow has to sit inside the box. This is the same rule as the price addition from the first chapter. The safe work lives inside the branch that proved the type. When you speak, keep inside the block separate from after the block.
 
 In review, hunt for this pattern first. A helper is called with the wide union, and the helper assumes the value is already paid. The narrow was proved in the caller, but it was not passed down as a paid-only argument. Call the helper from inside the paid branch, or give the helper its own kind test. A receipt helper that reads id must be called only when kind is paid, or it must check kind itself. A narrow does not leak into a helper. The helper needs the test, or the call sits inside the branch.
 

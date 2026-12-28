@@ -18,7 +18,7 @@ You have already read the page object, the API check, and the workflow on separa
 
 ## Definition
 
-The Desk suite is a portfolio project you can copy into a repo. The English name is Desk suite. `LoginPage` takes a `WebDriver` and `signIn` fills the fields. `LoginTest` opens headless Chrome and asserts the heading text. `CardApiTest` requires status 200 and the name Meera on `GET /cards/1`. The workflow runs `mvn -B test` on push. `signIn` does not return the string `"Meera"`. It is `void`, and the heading text stays in a separate assert.
+The Desk suite is a portfolio project you can copy into a repo, but point `DESK_BASE_URL` at your own test app first: `example.com` has no `/login` page or `/cards/1` API, so the suite as-is will fail against it. Credentials come from `DESK_EMAIL`/`DESK_PASSWORD` environment variables, never from code. The English name is Desk suite. `LoginPage` takes a `WebDriver` and `signIn` fills the fields. `LoginTest` opens headless Chrome and asserts the heading text. `CardApiTest` requires status 200 and the name Meera on `GET /cards/1`. The workflow runs `mvn -B test` on push. `signIn` does not return the string `"Meera"`. It is `void`, and the heading text stays in a separate assert.
 
 ## How it works
 
@@ -35,22 +35,22 @@ pom.xml
 .github/workflows/tests.yml
 ```
 
-`card-schema.json` says a card is an object and `name` is a required string. The API test checks that name with `equalTo("Meera")`. The schema file is the shape of the contract. The test asserts that field.
+`card-schema.json` says a card is an object and `name` is a required string, but nothing validates it yet: the test only checks `equalTo("Meera")`. To enforce the schema, add the REST Assured JSON-schema validator dependency and a `matchesJsonSchemaInClasspath` assertion; until then the file is documentation, not a check.
 
 ### LoginPage takes a driver and does not return Meera
 
-The constructor takes a `WebDriver` and stores it in a field. The page does not build the browser itself. The test builds the driver and hands it to the page. You can then use the same page with another driver in another test. `signIn` is `void`. It makes three `By.id` calls: `email`, `password`, and `sign-in`. The first two fill text with `sendKeys`. The third is a `click`. There is no returned string, so `"Meera"` does not come from this method. The name Meera is a fact of the API body, not a return value of the page object. The page object knows the buttons. The test knows the result. Fold both into one method and the page object starts hiding the assert.
+The constructor takes a `WebDriver` and stores it in a field. The page does not build the browser itself. The test builds the driver and hands it to the page. You can then use the same page with another driver in another test. `signIn` is `void`. It makes three `By.id` calls: `email`, `password`, and `sign-in`. The first two fill text with `sendKeys`. The third is a `click`. There is no returned string, so `"Meera"` does not come from this method. The name Meera is a fact of the API body, not a return value of the page object. The page object knows the buttons. The test knows the result. Returning the next page object (or a value) from an action is a normal page-object pattern; what hides the assert is asserting inside the page class.
 
 `By.id` is the locator because an id is unique on the page. An XPath is long and breaks when the layout changes. An id stays put when the front end keeps it on purpose. `sendKeys` writes after any text that is already there. On an empty field it fills the whole email. If text is already present you also call `clear`. In this lesson the field is empty, so `clear` is not written.
 
 ### LoginTest keeps headless options and a heading assert
 
-`--headless=new` is set on `ChromeOptions`. Headless means no picture of a window is drawn, but Chrome still runs the page. A CI machine has no window, so this argument belongs there. `new ChromeDriver(options)` builds the driver. `driver.get` opens the login URL. `new LoginPage(driver).signIn(...)` hands that same driver to the page. The test then reads the text of `By.id("heading")` and requires `assertEquals("Cards", heading)`. The heading is `"Cards"`, not `"Meera"`. Meera is the API name. The UI fact is the title on the screen. `driver.quit()` sits in `finally`, so the process stops on a fail too. Without `quit`, a Chrome process can keep hanging.
+`--headless=new` is set on `ChromeOptions`. Headless means no picture of a window is drawn, but Chrome still runs the page. A CI machine has no window, so this argument belongs there. `new ChromeDriver(options)` builds the driver. `driver.get` opens the login URL. `new LoginPage(driver).signIn(...)` hands that same driver to the page. After a click the next page may not be ready, so a real suite waits explicitly (for example `WebDriverWait` on the heading) instead of reading immediately; the test then reads the text of `By.id("heading")` and requires `assertEquals("Cards", heading)`. The heading is `"Cards"`, not `"Meera"`. Meera is the API name. The UI fact is the title on the screen. `driver.quit()` sits in `finally`, so the process stops on a fail too. Without `quit`, a Chrome process can keep hanging.
 
 ### CardApiTest requires the status and the name
 
 ```java
-given().baseUri("https://example.com").when().get("/cards/1").then().statusCode(200).body("name", equalTo("Meera"));
+given().baseUri(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com")).when().get("/cards/1").then().statusCode(200).body("name", equalTo("Meera"));
 ```
 
 `given` stores the base URI. `when` sends GET. `then` requires status 200 and the body `name` Meera. The three parts are separate so a fail can say whether the status was wrong or the name was wrong. `equalTo` comes from Hamcrest, which REST Assured brings along. The required field in the schema is this same `name`. The test reads that field.
@@ -115,8 +115,8 @@ class LoginTest {
         options.addArguments("--headless=new");
         WebDriver driver = new ChromeDriver(options);
         try {
-            driver.get("https://example.com/login");
-            new LoginPage(driver).signIn("meera@example.com", "desk-pass");
+            driver.get(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com") + "/login");
+            new LoginPage(driver).signIn(System.getenv("DESK_EMAIL"), System.getenv("DESK_PASSWORD"));
             String heading = driver.findElement(By.id("heading")).getText();
             assertEquals("Cards", heading);
         } finally {
@@ -140,7 +140,7 @@ class CardApiTest {
     @Test
     void cardNameIsMeera() {
         given()
-            .baseUri("https://example.com")
+            .baseUri(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com"))
         .when()
             .get("/cards/1")
         .then()
@@ -168,6 +168,10 @@ The schema and the pom are below.
   <groupId>desk</groupId>
   <artifactId>desk-suite</artifactId>
   <version>1.0.0</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
@@ -245,7 +249,7 @@ The page object starts hiding an assert or a name. The test no longer reads the 
 - **Folders.** The page, the UI test, the API test, the schema, the pom, and the workflow sit on separate paths.
 - **LoginPage.** The constructor takes `WebDriver`. `signIn` uses `By.id` and `sendKeys`, and it does not return `"Meera"`.
 - **LoginTest.** `ChromeOptions` is headless. The assert requires the heading text `"Cards"`.
-- **CardApiTest.** `given().baseUri("https://example.com").when().get("/cards/1")` requires status 200 and the name Meera.
+- **CardApiTest.** `given().baseUri(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com")).when().get("/cards/1")` requires status 200 and the name Meera.
 - **Workflow.** On push, `mvn -B test` runs. Surefire `3.5.2` finds the tests.
 
 This is the end of the SDET track.
@@ -287,5 +291,5 @@ You build ChromeOptions and call addArguments("--headless=new"). new ChromeDrive
 :::qa
 Which chain does CardApiTest require?
 ---
-given().baseUri("https://example.com").when().get("/cards/1").then().statusCode(200).body("name", equalTo("Meera")). given is the setup, when is the GET, and then holds the checks. Status 200 alone does not pass the name. equalTo Meera checks the field the schema marks as required. Both asserts sit on then.
+given().baseUri(System.getenv().getOrDefault("DESK_BASE_URL", "https://example.com")).when().get("/cards/1").then().statusCode(200).body("name", equalTo("Meera")). given is the setup, when is the GET, and then holds the checks. Status 200 alone does not pass the name. equalTo Meera checks the field the schema marks as required. Both asserts sit on then.
 :::

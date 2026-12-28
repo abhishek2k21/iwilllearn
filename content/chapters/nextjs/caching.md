@@ -7,7 +7,7 @@ description: "Public catalogue cache ho sakta hai jab tak ttl khatam na ho. Cart
 tags: [nextjs, cache, revalidate, static]
 interview:
   prompt: "Your Next.js catalogue serves a stale price for hours, while a cart page must never be cached. In 90 seconds: which cache layers exist, what revalidate does, and how do you keep private data out?"
-  junior: "Next.js caches fetch responses by default. We set revalidate time for catalogue, and use no-store for cart so user always sees fresh data."
+  junior: "Since Next.js 15, fetch is not cached by default, so we opt in with revalidate for the catalogue and keep the cart uncached so the user always sees fresh data."
   senior: "There are layered caches: request memoization, the data cache, full route cache, and the client router cache, and a stale price can hide in any of them. Catalogue fetches get a revalidate window like 60 seconds or tag-based invalidation on price change; cart and token-bearing requests use no-store and dynamic rendering. Trade-off: aggressive caching cuts origin load massively but every cached layer needs an invalidation story, or freshness bugs ship."
 ---
 
@@ -54,7 +54,7 @@ miss:menu-v2
 
 ### 1.2 revalidate
 
-Tools se pehle picture ka naam lo. Naam revalidate hai. revalidate woh seconds hain jin tak aap cached copy doge, usse pehle ki naya read maango. Flipkart catalogue ko kuch minute pe revalidate kar sakta hai aur price page ko jaldi. revalidate 0 ka matlab hai aap lambi shared copy nahi chahte. Yeh browser ke back-button cache jaisa nahi hai. Woh router cache hai. Bolte waqt revalidate ko router cache se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam revalidate hai. revalidate woh seconds hain jin tak aap cached copy doge, usse pehle ki naya read maango; us window ke baad pehli request ko stale copy mil sakti hai jabki fresh copy background mein banti hai (stale-while-revalidate). Next.js 15 se yeh caching opt-in hai: plain fetch default mein cached nahi hota. Flipkart catalogue ko kuch minute pe revalidate kar sakta hai aur price page ko jaldi. revalidate 0 ka matlab hai aap lambi shared copy nahi chahte. Yeh browser ke back-button cache jaisa nahi hai. Woh router cache hai. Bolte waqt revalidate ko router cache se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Har page revalidate ko bahut bada number isliye set karti hai kyunki demo tez ho gaya. Demo ne cost chhupa di: purani prices aur purana stock. revalidate har page pe us hisaab se rakho jitni jaldi woh data badle. Flipkart stock count help article se jaldi refresh hona chahiye. revalidate us speed se milta hai jitni jaldi data badle. Ek bahut bada number default nahi hai.
 

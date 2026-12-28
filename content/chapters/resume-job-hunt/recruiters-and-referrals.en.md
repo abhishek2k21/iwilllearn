@@ -3,7 +3,7 @@ title: "Recruiters and Referrals"
 slug: recruiters-and-referrals
 section: resume-job-hunt
 code: none
-description: "I am an SDET in Pune, thirty days notice. Here is the role I want An SDET in Pune, thirty days notice, and the role you want. A direct message. A recruiter gets role, notice, city, and the resume. When you ask for a referral, keep their time to one paragraph. Do not ask them to write it for you."
+description: "Role, city, notice, and fit in one short paragraph, with the resume attached and a blurb ready to forward."
 tags: [job-hunt, career, english]
 interview:
   prompt: "In 90 seconds, say the exact message you would send a recruiter or a person you want a referral from, as an SDET in Pune with thirty days notice. Cover how much of their time you take."
@@ -71,7 +71,7 @@ Any company adds work for them. One role is easy for them.  The line comes from 
 
 Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
 
-If you stall on the repair, say "Let me think." and then "I am an SDET in Pune, thirty days notice. Here is the role I want". If they say no, one thanks. Do not send a second message.
+If you stall on the repair, say "Let me think." and then "I am an SDET in Pune, thirty days notice. Here is the role I want". If they say no, one thanks and stop. If there is no reply, one polite follow-up after a week or so is normal; then stop.
 
 ## 5. Mistakes to drop
 
@@ -186,19 +186,19 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: I am an SDET in Pune, thirty days notice. Here is the role I want. Notice is thirty days. If they say no, one thanks. Do not send a second message.
+**Answer:** Model: I am an SDET in Pune, thirty days notice. Here is the role I want. Notice is thirty days. If they say no, one thanks and stop. If there is no reply, one polite follow-up after a week or so is normal; then stop.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I am an SDET in Pune, thirty days notice. Here is the role I want. Notice is thirty days.
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** If they say no, one thanks. Do not send a second message.
+**Edges:** If they say no, one thanks and stop. If there is no reply, one polite follow-up after a week or so is normal; then stop.
 :::
 
 ## Assignment
 
-Today, say "I am an SDET in Pune, thirty days notice. Here is the role I want" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If they say no, one thanks. Do not send a second message.
+Today, say "I am an SDET in Pune, thirty days notice. Here is the role I want" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If they say no, one thanks and stop. If there is no reply, one polite follow-up after a week or so is normal; then stop.
 
 ## Q&A
 

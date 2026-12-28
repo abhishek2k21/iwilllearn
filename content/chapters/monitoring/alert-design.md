@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Ek achha alert hamesha user-facing symptom batata hai—jaise checkout errors high—na ki koi internal cause jaise disk 80% full. Jab alert symptom par hota hai, to on-call engineer turant user ke liye action le sakta hai, jabki cause-based alerts ko log aksar ignore kar dete hain. Hamare sample rule `CheckoutErrorsHigh` mein `expr` hai `checkout_errors > 5`, jahan `5` sirf seekhne ke liye ek lesson threshold hai, kisi live system ya PhonePe ka measured error nahi. Docs link isliye diya gaya hai taaki aap metric type ka naam khud verify kar sakein.
+Ek achha alert hamesha user-facing symptom batata hai—jaise checkout errors high—na ki koi internal cause jaise disk 80% full. Jab alert symptom par hota hai, to on-call engineer turant user ke liye action le sakta hai, jabki cause-based alerts ko log aksar ignore kar dete hain. Hamare sample rule `CheckoutErrorsHigh` mein `expr` hai `checkout_errors > 5`, jahan `5` sirf seekhne ke liye ek lesson threshold hai, kisi live system ya PhonePe ka measured error nahi. Metric naam ko critically padho: agar `checkout_errors` ek cumulative counter hota, to history ke paanchve error ke baad `> 5` hamesha true rehta, isliye asli rule error ratio par alert karta hai, window mein errors divided by total requests, bilkul senior answer ki tarah. Sample ko recent errors ka gauge samjho, aur production mein ratio wala roop likho. Docs link isliye diya gaya hai taaki aap metric type ka naam khud verify kar sakein.
 
 `for: 10m` ka matlab hai ki condition ko lagatar 10 minute tak true rehna hoga, tabhi alert fire hoga. Isse bekaar ka flapping kam hota hai. `10m` bhi sirf ek lesson choice hai, aur is page par na to Prometheus start hua hai aur na hi koi alert fire hua hai. Alert rules aapke Prometheus config ke saath rakhe jaate hain, aur main rule yahi hai ki alert tabhi bajna chahiye jab engineer kuch action le sake, har chhote fluctuation par nahi.
 
@@ -41,7 +41,7 @@ Doosri taraf, bahut lamba `for` rakhne se aapko real outage ke baare mein bahut 
 
 ### 2.2 Threshold 5
 
-`checkout_errors > 5` mein `5` sirf ek round lesson number hai; aapka asli threshold aapki service ke baseline table se aayega, isliye `5` ko production value mat maan lena. Yahan `expr` ko quotes mein string ki tarah likha gaya hai taaki YAML parser `>` ko block fold na samajh le.
+`checkout_errors > 5` mein `5` sirf ek round lesson number hai; aapka asli threshold aapki service ke baseline table se aayega, isliye `5` ko production value mat maan lena. Yahan `expr` ko quotes mein string ki tarah likha gaya hai; plain scalar ke beech wala `>` bina quotes ke bhi parse ho jaata hai, lekin PromQL ko quote karna safe aadat hai kyunki asli expressions ke colons aur braces plain scalars tod dete hain.
 
 Threshold aur `for` dono ko kabhi ek saath mat badlo, warna aapko pata hi nahi chalega ki noise kis change ki wajah se kam hua. Ek baar mein ek hi change karo aur uska clear reason note karo. Yahan koi before-after percentage compare nahi kiya gaya hai, aur yeh example sirf seekhne ke liye hai.
 
@@ -65,7 +65,7 @@ Rule ka naam `CheckoutErrorsHigh` aapke logs aur alerts mein dikhega, isliye `st
 
 YAML ko padhte waqt paanch cheezein dekho: alert ka naam, quoted `expr` string, `for: 10m`, `severity: page` label, aur `summary` annotation. Example output batata hai ki alert fire nahi hua hai aur `5` ko ek lesson threshold kehta hai. Number par bharosa karne se pehle metric type (counter, gauge, ya histogram) zaroor check karo.
 
-YAML mein indentation do spaces ki hoti hai, aur `expr` ko quotes mein isliye rakha gaya hai taaki `>` akela line par rehkar YAML fold na ban jaye. Neeche diya output sirf ek example hai.
+YAML mein indentation do spaces ki hoti hai, aur `expr` aadat se quoted hai; akela `>` parse ho jaata, lekin asli PromQL ke colons aur braces nahi hote. Neeche diya output sirf ek example hai.
 
 ### 4.2 Connect to SLO
 
@@ -232,7 +232,7 @@ Bahut lamba for outage ko dheere batata hai. SLO window se chhota rakho.
 ---
 Round lesson number hai. Aapka threshold aapke table se aayega. PhonePe ka error count nahi hai.
 
-Expr quotes mein hai taaki YAML > ko fold na samjhe.
+Expr aadat se quoted hai; beech wala > parse ho jaata hai, lekin asli PromQL ke colons aur braces nahi hote. Aur metric cumulative counter hota to > 5 kabhi clear nahi hota, isliye production error ratio par alert karta hai.
 :::
 
 :::qa

@@ -52,7 +52,7 @@ Isolating each channel into its own queue or topic ensures a backlog or outage i
 
 ## Deep dive
 
-To guarantee at-most-once user-facing delivery across queue retries, persist the event ID first and track delivery state per `(event_id, channel)`. When a worker picks up a job, it checks whether `(event_id, channel)` is already marked sent; if so, it acknowledges the queue message and skips the provider call.
+Queue retries alone cannot guarantee exactly-one user-facing delivery: a worker can crash after the provider sent but before marking sent, so the retry sends again unless the provider accepts your deduplication key. Persist the event ID first and track delivery state per `(event_id, channel)`. When a worker picks up a job, it checks whether `(event_id, channel)` is already marked sent; if so, it acknowledges the queue message and skips the provider call.
 
 A subtle race occurs if a worker crashes *after* calling the external email API but *before* marking the pair as done in the dedupe store: on retry, a naive worker would send a second email. To close that gap, claim the `(event_id, channel)` key in an `IN_PROGRESS` state (via a conditional insert or Redis `SET NX`) before calling the provider, and pass `(event_id, channel)` as the provider's own `Idempotency-Key` header whenever the provider supports it.
 

@@ -3,7 +3,7 @@ title: Applying
 slug: applying
 section: resume-job-hunt
 code: none
-description: "Ten careful applications beat fifty clicks Ten careful applications beat fifty clicks. Read the role. Match one resume line to that role. Keep a sheet: company, date, status."
+description: "Read the role, match one resume line to it, and log company, date, and status. Careful applications you can learn from beat blind volume."
 tags: [job-hunt, career, english]
 interview:
   prompt: "In 90 seconds, describe how you apply for jobs in a week: how many applications, how you tailor each one, and how you track company, date and status. Say why volume alone fails."
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Ten careful applications beat fifty clicks". Ten careful applications beat fifty clicks. Read the role. Match one resume line to that role. Keep a sheet: company, date, status. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first line in this chapter is: "Ten careful applications beat fifty clicks". Careful applications beat blind clicks; ten is a starting pace, not a proven ratio. Read the role. Match one resume line to that role. Keep a sheet: company, date, status. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I applied to 100 jobs last night" into "I sent ten applications. Each note names one proof". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -21,7 +21,7 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 ### 1.1 The line in your mouth
 
-Say this first: "Ten careful applications beat fifty clicks". Ten careful applications beat fifty clicks.
+Say this first: "Ten careful applications beat fifty clicks". Careful applications beat blind clicks; ten is a starting pace, not a proven ratio.
 
 Read the role. Match one resume line to that role. Keep a sheet: company, date, status. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
 
@@ -37,13 +37,13 @@ Read: Read the role. Match: Match one bullet. Note: Three lines. Sheet: Date and
 
 Ten a week.
 
-A cover note in three lines: the role, one proof, the city. Do not send the same note to everyone. After a rejection, do not apply to the same role every day. Two weeks later, with a new line.
+A cover note in three lines: the role, one proof, the city. Do not send the same note to everyone. After a rejection, do not apply to the same role every day. Reapplying to the same role usually needs a materially stronger profile or a new opening, not just two weeks.
 
 ### 2.2 The second piece
 
 After a rejection, do not apply to the same role every day.
 
-After a rejection, do not apply to the same role every day. Two weeks later, with a new line. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Ten careful applications beat fifty clicks".
+After a rejection, do not apply to the same role every day. Reapplying to the same role usually needs a materially stronger profile or a new opening, not just two weeks. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Ten careful applications beat fifty clicks".
 
 ## 3. Three situations, one fact
 
@@ -96,7 +96,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 
 :::speak
 voice: en-US
-line: Ten careful applications beat fifty clicks.
+line: Careful applications beat blind clicks; ten is a starting pace, not a proven ratio.
 line: Status: applied, screen, interview, offer, no. | Use this with a teammate or a manager.
 line: I will not apply from a cab with one thumb. | Use this outside, with a driver, a shop, or a stranger.
 line: Sunday evening is the batch. Ten, then stop. | Use this at home, with family or the people you live with.
@@ -110,7 +110,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "Ten careful applications beat fifty clicks". Ten careful applications beat fifty clicks.
+- **1. Say the line first.** Say this first: "Ten careful applications beat fifty clicks". Careful applications beat blind clicks; ten is a starting pace, not a proven ratio.
 - **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
 - **4. The mistake and the repair.** Do not keep "I applied to 100 jobs last night". Keep "I sent ten applications. Each note names one proof".
 - **4. Edge.** Do not change your city or your job in this first pass.
@@ -121,7 +121,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 1. Say the main line as yourself.
 
 :::answer
-**Answer:** Model: Ten careful applications beat fifty clicks. Do not change your city or your job in this first pass.
+**Answer:** Model: Careful applications beat blind clicks; ten is a starting pace, not a proven ratio. Do not change your city or your job in this first pass.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
@@ -186,11 +186,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: Ten careful applications beat fifty clicks. I matched the nightly-run bullet. Keep the company career-page link. Do not drop a resume on a random form.
+**Answer:** Model: Careful applications beat blind clicks; ten is a starting pace, not a proven ratio. I matched the nightly-run bullet. Keep the company career-page link. Do not drop a resume on a random form.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
-3. Keep this wording: Ten careful applications beat fifty clicks. I matched the nightly-run bullet.
+3. Keep this wording: Careful applications beat blind clicks; ten is a starting pace, not a proven ratio. I matched the nightly-run bullet.
 4. If you stall, say Let me think, then finish the line.
 
 **Edges:** Keep the company career-page link. Do not drop a resume on a random form.
@@ -205,7 +205,7 @@ Today, say "Ten careful applications beat fifty clicks" to a colleague in the of
 :::qa
 I freeze in the middle. Which line should I keep ready?
 ---
-Keep this line ready: "Ten careful applications beat fifty clicks". Ten careful applications beat fifty clicks. Read the role. Match one resume line to that role. Keep a sheet: company, date, status.
+Keep this line ready: "Ten careful applications beat fifty clicks". Careful applications beat blind clicks; ten is a starting pace, not a proven ratio. Read the role. Match one resume line to that role. Keep a sheet: company, date, status.
 
 If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
 :::
@@ -215,7 +215,7 @@ In what order do the pieces of the line come?
 ---
 Ten a week. A cover note in three lines: the role, one proof, the city. Do not send the same note to everyone.
 
-After a rejection, do not apply to the same role every day. Two weeks later, with a new line.
+After a rejection, do not apply to the same role every day. Reapplying to the same role usually needs a materially stronger profile or a new opening, not just two weeks.
 :::
 
 :::qa

@@ -27,7 +27,7 @@ Do not treat 100 as everyone who came to Netflix that week. It is the assumption
 
 ### 1.2 Not a segment only
 
-Filtering by city is a segment. A cohort asks for a time window. You can look at a city inside a cohort, but a city alone is not a cohort. The sample does not give a city count. Do not paste an assumption on a chart as if it were a real company result.
+Filtering by city alone is a segment. A cohort is usually anchored to a shared start event/time, though behavioural cohorts exist; the two overlap, so state the rule. You can look at a city inside a cohort, but a city alone is not a cohort. The sample does not give a city count. Do not paste an assumption on a chart as if it were a real company result.
 
 A funnel is not a cohort either. A funnel is steps. A cohort is a group of people. You can run a funnel on one cohort. That combination is later analysis. Do not mix the numbers here. This number is a lesson assumption, not a live reading from a dashboard, so do not turn it into a fact.
 

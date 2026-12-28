@@ -19,7 +19,7 @@ Double charges rokne ke liye do guarantees saath kaam karti hain: ek idempotency
 
 ## Requirements
 
-System ko ek customer payment action ke liye charge bilkul ek baar execute karna hai. Ek hi idempotency key ke saath aane wali koi bhi retry original result return kare, bina card network ko dubara call kiye ya paise dobara move kiye.
+System ko ek customer payment action ke liye exactly ek ledger outcome record karna hai; external charge tabhi exactly-once hota hai jab gateway wahi idempotency key maane, warna ambiguous case reconciliation se sulajhta hai. Ek hi idempotency key ke saath aane wali koi bhi retry original result return kare, bina card network ko dubara call kiye ya paise dobara move kiye.
 
 Har financial movement ko ek immutable, append-only ledger mein record kiya jaaye, na ki balance column ko jagah par overwrite karke. Ledger entry commit hote hi order service ko reliably notify kiya jaaye. External card network ya bank settlement rails design karna is case ke scope se bahar hai.
 

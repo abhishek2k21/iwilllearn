@@ -3,7 +3,7 @@ title: "Bullets That Show Work"
 slug: bullets-that-show-work
 section: resume-job-hunt
 code: none
-description: "Cut the nightly checkout run from 40 minutes to 18 by splitting flaky cases Cut a nightly run from 40 minutes to 18 by splitting flaky cases. Verb, work, result. Do not write responsible for. Start with a verb: cut, built, found, reduced. One bullet, one piece of work."
+description: "Verb, work, result. Start with a verb and a number or scope you can defend; do not write responsible for."
 tags: [job-hunt, career, english]
 interview:
   prompt: "In 90 seconds, turn this weak bullet into a strong one and explain the formula: responsible for nightly checkout testing. Use the result that the run went from 40 to 18 minutes."

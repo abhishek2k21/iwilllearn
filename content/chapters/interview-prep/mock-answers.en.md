@@ -3,7 +3,7 @@ title: "Mock Answers"
 slug: mock-answers
 section: interview-prep
 code: none
-description: "Tell me about yourself. I am Kabir, a tester in Pune. I own checkout regression About you: Kabir, Pune, a tester, you own checkout regression. Four model answers sit here. Do not copy them if the fact is not yours. Keep the shape. Change the fact."
+description: "Four model answers. Keep the shape, change the facts: never say a number or project that is not yours."
 tags: [interview, career, english]
 interview:
   prompt: "In 90 seconds, answer: tell me about yourself, for a tester in Pune who owns checkout regression. Then say one rule you follow so a model answer never becomes a lie in the room."

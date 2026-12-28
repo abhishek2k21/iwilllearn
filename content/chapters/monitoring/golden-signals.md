@@ -57,7 +57,7 @@ Prometheus format mein `HELP` comment optional hota hai; sample mein ek `HELP` l
 
 `p99` tab calculate hota hai jab histogram buckets maujood hon, lekin is sample mein buckets nahi diye gaye hain—isliye yahan koi `200 ms` `p99` ya Swiggy ka number nahi hai. Metric labels mein secrets ya account IDs se bacho aur yaad rakho ki yahan Prometheus nahi chal raha.
 
-Average latency ko apna primary golden signal mat banao, kyunki ek hi bahut slow request pure average ko upar kheench leti hai. Jab real bucket data ho tab percentile dekhna hamesha behtar hota hai, aur usse pehle metric type zaroor verify karo.
+Average latency ko apna primary golden signal mat banao, kyunki ek outlier mean ko upar kheenchta hai aur aaramdayak mean bhi woh slow tail chhupa sakta hai jo user sach mein mehsoos karta hai. Jab real bucket data ho tab percentile dekhna hamesha behtar hota hai, aur usse pehle metric type zaroor verify karo.
 
 ## 4. Read the text
 
@@ -82,9 +82,18 @@ Yeh samples asli commands aur asli config ka shape hain. Neeche ka output exampl
 Yeh golden signal sample lines asli config ya exposition ka shape hai. Jo number dikhe use lesson line samajhna, live dashboard nahi. Yeh site Prometheus ya Grafana start nahi karti.
 
 ```text signals.txt
+# HELP http_request_duration_seconds checkout duration, lesson lines
 # TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{le="0.1"} 2
+http_request_duration_seconds_bucket{le="0.5"} 3
+http_request_duration_seconds_bucket{le="+Inf"} 3
+http_request_duration_seconds_sum 0.9
+http_request_duration_seconds_count 3
 # HELP checkout_errors_total failed checkouts, sample line
+# TYPE checkout_errors_total counter
 checkout_errors_total 1
+# HELP http_requests_total all checkouts, sample line
+# TYPE http_requests_total counter
 http_requests_total 3
 ```
 

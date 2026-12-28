@@ -88,11 +88,11 @@ Promise.all([a, b]) ek await mein dono ka result deta hai, array mein. Ek reject
 
 async function main() { try { await Promise.reject(new Error("declined")); } catch (error) { console.log(error.message); } } declined print karega. await rejected promise pe throw ki tarah catch mein chala jata hai. Yeh .catch jaisa hi reason hai, syntax function ke andar hai. Sample success hai, yeh pattern assignment ka hai. Bina try ke rejection main() ki promise ko reject karti hai. Caller ko catch chahiye. Sample caller catch nahi lagati, isliye success path hi rakhi hai.
 
-catch ke baad function aage chal sakti hai. Aap default return kar sakte ho. Sample aisa nahi karti. finally cleanup ke liye, jaise lock chhodna. finally mein return mat karo, promise chapter ki tarah. Ek try mein kai await ho sakte hain. Pehla reject baaki awaits skip kar deta hai. Sequence mein ticket reject ho to seat await nahi chalta. Yahi chahiye jab doosra pehle pe depend kare.
+catch ke baad function aage chal sakti hai. Aap default return kar sakte ho. Sample aisa nahi karti. finally cleanup ke liye, jaise lock chhodna. Try finally block mein return mat karo: promise finally callback se alag, woh return try ke result ko override kar deta hai aur throw ko nigal sakta hai. Ek try mein kai await ho sakte hain. Pehla reject baaki awaits skip kar deta hai. Sequence mein ticket reject ho to seat await nahi chalta. Yahi chahiye jab doosra pehle pe depend kare.
 
 ### 3.2 Caller bhi dekh sakta hai
 
-Agar try na ho, main().catch((error) => console.log(error.message)) bahar se declined pakad sakta hai. Do jagah catch mat lagao warna do baar handle ho jayega. Ya to andar try, ya bahar catch. Sample dono nahi karti kyunki success hai. Assignment mein andar try rakho aur message print karo. Bahar catch hata dena. Unhandled rejection phir se wahi warning hai jo promise chapter mein thi.
+Agar try na ho, main().catch((error) => console.log(error.message)) bahar se declined pakad sakta hai. Do jagah catch mat lagao warna do baar handle ho jayega. Ya to andar try, ya bahar catch. Sample dono nahi karti kyunki success hai. Assignment mein andar try rakho aur message print karo. Bahar catch hata dena. Unhandled rejection Node ko default mein crash kar deta hai, promise chapter ki tarah.
 
 async function ka return value promise ke andar chala jata hai. return await promise aur return promise aksar same result dete hain caller ko. try ke andar return await isliye useful hai kyunki rejection usi try mein catch hoti hai. return promise try ke bahar reject ko us try se nahi pakadta. Sample return nahi karti, print karti hai. Jab aap value bahar dena chahte ho, return await try ke andar rakho.
 
@@ -190,7 +190,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Jawab:** Taaki rejection usi try ke catch mein aaye. Sirf return promise us try se bahar reject karta hai.
 
 1. Sample return nahi karti.
-2. finally mein return mat karo.
+2. Try finally mein return result ko override karta hai aur throw nigal sakta hai, isliye wahan return mat karo.
 3. Pehla reject baaki await skip karta hai.
 
 **Edges:** Top-level await module maangta hai.
@@ -210,7 +210,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Assignment
 
-Await.js chalao aur confirmed match karo. Sequence.js chalao aur ticket, seat match karo. Beech mein ek console.log rakh kar dekho ki pehli value dusre await se pehle print ho sakti hai, phir sample jaisi file wapas lao. Alag copy mein await Promise.reject(new Error("declined")) ko try catch mein rakho aur declined print karo. Bina try ke caller catch lagao aur phir hata kar warning dekho. Note mein likho ki async hamesha promise return karti hai aur await usi function ko rokta hai.
+Await.js chalao aur confirmed match karo. Sequence.js chalao aur ticket, seat match karo. Beech mein ek console.log rakh kar dekho ki pehli value dusre await se pehle print ho sakti hai, phir sample jaisi file wapas lao. Alag copy mein await Promise.reject(new Error("declined")) ko try catch mein rakho aur declined print karo. Bina try ke caller catch lagao aur phir hata kar process crash dekho. Note mein likho ki async hamesha promise return karti hai aur await usi function ko rokta hai.
 
 ## Q&A
 
@@ -243,7 +243,7 @@ await rejection ko kaise pakadte ho?
 ---
 try ke andar await, catch mein error.message. Yeh throw jaisa hai. Bina try ke async function ki promise reject hoti hai aur caller catch lagata hai.
 
-Do jagah handle mat karo. finally mein return mat karo. Pehla reject baaki awaits ko skip karta hai jab woh usi try mein hon.
+Do jagah handle mat karo. Try finally mein return mat karo, kyunki woh return override karta hai aur throw nigal sakta hai. Pehla reject baaki awaits ko skip karta hai jab woh usi try mein hon.
 :::
 
 :::qa

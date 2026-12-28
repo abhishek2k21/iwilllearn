@@ -8,14 +8,14 @@ tags: [javascript, if, switch, loops]
 interview:
   prompt: "A discount check treats the string 0 and empty array as truthy, and a switch falls through two cases. In 90 seconds: how do truthiness, strict comparison, and loop control cause these bugs?"
   junior: "if checks condition and else runs otherwise. Empty string and zero are falsy, and switch case needs break else next case also runs."
-  senior: "Falsy values are a short fixed list: false, 0, empty string, null, undefined, and NaN; everything else, including empty array and the string 0, is truthy. I compare explicitly, like count === 0, instead of relying on truthiness for numbers. Switch needs break per case or deliberate fallthrough comments. Trade-off: clever one-line conditions save lines and cost debuggability; explicit branches win in business rules."
+  senior: "Falsy values are a short fixed list: false, 0, -0, 0n, empty string, null, undefined, and NaN; everything else, including empty array and the string 0, is truthy. I compare explicitly, like count === 0, instead of relying on truthiness for numbers. Switch needs break per case or deliberate fallthrough comments. Trade-off: clever one-line conditions save lines and cost debuggability; explicit branches win in business rules."
 ---
 
 ## Introduction
 
 Program seedhi line mein nahi chalta jab faisla ya repeat hota hai. if ek branch chunta hai. Loop ek kaam ko tab tak dohrata hai jab tak condition true rahe. Is chapter mein aap if, else if, switch, for, aur while likhoge. Break loop ko turant rokta hai. Continue sirf is iteration ko chhod kar agli pe chala jata hai. Sample files fare aur fares ki list pe yeh dono dikhati hain.
 
-Condition ko boolean chahiye, lekin JavaScript koi bhi value ko truthy ya falsy maan leta hai. 0, khali string, null, undefined, NaN, aur false falsy hain. Baaki values truthy hain, khali array bhi. Isliye if (fare) tab galat hai jab fare 0 valid ho. if (fare > 0) likho. Switch strict equality use karta hai. For loop ka index let hona chahiye, var nahi, taaki block har iteration ka apna ho.
+Condition ko boolean chahiye, lekin JavaScript koi bhi value ko truthy ya falsy maan leta hai. 0, -0, 0n, khali string, null, undefined, NaN, aur false falsy hain. Baaki values truthy hain, khali array bhi. Isliye if (fare) tab galat hai jab fare 0 valid ho. if (fare > 0) likho. Switch strict equality use karta hai. For loop ka index let hona chahiye, var nahi, taaki block har iteration ka apna ho.
 
 ## 1. if aur else
 
@@ -55,9 +55,9 @@ NaN falsy hai aur comparisons mein bhi false hai. if (NaN < 0) andar nahi jata, 
 
 ### 2.1 case aur break
 
-switch ek value ko kai cases se compare karta hai, strict equality se. switch (city) { case "Pune": ... break; } tabhi chalta hai jab city exactly "Pune" ho. "pune" match nahi karega. break na likho to execution agle case mein girti hai. Kabhi yeh jaan boojh kar hota hai, jaise do cases ek hi body share karen. Zyadatar yeh bug hai. Har case ke end pe break likho jab tak aap fall-through comment se na mark karo. default aakhri hota hai aur unknown city ke liye hai.
+switch ek value ko kai cases se compare karta hai, strict equality se. switch (city) { case "Pune": ... break; } tabhi chalta hai jab city exactly "Pune" ho. "pune" match nahi karega. break na likho to execution agle case mein girti hai. Kabhi yeh jaan boojh kar hota hai, jaise do cases ek hi body share karen. Zyadatar yeh bug hai. Har case ke end pe break likho jab tak aap fall-through comment se na mark karo. default unknown city ke liye hai; aam taur par aakhri hota hai, lekin language us position ko majboor nahi karti.
 
-switch ranges ke liye kamzor hai. fare < 100 ko case se nahi likh sakte, kyunki case ek value hai, test nahi. Ranges if else if mein rakho. switch tab saaf hai jab ek string ya number ki fixed list ho: "card", "upi", "cash". Har case ek block ho sakta hai, curly braces ke saath, taaki let us case ke andar simta rahe. Bina block ke let agle case se takra sakta hai. Fixed list ho to switch, range ho to if. Dono ko ek dusre pe mat thopo.
+switch ranges ke liye kamzor hai. Case ek expression hai jo === se compare hota hai, isliye switch (true) ke saath case fare < 100 chal sakta hai, lekin if else if se zyada kharab padhta hai. Ranges if else if mein rakho. switch tab saaf hai jab ek string ya number ki fixed list ho: "card", "upi", "cash". Har case ek block ho sakta hai, curly braces ke saath, taaki let us case ke andar simta rahe. Bina block ke let agle case se takra sakta hai. Fixed list ho to switch, range ho to if. Dono ko ek dusre pe mat thopo.
 
 ### 2.2 Kab if better hai
 
@@ -141,7 +141,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 ## Summary
 
 - **1. if aur else.** if ke baad parentheses mein test hota hai aur curly braces mein body. Fare 120 pe pehla test fare < 100 false hai. else if fare < 200 true hai, isliye city print hota hai aur else skip ho jata hai. Sirf ek branch chalti hai. Tests ko upar se neeche likho, chhote se bade, taaki pehli jeet sahi ho. Agar aap bada test pehle likhoge, chhota kabhi nahi pahunchega. Sample IfElse.js yahi teen bands dikhati hai: short, city, long.
-- **2. switch.** switch ek value ko kai cases se compare karta hai, strict equality se. switch (city) { case "Pune": ... break; } tabhi chalta hai jab city exactly "Pune" ho. "pune" match nahi karega. break na likho to execution agle case mein girti hai. Kabhi yeh jaan boojh kar hota hai, jaise do cases ek hi body share karen. Zyadatar yeh bug hai. Har case ke end pe break likho jab tak aap fall-through comment se na mark karo. default aakhri hota hai aur unknown city ke liye hai.
+- **2. switch.** switch ek value ko kai cases se compare karta hai, strict equality se. switch (city) { case "Pune": ... break; } tabhi chalta hai jab city exactly "Pune" ho. "pune" match nahi karega. break na likho to execution agle case mein girti hai. Kabhi yeh jaan boojh kar hota hai, jaise do cases ek hi body share karen. Zyadatar yeh bug hai. Har case ke end pe break likho jab tak aap fall-through comment se na mark karo. default unknown city ke liye hai; aam taur par aakhri hota hai, lekin language us position ko majboor nahi karti.
 - **3. Loops.** for ke teen hisse hain: init, test, update. `for (let i = 0; i < fares.length; i += 1)` index 0 se length se ek kam tak chalta hai. Aakhri index length - 1 hai, kyunki arrays 0 se shuru hote hain. Test false hote hi loop rukta hai. Update body ke baad hota hai. while sirf test rakhta hai. `while (left > 0)` tab tak chalta hai jab tak aap left ko andar kam karo. Agar kam karna bhool jao, loop kabhi nahi rukta. for mein update slot dikhta hai, isliye index loop ke liye for safer hai.
 - **4. break aur continue.** continue loop ko todta nahi. Woh update pe jump karta hai, for mein, aur agli iteration shuru hoti hai. while mein woh test pe wapas jata hai, isliye while ke andar continue se pehle update karna bhoolna infinite loop bana sakta hai. for mein update slot apne aap chalta hai, isliye continue safe hai. Sample isi liye for ke andar continue rakhti hai. 0 skip, 40 aur 15 add, total 55. Agar aap continue ki jagah break likhoge, total sirf 40 hoga aur 15 kabhi nahi dikhega. Dono keywords ka farak output se saaf hai.
 - **5. Edge.** Bina braces ke agla line if se bahar ho sakti hai.
@@ -237,7 +237,7 @@ Tests ko chhote se bade likho. Braces hamesha lagao. Bina braces ke agla stateme
 :::qa
 Truthy aur boolean mein farak kya hai?
 ---
-if kisi bhi value ko truthy ya falsy maan leta hai. Falsy list chhoti hai: false, 0, khali string, null, undefined, NaN. Khali array truthy hai.
+if kisi bhi value ko truthy ya falsy maan leta hai. Falsy list chhoti hai: false, 0, -0, 0n, khali string, null, undefined, NaN. Khali array truthy hai.
 
 0 valid ho to if (fare) mat likho. if (fare > 0) ya !== undefined likho. String "0" truthy hai, number nahi.
 :::
@@ -247,7 +247,7 @@ switch strict kyun hota hai?
 ---
 case === se match hota hai. "Pune" aur "pune" alag hain. break na ho to agla case bhi chal jata hai. default unknown ke liye hai.
 
-Range case nahi ban sakti. fare < 100 if mein rakho. Fixed string list switch mein saaf hoti hai. Case block mein let rakho.
+Range case ke liye switch (true) wali trick chahiye aur woh kharab padhti hai. fare < 100 if mein rakho. Fixed string list switch mein saaf hoti hai. Case block mein let rakho.
 :::
 
 :::qa

@@ -23,7 +23,7 @@ A primitive is a value that is not an object. string, number, boolean, undefined
 
 The statement const dish = "idli" binds the name dish to the string idli. You choose the name. The value is the data. Text inside quotes is a string. 40 without quotes is a number. true and false are booleans, yes and no. Do not put them in quotes, or they become strings. const price = 40 is a number. const price = "40" is a string. They can look alike when printed, and the types differ. The operators chapter will catch that difference with ===.
 
-Keep names in camelCase, such as upiId, and do not put spaces in them. A name cannot start with a number. const and let are keywords, so do not use them as names. If the name was never declared and you read it, strict mode throws. You do not have to write use strict at the top when the file is a module, and assigning to an undeclared name is still a bad habit. Create the name, then give the value, then print. Those three steps are the skeleton of every small file.
+Keep names in camelCase, such as upiId, and do not put spaces in them. A name cannot start with a number. const and let are keywords, so do not use them as names. If the name was never declared and you read it, that throws a ReferenceError in any mode (only typeof on an undeclared name is safe). Assigning to an undeclared name silently creates a global in sloppy mode and throws in strict mode and in modules, which are always strict. Never rely on either. Create the name, then give the value, then print. Those three steps are the skeleton of every small file.
 
 This file prints three values: a string, a number, and a boolean. Node runs it, not a browser.
 
@@ -96,9 +96,9 @@ object
 
 ### 3.2 bigint and symbol
 
-bigint is for very large integers. 20n is a bigint. You cannot mix it with a normal number without converting. A symbol is a unique key that can be a property name and is never equal to another symbol. Both are real and rare on a first page. Remember them so the typeof list is not incomplete: string, number, bigint, boolean, undefined, symbol, object, and function. null hides under object in that list. It is a separate type whose typeof tells a lie.
+bigint is for very large integers. 20n is a bigint. You cannot mix it with a normal number without converting. A symbol from Symbol() is a unique key that can be a property name and is never equal to another Symbol() result; Symbol.for(name) is the shared-registry exception, where the same name returns the same symbol. Both are real and rare on a first page. Remember them so the typeof list is not incomplete: string, number, bigint, boolean, undefined, symbol, object, and function. null hides under object in that list. It is a separate type whose typeof tells a lie.
 
-You want bigint when an integer is bigger than 2 to the 53, such as some scientific ids. Payment amounts are not in that range, so a number or integer paise is enough. You want a symbol when you need a property that will not collide with a string key from another file. Do not force either into the first file. Know the names, leave them out of the sample, and recognize them when old code uses them. typeof 20n is bigint. typeof Symbol() is symbol.
+You want bigint when an integer goes beyond the safe range of number, 2 to the 53 minus 1 in magnitude, such as some scientific ids. Payment amounts are not in that range, so a number or integer paise is enough. You want a symbol when you need a property that will not collide with a string key from another file. Do not force either into the first file. Know the names, leave them out of the sample, and recognize them when old code uses them. typeof 20n is bigint. typeof Symbol() is symbol.
 
 ## 4. let and const
 

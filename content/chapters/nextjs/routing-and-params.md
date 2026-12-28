@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki params kya hai. params is page ke dynamic path segments ka object hai, jaise folder [id] se id. IRCTC page asli id ke liye train:12001 print karti hai, aur not-found jab id khaali ya missing ho. searchParams alag hai. Woh optional filters rakhta hai jaise q, aur pehli value wahi hai jise aap trim karte ho. Server page dono padh sakti hai aur client button ko string id de sakti hai. Yeh file us read ka concept-model hai. Bolte waqt params ko searchParams se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki params kya hai. params is page ke dynamic path segments ka object hai, jaise folder [id] se id. Next.js 15 se params aur searchParams page mein Promise bankar aate hain, isliye pehle unhe await karo aur tab params.id padho; neeche ka model us await ke baad ka object dikhata hai. IRCTC page asli id ke liye train:12001 print karti hai, aur not-found jab id khaali ya missing ho. searchParams alag hai. Woh optional filters rakhta hai jaise q, aur pehli value wahi hai jise aap trim karte ho. Server page dono padh sakti hai aur client button ko string id de sakti hai. Yeh file us read ka concept-model hai. Bolte waqt params ko searchParams se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Train number sirf query se pada jaata hai, isliye bina query ka shared link galat page kholta hai. Identity path mein hoti hai. Query girna aasan hai. 12001 ko params.id mein rakho aur station text ko searchParams mein. IRCTC /train/12001?q=delhi share kar sakta hai, train plus optional station filter. Path id train hai. Query optional filter hai.
 

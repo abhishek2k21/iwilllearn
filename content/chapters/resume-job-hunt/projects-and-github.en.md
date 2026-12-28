@@ -3,7 +3,7 @@ title: "Projects and GitHub"
 slug: projects-and-github
 section: resume-job-hunt
 code: none
-description: "The README says what it does, how to run it, and what I would not do again The README says what it does, how to run it, and what you would not do again. One project you can run in fifteen minutes. Do not keep a tutorial clone. Put run steps in the README."
+description: "One project you can run and explain: what it does, how to run it, and what you would not do again."
 tags: [job-hunt, career, english]
 interview:
   prompt: "In 90 seconds, pitch one GitHub project you would show an interviewer: what it does, how they can run it, and one thing you would not do again. Say why a tutorial clone fails this test."
@@ -37,13 +37,13 @@ One: One project, fifteen minutes. Readme: How to run it. Limit: What you would 
 
 What.
 
-How to run. A screenshot or sample output. A short note on a limit. Pin it on the profile. Empty repos and hello-world hurt you in an interview. Make them private or remove them.
+How to run. A screenshot or sample output. A short note on a limit. Pin it on the profile. Empty repos and hello-world add nothing; pin the strong project first, and make the rest private if they distract. Deleting is rarely necessary.
 
 ### 2.2 The second piece
 
 Empty repos and hello-world hurt you in an interview.
 
-Empty repos and hello-world hurt you in an interview. Make them private or remove them. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The README says what it does, how to run it, and what I would not do again".
+Empty repos and hello-world add nothing; pin the strong project first, and make the rest private if they distract. Deleting is rarely necessary. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The README says what it does, how to run it, and what I would not do again".
 
 ## 3. Three situations, one fact
 
@@ -215,7 +215,7 @@ In what order do the pieces of the line come?
 ---
 What. How to run. A screenshot or sample output. A short note on a limit. Pin it on the profile.
 
-Empty repos and hello-world hurt you in an interview. Make them private or remove them.
+Empty repos and hello-world add nothing; pin the strong project first, and make the rest private if they distract. Deleting is rarely necessary.
 :::
 
 :::qa

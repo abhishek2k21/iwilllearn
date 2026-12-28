@@ -37,7 +37,7 @@ Do not make email, phone, or a full address a property. A city is enough if you 
 
 Fire order_placed when the server accepts the order. If you fire on the button click, a failed order gets counted too. Keep a client event under a different name if you need it. Even a small difference in an A/B test needs a sample size. Do not write a winner. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
 
-A double fire inflates a funnel. Send it in an idempotent way, so the same order is not counted twice. The sample has no order id property so a unique id like PII does not enter the lesson. The count key is item_count, not an identity. Do not paste an assumption on a chart as if it were a real company result.
+A double fire inflates a funnel. Send it in an idempotent way, so the same order is not counted twice. Dedupe needs a stable key such as a hashed order id; an order id is pseudonymous data to protect, not a name or phone number, and without a key you cannot dedupe. Collect only with consent and a stated purpose. The count key is item_count, not an identity. Do not paste an assumption on a chart as if it were a real company result.
 
 ### 2.2 Version the plan
 

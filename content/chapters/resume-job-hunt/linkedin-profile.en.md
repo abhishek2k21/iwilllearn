@@ -3,7 +3,7 @@ title: "LinkedIn Profile"
 slug: linkedin-profile
 section: resume-job-hunt
 code: none
-description: "Headline: SDET, checkout and API tests, Pune Headline: SDET, checkout and API tests, Pune. Seeking opportunities is empty. Headline is role and scope. About is four lines you can defend from the resume. A simple photo, the way you look at work."
+description: "Headline is role and scope; About is a few lines you can defend from the resume. No borrowed skills or inflated titles."
 tags: [job-hunt, career, english]
 interview:
   prompt: "In 90 seconds, give your LinkedIn headline and the first lines of your About section as an SDET working on checkout and API tests in Pune. Say what you would never put there."
@@ -37,13 +37,13 @@ Headline: Role, scope, city. About: Four lines. Proof: 40 to 18. Featured: One p
 
 About: role, one result, what you are looking for.
 
-Featured: one project or one post that shows work. Open to work is visible to recruiters. Turn on the public badge only if your current company finding out is acceptable.
+Featured: one project or one post that shows work. Open-to-work has a recruiters-only setting and a public badge; neither is perfectly private, since people at your company with recruiter tools may still see signals. Turn on the public badge only if your current company finding out is acceptable.
 
 ### 2.2 The second piece
 
-Open to work is visible to recruiters.
+Open-to-work has a recruiters-only setting and a public badge; neither is perfectly private, since people at your company with recruiter tools may still see signals.
 
-Open to work is visible to recruiters. Turn on the public badge only if your current company finding out is acceptable. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Headline: SDET, checkout and API tests, Pune".
+Open-to-work has a recruiters-only setting and a public badge; neither is perfectly private, since people at your company with recruiter tools may still see signals. Turn on the public badge only if your current company finding out is acceptable. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Headline: SDET, checkout and API tests, Pune".
 
 ## 3. Three situations, one fact
 
@@ -215,7 +215,7 @@ In what order do the pieces of the line come?
 ---
 About: role, one result, what you are looking for. Featured: one project or one post that shows work.
 
-Open to work is visible to recruiters. Turn on the public badge only if your current company finding out is acceptable.
+Open-to-work has a recruiters-only setting and a public badge; neither is perfectly private, since people at your company with recruiter tools may still see signals. Turn on the public badge only if your current company finding out is acceptable.
 :::
 
 :::qa

@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-Mixpanel is an event analytics tool: funnels, retention, and cohorts on the same tracking-plan events. Google Analytics, GA4, is site and app measurement, with pages and sessions. Treat both as concepts. Docs: [What is Mixpanel](https://docs.mixpanel.com/docs/what-is-mixpanel) and [GA4](https://developers.google.com/analytics/devguides/collection/ga4). The docs link is there so you can check the tool name yourself. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
+Mixpanel is an event analytics tool: funnels, retention, and cohorts on the same tracking-plan events. Google Analytics, GA4, is also event-based: page views are `page_view` events and sessions are derived from events. Its strength is acquisition/site measurement; Mixpanel is built around product events. Treat both as concepts. Docs: [What is Mixpanel](https://docs.mixpanel.com/docs/what-is-mixpanel) and [GA4](https://developers.google.com/analytics/devguides/collection/ga4). The docs link is there so you can check the tool name yourself. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
 
 This page did not log in to either tool. There is no screenshot number. The Google homepage is the company box, not their GA account. The counts from earlier chapters were assumptions, not live boards inside these tools. Even a small difference in an A/B test needs a sample size. Do not write a winner.
 
@@ -106,7 +106,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 
 :::speak
 voice: en-US
-line: Mixpanel is for events. GA4 is for pages and sessions. | Use this to separate the tools.
+line: Mixpanel is for product events. GA4 is event-based too, centred on acquisition and site measurement. | Use this to separate the tools.
 line: Earlier counts were assumptions, not tool results. | Use this about 1000 and 40.
 line: Do not paste an API key into the lesson. | Use this about setup.
 line: Pick one source of truth for an event. | Use this when two tools disagree.

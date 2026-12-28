@@ -88,11 +88,11 @@ Promise.all([a, b]) gives both results in one await, as an array. If one rejects
 
 async function main() { try { await Promise.reject(new Error("declined")); } catch (error) { console.log(error.message); } } will print declined. await on a rejected promise goes to catch like a throw. It is the same reason as .catch, with syntax inside the function. The sample is success. This pattern is for the assignment. Without try, the rejection rejects the promise of main(). The caller needs catch. The sample does not attach a caller catch, so it keeps the success path.
 
-After catch, the function can continue. You can return a default. The sample does not. finally is for cleanup, such as releasing a lock. Do not return from finally, as in the promise chapter. One try can hold many awaits. The first reject skips the rest of the awaits. In a sequence, if the ticket rejects, the seat await does not run. That is what you want when the second depends on the first.
+After catch, the function can continue. You can return a default. The sample does not. finally is for cleanup, such as releasing a lock. Do not return from a try finally block: unlike a promise finally callback, that return overrides the try result and can swallow a throw. One try can hold many awaits. The first reject skips the rest of the awaits. In a sequence, if the ticket rejects, the seat await does not run. That is what you want when the second depends on the first.
 
 ### 3.2 The caller can see it too
 
-If there is no try, main().catch((error) => console.log(error.message)) can take declined from outside. Do not attach catch in both places or you handle it twice. Either try inside, or catch outside. The sample does neither, because it is success. In the assignment, keep try inside and print the message. Remove an outside catch. An unhandled rejection is the same warning as in the promise chapter.
+If there is no try, main().catch((error) => console.log(error.message)) can take declined from outside. Do not attach catch in both places or you handle it twice. Either try inside, or catch outside. The sample does neither, because it is success. In the assignment, keep try inside and print the message. Remove an outside catch. An unhandled rejection crashes Node by default, as in the promise chapter.
 
 The return value of an async function goes inside the promise. return await promise and return promise often give the caller the same result. return await inside try is useful because the rejection is caught by that try. return promise does not let that try catch a rejection that happens outside. The sample does not return. It prints. When you want to give the value out, keep return await inside the try.
 
@@ -190,7 +190,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** So the rejection arrives in that try's catch. A plain return of the promise rejects outside that try.
 
 1. The sample does not return.
-2. Do not return from finally.
+2. A return in try finally overrides the result and can swallow a throw, so do not return there.
 3. The first reject skips the remaining awaits.
 
 **Edges:** Top-level await needs a module.
@@ -210,7 +210,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Run Await.js and match confirmed. Run Sequence.js and match ticket, seat. Put a console.log in the middle and see that the first value can print before the second await, then put the file back like the sample. In a separate copy, put await Promise.reject(new Error("declined")) in try catch and print declined. Without try, attach a caller catch and then remove it to see the warning. In a note, write that async always returns a promise and await pauses that function.
+Run Await.js and match confirmed. Run Sequence.js and match ticket, seat. Put a console.log in the middle and see that the first value can print before the second await, then put the file back like the sample. In a separate copy, put await Promise.reject(new Error("declined")) in try catch and print declined. Without try, attach a caller catch and then remove it to see the process crash. In a note, write that async always returns a promise and await pauses that function.
 
 ## Q&A
 
@@ -243,7 +243,7 @@ How do you catch a rejection from await?
 ---
 await inside try, error.message in catch. It is like a throw. Without try, the async function's promise rejects and the caller attaches catch.
 
-Do not handle it in two places. Do not return from finally. The first reject skips the remaining awaits when they are in that same try.
+Do not handle it in two places. Do not return from try finally, because that return overrides and can swallow a throw. The first reject skips the remaining awaits when they are in that same try.
 :::
 
 :::qa

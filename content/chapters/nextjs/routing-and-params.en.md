@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-One case you can retell is enough to show that you understand params. params is the object of dynamic path segments for this page, such as id from the folder [id]. An IRCTC page prints train:12001 for a real id, and not-found when the id is blank or missing. searchParams is separate. It holds optional filters such as q, and the first value is the one you trim. The server page can read both and pass a string id into a client button. This file is a concept-model of that read. When you speak, keep params separate from searchParams.
+One case you can retell is enough to show that you understand params. params is the object of dynamic path segments for this page, such as id from the folder [id]. Since Next.js 15, params and searchParams arrive as Promises in a page, so you await them first and only then read params.id; the model below shows the object after that await. An IRCTC page prints train:12001 for a real id, and not-found when the id is blank or missing. searchParams is separate. It holds optional filters such as q, and the first value is the one you trim. The server page can read both and pass a string id into a client button. This file is a concept-model of that read. When you speak, keep params separate from searchParams.
 
 Write the wrong move down, then replace it. The train number is read from a query only, so a shared link without the query opens the wrong page. Identity belongs in the path. A query is easy to drop. Keep 12001 in params.id and keep the station text in searchParams. IRCTC can share /train/12001?q=delhi as the train plus an optional station filter. The path id is the train. The query is an optional filter.
 

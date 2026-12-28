@@ -3,7 +3,7 @@ title: "Strengths and Gaps"
 slug: strengths-and-gaps
 section: interview-prep
 code: none
-description: "I am strong at finding the failing case. I am weak at system design. I am doing one problem a week A strength with proof, a gap with a name, and what you are doing about the gap. A strength needs an example. A gap needs what you are doing, not an excuse. Do not play a perfect person."
+description: "A strength with proof, a real gap with a name, and what you are actively doing about it."
 tags: [interview, career, english]
 interview:
   prompt: "In 90 seconds, answer: what is your strength and what is your weakness? Give one real example for the strength and say what you are actively doing about the gap."
@@ -71,7 +71,7 @@ Too hard is a compliment. Whiteboard design is a real gap.  The line comes from 
 
 Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
 
-If you stall on the repair, say "Let me think." and then "I am strong at finding the failing case. I am weak at system design. I am doing one problem a week". Do not put the gap in the centre of the role you want. Name a side gap.
+If you stall on the repair, say "Let me think." and then "I am strong at finding the failing case. I am weak at system design. I am doing one problem a week". Do not pick a gap that is the core of the role with no plan; if it is central, show concrete progress, or the answer reads as unfit.
 
 ## 5. Mistakes to drop
 
@@ -186,19 +186,19 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Say two lines: the fact, then one detail.
 
 :::answer
-**Answer:** Model: I am strong at finding the failing case. I am weak at system design. I am doing one problem a week. The tax bug is the example. Do not put the gap in the centre of the role you want. Name a side gap.
+**Answer:** Model: I am strong at finding the failing case. I am weak at system design. I am doing one problem a week. The tax bug is the example. Do not pick a gap that is the core of the role with no plan; if it is central, show concrete progress, or the answer reads as unfit.
 
 1. Say the line once, slowly.
 2. Say the line once at a normal pace.
 3. Keep this wording: I am strong at finding the failing case. I am weak at system design. I am doing one problem a week. The tax bug is the example.
 4. If you stall, say Let me think, then finish the line.
 
-**Edges:** Do not put the gap in the centre of the role you want. Name a side gap.
+**Edges:** Do not pick a gap that is the core of the role with no plan; if it is central, show concrete progress, or the answer reads as unfit.
 :::
 
 ## Assignment
 
-Today, say "I am strong at finding the failing case. I am weak at system design. I am doing one problem a week" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not put the gap in the centre of the role you want. Name a side gap.
+Today, say "I am strong at finding the failing case. I am weak at system design. I am doing one problem a week" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not pick a gap that is the core of the role with no plan; if it is central, show concrete progress, or the answer reads as unfit.
 
 ## Q&A
 

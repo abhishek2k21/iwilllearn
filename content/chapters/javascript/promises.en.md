@@ -59,9 +59,9 @@ A throw inside the callback rejects the next promise. Attach catch after that. t
 
 ### 2.2 catch
 
-Promise.reject(new Error("declined")) uses an Error object as the reason. catch((error) => console.log(error.message)) prints only the message, not a full stack. The output is declined. An Error object is better than a string, because it has a message and a name. The sample uses new Error. Without catch, Node can warn about an unhandled rejection. Always take the reason in catch or in a try around a later await. The sample takes it, so there is no warn.
+Promise.reject(new Error("declined")) uses an Error object as the reason. catch((error) => console.log(error.message)) prints only the message, not a full stack. The output is declined. An Error object is better than a string, because it has a message and a name. The sample uses new Error. Without catch, Node treats an unhandled rejection as a fatal error and crashes the process by default. Always take the reason in catch or in a try around a later await. The sample takes it, so there is no crash.
 
-If you attach then after catch, it runs when catch did not throw. catch can recover: return "retry". Then the next then sees "retry". The sample does not recover. It shows the message and stops. finally runs when the promise settles, success or failure. Keep it for cleanup, not for changing the value. A return inside finally can replace the value, so do not return a value from finally. The sample does not use finally.
+If you attach then after catch, it runs when catch did not throw. catch can recover: return "retry". Then the next then sees "retry". The sample does not recover. It shows the message and stops. finally runs when the promise settles, success or failure. Keep it for cleanup, not for changing the value. A plain return inside a promise finally callback is ignored; only throwing, or returning a rejected promise, replaces the outcome. Still, do not return a value from finally, because readers expect it to matter. The sample does not use finally.
 
 reject builds an error. catch prints its message. declined is the only line.
 
@@ -82,7 +82,7 @@ declined
 
 ### 3.1 Unhandled
 
-Promise.reject without catch does not always crash the process, and a warning appears, and a future Node can turn that into an error. The sample attaches catch. If you remove catch in an experiment, a warning shows on stderr and stdout can be empty. The course's expected output is only declined, not the warning. So keep catch. The second argument of then also takes a rejection: then(onOk, onErr). A separate catch is clearer to read. The sample keeps a separate catch.
+Promise.reject without catch crashes the Node process by default (this has been the default since Node 15), with the rejection printed on stderr. The sample attaches catch. If you remove catch in an experiment, the process exits with an error and stdout can be empty. The course's expected output is only declined, not the warning. So keep catch. The second argument of then also takes a rejection: then(onOk, onErr). A separate catch is clearer to read. The sample keeps a separate catch.
 
 Throwing the wrong way around a callback is a different bug. There is no await yet. A throw inside then reaches catch. A throw outside, before the promise exists, is synchronous and catch will not take it. try { Promise.reject(...) } catch does not take that rejection, because it does not throw now. It settles later. That is why a promise has a catch method. The sample does not use try. It uses the catch method.
 
@@ -126,7 +126,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 - **1. The state.** A promise settles once. After fulfilled it does not reject, and after rejected it does not fulfill. Promise.resolve is fulfilled immediately, and then still does not run now. It runs after the synchronous part of the current function. In the sample, console.log("placed") is after the then registration, and it still prints first. The output is placed, then paid. If you think a resolved callback jumps into the middle at once, the sample shows the opposite.
 - **2. then and catch.** ready.then((value) => value + " ok") gives a new promise whose value will be "paid ok". The first promise stays on paid. then does not mutate it. That is why you can chain without losing the old value. If the callback returns a promise, the next then waits for that one to settle. The sample does not chain that far. One then and one sync log are enough to show the order. In the assignment you can chain and print paid ok, and placed is still first.
-- **3. Mistakes.** Promise.reject without catch does not always crash the process, and a warning appears, and a future Node can turn that into an error. The sample attaches catch. If you remove catch in an experiment, a warning shows on stderr and stdout can be empty. The course's expected output is only declined, not the warning. So keep catch. The second argument of then also takes a rejection: then(onOk, onErr). A separate catch is clearer to read. The sample keeps a separate catch.
+- **3. Mistakes.** Promise.reject without catch crashes the Node process by default (this has been the default since Node 15), with the rejection printed on stderr. The sample attaches catch. If you remove catch in an experiment, the process exits with an error and stdout can be empty. The course's expected output is only declined, not the warning. So keep catch. The second argument of then also takes a rejection: then(onOk, onErr). A separate catch is clearer to read. The sample keeps a separate catch.
 - **4. A small design.** Do not make paid the string "error". A failure should be an Error object. Success should be data. then reads data. catch reads error.message. The sample splits them that way. A function that sometimes returns a string and sometimes throws is hard for the caller. In a promise, the split is in the state. You know by the state, not by a type tag. typeof promise is object. The state is not visible. then and catch are the ways in. So do not read a promise like a sync value.
 - **5. Edge.** Two thens run in registration order.
 
@@ -162,7 +162,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** declined, which is error.message.
 
 1. The reason is an Error object.
-2. Without catch there can be a warning.
+2. Without catch, Node crashes the process by default.
 3. The second argument of then can also take a rejection.
 
 **Edges:** A sync try does not catch Promise.reject.
@@ -177,7 +177,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. If the callback returns a promise, the next one waits.
 3. A throw rejects the next one.
 
-**Edges:** Do not return a value from finally.
+**Edges:** A plain return from promise finally is ignored; only a throw or a rejected promise replaces the outcome.
 :::
 
 5. Why is setTimeout 0 not before this callback?
@@ -206,7 +206,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Assignment
 
-Run Then.js and match placed, paid. Attach a second then and show paid twice, with placed once. Chain and print paid ok. Run Catch.js and match declined. Remove catch, see the warning, then put catch back. Add a start log before catch and show that start is first. In a note, write that a resolved callback runs after the current lines, without a timer, and that reject needs catch.
+Run Then.js and match placed, paid. Attach a second then and show paid twice, with placed once. Chain and print paid ok. Run Catch.js and match declined. Remove catch, see the process crash, then put catch back. Add a start log before catch and show that start is first. In a note, write that a resolved callback runs after the current lines, without a timer, and that reject needs catch.
 
 ## Q&A
 
@@ -229,9 +229,9 @@ setTimeout 0 comes even after that. The sample does not add a timer. Writing pla
 :::qa
 What does catch take?
 ---
-The rejection reason. The sample prints the Error message declined. Without catch, an unhandled rejection warning can appear.
+The rejection reason. The sample prints the Error message declined. Without catch, Node crashes the process by default on the unhandled rejection.
 
-try { Promise.reject } does not catch that rejection synchronously. The catch method does. The second argument of then can too. A separate catch is clearer.
+try { Promise.reject } does not catch that rejection synchronously. The catch method does, and without it Node crashes by default. The second argument of then can too. A separate catch is clearer.
 :::
 
 :::qa
@@ -239,7 +239,7 @@ Why does then give a new promise?
 ---
 So a chain does not change the old value. The callback's return is the next then value. If you return a promise, the next one waits for it. A throw rejects.
 
-finally is for cleanup. Do not return a value from it. The sample does not chain. It shows the order.
+finally is for cleanup. A plain return from it is ignored, so do not write one expecting a new value. The sample does not chain. It shows the order.
 :::
 
 :::qa

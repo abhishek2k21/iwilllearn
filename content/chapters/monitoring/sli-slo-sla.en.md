@@ -21,7 +21,7 @@ In our sample YAML, both the `99.9` objective and the `30d` window are illustrat
 
 ### 1.1 SLI
 
-A straightforward SLI is the success ratio: successful requests divided by total requests, where `5xx` responses and timeouts count in the denominator and `2xx` responses count as good unless your product defines success differently. The sample writes out the indicator name rather than a percentage because no live data was collected here.
+A straightforward SLI is the success ratio: successful requests divided by total requests, where `5xx` responses and timeouts count as bad and `2xx` responses count as good unless your product defines success differently. Decide the `4xx` policy explicitly and write it down: client errors are usually excluded from both sides, because a user asking for a missing page is not your outage, but a spike in `401` or `404` after a deploy can be your bug wearing a client-error costume. A latency SLI is the same shape with a different good: the share of requests faster than a threshold your users feel. The sample writes out the indicator name rather than a percentage because no live data was collected here.
 
 Keep your SLI separate from vanity metrics like total signups, which reflect growth rather than reliability. Start with one clear SLI rather than five competing ones, and always keep the distinction clear: an SLI is a measurement, while an SLO is a target.
 
@@ -41,7 +41,7 @@ Never turn an error budget into a blame tool; it is a planning mechanism for bal
 
 ### 2.2 Window
 
-A `30d` rolling window measures the past 30 days relative to today and slides forward each day. We use `30d` because it is a standard textbook example, though you can choose `7d` or `28d` depending on your service.
+A `30d` rolling window measures the past 30 days relative to today and slides forward each day, unlike a calendar month, which resets and lets a bad last week vanish on the first. We use `30d` because it is a standard textbook example, though you can choose `7d` or `28d` depending on your service.
 
 Shorter windows react faster but are noisier, while longer windows smooth out spikes at the cost of slower reaction time. Every window involves a tradeoff, and no noise percentage is assumed here.
 
@@ -69,7 +69,7 @@ Here, `checkout` is just a lesson service name rather than a Razorpay product—
 
 ### 4.2 Alert later
 
-Burn rate measures how fast you are consuming your error budget: page on a fast burn and file a ticket on a slow burn. This sample includes no burn-rate calculation, and the lesson threshold in the alert-design chapter is kept separate until you wire them together.
+Burn rate measures how fast you are consuming your error budget: page on a fast burn and file a ticket on a slow burn, ideally with two windows at once, a long one to confirm and a short one to catch recovery, so one brief spike neither pages nor hides. This sample includes no burn-rate calculation, and the lesson threshold in the alert-design chapter is kept separate until you wire them together.
 
 Paging solely on CPU usage without an SLI is a common beginner mistake that creates noisy, unactionable alerts. Define your success ratio first, build alerts around it, and treat CPU as a supporting saturation signal rather than your SLO.
 

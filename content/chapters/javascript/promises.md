@@ -59,9 +59,9 @@ Callback ke andar throw agle promise ko reject karta hai. catch uske baad lagao.
 
 ### 2.2 catch
 
-Promise.reject(new Error("declined")) reason Error object hai. catch((error) => console.log(error.message)) sirf message print karta hai, poora stack nahi. Output declined hai. Error object isliye better hai string se, kyunki message aur name hote hain. Sample new Error use karti hai. Bina catch ke Node unhandled rejection warn kar sakta hai. Hamesha catch ya agli await ke try mein reason pakdo. Sample pakadti hai, isliye warn nahi.
+Promise.reject(new Error("declined")) reason Error object hai. catch((error) => console.log(error.message)) sirf message print karta hai, poora stack nahi. Output declined hai. Error object isliye better hai string se, kyunki message aur name hote hain. Sample new Error use karti hai. Bina catch ke Node unhandled rejection ko fatal error maan kar process crash kar deta hai, default mein. Hamesha catch ya agli await ke try mein reason pakdo. Sample pakadti hai, isliye crash nahi.
 
-catch ke baad phir then lagaoge to woh tabhi chalega jab catch ne throw na kiya ho. catch recover kar sakta hai: return "retry". Tab agla then "retry" dekhega. Sample recover nahi karti. Woh message dikhati hai aur rukti hai. finally tab chalta hai jab settle ho, success ya failure. Use cleanup ke liye rakho, value badalne ke liye nahi. finally return value ko replace kar sakta hai agar aap return kar do, isliye finally mein value return mat karo. Sample finally use nahi karti.
+catch ke baad phir then lagaoge to woh tabhi chalega jab catch ne throw na kiya ho. catch recover kar sakta hai: return "retry". Tab agla then "retry" dekhega. Sample recover nahi karti. Woh message dikhati hai aur rukti hai. finally tab chalta hai jab settle ho, success ya failure. Use cleanup ke liye rakho, value badalne ke liye nahi. Promise finally callback mein plain return ignore hota hai; sirf throw karna, ya rejected promise return karna, outcome badalta hai. Phir bhi finally mein value return mat karo, kyunki reader ko lagega woh matter karta hai. Sample finally use nahi karti.
 
 reject error banata hai. catch uska message print karta hai. declined ek hi line hai.
 
@@ -82,7 +82,7 @@ declined
 
 ### 3.1 Unhandled
 
-Promise.reject bina catch ke process ko hamesha crash nahi karta, lekin warning aati hai aur baad mein future Node ise error bana sakta hai. Sample catch lagati hai. Aap experiment mein catch hataoge to stderr pe warning dikhegi aur stdout khali ho sakta hai. Course ka expected output sirf declined hai, warning nahi. Isliye catch rakho. then ka doosra argument bhi rejection pakadta hai: then(onOk, onErr). Alag catch padhne mein saaf hai. Sample alag catch rakhti hai.
+Promise.reject bina catch ke Node process ko default mein crash kar deta hai (Node 15 se yahi default hai), rejection stderr pe print hota hai. Sample catch lagati hai. Aap experiment mein catch hataoge to process error ke saath band hoga aur stdout khali ho sakta hai. Course ka expected output sirf declined hai, warning nahi. Isliye catch rakho. then ka doosra argument bhi rejection pakadta hai: then(onOk, onErr). Alag catch padhne mein saaf hai. Sample alag catch rakhti hai.
 
 Callback ke andar async galat tarike se throw karna alag bug hai. Abhi await nahi. then ke andar throw catch tak pahunchta hai. then ke bahar, promise banne se pehle, throw synchronous hai aur catch use nahi pakdega. try { Promise.reject(...) } catch us rejection ko nahi pakadta, kyunki throw abhi nahi hota, baad mein settle hota hai. Yahi wajah hai promise ka catch method. Sample try use nahi karti. catch method karti hai.
 
@@ -126,7 +126,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 - **1. State.** Ek promise ek hi baar settle hota hai. Fulfilled ke baad reject nahi hota, aur rejected ke baad fulfill nahi hota. Promise.resolve turant fulfilled hai, phir bhi then abhi nahi chalta. Woh current function ke synchronous hisse ke baad chalta hai. Sample mein console.log("placed") then ke registration ke baad hai, phir bhi pehle print hota hai. Output placed, paid. Agar aap socho ki resolve hone se callback turant beech mein ghus aayega, sample ulta dikhati hai.
 - **2. then aur catch.** ready.then((value) => value + " ok") naya promise deta hai jiski value "paid ok" hogi. Pehla promise paid pe rehta hai. then mutate nahi karta. Isliye aap chain kar sakte ho bina purani value khoye. Agar callback promise return kare, agla then uske settle hone ka wait karta hai. Sample itni chain nahi karti. Ek then aur ek sync log order dikhane ke liye kaafi hain. Aap assignment mein chain karke paid ok print kar sakte ho, placed phir bhi pehle.
-- **3. Galtiyan.** Promise.reject bina catch ke process ko hamesha crash nahi karta, lekin warning aati hai aur baad mein future Node ise error bana sakta hai. Sample catch lagati hai. Aap experiment mein catch hataoge to stderr pe warning dikhegi aur stdout khali ho sakta hai. Course ka expected output sirf declined hai, warning nahi. Isliye catch rakho. then ka doosra argument bhi rejection pakadta hai: then(onOk, onErr). Alag catch padhne mein saaf hai. Sample alag catch rakhti hai.
+- **3. Galtiyan.** Promise.reject bina catch ke Node process ko default mein crash kar deta hai (Node 15 se yahi default hai), rejection stderr pe print hota hai. Sample catch lagati hai. Aap experiment mein catch hataoge to process error ke saath band hoga aur stdout khali ho sakta hai. Course ka expected output sirf declined hai, warning nahi. Isliye catch rakho. then ka doosra argument bhi rejection pakadta hai: then(onOk, onErr). Alag catch padhne mein saaf hai. Sample alag catch rakhti hai.
 - **4. Ek chhota design.** paid ko string "error" mat banao. Failure Error object ho. Success data ho. then data padhe, catch error.message. Sample yahi split karti hai. Ek function jo kabhi string de aur kabhi throw kare, caller ko mushkil lagta hai. Promise mein woh split state mein hai. Aap type se nahi, state se jaante ho. typeof promise object hai. State dikhti nahi. then aur catch hi raste hain. Isliye promise ko sync value ki tarah mat padho.
 - **5. Edge.** Do then hon to registration order mein chalenge.
 
@@ -162,7 +162,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Jawab:** declined, jo error.message hai.
 
 1. Reason Error object hai.
-2. Bina catch ke warning ho sakti hai.
+2. Bina catch ke Node default mein process crash kar deta hai.
 3. then ka doosra argument bhi rejection pakad sakta hai.
 
 **Edges:** try Promise.reject ko sync catch nahi karta.
@@ -177,7 +177,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Callback agar promise de to agla wait karta hai.
 3. throw agle ko reject karta hai.
 
-**Edges:** finally mein value return mat karo.
+**Edges:** Promise finally se plain return ignore hota hai; sirf throw ya rejected promise outcome badalta hai.
 :::
 
 5. setTimeout 0 is callback se pehle kyun nahi?
@@ -206,7 +206,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Assignment
 
-Then.js chalao aur placed, paid match karo. Doosra then laga kar paid ko do baar dikhao, placed ek baar. Chain karke paid ok print karo. Catch.js chalao aur declined match karo. catch hata kar warning dekho, phir catch wapas lao. start log catch se pehle jod kar dikhao ki start pehle hai. Note mein likho ki resolved callback current lines ke baad chalti hai, timer ke bina, aur reject ko catch chahiye.
+Then.js chalao aur placed, paid match karo. Doosra then laga kar paid ko do baar dikhao, placed ek baar. Chain karke paid ok print karo. Catch.js chalao aur declined match karo. catch hata kar process crash dekho, phir catch wapas lao. start log catch se pehle jod kar dikhao ki start pehle hai. Note mein likho ki resolved callback current lines ke baad chalti hai, timer ke bina, aur reject ko catch chahiye.
 
 ## Q&A
 
@@ -229,7 +229,7 @@ setTimeout 0 uske bhi baad aata hai. Sample timer nahi lagati. placed pehle likh
 :::qa
 catch kya pakadta hai?
 ---
-Rejection reason. Sample Error ka message declined print karti hai. Bina catch ke unhandled rejection warning ho sakti hai.
+Rejection reason. Sample Error ka message declined print karti hai. Bina catch ke Node unhandled rejection par default mein process crash kar deta hai.
 
 try { Promise.reject } us rejection ko sync nahi pakadta. catch method pakadta hai. then ka doosra argument bhi pakad sakta hai. Alag catch saaf hai.
 :::
@@ -239,7 +239,7 @@ then naya promise kyun deta hai?
 ---
 Taaki chain purani value na badle. Callback ki return agle then ki value hai. Promise return karo to agla uska wait karta hai. throw reject karta hai.
 
-finally cleanup ke liye hai. Usme value return mat karo. Sample chain nahi karti, order dikhati hai.
+finally cleanup ke liye hai. Usme plain return ignore hota hai, isliye nayi value ki ummeed mein mat likho. Sample chain nahi karti, order dikhati hai.
 :::
 
 :::qa

@@ -41,7 +41,7 @@ The `global` interval applies to every job unless a specific job overrides it. I
 
 ### 2.2 Timeout
 
-`scrape_timeout` must always be shorter than `scrape_interval`. Our sample omits the timeout so it falls back to the documented default; if a target takes longer than the interval to respond, the scrape fails.
+`scrape_timeout` must not exceed `scrape_interval`; Prometheus rejects a config where it does. Our sample omits the timeout, so the default of 10 seconds applies, capped at the interval; if a target takes longer than the timeout to respond, the scrape fails and `up` for that target reads 0, the same value as a refused connection, so check the target's last error before concluding the app is down. The default `metrics_path` is `/metrics`, samples go stale after about five minutes without a scrape, and local storage keeps 15 days by default.
 
 Never mask a slow `/metrics` endpoint by raising the timeout above the scrape interval. Instead, make the target respond faster and avoid running heavy database queries inside `/metrics`.
 
@@ -65,7 +65,7 @@ Relabeling rules are powerful, yet they can easily hide misconfigured targets wh
 
 The YAML config uses consistent two-space indentation: `global.scrape_interval` at the top, followed by `scrape_configs` with one job, `static_configs`, and a single target. The example output confirms these fields and notes that no Prometheus process was started.
 
-Tabs break YAML parsing, and you should avoid YAML anchors since many simplified parsers do not support them. A production Prometheus server accepts many additional keys, but this minimal shape is completely valid.
+Tabs break YAML parsing. YAML anchors and aliases are supported by Prometheus itself, so they are legal in this file; keep them readable, because the next person debugging at 3 AM is the real constraint. Alerting and recording rules live in separate rule files loaded by Prometheus, with Alertmanager handling routing, grouping, and silences; newer Prometheus also accepts pushed metrics through remote-write and OTLP receivers, so pull is the default model, not the only one. A production Prometheus server accepts many additional keys, but this minimal shape is completely valid.
 
 ### 4.2 Replace
 

@@ -125,6 +125,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **3. Who owns it.** Owner ek role hai, jaise product-analytics, insaan ka naam nahi. Myntra employee list nahi hai. Review ke bina naya event merge mat karo. User ki personal detail event mein mat daalna. City ya count kaafi hai jab plan yeh kehe.
 - **4. Read the JSON.** Teen keys: event, properties, required. required properties ka subset hona chahiye. Example output yahi kehta hai aur live count not included. A/B mein chhota farak bhi sample size maangta hai. Winner mat likho. Aage badhne se pehle placeholder aur asli value ka farak yaad rakho.
 - **5. Edge.** required properties ke bina event bekaar hai, kyunki funnel ya split nahi banega.
+ **Sudhaar:** Dedupe ke liye hashed order id jaisi stable key chahiye; order id pseudonymous data hai, naam/phone nahi. Consent aur purpose ke bina collect mat karo.
 
 ## Practice Questions
 
