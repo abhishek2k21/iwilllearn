@@ -1,0 +1,1587 @@
+// Extracted mechanically from build.mjs — no behaviour change.
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { ANALYTICS_CONFIG, COMMUNITY_URL, CONTENT, JAVA_KEYWORDS, MONTHS, ROOT, SITE_URL, SRC } from "./config.mjs";
+import { esc, parseBlocks, parseFrontMatter } from "./markdown.mjs";
+
+export function safeHref(href) {
+  const value = href.trim();
+  if (value.startsWith("#")) return true;
+  if (/^(https?:|mailto:)/i.test(value)) return !/^javascript:/i.test(value);
+  return !/^[a-z]+:/i.test(value);
+}
+
+export function renderInline(text) {
+  let out = "";
+  let i = 0;
+  while (i < text.length) {
+    if (text[i] === "`") {
+      const end = text.indexOf("`", i + 1);
+      if (end !== -1) {
+        out += `<code>${esc(text.slice(i + 1, end))}</code>`;
+        i = end + 1;
+        continue;
+      }
+    }
+    if (text.startsWith("**", i)) {
+      const end = text.indexOf("**", i + 2);
+      if (end !== -1) {
+        out += `<strong>${renderInline(text.slice(i + 2, end))}</strong>`;
+        i = end + 2;
+        continue;
+      }
+    }
+    if (text[i] === "*" && text[i + 1] && text[i + 1] !== " " && text[i + 1] !== "*") {
+      const end = text.indexOf("*", i + 1);
+      if (end !== -1) {
+        out += `<em>${renderInline(text.slice(i + 1, end))}</em>`;
+        i = end + 1;
+        continue;
+      }
+    }
+    if (text[i] === "!" && text[i + 1] === "[") {
+      const close = text.indexOf("]", i + 2);
+      if (close !== -1 && text[close + 1] === "(") {
+        const end = text.indexOf(")", close + 2);
+        if (end !== -1) {
+          const src = text.slice(close + 2, end).trim();
+          const alt = text.slice(i + 2, close);
+          if (safeHref(src)) {
+            out += `<img src="${esc(src)}" alt="${esc(alt)}">`;
+            i = end + 1;
+            continue;
+          }
+        }
+      }
+    }
+    if (text[i] === "[") {
+      const close = text.indexOf("]", i + 1);
+      if (close !== -1 && text[close + 1] === "(") {
+        const end = text.indexOf(")", close + 2);
+        if (end !== -1) {
+          const href = text.slice(close + 2, end).trim();
+          if (safeHref(href)) {
+            const external = /^https?:/i.test(href);
+            const attrs = external ? ' rel="noopener noreferrer" target="_blank"' : "";
+            out += `<a href="${esc(href)}"${attrs}>${renderInline(text.slice(i + 1, close))}</a>`;
+            i = end + 1;
+            continue;
+          }
+        }
+      }
+    }
+    out += esc(text[i]);
+    i += 1;
+  }
+  return out;
+}
+
+export function slugify(text) {
+  const plain = text
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/[*_]/g, "")
+    .toLowerCase();
+  const slug = plain
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+  return slug || "section";
+}
+
+export function assignIds(blocks, prefix = "") {
+  const used = new Set();
+  for (const block of blocks) {
+    if (block.type !== "heading") continue;
+    const base = slugify(block.text);
+    let id = base;
+    let n = 2;
+    while (used.has(id)) {
+      id = `${base}-${n}`;
+      n += 1;
+    }
+    used.add(id);
+    block.id = prefix ? `${prefix}-${id}` : id;
+  }
+}
+
+export function buildToc(blocks) {
+  const items = [];
+  let current = null;
+  for (const block of blocks) {
+    if (block.type !== "heading" || block.level > 3) continue;
+    if (block.level <= 2) {
+      current = { id: block.id, text: block.text, children: [] };
+      items.push(current);
+    } else if (!current) {
+      current = { id: block.id, text: block.text, children: [] };
+      items.push(current);
+    } else {
+      current.children.push({ id: block.id, text: block.text });
+    }
+  }
+  return items;
+}
+
+export function renderToc(items, lang = "hi") {
+  if (!items.length) return "";
+  const lis = items
+    .map((item) => {
+      const children = item.children.length
+        ? `<ol>${item.children
+            .map((child) => `<li><a href="#${child.id}">${renderInline(child.text)}</a></li>`)
+            .join("")}</ol>`
+        : "";
+      return `<li><a href="#${item.id}">${renderInline(item.text)}</a>${children}</li>`;
+    })
+    .join("");
+  const label = lang === "en" ? "Contents" : "Is page mein";
+  return `<nav class="toc" aria-label="Table of contents"><p class="toc__label">${label}</p><ol>${lis}</ol></nav>`;
+}
+
+export function highlightJava(code) {
+  let i = 0;
+  let out = "";
+  const n = code.length;
+  while (i < n) {
+    if (/\s/.test(code[i])) {
+      let j = i + 1;
+      while (j < n && /\s/.test(code[j])) j += 1;
+      out += esc(code.slice(i, j));
+      i = j;
+      continue;
+    }
+    if (code.startsWith("//", i)) {
+      const j = code.indexOf("\n", i);
+      const end = j === -1 ? n : j;
+      out += `<span class="tok-c">${esc(code.slice(i, end))}</span>`;
+      i = end;
+      continue;
+    }
+    if (code.startsWith("/*", i)) {
+      const j = code.indexOf("*/", i + 2);
+      const end = j === -1 ? n : j + 2;
+      out += `<span class="tok-c">${esc(code.slice(i, end))}</span>`;
+      i = end;
+      continue;
+    }
+    if (code[i] === '"') {
+      let end;
+      if (code.startsWith('"""', i)) {
+        const j = code.indexOf('"""', i + 3);
+        end = j === -1 ? n : j + 3;
+      } else {
+        end = i + 1;
+        while (end < n) {
+          if (code[end] === "\\") {
+            end += 2;
+            continue;
+          }
+          if (code[end] === '"' || code[end] === "\n") {
+            if (code[end] === '"') end += 1;
+            break;
+          }
+          end += 1;
+        }
+      }
+      out += `<span class="tok-s">${esc(code.slice(i, end))}</span>`;
+      i = end;
+      continue;
+    }
+    if (code[i] === "'") {
+      let end = i + 1;
+      while (end < n) {
+        if (code[end] === "\\") {
+          end += 2;
+          continue;
+        }
+        if (code[end] === "'" || code[end] === "\n") {
+          if (code[end] === "'") end += 1;
+          break;
+        }
+        end += 1;
+      }
+      out += `<span class="tok-s">${esc(code.slice(i, end))}</span>`;
+      i = end;
+      continue;
+    }
+    if (/[A-Za-z_$]/.test(code[i]) || code[i] === "@") {
+      const start = i;
+      if (code[i] === "@") i += 1;
+      while (i < n && /[\w$]/.test(code[i])) i += 1;
+      const word = code.slice(start, i);
+      const bare = word.startsWith("@") ? word.slice(1) : word;
+      let cls = "";
+      if (word.startsWith("@")) cls = "tok-a";
+      else if (JAVA_KEYWORDS.has(bare)) cls = "tok-k";
+      else if (bare === "true" || bare === "false" || bare === "null") cls = "tok-l";
+      out += cls ? `<span class="${cls}">${esc(word)}</span>` : esc(word);
+      continue;
+    }
+    if (/[0-9]/.test(code[i])) {
+      let j = i + 1;
+      while (j < n && /[0-9a-fA-FxX._]/.test(code[j])) j += 1;
+      out += `<span class="tok-n">${esc(code.slice(i, j))}</span>`;
+      i = j;
+      continue;
+    }
+    out += esc(code[i]);
+    i += 1;
+  }
+  return out;
+}
+
+export function stdinFromMeta(meta) {
+  const parts = String(meta || "").split(/\s+/).filter(Boolean);
+  const raw = parts.find((part) => part.startsWith("stdin:"));
+  if (!raw) return null;
+  return raw.slice("stdin:".length).replaceAll("|", "\n");
+}
+
+export function argsFromMeta(meta) {
+  const parts = String(meta || "").split(/\s+/).filter(Boolean);
+  const raw = parts.find((part) => part.startsWith("args:"));
+  if (!raw) return [];
+  return raw.slice("args:".length).split("|").filter((part) => part.length > 0);
+}
+
+export function codeCaption(lang, meta) {
+  const parts = meta.split(/\s+/).filter(Boolean);
+  const filename = parts.find((part) => part !== "run" && !part.startsWith("stdin:") && !part.startsWith("args:")) || "";
+  const labels = {
+    java: "Java",
+    junit: "Java",
+    sql: "SQL",
+    xml: "XML",
+    gradle: "Gradle",
+    bash: "Shell",
+    sh: "Shell",
+    js: "JavaScript",
+    javascript: "JavaScript",
+    ts: "TypeScript",
+    yaml: "YAML",
+    yml: "YAML",
+    json: "JSON",
+    groovy: "Groovy",
+    jenkins: "Jenkinsfile",
+    dockerfile: "Dockerfile",
+    output: "Output",
+    text: "Text",
+  };
+  return {
+    filename,
+    run: parts.includes("run"),
+    label: labels[lang] || (lang ? lang : "Code"),
+  };
+}
+
+export function renderCode(block) {
+  const { filename, label } = codeCaption(block.lang, block.meta);
+  const highlighted = block.lang === "java" || block.lang === "junit"
+    ? highlightJava(block.text)
+    : esc(block.text);
+  const klass = block.lang === "output" || block.lang === "text" ? "code code--out" : "code";
+  const concept = (block.lang === "java" || block.lang === "junit" || block.lang === "js" || block.lang === "javascript" || block.lang === "ts") && /\/\/\s*concept-model\b/.test(block.text);
+  const conceptLabel = concept ? `<span class="code__concept">Concept model</span>` : "";
+  const title = filename
+    ? `<span>${esc(filename)}</span><span class="code__lang">${esc(label)}</span>${conceptLabel}`
+    : `<span>${esc(label)}</span>${conceptLabel}`;
+  return `<figure class="${klass}"><figcaption>${title}<button type="button" data-copy>Copy</button></figcaption><pre><code>${highlighted}</code></pre></figure>`;
+}
+
+export function renderCompany(block) {
+  const url = /^https:\/\/[^\s]+$/.test(block.url || "")
+    ? `<p class="company__link"><a href="${esc(block.url)}">${esc(block.url)}</a></p>`
+    : "";
+  return `<aside class="company"><p class="company__kicker"><span class="lang-hi">Asli company ka example</span><span class="lang-en">Real company example</span></p><p class="company__name">${esc(block.name)}</p><p class="company__line lang-hi">${esc(block.hi)}</p><p class="company__line lang-en">${esc(block.en)}</p>${url}</aside>`;
+}
+
+export function renderSpeak(block) {
+  const voice = block.voice || "en-US";
+  const items = block.lines
+    .map((row) => {
+      const gloss = row.gloss ? `<span class="speak__gloss">${esc(row.gloss)}</span>` : "";
+      return `<li><button type="button" class="speak__btn" data-speak data-voice="${esc(voice)}" data-text="${esc(row.say)}" aria-label="Play: ${esc(row.say)}">🔊</button><span class="speak__say">${esc(row.say)}</span>${gloss}</li>`;
+    })
+    .join("");
+  return `<div class="note speak" data-speak-box>
+    <div class="speak__bar">
+      <span class="speak__label"><span class="lang-hi">Suno</span><span class="lang-en">Listen</span></span>
+      <button type="button" class="speak__rate" data-speak-rate="0.75" aria-pressed="false">0.75×</button>
+      <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
+      <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
+    </div>
+    <ul class="speak__list">${items}</ul>
+  </div>`;
+}
+
+export function diagramLines(label) {
+  const text = String(label);
+  if (text.length <= 22) return [text];
+  const mid = Math.floor(text.length / 2);
+  let cut = text.lastIndexOf(" ", mid + 8);
+  if (cut < 6) cut = text.indexOf(" ", 6);
+  if (cut <= 0) return [text];
+  return [text.slice(0, cut), text.slice(cut + 1)];
+}
+
+export function diagramBoxWidth(label) {
+  const longest = diagramLines(label).reduce((max, line) => Math.max(max, line.length), 0);
+  return Math.min(188, Math.max(72, Math.round(longest * 7.2 + 22)));
+}
+
+export function renderDiagram(block) {
+  const gapX = 36;
+  const gapY = 48;
+  const pad = 8;
+  let rows = [];
+  if (block.nodes.length) {
+    const byId = new Map(block.nodes.map((node) => [node.id, node]));
+    const depthOf = new Map();
+    const depth = (id, guard = 0) => {
+      if (depthOf.has(id)) return depthOf.get(id);
+      if (guard > 24) return 0;
+      const node = byId.get(id);
+      const value = node && node.parent && byId.has(node.parent) ? depth(node.parent, guard + 1) + 1 : 0;
+      depthOf.set(id, value);
+      return value;
+    };
+    for (const node of block.nodes) depth(node.id);
+    const maxDepth = Math.max(0, ...depthOf.values());
+    rows = Array.from({ length: maxDepth + 1 }, (_, level) =>
+      block.nodes.filter((node) => depthOf.get(node.id) === level).map((node) => ({ ...node })),
+    );
+  } else {
+    rows = block.lanes.map((lane) => lane.map((label, index) => ({ id: "", label, parent: "", key: index })));
+  }
+
+  const boxH = 42;
+  const rowWidths = rows.map((row) =>
+    row.reduce((sum, node, index) => sum + diagramBoxWidth(node.label) + (index ? gapX : 0), 0),
+  );
+  const contentW = Math.max(160, ...rowWidths, 0);
+  const contentH = rows.length * boxH + Math.max(0, rows.length - 1) * gapY;
+  const placed = [];
+  rows.forEach((row, rowIndex) => {
+    const rowW = rowWidths[rowIndex] || 0;
+    let x = (contentW - rowW) / 2;
+    const y = rowIndex * (boxH + gapY);
+    for (const node of row) {
+      const w = diagramBoxWidth(node.label);
+      placed.push({ ...node, x, y, w, h: boxH });
+      if (node.id) node._box = placed[placed.length - 1];
+      x += w + gapX;
+    }
+  });
+  const byId = new Map();
+  if (block.nodes.length) {
+    let cursor = 0;
+    for (const row of rows) {
+      for (const node of row) {
+        byId.set(node.id, placed[cursor]);
+        cursor += 1;
+      }
+    }
+  }
+
+  const edges = block.nodes.length
+    ? (block.links.length
+      ? block.links
+      : block.nodes.filter((node) => node.parent).map((node) => ({ from: node.parent, to: node.id, label: "" })))
+    : [];
+
+  const drawings = [];
+  const arrow = (x1, y1, x2, y2) => {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const head = 7;
+    const hx = x2 - ux * head;
+    const hy = y2 - uy * head;
+    const px = -uy;
+    const py = ux;
+    drawings.push(`<line class="fig__edge" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" />`);
+    drawings.push(`<polygon class="fig__head" points="${x2.toFixed(1)},${y2.toFixed(1)} ${(hx + px * 4).toFixed(1)},${(hy + py * 4).toFixed(1)} ${(hx - px * 4).toFixed(1)},${(hy - py * 4).toFixed(1)}" />`);
+  };
+
+  if (!block.nodes.length) {
+    placed.forEach((box, index) => {
+      const next = placed[index + 1];
+      if (!next || next.y !== box.y) return;
+      arrow(box.x + box.w + 2, box.y + box.h / 2, next.x - 2, next.y + next.h / 2);
+    });
+  } else {
+    for (const edge of edges) {
+      const from = byId.get(edge.from);
+      const to = byId.get(edge.to);
+      if (!from || !to) continue;
+      const x1 = from.x + from.w / 2;
+      const y1 = from.y + from.h;
+      const x2 = to.x + to.w / 2;
+      const y2 = to.y;
+      arrow(x1, y1 + 2, x2, y2 - 2);
+      if (edge.label) {
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        drawings.push(`<text class="fig__note" x="${mx.toFixed(1)}" y="${(my - 4).toFixed(1)}" text-anchor="middle">${esc(edge.label)}</text>`);
+      }
+    }
+  }
+
+  for (const box of placed) {
+    const lines = diagramLines(box.label);
+    const text = lines
+      .map((line, index) => {
+        const dy = lines.length === 1 ? 0 : index === 0 ? -8 : 9;
+        return `<tspan x="${(box.x + box.w / 2).toFixed(1)}" y="${(box.y + box.h / 2 + dy).toFixed(1)}">${esc(line)}</tspan>`;
+      })
+      .join("");
+    drawings.push(`<rect class="fig__box" x="${box.x.toFixed(1)}" y="${box.y.toFixed(1)}" width="${box.w.toFixed(1)}" height="${box.h}" rx="8" />`);
+    drawings.push(`<text class="fig__label" text-anchor="middle" dominant-baseline="middle">${text}</text>`);
+  }
+
+  const svgW = Math.ceil(contentW + pad * 2);
+  const svgH = Math.ceil(contentH + pad * 2);
+  const shifted = drawings.join("");
+  return `<figure class="fig"><figcaption><strong>${esc(block.title)}</strong><span>${esc(block.caption)}</span></figcaption><svg class="fig__svg" viewBox="${-pad} ${-pad} ${svgW} ${svgH}" role="img" aria-label="${esc(block.title)}"><title>${esc(block.title)}</title>${shifted}</svg></figure>`;
+}
+
+export function renderBlocks(blocks, options = {}) {
+  const lang = options.lang || "hi";
+  let qa = options.qaStart || 1;
+  let inSummary = false;
+  const nextPointerHtml = () => {
+    const next = options.nextChapter;
+    if (!next) return "";
+    const nTitle = lang === "en" ? (next.enTitle || next.title) : next.title;
+    const nDesc = lang === "en" ? (next.enDescription || next.summaryEn || next.description || "") : (next.description || next.summary || "");
+    const prefix = lang === "en" ? "Next chapter" : "Agla chapter";
+    const dash = nDesc ? ` — ${esc(nDesc)}` : "";
+    return `\n<p class="next-pointer">${prefix}: <a href="../${esc(next.slug)}/"><strong>${esc(nTitle)}</strong></a>${dash}</p>`;
+  };
+  const out = blocks
+    .map((block) => {
+      if (block.type === "heading") {
+        const level = block.level === 1 ? 2 : Math.min(block.level, 4);
+        const tag = `h${level}`;
+        let before = "";
+        if (level === 2 && inSummary) {
+          before = nextPointerHtml();
+          inSummary = false;
+        }
+        if (level === 2 && block.text.trim().toLowerCase() === "summary") {
+          inSummary = true;
+        }
+        return `${before}<${tag} id="${block.id}"><a href="#${block.id}" tabindex="-1">${renderInline(block.text)}</a></${tag}>`;
+      }
+      if (block.type === "p") return `<p>${renderInline(block.text)}</p>`;
+      if (block.type === "quote") {
+        const paras = block.text.split(/\n\s*\n/).map((part) => `<p>${renderInline(part.replace(/\n/g, " "))}</p>`).join("");
+        return `<blockquote class="note">${paras}</blockquote>`;
+      }
+      if (block.type === "ul") {
+        return `<ul>${block.items.map((item) => `<li>${renderInline(item)}</li>`).join("")}</ul>`;
+      }
+      if (block.type === "ol") {
+        const start = block.start === 1 ? "" : ` start="${block.start}"`;
+        return `<ol${start}>${block.items.map((item) => `<li>${renderInline(item)}</li>`).join("")}</ol>`;
+      }
+      if (block.type === "hr") return "<hr>";
+      if (block.type === "code") return renderCode(block);
+      if (block.type === "table") {
+        const head = block.header
+          .map((cell) =>
+            cell.trim()
+              ? `<th scope="col">${renderInline(cell)}</th>`
+              : `<td aria-hidden="true"></td>`
+          )
+          .join("");
+        const body = block.rows
+          .map((row) => {
+            const cells = row
+              .map((cell, idx) =>
+                idx === 0
+                  ? `<th scope="row">${renderInline(cell)}</th>`
+                  : `<td>${renderInline(cell)}</td>`
+              )
+              .join("");
+            return `<tr>${cells}</tr>`;
+          })
+          .join("");
+        return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+      }
+      if (block.type === "answer") {
+        const label = lang === "en" ? "Show answer" : "Jawab dikhao";
+        const answerBlocks = parseBlocks(block.text);
+        assignIds(answerBlocks);
+        const answer = renderBlocks(answerBlocks, { lang });
+        return `<details class="note answer"><summary>${label}</summary><div class="answer__body prose">${answer}</div></details>`;
+      }
+      if (block.type === "qa") {
+        const id = `q${qa}`;
+        qa += 1;
+        const answerBlocks = parseBlocks(block.answer);
+        assignIds(answerBlocks);
+        for (const child of answerBlocks) {
+          if (child.id) child.id = `${id}-${child.id}`;
+        }
+        const answer = renderBlocks(answerBlocks, { lang });
+        return `<details class="note qa" id="${lang}-${id}"><summary>${renderInline(block.question)}</summary><div class="qa__a prose">${answer}</div></details>`;
+      }
+      if (block.type === "company") return renderCompany(block);
+      if (block.type === "speak") return renderSpeak(block);
+      if (block.type === "diagram") return renderDiagram(block);
+      if (block.type === "steps") return "";
+      return "";
+    })
+    .join("\n");
+  return inSummary ? `${out}${nextPointerHtml()}` : out;
+}
+
+export function headingsOf(blocks) {
+  if (!blocks) return "";
+  return blocks.filter((block) => block.type === "heading").map((block) => block.text).join("\n");
+}
+
+export function plainText(blocks, options = {}) {
+  const parts = [];
+  for (const block of blocks) {
+    if (block.type === "heading" || block.type === "p" || block.type === "quote") parts.push(block.text);
+    else if (block.type === "ul" || block.type === "ol") parts.push(block.items.join(" "));
+    else if (block.type === "qa") parts.push(`${block.question} ${block.answer}`);
+    else if (block.type === "answer") parts.push(block.text);
+    else if (block.type === "steps") parts.push([block.title, block.subtitle, ...block.steps.map((step) => `${step.title} ${step.line}`)].join(" "));
+    else if (block.type === "diagram") {
+      const labels = [
+        ...block.lanes.flat(),
+        ...block.nodes.map((node) => node.label),
+        ...block.links.map((link) => link.label),
+      ];
+      parts.push(`${block.title} ${block.caption} ${labels.join(" ")}`);
+    }
+    else if (block.type === "company") parts.push(options.skipCompanyHi ? `${block.name} ${block.en}` : `${block.name} ${block.hi} ${block.en}`);
+    else if (block.type === "speak") parts.push(block.lines.map((row) => `${row.say} ${row.gloss}`).join(" "));
+    else if (block.type === "table") parts.push([...block.header, ...block.rows.flat()].join(" "));
+    else if (block.type === "code" && block.lang !== "java" && block.lang !== "junit") parts.push(block.text);
+  }
+  return parts.join("\n");
+}
+
+export function wordCount(text) {
+  const words = text.trim().match(/\S+/g);
+  return words ? words.length : 0;
+}
+
+export function formatDate(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}
+
+export function readingTime(words) {
+  return Math.max(1, Math.round(words / 200));
+}
+
+export function rel(depth, urlPath) {
+  const prefix = "../".repeat(depth);
+  if (!urlPath) return prefix || "./";
+  return `${prefix || "./"}${urlPath}`;
+}
+
+export function fileSlug(file) {
+  return path.basename(file, ".md").replace(/^\d+-/, "");
+}
+
+export function loadChapter(section, spec) {
+  const dir = path.join(CONTENT, "chapters", section.id);
+  if (!fs.existsSync(dir)) return null;
+  const files = fs.readdirSync(dir).filter((name) => name.endsWith(".md") && !name.endsWith(".en.md"));
+  const hits = [];
+  for (const name of files) {
+    const full = path.join(dir, name);
+    let parsed;
+    try {
+      parsed = parseFrontMatter(fs.readFileSync(full, "utf8"));
+    } catch (error) {
+      throw new Error(`${path.relative(ROOT, full)}: ${error.message}`);
+    }
+    const fromName = fileSlug(name);
+    const fromMatter = parsed.data.slug || fromName;
+    if (fromMatter === spec.slug || fromName === spec.slug) {
+      hits.push({ full, name, ...parsed, fromName });
+    }
+  }
+  if (hits.length > 1) {
+    throw new Error(`${section.id}/${spec.slug} matches more than one file`);
+  }
+  return hits[0] || null;
+}
+
+export function loadPosts() {
+  const dir = path.join(CONTENT, "blog");
+  if (!fs.existsSync(dir)) return [];
+  const posts = [];
+  for (const name of fs.readdirSync(dir)) {
+    if (!name.endsWith(".md") || name.endsWith(".en.md") || name.toLowerCase() === "readme.md") continue;
+    const full = path.join(dir, name);
+    let parsed;
+    try {
+      parsed = parseFrontMatter(fs.readFileSync(full, "utf8"));
+    } catch (error) {
+      throw new Error(`${path.relative(ROOT, full)}: ${error.message}`);
+    }
+    const slug = name.replace(/\.md$/, "");
+    const date = String(parsed.data.date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
+      throw new Error(`${name}: date must be YYYY-MM-DD`);
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    if (date > today) throw new Error(`${name}: dated ${date}, which is after today (${today})`);
+    if (!parsed.data.title) throw new Error(`${name}: title is required`);
+    if (!parsed.data.description) throw new Error(`${name}: description is required`);
+    const blocks = parseBlocks(parsed.body);
+    assignIds(blocks);
+    let enTitle = "";
+    let enDescription = "";
+    let enBlocks = null;
+    let enWords = 0;
+    const enFull = full.replace(/\.md$/, ".en.md");
+    if (fs.existsSync(enFull)) {
+      const enParsed = parseFrontMatter(fs.readFileSync(enFull, "utf8"));
+      enBlocks = parseBlocks(enParsed.body);
+      assignIds(enBlocks, "en");
+      enTitle = String(enParsed.data.title || "");
+      enDescription = String(enParsed.data.description || "");
+      enWords = wordCount(plainText(enBlocks.filter((block) => block.type !== "code"), { skipCompanyHi: true }));
+      const claim = /\bI ran\b|Maine [^\n.]{0,40}chala/i;
+      if (claim.test(parsed.body) || claim.test(enParsed.body || "")) {
+        throw new Error(`${name}: blog post claims the author ran something; describe the result without that claim`);
+      }
+    }
+    posts.push({
+      slug,
+      date,
+      title: String(parsed.data.title),
+      description: String(parsed.data.description),
+      enTitle,
+      enDescription,
+      tags: parsed.data.tags,
+      blocks,
+      enBlocks,
+      words: wordCount(plainText(blocks.filter((block) => block.type !== "code"))),
+      enWords,
+      where: path.relative(ROOT, full),
+    });
+  }
+  posts.sort((a, b) => (a.date === b.date ? b.slug.localeCompare(a.slug) : b.date.localeCompare(a.date)));
+  return posts;
+}
+
+export function pager(prev, next) {
+  const left = prev
+    ? `<a class="pager__prev" href="${esc(prev.href)}"><span>${esc(prev.label)}</span><strong>${esc(prev.title)}</strong></a>`
+    : "<span></span>";
+  const right = next
+    ? `<a class="pager__next" href="${esc(next.href)}"><span>${esc(next.label)}</span><strong>${esc(next.title)}</strong></a>`
+    : "<span></span>";
+  return `<nav class="pager" aria-label="Adjacent pages">${left}${right}</nav>`;
+}
+
+export function tagsHtml(tags, depth) {
+  return tags
+    .map((tag) => `<a class="tag" href="${esc(rel(depth, `search/?tag=${encodeURIComponent(tag)}`))}">${esc(tag)}</a>`)
+    .join(" ");
+}
+
+export const ASSET_VERSION = (() => {
+  const map = {};
+  for (const file of ["site.css", "site.js"]) {
+    const p = path.join(SRC, file);
+    if (fs.existsSync(p)) {
+      map[file] = crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex").slice(0, 8);
+    }
+  }
+  return map;
+})();
+
+export function socialTags({ title, description, path, ogType, noindex }) {
+  const url = `${SITE_URL}${path}`;
+  const ogImage = "https://abhishek2k21.github.io/iwilllearn/og-image.png";
+  const robots = noindex ? `\n  <meta name="robots" content="noindex, follow">` : "";
+  let ldJson = "";
+  if (ogType === "article") {
+    ldJson = `\n  <script type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description,
+      url,
+      author: { "@type": "Person", name: "Abhishek Kumar" },
+    })}</script>`;
+  } else if (path.startsWith("course/")) {
+    ldJson = `\n  <script type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Course",
+      name: title,
+      description,
+      url,
+      provider: { "@type": "Person", name: "Abhishek Kumar" },
+    })}</script>`;
+  }
+  return `<link rel="canonical" href="${esc(url)}">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="${esc(ogType)}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${esc(url)}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:site_name" content="Learn · Abhishek Kumar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${ogImage}">${robots}${ldJson}${analyticsTags()}`;
+}
+
+export function layout({ title, description, titleEn, descriptionEn, depth, active, main, extraHead = "", reading = false, path = "", ogType = "website", noindex = false }) {
+  const enTitle = titleEn || title;
+  const enDescription = descriptionEn || description;
+  const home = rel(depth, "");
+  const portfolio = "../".repeat(depth + 1);
+  const asset = (file) => `${"../".repeat(depth)}assets/${file}${ASSET_VERSION[file] ? `?v=${ASSET_VERSION[file]}` : ""}`;
+  const nav = [
+    ["home", "Home", ""],
+    ["blog", "Blog", "blog/"],
+    ["course", "Course", "course/"],
+    ["search", "Search", "search/"],
+  ];
+  const topLinks = nav
+    .map(([id, label, href]) => {
+      const current = id === active ? ' aria-current="page"' : "";
+      return `<a href="${esc(rel(depth, href))}"${current}>${label}</a>`;
+    })
+    .join("");
+  const sideLinks = nav
+    .map(([id, label, href]) => {
+      const current = id === active ? ' aria-current="page"' : "";
+      return `<li><a href="${esc(rel(depth, href))}"${current}>${label}</a></li>`;
+    })
+    .join("");
+  return `<!doctype html>
+<html lang="hi-Latn" data-title-hi="${esc(title)}" data-title-en="${esc(enTitle)}" data-desc-hi="${esc(description)}" data-desc-en="${esc(enDescription)}"${reading ? ' data-chapter="true"' : ""}${noindex ? ' data-noindex="true"' : ""}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("learn-theme"); } catch (error) { saved = null; }
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      var lang = null;
+      try { lang = localStorage.getItem("learn-lang"); } catch (error) { lang = null; }
+      var english = lang === "en";
+      if (english) document.documentElement.setAttribute("data-lang", "en");
+      document.documentElement.lang = english ? "en" : "hi-Latn";
+      if (document.documentElement.getAttribute("data-chapter") === "true") {
+        var side = null;
+        try { side = localStorage.getItem("learn-sidebar"); } catch (error) { side = null; }
+        if (side === "hidden") document.documentElement.classList.add("sidebar-hidden");
+      }
+    })();
+  </script>
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  ${socialTags({ title, description, path, ogType, noindex })}
+  <script>
+    (function () {
+      var english = document.documentElement.getAttribute("data-lang") === "en";
+      var title = document.documentElement.getAttribute(english ? "data-title-en" : "data-title-hi");
+      if (title) document.title = title;
+      var desc = document.querySelector('meta[name="description"]');
+      var descText = document.documentElement.getAttribute(english ? "data-desc-en" : "data-desc-hi");
+      if (desc && descText) desc.setAttribute("content", descText);
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node && value) node.setAttribute("content", value);
+      }
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', descText);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', descText);
+    })();
+  </script>
+  <link rel="icon" href="${esc(asset("favicon.svg"))}" type="image/svg+xml">
+  <link rel="stylesheet" href="${esc(asset("site.css"))}">
+  ${extraHead}
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-hi">Seedha content pe</span><span class="lang-en">Skip to content</span></a>
+  <div class="backdrop" data-backdrop hidden></div>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="${esc(home)}">
+        <span class="brand__mark">AK</span>
+        <span>
+          <span class="brand__name">Learn</span>
+          <span class="brand__sub">Abhishek Kumar</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Learn">${topLinks}</nav>
+      <div class="top__tools">
+        <form class="header-search" data-header-search data-index="${esc(rel(depth, "search-index.json"))}" data-root="${esc(rel(depth, ""))}" role="search">
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <span class="header-search__field">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
+          </span>
+          <div class="header-results" data-header-results hidden></div>
+        </form>
+        <a class="tool portfolio-link" href="${esc(portfolio)}">Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="hi">Hinglish</button>
+          <button type="button" data-lang-set="en">English</button>
+        </div>
+        <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <p class="side-label">Site</p>
+      <ul class="side-links">${sideLinks}</ul>
+      @@SIDEBAR@@
+    </aside>
+    <main id="main">
+      <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
+      ${main}
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot__inner">
+      <div>
+        <p>Abhishek Kumar · Learn</p>
+        <p><span class="lang-hi">Roz ka blog aur Java backend notes simple Hinglish mein.</span><span class="lang-en">Daily blog and Java backend notes in plain English.</span></p>
+      </div>
+      <p><a href="${esc(portfolio)}">Portfolio</a> · <a href="${esc(rel(depth, "blog/feed.xml"))}">RSS</a></p>
+    </div>
+  </footer>
+  <script src="${esc(asset("site.js"))}" defer></script>
+</body>
+</html>
+`.replace("@@SIDEBAR@@", "<!--sidebar-->");
+}
+
+export function withSidebar(html, sidebar) {
+  return html.replace("<!--sidebar-->", sidebar);
+}
+
+export function writePage(relPath, html) {
+  const full = path.join(ROOT, relPath);
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, html.endsWith("\n") ? html : `${html}\n`);
+}
+
+export function sitemapPaths(sections, posts) {
+  const paths = ["", "course/", "blog/"];
+  for (const post of posts) paths.push(`blog/${post.slug}/`);
+  for (const section of sections) {
+    if (courseStatus(section) === "soon") continue;
+    paths.push(`course/${section.id}/`);
+    for (const chapter of section.chapters) {
+      if (!chapterIsReady(chapter)) continue;
+      paths.push(`course/${section.id}/${chapter.slug}/`);
+    }
+  }
+  return [...new Set(paths)].sort((a, b) => a.localeCompare(b));
+}
+
+export function renderSitemap(paths) {
+  const urls = paths
+    .map((item) => `  <url><loc>${SITE_URL}${item}</loc></url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+export function missingSitemapFiles(paths) {
+  const missing = [];
+  for (const item of paths) {
+    const file = path.join(ROOT, item, "index.html");
+    if (!fs.existsSync(file)) missing.push(item || "/");
+  }
+  return missing;
+}
+
+export function expectedNoindexFiles(sections) {
+  const set = new Set();
+  for (const section of sections) {
+    const soon = courseStatus(section) === "soon";
+    if (soon) set.add(`course/${section.id}/index.html`);
+    for (const chapter of section.chapters) {
+      if (!chapter.written) continue;
+      if (soon || !chapterIsReady(chapter)) set.add(`course/${section.id}/${chapter.slug}/index.html`);
+    }
+  }
+  return set;
+}
+
+export function walkHtml(dir, files = []) {
+  for (const name of fs.readdirSync(dir)) {
+    if (name === "node_modules" || name === "content" || name === "src" || name === "tools" || name === "projects" || name === "syllabus" || name === "audits") continue;
+    const full = path.join(dir, name);
+    if (fs.statSync(full).isDirectory()) walkHtml(full, files);
+    else if (name.endsWith(".html")) files.push(full);
+  }
+  return files;
+}
+
+export function seoReport(sections, publicPaths) {
+  const errors = [];
+  const noindex = expectedNoindexFiles(sections);
+  const htmlFiles = walkHtml(ROOT);
+  const seen = new Set();
+  for (const full of htmlFiles) {
+    const rel = path.relative(ROOT, full).split(path.sep).join("/");
+    seen.add(rel);
+    const html = fs.readFileSync(full, "utf8");
+    const canonical = (html.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
+    const ogUrl = (html.match(/<meta property="og:url" content="([^"]+)">/) || [])[1];
+    const expected = rel === "index.html" ? SITE_URL : `${SITE_URL}${rel.replace(/index\.html$/, "")}`;
+    if (!canonical) errors.push(`${rel}: missing canonical`);
+    else if (canonical !== expected) errors.push(`${rel}: canonical is ${canonical}, expected ${expected}`);
+    if (!/<meta property="og:title" content="[^"]+">/.test(html)) errors.push(`${rel}: missing og:title`);
+    if (!/<meta property="og:description" content="[^"]+">/.test(html)) errors.push(`${rel}: missing og:description`);
+    if (!ogUrl) errors.push(`${rel}: missing og:url`);
+    else if (ogUrl !== expected) errors.push(`${rel}: og:url is ${ogUrl}, expected ${expected}`);
+    const hasNoindex = /<meta name="robots" content="noindex, follow">/.test(html);
+    if (noindex.has(rel) && !hasNoindex) errors.push(`${rel}: Coming soon page is missing noindex`);
+    if (!noindex.has(rel) && hasNoindex) errors.push(`${rel}: open page has noindex`);
+  }
+  for (const rel of noindex) {
+    if (!seen.has(rel)) errors.push(`${rel}: Coming soon page was not generated`);
+  }
+  for (const item of publicPaths) {
+    const rel = `${item}index.html`;
+    const full = path.join(ROOT, rel);
+    if (!fs.existsSync(full)) continue;
+    const html = fs.readFileSync(full, "utf8");
+    if (/<meta name="robots" content="noindex/.test(html)) errors.push(`sitemap URL ${item} has noindex`);
+  }
+  return { errors, htmlCount: htmlFiles.length, noindexCount: noindex.size };
+}
+
+export const TRACK_SHORT = {
+  sde: "SDE",
+  sdet: "SDET",
+  frontend: "Frontend",
+  devops: "DevOps",
+  career: "Career",
+};
+
+export function trackLabel(track) {
+  return TRACK_SHORT[track.id] || track.title;
+}
+
+export function courseStatus(section) {
+  if (section.status === "featured" || section.status === "secondary" || section.status === "soon") return section.status;
+  return "soon";
+}
+
+export function chapterIsReady(chapter) {
+  return chapter.status === "ready" && chapter.written;
+}
+
+export function trackNav(sections, depth) {
+  const items = groupByTrack(sections)
+    .map((track) => `<li><a href="${esc(`${rel(depth, "")}#track-${track.id}`)}">${esc(trackLabel(track))}</a></li>`)
+    .join("");
+  return `<p class="side-label">${bi("Path", "Tracks")}</p><ul class="chapter-nav">${items}</ul>`;
+}
+
+export function oneTrackSidebar(sections, depth, trackId, currentSectionId, currentSlug) {
+  const track = groupByTrack(sections).find((item) => item.id === trackId);
+  if (!track) return trackNav(sections, depth);
+  const courses = track.sections
+    .map((section) => {
+      const open = section.id === currentSectionId;
+      const courseCurrent = open && !currentSlug ? ' aria-current="page"' : "";
+      if (courseStatus(section) === "soon") {
+        return `<li><span class="soon"><span class="nav-title">${esc(section.title)}</span><span class="badge">${bi("Abhi nahi", "Coming soon")}</span></span></li>`;
+      }
+      const chapters = open
+        ? `<ol class="chapter-nav">${section.chapters
+            .map((chapter, index) => {
+              const num = String(index + 1).padStart(2, "0");
+              const label = `<span class="nav-title">${bi(chapter.title, chapter.enTitle || chapter.title)}</span>`;
+              if (!chapter.written) return `<li><span class="soon"><span class="num">${num}</span>${label}<span class="badge">${bi("Abhi nahi", "Coming soon")}</span></span></li>`;
+              const here = currentSlug === chapter.slug ? ' aria-current="page"' : "";
+              const mark = ` data-chapter-link="${esc(`${section.id}/${chapter.slug}`)}"`;
+              const tick = `<span class="tick" aria-hidden="true"></span>`;
+              return `<li><a href="${esc(rel(depth, chapter.url))}"${here}${mark}><span class="num">${num}</span>${label}${tick}</a></li>`;
+            })
+            .join("")}</ol>`
+        : "";
+      return `<li><a href="${esc(rel(depth, `course/${section.id}/`))}"${courseCurrent}>${esc(section.title)}</a>${chapters}</li>`;
+    })
+    .join("");
+  return `<p class="side-label">${esc(trackLabel(track))}</p><ol class="chapter-nav">${courses}</ol>`;
+}
+
+export function bi(hi, en) {
+  return `<span class="lang-hi">${esc(hi)}</span><span class="lang-en">${esc(en || hi)}</span>`;
+}
+
+export function chapterSidebar(sections, depth, current) {
+  const blocks = sections
+    .map((section) => {
+      const items = section.chapters
+        .map((chapter, index) => {
+          const num = String(index + 1).padStart(2, "0");
+          const here = current && current.section === section.id && current.slug === chapter.slug;
+          const label = `<span class="nav-title">${bi(chapter.title, chapter.enTitle || chapter.title)}</span>`;
+          if (!chapter.written) {
+            return `<li><span class="soon"><span class="num">${num}</span>${label}<span class="badge">${bi("Abhi nahi", "Coming soon")}</span></span></li>`;
+          }
+          const currentAttr = here ? ' aria-current="page"' : "";
+          return `<li><a href="${esc(rel(depth, chapter.url))}"${currentAttr}><span class="num">${num}</span>${label}</a></li>`;
+        })
+        .join("");
+      return `<p class="side-label">${esc(section.title)}</p><ol class="chapter-nav">${items}</ol>`;
+    })
+    .join("");
+  return blocks;
+}
+
+export function writtenPath(section, hrefFor) {
+  return section.chapters.filter((chapter) => chapter.written).map((chapter) => ({
+    id: `${section.id}/${chapter.slug}`,
+    href: hrefFor(chapter),
+    title: chapter.title,
+    titleEn: chapter.enTitle || chapter.title,
+  }));
+}
+
+export function progressWidgets(section, hrefFor) {
+  const path = writtenPath(section, hrefFor);
+  if (!path.length) return "";
+  const ids = path.map((item) => item.id).join(",");
+  return `<p class="progress-label" data-course-progress data-chapters="${esc(ids)}">${bi(`0 / ${path.length} ho gaye`, `0 / ${path.length} done`)}</p><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${path.length}" aria-valuenow="0" aria-label="Chapters you marked done"><span data-course-meter style="width:0"></span></div><p class="continue-row"><a class="btn btn--ghost" data-continue-course="${esc(section.id)}" href="${esc(path[0].href)}">${bi("Aage", "Continue")}</a></p><script type="application/json" data-course-path="${esc(section.id)}">${JSON.stringify(path)}</script>`;
+}
+
+export function analyticsTags() {
+  const parts = [];
+  if (ANALYTICS_CONFIG.cfBeaconToken) {
+    parts.push(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: ANALYTICS_CONFIG.cfBeaconToken }))}'></script>`);
+  }
+  if (ANALYTICS_CONFIG.gaMeasurementId) {
+    const id = esc(ANALYTICS_CONFIG.gaMeasurementId);
+    parts.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${id}",{anonymize_ip:true});</script>`);
+  }
+  return parts.length ? `\n  ${parts.join("\n  ")}` : "";
+}
+
+export function captureBanner(compact = false) {
+  return `<aside class="capture-box${compact ? " capture-box--compact" : ""}" data-capture-box>
+      <div class="capture-box__copy">
+        <p class="kicker"><span class="lang-hi">Free Study Group & Cheat Sheets</span><span class="lang-en">Free Study Group & Cheat Sheets</span></p>
+        <h3><span class="lang-hi">Roz ke Java, System Design, aur Interview notes ek jagah</span><span class="lang-en">Daily Java, System Design, and Interview notes in one place</span></h3>
+        <p class="muted"><span class="lang-hi">Doubts poochho, weekly cheat sheets pao, aur peer group ke saath streak banao.</span><span class="lang-en">Ask doubts, grab weekly cheat sheets, and keep your study streak going with peers.</span></p>
+      </div>
+      <div class="capture-box__actions">
+        <a class="btn" href="${esc(COMMUNITY_URL)}" target="_blank" rel="noopener"><span class="lang-hi">Study group join karo</span><span class="lang-en">Join study group</span></a>
+      </div>
+    </aside>`;
+}
+
+export function goalPickerBlock() {
+  return `<section class="goal-picker" data-goal-picker aria-label="Goal picker">
+      <div class="goal-picker__head">
+        <h2><span class="lang-hi">Apna goal chuno</span><span class="lang-en">Pick your goal</span></h2>
+        <button type="button" class="goal-reset" data-goal-set="all" aria-pressed="true"><span class="lang-hi">Sab dikhao</span><span class="lang-en">Show all</span></button>
+      </div>
+      <div class="goal-pills" role="group" aria-label="Learning tracks">
+        <button type="button" class="goal-pill" data-goal-set="sde" data-goal-href="course/java-core/" data-hi="Java Core → DSA → SQL → Spring Boot → System Design" data-en="Java Core → DSA → SQL → Spring Boot → System Design" aria-pressed="false"><span class="lang-hi">Java Backend / SDE</span><span class="lang-en">Java Backend / SDE</span></button>
+        <button type="button" class="goal-pill" data-goal-set="sdet" data-goal-href="course/testing-basics/" data-hi="Testing Basics → UI Automation → API → Test Frameworks → Desk Suite" data-en="Testing Basics → UI Automation → API → Test Frameworks → Desk Suite" aria-pressed="false"><span class="lang-hi">SDET / QA Automation</span><span class="lang-en">SDET / QA Automation</span></button>
+        <button type="button" class="goal-pill" data-goal-set="devops" data-goal-href="course/git-devops/" data-hi="Git & Linux → Docker → Kubernetes → CI/CD → AWS" data-en="Git & Linux → Docker → Kubernetes → CI/CD → AWS" aria-pressed="false"><span class="lang-hi">DevOps & Cloud</span><span class="lang-en">DevOps & Cloud</span></button>
+        <button type="button" class="goal-pill" data-goal-set="career" data-goal-href="course/agile/" data-hi="Agile → CS Fundamentals → DSA → System Design Cases" data-en="Agile → CS Fundamentals → DSA → System Design Cases" aria-pressed="false"><span class="lang-hi">Placement & Agile</span><span class="lang-en">Placement & Agile</span></button>
+      </div>
+      <div class="goal-picker__foot" data-goal-foot hidden>
+        <p class="muted" data-goal-summary></p>
+        <a class="btn" data-goal-start href="course/java-core/"><span class="lang-hi">Is path se shuru karo</span><span class="lang-en">Start this path</span></a>
+      </div>
+    </section>`;
+}
+
+export function courseListItem(section, index) {
+  const num = `<span class="num">${index + 1}</span>`;
+  const name = esc(section.title);
+  if (courseStatus(section) === "soon") {
+    return `<li><span class="soon-course">${num}${name}<span class="badge">${bi("Abhi nahi", "Coming soon")}</span></span></li>`;
+  }
+  const note = courseStatus(section) === "featured"
+    ? `<span class="badge badge--ready">${bi("Shuru yahin se", "Start here")}</span>`
+    : `<span class="badge">${bi("Khola hai", "Also open")}</span>`;
+  const progress = progressWidgets(section, (chapter) => `course/${section.id}/${chapter.slug}/`);
+  return `<li class="home-course" data-course-id="${esc(section.id)}" data-track="${esc(section.track || "sde")}"><a href="course/${esc(section.id)}/">${num}${name}${note}</a>${progress}</li>`;
+}
+
+export function renderHome(sections, posts) {
+  const tracks = groupByTrack(sections);
+  const featured = sections.find((section) => courseStatus(section) === "featured");
+  const firstChapter = featured && featured.chapters.find((chapter) => chapter.written);
+  const startHref = featured && firstChapter ? `course/${featured.id}/${firstChapter.slug}/` : (featured ? `course/${featured.id}/` : "course/");
+  const readyCount = featured ? featured.chapters.filter((chapter) => chapterIsReady(chapter)).length : 0;
+  const featuredBlock = featured
+    ? `<article class="section-card section-card--featured">
+        <p class="kicker">${bi("Ab yahi course", "The course to take")}</p>
+        <h2>${esc(featured.title)}</h2>
+        <p><span class="lang-hi">${esc(featured.blurb)}</span><span class="lang-en">${esc(featured.blurbEn || featured.blurb)}</span></p>
+        <p class="muted">${bi(`${readyCount} / ${featured.chapters.length} chapters poori tayyari ke saath.`, `${readyCount} / ${featured.chapters.length} chapters meet the full standard.`)}</p>
+        <div class="actions">
+          <a class="btn" href="${esc(startHref)}">${bi("Pehla chapter", "First chapter")}</a>
+          <a class="btn btn--ghost" href="course/${esc(featured.id)}/">${bi("Poori list", "Full list")}</a>
+        </div>
+        ${progressWidgets(featured, (chapter) => `course/${featured.id}/${chapter.slug}/`)}
+      </article>`
+    : "";
+  const openTrackBlocks = tracks
+    .map((track) => {
+      const open = track.sections.filter((section) => courseStatus(section) !== "soon");
+      if (!open.length) return "";
+      const cards = open.map((section, index) => courseListItem(section, index)).join("");
+      return `<section class="track-block" id="track-${esc(track.id)}" data-track-block="${esc(track.id)}">
+        <h2>${esc(trackLabel(track))} <span class="badge">${open.length}</span></h2>
+        <ol class="track-courses">${cards}</ol>
+      </section>`;
+    })
+    .join("");
+  const roadmap = tracks
+    .map((track) => {
+      const soon = track.sections.filter((section) => courseStatus(section) === "soon");
+      if (!soon.length) return "";
+      const hasOpen = track.sections.some((section) => courseStatus(section) !== "soon");
+      const idAttr = hasOpen ? "" : ` id="track-${esc(track.id)}"`;
+      const items = soon.map((section) => `<li><span class="soon-course">${esc(section.title)}<span class="badge">${bi("Abhi nahi", "Coming soon")}</span></span></li>`).join("");
+      return `<section${idAttr}><h3>${esc(trackLabel(track))}</h3><ul class="track-courses">${items}</ul></section>`;
+    })
+    .join("");
+  const latest = posts[0]
+    ? `<article class="block"><h2><span class="lang-hi">Blog ka naya post</span><span class="lang-en">Latest from the blog</span></h2>
+        <ul class="post-list"><li><a href="blog/${esc(posts[0].slug)}/">
+          <time datetime="${esc(posts[0].date)}">${esc(formatDate(posts[0].date))}</time>
+          <span><strong><span class="lang-hi">${esc(posts[0].title)}</span><span class="lang-en">${esc(posts[0].enTitle || posts[0].title)}</span></strong><span><span class="lang-hi">${esc(posts[0].description)}</span><span class="lang-en">${esc(posts[0].enDescription || posts[0].description)}</span></span></span>
+        </a></li></ul></article>`
+    : "";
+  const main = `<section class="hero">
+      <p class="kicker">Learn</p>
+      <h1><span class="lang-hi">Java Core se shuru. Jo khula hai, woh padho.</span><span class="lang-en">Start with Java Core. Read what is open.</span></h1>
+      <p class="lede"><span class="lang-hi">Java Core, DSA, SQL, Spring Boot, System Design, aur SDE Projects khule hain. SDET path bhi khula hai: testing basics, UI, API, Test Frameworks, performance, CI, aur Desk suite. DevOps courses bhi khule hain. Jo card Coming soon kahe, use Ready mat samajhna.</span><span class="lang-en">Java Core, DSA, SQL, Spring Boot, System Design, and SDE Projects are open. The SDET path is open too: testing basics, UI, API, Test Frameworks, performance, CI, and the Desk suite. The DevOps courses are open as well. A card that says Coming soon is not Ready.</span></p>
+      <div class="actions">
+        <a class="btn" href="${esc(startHref)}"><span class="lang-hi">Yahin se shuru</span><span class="lang-en">Start here</span></a>
+        <a class="btn btn--ghost" href="blog/"><span class="lang-hi">Blog kholo</span><span class="lang-en">Open the blog</span></a>
+      </div>
+    </section>
+    ${goalPickerBlock()}
+    ${featuredBlock}
+    <p class="continue-row"><a class="btn btn--ghost" data-continue data-continue-course="${esc(featured ? featured.id : "")}" href="${esc(startHref)}"><span class="lang-hi">Jahan chhoda tha, wahan se</span><span class="lang-en">Continue where you left off</span></a></p>
+    ${openTrackBlocks}
+    <details class="roadmap">
+      <summary><span class="lang-hi">Roadmap: baaki courses</span><span class="lang-en">Roadmap: the other courses</span></summary>
+      ${roadmap}
+    </details>
+    ${latest}
+    ${captureBanner(false)}`;
+  const sidebar = trackNav(sections, 0);
+  return withSidebar(
+    layout({
+      title: "Learn — Abhishek Kumar",
+      description: "Roz ka blog aur Java backend notes, simple Hinglish mein, Abhishek Kumar ke liye.",
+      titleEn: "Learn — Abhishek Kumar",
+      descriptionEn: "Daily blog and Java backend notes in plain English for Abhishek Kumar.",
+      depth: 0,
+      active: "home",
+      path: "",
+      ogType: "website",
+      main,
+    }),
+    sidebar,
+  );
+}
+
+export function renderBlogIndex(posts) {
+  const items = posts
+    .map((post) => `<li><a href="${esc(post.slug)}/">
+        <time datetime="${esc(post.date)}">${esc(formatDate(post.date))}</time>
+        <span><strong><span class="lang-hi">${esc(post.title)}</span><span class="lang-en">${esc(post.enTitle || post.title)}</span></strong><span><span class="lang-hi">${esc(post.description)}</span><span class="lang-en">${esc(post.enDescription || post.description)}</span> · ${readingTime(post.enWords || post.words)} min</span></span>
+      </a></li>`)
+    .join("");
+  const main = `<header class="page-head">
+      <p class="kicker">Blog</p>
+      <h1><span class="lang-hi">Roz ke notes</span><span class="lang-en">Daily notes</span></h1>
+      <p class="lede"><span class="lang-hi">Newest post pehle. Har post ek markdown file hai. RSS feed bhi hai.</span><span class="lang-en">Newest post first. Each post is one markdown file. There is an RSS feed too.</span></p>
+    </header>
+    <ul class="post-list">${items}</ul>`;
+  return layout({
+    title: "Blog — Learn",
+    description: "Abhishek Kumar ke roz ke learning posts.",
+    titleEn: "Blog — Learn",
+    descriptionEn: "Daily learning posts by Abhishek Kumar.",
+    depth: 1,
+    active: "blog",
+    path: "blog/",
+    ogType: "website",
+    main,
+    extraHead: '<link rel="alternate" type="application/rss+xml" title="Abhishek Kumar — Daily Blog" href="feed.xml">',
+  });
+}
+
+export function renderPost(post, posts, index) {
+  const newer = posts[index - 1];
+  const older = posts[index + 1];
+  const toc = buildToc(post.blocks);
+  const main = `<article class="doc">
+      <p class="kicker">Blog</p>
+      <h1><span class="lang-hi">${esc(post.title)}</span><span class="lang-en">${esc(post.enTitle || post.title)}</span></h1>
+      <ul class="meta">
+        <li><time datetime="${esc(post.date)}">${esc(formatDate(post.date))}</time></li>
+        <li>${readingTime(post.words)} min read</li>
+        <li>${tagsHtml(post.tags, 2)}</li>
+      </ul>
+      ${post.blocks.some((block) => block.type === "heading") ? `<div class="lang-hi">${renderToc(toc, "hi")}</div>` : ""}
+      ${post.enBlocks && post.enBlocks.some((block) => block.type === "heading") ? `<div class="lang-en">${renderToc(buildToc(post.enBlocks), "en")}</div>` : ""}
+      <div class="prose lang-hi">${renderBlocks(post.blocks, { lang: "hi" })}</div>
+      ${post.enBlocks ? `<div class="prose lang-en">${renderBlocks(post.enBlocks, { lang: "en" })}</div>` : ""}
+      ${pager(
+        newer ? { href: `../${newer.slug}/`, label: "Newer", title: newer.title } : null,
+        older ? { href: `../${older.slug}/`, label: "Older", title: older.title } : null,
+      )}
+    </article>`;
+  return layout({
+    title: `${post.title} — Blog`,
+    description: post.description,
+    titleEn: `${post.enTitle || post.title} — Blog`,
+    descriptionEn: post.enDescription || post.description,
+    depth: 2,
+    active: "blog",
+    path: `blog/${post.slug}/`,
+    ogType: "article",
+    main,
+    extraHead: '<link rel="alternate" type="application/rss+xml" title="Abhishek Kumar — Daily Blog" href="../feed.xml">',
+  });
+}
+
+export function renderFeed(posts) {
+  const last = posts[0] ? new Date(`${posts[0].date}T00:00:00Z`).toUTCString() : new Date("2026-12-05T00:00:00Z").toUTCString();
+  const items = posts
+    .map((post) => {
+      const link = `${SITE_URL}blog/${post.slug}/`;
+      const cats = post.tags.map((tag) => `      <category>${esc(tag)}</category>`).join("\n");
+      return `    <item>
+      <title>${esc(post.title)}</title>
+      <link>${esc(link)}</link>
+      <guid>${esc(link)}</guid>
+      <pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>
+      <description>${esc(post.description)}</description>
+${cats}
+    </item>`;
+    })
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Abhishek Kumar — Daily Blog</title>
+    <link>${SITE_URL}blog/</link>
+    <description>Daily learning notes in simple Hinglish.</description>
+    <lastBuildDate>${last}</lastBuildDate>
+${items}
+  </channel>
+</rss>
+`;
+}
+
+export function renderCourseIndex(sections) {
+  const blocks = groupByTrack(sections)
+    .map((track) => {
+      const cards = track.sections
+        .map((section, index) => {
+          const status = courseStatus(section);
+          const blurb = `<p><span class="lang-hi">${esc(section.blurb)}</span><span class="lang-en">${esc(section.blurbEn || section.blurb)}</span></p>`;
+          if (status === "soon") {
+            return `<div class="section-card section-card--soon">
+        <p class="kicker">${index + 1}. <span class="badge">${bi("Abhi nahi", "Coming soon")}</span></p>
+        <h2>${esc(section.title)}</h2>
+        ${blurb}
+      </div>`;
+          }
+          const kicker = status === "featured"
+            ? bi("Mukhya course", "Featured course")
+            : bi("Khola hai", "Also open");
+          return `<a class="section-card${status === "featured" ? " section-card--featured" : ""}" href="${esc(section.id)}/">
+        <p class="kicker">${index + 1}. ${kicker}</p>
+        <h2>${esc(section.title)}</h2>
+        ${blurb}
+      </a>`;
+        })
+        .join("");
+      return `<section class="track-block" id="track-${esc(track.id)}"><h2>${esc(track.title)}</h2><p class="muted"><span class="lang-hi">${esc(track.blurb)}</span><span class="lang-en">${esc(track.blurbEn || track.blurb)}</span></p><div class="section-grid">${cards}</div></section>`;
+    })
+    .join("");
+  const main = `<header class="page-head">
+      <p class="kicker">Course</p>
+      <h1><span class="lang-hi">Role ke hisaab se path</span><span class="lang-en">Paths by role</span></h1>
+      <p class="lede"><span class="lang-hi">Java Core featured course hai. SDET path khula hai: testing basics, UI automation, API testing, Test Frameworks, performance, CI, aur Desk suite. SDE aur DevOps ke rewritten courses bhi khule hain. Baaki cards Coming soon hain aur click nahi hote.</span><span class="lang-en">Java Core is the featured course. The SDET path is open: testing basics, UI automation, API testing, Test Frameworks, performance, CI, and the Desk suite. The rewritten SDE and DevOps courses are open too. The other cards say Coming soon and do not open.</span></p>
+    </header>
+    ${blocks}`;
+  return layout({
+    title: "Course — Learn",
+    description: "Java Core is the featured course. Rewritten courses are open. The rest stay Coming soon.",
+    titleEn: "Course — Learn",
+    descriptionEn: "Java Core is the featured course. Rewritten courses are open. The rest stay Coming soon.",
+    depth: 1,
+    active: "course",
+    path: "course/",
+    ogType: "website",
+    main,
+  });
+}
+
+export function renderSection(section, depth = 2) {
+  const groups = [];
+  section.chapters.forEach((chapter, index) => {
+    const name = chapter.group || "";
+    let group = groups.find((item) => item.name === name);
+    if (!group) {
+      group = { name, chapters: [] };
+      groups.push(group);
+    }
+    group.chapters.push({ chapter, index });
+  });
+  const lists = groups
+    .map((group) => {
+      const items = group.chapters
+        .map(({ chapter, index }) => {
+          const num = String(index + 1).padStart(2, "0");
+          const summary = `<span class="summary"><span class="lang-hi">${esc(chapter.summary)}</span><span class="lang-en">${esc(chapter.enDescription || chapter.summaryEn || chapter.summary)}</span></span>`;
+          const cover = chapter.cover
+            ? `<span class="summary"><span class="lang-hi">${esc(chapter.cover)}</span><span class="lang-en">${esc(chapter.coverEn || chapter.cover)}</span></span>`
+            : "";
+          const title = `<strong>${bi(chapter.title, chapter.enTitle || chapter.title)}</strong>${summary}${cover}`;
+          if (!chapter.written) {
+            return `<li><div class="row"><span class="num">${num}</span><span>${title}</span><span class="badge">${bi("Abhi nahi", "Coming soon")}</span></div></li>`;
+          }
+          if (courseStatus(section) === "soon") {
+            return `<li><a href="${esc(chapter.slug)}/"><span class="num">${num}</span><span>${title}</span><span class="badge">${bi("Abhi nahi", "Coming soon")}</span></a></li>`;
+          }
+          const badge = chapterIsReady(chapter)
+            ? `<span class="badge badge--ready">${bi("Taiyaar", "Ready")}</span>`
+            : `<span class="badge">${bi("Note", "Notes")}</span>`;
+          const mark = ` data-chapter-link="${esc(`${section.id}/${chapter.slug}`)}"`;
+          const tick = `<span class="tick" aria-hidden="true"></span>`;
+          return `<li><a href="${esc(chapter.slug)}/"${mark}><span class="num">${num}</span><span>${title}</span><span class="chapter-meta">${tick}${badge}</span></a></li>`;
+        })
+        .join("");
+      const heading = group.name ? `<h2 class="level-label">${esc(group.name)}</h2>` : "";
+      return `${heading}<ol class="chapter-list">${items}</ol>`;
+    })
+    .join("");
+  const status = courseStatus(section);
+  const ready = section.chapters.filter((chapter) => chapterIsReady(chapter)).length;
+  const total = section.chapters.length;
+  const pct = total ? Math.round((ready / total) * 100) : 0;
+  const track = section.trackTitle ? `<p class="kicker">${esc(trackLabel({ id: section.trackId, title: section.trackTitle }))}</p>` : `<p class="kicker">Course</p>`;
+  const progress = status === "soon"
+    ? bi("Yeh course Coming soon hai. Neeche ka text purana draft hai. Ise Ready mat samajhna.", "This course is Coming soon. The text below is an old draft. It is not Ready.")
+    : status === "featured"
+      ? bi(`${ready} / ${total} chapters poori standard pe hain.`, `${ready} / ${total} chapters meet the full standard.`)
+      : ready > 0
+        ? bi(`${ready} / ${total} chapters poori standard pe hain.`, `${ready} / ${total} chapters meet the full standard.`)
+        : bi("Yeh course khula hai. Ready chapters abhi nahi hain.", "This course is open. It has no Ready chapters yet.");
+  const personal = courseStatus(section) === "soon" ? "" : progressWidgets(section, (chapter) => `${chapter.slug}/`);
+  const meter = status === "featured"
+    ? `<div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${pct}%"><span style="width:${pct}%"></span></div>`
+    : "";
+  const main = `<header class="page-head">
+      ${track}
+      <h1>${esc(section.title)}</h1>
+      <p class="lede"><span class="lang-hi">${esc(section.blurb)}</span><span class="lang-en">${esc(section.blurbEn || section.blurb)}</span></p>
+      <p class="progress-label">${progress}</p>
+      ${meter}
+      ${personal}
+    </header>
+    ${lists}`;
+  return layout({
+    title: `${section.title} — Course`,
+    description: section.blurb,
+    titleEn: `${section.title} — Course`,
+    descriptionEn: section.blurbEn || section.blurb,
+    depth,
+    active: "course",
+    path: `course/${section.id}/`,
+    ogType: "website",
+    noindex: courseStatus(section) === "soon",
+    main,
+  });
+}
+
+export function chapterView(section, chapter, index, lang) {
+  const blocks = lang === "en" ? chapter.enBlocks : chapter.blocks;
+  if (!blocks) return "";
+  const title = lang === "en" ? chapter.enTitle : chapter.title;
+  const description = lang === "en" ? chapter.enDescription : chapter.description;
+  const words = lang === "en" ? chapter.enWords : chapter.words;
+  const written = section.chapters.filter((item) => item.written);
+  const pos = written.findIndex((item) => item.slug === chapter.slug);
+  const prev = written[pos - 1];
+  const next = written[pos + 1];
+  const prevLabel = lang === "en" ? "Previous" : "Pichla";
+  const nextLabel = lang === "en" ? "Next" : "Agla";
+  const titleOf = (item) => (lang === "en" ? item.enTitle || item.title : item.title);
+  return `<div class="lang-${lang}">
+      <p class="kicker"><a href="../">${esc(section.title)}</a> · Chapter ${index + 1} of ${section.chapters.length}</p>
+      <p class="lede">${esc(description)}</p>
+      <ul class="meta">
+        <li>${readingTime(words)} min read</li>
+        <li>${tagsHtml(chapter.tags, 3)}</li>
+      </ul>
+      ${renderToc(buildToc(blocks), lang)}
+      <div class="prose">${renderBlocks(blocks, { lang, nextChapter: section.id === "java-core" ? next : null })}</div>
+      <div class="read-end" data-read-end aria-hidden="true"></div>
+      ${pager(
+        prev ? { href: `../${prev.slug}/`, label: prevLabel, title: titleOf(prev) } : null,
+        next ? { href: `../${next.slug}/`, label: nextLabel, title: titleOf(next) } : null,
+      )}
+    </div>`;
+}
+
+export function doneButton(section, chapter) {
+  const id = `${section.id}/${chapter.slug}`;
+  return `<p class="done-status" data-done-status data-chapter="${esc(id)}">
+      <span class="done-off"><span class="lang-hi">Abhi baaki</span><span class="lang-en">Not done yet</span></span>
+      <span class="done-on"><span class="lang-hi">Ho gaya ✓</span><span class="lang-en">Done ✓</span></span>
+      <button type="button" class="done-link done-mark" data-done-mark><span class="lang-hi">Ho gaya mark karo</span><span class="lang-en">Mark as done</span></button>
+      <button type="button" class="done-link done-undo" data-done-undo><span class="lang-hi">Wapas: ho gaya hatao</span><span class="lang-en">Undo / mark as not done</span></button>
+    </p>`;
+}
+
+export function readingTools(section, chapter) {
+  return `<div class="read-tools" role="toolbar" aria-label="Reading tools">
+      ${doneButton(section, chapter)}
+      <button type="button" class="tool" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true" data-hi-hide="Sidebar chhupao" data-en-hide="Hide sidebar" data-hi-show="Sidebar dikhao" data-en-show="Show sidebar" aria-label="Hide chapter sidebar"><span class="lang-hi">Sidebar chhupao</span><span class="lang-en">Hide sidebar</span></button>
+      <button type="button" class="tool" data-focus-toggle aria-pressed="false" data-hi-enter="Focus mein padho" data-en-enter="Focus reading" data-hi-exit="Focus band karo" data-en-exit="Exit focus reading" aria-label="Enter focus reading"><span class="lang-hi">Focus mein padho</span><span class="lang-en">Focus reading</span></button>
+    </div>`;
+}
+
+export function renderChapter(section, chapter, index) {
+  const isOpen = courseStatus(section) !== "soon" && chapterIsReady(chapter);
+  const quizHtml = isOpen
+    ? `<section class="quiz-box" data-chapter-quiz data-chapter-id="${esc(`${section.id}/${chapter.slug}`)}" aria-label="Chapter quick quiz" hidden></section>`
+    : "";
+  const captureHtml = isOpen ? captureBanner(true) : "";
+  const main = `<article class="doc">
+      ${readingTools(section, chapter)}
+      <h1><span class="lang-hi">${esc(chapter.title)}</span><span class="lang-en">${esc(chapter.enTitle || chapter.title)}</span></h1>
+      ${chapterView(section, chapter, index, "hi")}
+      ${chapterView(section, chapter, index, "en")}
+      ${quizHtml}
+      ${captureHtml}
+      ${(chapter.blocks || []).some((block) => block.type === "company") ? `<p class="disclaimer"><span class="lang-hi">Company box ek aise system ki kahani hai. Yeh us company ka private number ya andar ka design nahi hai.</span><span class="lang-en">A company box is a story about a system like that company. It is not a private number or an internal design.</span></p>` : ""}
+    </article>`;
+  return layout({
+    title: `${chapter.title} — ${section.title}`,
+    description: chapter.description,
+    titleEn: `${chapter.enTitle || chapter.title} — ${section.title}`,
+    descriptionEn: chapter.enDescription || chapter.description,
+    depth: 3,
+    active: "course",
+    reading: true,
+    path: `course/${section.id}/${chapter.slug}/`,
+    ogType: "article",
+    noindex: courseStatus(section) === "soon" || !chapterIsReady(chapter),
+    main,
+  });
+}
+
+export function renderSearch() {
+  const main = `<header class="page-head">
+      <p class="kicker">Search</p>
+      <h1><span class="lang-hi">Note dhoondo</span><span class="lang-en">Find a note</span></h1>
+      <p class="lede"><span class="lang-hi">Chapter, blog post, ya tag. Example: <code>HashMap</code> ya <code>tag:jvm</code>.</span><span class="lang-en">Chapter, blog post, or tag. Example: <code>HashMap</code> or <code>tag:jvm</code>.</span></p>
+    </header>
+    <form class="search-form" data-search data-index="../search-index.json" data-root="../" role="search">
+      <input name="q" type="search" placeholder="JVM, ArrayList, blog..." data-placeholder-hi="JVM, ArrayList, blog..." data-placeholder-en="JVM, ArrayList, blog..." aria-label="Search notes">
+      <button class="btn" type="submit">${bi("Khojo", "Search")}</button>
+    </form>
+    <p class="muted" data-status><span class="lang-hi">Notes load ho rahe hain...</span><span class="lang-en">Loading notes...</span></p>
+    <ul class="results" data-results></ul>`;
+  return layout({
+    title: "Search — Learn",
+    description: "Abhishek Kumar ke Java notes aur roz ka blog dhoondo.",
+    titleEn: "Search — Learn",
+    descriptionEn: "Search Abhishek Kumar's Java notes and daily blog.",
+    depth: 1,
+    active: "search",
+    path: "search/",
+    ogType: "website",
+    main,
+  });
+}
+
+export function cleanGenerated() {
+  for (const relPath of ["index.html", "search-index.json", "course", "blog", "search", "assets"]) {
+    fs.rmSync(path.join(ROOT, relPath), { recursive: true, force: true });
+  }
+}
+
+export function loadSyllabus() {
+  const dir = path.join(ROOT, "syllabus", "sections");
+  const tracksPath = path.join(ROOT, "syllabus", "tracks.json");
+  if (!fs.existsSync(dir) || !fs.existsSync(tracksPath)) {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, "syllabus.json"), "utf8"));
+  }
+  const tracks = JSON.parse(fs.readFileSync(tracksPath, "utf8")).tracks;
+  const trackById = new Map(tracks.map((track, index) => [track.id, { ...track, order: index }]));
+  const sections = fs
+    .readdirSync(dir)
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => {
+      const section = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
+      const track = trackById.get(section.track) || { id: section.track || "sde", title: section.track || "SDE", blurb: "", blurbEn: "", order: 99 };
+      return {
+        ...section,
+        trackId: track.id,
+        trackTitle: track.title,
+        trackBlurb: track.blurb || "",
+        trackBlurbEn: track.blurbEn || track.blurb || "",
+        trackOrder: track.order,
+      };
+    })
+    .sort((a, b) => a.trackOrder - b.trackOrder || (a.order || 0) - (b.order || 0) || a.id.localeCompare(b.id));
+  return { tracks, sections };
+}
+
+export function groupByTrack(sections) {
+  const groups = [];
+  for (const section of sections) {
+    const id = section.trackId || "sde";
+    let group = groups.find((item) => item.id === id);
+    if (!group) {
+      group = {
+        id,
+        title: section.trackTitle || "SDE",
+        blurb: section.trackBlurb || "",
+        blurbEn: section.trackBlurbEn || "",
+        sections: [],
+      };
+      groups.push(group);
+    }
+    group.sections.push(section);
+  }
+  return groups;
+}
+
