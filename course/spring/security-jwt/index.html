@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=470f1084">
+  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
   
 </head>
 <body>
@@ -206,6 +206,49 @@
 &lt;/project&gt;</code></pre></figure>
 <h3 id="hi-refresh-token"><a href="#hi-refresh-token" tabindex="-1">Refresh token</a></h3>
 <p>Access token 15 minute mein marega, toh user ko baar-baar login na karna pade isliye refresh token hota hai: lamba jeene wala, opaque (random) token, jo sirf naya access token lene ke kaam aata hai. Server uska hash store karta hai, plain token nahi. Har use par rotation hota hai: purana revoke, naya issue. Logout par revoke. Agar revoke kiya hua purana token phir aaye, toh chori maan kar user ke saare refresh token revoke kar do.</p>
+<p>Yeh chapter ke notes hain; asli production code is repo ke <code>api/</code> backend mein hai. Neeche access token issue karne wala asal method hai — <code>exp</code> aur signature dono wahi hain jo upar padhe.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/security/JwtService.java#L64-L77">api/src/main/java/com/iwilllearn/api/security/JwtService.java:L64–L77</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-k">public</span> String issueAccessToken(UUID userId, String email, Role role) {
+        Instant now = clock.instant();
+        Instant expiresAt = now.plus(properties.accessTokenTtl());
+        <span class="tok-k">return</span> Jwts.builder()
+                .issuer(properties.issuer())
+                .subject(userId.toString())
+                .claim(<span class="tok-s">&quot;email&quot;</span>, email)
+                .claim(<span class="tok-s">&quot;role&quot;</span>, role.name())
+                .id(UUID.randomUUID().toString())
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(expiresAt))
+                .signWith(signingKey)
+                .compact();
+    }</code></pre></figure>
+<p>Aur yeh refresh rotation ka asal method hai: revoked token phir aaye toh poori family revoke, phir successor issue.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/security/RefreshTokenService.java#L85-L111">api/src/main/java/com/iwilllearn/api/security/RefreshTokenService.java:L85–L111</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-k">public</span> IssuedRefreshToken rotate(String rawToken) {
+        RefreshToken presented = findByRawToken(rawToken);
+        Instant now = clock.instant();
+
+        <span class="tok-k">if</span> (presented.getRevokedAt() != <span class="tok-l">null</span>) {
+            <span class="tok-c">// Replay of a rotated/revoked token: assume theft, kill the family.</span>
+            <span class="tok-c">// noRollbackFor above ensures this revocation commits even though we throw.</span>
+            <span class="tok-k">int</span> revoked = refreshTokenRepository.revokeFamily(presented.getFamilyId(), now);
+            log.warn(<span class="tok-s">&quot;Refresh token reuse detected for user {} family {}; revoked {} token(s)&quot;</span>,
+                    presented.getUser().getId(), presented.getFamilyId(), revoked);
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> RefreshTokenReuseException(<span class="tok-s">&quot;Refresh token has already been used&quot;</span>);
+        }
+        <span class="tok-k">if</span> (!presented.getExpiresAt().isAfter(now)) {
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> InvalidRefreshTokenException(<span class="tok-s">&quot;Refresh token has expired&quot;</span>);
+        }
+        <span class="tok-k">if</span> (!presented.getUser().isEnabled()) {
+            refreshTokenRepository.revokeFamily(presented.getFamilyId(), now);
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> InvalidRefreshTokenException(<span class="tok-s">&quot;Refresh token is no longer valid&quot;</span>);
+        }
+
+        IssuedRefreshToken successor = issueInFamily(presented.getUser(), presented.getFamilyId());
+        presented.revoke(now);
+        presented.setReplacedBy(refreshTokenRepository.getReferenceById(successor.tokenId()));
+        refreshTokenRepository.save(presented);
+        <span class="tok-k">return</span> successor;
+    }
+</code></pre></figure>
 <figure class="code"><figcaption><span>RefreshTokens.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">import</span> java.nio.charset.StandardCharsets;
@@ -864,6 +907,49 @@ admin</code></pre></figure>
 &lt;/project&gt;</code></pre></figure>
 <h3 id="en-refresh-token"><a href="#en-refresh-token" tabindex="-1">Refresh token</a></h3>
 <p>The access token dies in 15 minutes, so a refresh token avoids logging in again and again: a long-lived, opaque (random) token used only to get a new access token. The server stores its hash, not the plain token. Every use rotates it: old revoked, new issued. Logout revokes it. If a revoked old token shows up again, treat it as theft and revoke all of the user's refresh tokens.</p>
+<p>These are the chapter notes; the real production code lives in this repo's <code>api/</code> backend. Below is the actual method that issues the access token — the <code>exp</code> and signature are exactly what you read above.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/security/JwtService.java#L64-L77">api/src/main/java/com/iwilllearn/api/security/JwtService.java:L64–L77</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-k">public</span> String issueAccessToken(UUID userId, String email, Role role) {
+        Instant now = clock.instant();
+        Instant expiresAt = now.plus(properties.accessTokenTtl());
+        <span class="tok-k">return</span> Jwts.builder()
+                .issuer(properties.issuer())
+                .subject(userId.toString())
+                .claim(<span class="tok-s">&quot;email&quot;</span>, email)
+                .claim(<span class="tok-s">&quot;role&quot;</span>, role.name())
+                .id(UUID.randomUUID().toString())
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(expiresAt))
+                .signWith(signingKey)
+                .compact();
+    }</code></pre></figure>
+<p>And this is the real refresh rotation method: a revoked token presented again revokes the whole family, then a successor is issued.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/security/RefreshTokenService.java#L85-L111">api/src/main/java/com/iwilllearn/api/security/RefreshTokenService.java:L85–L111</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-k">public</span> IssuedRefreshToken rotate(String rawToken) {
+        RefreshToken presented = findByRawToken(rawToken);
+        Instant now = clock.instant();
+
+        <span class="tok-k">if</span> (presented.getRevokedAt() != <span class="tok-l">null</span>) {
+            <span class="tok-c">// Replay of a rotated/revoked token: assume theft, kill the family.</span>
+            <span class="tok-c">// noRollbackFor above ensures this revocation commits even though we throw.</span>
+            <span class="tok-k">int</span> revoked = refreshTokenRepository.revokeFamily(presented.getFamilyId(), now);
+            log.warn(<span class="tok-s">&quot;Refresh token reuse detected for user {} family {}; revoked {} token(s)&quot;</span>,
+                    presented.getUser().getId(), presented.getFamilyId(), revoked);
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> RefreshTokenReuseException(<span class="tok-s">&quot;Refresh token has already been used&quot;</span>);
+        }
+        <span class="tok-k">if</span> (!presented.getExpiresAt().isAfter(now)) {
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> InvalidRefreshTokenException(<span class="tok-s">&quot;Refresh token has expired&quot;</span>);
+        }
+        <span class="tok-k">if</span> (!presented.getUser().isEnabled()) {
+            refreshTokenRepository.revokeFamily(presented.getFamilyId(), now);
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> InvalidRefreshTokenException(<span class="tok-s">&quot;Refresh token is no longer valid&quot;</span>);
+        }
+
+        IssuedRefreshToken successor = issueInFamily(presented.getUser(), presented.getFamilyId());
+        presented.revoke(now);
+        presented.setReplacedBy(refreshTokenRepository.getReferenceById(successor.tokenId()));
+        refreshTokenRepository.save(presented);
+        <span class="tok-k">return</span> successor;
+    }
+</code></pre></figure>
 <figure class="code"><figcaption><span>RefreshTokens.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">import</span> java.nio.charset.StandardCharsets;

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=470f1084">
+  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
   
 </head>
 <body>
@@ -191,6 +191,30 @@
 &lt;/project&gt;</code></pre></figure>
 <h3 id="hi-sirf-health-kholo"><a href="#hi-sirf-health-kholo" tabindex="-1">Sirf health kholo</a></h3>
 <p><code>management.endpoints.web.exposure.include=health</code> ka matlab HTTP par sirf health khula hai. Classpath par hone se endpoint khul nahi jaata; include list mein na ho toh URL <code>404</code> deta hai. <code>show-details=never</code> andar ki details chhupata hai.</p>
+<p>Is repo ke <code>api/</code> backend mein exposure list asal mein aisi dikhti hai — health ke saath info, metrics, prometheus, aur details band.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/resources/application.yml#L105-L118">api/src/main/resources/application.yml:L105–L118</a><span class="code__lang">YAML</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+  metrics:</code></pre></figure>
+<p>Aur security config mein health/info public hain, baaki saare actuator endpoints sirf ADMIN ke liye.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L131">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L124–L131</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
+                        <span class="tok-c">// Liveness/readiness + build info: public.</span>
+                        .requestMatchers(<span class="tok-s">&quot;/actuator/health&quot;</span>, <span class="tok-s">&quot;/actuator/health/**&quot;</span>,
+                                <span class="tok-s">&quot;/actuator/info&quot;</span>).permitAll()
+                        <span class="tok-c">// Metrics/prometheus/etc: ADMIN only. (Also keep these</span>
+                        <span class="tok-c">// off the public network at the proxy/firewall level.)</span>
+                        .requestMatchers(<span class="tok-s">&quot;/actuator/**&quot;</span>).hasRole(<span class="tok-s">&quot;ADMIN&quot;</span>)
+                        <span class="tok-c">// API docs. application.yml already disables springdoc</span></code></pre></figure>
 <p>Health body ka version farq yaad rakho. Course Boot 4.2.0 mein body hai <code>{&quot;groups&quot;:[&quot;liveness&quot;,&quot;readiness&quot;],&quot;status&quot;:&quot;UP&quot;}</code> — details band hon tab bhi probe groups dikhte hain. Interview baseline Boot 3.x mein aam body sirf <code>{&quot;status&quot;:&quot;UP&quot;}</code> hoti hai; groups tab aate hain jab probes enable hon. Isliye test mein poori string lock mat karo, <code>status</code> field assert karo — version badalte hi string badal jaayegi. <code>liveness</code> matlab process zinda hai, <code>readiness</code> matlab ab traffic le sakta hai.</p>
 <p>Exposure ki chetaavni: <code>env</code> environment variables aur property values dikhata hai, <code>heapdump</code> poori memory ki file deta hai jisme secret aur password ho sakte hain, <code>beans</code> aur <code>threaddump</code> andar ki banawat batate hain. <code>include=*</code> kabhi public par mat lagao. Jo endpoint kholo, use authentication ya internal network ke peeche rakho; sirf health aam taur par khula rehta hai, woh bhi details band karke.</p>
 <h3 id="hi-metrics-aur-micrometer"><a href="#hi-metrics-aur-micrometer" tabindex="-1">Metrics aur Micrometer</a></h3>
@@ -472,7 +496,7 @@ Meera
       <p class="kicker"><a href="../">Spring Boot</a> · Chapter 26 of 29</p>
       <p class="lede">Actuator exposes health and metrics endpoints, and this chapter opens only health.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><a class="tag" href="../../../search/?tag=actuator">actuator</a> <a class="tag" href="../../../search/?tag=health">health</a> <a class="tag" href="../../../search/?tag=logging">logging</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-first-the-pom">First the pom</a></li><li><a href="#en-expose-only-health">Expose only health</a></li><li><a href="#en-metrics-and-micrometer">Metrics and Micrometer</a></li><li><a href="#en-log-level">Log level</a></li><li><a href="#en-cache-cacheable">Cache: @Cacheable</a></li><li><a href="#en-async-scheduling-and-events">Async, scheduling, and events</a></li><li><a href="#en-graceful-shutdown">Graceful shutdown</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
@@ -546,6 +570,30 @@ Meera
 &lt;/project&gt;</code></pre></figure>
 <h3 id="en-expose-only-health"><a href="#en-expose-only-health" tabindex="-1">Expose only health</a></h3>
 <p><code>management.endpoints.web.exposure.include=health</code> means only health is open over HTTP. Being on the classpath does not open an endpoint; if it is not in the include list, the URL returns <code>404</code>. <code>show-details=never</code> hides the inner details.</p>
+<p>In this repo's <code>api/</code> backend the exposure list really looks like this — health plus info, metrics, prometheus, with details off.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/resources/application.yml#L105-L118">api/src/main/resources/application.yml:L105–L118</a><span class="code__lang">YAML</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+  metrics:</code></pre></figure>
+<p>And in the security config, health/info are public while every other actuator endpoint is ADMIN only.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L131">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L124–L131</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
+                        <span class="tok-c">// Liveness/readiness + build info: public.</span>
+                        .requestMatchers(<span class="tok-s">&quot;/actuator/health&quot;</span>, <span class="tok-s">&quot;/actuator/health/**&quot;</span>,
+                                <span class="tok-s">&quot;/actuator/info&quot;</span>).permitAll()
+                        <span class="tok-c">// Metrics/prometheus/etc: ADMIN only. (Also keep these</span>
+                        <span class="tok-c">// off the public network at the proxy/firewall level.)</span>
+                        .requestMatchers(<span class="tok-s">&quot;/actuator/**&quot;</span>).hasRole(<span class="tok-s">&quot;ADMIN&quot;</span>)
+                        <span class="tok-c">// API docs. application.yml already disables springdoc</span></code></pre></figure>
 <p>Remember the health-body version difference. In this course's Boot 4.2.0 the body is <code>{&quot;groups&quot;:[&quot;liveness&quot;,&quot;readiness&quot;],&quot;status&quot;:&quot;UP&quot;}</code> — the probe groups show even with details off. In the Boot 3.x interview baseline the usual body is just <code>{&quot;status&quot;:&quot;UP&quot;}</code>; groups appear when probes are enabled. So never lock the whole string in a test; assert the <code>status</code> field — the string changes with the version. <code>liveness</code> means the process is alive, <code>readiness</code> means it can take traffic now.</p>
 <p>Exposure warning: <code>env</code> shows environment variables and property values, <code>heapdump</code> hands out a file of the whole memory that can hold secrets and passwords, <code>beans</code> and <code>threaddump</code> reveal the inner structure. Never put <code>include=*</code> in public. Whatever endpoint you open, keep it behind authentication or an internal network; usually only health stays open, with details off.</p>
 <h3 id="en-metrics-and-micrometer"><a href="#en-metrics-and-micrometer" tabindex="-1">Metrics and Micrometer</a></h3>
