@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Set bina duplicates ke unique values store karta hai, jabki HashSet, LinkedHashSet, aur TreeSet ordering mein alag hote hain.</p>
       <ul class="meta">
         <li>7 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=hashset">hashset</a> <a class="tag" href="../../../search/?tag=treeset">treeset</a> <a class="tag" href="../../../search/?tag=hashcode">hashcode</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-bina-index-access-ke-deduplication">Bina index access ke deduplication</a></li><li><a href="#hi-hashset-ke-andar-hashcode-aur-equals-ko-trace-karna"><code>HashSet</code> ke andar <code>hashCode()</code> aur <code>equals()</code> ko trace karna</a></li><li><a href="#hi-hashset-vs-linkedhashset-vs-treeset"><code>HashSet</code> vs <code>LinkedHashSet</code> vs <code>TreeSet</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
@@ -283,6 +284,7 @@ hash=2 tree=1</code></pre></figure>
       <p class="lede">A Set stores unique values with no duplicates, while HashSet, LinkedHashSet, and TreeSet differ in ordering.</p>
       <ul class="meta">
         <li>6 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=hashset">hashset</a> <a class="tag" href="../../../search/?tag=treeset">treeset</a> <a class="tag" href="../../../search/?tag=hashcode">hashcode</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-deduplication-without-index-access">Deduplication without index access</a></li><li><a href="#en-tracing-hashcode-and-equals-inside-hashset">Tracing <code>hashCode()</code> and <code>equals()</code> inside <code>HashSet</code></a></li><li><a href="#en-hashset-vs-linkedhashset-vs-treeset"><code>HashSet</code> vs <code>LinkedHashSet</code> vs <code>TreeSet</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>

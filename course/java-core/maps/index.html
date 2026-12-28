@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Map key-value pairs ko fast lookup (HashMap mein O(1) average) ke liye store karta hai, aur same key par dubara put purani value replace kar deta hai.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=hashmap">hashmap</a> <a class="tag" href="../../../search/?tag=treemap">treemap</a> <a class="tag" href="../../../search/?tag=buckets">buckets</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-safe-reads-aur-null-unbox-karne-par-crash-kyun-hota-hai">Safe reads aur <code>null</code> unbox karne par crash kyun hota hai</a></li><li><a href="#hi-entryset-se-loop-aur-roz-ke-map-helpers"><code>entrySet()</code> se loop aur roz ke <code>Map</code> helpers</a></li><li><a href="#hi-memory-mein-hashmap-kaise-chalta-hai-buckets-collisions-aur-trees">Memory mein <code>HashMap</code> kaise chalta hai: buckets, collisions, aur trees</a></li><li><a href="#hi-hashmap-linkedhashmap-treemap-aur-concurrenthashmap"><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, aur <code>ConcurrentHashMap</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
@@ -270,6 +271,7 @@ aman -&gt; VIEWER
       <p class="lede">A map stores key-value pairs for fast lookup (O(1) average in HashMap), where putting an existing key replaces its value.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=hashmap">hashmap</a> <a class="tag" href="../../../search/?tag=treemap">treemap</a> <a class="tag" href="../../../search/?tag=buckets">buckets</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-safe-reads-and-why-unboxing-null-crashes">Safe reads and why unboxing <code>null</code> crashes</a></li><li><a href="#en-iterating-with-entryset-and-everyday-map-helpers">Iterating with <code>entrySet()</code> and everyday <code>Map</code> helpers</a></li><li><a href="#en-tracing-hashmap-in-memory-buckets-collisions-and-trees">Tracing <code>HashMap</code> in memory: buckets, collisions, and trees</a></li><li><a href="#en-hashmap-linkedhashmap-treemap-and-concurrenthashmap"><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, and <code>ConcurrentHashMap</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
