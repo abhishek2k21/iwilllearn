@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -76,17 +76,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -94,12 +94,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">SDET</p><ol class="chapter-nav"><li><a href="../../../course/testing-basics/">Software Testing Fundamentals</a></li><li><a href="../../../course/ui-automation/">UI Automation with Selenium &amp; Playwright</a></li><li><a href="../../../course/api-testing/">API Testing with Postman &amp; REST Assured</a></li><li><a href="../../../course/test-frameworks/">Test Frameworks: JUnit 5 &amp; TestNG</a><ol class="chapter-nav"><li><a href="../../../course/test-frameworks/junit5-structure/" data-chapter-link="test-frameworks/junit5-structure"><span class="num">01</span><span class="nav-title"><span class="lang-hi">JUnit 5 Structure</span><span class="lang-en">JUnit 5 Structure</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/test-frameworks/assertions/" data-chapter-link="test-frameworks/assertions"><span class="num">02</span><span class="nav-title"><span class="lang-hi">Assertions</span><span class="lang-en">Assertions</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/test-frameworks/data-driven/" aria-current="page" data-chapter-link="test-frameworks/data-driven"><span class="num">03</span><span class="nav-title"><span class="lang-hi">Data-Driven Tests</span><span class="lang-en">Data-Driven Tests</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/test-frameworks/parallel-runs/" data-chapter-link="test-frameworks/parallel-runs"><span class="num">04</span><span class="nav-title"><span class="lang-hi">Parallel Runs</span><span class="lang-en">Parallel Runs</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/test-frameworks/testng/" data-chapter-link="test-frameworks/testng"><span class="num">05</span><span class="nav-title"><span class="lang-hi">TestNG</span><span class="lang-en">TestNG</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/test-frameworks/mockito/" data-chapter-link="test-frameworks/mockito"><span class="num">06</span><span class="nav-title"><span class="lang-hi">Mockito</span><span class="lang-en">Mockito</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><a href="../../../course/performance-testing/">Performance Testing with JMeter &amp; k6</a></li><li><a href="../../../course/testing-cicd/">Testing in CI/CD</a></li><li><a href="../../../course/sdet-project/">SDET Project: Desk suite</a></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -134,11 +134,11 @@
       <p class="interview-mode__prompt" lang="en">The same add logic needs checking for many input pairs. In 90 seconds: how do parameterized tests help, and how do you keep a failing row identifiable?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">I will copy the test method for each input and change values. It is simple and if one fails we know which method failed.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">One @ParameterizedTest method fed by @CsvSource rows like 2,2,4 and 0,5,5 runs each row as its own invocation, so coverage grows by adding a line, not a method. I name invocations with the inputs so a red row says which pair broke. Rows stay independent with no shared state; the trade-off is debugging inside a loop-like report, which the named rows and one-behaviour-per-method rule keep manageable.</p>
         </div>
       </div>
@@ -220,11 +220,11 @@ adds(3, 3, 6): pass</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">The same add logic needs checking for many input pairs. In 90 seconds: how do parameterized tests help, and how do you keep a failing row identifiable?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">I will copy the test method for each input and change values. It is simple and if one fails we know which method failed.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">One @ParameterizedTest method fed by @CsvSource rows like 2,2,4 and 0,5,5 runs each row as its own invocation, so coverage grows by adding a line, not a method. I name invocations with the inputs so a red row says which pair broke. Rows stay independent with no shared state; the trade-off is debugging inside a loop-like report, which the named rows and one-behaviour-per-method rule keep manageable.</p>
         </div>
       </div>
