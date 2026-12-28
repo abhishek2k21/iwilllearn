@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=chmod">chmod</a> <a class="tag" href="../../../search/?tag=umask">umask</a> <a class="tag" href="../../../search/?tag=permissions">permissions</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-numbers-aur-ek-slot">Numbers aur ek slot</a></li><li><a href="#hi-directory-ka-x-aur-file-ka-x">Directory ka x, aur file ka x</a></li><li><a href="#hi-owner-aur-umask">Owner aur umask</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Galat file mode rakhne se koi aur user aapka secret padh sakta hai, ya aap khud apni script nahi chala paate. Agar aap sirf <code>chmod 777</code> use karte hain, to script world-writable ho jaati hai aur koi bhi use badal sakta hai. Interviews mein <code>644</code>, <code>755</code>, aur directory par <code>x</code> ka matlab poocha jaata hai. Asli kaam mein loose permissions par SSH private key reject ho jaati hai, aur bina sticky bit wale shared folder mein koi bhi doosre ki file delete kar sakta hai—yeh chapter kernel ke usi check ko samjhata hai.</p>
@@ -181,8 +183,10 @@ ls -l ~/demo/deploy.sh</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=linux">linux</a> <a class="tag" href="../../../search/?tag=chmod">chmod</a> <a class="tag" href="../../../search/?tag=umask">umask</a> <a class="tag" href="../../../search/?tag=permissions">permissions</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-numbers-and-one-slot">Numbers and one slot</a></li><li><a href="#en-x-on-a-directory-and-x-on-a-file">x on a directory, and x on a file</a></li><li><a href="#en-owner-and-umask">Owner and umask</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A wrong file mode can expose a secret to other users or block you from running your own script. If you only reach for <code>chmod 777</code>, you leave scripts world-writable for anyone on the machine to alter. Interviewers ask what <code>644</code> and <code>755</code> mean and what <code>x</code> means on a directory. In production, SSH rejects a private key with loose permissions, and a shared directory without the sticky bit lets one user delete another user's files—this chapter explains how the kernel checks those bits.</p>
@@ -261,6 +265,6 @@ ls -l ~/demo/deploy.sh</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

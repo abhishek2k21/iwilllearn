@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=localdate">localdate</a> <a class="tag" href="../../../search/?tag=localtime">localtime</a> <a class="tag" href="../../../search/?tag=period">period</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-immutability-1-based-months-aur-deterministic-clocks-ko-trace-karna">Immutability, 1-based months, aur deterministic clocks ko trace karna</a></li><li><a href="#hi-saalon-ke-paar-period-ko-trace-karna">Saalon ke paar <code>Period</code> ko trace karna</a></li><li><a href="#hi-formatting-parsing-aur-yyyy-banaam-yyyy-ka-year-trap">Formatting, parsing, aur <code>yyyy</code> banaam <code>YYYY</code> ka year trap</a></li><li><a href="#hi-sahi-javatime-type-kaise-chunein">Sahi <code>java.time</code> type kaise chunein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aapne kabhi Java ki purani <code>java.util.Date</code> aur <code>Calendar</code> classes par kaam kiya hai, to aapko pata hoga ki date bugs kitne irritating hote the: months <code>0</code> se shuru hote the (<code>11</code> ka matlab December hota tha), dates ke saath chupchap time-zone chipka rehta tha, aur object mutable hone ki wajah se do threads ek hi <code>Date</code> ko kharab kar sakte the.</p>
@@ -232,8 +234,10 @@ WEDNESDAY
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=localdate">localdate</a> <a class="tag" href="../../../search/?tag=localtime">localtime</a> <a class="tag" href="../../../search/?tag=period">period</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tracing-immutability-1-based-months-and-deterministic-clocks">Tracing immutability, 1-based months, and deterministic clocks</a></li><li><a href="#en-tracing-period-across-year-boundaries">Tracing <code>Period</code> across year boundaries</a></li><li><a href="#en-formatting-parsing-and-the-yyyy-vs-yyyy-year-trap">Formatting, parsing, and the <code>yyyy</code> vs. <code>YYYY</code> year trap</a></li><li><a href="#en-choosing-the-right-javatime-type">Choosing the right <code>java.time</code> type</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you ever worked with Java's old <code>java.util.Date</code> and <code>Calendar</code>, you already know why developers dreaded date bugs: months were 0-indexed so <code>11</code> meant December, dates silently carried hidden time-zone offsets, and calling a setter mutated the object in place—so two threads sharing one <code>Date</code> could corrupt each other's timestamps.</p>
@@ -363,6 +367,6 @@ WEDNESDAY
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

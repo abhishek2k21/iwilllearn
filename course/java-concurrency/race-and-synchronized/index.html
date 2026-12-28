@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=race">race</a> <a class="tag" href="../../../search/?tag=synchronized">synchronized</a> <a class="tag" href="../../../search/?tag=happens-before">happens-before</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-teen-steps-ek-slot">Teen steps, ek slot</a></li><li><a href="#hi-monitor-ek-object-hai">Monitor ek object hai</a></li><li><a href="#hi-sirf-write-ko-lock-karna-kaafi-nahi-hai">Sirf write ko lock karna kaafi nahi hai</a></li><li><a href="#hi-volatile-visibility-deta-hai-atomicity-nahi">volatile visibility deta hai, atomicity nahi</a></li><li><a href="#hi-do-locks-ko-ek-order-chahiye">Do locks ko ek order chahiye</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Shared counters chup-chaap updates kho dete hain. Koi exception throw nahi hota, aur lucky run sahi jawab print bhi kar sakta hai jabki bug code mein abhi bhi hai. Interviewer poochta hai ki lost update kya hai, kaun sa object monitor hai, aur kya <code>volatile</code> <code>count++</code> ko theek kar deta hai. Asli job mein do requests ek hi account balance padhti hain aur dono us purani read ke basis par naya balance wapas likh deti hain, isliye ek payment gayab ho jaata hai.</p>
@@ -209,8 +211,10 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=race">race</a> <a class="tag" href="../../../search/?tag=synchronized">synchronized</a> <a class="tag" href="../../../search/?tag=happens-before">happens-before</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-three-steps-one-slot">Three steps, one slot</a></li><li><a href="#en-the-monitor-is-an-object">The monitor is an object</a></li><li><a href="#en-locking-only-the-write-is-not-enough">Locking only the write is not enough</a></li><li><a href="#en-volatile-gives-visibility-not-atomicity">volatile gives visibility, not atomicity</a></li><li><a href="#en-two-locks-need-one-order">Two locks need one order</a></li><li><a href="#en-production-trade-offs">Production trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Shared counters lose updates silently. No exception is thrown, and a lucky run can even print the right answer while the bug is still in the code. Interviewers ask what a lost update is, which object acts as the monitor, and whether <code>volatile</code> fixes <code>count++</code>. Where you'll see this in a real job: two requests read the same account balance and both write back a new balance based on that stale read, so one payment disappears.</p>
@@ -317,6 +321,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

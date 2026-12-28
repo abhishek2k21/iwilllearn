@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=comparable">comparable</a> <a class="tag" href="../../../search/?tag=comparator">comparator</a> <a class="tag" href="../../../search/?tag=sort">sort</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-comparablet-se-natural-order-define-karna"><code>Comparable&lt;T&gt;</code> se natural order define karna</a></li><li><a href="#hi-comparatort-se-alag-sort-rules-lagana"><code>Comparator&lt;T&gt;</code> se alag sort rules lagana</a></li><li><a href="#hi-comparable-vs-comparator"><code>Comparable</code> vs. <code>Comparator</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab aap <code>ArrayList&lt;String&gt;</code> ya <code>ArrayList&lt;Integer&gt;</code> ko <code>Collections.sort</code> mein daalte ho, Java use turant sort kar deta hai. Lekin yahi cheez apni custom <code>Card</code> ya <code>Order</code> class par try karo, to compiler wahi rok deta hai—kyunki Java ko kaise pata chalega ki aap cards ko <code>id</code> se sort karna chahte ho, <code>marks</code> se, ya kisi aur field se?</p>
@@ -264,8 +266,10 @@ L20</code></pre></figure>
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=comparable">comparable</a> <a class="tag" href="../../../search/?tag=comparator">comparator</a> <a class="tag" href="../../../search/?tag=sort">sort</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-defining-natural-order-with-comparablet">Defining natural order with <code>Comparable&lt;T&gt;</code></a></li><li><a href="#en-plugging-in-alternate-rules-with-comparatort">Plugging in alternate rules with <code>Comparator&lt;T&gt;</code></a></li><li><a href="#en-comparable-vs-comparator"><code>Comparable</code> vs. <code>Comparator</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When you pass an <code>ArrayList&lt;String&gt;</code> or <code>ArrayList&lt;Integer&gt;</code> to <code>Collections.sort</code>, Java sorts it immediately. Try the same thing with your own <code>Card</code> or <code>Order</code> class, and the compiler stops you cold—Java has no way of knowing whether you want cards ordered by <code>id</code>, by <code>marks</code>, or by something else entirely.</p>
@@ -427,6 +431,6 @@ L20</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=atomic">atomic</a> <a class="tag" href="../../../search/?tag=compare-and-set">compare-and-set</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-addandget-andar-loop-hai">addAndGet andar loop hai</a></li><li><a href="#hi-volatile-latest-value-dikhata-hai-increment-nahi-bachata">volatile latest value dikhata hai, increment nahi bachata</a></li><li><a href="#hi-ek-variable-ek-kahani">Ek variable, ek kahani</a></li><li><a href="#hi-aba-problem-value-wahi-history-alag">ABA problem: value wahi, history alag</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>synchronized</code> poora block ek waqt par ek thread ko deta hai, jo sirf ek number update karne ke liye zaroorat se zyada bhaari pad sakta hai. <code>AtomicInteger</code> wahi read, add, aur write bina monitor lock ke ek atomic step mein karta hai. Interviewer aksar isko <code>volatile</code> se mix karke poochta hai kyunki dono latest value dikhane ki baat karte hain. Asli job mein jab do requests ek shared counter badhati hain, to <code>volatile</code> par likha <code>++</code> ek request ka update kho sakta hai.</p>
@@ -225,8 +227,10 @@ A
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=atomic">atomic</a> <a class="tag" href="../../../search/?tag=compare-and-set">compare-and-set</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-addandget-is-a-loop-inside">addAndGet is a loop inside</a></li><li><a href="#en-volatile-shows-the-latest-value-it-does-not-save-an-increment">volatile shows the latest value, it does not save an increment</a></li><li><a href="#en-one-variable-one-story">One variable, one story</a></li><li><a href="#en-the-aba-problem-same-value-different-history">The ABA problem: same value, different history</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>synchronized</code> hands an entire block to one thread at a time, which can be heavier than necessary when the only job is updating a single number. <code>AtomicInteger</code> performs that read, add, and write as one indivisible operation without a monitor lock. Interviewers often test the difference between <code>AtomicInteger</code> and <code>volatile</code>, because both deal with seeing the latest value. Where you'll see this in a real job: multiple requests increment a shared counter, and using <code>++</code> on a <code>volatile</code> field silently drops updates.</p>
@@ -349,6 +353,6 @@ A
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=deadlock">deadlock</a> <a class="tag" href="../../../search/?tag=livelock">livelock</a> <a class="tag" href="../../../search/?tag=lock-order">lock-order</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-circle-tab-banta-hai-jab-order-ulta-ho">Circle tab banta hai jab order ulta ho</a></li><li><a href="#hi-chaar-shartein-ek-practical-tod">Chaar shartein, ek practical tod</a></li><li><a href="#hi-livelock-chalta-rehta-hai-aage-nahi-badhta">Livelock chalta rehta hai, aage nahi badhta</a></li><li><a href="#hi-asli-code-mein-deadlock-dhoondhna-aur-todna">Asli code mein deadlock dhoondhna aur todna</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab do threads do locks ko ulte order mein leti hain, to dono ek doosre ka intezaar karti reh jaati hain aur <code>join()</code> kabhi return nahi hota. Build aise program par atak jaayega, isliye ulta order yahan run nahi kiya gaya hai. Interviewer aksar is cycle, lock ordering, aur deadlock vs livelock ka farak poochta hai. Asli job mein do services transfer ke dauran accounts lock karti hain, aur har request locks ko ek hi fixed order mein leti hai taaki poori queue hamesha ke liye jam na ho.</p>
@@ -253,8 +255,10 @@ done</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=deadlock">deadlock</a> <a class="tag" href="../../../search/?tag=livelock">livelock</a> <a class="tag" href="../../../search/?tag=lock-order">lock-order</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-circle-appears-when-the-order-is-reversed">The circle appears when the order is reversed</a></li><li><a href="#en-four-conditions-one-practical-break">Four conditions, one practical break</a></li><li><a href="#en-livelock-keeps-moving-and-does-not-move-forward">Livelock keeps moving and does not move forward</a></li><li><a href="#en-finding-one-and-breaking-one-in-real-code">Finding one, and breaking one in real code</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When two threads acquire two locks in opposite orders, they can end up waiting on each other forever so <code>join()</code> never returns. A build would hang on that code, which is why the reversed order is explained here rather than executed. Interviewers ask you to name the cycle, explain lock ordering, and contrast deadlock with livelock. Where you'll see this in a real job: two services lock pairs of accounts during transfers, so every request must acquire account locks in one consistent order to keep the queue from freezing permanently.</p>
@@ -405,6 +409,6 @@ done</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

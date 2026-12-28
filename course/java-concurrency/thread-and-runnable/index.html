@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=runnable">runnable</a> <a class="tag" href="../../../search/?tag=start">start</a> <a class="tag" href="../../../search/?tag=join">join</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-object-banta-hai-schedule-baad-mein-aata-hai">Pehle object banta hai, schedule baad mein aata hai</a></li><li><a href="#hi-chhah-thread-states-exact-naam">Chhah thread states, exact naam</a></li><li><a href="#hi-join-woh-wait-hai-jo-print-ko-stable-rakhta-hai">join woh wait hai jo print ko stable rakhta hai</a></li><li><a href="#hi-daemon-threads-process-ko-zinda-nahi-rakhti">Daemon threads process ko zinda nahi rakhti</a></li><li><a href="#hi-interrupt-request-karo-zabardasti-nahi">Interrupt: request karo, zabardasti nahi</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Beginner ki zyada tar thread galtiyaan teen calls ko mix karne se hoti hain: <code>run()</code>, <code>start()</code> aur <code>join()</code>. Galat call ya to kaam aapki apni thread par chala deti hai, ya exception throw karti hai, ya worker ke likhne se pehle result padh leti hai. Interviewer thread states ke exact naam aur interrupt ka matlab poochta hai. Asli job mein request ka kaam ek task object mein rehta hai, isliye baad mein wahi task thread pool ko de sakte ho bina use dobara likhe.</p>
@@ -235,8 +237,10 @@ restored, flag now true</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=runnable">runnable</a> <a class="tag" href="../../../search/?tag=start">start</a> <a class="tag" href="../../../search/?tag=join">join</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-object-comes-first-the-schedule-comes-after">The object comes first, the schedule comes after</a></li><li><a href="#en-the-six-thread-states-exact-names">The six thread states, exact names</a></li><li><a href="#en-join-is-the-wait-that-keeps-the-print-stable">join is the wait that keeps the print stable</a></li><li><a href="#en-daemon-threads-do-not-keep-the-process-alive">Daemon threads do not keep the process alive</a></li><li><a href="#en-interrupts-ask-do-not-force">Interrupts: ask, do not force</a></li><li><a href="#en-production-trade-offs">Production trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Most beginner thread bugs come from mixing up three calls: <code>run()</code>, <code>start()</code>, and <code>join()</code>. Calling the wrong one either runs the work on your own thread, throws an exception, or reads a result before the worker has written it. Interviewers ask for the exact thread state names and what an interrupt does. Where you'll see this in a real job: a request's work lives in a task object, so you can later hand the same task to a thread pool without rewriting it.</p>
@@ -369,6 +373,6 @@ restored, flag now true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

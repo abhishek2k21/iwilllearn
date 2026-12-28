@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=if">if</a> <a class="tag" href="../../../search/?tag=else">else</a> <a class="tag" href="../../../search/?tag=switch">switch</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-java-if-ke-andar-sirf-boolean-hi-kyun-maangta-hai">Java <code>if (...)</code> ke andar sirf <code>boolean</code> hi kyun maangta hai?</a></li><li><a href="#hi-else-if-mein-narrow-condition-pehle-rakhne-ka-rule"><code>else if</code> mein narrow condition pehle rakhne ka rule</a></li><li><a href="#hi-classic-switch-fall-through-vs-modern-arrow-switch-case-">Classic <code>switch</code> fall-through vs modern arrow <code>switch</code> (<code>case -&gt;</code>)</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho aapne age-check likha jahan 18 ya usse bade log vote kar sakte hain, par galti se <code>age &gt;= 18</code> ki jagah <code>age &gt; 18</code> likh diya. Jo banda aaj hi 18 ka hua hai, system use gate se wapas bhej dega. Ya phir ek classic <code>switch</code> mein order status handle karte waqt ek <code>break</code> bhool gaye—aur ek hi order par &quot;payment received&quot; aur &quot;order cancelled&quot; dono notifications chali gayin.</p>
@@ -247,8 +249,10 @@ pass</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=if">if</a> <a class="tag" href="../../../search/?tag=else">else</a> <a class="tag" href="../../../search/?tag=switch">switch</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-java-refuses-anything-except-boolean-inside-if">Why Java refuses anything except <code>boolean</code> inside <code>if (...)</code></a></li><li><a href="#en-ordering-else-if-chains-from-narrowest-to-broadest">Ordering <code>else if</code> chains from narrowest to broadest</a></li><li><a href="#en-classic-switch-fall-through-vs-modern-arrow-switch-case-">Classic <code>switch</code> fall-through vs modern arrow <code>switch</code> (<code>case -&gt;</code>)</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Imagine writing an age-check rule where anyone 18 or older can vote, and you accidentally type <code>age &gt; 18</code> instead of <code>age &gt;= 18</code>. Someone who is literally 18 gets turned away at the gate. Or picture a classic <code>switch</code> block on an order status where you forget one <code>break</code>—suddenly a single order fires both the &quot;payment received&quot; and &quot;order cancelled&quot; notifications.</p>
@@ -393,6 +397,6 @@ pass</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
