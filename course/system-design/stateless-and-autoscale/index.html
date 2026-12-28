@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Session ko shared store mein rakho taaki koi bhi replica kisi bhi user ko serve kare, phir CPU, RPS ya queue depth par draining aur cooldown ke saath autoscale karo.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=stateless">stateless</a> <a class="tag" href="../../../search/?tag=session">session</a> <a class="tag" href="../../../search/?tag=autoscale">autoscale</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-session-kahan-rahe-teen-options">Session kahan rahe: teen options</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-pods-queue-aur-session-memory">Estimation: pods, queue aur session memory</a></li><li><a href="#hi-code-mein-session-routing">Code mein session routing</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -243,6 +244,7 @@ peak 3000 rps, 500 per pod -&gt; 6 pods</code></pre></figure>
       <p class="lede">Externalize sessions to a shared store so any replica can serve any user, then autoscale on CPU, RPS, or queue depth with draining and cooldowns.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=stateless">stateless</a> <a class="tag" href="../../../search/?tag=session">session</a> <a class="tag" href="../../../search/?tag=autoscale">autoscale</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-where-the-session-lives-three-options">Where the session lives: three options</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-pods-queue-and-session-memory">Estimation: pods, queue, and session memory</a></li><li><a href="#en-session-routing-in-code">Session routing in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

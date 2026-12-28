@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Vertical vs horizontal scaling, stateless nodes, database bottleneck aur Amdahl's law: 400 req/s wale 7 nodes 2,500 req/s sambhaalte hain, N+1 ke saath 8.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=scalability">scalability</a> <a class="tag" href="../../../search/?tag=vertical">vertical</a> <a class="tag" href="../../../search/?tag=horizontal">horizontal</a> <a class="tag" href="../../../search/?tag=stateless">stateless</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-vertical-vs-horizontal-ek-table">Vertical vs horizontal, ek table</a></li><li><a href="#hi-statelessness-horizontal-ki-keemat-hai">Statelessness horizontal ki keemat hai</a></li><li><a href="#hi-database-agla-bottleneck-banta-hai">Database agla bottleneck banta hai</a></li><li><a href="#hi-amdahls-law-aur-coordination-ka-kharcha">Amdahl's law aur coordination ka kharcha</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-fleet-ka-size">Estimation: fleet ka size</a></li><li><a href="#hi-code-mein-capacity-aur-amdahl">Code mein capacity aur Amdahl</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -246,6 +247,7 @@ shared state, node B sees: Abhishek</code></pre></figure>
       <p class="lede">Vertical vs horizontal scaling, stateless nodes, the database bottleneck, and Amdahl's law: 7 nodes of 400 req/s cover 2,500 req/s, 8 with N+1.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=scalability">scalability</a> <a class="tag" href="../../../search/?tag=vertical">vertical</a> <a class="tag" href="../../../search/?tag=horizontal">horizontal</a> <a class="tag" href="../../../search/?tag=stateless">stateless</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-vertical-vs-horizontal-one-table">Vertical vs horizontal, one table</a></li><li><a href="#en-statelessness-is-the-price-of-horizontal">Statelessness is the price of horizontal</a></li><li><a href="#en-the-database-becomes-the-next-bottleneck">The database becomes the next bottleneck</a></li><li><a href="#en-amdahls-law-and-coordination-overhead">Amdahl's law and coordination overhead</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-sizing-the-fleet">Estimation: sizing the fleet</a></li><li><a href="#en-capacity-and-amdahl-in-code">Capacity and Amdahl in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

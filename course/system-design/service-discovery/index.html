@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Services ke liye reception board: stable naam se woh addresses jo abhi zinda hain — registry, heartbeat, health check aur purani cache ke jaal ke saath.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=discovery">discovery</a> <a class="tag" href="../../../search/?tag=health">health</a> <a class="tag" href="../../../search/?tag=registry">registry</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-register-heartbeat-expire">Register, heartbeat, expire</a></li><li><a href="#hi-health-check-zinda-hona-aur-ready-hona-alag-hai">Health check: zinda hona aur ready hona alag hai</a></li><li><a href="#hi-client-side-aur-server-side-discovery">Client-side aur server-side discovery</a></li><li><a href="#hi-registry-jo-milengi-eureka-consul-etcd">Registry jo milengi: Eureka, Consul, etcd</a></li><li><a href="#hi-dns-woh-cache-jo-aapke-haath-mein-nahi">DNS: woh cache jo aapke haath mein nahi</a></li><li><a href="#hi-jab-registry-ya-network-fail-ho">Jab registry ya network fail ho</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-detection-aur-refresh-mil-kar-stale-khidki-hai">Estimation: detection aur refresh mil kar stale khidki hai</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -252,6 +253,7 @@ dns window longer by=10s</code></pre></figure>
       <p class="lede">A reception board for services: a stable name maps to the addresses alive right now, through registries, heartbeats, health checks, and stale-cache traps.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=discovery">discovery</a> <a class="tag" href="../../../search/?tag=health">health</a> <a class="tag" href="../../../search/?tag=registry">registry</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-register-heartbeat-expire">Register, heartbeat, expire</a></li><li><a href="#en-health-checks-alive-is-not-the-same-as-ready">Health checks: alive is not the same as ready</a></li><li><a href="#en-client-side-versus-server-side-discovery">Client-side versus server-side discovery</a></li><li><a href="#en-registries-you-will-meet-eureka-consul-etcd">Registries you will meet: Eureka, Consul, etcd</a></li><li><a href="#en-dns-is-discovery-with-a-cache-you-do-not-control">DNS is discovery with a cache you do not control</a></li><li><a href="#en-when-the-registry-or-network-fails">When the registry or network fails</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-detection-plus-refresh-is-your-stale-window">Estimation: detection plus refresh is your stale window</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

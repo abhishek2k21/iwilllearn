@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -119,6 +119,7 @@
       <p class="lede">Type parameter call ka type yaad rakhta hai. any se alag hai. Constraint minimum shape maangta hai, aur runtime pe type erase ho jaata hai.</p>
       <ul class="meta">
         <li>19 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=generics">generics</a> <a class="tag" href="../../../search/?tag=constraint">constraint</a> <a class="tag" href="../../../search/?tag=erasure">erasure</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-any-ki-jagah">1. any ki jagah</a><ol><li><a href="#hi-11-problem-any-ke-saath">1.1 Problem any ke saath</a></li><li><a href="#hi-12-type-parameter">1.2 Type parameter</a></li></ol></li><li><a href="#hi-2-box">2. Box</a><ol><li><a href="#hi-21-wrap-aur-read">2.1 Wrap aur read</a></li><li><a href="#hi-22-list-helper">2.2 List helper</a></li></ol></li><li><a href="#hi-3-constraint">3. Constraint</a><ol><li><a href="#hi-31-extends-shape">3.1 extends shape</a></li><li><a href="#hi-32-buri-value-bahar">3.2 Buri value bahar</a></li></ol></li><li><a href="#hi-4-kab-likhein">4. Kab likhein</a><ol><li><a href="#hi-41-identity-aur-first">4.1 Identity aur first</a></li><li><a href="#hi-42-kab-na-jodein">4.2 Kab na jodein</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
@@ -246,6 +247,7 @@ rejected</code></pre></figure>
       <p class="lede">A type parameter remembers the caller's type. It is different from any. A constraint asks for a minimum shape, and the type is erased at runtime.</p>
       <ul class="meta">
         <li>19 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=generics">generics</a> <a class="tag" href="../../../search/?tag=constraint">constraint</a> <a class="tag" href="../../../search/?tag=erasure">erasure</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-instead-of-any">1. Instead of any</a><ol><li><a href="#en-11-the-problem-with-any">1.1 The problem with any</a></li><li><a href="#en-12-a-type-parameter">1.2 A type parameter</a></li></ol></li><li><a href="#en-2-a-box">2. A box</a><ol><li><a href="#en-21-wrap-and-read">2.1 Wrap and read</a></li><li><a href="#en-22-a-list-helper">2.2 A list helper</a></li></ol></li><li><a href="#en-3-a-constraint">3. A constraint</a><ol><li><a href="#en-31-extends-a-shape">3.1 extends a shape</a></li><li><a href="#en-32-a-bad-value-stays-out">3.2 A bad value stays out</a></li></ol></li><li><a href="#en-4-when-to-write-one">4. When to write one</a><ol><li><a href="#en-41-identity-and-first">4.1 Identity and first</a></li><li><a href="#en-42-when-not-to-add-one">4.2 When not to add one</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>

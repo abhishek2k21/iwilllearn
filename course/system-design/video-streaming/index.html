@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Transcoding ladder ka kharcha, 4-second segments, 2,500 kbps par ABR rung ka chunav, CDN hit ratio, aur live banaam VOD latency, estimation ke hisaab ke saath.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=hls">hls</a> <a class="tag" href="../../../search/?tag=bitrate">bitrate</a> <a class="tag" href="../../../search/?tag=segment">segment</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-pipeline-kaise-kaam-karti-hai">Pipeline kaise kaam karti hai</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-ladder-ka-kharcha-storage-cdn">Estimation: ladder ka kharcha, storage, CDN</a></li><li><a href="#hi-code-mein-abr-rung-ka-chunav">Code mein ABR rung ka chunav</a></li><li><a href="#hi-code-mein-segment-aur-cdn-ka-hisaab">Code mein segment aur CDN ka hisaab</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -260,6 +261,7 @@ origin at 90% hit: 15.0 Gbps</code></pre></figure>
       <p class="lede">Transcoding ladder cost, 4-second segments, ABR rung choice at 2,500 kbps, CDN hit ratio, and live versus VOD latency, with estimation math.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=hls">hls</a> <a class="tag" href="../../../search/?tag=bitrate">bitrate</a> <a class="tag" href="../../../search/?tag=segment">segment</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-how-the-pipeline-works">How the pipeline works</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-ladder-cost-storage-cdn">Estimation: ladder cost, storage, CDN</a></li><li><a href="#en-abr-rung-choice-in-code">ABR rung choice in code</a></li><li><a href="#en-segment-and-cdn-math-in-code">Segment and CDN math in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

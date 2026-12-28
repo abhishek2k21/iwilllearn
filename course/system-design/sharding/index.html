@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Shard key ka chunav, range vs hash vs directory sharding, hot shard aur celebrity problem, resharding ki takleef, aur cross-shard joins aur transactions.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=shard">shard</a> <a class="tag" href="../../../search/?tag=shard-key">shard-key</a> <a class="tag" href="../../../search/?tag=hot-shard">hot-shard</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-rows-rakhne-ke-teen-tareeke">Rows rakhne ke teen tareeke</a></li><li><a href="#hi-shard-key-chunna">Shard key chunna</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-capacity-aur-skew">Estimation: capacity aur skew</a></li><li><a href="#hi-code-mein-routing-aur-skew">Code mein routing aur skew</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -194,10 +195,10 @@ shard 3 holds 2 users</code></pre></figure>
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4 -&gt; 5 shards: 80 of 100 keys move
-4 -&gt; 8 shards: 50 of 100 keys move</code></pre></figure>
+4 -&gt; 8 shards: 48 of 100 keys move</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
 <p>Route karo: 1, 5, 9 shard 1 par; 2, 42 shard 2 par; 3, 55 shard 3 par; 4 shard 0 par. Counts [1, 3, 2, 2] hain. Aath users mein yeh chhote sample ka jama hona hai, toota hash nahi; lakhon faili ids par counts barabar hote hain. Celebrity problem alag hai: perfect counts par bhi ek user ka traffic shard par haavi ho sakta hai.</p>
-<p>Resharding mein 4 → 5 jaana 80 keys hilata hai, kyunki <code>key % 5</code> kam hi <code>key % 4</code> ke barabar hota hai. Dugna 4 → 8, 50 hilata hai: remainder mod 8, 4 se kam wali rehti hain, baaki hilti hain. Modulo ke liye &quot;ek shard jodna&quot; takleef wala case hai — wahi jise consistent hashing ya logical shards naram karte hain: wahan 4 mein ek node jodne par lagbhag 1/5 keys hilti hain, 4/5 nahi.</p>
+<p>Resharding mein 4 → 5 jaana 80 keys hilata hai, kyunki <code>key % 5</code> kam hi <code>key % 4</code> ke barabar hota hai. Dugna 4 → 8, 48 hilata hai: remainder mod 8, 4 se kam wali rehti hain, baaki hilti hain. Exactly aadha nahi hai kyunki 100, 8 ka multiple nahi hai — residues 0–3, 13-13 baar aate hain (extra keys 96–99), isliye 52 keys rehti hain aur 48 hilti hain. Modulo ke liye &quot;ek shard jodna&quot; takleef wala case hai — wahi jise consistent hashing ya logical shards naram karte hain: wahan 4 mein ek node jodne par lagbhag 1/5 keys hilti hain, 4/5 nahi.</p>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Timestamp ya auto-increment id range par shard karna, taaki har naya write sabse nayi shard par gire.</li><li>Bahut jaldi shard karna: indexes, caching, read replicas, aur badi machine khatm hone se pehle tumne woh operational takleef khareed li jiski capacity tumhe chahiye hi nahi thi.</li><li>Maan lena ki joins, foreign keys, aur unique constraints shards ke paar ab bhi chalte hain.</li><li>Bina logical-shard layer ke <code>key % N</code> plan karna, phir pata chalna ki growth matlab zyadaatar data hilana hai.</li><li>Bhoolna ki har shard ko ab bhi replicas, backups, aur schema migrations chahiye — ab shard count se guna hokar.</li><li><code>country</code> jaisi low-cardinality key chunna aur pata chalna ki teen shards lagbhag sab kuch rakhe hain.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -229,6 +230,7 @@ shard 3 holds 2 users</code></pre></figure>
       <p class="lede">Shard key choice, range vs hash vs directory sharding, hot shards and the celebrity problem, resharding pain, and cross-shard joins and transactions.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=shard">shard</a> <a class="tag" href="../../../search/?tag=shard-key">shard-key</a> <a class="tag" href="../../../search/?tag=hot-shard">hot-shard</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-three-ways-to-place-rows">Three ways to place rows</a></li><li><a href="#en-choosing-the-shard-key">Choosing the shard key</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-capacity-and-skew">Estimation: capacity and skew</a></li><li><a href="#en-routing-and-skew-in-code">Routing and skew in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
@@ -305,10 +307,10 @@ shard 3 holds 2 users</code></pre></figure>
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4 -&gt; 5 shards: 80 of 100 keys move
-4 -&gt; 8 shards: 50 of 100 keys move</code></pre></figure>
+4 -&gt; 8 shards: 48 of 100 keys move</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
 <p>Routing each user: 1 % 4 = 1, 2 % 4 = 2, 3 % 4 = 3, 4 % 4 = 0, 5 % 4 = 1, 9 % 4 = 1, 42 % 4 = 2 (4 × 10 = 40, remainder 2), 55 % 4 = 3. The counts are [1, 3, 2, 2]: shard 1 holds users 1, 5, and 9 — three of eight users, while shard 0 holds one. With only eight users this is small-sample clustering, not a broken hash; with millions of well-spread ids the counts even out. The celebrity problem is different: even with perfect counts, one user's traffic can dominate its shard.</p>
-<p>In the resharding program, growing 4 → 5 shards moves 80 of 100 keys, because <code>key % 5</code> rarely equals <code>key % 4</code>. Doubling 4 → 8 moves 50 of 100: keys whose remainder mod 8 is under 4 keep their shard, the rest move. So &quot;adding one shard&quot; is the painful case for modulo, and it is exactly the case consistent hashing or logical shards are built to soften — adding one node to 4 there moves about 1/5 of keys, not 4/5.</p>
+<p>In the resharding program, growing 4 → 5 shards moves 80 of 100 keys, because <code>key % 5</code> rarely equals <code>key % 4</code>. Doubling 4 → 8 moves 48 of 100: keys whose remainder mod 8 is under 4 keep their shard, the rest move. It is not exactly half because 100 is not a multiple of 8 — residues 0–3 occur 13 times each (the extra keys 96–99), so 52 keys stay and 48 move. So &quot;adding one shard&quot; is the painful case for modulo, and it is exactly the case consistent hashing or logical shards are built to soften — adding one node to 4 there moves about 1/5 of keys, not 4/5.</p>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Sharding by timestamp or auto-increment id range, so every new write lands on the newest shard.</li><li>Sharding too early: before indexes, caching, read replicas, and a bigger machine are exhausted, you have bought operational pain for capacity you did not need.</li><li>Assuming joins, foreign keys, and unique constraints still work across shards.</li><li>Planning <code>key % N</code> with no logical-shard layer, then discovering growth means moving most of the data.</li><li>Forgetting each shard still needs replicas, backups, and schema migrations — now multiplied by the shard count.</li><li>Picking a low-cardinality key like <code>country</code> and discovering three shards hold almost everything.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

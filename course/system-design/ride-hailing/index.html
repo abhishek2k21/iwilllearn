@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">100,000 drivers har 4 seconds mein ping karein to 25,000 location writes/s bante hain; geo-index paas ke drivers dhoondhta hai, phir atomic claim ek car deta hai.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=dispatch">dispatch</a> <a class="tag" href="../../../search/?tag=geohash">geohash</a> <a class="tag" href="../../../search/?tag=surge">surge</a> <a class="tag" href="../../../search/?tag=eta">eta</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-geo-index-geohash-quadtree-s2-aur-h3">Geo-index: geohash, quadtree, S2 aur H3</a></li><li><a href="#hi-matching-radius-badhana-aur-atomic-claim">Matching: radius badhana aur atomic claim</a></li><li><a href="#hi-eta-dispatch-nahi-hai">ETA dispatch nahi hai</a></li><li><a href="#hi-surge-pricing-imaandaari-se">Surge pricing, imaandaari se</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-ilaaj">Failure modes aur ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -287,6 +288,7 @@ surge 2.50x, fare 50000 paise</code></pre></figure>
       <p class="lede">100,000 drivers pinging every 4 seconds is 25,000 location writes/s; a geo-index finds nearby drivers, then an atomic claim assigns one car.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=dispatch">dispatch</a> <a class="tag" href="../../../search/?tag=geohash">geohash</a> <a class="tag" href="../../../search/?tag=surge">surge</a> <a class="tag" href="../../../search/?tag=eta">eta</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-geo-index-geohash-quadtree-s2-and-h3">Geo-index: geohash, quadtree, S2 and H3</a></li><li><a href="#en-matching-radius-expansion-and-the-atomic-claim">Matching: radius expansion and the atomic claim</a></li><li><a href="#en-eta-is-not-dispatch">ETA is not dispatch</a></li><li><a href="#en-surge-pricing-honestly">Surge pricing, honestly</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

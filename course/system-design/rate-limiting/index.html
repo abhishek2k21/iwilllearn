@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Token bucket, leaky bucket aur fixed vs sliding windows burst ke hisaab ke saath, 429 aur Retry-After, per-user/IP/API-key fairness, aur edge vs app placement.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=rate-limit">rate-limit</a> <a class="tag" href="../../../search/?tag=token-bucket">token-bucket</a> <a class="tag" href="../../../search/?tag=leaky-bucket">leaky-bucket</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-chaar-algorithms-ek-table">Chaar algorithms, ek table</a></li><li><a href="#hi-burst-ka-hisaab-numbers-ke-saath">Burst ka hisaab, numbers ke saath</a></li><li><a href="#hi-na-kehna-429-aur-headers">Na kehna: 429 aur headers</a></li><li><a href="#hi-caller-kaun-hai-fairness-keys">Caller kaun hai: fairness keys</a></li><li><a href="#hi-limit-kahan-rehti-hai-edge-vs-app">Limit kahan rehti hai: edge vs app</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-numbers-aapko-kis-par-baandhte-hain">Estimation: numbers aapko kis par baandhte hain</a></li><li><a href="#hi-code-mein-token-bucket">Code mein token bucket</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -244,6 +245,7 @@ total spilled 3 held 4</code></pre></figure>
       <p class="lede">Token bucket, leaky bucket, and fixed vs sliding windows with burst math, 429 with Retry-After, per-user/IP/API-key fairness, and edge vs app placement.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=rate-limit">rate-limit</a> <a class="tag" href="../../../search/?tag=token-bucket">token-bucket</a> <a class="tag" href="../../../search/?tag=leaky-bucket">leaky-bucket</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-four-algorithms-one-table">Four algorithms, one table</a></li><li><a href="#en-burst-math-with-numbers">Burst math, with numbers</a></li><li><a href="#en-saying-no-429-and-headers">Saying no: 429 and headers</a></li><li><a href="#en-who-is-the-caller-fairness-keys">Who is the caller: fairness keys</a></li><li><a href="#en-where-the-limit-lives-edge-vs-app">Where the limit lives: edge vs app</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-what-the-numbers-commit-you-to">Estimation: what the numbers commit you to</a></li><li><a href="#en-token-bucket-in-code">Token bucket in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

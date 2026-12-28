@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -119,6 +119,7 @@
       <p class="lede">Ek value kai shapes rakh sakti hai. typeof, equality, aur in operator usme se ek shape chhodte hain. Yeh narrowing hai.</p>
       <ul class="meta">
         <li>20 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=union">union</a> <a class="tag" href="../../../search/?tag=narrowing">narrowing</a> <a class="tag" href="../../../search/?tag=discriminant">discriminant</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-kai-shapes">1. Kai shapes</a><ol><li><a href="#hi-11-union-ka-matlab">1.1 Union ka matlab</a></li><li><a href="#hi-12-literal-status">1.2 Literal status</a></li></ol></li><li><a href="#hi-2-narrow-karne-ke-tools">2. Narrow karne ke tools</a><ol><li><a href="#hi-21-typeof">2.1 typeof</a></li><li><a href="#hi-22-in-operator">2.2 in operator</a></li></ol></li><li><a href="#hi-3-tag-wali-union">3. Tag wali union</a><ol><li><a href="#hi-31-discriminant">3.1 Discriminant</a></li><li><a href="#hi-32-bachi-hui-case">3.2 Bachi hui case</a></li></ol></li><li><a href="#hi-4-galat-narrow">4. Galat narrow</a><ol><li><a href="#hi-41-test-jo-narrow-nahi-karta">4.1 Test jo narrow nahi karta</a></li><li><a href="#hi-42-safe-kaam-andar">4.2 Safe kaam andar</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
@@ -248,6 +249,7 @@ rejected</code></pre></figure>
       <p class="lede">One value can have several shapes. typeof, equality, and the in operator leave one shape. That is narrowing.</p>
       <ul class="meta">
         <li>20 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=union">union</a> <a class="tag" href="../../../search/?tag=narrowing">narrowing</a> <a class="tag" href="../../../search/?tag=discriminant">discriminant</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-several-shapes">1. Several shapes</a><ol><li><a href="#en-11-what-a-union-means">1.1 What a union means</a></li><li><a href="#en-12-a-literal-status">1.2 A literal status</a></li></ol></li><li><a href="#en-2-tools-for-narrowing">2. Tools for narrowing</a><ol><li><a href="#en-21-typeof">2.1 typeof</a></li><li><a href="#en-22-the-in-operator">2.2 The in operator</a></li></ol></li><li><a href="#en-3-a-tagged-union">3. A tagged union</a><ol><li><a href="#en-31-the-discriminant">3.1 The discriminant</a></li><li><a href="#en-32-the-leftover-case">3.2 The leftover case</a></li></ol></li><li><a href="#en-4-a-narrow-that-does-not-count">4. A narrow that does not count</a><ol><li><a href="#en-41-a-test-that-does-not-narrow">4.1 A test that does not narrow</a></li><li><a href="#en-42-safe-work-stays-inside">4.2 Safe work stays inside</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>

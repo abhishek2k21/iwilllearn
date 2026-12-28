@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Mahine ke 100M naye links matlab lagbhag 40 writes/s, aur 100 reads per write par lagbhag 3,900 reads/s; 7 base-62 characters se lagbhag 3.5 trillion codes bante hain, 5 saal ke 6B links ke liye.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=redirect">redirect</a> <a class="tag" href="../../../search/?tag=base62">base62</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-api-design">API design</a></li><li><a href="#hi-code-banana-teen-options">Code banana: teen options</a></li><li><a href="#hi-storage">Storage</a></li><li><a href="#hi-redirect-301-ya-302">Redirect: 301 ya 302</a></li><li><a href="#hi-cache-abuse-alias-expiry-analytics">Cache, abuse, alias, expiry, analytics</a></li><li><a href="#hi-bottlenecks-scaling-failure-modes">Bottlenecks, scaling, failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -323,6 +324,7 @@ size: 2</code></pre></figure>
       <p class="lede">100M new links a month is about 40 writes/s and, at 100 reads per write, about 3,900 reads/s; 7 base-62 characters give about 3.5 trillion codes for 6B links in 5 years.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=redirect">redirect</a> <a class="tag" href="../../../search/?tag=base62">base62</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-api-design">API design</a></li><li><a href="#en-making-the-code-three-options">Making the code: three options</a></li><li><a href="#en-storage">Storage</a></li><li><a href="#en-redirect-301-or-302">Redirect: 301 or 302</a></li><li><a href="#en-cache-abuse-alias-expiry-analytics">Cache, abuse, alias, expiry, analytics</a></li><li><a href="#en-bottlenecks-scaling-failure-modes">Bottlenecks, scaling, failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

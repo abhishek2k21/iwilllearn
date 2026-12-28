@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Polite URL frontier, Bloom-filter dedup aur inverted index: 1 billion pages 30 din mein, lagbhag 386 pages per second, bina kisi host ko hammer kiye.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=crawler">crawler</a> <a class="tag" href="../../../search/?tag=frontier">frontier</a> <a class="tag" href="../../../search/?tag=inverted-index">inverted-index</a> <a class="tag" href="../../../search/?tag=bloom-filter">bloom-filter</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-requirements-pehle">Requirements pehle</a></li><li><a href="#hi-estimation-hisaab-ke-saath">Estimation, hisaab ke saath</a></li><li><a href="#hi-frontier-priority-pehle-politeness-hamesha">Frontier: priority pehle, politeness hamesha</a></li><li><a href="#hi-robotstxt-dns-aur-chhupe-bottlenecks">robots.txt, DNS aur chhupe bottlenecks</a></li><li><a href="#hi-dedup-seen-set-bloom-filter-content-copies">Dedup: seen-set, Bloom filter, content copies</a></li><li><a href="#hi-trap-urls-freshness-aur-coverage">Trap URLs, freshness aur coverage</a></li><li><a href="#hi-trade-offs-ek-table-mein">Trade-offs ek table mein</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -285,6 +286,7 @@ blog.com/3 maybeSeen=true (never inserted)</code></pre></figure>
       <p class="lede">A polite URL frontier, Bloom-filter dedup, and an inverted index: crawling 1 billion pages in 30 days at about 386 pages per second without hammering any host.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=crawler">crawler</a> <a class="tag" href="../../../search/?tag=frontier">frontier</a> <a class="tag" href="../../../search/?tag=inverted-index">inverted-index</a> <a class="tag" href="../../../search/?tag=bloom-filter">bloom-filter</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-the-frontier-priority-first-politeness-always">The frontier: priority first, politeness always</a></li><li><a href="#en-robotstxt-dns-and-quiet-bottlenecks">robots.txt, DNS, and quiet bottlenecks</a></li><li><a href="#en-dedup-seen-set-bloom-filter-content-copies">Dedup: seen-set, Bloom filter, content copies</a></li><li><a href="#en-trap-urls-freshness-and-coverage">Trap URLs, freshness, and coverage</a></li><li><a href="#en-trade-offs-in-one-table">Trade-offs in one table</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

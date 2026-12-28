@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Relational, document, key-value, wide-column aur graph stores ka access pattern, joins, transactions aur scaling par muqabla, join-versus-embed hisaab ke saath.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=nosql">nosql</a> <a class="tag" href="../../../search/?tag=postgres">postgres</a> <a class="tag" href="../../../search/?tag=jsonb">jsonb</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-paanch-families-ek-table">Paanch families, ek table</a></li><li><a href="#hi-scaling-imaandaari-se">Scaling, imaandaari se</a></li><li><a href="#hi-joins-embedding-aur-duplication">Joins, embedding aur duplication</a></li><li><a href="#hi-transactions-aur-consistency">Transactions aur consistency</a></li><li><a href="#hi-postgres-jsonb-kab-kaafi-hai">Postgres JSONB kab kaafi hai</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-join-versus-embed">Estimation: join versus embed</a></li><li><a href="#hi-code-mein-join-versus-embed">Code mein join versus embed</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -259,6 +260,7 @@ sql txn after crash: A=1000 B=500 total=1500</code></pre></figure>
       <p class="lede">Relational, document, key-value, wide-column, and graph stores compared by access pattern, joins, transactions, and scaling, with join-versus-embed math.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=nosql">nosql</a> <a class="tag" href="../../../search/?tag=postgres">postgres</a> <a class="tag" href="../../../search/?tag=jsonb">jsonb</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-five-families-one-table">Five families, one table</a></li><li><a href="#en-scaling-honestly">Scaling, honestly</a></li><li><a href="#en-joins-embedding-and-duplication">Joins, embedding, and duplication</a></li><li><a href="#en-transactions-and-consistency">Transactions and consistency</a></li><li><a href="#en-when-postgres-jsonb-is-enough">When Postgres JSONB is enough</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-join-versus-embed">Estimation: join versus embed</a></li><li><a href="#en-join-versus-embed-in-code">Join versus embed in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
