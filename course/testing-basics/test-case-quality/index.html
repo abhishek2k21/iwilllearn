@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=test-case">test-case</a> <a class="tag" href="../../../search/?tag=expected">expected</a> <a class="tag" href="../../../search/?tag=atomic">atomic</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your test cases pass review but new joiners cannot execute them. In 90 seconds: what makes a case useful, from title to expected result?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Test case should have steps and expected result. If title is Test login and steps are written, anyone can execute it.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The title states behaviour, e.g. login with expired password shows reset link, steps are short and ordered, and the expected result is judgeable by another person without asking me. One case checks one behaviour, so a failure names one defect instead of three. I include the exact data and preconditions; the trade-off is writing time up front, repaid when execution, automation, and audits reuse the case without tribal knowledge.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-title-behaviour-bole">Title behaviour bole</a></li><li><a href="#hi-expected-judge-ho-sake">Expected judge ho sake</a></li><li><a href="#hi-ek-case-ek-behaviour">Ek case, ek behaviour</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Doosra insaan aapka test case tabhi bharose ke saath chala sakta hai jab title behaviour bataye aur expected result ka sirf ek hi matlab nikle. &quot;Works&quot; jaise shabd pe do log do alag faisle kar lete hain, aur agar size aur price ek hi case mein mila diye jaayein to fail hone par pata nahi chalta ki kaun sa rule toota. Interviews mein ek case mein ek behaviour aur judge hone layak expected result poochha jaata hai—asli job mein <code>Cart line shows size S</code> har kisi ke liye same pass ya fail batata hai, jabki <code>works</code> kabhi nahi.</p>
@@ -174,10 +194,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=test-case">test-case</a> <a class="tag" href="../../../search/?tag=expected">expected</a> <a class="tag" href="../../../search/?tag=atomic">atomic</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your test cases pass review but new joiners cannot execute them. In 90 seconds: what makes a case useful, from title to expected result?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Test case should have steps and expected result. If title is Test login and steps are written, anyone can execute it.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The title states behaviour, e.g. login with expired password shows reset link, steps are short and ordered, and the expected result is judgeable by another person without asking me. One case checks one behaviour, so a failure names one defect instead of three. I include the exact data and preconditions; the trade-off is writing time up front, repaid when execution, automation, and audits reuse the case without tribal knowledge.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-title-names-the-behaviour">The title names the behaviour</a></li><li><a href="#en-the-expected-result-can-be-judged">The expected result can be judged</a></li><li><a href="#en-one-case-one-behaviour">One case, one behaviour</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Another teammate can run your test case reliably only when its title names the behaviour and its expected result has a single, unambiguous meaning. A vague expectation like &quot;works&quot; invites two people to reach two different verdicts, and lumping size and price into one case hides which rule actually broke when the test turns red. Interviewers look for one behaviour per case with a judgeable expected result—on a real team, &quot;Cart line shows size S&quot; means the exact same pass or fail to everyone, whereas &quot;works&quot; never does.</p>

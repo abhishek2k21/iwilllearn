@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=props">props</a> <a class="tag" href="../../../search/?tag=parent">parent</a> <a class="tag" href="../../../search/?tag=default">default</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A child component mutates its props object to fix a price, and missing optional fields crash the page. In 90 seconds: what is the props contract, and how do defaults and callbacks keep it clean?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Props are data passed from parent to child. Child should not change props; parent passes updated value, and defaults handle missing fields.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Props are read-only input: the parent owns the data, the child renders it and reports events upward through callbacks. Mutating props breaks the one-way flow and makes renders unpredictable. Optional fields get explicit defaults at destructuring so undefined never reaches the UI, and children prop handles composition instead of config-object sprawl. Guard: if a child needs to change a value, that value is state and belongs to an owner.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-input-object">1. Input object</a><ol><li><a href="#hi-11-props-padhna">1.1 Props padhna</a></li><li><a href="#hi-12-attribute-se-field">1.2 Attribute se field</a></li></ol></li><li><a href="#hi-2-read-only">2. Read only</a><ol><li><a href="#hi-21-wapas-mat-likho">2.1 Wapas mat likho</a></li><li><a href="#hi-22-default">2.2 Default</a></li></ol></li><li><a href="#hi-3-children">3. children</a><ol><li><a href="#hi-31-andar-ka-content">3.1 Andar ka content</a></li><li><a href="#hi-32-sirf-jaani-hui-fields">3.2 Sirf jaani hui fields</a></li></ol></li><li><a href="#hi-4-naya-render">4. Naya render</a><ol><li><a href="#hi-41-phir-se-call">4.1 Phir se call</a></li><li><a href="#hi-42-naam-se-padho">4.2 Naam se padho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Props woh input object hai jo parent component ko deta hai, aur component un fields ko padh kar apna UI description banata hai. Swiggy dish card naam, price aur <code>veg</code> flag leta hai, aur hamara sample <code>Idli:40:veg</code> print karta hai. JSX mein <code>name=&quot;Idli&quot;</code> <code>props.name</code> ban jaata hai, jabki number ke liye curly braces chahiye hote hain—jaise <code>price={40}</code>—taaki woh text na reh jaye. Child ko <code>props</code> ko read-only maanna chahiye, kyunki unhe badalna us parent ke liye problem khadi kar sakta hai jiske paas abhi bhi wahi object hai. Hamesha parent ki ownership aur child ke read-only view ko alag rakho.</p>
@@ -243,10 +263,30 @@ Idli:0:no-note</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=props">props</a> <a class="tag" href="../../../search/?tag=parent">parent</a> <a class="tag" href="../../../search/?tag=default">default</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A child component mutates its props object to fix a price, and missing optional fields crash the page. In 90 seconds: what is the props contract, and how do defaults and callbacks keep it clean?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Props are data passed from parent to child. Child should not change props; parent passes updated value, and defaults handle missing fields.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Props are read-only input: the parent owns the data, the child renders it and reports events upward through callbacks. Mutating props breaks the one-way flow and makes renders unpredictable. Optional fields get explicit defaults at destructuring so undefined never reaches the UI, and children prop handles composition instead of config-object sprawl. Guard: if a child needs to change a value, that value is state and belongs to an owner.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-input-object">1. The input object</a><ol><li><a href="#en-11-reading-props">1.1 Reading props</a></li><li><a href="#en-12-from-attribute-to-field">1.2 From attribute to field</a></li></ol></li><li><a href="#en-2-read-only">2. Read only</a><ol><li><a href="#en-21-do-not-write-back">2.1 Do not write back</a></li><li><a href="#en-22-a-default">2.2 A default</a></li></ol></li><li><a href="#en-3-children">3. children</a><ol><li><a href="#en-31-content-inside">3.1 Content inside</a></li><li><a href="#en-32-only-known-fields">3.2 Only known fields</a></li></ol></li><li><a href="#en-4-a-new-render">4. A new render</a><ol><li><a href="#en-41-called-again">4.1 Called again</a></li><li><a href="#en-42-read-by-name">4.2 Read by name</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Props are the input object a parent passes into a component, and the component reads those fields to build its UI description. A Swiggy dish card receives a name, a price, and a <code>veg</code> flag, and our sample prints <code>Idli:40:veg</code>. In JSX, <code>name=&quot;Idli&quot;</code> becomes <code>props.name</code>, while a number needs curly braces like <code>price={40}</code> so it stays a number rather than text. The child must treat <code>props</code> as read-only, because mutating them would surprise the parent that still holds the same object. Always keep the parent's ownership separate from the child's read-only view.</p>

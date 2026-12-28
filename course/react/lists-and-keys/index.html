@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=list">list</a> <a class="tag" href="../../../search/?tag=key">key</a> <a class="tag" href="../../../search/?tag=map">map</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A reorderable todo list loses checkbox state and input text when items move, because keys are array indexes. In 90 seconds: how do keys drive reconciliation, and when is index acceptable?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We map over array and give key as index or id. Key helps React identify items, so list updates correctly when items are added or removed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Keys tell React which item is which across renders, so state follows the item, not the position. Index keys break that identity on reorder or delete: state sticks to the slot and lands on the wrong row. I use stable server ids, never random values, which remount everything each render. Index is acceptable only for a static list that never reorders, filters, or holds per-row state.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-map">1. map</a><ol><li><a href="#hi-11-ek-array">1.1 Ek array</a></li><li><a href="#hi-12-hook-map-mein-nahi">1.2 Hook map mein nahi</a></li></ol></li><li><a href="#hi-2-stable-key">2. Stable key</a><ol><li><a href="#hi-21-id-key">2.1 Id key</a></li><li><a href="#hi-22-index-key">2.2 Index key</a></li></ol></li><li><a href="#hi-3-kharab-keys">3. Kharab keys</a><ol><li><a href="#hi-31-random">3.1 Random</a></li><li><a href="#hi-32-key-prop-nahi-hai">3.2 key prop nahi hai</a></li></ol></li><li><a href="#hi-4-khaali-list">4. Khaali list</a><ol><li><a href="#hi-41-empty-alag-hai">4.1 Empty alag hai</a></li><li><a href="#hi-42-bolo-kaise">4.2 Bolo kaise</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>React mein list elements ka ek array hoti hai—aam taur par <code>.map()</code> se bani hui—jahan har element ko ek <code>key</code> chahiye taaki React renders ke beech same item ko pehchan sake. <code>Idli</code> aur <code>Dosa</code> wali Flipkart cart <code>a:Idli,b:Dosa</code> print karti hai, aur list ko reverse karne ke baad bhi woh IDs unhi product naamon ke saath rehti hain. <code>key</code> screen par nahi dikhti; yeh React ke liye ek internal hint hai, isliye agar ID screen par dikhani ho to use normal prop ki tarah alag se pass karo. <code>.map()</code> ke andar kabhi hook call mat karo kyunki hooks top level par rehte hain—agar har row ko apni state chahiye to uska apna component banao.</p>
@@ -243,10 +263,30 @@ console.log(line([items[1], items[0]]));</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=list">list</a> <a class="tag" href="../../../search/?tag=key">key</a> <a class="tag" href="../../../search/?tag=map">map</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A reorderable todo list loses checkbox state and input text when items move, because keys are array indexes. In 90 seconds: how do keys drive reconciliation, and when is index acceptable?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We map over array and give key as index or id. Key helps React identify items, so list updates correctly when items are added or removed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Keys tell React which item is which across renders, so state follows the item, not the position. Index keys break that identity on reorder or delete: state sticks to the slot and lands on the wrong row. I use stable server ids, never random values, which remount everything each render. Index is acceptable only for a static list that never reorders, filters, or holds per-row state.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-map">1. map</a><ol><li><a href="#en-11-one-array">1.1 One array</a></li><li><a href="#en-12-no-hook-inside-map">1.2 No hook inside map</a></li></ol></li><li><a href="#en-2-a-stable-key">2. A stable key</a><ol><li><a href="#en-21-an-id-key">2.1 An id key</a></li><li><a href="#en-22-an-index-key">2.2 An index key</a></li></ol></li><li><a href="#en-3-bad-keys">3. Bad keys</a><ol><li><a href="#en-31-random">3.1 Random</a></li><li><a href="#en-32-key-is-not-a-prop">3.2 key is not a prop</a></li></ol></li><li><a href="#en-4-an-empty-list">4. An empty list</a><ol><li><a href="#en-41-empty-is-separate">4.1 Empty is separate</a></li><li><a href="#en-42-how-to-say-it">4.2 How to say it</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A list in React is an array of elements—usually built with <code>.map()</code>—where each element needs a <code>key</code> so React can match the same item across renders. A Flipkart cart containing <code>Idli</code> and <code>Dosa</code> prints <code>a:Idli,b:Dosa</code>, and after reversing the list, those IDs still travel with the same product names. The <code>key</code> is not displayed on screen; it is an internal hint to React, so if you need the ID visible, pass it as a normal prop as well. Never call hooks inside <code>.map()</code>, because hooks belong at the top level—instead, give each row its own component if it needs local hooks.</p>

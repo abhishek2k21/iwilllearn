@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=routing">routing</a> <a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=history">history</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design client routing for a shop: product pages, filtered lists, a not-found page, and back-button behavior. In 90 seconds: what goes in the path, what in the query, and how do you guard private routes?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We define routes for home, product, and cart pages. Product id comes from URL params, and filters can be stored in state or query string.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Identity goes in the path, like /products/42, while shareable view state like search and sort goes in the query so links reproduce the screen. Unknown paths render a real not-found route, and private routes check auth and redirect with a return URL. Trade-off: putting filters only in component state is simpler but breaks sharing and back-button expectations, which users notice immediately.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-path">1. Path</a><ol><li><a href="#hi-11-match">1.1 Match</a></li><li><a href="#hi-12-param">1.2 Param</a></li></ol></li><li><a href="#hi-2-query">2. Query</a><ol><li><a href="#hi-21-q">2.1 q</a></li><li><a href="#hi-22-filter-vs-id">2.2 Filter vs id</a></li></ol></li><li><a href="#hi-3-history">3. History</a><ol><li><a href="#hi-31-push-aur-replace">3.1 push aur replace</a></li><li><a href="#hi-32-link">3.2 Link</a></li></ol></li><li><a href="#hi-4-render">4. Render</a><ol><li><a href="#hi-41-screen">4.1 Screen</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Route woh rule hai jo URL padhta hai aur tay karta hai ki kaun sa component dikhana hai, taaki address bar hamesha screen se match kare. Google Maps <code>/</code> ke liye <code>home</code>, <code>/place/delhi</code> ke liye <code>place:delhi</code>, aur <code>/nope</code> ke liye <code>not-found</code> print karta hai. ID ko URL path mein rakhne se page refresh karne ya link share karne par bhi bilkul wahi jagah khulti hai. Asli router browser navigation events sunta hai, jabki hamara Node model sirf pure matching function chalata hai taaki CI use test kar sake. URL aur usse render hone wale component ko alag-alag samjho.</p>
@@ -251,10 +271,30 @@ empty</code></pre></figure>
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=routing">routing</a> <a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=history">history</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design client routing for a shop: product pages, filtered lists, a not-found page, and back-button behavior. In 90 seconds: what goes in the path, what in the query, and how do you guard private routes?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We define routes for home, product, and cart pages. Product id comes from URL params, and filters can be stored in state or query string.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Identity goes in the path, like /products/42, while shareable view state like search and sort goes in the query so links reproduce the screen. Unknown paths render a real not-found route, and private routes check auth and redirect with a return URL. Trade-off: putting filters only in component state is simpler but breaks sharing and back-button expectations, which users notice immediately.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-path">1. The path</a><ol><li><a href="#en-11-match">1.1 Match</a></li><li><a href="#en-12-a-param">1.2 A param</a></li></ol></li><li><a href="#en-2-the-query">2. The query</a><ol><li><a href="#en-21-q">2.1 q</a></li><li><a href="#en-22-filter-versus-id">2.2 Filter versus id</a></li></ol></li><li><a href="#en-3-history">3. History</a><ol><li><a href="#en-31-push-and-replace">3.1 push and replace</a></li><li><a href="#en-32-a-link">3.2 A link</a></li></ol></li><li><a href="#en-4-render">4. Render</a><ol><li><a href="#en-41-the-screen">4.1 The screen</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A route is a rule that reads the URL and decides which component to display so the address bar always matches the screen. Google Maps prints <code>home</code> for <code>/</code>, <code>place:delhi</code> for <code>/place/delhi</code>, and <code>not-found</code> for <code>/nope</code>. Placing the ID in the URL path ensures that refreshing or sharing the page opens the exact same place. While a real router listens to browser navigation events, our Node model runs the pure matching function so CI can test it. Keep the URL distinct from the component it renders.</p>

@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=lifting-state">lifting-state</a> <a class="tag" href="../../../search/?tag=props">props</a> <a class="tag" href="../../../search/?tag=shared">shared</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A temperature input in Celsius and one in Fahrenheit must stay in sync, and a sibling shows a boiling warning. In 90 seconds: where does state live, and what do you store versus derive?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We keep state in parent component and pass value and setter to both children as props, so both inputs show same updated value always.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source, say Celsius text, and derive Fahrenheit and the warning during render instead of storing three copies that can disagree. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-parent-yaad-rakhe">1. Parent yaad rakhe</a><ol><li><a href="#hi-11-ek-variable">1.1 Ek variable</a></li><li><a href="#hi-12-setter-prop">1.2 Setter prop</a></li></ol></li><li><a href="#hi-2-do-readers">2. Do readers</a><ol><li><a href="#hi-21-same-text">2.1 Same text</a></li><li><a href="#hi-22-derived-text">2.2 Derived text</a></li></ol></li><li><a href="#hi-3-kitna-upar">3. Kitna upar</a><ol><li><a href="#hi-31-nazdeek-parent">3.1 Nazdeek parent</a></li><li><a href="#hi-32-drilling">3.2 Drilling</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-home-se-airport">4.1 Home se Airport</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Lifting state ka matlab hai <code>useState</code> call ko upar us sabse nazdeek parent component mein le jana jise woh value ek se zyada children ke saath share karni ho. Uber trip flow mein <code>pickup</code> parent mein <code>&quot;Home&quot;</code> se <code>&quot;Airport&quot;</code> par update hota hai, aur child label wahi value padhta hai jo parent ke paas hoti hai. Agar ek edit ke baad do sibling components alag-alag pickup dikhayein, to dono apni alag state rakh rahe hain. Child memory ka maalik nahi hota—woh value aur setter dono props ke roop mein parent se leta hai.</p>
@@ -252,10 +272,30 @@ from:Ravi</code></pre></figure>
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=lifting-state">lifting-state</a> <a class="tag" href="../../../search/?tag=props">props</a> <a class="tag" href="../../../search/?tag=shared">shared</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A temperature input in Celsius and one in Fahrenheit must stay in sync, and a sibling shows a boiling warning. In 90 seconds: where does state live, and what do you store versus derive?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We keep state in parent component and pass value and setter to both children as props, so both inputs show same updated value always.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source, say Celsius text, and derive Fahrenheit and the warning during render instead of storing three copies that can disagree. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-parent-remembers">1. The parent remembers</a><ol><li><a href="#en-11-one-variable">1.1 One variable</a></li><li><a href="#en-12-a-setter-prop">1.2 A setter prop</a></li></ol></li><li><a href="#en-2-two-readers">2. Two readers</a><ol><li><a href="#en-21-the-same-text">2.1 The same text</a></li><li><a href="#en-22-derived-text">2.2 Derived text</a></li></ol></li><li><a href="#en-3-how-far-up">3. How far up</a><ol><li><a href="#en-31-the-closest-parent">3.1 The closest parent</a></li><li><a href="#en-32-drilling">3.2 Drilling</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-home-to-airport">4.1 Home to Airport</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Lifting state means moving a <code>useState</code> call up to the closest parent component that needs to share that value with multiple children. In an Uber trip flow, <code>pickup</code> starts at <code>&quot;Home&quot;</code> and updates to <code>&quot;Airport&quot;</code> in the parent, while the child label simply reads whatever the parent currently holds. If two sibling components ever display different pickups after a single edit, each one is holding its own separate state. The child does not own the memory—it receives the value and the setter as props from the parent.</p>

@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=jsx">jsx</a> <a class="tag" href="../../../search/?tag=create-element">create-element</a> <a class="tag" href="../../../search/?tag=expression">expression</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A new hire asks why JSX needs one root element, className instead of class, and braces for expressions. In 90 seconds: what does JSX compile to, and which mistakes does that explain?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">JSX lets us write HTML inside JavaScript. We use className because class is reserved, and curly braces for variables inside the markup.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">JSX compiles to element-creation calls, so a component returns one tree; fragments group siblings without adding DOM nodes. Attributes follow JavaScript naming, hence className and htmlFor, and braces embed expressions, not statements, so if and for do not belong inside. Trade-off: JSX mixes markup with logic, which is productive once you see it as function calls, and confusing if you treat it as HTML strings.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-tags-aur-call">1. Tags aur call</a><ol><li><a href="#hi-11-syntax">1.1 Syntax</a></li><li><a href="#hi-12-children">1.2 Children</a></li></ol></li><li><a href="#hi-2-expressions">2. Expressions</a><ol><li><a href="#hi-21-curly-braces">2.1 Curly braces</a></li><li><a href="#hi-22-classname">2.2 className</a></li></ol></li><li><a href="#hi-3-text-safe-rehta-hai">3. Text safe rehta hai</a><ol><li><a href="#hi-31-escape">3.1 Escape</a></li><li><a href="#hi-32-ek-parent">3.2 Ek parent</a></li></ol></li><li><a href="#hi-4-roz-ka-padhna">4. Roz ka padhna</a><ol><li><a href="#hi-41-line-padhna">4.1 Line padhna</a></li><li><a href="#hi-42-model-ki-seema">4.2 Model ki seema</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>JSX ek aisi syntax hai jo JavaScript ke andar HTML jaise tags likhne deti hai, aur compiler un tags ko ek function call mein badal deta hai jo element banata hai. Myntra title ko aise likha ja sakta hai: <code>function Title(props) { return &lt;h2&gt;{props.name}&lt;/h2&gt;; }</code>, jo ek <code>h2</code> element banata hai aur product ka naam uske andar rakhta hai. Neeche diya gaya sample JSX parse nahi karta, balki seedha <code>createElement</code> call karta hai aur <code>h2</code> aur <code>Kurta</code> print karta hai—yahi compiled call ki asli shape hai. Kyunki CI bina JSX compiler ke plain Node chalati hai, executable model plain JavaScript mein hai aur tag syntax prose mein inline code ke roop mein rakha gaya hai. Samjhate waqt source file ke tags aur unse banne wale function call ko hamesha alag-alag samjho.</p>
@@ -245,10 +265,30 @@ in stock</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=jsx">jsx</a> <a class="tag" href="../../../search/?tag=create-element">create-element</a> <a class="tag" href="../../../search/?tag=expression">expression</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A new hire asks why JSX needs one root element, className instead of class, and braces for expressions. In 90 seconds: what does JSX compile to, and which mistakes does that explain?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">JSX lets us write HTML inside JavaScript. We use className because class is reserved, and curly braces for variables inside the markup.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">JSX compiles to element-creation calls, so a component returns one tree; fragments group siblings without adding DOM nodes. Attributes follow JavaScript naming, hence className and htmlFor, and braces embed expressions, not statements, so if and for do not belong inside. Trade-off: JSX mixes markup with logic, which is productive once you see it as function calls, and confusing if you treat it as HTML strings.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-tags-and-a-call">1. Tags and a call</a><ol><li><a href="#en-11-the-syntax">1.1 The syntax</a></li><li><a href="#en-12-children">1.2 Children</a></li></ol></li><li><a href="#en-2-expressions">2. Expressions</a><ol><li><a href="#en-21-curly-braces">2.1 Curly braces</a></li><li><a href="#en-22-classname">2.2 className</a></li></ol></li><li><a href="#en-3-text-stays-text">3. Text stays text</a><ol><li><a href="#en-31-escape">3.1 Escape</a></li><li><a href="#en-32-one-parent">3.2 One parent</a></li></ol></li><li><a href="#en-4-reading-it-daily">4. Reading it daily</a><ol><li><a href="#en-41-reading-a-line">4.1 Reading a line</a></li><li><a href="#en-42-limit-of-the-model">4.2 Limit of the model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>JSX is a syntax that lets you write HTML-like tags inside JavaScript, and a compiler turns those tags into a function call that builds an element. A Myntra title can be written as <code>function Title(props) { return &lt;h2&gt;{props.name}&lt;/h2&gt;; }</code>, which declares an <code>h2</code> element and places the product name inside it. The runnable sample below does not parse JSX directly; instead, it calls <code>createElement</code> and prints <code>h2</code> and <code>Kurta</code>, which is the exact shape of that compiled call. Because CI runs plain Node without a JSX compiler, the executable model uses plain JavaScript while the tag syntax stays in prose as inline code. When explaining this, always distinguish the tags you write in source files from the function call they compile into.</p>

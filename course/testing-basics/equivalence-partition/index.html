@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=equivalence">equivalence</a> <a class="tag" href="../../../search/?tag=partition">partition</a> <a class="tag" href="../../../search/?tag=representative">representative</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">An age field accepts 18 to 60 and you cannot test every number. In 90 seconds: how does equivalence partitioning choose representatives, and when does a class split?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will test many ages like 20, 25, 30, 40 and 50 to be safe. More values means more confidence that age validation works.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Inputs the rule treats alike form one class: below 18, 18 to 60, above 60, so one representative per class, say 10, 30, and 70, gives the same signal as fifty values. I still add boundary values 17, 18, 60, 61 because edges are where treatment changes. A class splits when behaviour differs inside it, e.g. a senior discount at 50; testing every value wastes the budget that edge and negative cases need.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-treatment-ek-class">Ek treatment, ek class</a></li><li><a href="#hi-representative-poori-list-nahi">Representative, poori list nahi</a></li><li><a href="#hi-class-kab-toote">Class kab toote</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Range ke har ek number ke liye alag test case likhna time waste karta hai aur koi naya sawal nahi poochta—agar rule <code>40</code> aur <code>41</code> dono ko ek hi branch pe bhejta hai, to doosra run sirf pehli baat dohrata hai. Equivalence class unhi ek jaise inputs ka group hai, isliye interviews mein poori list ke bajaye ek representative maanga jaata hai. Asli job mein aap ek valid value aur har invalid side ki ek value likhte ho, taaki har naya case ek alag behaviour check kare.</p>
@@ -174,10 +194,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=equivalence">equivalence</a> <a class="tag" href="../../../search/?tag=partition">partition</a> <a class="tag" href="../../../search/?tag=representative">representative</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">An age field accepts 18 to 60 and you cannot test every number. In 90 seconds: how does equivalence partitioning choose representatives, and when does a class split?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will test many ages like 20, 25, 30, 40 and 50 to be safe. More values means more confidence that age validation works.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Inputs the rule treats alike form one class: below 18, 18 to 60, above 60, so one representative per class, say 10, 30, and 70, gives the same signal as fifty values. I still add boundary values 17, 18, 60, 61 because edges are where treatment changes. A class splits when behaviour differs inside it, e.g. a senior discount at 50; testing every value wastes the budget that edge and negative cases need.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-one-treatment-one-class">One treatment, one class</a></li><li><a href="#en-a-representative-not-the-whole-list">A representative, not the whole list</a></li><li><a href="#en-when-one-class-splits">When one class splits</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Writing a separate test case for every number in a range wastes time without asking a new question—if a rule sends both <code>40</code> and <code>41</code> down the exact same branch, the second run just repeats the first check. An equivalence class groups those identical inputs together so you only need one representative, which is what interviewers expect instead of an exhaustive list. On a real team, you pick one valid value and one value for each invalid side so every new test case actually exercises a different behaviour.</p>

@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=payments">payments</a> <a class="tag" href="../../../search/?tag=ledger">ledger</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design payments in 90 seconds: a client retries a charge three times with the same idempotency key while the first attempt is still processing. How many ledger lines exist at the end, and why?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We check if payment already exists for order before charging. If retry comes, we return previous status. Mostly duplicate charge will not happen because of this check in code.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Exactly one ledger line. The idempotency key is stored with a unique constraint before calling the gateway, so concurrent retries collide on that row instead of racing a check-then-charge. Retries return the stored outcome, including still-processing, and the ledger is append-only so the charge can be audited and reconciled.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-requirements">Requirements</a></li><li><a href="#hi-estimates">Estimates</a></li><li><a href="#hi-high-level-design">High-level design</a></li><li><a href="#hi-deep-dive">Deep dive</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Mobile network par jo payment request timeout ho jaati hai, client ya gateway use lagbhag pakka retry karega. Agar aapka backend har baar HTTP request aane par naya charge insert kar de, toh &quot;Pay&quot; button ke ek hi click par customer se teen baar paise kat sakte hain.</p>
@@ -174,10 +194,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=payments">payments</a> <a class="tag" href="../../../search/?tag=ledger">ledger</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design payments in 90 seconds: a client retries a charge three times with the same idempotency key while the first attempt is still processing. How many ledger lines exist at the end, and why?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We check if payment already exists for order before charging. If retry comes, we return previous status. Mostly duplicate charge will not happen because of this check in code.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Exactly one ledger line. The idempotency key is stored with a unique constraint before calling the gateway, so concurrent retries collide on that row instead of racing a check-then-charge. Retries return the stored outcome, including still-processing, and the ledger is append-only so the charge can be audited and reconciled.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-requirements">Requirements</a></li><li><a href="#en-estimates">Estimates</a></li><li><a href="#en-high-level-design">High-level design</a></li><li><a href="#en-deep-dive">Deep dive</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A payment request that times out over a mobile connection will almost certainly be retried by the client or gateway. If your backend inserts a new charge every time that HTTP request arrives, a customer can be charged three times for a single click of the &quot;Pay&quot; button.</p>

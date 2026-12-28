@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=effect">effect</a> <a class="tag" href="../../../search/?tag=useEffect">useEffect</a> <a class="tag" href="../../../search/?tag=rules-of-hooks">rules-of-hooks</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A chat component subscribes in useEffect, leaks listeners on every room change, and fetches data that could be derived during render. In 90 seconds: what belongs in an effect, and how do cleanup and dependencies work?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">useEffect runs after render for API calls and subscriptions. We add dependency array so it runs when values change, and cleanup removes listener.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Effects synchronize with external systems: subscriptions, timers, and network. Cleanup runs before re-running and on unmount, so each subscription is torn down exactly once. Derived values are computed during render, not stored via effect, which avoids an extra render pass. Dependencies must list everything the effect reads; a missing one is a stale-closure bug. Guard: if an effect only sets state from props, it probably should not exist.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-paint-ke-baad">1. Paint ke baad</a><ol><li><a href="#hi-11-effect-ki-definition">1.1 Effect ki definition</a></li><li><a href="#hi-12-cleanup">1.2 Cleanup</a></li></ol></li><li><a href="#hi-2-rules-of-hooks">2. Rules of hooks</a><ol><li><a href="#hi-21-top-level">2.1 Top level</a></li><li><a href="#hi-22-custom-hook">2.2 Custom hook</a></li></ol></li><li><a href="#hi-3-dependencies">3. Dependencies</a><ol><li><a href="#hi-31-array">3.1 Array</a></li><li><a href="#hi-32-loop-se-bacho">3.2 Loop se bacho</a></li></ol></li><li><a href="#hi-4-event-nahi">4. Event nahi</a><ol><li><a href="#hi-41-click-alag-hai">4.1 Click alag hai</a></li><li><a href="#hi-42-teen-rules-yaad">4.2 Teen rules yaad</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Effect woh code hai jo screen paint hone ke baad chalta hai, taaki aapka component timers, subscriptions ya network calls jaise external systems ke saath sync mein rahe—aur yeh ek cleanup function bhi return kar sakta hai. WhatsApp chat message thread screen par aane ke baad subscribe karta hai, aur hamara sample kaam shuru aur band hone par <code>subscribe,cleanup</code> print karta hai. Agar koi kaam user ke click se trigger hota hai, to woh event handler mein jaata hai; agar woh paint ke baad screen ko bahar ki duniya se sync karta hai, to woh <code>useEffect</code> mein jaata hai. Effects aur event handlers ko alag-alag samjho.</p>
@@ -251,10 +271,30 @@ useState,useEffect,useMemo</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=effect">effect</a> <a class="tag" href="../../../search/?tag=useEffect">useEffect</a> <a class="tag" href="../../../search/?tag=rules-of-hooks">rules-of-hooks</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A chat component subscribes in useEffect, leaks listeners on every room change, and fetches data that could be derived during render. In 90 seconds: what belongs in an effect, and how do cleanup and dependencies work?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">useEffect runs after render for API calls and subscriptions. We add dependency array so it runs when values change, and cleanup removes listener.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Effects synchronize with external systems: subscriptions, timers, and network. Cleanup runs before re-running and on unmount, so each subscription is torn down exactly once. Derived values are computed during render, not stored via effect, which avoids an extra render pass. Dependencies must list everything the effect reads; a missing one is a stale-closure bug. Guard: if an effect only sets state from props, it probably should not exist.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-after-paint">1. After paint</a><ol><li><a href="#en-11-the-effect-definition">1.1 The effect definition</a></li><li><a href="#en-12-cleanup">1.2 Cleanup</a></li></ol></li><li><a href="#en-2-rules-of-hooks">2. Rules of hooks</a><ol><li><a href="#en-21-top-level">2.1 Top level</a></li><li><a href="#en-22-a-custom-hook">2.2 A custom hook</a></li></ol></li><li><a href="#en-3-dependencies">3. Dependencies</a><ol><li><a href="#en-31-the-array">3.1 The array</a></li><li><a href="#en-32-avoid-a-loop">3.2 Avoid a loop</a></li></ol></li><li><a href="#en-4-not-an-event">4. Not an event</a><ol><li><a href="#en-41-a-click-is-different">4.1 A click is different</a></li><li><a href="#en-42-three-rules-to-remember">4.2 Three rules to remember</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>An effect is code that runs after the screen has painted, keeping your component in step with external systems such as timers, subscriptions, or network calls—and it can return a cleanup function. A WhatsApp chat subscribes after the message thread is on screen, and our sample prints <code>subscribe,cleanup</code> as that work starts and stops. If work is triggered by a user click, it belongs in an event handler; if it syncs the screen with the outside world after paint, it belongs in <code>useEffect</code>. Keep effects distinct from event handlers.</p>

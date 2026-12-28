@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=analytics">analytics</a> <a class="tag" href="../../../search/?tag=tracking">tracking</a> <a class="tag" href="../../../search/?tag=events">events</a> <a class="tag" href="../../../search/?tag=product">product</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">In 90 seconds, design the tracking plan for a checkout button: event name, properties, exactly when it fires, and who owns changes. Say what breaks if every developer names events their own way.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We will add an event on button click like checkout_clicked and send user id. Developers can add events as needed in their code and later we will see reports in the analytics tool.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The plan is written before code: a verb-object name like checkout_completed, properties such as order value and payment method, fired only after payment succeeds, not on click. One owner versions changes to the plan. Without it, three names for one action split the data and every funnel quietly undercounts.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-name-the-event">1. Name the event</a><ol><li><a href="#hi-11-verb-object">1.1 Verb object</a></li><li><a href="#hi-12-properties">1.2 Properties</a></li></ol></li><li><a href="#hi-2-when-it-fires">2. When it fires</a><ol><li><a href="#hi-21-after-success">2.1 After success</a></li><li><a href="#hi-22-version-the-plan">2.2 Version the plan</a></li></ol></li><li><a href="#hi-3-who-owns-it">3. Who owns it</a><ol><li><a href="#hi-31-owner">3.1 Owner</a></li><li><a href="#hi-32-qa-the-event">3.2 QA the event</a></li></ol></li><li><a href="#hi-4-read-the-json">4. Read the JSON</a><ol><li><a href="#hi-41-keys">4.1 Keys</a></li><li><a href="#hi-42-next">4.2 Next</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Tracking plan ek list hai: kaun sa event kab fire hoga aur kaun si properties saath jayengi. Bina plan ke har developer alag naam bhejta hai aur report toot jaati hai. order_placed ek lesson event hai. Myntra ke real orders ka count nahi hai. Yeh number lesson assumption hai, kisi dashboard ki live reading nahi, isliye use fact mat banana.</p>
@@ -235,10 +255,30 @@ no live count</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=analytics">analytics</a> <a class="tag" href="../../../search/?tag=tracking">tracking</a> <a class="tag" href="../../../search/?tag=events">events</a> <a class="tag" href="../../../search/?tag=product">product</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">In 90 seconds, design the tracking plan for a checkout button: event name, properties, exactly when it fires, and who owns changes. Say what breaks if every developer names events their own way.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We will add an event on button click like checkout_clicked and send user id. Developers can add events as needed in their code and later we will see reports in the analytics tool.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The plan is written before code: a verb-object name like checkout_completed, properties such as order value and payment method, fired only after payment succeeds, not on click. One owner versions changes to the plan. Without it, three names for one action split the data and every funnel quietly undercounts.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-name-the-event">1. Name the event</a><ol><li><a href="#en-11-verb-object">1.1 Verb object</a></li><li><a href="#en-12-properties">1.2 Properties</a></li></ol></li><li><a href="#en-2-when-it-fires">2. When it fires</a><ol><li><a href="#en-21-after-success">2.1 After success</a></li><li><a href="#en-22-version-the-plan">2.2 Version the plan</a></li></ol></li><li><a href="#en-3-who-owns-it">3. Who owns it</a><ol><li><a href="#en-31-owner">3.1 Owner</a></li><li><a href="#en-32-qa-the-event">3.2 QA the event</a></li></ol></li><li><a href="#en-4-read-the-json">4. Read the JSON</a><ol><li><a href="#en-41-keys">4.1 Keys</a></li><li><a href="#en-42-next">4.2 Next</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A tracking plan is a list: which event fires when, and which properties go with it. Without a plan every developer sends a different name and the report breaks. order_placed is a lesson event. It is not a count of Myntra's real orders. This number is a lesson assumption, not a live reading from a dashboard, so do not turn it into a fact.</p>

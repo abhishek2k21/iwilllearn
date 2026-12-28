@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=context">context</a> <a class="tag" href="../../../search/?tag=provider">provider</a> <a class="tag" href="../../../search/?tag=theme">theme</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Theme, locale, and the current user are prop-drilled through six levels, but putting everything in context made the whole app re-render. In 90 seconds: what belongs in context and how do you limit re-renders?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Context is for global data like theme and user, so we put shared values there and any component can read them without props passing.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Context fits low-frequency, widely read values like theme and locale; fast-changing state like form input or scroll position does not, because every consumer re-renders when the provider value identity changes. I split contexts by change frequency, memoize the provider value, and keep server data in a query cache instead. Guard: a missing provider should fail loudly with a clear error, not silently use a stale default.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-provider">1. Provider</a><ol><li><a href="#hi-11-andar-aur-bahar">1.1 Andar aur bahar</a></li><li><a href="#hi-12-fallback">1.2 Fallback</a></li></ol></li><li><a href="#hi-2-kab-use-karein">2. Kab use karein</a><ol><li><a href="#hi-21-door-ke-readers">2.1 Door ke readers</a></li><li><a href="#hi-22-alag-values">2.2 Alag values</a></li></ol></li><li><a href="#hi-3-hook">3. Hook</a><ol><li><a href="#hi-31-top-level">3.1 Top level</a></li><li><a href="#hi-32-update">3.2 Update</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-ek-sentence">4.1 Ek sentence</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Context aapko kisi provider ke neeche ke components tak value pahunchane deta hai, bina us prop ko beech ke har component se guzare. LinkedIn theme provider ke bahar <code>light</code> aur andar <code>dark</code> padhta hai, jise hamara sample <code>theme:light</code>, <code>theme:dark</code>, aur <code>theme:light</code> print karta hai. Jab sirf ek parent aur do paas ke children ko value chahiye ho, to state lift karke props pass karo; Context un values ke liye hai jinhe kai door ke components padhte hain. Kyunki <code>useContext</code> ek hook hai, use hamesha top level par call karo. Props aur Context ko alag-alag samjho.</p>
@@ -277,10 +297,30 @@ signed-out</code></pre></figure>
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=context">context</a> <a class="tag" href="../../../search/?tag=provider">provider</a> <a class="tag" href="../../../search/?tag=theme">theme</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Theme, locale, and the current user are prop-drilled through six levels, but putting everything in context made the whole app re-render. In 90 seconds: what belongs in context and how do you limit re-renders?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Context is for global data like theme and user, so we put shared values there and any component can read them without props passing.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Context fits low-frequency, widely read values like theme and locale; fast-changing state like form input or scroll position does not, because every consumer re-renders when the provider value identity changes. I split contexts by change frequency, memoize the provider value, and keep server data in a query cache instead. Guard: a missing provider should fail loudly with a clear error, not silently use a stale default.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-provider">1. The provider</a><ol><li><a href="#en-11-inside-and-outside">1.1 Inside and outside</a></li><li><a href="#en-12-the-fallback">1.2 The fallback</a></li></ol></li><li><a href="#en-2-when-to-use-it">2. When to use it</a><ol><li><a href="#en-21-distant-readers">2.1 Distant readers</a></li><li><a href="#en-22-separate-values">2.2 Separate values</a></li></ol></li><li><a href="#en-3-the-hook">3. The hook</a><ol><li><a href="#en-31-top-level">3.1 Top level</a></li><li><a href="#en-32-an-update">3.2 An update</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-one-sentence">4.1 One sentence</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Context lets you pass a value to components below a provider without threading that prop through every intermediate component. A LinkedIn theme reads <code>light</code> outside the provider and <code>dark</code> inside it, which our sample prints as <code>theme:light</code>, <code>theme:dark</code>, and <code>theme:light</code>. When only a parent and two nearby children need a value, lift state and pass props instead; reserve Context for values read by many distant components. Because <code>useContext</code> is a hook, always call it at the top level. Keep props distinct from Context.</p>

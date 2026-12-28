@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=distributed-cache">distributed-cache</a> <a class="tag" href="../../../search/?tag=hash">hash</a> <a class="tag" href="../../../search/?tag=replica">replica</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design a distributed cache in 90 seconds: 50,000 gets per second of 1 KB values across 4 nodes. How are keys placed, what happens when a node dies, and what bandwidth are you moving?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We use hash of key modulo number of nodes to decide server. If node dies, keys move to other nodes. Cache is in memory so it will handle load easily without database.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">50,000 gets of 1000 bytes is 50 MB per second, so bandwidth, not just CPU, sizes the nodes. Consistent hashing places keys so losing one of four nodes remaps roughly a quarter of keys, not all of them like modulo would; key 42 landing on node 2 is the kind of example I would trace. Misses fall back to the database with stampede protection.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-requirements">Requirements</a></li><li><a href="#hi-estimates">Estimates</a></li><li><a href="#hi-high-level-design">High-level design</a></li><li><a href="#hi-deep-dive">Deep dive</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek akeli cache machine single point of failure bhi hai aur ek single network card bhi jo heavy read traffic par jaldi saturate ho jaati hai. Keys ko kai cache nodes par partition karne se memory capacity aur network bandwidth dono badhti hai, par turant do naye sawal khade hote hain: client ko kaise pata chalega ki kaun si key kis node par hai, aur jab woh node crash hoga toh kya hoga?</p>
@@ -174,10 +194,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=distributed-cache">distributed-cache</a> <a class="tag" href="../../../search/?tag=hash">hash</a> <a class="tag" href="../../../search/?tag=replica">replica</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design a distributed cache in 90 seconds: 50,000 gets per second of 1 KB values across 4 nodes. How are keys placed, what happens when a node dies, and what bandwidth are you moving?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We use hash of key modulo number of nodes to decide server. If node dies, keys move to other nodes. Cache is in memory so it will handle load easily without database.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">50,000 gets of 1000 bytes is 50 MB per second, so bandwidth, not just CPU, sizes the nodes. Consistent hashing places keys so losing one of four nodes remaps roughly a quarter of keys, not all of them like modulo would; key 42 landing on node 2 is the kind of example I would trace. Misses fall back to the database with stampede protection.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-requirements">Requirements</a></li><li><a href="#en-estimates">Estimates</a></li><li><a href="#en-high-level-design">High-level design</a></li><li><a href="#en-deep-dive">Deep dive</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A single cache machine is both a single point of failure and a single network interface that saturates under heavy read traffic. Partitioning keys across multiple cache nodes scales memory capacity and network bandwidth, while immediately raising two core questions: how does a client know which node owns a given key, and what happens when that node crashes?</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=parallel">parallel</a> <a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=result">result</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Enabling parallel tests makes the suite flaky overnight. In 90 seconds: what shared state races, and how do you make tests parallel-safe?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Parallel runs make tests fast. Flakiness is because system is slow, so we will increase timeout and rerun failed tests in CI.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">With parallel execution on, a shared static counter or one database row races: two tests increment or overwrite each other and verdicts flip without code changes. Each test keeps its own result store, data, and temp files, and anything truly shared gets isolated by unique keys. I enable parallelism only after the suite passes repeatedly in random order; speed bought with reruns hides real races that later bite in production code too.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-property-mode-kholti-hai">Property mode kholti hai</a></li><li><a href="#hi-shared-counter-race-karta-hai">Shared counter race karta hai</a></li><li><a href="#hi-har-test-apna-result-rakhta-hai">Har test apna result rakhta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar test suite lambi ho to ek ke baad ek tests chalane mein bahut time lagta hai, isliye teams parallel mode on kar deti hain. Par agar us mode mein do tests ek hi shared counter badhayein, to dono ek hi purani value padh kar ek doosre ko overwrite kar sakte hain—kabhi result <code>2</code> aayega aur kabhi <code>1</code>. Interviews mein poochha jaata hai ki parallel property kahan likhte hain aur shared state kyun toot-ti hai, kyunki asli job mein har test apna local result rakhta hai taaki koi aur test use badal na sake.</p>
@@ -193,10 +213,30 @@ cardA: pass</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=parallel">parallel</a> <a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=result">result</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Enabling parallel tests makes the suite flaky overnight. In 90 seconds: what shared state races, and how do you make tests parallel-safe?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Parallel runs make tests fast. Flakiness is because system is slow, so we will increase timeout and rerun failed tests in CI.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">With parallel execution on, a shared static counter or one database row races: two tests increment or overwrite each other and verdicts flip without code changes. Each test keeps its own result store, data, and temp files, and anything truly shared gets isolated by unique keys. I enable parallelism only after the suite passes repeatedly in random order; speed bought with reruns hides real races that later bite in production code too.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-property-opens-the-mode">The property opens the mode</a></li><li><a href="#en-a-shared-counter-races">A shared counter races</a></li><li><a href="#en-each-test-keeps-its-own-result">Each test keeps its own result</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A large test suite takes too long when tests run one after another, so teams turn on parallel execution. But if two parallel tests increment a shared counter, both can read the same value and overwrite each other—producing <code>2</code> on one run and <code>1</code> on the next. Interviewers ask where you configure parallel mode and why shared state breaks it, because on a real team each test keeps its own local result so another test can never corrupt it.</p>

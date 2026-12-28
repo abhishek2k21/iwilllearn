@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=news-feed">news-feed</a> <a class="tag" href="../../../search/?tag=fanout">fanout</a> <a class="tag" href="../../../search/?tag=cache">cache</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design a news feed in 90 seconds: a normal user posts, then a celebrity with ten million followers posts. Why do you treat them differently, and what does each choice cost?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">When user posts, we push post into followers feed table. For celebrity also same, but with more followers it will take time, so we can process it in background queue slowly.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Normal posts fan out on write into followers' feeds, making reads one lookup. A celebrity with ten million followers would write ten million rows per post, so above a follower cutoff I store the post once and pull it into feeds at read time, merging with the precomputed feed. Write cost versus read cost decides the threshold.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-requirements">Requirements</a></li><li><a href="#hi-estimates">Estimates</a></li><li><a href="#hi-high-level-design">High-level design</a></li><li><a href="#hi-deep-dive">Deep dive</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek naye post ko har follower ki timeline list mein push karna tab sasta aur fast hai jab author ke 400 followers hon, lekin jab kisi celebrity ke 1 crore followers hon toh yeh write pipeline ko tabah kar sakta hai. Sabke liye ek hi fan-out strategy lagane se ya toh celebrity posts par write path baith jaayega, ya normal users ki feed read har author ko scatter-gather karne mein slow ho jaayegi.</p>
@@ -174,10 +194,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=news-feed">news-feed</a> <a class="tag" href="../../../search/?tag=fanout">fanout</a> <a class="tag" href="../../../search/?tag=cache">cache</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design a news feed in 90 seconds: a normal user posts, then a celebrity with ten million followers posts. Why do you treat them differently, and what does each choice cost?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">When user posts, we push post into followers feed table. For celebrity also same, but with more followers it will take time, so we can process it in background queue slowly.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Normal posts fan out on write into followers' feeds, making reads one lookup. A celebrity with ten million followers would write ten million rows per post, so above a follower cutoff I store the post once and pull it into feeds at read time, merging with the precomputed feed. Write cost versus read cost decides the threshold.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-requirements">Requirements</a></li><li><a href="#en-estimates">Estimates</a></li><li><a href="#en-high-level-design">High-level design</a></li><li><a href="#en-deep-dive">Deep dive</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Pushing a new post into every follower's timeline list is fast and cheap when an author has 400 followers, but catastrophic when a celebrity has 10 million followers. A single fan-out strategy applied uniformly either melts the write pipeline during celebrity posts or forces every normal user's feed read to scatter-gather across hundreds of authors.</p>

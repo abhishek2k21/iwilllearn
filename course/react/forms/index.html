@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=forms">forms</a> <a class="tag" href="../../../search/?tag=controlled">controlled</a> <a class="tag" href="../../../search/?tag=submit">submit</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A signup form must validate as the user types, disable submit while saving, and show server errors against fields. In 90 seconds: controlled or uncontrolled inputs, and where does validation live?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We keep input values in state with onChange, check empty fields on submit, and show error message below form if validation fails.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Controlled inputs keep value in state so validation, formatting, and disabling submit react on every keystroke; the cost is a re-render per keystroke, fine for normal forms. I trim and validate on submit and on blur, keep a submitting flag to block double submits, and map server field errors back to inputs. Uncontrolled inputs with refs suit huge or simple forms, but then live validation is awkward.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-value-aur-change">1. Value aur change</a><ol><li><a href="#hi-11-controlled">1.1 Controlled</a></li><li><a href="#hi-12-uncontrolled">1.2 Uncontrolled</a></li></ol></li><li><a href="#hi-2-submit">2. Submit</a><ol><li><a href="#hi-21-trim">2.1 Trim</a></li><li><a href="#hi-22-reload-rokna">2.2 Reload rokna</a></li></ol></li><li><a href="#hi-3-errors">3. Errors</a><ol><li><a href="#hi-31-field-ke-paas">3.1 Field ke paas</a></li><li><a href="#hi-32-double-submit">3.2 Double submit</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-hisse">4.1 Teen hisse</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Controlled input apni value React state se dikhata hai aur <code>onChange</code> ke zariye har keystroke wapas state mein likhta hai, jisse React hi single source of truth rehta hai. Hamara IRCTC naam field <code>narrowed:Asha</code> print karta hai aur <code>Asha</code> ko save rakhta hai, jabki koi <code>submit</code> event use overwrite nahi karta. Agar input typing ignore kar raha ho, to <code>value</code> set hai lekin <code>onChange</code> missing hai—dono ka saath hona zaroori hai. Asli JSX mein aap <code>value={name}</code> aur <code>onChange={(event) =&gt; setName(event.target.value)}</code> likhte ho, jise hamara Node model dikhata hai.</p>
@@ -250,10 +270,30 @@ ok:Asha</code></pre></figure>
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=forms">forms</a> <a class="tag" href="../../../search/?tag=controlled">controlled</a> <a class="tag" href="../../../search/?tag=submit">submit</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A signup form must validate as the user types, disable submit while saving, and show server errors against fields. In 90 seconds: controlled or uncontrolled inputs, and where does validation live?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We keep input values in state with onChange, check empty fields on submit, and show error message below form if validation fails.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Controlled inputs keep value in state so validation, formatting, and disabling submit react on every keystroke; the cost is a re-render per keystroke, fine for normal forms. I trim and validate on submit and on blur, keep a submitting flag to block double submits, and map server field errors back to inputs. Uncontrolled inputs with refs suit huge or simple forms, but then live validation is awkward.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-value-and-change">1. Value and change</a><ol><li><a href="#en-11-controlled">1.1 Controlled</a></li><li><a href="#en-12-uncontrolled">1.2 Uncontrolled</a></li></ol></li><li><a href="#en-2-submit">2. Submit</a><ol><li><a href="#en-21-trim">2.1 Trim</a></li><li><a href="#en-22-stop-the-reload">2.2 Stop the reload</a></li></ol></li><li><a href="#en-3-errors">3. Errors</a><ol><li><a href="#en-31-next-to-the-field">3.1 Next to the field</a></li><li><a href="#en-32-double-submit">3.2 Double submit</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-parts">4.1 Three parts</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A controlled input displays its value from React state and writes every keystroke back into state via <code>onChange</code>, making React the single source of truth. Our IRCTC name field prints <code>narrowed:Asha</code> and keeps <code>Asha</code>, while a stray <code>submit</code> event does not overwrite it. If an input ignores keystrokes, <code>value</code> is set without an <code>onChange</code> handler—both are required together. In real JSX, you write <code>value={name}</code> and <code>onChange={(event) =&gt; setName(event.target.value)}</code>, which our Node model represents cleanly.</p>

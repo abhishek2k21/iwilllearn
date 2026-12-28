@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=events">events</a> <a class="tag" href="../../../search/?tag=onClick">onClick</a> <a class="tag" href="../../../search/?tag=preventDefault">preventDefault</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A form reloads the page on submit, a button fires during render, and a delete click also triggers the row click. In 90 seconds: explain handler references, preventDefault, and event bubbling fixes.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We use onClick for button and onSubmit for form. In submit we call preventDefault so page does not reload, and handler runs on click.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">onClick takes a function reference; onClick={save()} calls it during render, which is the classic bug. Submit handlers call preventDefault to stop the browser navigation, then validate and send. Clicks bubble from child to parent, so the delete button stops propagation when the row also has a handler. Trade-off: stopping propagation everywhere breaks analytics and menus, so I stop it only where two actions truly conflict.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-click">1. Click</a><ol><li><a href="#hi-11-handler">1.1 Handler</a></li><li><a href="#hi-12-function-pass-karo">1.2 Function pass karo</a></li></ol></li><li><a href="#hi-2-submit">2. Submit</a><ol><li><a href="#hi-21-default-action">2.1 Default action</a></li><li><a href="#hi-22-amount-turant-lo">2.2 Amount turant lo</a></li></ol></li><li><a href="#hi-3-state-se-jod">3. State se jod</a><ol><li><a href="#hi-31-setter-handler-mein">3.1 Setter handler mein</a></li><li><a href="#hi-32-bubble">3.2 Bubble</a></li></ol></li><li><a href="#hi-4-kaise-bolen">4. Kaise bolen</a><ol><li><a href="#hi-41-do-sentences">4.1 Do sentences</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Event handler ek aisa function hai jise React tab call karta hai jab user koi action kare—jaise click ya form submit—jab UI pehle hi describe ho chuki ho. Paytm pay button ek click event pass karta hai, aur hamara sample <code>narrowed:click:pay</code> tabhi print karta hai jab <code>event.type</code> <code>&quot;click&quot;</code> ho. Function reference pass karne ke liye <code>onClick={pay}</code> likho, <code>onClick={pay()}</code> nahi—warna woh render ke dauran hi turant chal jayega. Effect paint ke baad sync karta hai, jabki handler user ke action ka wait karta hai, aur yeh file usi check ko model karti hai. Event handlers aur effects ko alag-alag samjho.</p>
@@ -252,10 +272,30 @@ rejected</code></pre></figure>
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=react">react</a> <a class="tag" href="../../../search/?tag=events">events</a> <a class="tag" href="../../../search/?tag=onClick">onClick</a> <a class="tag" href="../../../search/?tag=preventDefault">preventDefault</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A form reloads the page on submit, a button fires during render, and a delete click also triggers the row click. In 90 seconds: explain handler references, preventDefault, and event bubbling fixes.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We use onClick for button and onSubmit for form. In submit we call preventDefault so page does not reload, and handler runs on click.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">onClick takes a function reference; onClick={save()} calls it during render, which is the classic bug. Submit handlers call preventDefault to stop the browser navigation, then validate and send. Clicks bubble from child to parent, so the delete button stops propagation when the row also has a handler. Trade-off: stopping propagation everywhere breaks analytics and menus, so I stop it only where two actions truly conflict.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-a-click">1. A click</a><ol><li><a href="#en-11-the-handler">1.1 The handler</a></li><li><a href="#en-12-pass-a-function">1.2 Pass a function</a></li></ol></li><li><a href="#en-2-submit">2. Submit</a><ol><li><a href="#en-21-the-default-action">2.1 The default action</a></li><li><a href="#en-22-take-the-amount-now">2.2 Take the amount now</a></li></ol></li><li><a href="#en-3-connect-to-state">3. Connect to state</a><ol><li><a href="#en-31-setter-in-the-handler">3.1 Setter in the handler</a></li><li><a href="#en-32-bubbling">3.2 Bubbling</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-two-sentences">4.1 Two sentences</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>An event handler is a function React calls when the user performs an action—such as a click or a form submit—after the UI has already been described. A Paytm pay button receives a click event, and our sample prints <code>narrowed:click:pay</code> only when <code>event.type</code> is <code>&quot;click&quot;</code>. Pass the function reference as <code>onClick={pay}</code> rather than calling it with <code>onClick={pay()}</code>, which would execute immediately during render. Unlike an effect that syncs after paint, an event handler simply waits for user input, and this file models that check. Keep event handlers distinct from effects.</p>
