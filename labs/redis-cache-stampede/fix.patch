@@ -1,0 +1,15 @@
+--- a/src/main/java/com/iwilllearn/labs/stampede/StampedeLabApplication.java
++++ b/src/main/java/com/iwilllearn/labs/stampede/StampedeLabApplication.java
+@@ -45,9 +45,9 @@
+             if (cached != null) {
+                 return Map.of("value", cached, "dbHits", dbHits.get());
+             }
+-            // BROKEN on purpose: on a miss, every request loads from the DB.
+-            // No lock, no coordination — a stampede. See FIX.md.
+-            return loadFromDb();
++            // Only the SET NX winner loads the DB; losers wait and re-read the cache.
++            if (Boolean.TRUE.equals(redis.opsForValue().setIfAbsent(LOCK, "1", Duration.ofSeconds(2)))) { try { return loadFromDb(); } finally { redis.delete(LOCK); } }
++            Thread.sleep(50);
+         }
+         return loadFromDb();
+     }

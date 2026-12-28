@@ -209,6 +209,8 @@ Single-thread pool ka worker daemon nahi hai. Bina `shutdown` ke woh thread proc
 
 Agla chapter Concurrent collections hai. Wahan `ConcurrentHashMap` ek key ka merge atomic rakhta hai.
 
+**Break & Fix Lab:** [Thread-pool queue saturation](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/thread-pool-queue-saturation) ko local Docker par khud tod kar theek karo — unbounded queue overload chhupati hai, bounded queue + rejection fix hai.
+
 ## Practice
 
 1. Ek machine mein 8 cores hain. Har task 20 ms compute karta hai aur database par 60 ms wait karta hai. Wait-ratio formula shuruaati pool size kya deta hai, aur 8 kyun kam hai?

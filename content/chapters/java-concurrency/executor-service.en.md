@@ -209,6 +209,8 @@ The worker in a single-thread pool is not a daemon. Without `shutdown`, that thr
 
 The next chapter is Concurrent collections. There a `ConcurrentHashMap` keeps a merge on one key atomic.
 
+**Break & Fix Lab:** Break and fix [thread-pool queue saturation](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/thread-pool-queue-saturation) on local Docker — an unbounded queue hides overload; bounded queue + rejection is the fix.
+
 ## Practice
 
 1. A machine has 8 cores. Each task computes for 20 ms and waits 60 ms on a database. What starting pool size does the wait-ratio formula give, and why is 8 too few?

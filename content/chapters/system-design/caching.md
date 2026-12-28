@@ -205,6 +205,8 @@ LRU program mein `a`, `b`, `c` cache bharte hain. `a` padhna use most recently u
 
 Agla chapter, cdn, isi soch ko user ke paas, network edge par, le jaata hai.
 
+**Break & Fix Lab:** [Redis cache stampede](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/redis-cache-stampede) — Docker par todo, SET NX lock se theek karo.
+
 ## Practice
 
 1. Ek service har second 8,000 baar padhti hai aur cache hit ratio 90% hai. Har second kitni queries database tak jaayengi, aur hit ratio 95% ho jaaye toh kya hoga?

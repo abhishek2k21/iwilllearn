@@ -80,6 +80,9 @@ Reproducible Spring Boot 3.4.1 / Java 21 failure labs with `docker-compose.lab.y
 - [hikaricp-pool-exhaustion](labs/hikaricp-pool-exhaustion/README.md) — pool starvation under slow `@Transactional` calls
 - [n-plus-one-queries](labs/n-plus-one-queries/README.md) — `1 + N` lazy-loading queries exposed via Hibernate statistics
 - [half-open-circuit-breaker](labs/half-open-circuit-breaker/README.md) — leaked `HALF_OPEN` semaphore permit wedging recovery
+- [redis-cache-stampede](labs/redis-cache-stampede/README.md) — hot-key expiry stampede hammering the DB, SET NX lock fix
+- [thread-pool-queue-saturation](labs/thread-pool-queue-saturation/README.md) — unbounded executor queue hiding overload, bounded queue + rejection fix
+- [db-deadlock-lock-ordering](labs/db-deadlock-lock-ordering/README.md) — opposite lock ordering deadlock, consistent ordering fix
 
 ## Phase 2 (backend, in `api/`)
 

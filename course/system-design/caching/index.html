@@ -272,6 +272,7 @@ put e -&gt; [d, c, e]</code></pre></figure>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
 <ul><li><strong>Cache-aside hi default hai.</strong> Cache check karo, miss par bharo, write ke baad key delete karo; baaki patterns freshness, write speed ya durability ka sauda karte hain.</li><li><strong>Hit ratio database load tay karta hai.</strong> 10,000 reads per second aur 95% hit ratio par sirf 500 QPS database tak jaate hain; 90% par misses dugne hokar 1,000 QPS ho jaate hain.</li><li><strong>TTL aur invalidation saath chalte hain.</strong> Delete freshness deta hai, jitter wala TTL safety net hai, eviction (LRU, LFU, FIFO, random) tay karta hai memory bharne par kya bahar jaayega.</li><li><strong>Naam wale failures, naam wale ilaaj.</strong> Single-flight ya early refresh (stampede), null caching ya bloom filter (penetration), TTL jitter aur replica (avalanche), key splitting ya local cache (hot key).</li><li><strong>Consistency bandhi hai, perfect nahi.</strong> Delete-after-write ke baad bhi chhoti race window bachti hai; TTL bandh deta hai stale copy kitni der zinda rahegi.</li></ul>
 <p>Agla chapter, cdn, isi soch ko user ke paas, network edge par, le jaata hai.</p>
+<p><strong>Break &amp; Fix Lab:</strong> <a href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/redis-cache-stampede" rel="noopener noreferrer" target="_blank">Redis cache stampede</a> — Docker par todo, SET NX lock se theek karo.</p>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Ek service har second 8,000 baar padhti hai aur cache hit ratio 90% hai. Har second kitni queries database tak jaayengi, aur hit ratio 95% ho jaaye toh kya hoga?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Misses 8,000 ka 10% hain, isliye 800 QPS database tak jaate hain. 95% hit ratio par misses 8,000 ka 5% hain, isliye 400 QPS database tak jaate hain. Hit ratio ke paanch point ne database load aadha kar diya.</p></div></details>
@@ -297,7 +298,7 @@ put e -&gt; [d, c, e]</code></pre></figure>
       <p class="kicker"><a href="../">System Design</a> · Chapter 13 of 60</p>
       <p class="lede">Cache-aside and the other cache patterns, TTL and eviction, stampede, penetration and avalanche protection, with hit-ratio and memory math.</p>
       <ul class="meta">
-        <li>11 min read</li>
+        <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a> <a class="tag" href="../../../search/?tag=invalidation">invalidation</a></li>
@@ -452,6 +453,7 @@ put e -&gt; [d, c, e]</code></pre></figure>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
 <ul><li><strong>Cache-aside is the default.</strong> Check the cache, fill on a miss, delete after a write; other patterns trade freshness, write speed, or durability against it.</li><li><strong>Hit ratio decides database load.</strong> At 10,000 reads per second and a 95% hit ratio, only 500 QPS reach the database; at 90%, misses double to 1,000 QPS.</li><li><strong>TTL plus invalidation.</strong> Deleting on write gives freshness, TTL with jitter is the safety net, and eviction (LRU, LFU, FIFO, random) decides what leaves when memory fills.</li><li><strong>Named failures, named fixes.</strong> Single-flight or early refresh (stampede), null caching or bloom filter (penetration), TTL jitter and replicas (avalanche), key splitting or local cache (hot key).</li><li><strong>Consistency is bounded, not perfect.</strong> Delete-after-write still leaves a small race window, and the TTL is what limits how long a stale copy can live.</li></ul>
 <p>Next, the cdn chapter moves this same idea to the network edge, close to the user.</p>
+<p><strong>Break &amp; Fix Lab:</strong> <a href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/redis-cache-stampede" rel="noopener noreferrer" target="_blank">Redis cache stampede</a> — break it on Docker, fix with a SET NX lock.</p>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>A service reads 8,000 times per second with a 90% cache hit ratio. How many queries per second reach the database, and what happens if the hit ratio improves to 95%?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Misses are 10% of 8,000, so 800 QPS reach the database. At a 95% hit ratio, misses are 5% of 8,000, so 400 QPS reach the database. Five points of hit ratio halved the database load.</p></div></details>

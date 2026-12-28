@@ -291,6 +291,8 @@ In `IsoLesson.java`, H2 demonstrates four concurrency anomalies: dirty read (`40
 - **`SELECT ... FOR UPDATE`.** Locks selected rows in PostgreSQL/MySQL until commit so concurrent writers cannot overwrite stale reads.
 - **Deadlocks.** Caused by cyclic lock waits; prevent them by acquiring locks in a consistent order, and retry if the engine aborts a victim transaction.
 
+**Break & Fix Lab:** Break and fix [DB deadlock lock ordering](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/db-deadlock-lock-ordering) on local Docker — opposite lock order deadlocks; consistent ordering is the fix.
+
 ## Practice
 
 1. In Query 3, why did Chitra's balance become `300` while Esha's stayed `15`?

@@ -1,0 +1,11 @@
+name: lab-thread-pool-queue-saturation
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8085"
+    ports:
+      - "${APP_PORT:-8085}:8085"

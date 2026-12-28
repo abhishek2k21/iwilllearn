@@ -1,0 +1,10 @@
+--- a/src/main/java/com/iwilllearn/labs/deadlock/DeadlockLabApplication.java	2026-12-28 15:49:07.275645892 +0000
++++ b/src/main/java/com/iwilllearn/labs/deadlock/DeadlockLabApplication.java	2026-12-28 15:49:07.291318681 +0000
+@@ -126,6 +126,7 @@
+     // See FIX.md.
+     private List<Long> lockOrder(long first, long second) {
+         List<Long> ids = new ArrayList<>(List.of(first, second));
++        ids.sort(Long::compareTo);
+         return ids;
+     }
+ 

@@ -291,6 +291,8 @@ Query 1 mein `ROLLBACK` `-30` aur `+30` dono ko hata kar Asha ko `100` aur Bala 
 - **`SELECT ... FOR UPDATE`.** PostgreSQL/MySQL mein selected rows ko commit tak lock karta hai taaki concurrent writers purani reads overwrite na karein.
 - **Deadlocks.** Cyclic lock wait ki wajah se hote hain; fix order mein locks le kar inse bachein, aur victim abort hone par retry karein.
 
+**Break & Fix Lab:** [DB deadlock lock ordering](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/db-deadlock-lock-ordering) ko local Docker par khud tod kar theek karo — ulta lock order deadlock, consistent ordering fix hai.
+
 ## Practice
 
 1. Query 3 mein Chitra ka balance `300` kaise hua jabki Esha ka `15` hi raha?

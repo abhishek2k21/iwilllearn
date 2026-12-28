@@ -205,6 +205,8 @@ In the LRU program, `a`, `b`, and `c` fill the cache in that order. Reading `a` 
 
 Next, the cdn chapter moves this same idea to the network edge, close to the user.
 
+**Break & Fix Lab:** [Redis cache stampede](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/redis-cache-stampede) — break it on Docker, fix with a SET NX lock.
+
 ## Practice
 
 1. A service reads 8,000 times per second with a 90% cache hit ratio. How many queries per second reach the database, and what happens if the hit ratio improves to 95%?
