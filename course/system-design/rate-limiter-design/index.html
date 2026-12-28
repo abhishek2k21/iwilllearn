@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=470f1084">
+  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
   
 </head>
 <body>
@@ -136,6 +136,33 @@
 <h3 id="hi-atomicity-race-aur-lua-wala-fix"><a href="#hi-atomicity-race-aur-lua-wala-fix" tabindex="-1">Atomicity: race aur Lua wala fix</a></h3>
 <p>Khatarnak pattern hai read, decide, write alag-alag steps mein karna. Do concurrent requests dono count 9 padhti hain, limit 10 hai, dono &quot;allow&quot; decide karti hain aur dono 10 likh deti hain. Gyarah requests allow ho gayin, aur stored count 10 bolta hai, isliye leak baad mein dikhta bhi nahi.</p>
 <p>Fix yeh hai ki check-and-increment ek atomic step ho. Redis mein Lua script key wale node par poora chalta hai; beech mein doosre commands nahi ghuste, isliye koi request aadhi-updated ginti nahi padh sakti. Script ko expiry bhi usi step mein set karni chahiye. Alag <code>INCR</code>/<code>EXPIRE</code> mein beech ka crash counter bina expiry chhod sakta hai, caller key delete hone tak blocked.</p>
+<p>Yeh raha is repo ke <code>api/</code> backend ka asal Lua script — refill, consume, aur expiry ek hi atomic step mein.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/ratelimit/RateLimiterService.java#L37-L62">api/src/main/java/com/iwilllearn/api/ratelimit/RateLimiterService.java:L37–L62</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-k">static</span> <span class="tok-k">final</span> String TOKEN_BUCKET_LUA = <span class="tok-s">&quot;&quot;&quot;
+            local capacity = tonumber(ARGV[1])
+            local refill = tonumber(ARGV[2])
+            local now = tonumber(ARGV[3])
+            local bucket = redis.call('HMGET', KEYS[1], 'tokens', 'ts')
+            local tokens = tonumber(bucket[1])
+            local ts = tonumber(bucket[2])
+            if tokens == nil then
+              tokens = capacity
+              ts = now
+            end
+            local elapsed = math.max(0, now - ts) / 1000.0
+            tokens = math.min(capacity, tokens + elapsed * refill)
+            local allowed = 0
+            local retry = 0
+            if tokens &gt;= 1 then
+              tokens = tokens - 1
+              allowed = 1
+            else
+              retry = math.ceil((1 - tokens) / refill)
+            end
+            redis.call('HMSET', KEYS[1], 'tokens', tokens, 'ts', now)
+            redis.call('PEXPIRE', KEYS[1], math.ceil(capacity / refill * 1000) + 1000)
+            return {allowed, math.floor(tokens), retry}
+            &quot;&quot;&quot;</span>;
+</code></pre></figure>
 <p>Do imaandar limits: clustered store mein script ki saari keys ek hi shard par honi chahiye, isliye ek caller, ek key. Aur atomicity durability nahi hai: asynchronous replication mein failover par naye increments kho sakte hain, budget thodi der dobara bhar jaata hai. Zyada tar quotas mein yeh chal jaata hai; exactness ka vaada mat karo.</p>
 <h3 id="hi-clock-skew-abhi-kiski-ghadi-ka-hai"><a href="#hi-clock-skew-abhi-kiski-ghadi-ka-hai" tabindex="-1">Clock skew: &quot;abhi&quot; kiski ghadi ka hai?</a></h3>
 <p>Token refill aur window boundaries time par depend karte hain. Har gateway apni ghadi use kare aur ek gateway 5 seconds aage, doosra 5 seconds peeche ho, toh dono mein 10 seconds ka farq hai. Refill rate 10 tokens per second ho, toh ek hi caller par 100 tokens ki asahmati ban jaati hai. Fix yeh hai ki time ek hi jagah se lo: counter update karne wale script ke andar store ki apni ghadi padho, taaki har faisla ek hi timeline par ho. Client ke bheje timestamp par faisla kabhi mat karo; limit client par hi lag rahi hai.</p>
@@ -274,6 +301,33 @@ atomic allowed: 10, stored count: 10</code></pre></figure>
 <h3 id="en-atomicity-the-race-and-the-lua-fix"><a href="#en-atomicity-the-race-and-the-lua-fix" tabindex="-1">Atomicity: the race and the Lua fix</a></h3>
 <p>The dangerous pattern is read, decide, write as separate steps. Two concurrent requests both read count 9 against a limit of 10, both decide &quot;allow&quot;, and both write 10. Eleven requests were allowed, and the stored count says 10, so the leak is invisible afterwards.</p>
 <p>The fix is to make check-and-increment one atomic step. In Redis, a Lua script runs to completion on the node holding the key before other commands interleave, so no request can read a half-updated count. The script should also set expiry in the same step. Separate <code>INCR</code>/<code>EXPIRE</code> commands risk a crash between them leaving a counter with no expiry, blocking that caller until the key is deleted.</p>
+<p>Here is the real Lua script from this repo's <code>api/</code> backend — refill, consume, and expiry in one atomic step.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/ratelimit/RateLimiterService.java#L37-L62">api/src/main/java/com/iwilllearn/api/ratelimit/RateLimiterService.java:L37–L62</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-k">static</span> <span class="tok-k">final</span> String TOKEN_BUCKET_LUA = <span class="tok-s">&quot;&quot;&quot;
+            local capacity = tonumber(ARGV[1])
+            local refill = tonumber(ARGV[2])
+            local now = tonumber(ARGV[3])
+            local bucket = redis.call('HMGET', KEYS[1], 'tokens', 'ts')
+            local tokens = tonumber(bucket[1])
+            local ts = tonumber(bucket[2])
+            if tokens == nil then
+              tokens = capacity
+              ts = now
+            end
+            local elapsed = math.max(0, now - ts) / 1000.0
+            tokens = math.min(capacity, tokens + elapsed * refill)
+            local allowed = 0
+            local retry = 0
+            if tokens &gt;= 1 then
+              tokens = tokens - 1
+              allowed = 1
+            else
+              retry = math.ceil((1 - tokens) / refill)
+            end
+            redis.call('HMSET', KEYS[1], 'tokens', tokens, 'ts', now)
+            redis.call('PEXPIRE', KEYS[1], math.ceil(capacity / refill * 1000) + 1000)
+            return {allowed, math.floor(tokens), retry}
+            &quot;&quot;&quot;</span>;
+</code></pre></figure>
 <p>Two honest limits. First, in a clustered store, all keys a script touches must live on the same shard, so keep one caller to one key. Second, atomicity is not durability: if the store replicates asynchronously and fails over, the newest increments can be lost, and the budget briefly refills. For most quotas that small refill is acceptable; say so instead of promising exactness.</p>
 <h3 id="en-clock-skew-whose-now-is-it"><a href="#en-clock-skew-whose-now-is-it" tabindex="-1">Clock skew: whose &quot;now&quot; is it?</a></h3>
 <p>Token refill and window boundaries depend on time. If each gateway uses its own clock and one gateway runs 5 seconds fast while another runs 5 seconds slow, they disagree by 10 seconds. At a refill rate of 10 tokens per second, that is a 100-token disagreement about the same caller. The fix is to take time from one place: read the store's own clock inside the same script that updates the counter, so every decision uses one timeline. Client-supplied timestamps should never drive the decision; the client is the party being limited.</p>
