@@ -1,124 +1,283 @@
 ---
-title: Cache patterns
+title: "Cache patterns"
 slug: cache-patterns
 section: system-design
-description: Cache-aside fills on the read. Write-through writes along. One miss that fans out to 50 origin calls is a stampede.
-tags: [cache, stampede, ttl]
-template: concept
-code: none
+description: "Choosing cache-aside, read-through, write-through, write-behind, or write-around, and surviving stampede, penetration, avalanche, and hot keys."
+tags: ["cache","patterns","stampede"]
+code: java
 ---
 
 ## Why it matters
 
-Even after you add a cache, the origin can still fall over if every caller misses at the same time. Knowing both the caching pattern's name and the name of that thundering-herd rush is essential in system design. In a real job, a menu list often lives in the cache, and the moment its time limit expires, dozens of open tabs query the origin together. In this lesson, we model 50 callers hitting a single miss and generating 50 origin calls—whereas with a lock, the origin runs once and the other 49 callers wait. These numbers are lesson inputs that you can adjust to see how the trade-off scales.
+A shopkeeper keeps fast-selling items on the front counter and everything else in the back godown. The counter is quick but small, and its stock can differ from the godown register for a while. A cache pattern is the rule for who fills that counter, who updates it, and when the register is written.
+
+The caching chapter introduced the counter itself. This chapter is about choosing the rule, because the wrong rule loses writes, serves stale prices, or lets one expired key flood the database. The interviewer wants the pattern name, its trade-off, and its failure plan. Where you'll see this in a real job: product prices, view counts, and session lookups.
 
 ## Definition
 
-A cache pattern defines when reads and writes interact with the cache versus the origin. With cache-aside, the application populates the cache lazily when a read misses. With write-through, every write updates both the cache and the origin synchronously. With write-back, writes land on the cache first and are flushed to the origin asynchronously later.
+A cache pattern defines who talks to the cache on a read and a write, and when the database — the source of truth — is updated.
 
-Consider a simple example with one cache miss and 50 concurrent callers: without coordination, the origin runs 50 times, whereas with a lock, one caller populates the cache and the other 49 wait. That saves 49 origin calls (`50 - 1 = 49`).
+Tiny example: a price read misses, so the app loads it from the database and fills the cache; that is cache-aside. If instead the write itself updates cache and database together, that is write-through. Same cache, different rule, different risks.
 
-## How it works
+### Five patterns, one table
 
-### Aside, through, and back
+Read the table by column. No pattern is best in general; each trades freshness, write speed, and durability differently.
 
-In cache-aside, the application checks the cache first. On a miss, it reads from the origin and writes the value into the cache. Updates go directly to the origin, followed by a separate step to delete or update the cache entry; if you forget that step, the stale value stays cached until its TTL (time-to-live) expires by the clock, even if no new writes occurred. Cache-aside is the most common pattern because if the cache goes down, the origin remains the source of truth—misses are slower, yet the response is always accurate.
+| Row | Cache-aside | Read-through | Write-through | Write-behind (write-back) | Write-around |
+| --- | --- | --- | --- | --- | --- |
+| How it works | App checks cache; on a miss it reads the database and fills the cache. On write it updates the database, then deletes the key. | App asks only the cache; on a miss the cache library loads from the database and stores it. | App writes to the cache; the cache writes the database synchronously, before replying. | App writes the cache and replies at once; the cache writes the database later, in the background. | App writes only the database and does not fill the cache; the next read misses and fills it. |
+| When to use | Read-heavy data that changes sometimes. The common default. | Same reads, when loading logic should live in one library, not every app. | Data read soon after writing, where the next read must be fresh. | Very write-heavy data where write latency matters more than instant durability. | Write-heavy data rarely read back, so the cache is not polluted. |
+| Consistency risk | Small stale window: a race can refill an old value after a delete. TTL bounds it. | Same stale window; the loader hides it, not removes it. | Low, but a crash between the two writes can split cache and database. | Highest: the database lags, so its other readers see old data until the flush. | A copy already cached stays stale until TTL unless the writer also deletes it. |
+| Failure behaviour | Cache down: reads fall through to the database; correct, but slow. | Loader or cache down: reads fail or fall through, per library. | One of the two writes failing leaves cache and database disagreeing until TTL or a delete fixes it. | Cache crash before the flush loses acknowledged writes. That is the price of the speed. | Cache down barely affects writes; reads simply miss more. |
 
-Write-through updates both the cache and the origin on every save, so subsequent reads hit the cache directly because the write already populated it. The trade-off is that every write hits 2 places, meaning a slow origin makes every write slow. Values like a fee or price fit write-through well when reads are frequent, writes are rare, and serving a stale value would be unacceptable. Here, 2 refers to the number of storage targets, not the number of callers.
+Which one should you pick? Start with cache-aside: the app controls what is cached and for how long, cache failure only slows reads, and no acknowledged write can be lost by the cache. Move to write-through only when read-after-write freshness is worth slower writes, and to write-behind only when losing the last few writes is acceptable, such as a view counter — never a payment or a seat booking.
 
-Write-back writes to the cache first and flushes updates to the origin in a batch later, allowing writes to return immediately. However, a crash can lose un-flushed writes if the cache lives only in memory. Seat counts or fees do not belong on write-back; a view or poster count where slight staleness is tolerable is a much safer fit. You gain write speed at the risk of losing recent writes.
+### Four failures and their mitigations
 
-### The stampede
+A stampede (thundering herd) is one hot key expiring while many concurrent requests miss together and all query the database. Mitigation: single-flight, where one leader loads and the others wait and share its result; probabilistic early refresh before expiry; or serving the stale value briefly while one request refreshes it.
 
-A cache stampede happens when a single key misses and many callers rush to the origin at once, often because the TTL expired for everyone simultaneously or the key was never populated. In our lesson scenario, 50 callers trigger 50 origin calls when 1 call would have sufficed to populate the key. With coordination, one caller reads from the origin while the other 49 wait for that result, keeping the origin call count at 1 and eliminating 49 redundant calls (`50 - 1 = 49`). If you change the input to 10 callers without a lock, the origin runs 10 times and a lock saves 9 calls.
+Cache penetration is requests asking for keys that do not exist, so every request misses and reaches the database; a bug or an attacker can generate endless such keys. Mitigation: negative caching — store the null result for a short TTL so repeat asks hit instead of querying. Short, because the key may be created later, and a long negative entry would keep answering "not found" for a real key. A bloom filter in front also works (you will learn this in the bloom-filters chapter).
 
-Eviction, invalidation, and TTL are three separate mechanisms. Eviction drops older keys automatically when memory fills up, invalidation explicitly deletes a key after a write, and TTL expires keys after a set duration. Ideally, you invalidate on writes and set a TTL as a safety net so forgotten keys do not linger forever. Relying on TTL alone leaves stale values visible right after a write, while relying on eviction alone means a hot key might never be cleared.
+A cache avalanche is many keys expiring at once, or a cache node dying, so a flood of misses lands on the database. Mitigation: TTL jitter, so keys loaded together do not expire together — for example a base TTL of 300 seconds plus a random 0 to 60. Also keep a replica for node death and stagger warm-up after a restart, so the database is not hit by every key at once.
 
-:::diagram
-title: One miss should not fan out
-caption: Fifty callers miss the same key. Without a lock each one walks to the shelf. With one filler, the shelf is asked once.
-lane: callers | cache | shelf
-:::
+A hot key receives a huge share of traffic, so the one cache node holding it bottlenecks while the rest of the cluster idles. Mitigation: split it into suffixed copies (`menu:1` to `menu:8`) spread across nodes so reads fan out, accepting that writes must update or delete every copy; or keep a local in-process copy with a short TTL so staleness stays bounded.
 
-| | cache-aside | write-through | write-back |
-| --- | --- | --- | --- |
-| What it is | The app fills on a miss | The write hits both places | The write hits the cache first |
-| Syntax | get, else origin, then set | set cache and origin | set cache, origin later |
-| When to use | The origin stays true if the cache is down | Many reads, few writes, freshness matters | A fast write, and a slightly old value is fine |
-| Speed or memory | A miss is expensive | The write is two places | The write is fast, and a crash can drop it |
-| Common pitfall | Not deleting the key after a write | A slow origin makes a slow write | Keeping money on this pattern |
+### The consistency window, honestly
 
-Which pattern should you pick? Use cache-aside for a menu, with a TTL, and with one origin call on a stampede. Use write-through for a fee, so the read after the write is fresh. Use write-back only where a lost or slightly old value is acceptable. Say 50 callers and 1 miss, then the product. With no lock the origin calls are 50. With a lock or single-flight, the origin calls are 1 and 49 callers wait. Single-flight means one filler reads the origin and the rest share that result. Eviction is memory. Invalidation is the write. TTL is time.
+No pattern here gives perfect consistency for free. Delete-after-write still leaves a small race: a reader misses, reads the old value, and stores it back after the writer updated the database and deleted the key. That stale copy then lives until its TTL expires. Write-behind widens the window on purpose: until the background flush lands, the database itself is behind. Short TTLs, a delayed second delete, or write-through shrink the window; none of them makes it zero while a cache copy exists. If a value must never be stale — a balance check before payment — do not serve it from cache at all.
 
 ## Example
 
-One menu key. The TTL has ended. 50 tabs arrive together.
+### Estimation: misses, stampede, avalanche
 
-Without coordination each tab misses and each tab calls the origin. The origin runs 50 times. With one filler the origin runs once. The gap is 49 calls. Those 49 are a count of origin calls. They are not a count of milliseconds. If the same miss has 10 callers, the origin runs 10 times with no lock, and the gap against one filler is 9. The number 50 is the result of this lesson's caller count. Replace 50 with 10 and both the rush and the gap change.
+Suppose a service reads 20,000 times per second at a 96% hit ratio. Misses are 4% of 20,000, so 800 queries per second reach the database. If the hit ratio slips to 92%, misses double to 1,600 QPS, even though the hit ratio moved only four points.
 
-Write-through on this same menu writes every edit to the cache and the origin. The write is 2 places. After that edit the read does not miss. Cache-aside writes the origin and then deletes the key. Forget the delete and the menu stays old until the TTL ends. A fee on write-back can vanish if the cache crashes before the origin receives the batch. The menu can use aside. The fee can use through. The poster count can use back.
+For a stampede, suppose 2,000 requests for one key arrive in the second it expires. Without coordination, up to 2,000 database queries run for one value. With single-flight, 1 leader queries and 1,999 requests share its result.
 
-Try it yourself. How many origin calls do 20 callers make on one miss with no lock?
+For an avalanche, suppose 12,000 keys were loaded together with the same 300-second TTL, so all 12,000 expire in the same second. With jitter spreading expiry over a 60-second window, the average refill rate is 12,000 ÷ 60 = 200 keys per second instead of one 12,000-key spike. Jitter spreads the load; it does not reduce the total refills.
 
-:::answer
-20. Each caller goes to the origin. With a lock the origin runs once. The gap is 19. The number 50 is wrong for this new input. 20 minus 1 is 19. The file in this lesson still uses 50 callers when it states the main case.
-:::
+### Patterns in code
+
+This program models the write patterns with two maps: one is the database, one is the cache, and a queue holds write-behind flushes. It runs in sequence, so it shows the order of writes, not real concurrency. Guess first: after the crash line, what does the database hold for `views`?
+
+```java WritePatternsDemo.java run
+import java.util.HashMap;
+import java.util.Map;
+
+// Write patterns: who writes the database, and when.
+public class WritePatternsDemo {
+    static Map<String, Integer> db = new HashMap<>();
+    static Map<String, Integer> cache = new HashMap<>();
+    static Map<String, Integer> pending = new HashMap<>(); // write-behind queue
+
+    public static void main(String[] args) {
+        // Write-through: cache and database together, before replying.
+        cache.put("price", 499);
+        db.put("price", 499);
+        System.out.println("write-through price: cache=" + cache.get("price")
+                + " db=" + db.get("price"));
+
+        // Write-around: database only; the cache is not polluted.
+        db.put("invoice", 77);
+        System.out.println("write-around invoice: cache=" + cache.get("invoice")
+                + " db=" + db.get("invoice"));
+
+        // Cache-aside read: miss fills the cache, next read hits.
+        System.out.println("read invoice (miss) -> " + db.get("invoice"));
+        cache.put("invoice", db.get("invoice"));
+        System.out.println("read invoice (hit) -> " + cache.get("invoice"));
+
+        // Write-behind: reply now, flush later. A crash loses it.
+        cache.put("views", 1000);
+        pending.put("views", 1000);
+        System.out.println("write-behind views: cache=" + cache.get("views")
+                + " db=" + db.get("views") + " pending=" + pending.size());
+        cache.clear(); // crash before the flush runs
+        pending.clear();
+        System.out.println("after crash: views in db=" + db.get("views"));
+
+        // Write-behind that survives: the flush reaches the database.
+        cache.put("views", 1001);
+        pending.put("views", 1001);
+        db.putAll(pending); // background flush
+        pending.clear();
+        System.out.println("after flush: views in db=" + db.get("views"));
+    }
+}
+```
+
+**Expected output**
+
+```output
+write-through price: cache=499 db=499
+write-around invoice: cache=77 db=77
+read invoice (miss) -> 77
+read invoice (hit) -> 77
+write-behind views: cache=1000 db=null pending=1
+after crash: views in db=null
+after flush: views in db=1001
+```
+
+The second program shows three guards: single-flight for a stampede, negative caching for penetration, and TTL jitter plus key splitting for avalanche and hot keys. The burst runs in sequence; a real system uses a per-key lock or future so the waiters truly wait. Guess how many database queries run in total.
+
+```java StampedeGuardDemo.java run
+import java.util.HashMap;
+import java.util.Map;
+
+// Guards: single-flight, negative caching, jitter, hot-key split.
+public class StampedeGuardDemo {
+    static Map<String, Integer> db = new HashMap<>(Map.of("menu", 40));
+    static Map<String, Integer> cache = new HashMap<>();
+    static int dbQueries = 0;
+
+    static Integer load(String key) {
+        dbQueries++;
+        Integer value = db.get(key);
+        cache.put(key, value); // null marker = negative cache entry
+        return value;
+    }
+
+    public static void main(String[] args) {
+        // Stampede: 5 requests, one expired key, one leader loads.
+        Integer shared = load("menu");
+        System.out.println("leader loaded menu=" + shared);
+        for (int i = 0; i < 4; i++) {
+            System.out.println("waiter shared menu=" + shared);
+        }
+
+        // Penetration: a missing key is asked twice, queried once.
+        System.out.println("get ghost -> " + load("ghost"));
+        System.out.println("get ghost (negative hit) -> " + cache.get("ghost"));
+
+        // Avalanche guard: jitter spreads expiry over 60 seconds.
+        for (int i = 0; i < 5; i++) {
+            int ttl = 300 + (i * 13) % 61; // deterministic stand-in for random
+            System.out.println("key" + i + " ttl=" + ttl + "s");
+        }
+
+        // Hot key: 800 reads split over 8 copies, 100 reads each.
+        int[] copies = new int[8];
+        for (int i = 0; i < 800; i++) {
+            copies[i % 8]++;
+        }
+        System.out.println("hot key copies: " + copies[0] + " reads each, "
+                + copies.length + " copies");
+        System.out.println("db queries: " + dbQueries);
+    }
+}
+```
+
+**Expected output**
+
+```output
+leader loaded menu=40
+waiter shared menu=40
+waiter shared menu=40
+waiter shared menu=40
+waiter shared menu=40
+get ghost -> null
+get ghost (negative hit) -> null
+key0 ttl=300s
+key1 ttl=313s
+key2 ttl=326s
+key3 ttl=339s
+key4 ttl=352s
+hot key copies: 100 reads each, 8 copies
+db queries: 2
+```
+
+## Dry run
+
+In the first program, write-through puts 499 in both maps before replying, so cache and database agree. Write-around puts the invoice only in the database, so the cache prints null; the cache-aside read then misses, loads 77, fills the cache, and the next read hits. Write-behind puts views=1000 in the cache and the pending queue while the database still prints null, and the simulated crash clears both, so that acknowledged write is lost. The second write-behind value, 1001, survives because the flush copies the pending queue into the database before any crash.
+
+In the second program, the leader runs the only menu query and four waiters share 40, so five requests cost one query. The missing `ghost` key queries once and stores a null marker, so the second ask is a negative hit with no query. Jitter gives the five keys TTLs of 300, 313, 326, 339, and 352 seconds, so they no longer expire together. The 800 hot-key reads round-robin over 8 copies, 100 reads each. Total database queries: 2.
 
 ## Common mistakes
 
-- Naming only the TTL and leaving the key in place after a write.
-- Calling 50 origin calls a measured outage. It is 50 callers on one miss with no lock.
-- Keeping a seat or a fee on write-back.
-- Calling a stampede a slow cache. The origin ran 50 times.
-- Treating write-through as aside. Through fills on the write. Aside fills on the miss.
-- Treating eviction and invalidation as the same job.
+- Choosing write-behind for money or bookings: a crash before the flush loses acknowledged writes.
+- Caching null results with a long TTL: a key created later keeps answering "not found" until the negative entry expires.
+- Giving every key the exact same TTL: keys loaded together expire together and avalanche.
+- Splitting a hot key into copies but updating only one copy on write: readers of the other copies see stale values.
+- Believing delete-after-write is perfectly consistent: the refill race leaves a stale window that only the TTL bounds.
+- Using write-around and assuming a cached copy updates itself: if the key was already cached, it stays stale until TTL or a delete.
 
 ## Summary
 
-- **Aside.** On a miss the app reads the origin and fills the cache, and a write must delete or update that key.
-- **Through.** Every write goes to the cache and the origin, so the write is 2 places and the later read can stay fresh.
-- **Back.** The cache is written first. A crash can drop that write, so a fee or a seat stays off this pattern.
-- **Stampede.** 50 callers and no lock means 50 origin calls. A lock means 1 origin call and 49 waiters. 10 callers make a gap of 9.
-- **Three choices.** TTL is time, invalidation is the write, and eviction is memory.
+- **Pattern = who writes what, when.** Cache-aside and read-through fill on a miss; write-through writes both places synchronously; write-behind defers the database write; write-around skips the cache.
+- **Default to cache-aside.** Cache failure only slows reads, and no acknowledged write can be lost by the cache; other patterns must earn their place.
+- **Miss math is sharp.** At 20,000 reads per second, a 96% hit ratio means 800 database QPS, and slipping to 92% doubles it to 1,600 QPS.
+- **Named failures, named guards.** Single-flight (stampede), short-TTL negative caching (penetration), TTL jitter (avalanche), and key splitting or a local copy (hot key).
+- **Consistency is a window, not a promise.** Every pattern leaves some stale window; TTL bounds it, and data that must never be stale should not be cached.
 
-The next chapter asks when those values should live in joined tables, and when one key should hold the whole slip.
+Next, the object-storage chapter moves from copies in memory to files and blobs in durable storage.
 
 ## Practice
 
-1. How many origin calls do 20 callers make on one miss with no lock?
+1. A service reads 15,000 times per second with a 94% hit ratio. How many queries per second reach the database, and what happens if the hit ratio falls to 88%?
 
 :::answer
-20. Each caller goes to the origin. With single-flight or a lock the origin runs once. The gap is 19, because 20 minus 1 is 19. 50 is the other input in this lesson. Here the input is 20.
+Misses are 6% of 15,000, so 900 QPS reach the database. At 88% hits, misses are 12% of 15,000, so 1,800 QPS reach the database — the load doubles.
 :::
 
-2. Why not put a fee on write-back?
+2. 9,000 keys were loaded together. With one shared TTL they expire in the same second; with jitter spreading expiry over 45 seconds, what is the average refill rate?
 
 :::answer
-If the cache crashes, the write may never reach the origin. The fee can stay wrong. Write-through writes both places, so the write is 2 places and the origin has the fee. Aside treats the origin as the source of truth. Back is only where a slightly old value is acceptable, such as a poster count.
+Without jitter, up to 9,000 refills land in one second. With jitter over 45 seconds, the average is 9,000 ÷ 45 = 200 refills per second. The total refills are unchanged; only the spike is spread out.
+:::
+
+3. A hot key gets 4,800 reads per second on one cache node. You split it into 12 suffixed copies with reads spread evenly. How many reads per second does each copy get, and what must a write do?
+
+:::answer
+Each copy gets 4,800 ÷ 12 = 400 reads per second. A write must update or delete all 12 copies; updating only one leaves the other 11 serving the stale value.
+:::
+
+4. Your team proposes write-behind for seat bookings to make checkout faster. Give the failure that rejects it, and name a safer pattern.
+
+:::answer
+If the cache crashes before the background flush, acknowledged bookings are lost even though users were told they succeeded. Use write-through, or cache-aside with the database written first, so a confirmed booking is durable before replying.
 :::
 
 ## Interview Q&A
 
 :::qa
-What is the difference between cache-aside and write-through?
+Cache-aside or read-through: what actually differs?
 ---
-Aside fills the cache on a miss. The write goes to the origin, and the cache must be deleted or updated as a separate step. Through writes the cache and the origin on every save, so the read does not miss after that write. A through write is slow when the origin is slow, because the write is 2 places. An aside miss is expensive, and with 50 callers it becomes 50 origin calls. A menu can use aside. A fee fits through when an old fee is wrong.
+Say: "In cache-aside the app checks the cache, loads on a miss, and fills it. In read-through the app asks only the cache and the library loads on a miss. The stale window is the same; only who owns the loading code changes."
 :::
 
 :::qa
-What is a stampede?
+When is write-behind acceptable, and when is it not?
 ---
-One key misses and many callers go to the origin together. In this lesson, 50 callers make 50 origin calls when nobody coordinates them. If one filler holds a lock, the origin runs once and 49 wait. 50 minus 1 is 49. This is the rush after the miss. A TTL that ends for everyone at once is a common trigger. With 10 callers and no lock the origin runs 10 times, and the gap against one filler is 9.
+Say: "Write-behind replies before the database is written, so it is fast but a crash before the flush loses acknowledged writes. I use it only where losing the last few writes is fine, like view counts. Payments and bookings need the database written before replying."
 :::
 
 :::qa
-Why are eviction and invalidation different?
+How do you stop a stampede, penetration, and an avalanche?
 ---
-Eviction drops an old key when memory runs out. Invalidation deletes a key on purpose after a write. A TTL deletes by time, not by the write. With only a TTL, the old value still shows in the moments after a write. With only eviction, a hot key may never leave and an old value may never clear. The three jobs are different. The stampede is a fourth job: it is what 50 callers do to the origin on one miss.
+Say: "Single-flight stops a stampede: one leader loads, the rest share. Short-TTL negative caching stops penetration from missing keys. TTL jitter stops an avalanche by spreading expiry instead of letting every key expire together."
 :::
 
 :::qa
-When is write-back acceptable?
+Is delete-after-write fully consistent?
 ---
-Write-back is acceptable when the write must return quickly and a slightly old value does no harm, such as a count on a poster. A cache crash can drop that write before the origin sees it. A seat, a fee, and a lock do not belong on write-back. Use through or aside for those, so the origin stays the source of truth. The stampede number 50 does not prove this choice. It is a separate lesson input about callers on one miss.
+Say: "No. A reader can miss, read the old value, and refill the cache after the writer updated the database and deleted the key. That stale copy lives until its TTL expires. Short TTLs or a delayed second delete shrink the window, not remove it."
 :::
+
+:::qa
+How do you handle one hot key?
+---
+Say: "I split it into suffixed copies spread across nodes so reads fan out, and writes update or delete every copy. Or I keep a local in-process copy with a short TTL. Either way I bound the staleness the split introduces."
+:::
+
+## Problems
+
+Official docs behind this course:
+
+1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
+2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
+3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
+4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)

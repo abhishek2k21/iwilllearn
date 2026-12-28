@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="Cache patterns — System Design" data-title-en="Cache patterns — System Design" data-desc-hi="Cache-aside read pe bharta hai. Write-through saath likhta hai. Ek miss pe 50 origin calls stampede hain." data-desc-en="Cache-aside fills on the read. Write-through writes along. One miss that fans out to 50 origin calls is a stampede." data-chapter="true">
+<html lang="hi-Latn" data-title-hi="Cache patterns — System Design" data-title-en="Cache patterns — System Design" data-desc-hi="Cache-aside, read-through, write-through, write-behind ya write-around ka chunav, aur stampede, penetration, avalanche aur hot key se bachaav." data-desc-en="Choosing cache-aside, read-through, write-through, write-behind, or write-around, and surviving stampede, penetration, avalanche, and hot keys." data-chapter="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,21 +24,21 @@
     })();
   </script>
   <title>Cache patterns — System Design</title>
-  <meta name="description" content="Cache-aside read pe bharta hai. Write-through saath likhta hai. Ek miss pe 50 origin calls stampede hain.">
+  <meta name="description" content="Cache-aside, read-through, write-through, write-behind ya write-around ka chunav, aur stampede, penetration, avalanche aur hot key se bachaav.">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/system-design/cache-patterns/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Cache patterns — System Design">
-  <meta property="og:description" content="Cache-aside read pe bharta hai. Write-through saath likhta hai. Ek miss pe 50 origin calls stampede hain.">
+  <meta property="og:description" content="Cache-aside, read-through, write-through, write-behind ya write-around ka chunav, aur stampede, penetration, avalanche aur hot key se bachaav.">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/system-design/cache-patterns/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cache patterns — System Design">
-  <meta name="twitter:description" content="Cache-aside read pe bharta hai. Write-through saath likhta hai. Ek miss pe 50 origin calls stampede hain.">
+  <meta name="twitter:description" content="Cache-aside, read-through, write-through, write-behind ya write-around ka chunav, aur stampede, penetration, avalanche aur hot key se bachaav.">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cache patterns — System Design","description":"Cache-aside read pe bharta hai. Write-through saath likhta hai. Ek miss pe 50 origin calls stampede hain.","url":"https://abhishek2k21.github.io/iwilllearn/course/system-design/cache-patterns/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cache patterns — System Design","description":"Cache-aside, read-through, write-through, write-behind ya write-around ka chunav, aur stampede, penetration, avalanche aur hot key se bachaav.","url":"https://abhishek2k21.github.io/iwilllearn/course/system-design/cache-patterns/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -115,97 +115,345 @@
       <h1><span class="lang-hi">Cache patterns</span><span class="lang-en">Cache patterns</span></h1>
       <div class="lang-hi">
       <p class="kicker"><a href="../">System Design</a> · Chapter 15 of 60</p>
-      <p class="lede">Cache-aside read pe bharta hai. Write-through saath likhta hai. Ek miss pe 50 origin calls stampede hain.</p>
+      <p class="lede">Cache-aside, read-through, write-through, write-behind ya write-around ka chunav, aur stampede, penetration, avalanche aur hot key se bachaav.</p>
       <ul class="meta">
-        <li>9 min read</li>
-        <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=stampede">stampede</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a></li>
+        <li>11 min read</li>
+        <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=patterns">patterns</a> <a class="tag" href="../../../search/?tag=stampede">stampede</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-aside-through-back">Aside, through, back</a></li><li><a href="#hi-stampede">Stampede</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-paanch-patterns-ek-table">Paanch patterns, ek table</a></li><li><a href="#hi-chaar-failures-aur-unke-ilaaj">Chaar failures aur unke ilaaj</a></li><li><a href="#hi-consistency-window-imaandaari-se">Consistency window, imaandaari se</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-misses-stampede-avalanche">Estimation: misses, stampede, avalanche</a></li><li><a href="#hi-code-mein-patterns">Code mein patterns</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Cache lagane ke baad bhi origin crash ho sakta hai, agar saare callers ek saath cache miss kar dein. Isliye aapko caching pattern ka naam aur us sudden rush (stampede) ka naam dono pata hone chahiye. Real jobs mein menu ki list cache mein rehti hai, aur TTL khatam hote hi kai tabs ek saath origin ko query kar deti hain. Is lesson mein hum 50 callers ka example lete hain jo ek miss par 50 origin calls karte hain—jabki lock lagane par origin sirf 1 baar chalta hai aur baaki 49 callers wait karte hain. Yeh numbers lesson inputs hain jinhe aap badal kar dekh sakte ho.</p>
+<p>Dukaan wala tez bikne wali cheezein front counter par rakhta hai aur baaki sab peeche godown mein. Counter tez hai lekin chhota hai, aur uska stock kuch der godown ke register se alag ho sakta hai. Cache pattern wahi niyam hai: counter kaun bharega, kaun update karega, aur register kab likha jaayega.</p>
+<p>Caching chapter mein counter khud introduce hua tha. Yeh chapter niyam chunne par hai, kyunki galat niyam writes kho deta hai, purani price serve karta hai, ya ek expired key ko database par baadh ki tarah bhej deta hai. Interviewer pattern ka naam, uska trade-off, aur failure ka plan chahta hai. Asli job mein yeh product price, view count aur session lookup par dikhta hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p>Cache pattern yeh decide karta hai ki read aur write operations cache aur origin ko kab aur kaise touch karte hain. Cache-aside mein app read miss hone par khud cache fill karta hai. Write-through mein har write cache aur origin dono ko saath update karta hai. Write-back mein write pehle cache par land hota hai aur origin ko baad mein flush kiya jaata hai.</p>
-<p>Ek chhota example dekho: ek cache miss aur 50 callers. Bina coordination ke origin 50 baar chalega, jabki lock lagane par sirf ek caller cache bharega aur baaki 49 wait karenge—yani lock 49 extra calls (<code>50 - 1 = 49</code>) bacha leta hai.</p>
-<h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-aside-through-back"><a href="#hi-aside-through-back" tabindex="-1">Aside, through, back</a></h3>
-<p>Cache-aside mein app pehle cache check karta hai. Miss hone par woh origin se padhta hai aur value ko cache mein daal deta hai. Writes seedhe origin par jaate hain, aur uske baad aapko ek alag step mein cache ko delete ya update karna hota hai; agar yeh step bhool gaye to purani value tab tak cache mein rahegi jab tak uska TTL (time-to-live) expire na ho jaaye. TTL ka matlab hai ki key clock ke hisaab se expire hoti hai, chahe kisi ne naya write kiya ho ya nahi. Cache-aside sabse common pattern hai kyunki cache down hone par bhi origin source of truth bana rehta hai—miss par read thoda slow hota hai, lekin jawab hamesha origin ka accurate data hota hai.</p>
-<p>Write-through har save par cache aur origin dono ko update karta hai, isliye aane wali reads seedhe cache par hit hoti hain kyunki write ne use pehle hi populate kar diya hai. Iska downside yeh hai ki har write 2 jagah jaata hai, isliye agar origin slow hai to write bhi slow hoga. Fee ya price jaisi values yahan fit hoti hain jahan reads bahut zyada hon, writes kam hon, aur purani value dikhana galat hoga. Yahan 2 jagah ka count hai, callers ka nahi.</p>
-<p>Write-back pehle cache mein likhta hai aur origin ko baad mein batch mein bhejta hai, jisse write turant return ho jaati hai. Lekin agar cache sirf memory mein ho aur crash ho jaaye, to woh write lose ho sakta hai. Seat count ya fee ko write-back par nahi rakhna chahiye; poster count jaisi value jismein thodi staleness chal sakti hai, is pattern par safe hai. Yahan speed fayda hai, aur crash par data loss ka risk keemat hai.</p>
-<h3 id="hi-stampede"><a href="#hi-stampede" tabindex="-1">Stampede</a></h3>
-<p>Cache stampede tab shuru hota hai jab ek key miss ho aur kai callers ek saath origin par toot padein—aksar tab jab sabke liye TTL ek hi pal expire ho ya key absent ho. Is lesson mein 50 callers 50 origin calls karte hain, jabki key fill karne ke liye sirf 1 call kaafi thi. Lock ke saath ek caller origin padhta hai aur baaki 49 us result ka wait karte hain, jisse origin call count 1 par rehta hai aur 49 extra calls (<code>50 - 1 = 49</code>) bach jaati hain. Agar aap input badal kar 10 callers kar dein bina lock ke, to origin 10 baar chalega aur lock 9 calls bachayega.</p>
-<p>Eviction, invalidation, aur TTL teen alag-alag decisions hain. Eviction tab hota hai jab memory bharne par koi purani key nikali jaaye, invalidation ka matlab hai write ke baad jaan-boojh kar key delete karna, aur TTL time ke hisaab se key expire karta hai. Best practice yeh hai ki writes par invalidate karo aur TTL bhi lagao taaki koi bhooli hui key hamesha memory mein na padi rahe. Sirf TTL rakhne par write ke turant baad bhi purani value dikhti rahegi, aur sirf eviction rakhne par koi hot key kabhi clear hi nahi hogi.</p>
-<figure class="fig"><figcaption><strong>One miss should not fan out</strong><span>Fifty callers miss the same key. Without a lock each one walks to the shelf. With one filler, the shelf is asked once.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 304 58" role="img" aria-label="One miss should not fan out"><title>One miss should not fan out</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="182.0" y1="21.0" x2="207.0" y2="21.0" /><polygon class="fig__head" points="214.0,21.0 207.0,25.0 207.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">callers</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="144.0" y="21.0">cache</tspan></text><rect class="fig__box" x="216.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="252.0" y="21.0">shelf</tspan></text></svg></figure>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">cache-aside</th><th scope="col">write-through</th><th scope="col">write-back</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Miss pe app bharta hai</td><td>Write dono jagah</td><td>Write pehle cache</td></tr><tr><th scope="row">Syntax</th><td>get, warna origin, phir set</td><td>set cache aur origin</td><td>set cache, origin baad mein</td></tr><tr><th scope="row">Kab use karo</th><td>Cache gir bhi jaye to origin sach hai</td><td>Read bahut, write kam, taaza chahiye</td><td>Tez write, thodi purani value theek hai</td></tr><tr><th scope="row">Speed ya memory</th><td>Miss mehnga</td><td>Write do jagah</td><td>Write tez, crash pe data ja sakta hai</td></tr><tr><th scope="row">Common pitfall</th><td>Write ke baad key na mitana</td><td>Origin slow to write slow</td><td>Paise is pattern pe rakhna</td></tr></tbody></table></div>
-<p>Kaun sa pattern chunein? Menu pe cache-aside, TTL ke saath, aur stampede pe ek origin call. Fee pe write-through, taaki write ke baad read taazi ho. Write-back sirf wahan jahan khoi ya thodi purani value theek ho. 50 callers aur 1 miss bolo, phir product. Bina lock origin calls 50 hain. Lock ya single-flight pe origin calls 1 hain aur 49 callers wait karte hain. Single-flight ka matlab yeh hai ki ek filler origin padhta hai aur baaki usi result ko share karte hain. Eviction memory hai. Invalidation write hai. TTL waqt hai.</p>
+<p>Cache pattern batata hai ki read aur write par cache se kaun baat karega, aur database — source of truth — kab update hoga.</p>
+<p>Chhota example: price ka read miss hua, app ne database se load karke cache bhar diya; yeh cache-aside hai. Agar write khud cache aur database dono saath update kare, toh woh write-through hai. Cache wahi, niyam alag, risk alag.</p>
+<h3 id="hi-paanch-patterns-ek-table"><a href="#hi-paanch-patterns-ek-table" tabindex="-1">Paanch patterns, ek table</a></h3>
+<p>Table ko column ke hisaab se padho. Koi pattern aam taur par best nahi hota; har pattern freshness, write speed aur durability ka alag sauda karta hai.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Cache-aside</th><th scope="col">Read-through</th><th scope="col">Write-through</th><th scope="col">Write-behind (write-back)</th><th scope="col">Write-around</th></tr></thead><tbody><tr><th scope="row">Kaise kaam karta hai</th><td>App cache check karta hai; miss par database padhkar cache bharta hai. Write par database update karke key delete karta hai.</td><td>App sirf cache se maangta hai; miss par cache library database se load karke store karti hai.</td><td>App cache mein likhta hai; cache jawab se pehle database ko synchronously likhta hai.</td><td>App cache likhkar turant jawab deta hai; cache database ko background mein baad mein likhta hai.</td><td>App sirf database likhta hai, cache nahi bharta; agla read miss hokar cache bharta hai.</td></tr><tr><th scope="row">Kab use karein</th><td>Read-heavy data jo kabhi-kabhi badalta hai. Aam default.</td><td>Wahi reads, jab loading logic har app ki jagah ek library mein ho.</td><td>Data jo likhte hi padha jaata hai aur agla read fresh chahiye.</td><td>Bahut write-heavy data, jahan write latency turant durability se zyada important hai.</td><td>Write-heavy, kam padha jaane wala data, taaki cache pollute na ho.</td></tr><tr><th scope="row">Consistency ka risk</th><td>Chhoti stale window: race delete ke baad purani value bhar sakti hai. TTL bandh deta hai.</td><td>Wahi stale window; loader chhupata hai, khatm nahi karta.</td><td>Kam, lekin dono writes ke beech crash cache-database alag kar sakta hai.</td><td>Sabse zyada: database peeche rehta hai, flush tak uske readers ko purana data dikhta hai.</td><td>Pehle se cached copy TTL tak stale rehti hai, jab tak writer use delete na kare.</td></tr><tr><th scope="row">Failure par kya hota hai</th><td>Cache down: reads database par girte hain; sahi, bas dheeme.</td><td>Loader ya cache down: reads fail ya database par, library par depend karta hai.</td><td>Ek write fail ho toh cache-database alag baat karte hain, jab tak TTL ya delete theek na kare.</td><td>Flush se pehle crash confirm writes kho deta hai. Yahi speed ki keemat hai.</td><td>Cache down se writes par khaas farq nahi; reads zyada miss hote hain.</td></tr></tbody></table></div>
+<p>Kaunsa pattern chunein? Cache-aside se shuru karo: app tay karta hai kya cache hoga aur kitni der, cache fail hone par reads sirf dheeme hote hain, aur confirm write cache se kho nahi sakta. Write-through tab lo jab read-after-write freshness dheeme writes ke layak ho, aur write-behind tabhi jab aakhri kuch writes khona chal sakta ho, jaise view counter — payment ya seat booking kabhi nahi.</p>
+<h3 id="hi-chaar-failures-aur-unke-ilaaj"><a href="#hi-chaar-failures-aur-unke-ilaaj" tabindex="-1">Chaar failures aur unke ilaaj</a></h3>
+<p>Stampede (thundering herd) matlab ek hot key expire ho aur bahut saari concurrent requests ek saath miss karke database par toot padein. Ilaaj: single-flight, jismein ek leader load karta hai aur baaki result wait karke share karte hain; expiry se pehle probabilistic early refresh; ya refresh ke dauraan thodi der stale value serve karna.</p>
+<p>Cache penetration matlab requests un keys ko maangein jo exist hi nahi karti, isliye har request miss hokar database jaati hai; bug ya attacker aisi keys bina ruke bana sakta hai. Ilaaj: negative caching — null result chhote TTL ke liye cache karo taaki repeat maang hit ho, query na chale. Chhota, kyunki key baad mein ban bhi sakti hai, aur lambi negative entry asli key ko bhi &quot;not found&quot; bolti rahegi. Saamne bloom filter bhi kaam karta hai (yeh bloom-filters chapter mein seekhoge).</p>
+<p>Cache avalanche matlab bahut saari keys ek saath expire hon, ya cache node mar jaaye, aur misses ki baadh database par gire. Ilaaj: TTL jitter, taaki saath load hui keys saath expire na hon — jaise base TTL 300 second aur random 0 se 60 aur. Node marne ke liye replica rakho aur restart ke baad warm-up stagger karo, taaki har key ek saath database par na gire.</p>
+<p>Hot key par traffic ka bahut bada hissa aata hai, isliye use rakhne wala akela cache node bottleneck banta hai, baaki cluster khaali baitha hai. Ilaaj: key ko suffix wali copies (<code>menu:1</code> se <code>menu:8</code>) mein split karke kai nodes par rakho, taaki reads fail jaayein, lekin writes ko har copy update ya delete karni hogi; ya chhote TTL wala local in-process copy rakho, taaki staleness bandhi rahe.</p>
+<h3 id="hi-consistency-window-imaandaari-se"><a href="#hi-consistency-window-imaandaari-se" tabindex="-1">Consistency window, imaandaari se</a></h3>
+<p>Yahan koi pattern muft mein perfect consistency nahi deta. Delete-after-write mein bhi chhoti race bachti hai: reader miss karke purani value padhe, aur writer ke database update aur key delete ke baad use cache mein wapas store kar de. Woh stale copy TTL tak zinda rehti hai. Write-behind window jaan-bujhkar badhata hai: background flush land hone tak database khud peeche hai. Chhota TTL, der se doosra delete, ya write-through window chhota karte hain; jab tak cache copy hai, koi use zero nahi karta. Jo value kabhi stale nahi honi chahiye — payment se pehle balance check — use cache se serve hi mat karo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Ek menu key. TTL khatam ho chuka hai. 50 tabs saath aate hain.</p>
-<p>Bina coordination har tab miss karti hai aur har tab origin ko call karti hai. Origin 50 baar chalta hai. Ek filler ke saath origin 1 baar chalta hai. Farq 49 calls ka hai. Woh 49 origin calls ki ginti hai. Woh milliseconds nahi hain. Wahi miss pe 10 callers hon to bina lock origin 10 baar chalta hai, aur ek filler ke against farq 9 hai. 50 is lesson ke caller count ka result hai. 50 ki jagah 10 rakho to bheed aur farq dono badalte hain.</p>
-<p>Isi menu pe write-through har edit ko cache aur origin dono pe likhta hai. Write 2 jagah hai. Us edit ke baad read miss nahi hoti. Cache-aside origin likhta hai aur phir key delete karta hai. Delete bhool gaye to menu TTL khatam hone tak purana rehta hai. Fee write-back pe gayab ho sakti hai agar cache crash ho, origin ko batch milne se pehle. Menu aside use kar sakta hai. Fee through use kar sakti hai. Poster ka count back use kar sakta hai.</p>
-<p>Khud try karo. 20 callers ek miss pe bina lock kitni origin calls karte hain?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><ol start="20"><li>Har caller origin jaata hai. Lock ho to origin 1 baar chalta hai. Farq 19 hai. Is naye input pe 50 galat hai. 20 minus 1 se 19 banta hai. Is lesson ka main case phir bhi 50 callers use karta hai.</li></ol></div></details>
+<h3 id="hi-estimation-misses-stampede-avalanche"><a href="#hi-estimation-misses-stampede-avalanche" tabindex="-1">Estimation: misses, stampede, avalanche</a></h3>
+<p>Maan lo service har second 20,000 baar padhti hai, hit ratio 96% hai. Misses 20,000 ka 4% hain, isliye har second 800 queries database tak jaati hain. Hit ratio 92% par fisle toh misses dugne, 1,600 QPS, jabki hit ratio sirf chaar point hila.</p>
+<p>Stampede ke liye maan lo ek key ke expire hone wale second mein 2,000 requests aati hain. Bina coordination ke ek value ke liye 2,000 tak database queries chal sakti hain. Single-flight se 1 leader query karta hai aur 1,999 requests uska result share karti hain.</p>
+<p>Avalanche ke liye maan lo 12,000 keys ek saath ek hi 300-second TTL ke saath load hui, isliye saari 12,000 ek hi second mein expire hoti hain. Jitter expiry ko 60-second window mein faila de toh average refill rate 12,000 ÷ 60 = 200 keys per second hoga, ek 12,000-key spike ki jagah. Jitter load failata hai; kul refills kam nahi karta.</p>
+<h3 id="hi-code-mein-patterns"><a href="#hi-code-mein-patterns" tabindex="-1">Code mein patterns</a></h3>
+<p>Yeh program write patterns ko do maps se model karta hai: ek database hai, ek cache hai, aur ek queue write-behind flushes rakhti hai. Yeh sequence mein chalta hai, isliye writes ka order dikhata hai, asli concurrency nahi. Pehle guess karo: crash wali line ke baad database mein <code>views</code> kya hoga?</p>
+<figure class="code"><figcaption><span>WritePatternsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.Map;
+
+<span class="tok-c">// Write patterns: who writes the database, and when.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> WritePatternsDemo {
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; db = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; cache = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; pending = <span class="tok-k">new</span> HashMap&lt;&gt;(); <span class="tok-c">// write-behind queue</span>
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// Write-through: cache and database together, before replying.</span>
+        cache.put(<span class="tok-s">&quot;price&quot;</span>, <span class="tok-n">499</span>);
+        db.put(<span class="tok-s">&quot;price&quot;</span>, <span class="tok-n">499</span>);
+        System.out.println(<span class="tok-s">&quot;write-through price: cache=&quot;</span> + cache.get(<span class="tok-s">&quot;price&quot;</span>)
+                + <span class="tok-s">&quot; db=&quot;</span> + db.get(<span class="tok-s">&quot;price&quot;</span>));
+
+        <span class="tok-c">// Write-around: database only; the cache is not polluted.</span>
+        db.put(<span class="tok-s">&quot;invoice&quot;</span>, <span class="tok-n">77</span>);
+        System.out.println(<span class="tok-s">&quot;write-around invoice: cache=&quot;</span> + cache.get(<span class="tok-s">&quot;invoice&quot;</span>)
+                + <span class="tok-s">&quot; db=&quot;</span> + db.get(<span class="tok-s">&quot;invoice&quot;</span>));
+
+        <span class="tok-c">// Cache-aside read: miss fills the cache, next read hits.</span>
+        System.out.println(<span class="tok-s">&quot;read invoice (miss) -&gt; &quot;</span> + db.get(<span class="tok-s">&quot;invoice&quot;</span>));
+        cache.put(<span class="tok-s">&quot;invoice&quot;</span>, db.get(<span class="tok-s">&quot;invoice&quot;</span>));
+        System.out.println(<span class="tok-s">&quot;read invoice (hit) -&gt; &quot;</span> + cache.get(<span class="tok-s">&quot;invoice&quot;</span>));
+
+        <span class="tok-c">// Write-behind: reply now, flush later. A crash loses it.</span>
+        cache.put(<span class="tok-s">&quot;views&quot;</span>, <span class="tok-n">1000</span>);
+        pending.put(<span class="tok-s">&quot;views&quot;</span>, <span class="tok-n">1000</span>);
+        System.out.println(<span class="tok-s">&quot;write-behind views: cache=&quot;</span> + cache.get(<span class="tok-s">&quot;views&quot;</span>)
+                + <span class="tok-s">&quot; db=&quot;</span> + db.get(<span class="tok-s">&quot;views&quot;</span>) + <span class="tok-s">&quot; pending=&quot;</span> + pending.size());
+        cache.clear(); <span class="tok-c">// crash before the flush runs</span>
+        pending.clear();
+        System.out.println(<span class="tok-s">&quot;after crash: views in db=&quot;</span> + db.get(<span class="tok-s">&quot;views&quot;</span>));
+
+        <span class="tok-c">// Write-behind that survives: the flush reaches the database.</span>
+        cache.put(<span class="tok-s">&quot;views&quot;</span>, <span class="tok-n">1001</span>);
+        pending.put(<span class="tok-s">&quot;views&quot;</span>, <span class="tok-n">1001</span>);
+        db.putAll(pending); <span class="tok-c">// background flush</span>
+        pending.clear();
+        System.out.println(<span class="tok-s">&quot;after flush: views in db=&quot;</span> + db.get(<span class="tok-s">&quot;views&quot;</span>));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>write-through price: cache=499 db=499
+write-around invoice: cache=77 db=77
+read invoice (miss) -&gt; 77
+read invoice (hit) -&gt; 77
+write-behind views: cache=1000 db=null pending=1
+after crash: views in db=null
+after flush: views in db=1001</code></pre></figure>
+<p>Doosra program teen guards dikhata hai: stampede ke liye single-flight, penetration ke liye negative caching, aur avalanche aur hot key ke liye TTL jitter aur key splitting. Bheed sequence mein hai; asli system mein per-key lock ya future se waiters sach mein wait karte hain. Guess karo kul kitni database queries chalengi.</p>
+<figure class="code"><figcaption><span>StampedeGuardDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.Map;
+
+<span class="tok-c">// Guards: single-flight, negative caching, jitter, hot-key split.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> StampedeGuardDemo {
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; db = <span class="tok-k">new</span> HashMap&lt;&gt;(Map.of(<span class="tok-s">&quot;menu&quot;</span>, <span class="tok-n">40</span>));
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; cache = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> <span class="tok-k">int</span> dbQueries = <span class="tok-n">0</span>;
+
+    <span class="tok-k">static</span> Integer load(String key) {
+        dbQueries++;
+        Integer value = db.get(key);
+        cache.put(key, value); <span class="tok-c">// null marker = negative cache entry</span>
+        <span class="tok-k">return</span> value;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// Stampede: 5 requests, one expired key, one leader loads.</span>
+        Integer shared = load(<span class="tok-s">&quot;menu&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;leader loaded menu=&quot;</span> + shared);
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">4</span>; i++) {
+            System.out.println(<span class="tok-s">&quot;waiter shared menu=&quot;</span> + shared);
+        }
+
+        <span class="tok-c">// Penetration: a missing key is asked twice, queried once.</span>
+        System.out.println(<span class="tok-s">&quot;get ghost -&gt; &quot;</span> + load(<span class="tok-s">&quot;ghost&quot;</span>));
+        System.out.println(<span class="tok-s">&quot;get ghost (negative hit) -&gt; &quot;</span> + cache.get(<span class="tok-s">&quot;ghost&quot;</span>));
+
+        <span class="tok-c">// Avalanche guard: jitter spreads expiry over 60 seconds.</span>
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">5</span>; i++) {
+            <span class="tok-k">int</span> ttl = <span class="tok-n">300</span> + (i * <span class="tok-n">13</span>) % <span class="tok-n">61</span>; <span class="tok-c">// deterministic stand-in for random</span>
+            System.out.println(<span class="tok-s">&quot;key&quot;</span> + i + <span class="tok-s">&quot; ttl=&quot;</span> + ttl + <span class="tok-s">&quot;s&quot;</span>);
+        }
+
+        <span class="tok-c">// Hot key: 800 reads split over 8 copies, 100 reads each.</span>
+        <span class="tok-k">int</span>[] copies = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">8</span>];
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">800</span>; i++) {
+            copies[i % <span class="tok-n">8</span>]++;
+        }
+        System.out.println(<span class="tok-s">&quot;hot key copies: &quot;</span> + copies[<span class="tok-n">0</span>] + <span class="tok-s">&quot; reads each, &quot;</span>
+                + copies.length + <span class="tok-s">&quot; copies&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;db queries: &quot;</span> + dbQueries);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>leader loaded menu=40
+waiter shared menu=40
+waiter shared menu=40
+waiter shared menu=40
+waiter shared menu=40
+get ghost -&gt; null
+get ghost (negative hit) -&gt; null
+key0 ttl=300s
+key1 ttl=313s
+key2 ttl=326s
+key3 ttl=339s
+key4 ttl=352s
+hot key copies: 100 reads each, 8 copies
+db queries: 2</code></pre></figure>
+<h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
+<p>Pehle program mein write-through jawab se pehle 499 dono maps mein daalta hai, isliye cache aur database ek baat karte hain. Write-around invoice sirf database mein daalta hai, isliye cache null print karta hai; phir cache-aside read miss hokar 77 load karta hai, cache bharta hai, aur agla read hit hota hai. Write-behind views=1000 cache aur pending queue mein daalta hai jabki database abhi null print karta hai, aur simulated crash dono saaf kar deta hai, isliye woh confirm write kho gaya. Doosra write-behind value, 1001, bach gaya kyunki flush ne crash se pehle pending queue database mein copy kar di.</p>
+<p>Doosre program mein leader ekmatra menu query chalata hai aur chaar waiters 40 share karte hain, isliye paanch requests ki keemat ek query hai. Missing <code>ghost</code> key ek baar query karke null marker store karti hai, isliye doosri maang negative hit hai, bina query ke. Jitter paanch keys ko 300, 313, 326, 339 aur 352 second ke TTL deta hai, isliye woh ab saath expire nahi hoti. 800 hot-key reads 8 copies par round-robin hoti hain, har copy par 100 reads. Kul database queries: 2.</p>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Sirf TTL ka naam lena aur write ke baad key chhod dena.</li><li>50 origin calls ko naapi hui outage kehna. Yeh 50 callers hain, ek miss pe, bina lock.</li><li>Seat ya fee ko write-back pe rakhna.</li><li>Stampede ko slow cache kehna. Origin 50 baar chala.</li><li>Write-through ko aside samajhna. Through write pe bharta hai. Aside miss pe bharta hai.</li><li>Eviction aur invalidation ko ek hi kaam samajhna.</li></ul>
+<ul><li>Paise ya booking ke liye write-behind chunna: flush se pehle crash confirm writes kho deta hai.</li><li>Null results lambi TTL ke saath cache karna: baad mein bani key negative entry expire hone tak &quot;not found&quot; bolti rehti hai.</li><li>Har key ko bilkul ek jaisi TTL dena: saath load hui keys saath expire hokar avalanche karti hain.</li><li>Hot key ko copies mein split karke write par sirf ek copy update karna: baaki copies ke readers ko stale value milti hai.</li><li>Delete-after-write ko poori tarah consistent samajhna: refill race stale window chhodti hai jise sirf TTL bandhta hai.</li><li>Write-around use karke maan lena ki cached copy khud update ho jaayegi: key pehle se cached thi toh TTL ya delete tak stale rahegi.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Aside.</strong> Miss pe app origin padh kar cache bharta hai, aur write ko us key ko delete ya update karna hota hai.</li><li><strong>Through.</strong> Har write cache aur origin dono pe jaati hai, isliye write 2 jagah hai aur baad ki read taazi reh sakti hai.</li><li><strong>Back.</strong> Cache pehle likha jaata hai. Crash us likhai ko gira sakta hai, isliye fee ya seat is pattern se bahar rehti hai.</li><li><strong>Stampede.</strong> 50 callers aur koi lock nahi, matlab 50 origin calls. Lock ka matlab 1 origin call aur 49 waiters. 10 callers ka farq 9 hai.</li><li><strong>Teen faisle.</strong> TTL waqt hai, invalidation write hai, aur eviction memory hai.</li></ul>
-<p>Agla chapter poochta hai ki yeh values joined tables mein kab rehni chahiye, aur ek key poori slip kab pakde.</p>
+<ul><li><strong>Pattern matlab kaun kya kab likhta hai.</strong> Cache-aside aur read-through miss par bharte hain; write-through dono jagah synchronously likhta hai; write-behind database write taal deta hai; write-around cache chhod deta hai.</li><li><strong>Default cache-aside rakho.</strong> Cache fail hone par reads sirf dheeme hote hain, aur confirm write cache se kho nahi sakta; baaki patterns ko apni jagah kamaani hogi.</li><li><strong>Miss ka hisaab tez hai.</strong> 20,000 reads per second par 96% hit ratio matlab 800 database QPS, aur 92% par fisalna use dugna karke 1,600 QPS kar deta hai.</li><li><strong>Naam wale failures, naam wale guards.</strong> Single-flight (stampede), chhote TTL ki negative caching (penetration), TTL jitter (avalanche), aur key splitting ya local copy (hot key).</li><li><strong>Consistency window hai, vaada nahi.</strong> Har pattern kuch stale window chhodta hai; TTL use bandhta hai, aur jo data kabhi stale nahi hona chahiye use cache mat karo.</li></ul>
+<p>Agla chapter object-storage hai, jahan memory ki copies se aage badhkar files aur blobs durable storage mein jaate hain.</p>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>20 callers ek miss pe bina lock kitni origin calls hain?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><ol start="20"><li>Har caller origin jaata hai. Single-flight ya lock pe origin 1 baar chalta hai. Farq 19 hai, kyunki 20 minus 1 se 19 banta hai. 50 is lesson ka doosra input hai. Yahan input 20 hai.</li></ol></div></details>
-<ol start="2"><li>Write-back pe fee kyun nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Cache crash ho to likhai origin tak nahi pahunchti. Fee galat reh sakti hai. Write-through dono jagah likhta hai, isliye write 2 jagah hai aur origin ke paas fee hai. Aside origin ko sach ka source maanta hai. Back sirf wahan hai jahan thodi purani value chale, jaise poster ka count.</p></div></details>
+<ol><li>Ek service har second 15,000 baar padhti hai, hit ratio 94% hai. Har second kitni queries database tak jaati hain, aur hit ratio 88% par gir jaaye toh kya hoga?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Misses 15,000 ka 6% hain, isliye 900 QPS database tak jaate hain. 88% hits par misses 15,000 ka 12% hain, isliye 1,800 QPS database tak jaate hain — load dugna ho gaya.</p></div></details>
+<ol start="2"><li>9,000 keys ek saath load hui. Ek shared TTL se woh ek hi second mein expire hoti hain; jitter expiry ko 45 second mein faila de toh average refill rate kya hoga?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Bina jitter ke 9,000 tak refills ek second mein girte hain. 45 second mein jitter se average 9,000 ÷ 45 = 200 refills per second hoga. Kul refills wahi rehte hain; sirf spike fail jaata hai.</p></div></details>
+<ol start="3"><li>Ek hot key ko ek cache node par 4,800 reads per second milti hain. Tum use 12 suffix wali copies mein split karte ho aur reads barabar failti hain. Har copy ko kitni reads per second milengi, aur write ko kya karna hoga?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Har copy ko 4,800 ÷ 12 = 400 reads per second milengi. Write ko saari 12 copies update ya delete karni hongi; sirf ek update karne se baaki 11 stale value serve karti rahengi.</p></div></details>
+<ol start="4"><li>Tumhari team checkout tez karne ke liye seat booking par write-behind propose karti hai. Woh failure batao jo ise reject karta hai, aur ek surakshit pattern ka naam lo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Cache background flush se pehle crash ho jaaye toh confirm bookings kho jaati hain, jabki users ko success bola ja chuka tha. Write-through use karo, ya cache-aside jismein database pehle likha jaaye, taaki confirm booking jawab se pehle durable ho.</p></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Cache-aside aur write-through mein farq kya hai?</summary><div class="qa__a prose"><p>Aside cache ko miss pe bharta hai. Write origin pe jaati hai, aur cache ko alag step mein delete ya update karna hota hai. Through har save pe cache aur origin dono likhta hai, isliye us write ke baad read miss nahi hoti. Through ki write slow hoti hai jab origin slow ho, kyunki write 2 jagah hai. Aside ka miss mehnga hai, aur 50 callers ke saath woh 50 origin calls ban jaata hai. Menu aside use kar sakta hai. Fee through pe fit hai jab purani fee galat ho.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Stampede kya hai?</summary><div class="qa__a prose"><p>Ek key miss hoti hai aur kai callers saath origin pe jaate hain. Is lesson mein 50 callers 50 origin calls karte hain jab koi coordination na ho. Ek filler lock pakde to origin 1 baar chalta hai aur 49 wait karte hain. 50 minus 1 se 49 banta hai. Yeh miss ke baad ki bheed hai. TTL jo sab ke liye ek saath khatam ho, woh common trigger hai. 10 callers aur koi lock nahi ho to origin 10 baar chalta hai, aur ek filler ke against farq 9 hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Eviction aur invalidation alag kyun hain?</summary><div class="qa__a prose"><p>Eviction memory khatam hone pe purani key nikalta hai. Invalidation write ke baad jaan kar key mitata hai. TTL waqt se mitata hai, write se nahi. Sirf TTL ho to write ke turant baad bhi purani value dikhti hai. Sirf eviction ho to garam key kabhi na nikle aur purani value na mite. Teenon ka kaam alag hai. Stampede chautha kaam hai: ek miss pe 50 callers origin ke saath kya karte hain.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Write-back kab theek hai?</summary><div class="qa__a prose"><p>Write-back tab theek hai jab write jaldi lautni chahiye aur thodi purani value nuksan na kare, jaise poster ka count. Cache crash us likhai ko gira sakta hai, origin use dekhe usse pehle. Seat, fee, aur lock write-back pe nahi hain. Unke liye through ya aside use karo, taaki origin sach ka source rahe. Stampede ka 50 is faisle ko prove nahi karta. Woh alag lesson input hai, ek miss pe callers ka.</p></div></details></div>
+<details class="note qa" id="hi-q1"><summary>Cache-aside ya read-through: asal farq kya hai?</summary><div class="qa__a prose"><p>Bolo: &quot;Cache-aside mein app cache check karta hai, miss par load karke bharta hai. Read-through mein app sirf cache se maangta hai aur library miss par load karti hai. Stale window wahi rehti hai; sirf loading code ka malik badalta hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Write-behind kab chal sakta hai, aur kab nahi?</summary><div class="qa__a prose"><p>Bolo: &quot;Write-behind database likhne se pehle jawab deta hai, isliye tez hai lekin flush se pehle crash confirm writes kho deta hai. Main ise sirf wahan use karta hoon jahan aakhri kuch writes khona chal sakta ho, jaise view counts. Payment aur booking mein jawab se pehle database likhna zaroori hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Stampede, penetration aur avalanche kaise rokte ho?</summary><div class="qa__a prose"><p>Bolo: &quot;Single-flight stampede rokta hai: ek leader load karta hai, baaki share karte hain. Chhote TTL ki negative caching missing keys ki penetration rokti hai. TTL jitter avalanche rokta hai, kyunki expiry fail jaati hai, saari keys saath expire nahi hoti.&quot;</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Kya delete-after-write poori tarah consistent hai?</summary><div class="qa__a prose"><p>Bolo: &quot;Nahi. Reader miss karke purani value padh sakta hai aur writer ke database update aur key delete ke baad cache phir bhar sakta hai. Woh stale copy TTL expire hone tak zinda rehti hai. Chhota TTL ya der se doosra delete window chhota karta hai, khatm nahi.&quot;</p></div></details>
+<details class="note qa" id="hi-q5"><summary>Ek hot key kaise handle karte ho?</summary><div class="qa__a prose"><p>Bolo: &quot;Main use suffix wali copies mein split karke kai nodes par rakhta hoon taaki reads fail jaayein, aur writes har copy update ya delete karti hain. Ya chhote TTL wala local in-process copy rakhta hoon. Dono haal mein split se aayi staleness bandhi rehti hai.&quot;</p></div></details>
+<h2 id="hi-problems"><a href="#hi-problems" tabindex="-1">Problems</a></h2>
+<p>Is course ke peeche ke official docs:</p>
+<ol><li><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html" rel="noopener noreferrer" target="_blank">Elastic Load Balancing</a></li><li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html" rel="noopener noreferrer" target="_blank">CloudFront</a></li><li><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html" rel="noopener noreferrer" target="_blank">SQS</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html" rel="noopener noreferrer" target="_blank">DynamoDB partitions</a></li><li><a href="https://www.postgresql.org/docs/current/high-availability.html" rel="noopener noreferrer" target="_blank">PostgreSQL high availability</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP semantics</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" rel="noopener noreferrer" target="_blank">HTTP status codes</a></li><li><a href="https://redis.io/docs/latest/develop/use/client-side-caching/" rel="noopener noreferrer" target="_blank">Redis client-side caching</a></li></ol></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../cdn/"><span>Pichla</span><strong>Content delivery network</strong></a><a class="pager__next" href="../object-storage/"><span>Agla</span><strong>Object and blob storage</strong></a></nav>
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">System Design</a> · Chapter 15 of 60</p>
-      <p class="lede">Cache-aside fills on the read. Write-through writes along. One miss that fans out to 50 origin calls is a stampede.</p>
+      <p class="lede">Choosing cache-aside, read-through, write-through, write-behind, or write-around, and surviving stampede, penetration, avalanche, and hot keys.</p>
       <ul class="meta">
-        <li>9 min read</li>
-        <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=stampede">stampede</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a></li>
+        <li>11 min read</li>
+        <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=patterns">patterns</a> <a class="tag" href="../../../search/?tag=stampede">stampede</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-aside-through-and-back">Aside, through, and back</a></li><li><a href="#en-the-stampede">The stampede</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-five-patterns-one-table">Five patterns, one table</a></li><li><a href="#en-four-failures-and-their-mitigations">Four failures and their mitigations</a></li><li><a href="#en-the-consistency-window-honestly">The consistency window, honestly</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-misses-stampede-avalanche">Estimation: misses, stampede, avalanche</a></li><li><a href="#en-patterns-in-code">Patterns in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Even after you add a cache, the origin can still fall over if every caller misses at the same time. Knowing both the caching pattern's name and the name of that thundering-herd rush is essential in system design. In a real job, a menu list often lives in the cache, and the moment its time limit expires, dozens of open tabs query the origin together. In this lesson, we model 50 callers hitting a single miss and generating 50 origin calls—whereas with a lock, the origin runs once and the other 49 callers wait. These numbers are lesson inputs that you can adjust to see how the trade-off scales.</p>
+<p>A shopkeeper keeps fast-selling items on the front counter and everything else in the back godown. The counter is quick but small, and its stock can differ from the godown register for a while. A cache pattern is the rule for who fills that counter, who updates it, and when the register is written.</p>
+<p>The caching chapter introduced the counter itself. This chapter is about choosing the rule, because the wrong rule loses writes, serves stale prices, or lets one expired key flood the database. The interviewer wants the pattern name, its trade-off, and its failure plan. Where you'll see this in a real job: product prices, view counts, and session lookups.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A cache pattern defines when reads and writes interact with the cache versus the origin. With cache-aside, the application populates the cache lazily when a read misses. With write-through, every write updates both the cache and the origin synchronously. With write-back, writes land on the cache first and are flushed to the origin asynchronously later.</p>
-<p>Consider a simple example with one cache miss and 50 concurrent callers: without coordination, the origin runs 50 times, whereas with a lock, one caller populates the cache and the other 49 wait. That saves 49 origin calls (<code>50 - 1 = 49</code>).</p>
-<h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-aside-through-and-back"><a href="#en-aside-through-and-back" tabindex="-1">Aside, through, and back</a></h3>
-<p>In cache-aside, the application checks the cache first. On a miss, it reads from the origin and writes the value into the cache. Updates go directly to the origin, followed by a separate step to delete or update the cache entry; if you forget that step, the stale value stays cached until its TTL (time-to-live) expires by the clock, even if no new writes occurred. Cache-aside is the most common pattern because if the cache goes down, the origin remains the source of truth—misses are slower, yet the response is always accurate.</p>
-<p>Write-through updates both the cache and the origin on every save, so subsequent reads hit the cache directly because the write already populated it. The trade-off is that every write hits 2 places, meaning a slow origin makes every write slow. Values like a fee or price fit write-through well when reads are frequent, writes are rare, and serving a stale value would be unacceptable. Here, 2 refers to the number of storage targets, not the number of callers.</p>
-<p>Write-back writes to the cache first and flushes updates to the origin in a batch later, allowing writes to return immediately. However, a crash can lose un-flushed writes if the cache lives only in memory. Seat counts or fees do not belong on write-back; a view or poster count where slight staleness is tolerable is a much safer fit. You gain write speed at the risk of losing recent writes.</p>
-<h3 id="en-the-stampede"><a href="#en-the-stampede" tabindex="-1">The stampede</a></h3>
-<p>A cache stampede happens when a single key misses and many callers rush to the origin at once, often because the TTL expired for everyone simultaneously or the key was never populated. In our lesson scenario, 50 callers trigger 50 origin calls when 1 call would have sufficed to populate the key. With coordination, one caller reads from the origin while the other 49 wait for that result, keeping the origin call count at 1 and eliminating 49 redundant calls (<code>50 - 1 = 49</code>). If you change the input to 10 callers without a lock, the origin runs 10 times and a lock saves 9 calls.</p>
-<p>Eviction, invalidation, and TTL are three separate mechanisms. Eviction drops older keys automatically when memory fills up, invalidation explicitly deletes a key after a write, and TTL expires keys after a set duration. Ideally, you invalidate on writes and set a TTL as a safety net so forgotten keys do not linger forever. Relying on TTL alone leaves stale values visible right after a write, while relying on eviction alone means a hot key might never be cleared.</p>
-<figure class="fig"><figcaption><strong>One miss should not fan out</strong><span>Fifty callers miss the same key. Without a lock each one walks to the shelf. With one filler, the shelf is asked once.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 304 58" role="img" aria-label="One miss should not fan out"><title>One miss should not fan out</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="182.0" y1="21.0" x2="207.0" y2="21.0" /><polygon class="fig__head" points="214.0,21.0 207.0,25.0 207.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">callers</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="144.0" y="21.0">cache</tspan></text><rect class="fig__box" x="216.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="252.0" y="21.0">shelf</tspan></text></svg></figure>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">cache-aside</th><th scope="col">write-through</th><th scope="col">write-back</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>The app fills on a miss</td><td>The write hits both places</td><td>The write hits the cache first</td></tr><tr><th scope="row">Syntax</th><td>get, else origin, then set</td><td>set cache and origin</td><td>set cache, origin later</td></tr><tr><th scope="row">When to use</th><td>The origin stays true if the cache is down</td><td>Many reads, few writes, freshness matters</td><td>A fast write, and a slightly old value is fine</td></tr><tr><th scope="row">Speed or memory</th><td>A miss is expensive</td><td>The write is two places</td><td>The write is fast, and a crash can drop it</td></tr><tr><th scope="row">Common pitfall</th><td>Not deleting the key after a write</td><td>A slow origin makes a slow write</td><td>Keeping money on this pattern</td></tr></tbody></table></div>
-<p>Which pattern should you pick? Use cache-aside for a menu, with a TTL, and with one origin call on a stampede. Use write-through for a fee, so the read after the write is fresh. Use write-back only where a lost or slightly old value is acceptable. Say 50 callers and 1 miss, then the product. With no lock the origin calls are 50. With a lock or single-flight, the origin calls are 1 and 49 callers wait. Single-flight means one filler reads the origin and the rest share that result. Eviction is memory. Invalidation is the write. TTL is time.</p>
+<p>A cache pattern defines who talks to the cache on a read and a write, and when the database — the source of truth — is updated.</p>
+<p>Tiny example: a price read misses, so the app loads it from the database and fills the cache; that is cache-aside. If instead the write itself updates cache and database together, that is write-through. Same cache, different rule, different risks.</p>
+<h3 id="en-five-patterns-one-table"><a href="#en-five-patterns-one-table" tabindex="-1">Five patterns, one table</a></h3>
+<p>Read the table by column. No pattern is best in general; each trades freshness, write speed, and durability differently.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Cache-aside</th><th scope="col">Read-through</th><th scope="col">Write-through</th><th scope="col">Write-behind (write-back)</th><th scope="col">Write-around</th></tr></thead><tbody><tr><th scope="row">How it works</th><td>App checks cache; on a miss it reads the database and fills the cache. On write it updates the database, then deletes the key.</td><td>App asks only the cache; on a miss the cache library loads from the database and stores it.</td><td>App writes to the cache; the cache writes the database synchronously, before replying.</td><td>App writes the cache and replies at once; the cache writes the database later, in the background.</td><td>App writes only the database and does not fill the cache; the next read misses and fills it.</td></tr><tr><th scope="row">When to use</th><td>Read-heavy data that changes sometimes. The common default.</td><td>Same reads, when loading logic should live in one library, not every app.</td><td>Data read soon after writing, where the next read must be fresh.</td><td>Very write-heavy data where write latency matters more than instant durability.</td><td>Write-heavy data rarely read back, so the cache is not polluted.</td></tr><tr><th scope="row">Consistency risk</th><td>Small stale window: a race can refill an old value after a delete. TTL bounds it.</td><td>Same stale window; the loader hides it, not removes it.</td><td>Low, but a crash between the two writes can split cache and database.</td><td>Highest: the database lags, so its other readers see old data until the flush.</td><td>A copy already cached stays stale until TTL unless the writer also deletes it.</td></tr><tr><th scope="row">Failure behaviour</th><td>Cache down: reads fall through to the database; correct, but slow.</td><td>Loader or cache down: reads fail or fall through, per library.</td><td>One of the two writes failing leaves cache and database disagreeing until TTL or a delete fixes it.</td><td>Cache crash before the flush loses acknowledged writes. That is the price of the speed.</td><td>Cache down barely affects writes; reads simply miss more.</td></tr></tbody></table></div>
+<p>Which one should you pick? Start with cache-aside: the app controls what is cached and for how long, cache failure only slows reads, and no acknowledged write can be lost by the cache. Move to write-through only when read-after-write freshness is worth slower writes, and to write-behind only when losing the last few writes is acceptable, such as a view counter — never a payment or a seat booking.</p>
+<h3 id="en-four-failures-and-their-mitigations"><a href="#en-four-failures-and-their-mitigations" tabindex="-1">Four failures and their mitigations</a></h3>
+<p>A stampede (thundering herd) is one hot key expiring while many concurrent requests miss together and all query the database. Mitigation: single-flight, where one leader loads and the others wait and share its result; probabilistic early refresh before expiry; or serving the stale value briefly while one request refreshes it.</p>
+<p>Cache penetration is requests asking for keys that do not exist, so every request misses and reaches the database; a bug or an attacker can generate endless such keys. Mitigation: negative caching — store the null result for a short TTL so repeat asks hit instead of querying. Short, because the key may be created later, and a long negative entry would keep answering &quot;not found&quot; for a real key. A bloom filter in front also works (you will learn this in the bloom-filters chapter).</p>
+<p>A cache avalanche is many keys expiring at once, or a cache node dying, so a flood of misses lands on the database. Mitigation: TTL jitter, so keys loaded together do not expire together — for example a base TTL of 300 seconds plus a random 0 to 60. Also keep a replica for node death and stagger warm-up after a restart, so the database is not hit by every key at once.</p>
+<p>A hot key receives a huge share of traffic, so the one cache node holding it bottlenecks while the rest of the cluster idles. Mitigation: split it into suffixed copies (<code>menu:1</code> to <code>menu:8</code>) spread across nodes so reads fan out, accepting that writes must update or delete every copy; or keep a local in-process copy with a short TTL so staleness stays bounded.</p>
+<h3 id="en-the-consistency-window-honestly"><a href="#en-the-consistency-window-honestly" tabindex="-1">The consistency window, honestly</a></h3>
+<p>No pattern here gives perfect consistency for free. Delete-after-write still leaves a small race: a reader misses, reads the old value, and stores it back after the writer updated the database and deleted the key. That stale copy then lives until its TTL expires. Write-behind widens the window on purpose: until the background flush lands, the database itself is behind. Short TTLs, a delayed second delete, or write-through shrink the window; none of them makes it zero while a cache copy exists. If a value must never be stale — a balance check before payment — do not serve it from cache at all.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>One menu key. The TTL has ended. 50 tabs arrive together.</p>
-<p>Without coordination each tab misses and each tab calls the origin. The origin runs 50 times. With one filler the origin runs once. The gap is 49 calls. Those 49 are a count of origin calls. They are not a count of milliseconds. If the same miss has 10 callers, the origin runs 10 times with no lock, and the gap against one filler is 9. The number 50 is the result of this lesson's caller count. Replace 50 with 10 and both the rush and the gap change.</p>
-<p>Write-through on this same menu writes every edit to the cache and the origin. The write is 2 places. After that edit the read does not miss. Cache-aside writes the origin and then deletes the key. Forget the delete and the menu stays old until the TTL ends. A fee on write-back can vanish if the cache crashes before the origin receives the batch. The menu can use aside. The fee can use through. The poster count can use back.</p>
-<p>Try it yourself. How many origin calls do 20 callers make on one miss with no lock?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><ol start="20"><li>Each caller goes to the origin. With a lock the origin runs once. The gap is 19. The number 50 is wrong for this new input. 20 minus 1 is 19. The file in this lesson still uses 50 callers when it states the main case.</li></ol></div></details>
+<h3 id="en-estimation-misses-stampede-avalanche"><a href="#en-estimation-misses-stampede-avalanche" tabindex="-1">Estimation: misses, stampede, avalanche</a></h3>
+<p>Suppose a service reads 20,000 times per second at a 96% hit ratio. Misses are 4% of 20,000, so 800 queries per second reach the database. If the hit ratio slips to 92%, misses double to 1,600 QPS, even though the hit ratio moved only four points.</p>
+<p>For a stampede, suppose 2,000 requests for one key arrive in the second it expires. Without coordination, up to 2,000 database queries run for one value. With single-flight, 1 leader queries and 1,999 requests share its result.</p>
+<p>For an avalanche, suppose 12,000 keys were loaded together with the same 300-second TTL, so all 12,000 expire in the same second. With jitter spreading expiry over a 60-second window, the average refill rate is 12,000 ÷ 60 = 200 keys per second instead of one 12,000-key spike. Jitter spreads the load; it does not reduce the total refills.</p>
+<h3 id="en-patterns-in-code"><a href="#en-patterns-in-code" tabindex="-1">Patterns in code</a></h3>
+<p>This program models the write patterns with two maps: one is the database, one is the cache, and a queue holds write-behind flushes. It runs in sequence, so it shows the order of writes, not real concurrency. Guess first: after the crash line, what does the database hold for <code>views</code>?</p>
+<figure class="code"><figcaption><span>WritePatternsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.Map;
+
+<span class="tok-c">// Write patterns: who writes the database, and when.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> WritePatternsDemo {
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; db = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; cache = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; pending = <span class="tok-k">new</span> HashMap&lt;&gt;(); <span class="tok-c">// write-behind queue</span>
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// Write-through: cache and database together, before replying.</span>
+        cache.put(<span class="tok-s">&quot;price&quot;</span>, <span class="tok-n">499</span>);
+        db.put(<span class="tok-s">&quot;price&quot;</span>, <span class="tok-n">499</span>);
+        System.out.println(<span class="tok-s">&quot;write-through price: cache=&quot;</span> + cache.get(<span class="tok-s">&quot;price&quot;</span>)
+                + <span class="tok-s">&quot; db=&quot;</span> + db.get(<span class="tok-s">&quot;price&quot;</span>));
+
+        <span class="tok-c">// Write-around: database only; the cache is not polluted.</span>
+        db.put(<span class="tok-s">&quot;invoice&quot;</span>, <span class="tok-n">77</span>);
+        System.out.println(<span class="tok-s">&quot;write-around invoice: cache=&quot;</span> + cache.get(<span class="tok-s">&quot;invoice&quot;</span>)
+                + <span class="tok-s">&quot; db=&quot;</span> + db.get(<span class="tok-s">&quot;invoice&quot;</span>));
+
+        <span class="tok-c">// Cache-aside read: miss fills the cache, next read hits.</span>
+        System.out.println(<span class="tok-s">&quot;read invoice (miss) -&gt; &quot;</span> + db.get(<span class="tok-s">&quot;invoice&quot;</span>));
+        cache.put(<span class="tok-s">&quot;invoice&quot;</span>, db.get(<span class="tok-s">&quot;invoice&quot;</span>));
+        System.out.println(<span class="tok-s">&quot;read invoice (hit) -&gt; &quot;</span> + cache.get(<span class="tok-s">&quot;invoice&quot;</span>));
+
+        <span class="tok-c">// Write-behind: reply now, flush later. A crash loses it.</span>
+        cache.put(<span class="tok-s">&quot;views&quot;</span>, <span class="tok-n">1000</span>);
+        pending.put(<span class="tok-s">&quot;views&quot;</span>, <span class="tok-n">1000</span>);
+        System.out.println(<span class="tok-s">&quot;write-behind views: cache=&quot;</span> + cache.get(<span class="tok-s">&quot;views&quot;</span>)
+                + <span class="tok-s">&quot; db=&quot;</span> + db.get(<span class="tok-s">&quot;views&quot;</span>) + <span class="tok-s">&quot; pending=&quot;</span> + pending.size());
+        cache.clear(); <span class="tok-c">// crash before the flush runs</span>
+        pending.clear();
+        System.out.println(<span class="tok-s">&quot;after crash: views in db=&quot;</span> + db.get(<span class="tok-s">&quot;views&quot;</span>));
+
+        <span class="tok-c">// Write-behind that survives: the flush reaches the database.</span>
+        cache.put(<span class="tok-s">&quot;views&quot;</span>, <span class="tok-n">1001</span>);
+        pending.put(<span class="tok-s">&quot;views&quot;</span>, <span class="tok-n">1001</span>);
+        db.putAll(pending); <span class="tok-c">// background flush</span>
+        pending.clear();
+        System.out.println(<span class="tok-s">&quot;after flush: views in db=&quot;</span> + db.get(<span class="tok-s">&quot;views&quot;</span>));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>write-through price: cache=499 db=499
+write-around invoice: cache=77 db=77
+read invoice (miss) -&gt; 77
+read invoice (hit) -&gt; 77
+write-behind views: cache=1000 db=null pending=1
+after crash: views in db=null
+after flush: views in db=1001</code></pre></figure>
+<p>The second program shows three guards: single-flight for a stampede, negative caching for penetration, and TTL jitter plus key splitting for avalanche and hot keys. The burst runs in sequence; a real system uses a per-key lock or future so the waiters truly wait. Guess how many database queries run in total.</p>
+<figure class="code"><figcaption><span>StampedeGuardDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.Map;
+
+<span class="tok-c">// Guards: single-flight, negative caching, jitter, hot-key split.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> StampedeGuardDemo {
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; db = <span class="tok-k">new</span> HashMap&lt;&gt;(Map.of(<span class="tok-s">&quot;menu&quot;</span>, <span class="tok-n">40</span>));
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; cache = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> <span class="tok-k">int</span> dbQueries = <span class="tok-n">0</span>;
+
+    <span class="tok-k">static</span> Integer load(String key) {
+        dbQueries++;
+        Integer value = db.get(key);
+        cache.put(key, value); <span class="tok-c">// null marker = negative cache entry</span>
+        <span class="tok-k">return</span> value;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// Stampede: 5 requests, one expired key, one leader loads.</span>
+        Integer shared = load(<span class="tok-s">&quot;menu&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;leader loaded menu=&quot;</span> + shared);
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">4</span>; i++) {
+            System.out.println(<span class="tok-s">&quot;waiter shared menu=&quot;</span> + shared);
+        }
+
+        <span class="tok-c">// Penetration: a missing key is asked twice, queried once.</span>
+        System.out.println(<span class="tok-s">&quot;get ghost -&gt; &quot;</span> + load(<span class="tok-s">&quot;ghost&quot;</span>));
+        System.out.println(<span class="tok-s">&quot;get ghost (negative hit) -&gt; &quot;</span> + cache.get(<span class="tok-s">&quot;ghost&quot;</span>));
+
+        <span class="tok-c">// Avalanche guard: jitter spreads expiry over 60 seconds.</span>
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">5</span>; i++) {
+            <span class="tok-k">int</span> ttl = <span class="tok-n">300</span> + (i * <span class="tok-n">13</span>) % <span class="tok-n">61</span>; <span class="tok-c">// deterministic stand-in for random</span>
+            System.out.println(<span class="tok-s">&quot;key&quot;</span> + i + <span class="tok-s">&quot; ttl=&quot;</span> + ttl + <span class="tok-s">&quot;s&quot;</span>);
+        }
+
+        <span class="tok-c">// Hot key: 800 reads split over 8 copies, 100 reads each.</span>
+        <span class="tok-k">int</span>[] copies = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">8</span>];
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">800</span>; i++) {
+            copies[i % <span class="tok-n">8</span>]++;
+        }
+        System.out.println(<span class="tok-s">&quot;hot key copies: &quot;</span> + copies[<span class="tok-n">0</span>] + <span class="tok-s">&quot; reads each, &quot;</span>
+                + copies.length + <span class="tok-s">&quot; copies&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;db queries: &quot;</span> + dbQueries);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>leader loaded menu=40
+waiter shared menu=40
+waiter shared menu=40
+waiter shared menu=40
+waiter shared menu=40
+get ghost -&gt; null
+get ghost (negative hit) -&gt; null
+key0 ttl=300s
+key1 ttl=313s
+key2 ttl=326s
+key3 ttl=339s
+key4 ttl=352s
+hot key copies: 100 reads each, 8 copies
+db queries: 2</code></pre></figure>
+<h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
+<p>In the first program, write-through puts 499 in both maps before replying, so cache and database agree. Write-around puts the invoice only in the database, so the cache prints null; the cache-aside read then misses, loads 77, fills the cache, and the next read hits. Write-behind puts views=1000 in the cache and the pending queue while the database still prints null, and the simulated crash clears both, so that acknowledged write is lost. The second write-behind value, 1001, survives because the flush copies the pending queue into the database before any crash.</p>
+<p>In the second program, the leader runs the only menu query and four waiters share 40, so five requests cost one query. The missing <code>ghost</code> key queries once and stores a null marker, so the second ask is a negative hit with no query. Jitter gives the five keys TTLs of 300, 313, 326, 339, and 352 seconds, so they no longer expire together. The 800 hot-key reads round-robin over 8 copies, 100 reads each. Total database queries: 2.</p>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Naming only the TTL and leaving the key in place after a write.</li><li>Calling 50 origin calls a measured outage. It is 50 callers on one miss with no lock.</li><li>Keeping a seat or a fee on write-back.</li><li>Calling a stampede a slow cache. The origin ran 50 times.</li><li>Treating write-through as aside. Through fills on the write. Aside fills on the miss.</li><li>Treating eviction and invalidation as the same job.</li></ul>
+<ul><li>Choosing write-behind for money or bookings: a crash before the flush loses acknowledged writes.</li><li>Caching null results with a long TTL: a key created later keeps answering &quot;not found&quot; until the negative entry expires.</li><li>Giving every key the exact same TTL: keys loaded together expire together and avalanche.</li><li>Splitting a hot key into copies but updating only one copy on write: readers of the other copies see stale values.</li><li>Believing delete-after-write is perfectly consistent: the refill race leaves a stale window that only the TTL bounds.</li><li>Using write-around and assuming a cached copy updates itself: if the key was already cached, it stays stale until TTL or a delete.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Aside.</strong> On a miss the app reads the origin and fills the cache, and a write must delete or update that key.</li><li><strong>Through.</strong> Every write goes to the cache and the origin, so the write is 2 places and the later read can stay fresh.</li><li><strong>Back.</strong> The cache is written first. A crash can drop that write, so a fee or a seat stays off this pattern.</li><li><strong>Stampede.</strong> 50 callers and no lock means 50 origin calls. A lock means 1 origin call and 49 waiters. 10 callers make a gap of 9.</li><li><strong>Three choices.</strong> TTL is time, invalidation is the write, and eviction is memory.</li></ul>
-<p>The next chapter asks when those values should live in joined tables, and when one key should hold the whole slip.</p>
+<ul><li><strong>Pattern = who writes what, when.</strong> Cache-aside and read-through fill on a miss; write-through writes both places synchronously; write-behind defers the database write; write-around skips the cache.</li><li><strong>Default to cache-aside.</strong> Cache failure only slows reads, and no acknowledged write can be lost by the cache; other patterns must earn their place.</li><li><strong>Miss math is sharp.</strong> At 20,000 reads per second, a 96% hit ratio means 800 database QPS, and slipping to 92% doubles it to 1,600 QPS.</li><li><strong>Named failures, named guards.</strong> Single-flight (stampede), short-TTL negative caching (penetration), TTL jitter (avalanche), and key splitting or a local copy (hot key).</li><li><strong>Consistency is a window, not a promise.</strong> Every pattern leaves some stale window; TTL bounds it, and data that must never be stale should not be cached.</li></ul>
+<p>Next, the object-storage chapter moves from copies in memory to files and blobs in durable storage.</p>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>How many origin calls do 20 callers make on one miss with no lock?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><ol start="20"><li>Each caller goes to the origin. With single-flight or a lock the origin runs once. The gap is 19, because 20 minus 1 is 19. 50 is the other input in this lesson. Here the input is 20.</li></ol></div></details>
-<ol start="2"><li>Why not put a fee on write-back?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>If the cache crashes, the write may never reach the origin. The fee can stay wrong. Write-through writes both places, so the write is 2 places and the origin has the fee. Aside treats the origin as the source of truth. Back is only where a slightly old value is acceptable, such as a poster count.</p></div></details>
+<ol><li>A service reads 15,000 times per second with a 94% hit ratio. How many queries per second reach the database, and what happens if the hit ratio falls to 88%?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Misses are 6% of 15,000, so 900 QPS reach the database. At 88% hits, misses are 12% of 15,000, so 1,800 QPS reach the database — the load doubles.</p></div></details>
+<ol start="2"><li>9,000 keys were loaded together. With one shared TTL they expire in the same second; with jitter spreading expiry over 45 seconds, what is the average refill rate?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Without jitter, up to 9,000 refills land in one second. With jitter over 45 seconds, the average is 9,000 ÷ 45 = 200 refills per second. The total refills are unchanged; only the spike is spread out.</p></div></details>
+<ol start="3"><li>A hot key gets 4,800 reads per second on one cache node. You split it into 12 suffixed copies with reads spread evenly. How many reads per second does each copy get, and what must a write do?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Each copy gets 4,800 ÷ 12 = 400 reads per second. A write must update or delete all 12 copies; updating only one leaves the other 11 serving the stale value.</p></div></details>
+<ol start="4"><li>Your team proposes write-behind for seat bookings to make checkout faster. Give the failure that rejects it, and name a safer pattern.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>If the cache crashes before the background flush, acknowledged bookings are lost even though users were told they succeeded. Use write-through, or cache-aside with the database written first, so a confirmed booking is durable before replying.</p></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What is the difference between cache-aside and write-through?</summary><div class="qa__a prose"><p>Aside fills the cache on a miss. The write goes to the origin, and the cache must be deleted or updated as a separate step. Through writes the cache and the origin on every save, so the read does not miss after that write. A through write is slow when the origin is slow, because the write is 2 places. An aside miss is expensive, and with 50 callers it becomes 50 origin calls. A menu can use aside. A fee fits through when an old fee is wrong.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What is a stampede?</summary><div class="qa__a prose"><p>One key misses and many callers go to the origin together. In this lesson, 50 callers make 50 origin calls when nobody coordinates them. If one filler holds a lock, the origin runs once and 49 wait. 50 minus 1 is 49. This is the rush after the miss. A TTL that ends for everyone at once is a common trigger. With 10 callers and no lock the origin runs 10 times, and the gap against one filler is 9.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why are eviction and invalidation different?</summary><div class="qa__a prose"><p>Eviction drops an old key when memory runs out. Invalidation deletes a key on purpose after a write. A TTL deletes by time, not by the write. With only a TTL, the old value still shows in the moments after a write. With only eviction, a hot key may never leave and an old value may never clear. The three jobs are different. The stampede is a fourth job: it is what 50 callers do to the origin on one miss.</p></div></details>
-<details class="note qa" id="en-q4"><summary>When is write-back acceptable?</summary><div class="qa__a prose"><p>Write-back is acceptable when the write must return quickly and a slightly old value does no harm, such as a count on a poster. A cache crash can drop that write before the origin sees it. A seat, a fee, and a lock do not belong on write-back. Use through or aside for those, so the origin stays the source of truth. The stampede number 50 does not prove this choice. It is a separate lesson input about callers on one miss.</p></div></details></div>
+<details class="note qa" id="en-q1"><summary>Cache-aside or read-through: what actually differs?</summary><div class="qa__a prose"><p>Say: &quot;In cache-aside the app checks the cache, loads on a miss, and fills it. In read-through the app asks only the cache and the library loads on a miss. The stale window is the same; only who owns the loading code changes.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>When is write-behind acceptable, and when is it not?</summary><div class="qa__a prose"><p>Say: &quot;Write-behind replies before the database is written, so it is fast but a crash before the flush loses acknowledged writes. I use it only where losing the last few writes is fine, like view counts. Payments and bookings need the database written before replying.&quot;</p></div></details>
+<details class="note qa" id="en-q3"><summary>How do you stop a stampede, penetration, and an avalanche?</summary><div class="qa__a prose"><p>Say: &quot;Single-flight stops a stampede: one leader loads, the rest share. Short-TTL negative caching stops penetration from missing keys. TTL jitter stops an avalanche by spreading expiry instead of letting every key expire together.&quot;</p></div></details>
+<details class="note qa" id="en-q4"><summary>Is delete-after-write fully consistent?</summary><div class="qa__a prose"><p>Say: &quot;No. A reader can miss, read the old value, and refill the cache after the writer updated the database and deleted the key. That stale copy lives until its TTL expires. Short TTLs or a delayed second delete shrink the window, not remove it.&quot;</p></div></details>
+<details class="note qa" id="en-q5"><summary>How do you handle one hot key?</summary><div class="qa__a prose"><p>Say: &quot;I split it into suffixed copies spread across nodes so reads fan out, and writes update or delete every copy. Or I keep a local in-process copy with a short TTL. Either way I bound the staleness the split introduces.&quot;</p></div></details>
+<h2 id="en-problems"><a href="#en-problems" tabindex="-1">Problems</a></h2>
+<p>Official docs behind this course:</p>
+<ol><li><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html" rel="noopener noreferrer" target="_blank">Elastic Load Balancing</a></li><li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html" rel="noopener noreferrer" target="_blank">CloudFront</a></li><li><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html" rel="noopener noreferrer" target="_blank">SQS</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html" rel="noopener noreferrer" target="_blank">DynamoDB partitions</a></li><li><a href="https://www.postgresql.org/docs/current/high-availability.html" rel="noopener noreferrer" target="_blank">PostgreSQL high availability</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP semantics</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" rel="noopener noreferrer" target="_blank">HTTP status codes</a></li><li><a href="https://redis.io/docs/latest/develop/use/client-side-caching/" rel="noopener noreferrer" target="_blank">Redis client-side caching</a></li></ol></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../cdn/"><span>Previous</span><strong>Content delivery network</strong></a><a class="pager__next" href="../object-storage/"><span>Next</span><strong>Object and blob storage</strong></a></nav>
     </div>

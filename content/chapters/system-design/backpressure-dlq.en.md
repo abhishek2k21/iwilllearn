@@ -2,165 +2,255 @@
 title: "Backpressure and dead-letter queues"
 slug: backpressure-dlq
 section: system-design
-description: "Bounded queues, load shedding (429/503), poison pill isolation, and DLQ retry math."
+description: "Bounded queues, load shedding versus queueing delay, Little's law, poison messages, and safe DLQ replay with alerting."
 tags: ["backpressure","dlq","poison"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-When producers send work faster than workers can drain it, an unbounded queue exhausts memory and crashes the process or builds up an hours-long backlog. Backpressure enforces a strict capacity limit and sheds excess load with `429` or `503` so the system stays healthy. Meanwhile, if a malformed message (a poison pill) crashes a worker and keeps re-entering the queue, it wastes worker slots forever. A dead-letter queue (DLQ) isolates that message after `maxReceiveCount` failed attempts so healthy traffic keeps flowing.
+A kitchen sink is the picture: if the tap runs faster than the drain, the water level rises, and your choices are to slow the tap, widen the drain, or watch it overflow. Servers face the same arithmetic. When work arrives faster than it can be processed, something must give — either the queue grows without bound until memory or latency explodes, or the system pushes back early and sheds load it cannot serve.
+
+Backpressure is that pushback; the dead-letter queue (DLQ) parks repeatedly failing work so it stops blocking everything behind it. Where you'll see this in a real job: every queue consumer and overloaded API you operate.
 
 ## Definition
 
-Backpressure is the mechanism by which a downstream consumer slows down or sheds incoming load when it reaches capacity.
+**Backpressure** means a busy component signals upstream to slow down or stop sending, instead of silently absorbing unlimited work. A **dead-letter queue** is a separate queue where messages that fail repeatedly are moved after a set number of attempts, for inspection and later replay. Tiny example: a queue with capacity 4 receiving 6 arrivals accepts 4 and sheds 2, rather than pretending all 6 will be served in time.
 
-A bounded queue caps maximum queue depth or in-flight concurrency; once full, the ingress rejects excess arrivals with `429 Too Many Requests` or `503 Service Unavailable` plus `Retry-After` (load shedding). A poison message is a corrupt or invalid payload that triggers a deterministic failure and never succeeds on retry. A dead-letter queue (DLQ) is a separate queue where poison messages are moved after `maxReceiveCount` failed deliveries so they cannot block the main queue.
+### Queueing delay versus load shedding
 
-The requirement is clear: bound memory and p99 queue lag during traffic spikes, and isolate failing messages into an inspectable DLQ instead of looping forever.
+A queue absorbs bursts, but every queued item waits, and waiting work ages. If arrivals stay above the service rate, the queue only grows: latency climbs, deadlines pass while requests sit in line, and the server eventually does expensive work whose answer nobody is waiting for anymore. An unbounded queue does not remove overload; it converts it into delay and then into a crash.
+
+Load shedding rejects some work early and cheaply — typically 429 or 503 with `Retry-After` — so accepted work still finishes in time. Shed low-priority or expired work first, at the edge, before expensive processing. Some requests fail fast and visibly, instead of all failing slowly together.
+
+### Little's law: how much is in the system
+
+Little's law ties three averages together: L = λ × W, where L is the average number of items in the system, λ is the arrival rate, and W is the average time each item spends inside. At λ = 200 requests per second and W = 0.5 seconds, L = 100 requests are in flight on average. If a slowdown stretches W to 2 seconds at the same arrival rate, L becomes 400 — four times the memory, connections, and queue slots, with no change in traffic. That is why slowdowns fill queues so fast, and why bounding L forces the shedding decision instead of letting it happen by exhaustion.
+
+Backlog drain time is the same arithmetic: a backlog of 6,000 messages, consumers processing 100 per second, and new arrivals still coming at 80 per second drains at a net 20 per second, taking 300 seconds — 5 minutes. If arrivals match or exceed the service rate, the backlog never drains, and no queue size fixes that; only more capacity, less work per item, or shedding does.
+
+### Bounded queues and propagating the signal
+
+Bound every queue and thread pool. At the bound, choose deliberately: block the producer (true backpressure, good in pipelines), shed with an error (good at an API edge), or drop oldest/lowest-priority items (good for telemetry, where fresh beats complete). Never grow silently. The signal must also propagate upstream: if the producer keeps publishing into a growing broker backlog, pressure has only moved. Consumer lag — how far behind the newest message the consumer is — tells you.
+
+### Poison messages and the DLQ
+
+A poison message fails every time: malformed payload, unparseable schema, a bug on one specific input. Retrying it forever blocks messages behind it, especially where ordering matters. Cap attempts (for example 3), move it to a DLQ with its error context, and let the main queue flow. Alert on DLQ depth above zero and oldest-message age — a silent DLQ is data loss with extra steps (you will learn this in the observability chapter) — and give the DLQ a retention limit.
+
+### Replay safety
+
+Fix the root cause first — deploy the parser fix, repair the bad data — or replayed messages simply poison again. Keep the consumer idempotent (the idempotency chapter): a message may have partially succeeded, and replay must not double-charge. Redrive at a limited rate; dumping 50,000 parked messages into a recovering system is a self-made spike. Watch queue and error rate, and inspect before redriving — some messages, like last week's payment instruction, are stale and should be discarded, not replayed.
+
+### Trade-offs
+
+| Row | Unbounded queue | Bounded + block producer | Bounded + shed (429/503) | DLQ after N attempts |
+| --- | --- | --- | --- | --- |
+| Overload behaviour | Delay grows, then crash | Producer slows to consumer rate | Excess fails fast and visibly | Poison parked, queue keeps flowing |
+| Latency for accepted work | Degrades without limit | Bounded by queue size | Protected; accepted work finishes | Normal messages unaffected |
+| Data loss | On crash, possibly everything queued | None while producer waits | Shed requests, by decision | None if DLQ is monitored and replayed |
+| When to use | Almost never in production | Pipelines, stream processing | API edges, user-facing traffic | Queue consumers with failing messages |
+| Common pitfall | Believing the queue absorbs overload | Deadlock if producer and consumer share a pool | Shedding without `Retry-After`, causing retry storms | DLQ nobody alerts on or replays |
+
+Which one should you pick? Bound every queue; block in pipelines, shed at the edge with `Retry-After`, park repeated failures in a monitored DLQ. Unbounded is a delayed crash, not a strategy.
+
+### Failure modes and their mitigations
+
+**Unbounded queue growth.** Arrivals exceed service rate, memory and latency climb until the process dies holding everyone's work. Mitigation: bounded queues with an explicit overflow policy — block, shed, or drop by priority.
+
+**Queueing past the deadline.** Requests wait so long that callers time out, then the server completes work nobody wants, wasting capacity during overload. Mitigation: deadlines on queued work; drop or shed items whose deadline has passed before processing them.
+
+**Poison message head-of-line blocking.** One bad message retries forever at the front while healthy messages wait behind it. Mitigation: cap attempts and move failures to a DLQ so the main queue flows.
+
+**DLQ as a graveyard.** Messages park, nobody is alerted, retention expires, and the data is silently lost. Mitigation: alert on DLQ depth above zero and oldest-message age; assign an owner and a replay or discard decision.
+
+**Blind mass replay.** The whole DLQ is redriven at once into a still-broken or recovering system, re-poisoning or spiking load. Mitigation: fix root cause first, replay idempotently, rate-limit the redrive, and watch errors while it runs.
+
+**Shedding that triggers a retry storm.** Rejected clients retry instantly and together, recreating the overload (you will learn this in the retries-and-backoff chapter). Mitigation: `Retry-After` with jittered client backoff, and shed early before expensive work starts.
 
 ## Example
 
-Brute means the first naive approach. In a brute design, an in-memory queue is unbounded and workers re-enqueue every failed message immediately in an infinite loop. Traffic spikes trigger OOM kills, and a single poison pill pins worker CPU at 100%.
+### Estimation: Little's law and drain time
 
-Better means an improved step that still leaves a flaw. In a better design, an external broker (SQS/Kafka) prevents OOM crashes, but there is no admission cap and no DLQ. Queue lag grows from seconds to hours, and poison messages keep retrying for days.
+Arrivals λ = 200 per second, average time in system W = 0.5 seconds: L = 200 × 0.5 = 100 in flight. A slowdown stretches W to 2 seconds: L = 200 × 2 = 400 — four times the concurrent work with no traffic change. Bounding concurrency at 150 sheds or queues the excess deliberately instead of piling to 400 by accident.
 
-Optimal means bounded admission + exponential backoff + a `maxReceiveCount` DLQ redrive policy. The diagram below shows normal flow, load shedding, and DLQ isolation.
+Drain check: backlog 6,000, service 100 per second, arrivals 80 per second. Net drain 20 per second clears it in 6,000 / 20 = 300 seconds, 5 minutes. At 100 arrivals per second, net drain is zero and the backlog is permanent until capacity or shedding changes.
 
-:::diagram
-title: Bounded queue sheds excess and isolates poison pills
-caption: Normal messages flow through the bounded queue to workers. Excess arrivals are shed with 429, and poison messages move to the DLQ after 3 attempts.
-lane: Producer | Bounded Queue (max 2000) | Worker Pool | Dead-Letter Queue (DLQ)
-:::
+The first program models a bounded queue shedding overflow. Guess how many of the first 6 arrivals are accepted.
 
-Below is a realistic SQS consumer configuration defining bounded concurrency and a DLQ redrive policy:
+```java BoundedQueueDemo.java run
+import java.util.ArrayDeque;
+import java.util.Queue;
 
-```yaml
-queue_consumer:
-  main_queue: "orders-events"
-  max_queue_depth: 2000
-  worker_concurrency: 40
-  visibility_timeout_seconds: 30
-  redrive_policy:
-    dead_letter_target_arn: "arn:aws:sqs:ap-south-1:123456:orders-events-dlq"
-    max_receive_count: 3
+// A bounded queue sheds overflow instead of growing without limit.
+public class BoundedQueueDemo {
+    public static void main(String[] args) {
+        int capacity = 4;
+        Queue<String> queue = new ArrayDeque<>();
+        int accepted = 0, shed = 0;
+        for (int i = 1; i <= 6; i++) {
+            if (queue.size() < capacity) {
+                queue.add("m" + i);
+                accepted++;
+            } else {
+                shed++; // load shedding: reject early, do not queue
+            }
+        }
+        System.out.println("arrivals=6 accepted=" + accepted
+            + " shed=" + shed + " queue size=" + queue.size());
+        queue.poll();
+        queue.poll(); // consumer processes two
+        System.out.println("after processing 2, queue size=" + queue.size());
+        queue.add("m7");
+        queue.add("m8");
+        System.out.println("after 2 more arrivals, queue size=" + queue.size());
+    }
+}
 ```
 
-When `queueDepth` hits `2000`, the ingress gateway signals backpressure with `429 Too Many Requests`:
+**Expected output** (hand-traced; the build runs this program)
 
-```http
-POST /events/ingest HTTP/1.1
-Host: api.example.com
-
-HTTP/1.1 429 Too Many Requests
-Retry-After: 5
-Content-Type: application/json
-
-{"error": "QUEUE_SATURATED", "queueDepth": 2000, "maxDepth": 2000}
+```output
+arrivals=6 accepted=4 shed=2 queue size=4
+after processing 2, queue size=2
+after 2 more arrivals, queue size=4
 ```
 
-Now check the backlog and DLQ math when producers send 1,000 msg/s and workers drain 400 msg/s:
+The second program caps attempts per message and parks the poison message in a DLQ while healthy messages flow.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Net arrival surplus | 1,000 msg/s in - 400 msg/s out | +600 msg/s backlog growth |
-| Unbounded queue (60s spike) | 60s * 600 msg/s = 36,000 queued | 90s drain lag (`36,000 / 400`) + OOM risk |
-| Bounded queue (`maxDepth: 2,000`) | Fills in `2,000 / 600` = 3.33 s | Excess 600 msg/s shed via `429`; max lag <= 5 s |
-| Poison pill without DLQ | 1 bad msg retried infinitely every 30s | Permanently consumes 1 worker slot & poll budget |
-| Poison pill with `maxReceiveCount: 3` | 3 attempts * 30s visibility timeout | Isolated to DLQ in 90s; 0 ongoing worker waste |
+```java DlqDemo.java run
+import java.util.ArrayList;
+import java.util.List;
 
-The trade-off has two sides. A bounded queue with load shedding rejects excess requests with `429`, but preserves <= 5s p99 lag and system stability for accepted work. Setting `maxReceiveCount` too low (such as `1`) sends transient DB-glitch messages straight to the DLQ; `3–5` attempts with backoff let transient errors recover while isolating true poison pills.
+// Poison message goes to the DLQ after 3 attempts; others flow.
+public class DlqDemo {
+    public static void main(String[] args) {
+        String[] messages = {"A", "B", "C"};
+        int maxAttempts = 3;
+        List<String> dlq = new ArrayList<>();
+        for (String message : messages) {
+            boolean done = false;
+            for (int attempt = 1; attempt <= maxAttempts && !done; attempt++) {
+                boolean poison = message.equals("B"); // B always fails
+                if (!poison) {
+                    System.out.println(message + " processed on attempt " + attempt);
+                    done = true;
+                } else {
+                    System.out.println(message + " failed attempt " + attempt);
+                }
+            }
+            if (!done) {
+                dlq.add(message);
+                System.out.println(message + " moved to DLQ after "
+                    + maxAttempts + " attempts");
+            }
+        }
+        System.out.println("dlq size=" + dlq.size() + " contents=" + dlq);
+    }
+}
+```
+
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+A processed on attempt 1
+B failed attempt 1
+B failed attempt 2
+B failed attempt 3
+B moved to DLQ after 3 attempts
+C processed on attempt 1
+dlq size=1 contents=[B]
+```
 
 ## Dry run
 
-Suppose `orders-events` has `max_queue_depth: 2000` and workers drain `400 msg/s`. During a flash sale, arrivals jump to `1,000 msg/s`. Every second adds `600` net messages, so the queue fills to `2,000` in `3.33 seconds`. From that moment, the gateway returns `429 Too Many Requests` (`Retry-After: 5`) to new arrivals. The 2,000 accepted messages drain in `2,000 / 400 = 5 seconds`.
+First program: capacity is 4, so arrivals m1 to m4 are accepted and the queue size reaches 4. Arrivals m5 and m6 find the queue full and are shed, giving accepted=4 and shed=2. The consumer processes two, size drops to 2, and two new arrivals refill it to 4. Nothing ever queues beyond the bound.
 
-Meanwhile, one malformed JSON event enters the queue. Worker 1 fails to parse it. After the 30s visibility timeout, the message becomes visible again (`receiveCount = 2`), fails again, and on the third failure (`receiveCount = 3`) the broker moves it to `orders-events-dlq`. The main queue continues processing healthy events uninterrupted.
+Second program: A succeeds on attempt 1. B is poison, fails attempts 1, 2, and 3, hits the attempt cap, and moves to the DLQ. C then processes normally on attempt 1, unblocked by B. The DLQ ends with size 1, containing B, waiting for a root-cause fix and a careful replay.
 
 ## Common mistakes
 
-- Using unbounded in-memory queues; during traffic spikes, memory exhausts and crashes the entire process.
-- Running infinite retries without a DLQ, allowing one poison pill to pin worker capacity and flood logs indefinitely.
-- Returning `429` or `503` without a `Retry-After` header, causing clients to retry immediately and trigger a retry storm.
-- Treating the DLQ as a silent graveyard with no alerting or redrive tooling; DLQs require alerts, triage, and replay.
+- Leaving queues and thread pools unbounded, so overload becomes memory growth and then a crash.
+- Queueing requests past their deadline and then doing work nobody is waiting for.
+- Retrying a poison message forever while healthy messages wait behind it.
+- Creating a DLQ with no alert on depth or oldest-message age, so parked data expires silently.
+- Replaying the whole DLQ at full speed before fixing the root cause.
+- Shedding load without `Retry-After`, so clients retry instantly and recreate the overload.
 
 ## Summary
 
-- **Bounded capacity.** Cap queue depth and concurrency; shed excess traffic with `429`/`503` + `Retry-After` to bound p99 lag.
-- **Backlog math.** At 1,000 msg/s in and 400 msg/s out, `max_queue_depth: 2,000` fills in 3.33s and caps drain lag at 5s.
-- **DLQ isolation.** Move poison messages to a DLQ after `maxReceiveCount: 3` so healthy traffic is never blocked.
-- **Transient vs permanent.** 3–5 retries with backoff absorb transient glitches; deterministic parse/schema bugs are isolated in the DLQ.
-- **Redrive loop.** Alert on DLQ depth, deploy the fix, and replay (redrive) messages back into the main queue.
+- **Bound every queue.** Overflow must be a decision — block, shed, or drop by priority — never silent growth until the process dies.
+- **Little's law sizes the pile.** L = λ × W: at 200 per second, stretching W from 0.5 to 2 seconds grows in-flight work from 100 to 400 with no traffic change.
+- **Shed early to protect accepted work.** Rejecting excess with 429/503 and `Retry-After` keeps accepted requests finishing in time, instead of all failing slowly together.
+- **Park poison, keep flowing.** Cap attempts, move repeated failures to a DLQ, and alert on depth above zero and oldest-message age.
+- **Replay carefully.** Fix the root cause first, keep the consumer idempotent, rate-limit the redrive, and discard messages that should never replay.
 
-The next chapter looks at Bloom filters, which use a compact bit array to avoid unnecessary disk lookups.
+Next, the event-driven chapter builds on queues: systems reacting to events instead of calling each other directly.
 
 ## Practice
 
-1. If producers send 1,000 msg/s, workers drain 400 msg/s, and `max_queue_depth` is 2,000, how fast does the queue fill and how long does a full queue take to drain?
+1. Arrivals are 300 requests per second and average time in system is 0.2 seconds. What is L? A slowdown stretches the time to 1 second at the same arrival rate — what is L now?
 
 :::answer
-Net growth is `1,000 - 400 = 600 msg/s`, so the queue fills in `2,000 / 600 = 3.33 seconds`. Once full, draining 2,000 messages at 400 msg/s takes `2,000 / 400 = 5 seconds`.
+L = λ × W = 300 × 0.2 = 60 requests in flight. At W = 1 second, L = 300 × 1 = 300. Traffic did not change; the slowdown alone multiplied concurrent work fivefold.
 :::
 
-2. What is the downside of setting `maxReceiveCount` to `1`?
+2. A backlog holds 9,000 messages. Consumers process 150 per second while 120 new messages arrive per second. How long until the backlog clears, and what changes if arrivals rise to 150 per second?
 
 :::answer
-With `maxReceiveCount = 1`, even a brief transient error (such as a 200 ms DB timeout or network blip) sends a valid message straight to the DLQ without a single retry.
+Net drain is 150 − 120 = 30 per second, so clearing takes 9,000 / 30 = 300 seconds, 5 minutes. At 150 arrivals per second the net drain is zero and the backlog never clears without more capacity or shedding.
 :::
 
-3. Why is sending a `Retry-After` header with `429 Too Many Requests` critical during load shedding?
+3. A bounded queue has capacity 3. Five messages arrive while the consumer is busy, then the consumer processes 1, then 2 more arrive. How many were shed, and what is the final queue size?
 
 :::answer
-Without `Retry-After`, clients often retry immediately in milliseconds, amplifying upstream load (a retry storm). `Retry-After` tells clients exactly how long to back off.
+The first 3 fill the queue and 2 are shed. Processing 1 drops the size to 2, leaving 1 free slot, so of the 2 new arrivals 1 is accepted and 1 is shed. Total shed 3, final size 3. Enforcing the bound on every arrival is the whole point.
 :::
 
-4. Why is a poison pill even more dangerous in an ordered Kafka partition than in SQS?
+4. A DLQ holds 20,000 messages after a parser bug. The bug is fixed. The consumer is idempotent and processes 500 messages per second, with normal traffic using 400 per second. How do you replay, and how long does it take at a safe rate?
 
 :::answer
-A Kafka partition is strictly ordered: if a consumer loops on a poison message without advancing its offset, every valid message behind it on that partition is blocked (head-of-line blocking) until the bad record is routed to a DLQ topic and the offset commits.
+Redrive at a rate the spare capacity absorbs: about 100 per second, so 20,000 messages take 200 seconds. Watch error rate and queue lag during redrive and stop if failures reappear. Dumping all 20,000 at once would swamp the consumer and normal traffic.
 :::
 
 ## Interview Q&A
 
 :::qa
-What is the difference between backpressure and rate limiting?
+What is backpressure, and why not just use a bigger queue?
 ---
-Rate limiting enforces a fixed quota per client or tenant (e.g., 100 req/min per API key) regardless of backend load. Backpressure is driven by real-time system saturation: when a queue or worker pool fills up, downstream signals upstream to slow down or sheds load with `429`/`503`.
+Say: "Backpressure is a busy component signalling upstream to slow down or shed, instead of absorbing unlimited work. A bigger queue only delays overload: latency grows, deadlines pass in line, and the process eventually dies holding everyone's work. Bounded queues force the decision early, while it is still cheap."
 :::
 
 :::qa
-What is the operational workflow after messages land in a DLQ?
+Explain Little's law with numbers.
 ---
-(1) An alert fires when `dlq_depth > 0`, (2) an engineer inspects the payload and error stack trace, (3) a bug fix is deployed or malformed data is repaired, and (4) a redrive job replays the DLQ messages back into the main queue.
+Say: "L equals lambda times W: average items in the system equals arrival rate times average time inside. At 200 requests per second and half a second each, 100 are in flight. If a slowdown stretches time to 2 seconds, 400 are in flight with no traffic change — which is why queues fill during slowdowns."
 :::
 
 :::qa
-How do SQS visibility timeout and `maxReceiveCount` work together?
+Load shedding or queueing: which and when?
 ---
-When a worker pulls a message, it becomes invisible to other workers for `visibilityTimeout` seconds (e.g., 30s). If the worker crashes or fails to delete it, the message reappears after 30s and `ApproximateReceiveCount` increments. Once it exceeds `maxReceiveCount` (e.g., 3), SQS moves it to the DLQ.
+Say: "Queueing absorbs short bursts, but sustained overload turns queueing into delay past deadlines. Shedding rejects excess early with 429 or 503 and Retry-After, protecting the work already accepted. I shed low-priority and expired work first, at the edge, before expensive processing."
 :::
 
 :::qa
-What happens when a service uses an unbounded queue during a traffic spike?
+What is a poison message and how does a DLQ help?
 ---
-The queue accumulates millions of items, either exhausting RAM and causing an OOM crash or creating hours of processing lag so responses finish long after clients have timed out.
+Say: "A poison message fails every attempt — bad payload or a bug on one input — and blocks healthy messages behind it. After a capped number of attempts it moves to a dead-letter queue with its error context, the main queue flows again, and we alert on DLQ depth and oldest-message age so nothing parks silently."
 :::
 
 :::qa
-When do you use pull-based backpressure vs HTTP `429` load shedding?
+How do you replay a DLQ safely?
 ---
-In streaming or stateful pipelines (gRPC streams, TCP, Kafka consumers), the consumer pauses or pulls only what it can handle. In stateless HTTP APIs, the server cannot hold connections open indefinitely, so it sheds excess requests immediately with `429` or `503`.
+Say: "Fix the root cause first, or messages poison again. The consumer must be idempotent because a message may have partially succeeded. Then redrive at a limited rate the spare capacity absorbs, watch errors and lag, and discard messages that are stale rather than replaying everything blindly."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis docs behind this course.
+Official docs behind this course:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [SQS dead-letter queues (AWS)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
+2. [SQS visibility timeout (AWS)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+3. [503 Service Unavailable (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503)
+4. [Retry-After header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
+5. [429 Too Many Requests (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)
+6. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)

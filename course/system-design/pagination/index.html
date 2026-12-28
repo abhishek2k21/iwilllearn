@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="Pagination — System Design" data-title-en="Pagination — System Design" data-desc-hi="Offset 100000 aur page 20 milkar 100020 rows scan karte hain, jabki keyset cursor sirf 20 padhta hai." data-desc-en="An offset of 100000 plus a page of 20 touches 100020 rows, while a keyset cursor reads only 20." data-chapter="true">
+<html lang="hi-Latn" data-title-hi="Pagination — System Design" data-title-en="Pagination — System Design" data-desc-hi="Offset drift aur deep-page cost banam keyset cursors: tiebreaker ke saath stable sort keys, opaque cursors, bina COUNT ke has_more, aur offset kab theek hai." data-desc-en="Offset drift and deep-page cost versus keyset cursors: stable sort keys with a tiebreaker, opaque cursors, has_more without COUNT, and when offset is fine." data-chapter="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,21 +24,21 @@
     })();
   </script>
   <title>Pagination — System Design</title>
-  <meta name="description" content="Offset 100000 aur page 20 milkar 100020 rows scan karte hain, jabki keyset cursor sirf 20 padhta hai.">
+  <meta name="description" content="Offset drift aur deep-page cost banam keyset cursors: tiebreaker ke saath stable sort keys, opaque cursors, bina COUNT ke has_more, aur offset kab theek hai.">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/system-design/pagination/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Pagination — System Design">
-  <meta property="og:description" content="Offset 100000 aur page 20 milkar 100020 rows scan karte hain, jabki keyset cursor sirf 20 padhta hai.">
+  <meta property="og:description" content="Offset drift aur deep-page cost banam keyset cursors: tiebreaker ke saath stable sort keys, opaque cursors, bina COUNT ke has_more, aur offset kab theek hai.">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/system-design/pagination/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pagination — System Design">
-  <meta name="twitter:description" content="Offset 100000 aur page 20 milkar 100020 rows scan karte hain, jabki keyset cursor sirf 20 padhta hai.">
+  <meta name="twitter:description" content="Offset drift aur deep-page cost banam keyset cursors: tiebreaker ke saath stable sort keys, opaque cursors, bina COUNT ke has_more, aur offset kab theek hai.">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pagination — System Design","description":"Offset 100000 aur page 20 milkar 100020 rows scan karte hain, jabki keyset cursor sirf 20 padhta hai.","url":"https://abhishek2k21.github.io/iwilllearn/course/system-design/pagination/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pagination — System Design","description":"Offset drift aur deep-page cost banam keyset cursors: tiebreaker ke saath stable sort keys, opaque cursors, bina COUNT ke has_more, aur offset kab theek hai.","url":"https://abhishek2k21.github.io/iwilllearn/course/system-design/pagination/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -115,131 +115,323 @@
       <h1><span class="lang-hi">Pagination</span><span class="lang-en">Pagination</span></h1>
       <div class="lang-hi">
       <p class="kicker"><a href="../">System Design</a> · Chapter 8 of 60</p>
-      <p class="lede">Offset 100000 aur page 20 milkar 100020 rows scan karte hain, jabki keyset cursor sirf 20 padhta hai.</p>
+      <p class="lede">Offset drift aur deep-page cost banam keyset cursors: tiebreaker ke saath stable sort keys, opaque cursors, bina COUNT ke has_more, aur offset kab theek hai.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>12 min read</li>
         <li><a class="tag" href="../../../search/?tag=pagination">pagination</a> <a class="tag" href="../../../search/?tag=offset">offset</a> <a class="tag" href="../../../search/?tag=cursor">cursor</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-offset-banam-cursor-ek-table">Offset banam cursor, ek table</a></li><li><a href="#hi-drift-badlav-ke-neeche-duplicates-aur-gaps">Drift: badlav ke neeche duplicates aur gaps</a></li><li><a href="#hi-deep-offset-kul-ginti-aur-cursor-opacity">Deep offset, kul ginti aur cursor opacity</a></li><li><a href="#hi-offset-kab-theek-hai">Offset kab theek hai</a></li><li><a href="#hi-failure-modes-aur-ilaaj">Failure modes aur ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-chhui-hui-rows">Estimation: chhui hui rows</a></li><li><a href="#hi-code-mein-drift">Code mein drift</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Gehri page pe API dheemi lagti hai, jabki screen pe sirf 20 rows dikhti hain. Interviewer poochta hai ki database ne asal mein kitni rows scan ki, sirf itni nahi jitni UI tak pahunchi. Asli system mein chhoti admin table ka page 5 offset se theek chalta hai, par public feed pe page 5000 atak jaata hai. Is lesson ke model mein—100,000 rows skip karke 20 ka page—offset 100,020 rows chhuta hai, jabki cursor sirf 20 padhta hai. Yeh numbers dono paths ko compare karne ki assumptions hain, kisi production app ka naapa hua benchmark nahi.</p>
+<p>Register ko har baar upar se ginkar padhna page 2 par kaam karta hai, page 5,000 par fail hota hai — aur beech mein line insert ho jaaye toh ek line do baar padh lete ho. Pagination ki wahi do problems hain: deep pages dheemi, aur badalta data pages ko drift karata hai.</p>
+<p>Sab kuch ek saath return karne wali API database, network aur phone ko overload karti hai. Pages mein baantna size theek karta hai, lekin niyam tay karta hai ki deep pages tez rahengi ya nahi aur duplicates ya gaps dikhenge ya nahi. Interviewer cost aur drift dono chahta hai. Asli job mein yeh feeds, order history, search results aur admin tables par dikhta hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p>Pagination ek bade result set ko chhote tukdon mein baantta hai taaki na database aur na client ko poori table ek saath bhejni pade. Is lesson mein har page ka size 20 rows hai.</p>
-<p>Do mukhya tarike hain:</p>
-<ul><li><strong>Offset pagination</strong> <code>N</code> rows skip karta hai (<code>OFFSET 100000 LIMIT 20</code>) aur phir agli 20 deta hai. Page <code>P</code> aur size <code>20</code> ke liye skip <code>(P - 1) * 20</code> hai. Page 1 pe offset <code>0</code> hai. Page 5001 pe offset <code>100000</code> hai, isliye database <code>20</code> rows dene ke liye <code>100020</code> rows chalta hai.</li><li><strong>Cursor (keyset) pagination</strong> pichhle page ki aakhri row ka unique, stable sort key yaad rakhta hai (jaise <code>id</code> ya <code>(created_at, id)</code>). Agla query us key ke bilkul baad se <code>LIMIT 20</code> maangta hai, aur bina koi row skip kiye sirf 20 index entries padhta hai.</li></ul>
-<p><code>ORDER BY</code> mein unique tie-breaker na ho to offset galti bhi karta hai: agar user ke page 2 pe jaate waqt nayi row insert ho jaaye, to rows khisak jaati hain aur client ko duplicate ya missing items dikhte hain. B-tree index hone par bhi offset ko skip ki gayi entries ginni padti hain.</p>
+<p>Pagination ek bade result set ko chhote pages mein baantta hai, isliye har request sirf ek tukda return karti hai — yahan, ek baar mein 20 rows.</p>
+<p>Offset pagination gini hui rows skip karta hai: size 20 ke saath page <code>P</code> par <code>OFFSET (P-1) × 20 LIMIT 20</code> chalta hai. Cursor (keyset) pagination return hui aakhri row ki sort key yaad rakhta hai, aur agli query us key ke sakhti se baad wali rows maangti hai. Cursor wahi yaad rakhi position hai, jo aam taur par client ko opaque token ke roop mein bheji jaati hai.</p>
+<p>Chhota example: rows newest pehle sorted hon toh page 1 ids 30 se 11 tak deta hai. Offset page 2 bees rows skip karke agli 20 deta hai. Cursor page 2 iski jagah kehta hai &quot;id 11 ke baad wali rows&quot; aur agli 20 seedha padhta hai.</p>
+<h3 id="hi-offset-banam-cursor-ek-table"><a href="#hi-offset-banam-cursor-ek-table" tabindex="-1">Offset banam cursor, ek table</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Offset pagination</th><th scope="col">Cursor (keyset) pagination</th></tr></thead><tbody><tr><th scope="row">Kaise kaam karta hai</th><td><code>(page-1) × size</code> rows skip karo, phir <code>size</code> rows lo</td><td>Aakhri row ki sort key yaad rakho; uske sakhti se baad wali rows lo</td></tr><tr><th scope="row">Deep-page cost</th><td>Depth ke saath badhti hai: offset 100,000 bees return karne ke liye 100,020 rows chhuta hai</td><td>Sthir rehti hai: key tak seek karke 20 rows padhta hai, ya <code>has_more</code> ke liye 21</td></tr><tr><th scope="row">Inserts/deletes ke neeche</th><td>Rows shift hoti hain, isliye users ko pages ke beech duplicates dikh sakte hain ya rows miss ho sakti hain</td><td>Position value hai, ginti nahi, isliye cursor se pehle ke inserts agla page shift nahi karte</td></tr><tr><th scope="row">Page 500 par jump</th><td>Aasaan: offset seedha hisaab karo</td><td>Support nahi; jaane hue cursor se page-by-page chalte ho</td></tr><tr><th scope="row">Kul ginti</th><td><code>total_pages</code> dikhana natural hai, lekin ginna apni cost hai</td><td>Aam taur par chhod di jaati hai; exact totals ki jagah <code>has_more</code> dikhao</td></tr><tr><th scope="row">Zarooratein</th><td>Stable <code>ORDER BY</code>; chalne ke liye unique key sakhti se zaroori nahi</td><td>Tiebreaker ke saath unique, sortable, stable key, behtar hai indexed ho</td></tr></tbody></table></div>
+<p>Kaunsa chunein? Feeds, infinite scroll, aur har us list ke liye cursors use karo jismein users gehra chalte hain. Chhoti, bounded lists ke liye offset rakho jahan numbered page par jump hi product ki zaroorat hai.</p>
+<h3 id="hi-drift-badlav-ke-neeche-duplicates-aur-gaps"><a href="#hi-drift-badlav-ke-neeche-duplicates-aur-gaps" tabindex="-1">Drift: badlav ke neeche duplicates aur gaps</a></h3>
+<p>Offset positions ginta hai, aur positions hilti hain. Maan lo page size 3 hai aur newest pehle sorted rows ids 10, 9, 8, 7, 6, 5 hain. Page 1 deta hai 10, 9, 8. Ab nayi row, id 11, saamne insert hoti hai, isliye list 11, 10, 9, 8, 7, 6, 5 hai. Offset page 2 teen rows (11, 10, 9) skip karke 8, 7, 6 deta hai — id 8 dono pages par aata hai. Delete ulta problem karta hai: page 1 ke baad id 10 delete ho jaaye toh list 9, 8, 7, 6, 5 banti hai, offset page 2 nau, aath, saat skip karke 6, 5 deta hai, isliye id 7 kabhi dikhta hi nahi. Cursor page 2 id 8 ke baad wali rows maangta hai aur dono haal mein 7, 6, 5 deta hai, kyunki cursor value ka naam leta hai, position ka nahi.</p>
+<p>Cursor stability ki shartein hain. Sort key unique ho, ya tiebreaker se unique bane: sirf <code>created_at</code> tab fail hota hai jab do rows timestamp share karein, kyunki &quot;is timestamp ke baad&quot; tied rows skip kar dega. <code>ORDER BY</code> aur cursor condition dono mein <code>(created_at, id)</code> use karo, taaki order total ho. Key stable bhi ho: walk ke beech sort-key update ho jaaye toh row cursor ke paar hil sakti hai. Filter sort se match ho, warna seek efficient nahi hoga (yeh indexing chapter mein seekhoge).</p>
+<h3 id="hi-deep-offset-kul-ginti-aur-cursor-opacity"><a href="#hi-deep-offset-kul-ginti-aur-cursor-opacity" tabindex="-1">Deep offset, kul ginti aur cursor opacity</a></h3>
+<p>Deep offset dheema hai kyunki database har skipped row chal kar girata hai, index hone ke baad bhi. Index sort se bachaata hai, lekin engine 100,000 index entries ginkar chalta hai ki row 100,001 kahan hai; standard B-tree filtered ranges ke subtree counts nahi rakhta. Isliye offset 100,000 bees return karne ke liye 100,020 rows chhuta hai, jabki cursor 20 padhta hai — <code>has_more</code> ke liye 21.</p>
+<p>Exact totals alag cost hai: bade filtered set par <code>SELECT COUNT(*)</code> page query jitna hi scan kar sakta hai, aur ginti pages ke beech badalti bhi rehti hai. Cursor APIs aam taur par use chhod deti hain — <code>limit + 1</code> rows laao aur extra row se <code>has_more</code> set karo. Approximate total cached counter ya table statistics se aa sakta hai, approximate bolkar.</p>
+<p>Cursor token opaque hona chahiye: key ko encode karo, jaise <code>created_at:id</code> ka base64, taaki clients use bina parse kiye ya values ghade wapas bhejein, aur backend baad mein format badal sake. Opacity security nahi hai — base64 encoding hai, encryption nahi — isliye forged cursor data leak kar sakta ho toh server ko query authorize karni hi hogi aur woh token sign kar sakta hai.</p>
+<h3 id="hi-offset-kab-theek-hai"><a href="#hi-offset-kab-theek-hai" tabindex="-1">Offset kab theek hai</a></h3>
+<p>Offset sahi hai jab list chhoti ya bounded ho aur users numbered pages par jump karte hon: kuch sau rows wali admin table ya page links wali report. Maximum page cap se guard karo taaki client page 1,000,000 maangkar bada scan na kara sake. Galti unbounded feed ke liye offset use karna hai.</p>
+<h3 id="hi-failure-modes-aur-ilaaj"><a href="#hi-failure-modes-aur-ilaaj" tabindex="-1">Failure modes aur ilaaj</a></h3>
+<p>Pages ke beech duplicate ya missing rows offset drift ya non-unique sort key se aati hain. Ilaaj: <code>(created_at, id)</code> par cursor pagination, <code>ORDER BY</code> aur cursor condition mein wahi pair.</p>
+<p>Dheemi deep pages bade offsets se aati hain. Ilaaj: deep walks ke liye cursors, offset endpoints ke liye page cap, aur sort aur filter se match karta index.</p>
+<p>Mehngi totals har request par <code>COUNT(*)</code> se aati hain. Ilaaj: <code>has_more</code> ke liye <code>limit + 1</code>; approximate counts sirf zaroorat par.</p>
+<p>Forged cursors token edit karne se aate hain. Ilaaj: server par validate karo, sign karo jab tampering important ho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>System design interview mein pagination ko <strong>brute</strong>, <strong>better</strong>, aur <strong>optimal</strong> ke order mein samjho:</p>
-<ul><li><strong>Brute:</strong> Poori list ek saath <code>SELECT * FROM orders ORDER BY created_at DESC</code> se bina limit ke bhej dena, ya bina index wale timestamp pe <code>OFFSET (P - 1) * 20 LIMIT 20</code> chalana. Gehri pages pe database har request pe 100,000 rows scan karke fek deta hai, aur concurrent inserts se duplicate rows aati hain.</li><li><strong>Better:</strong> <code>(created_at DESC, id DESC)</code> pe composite index lagao aur admin screens ke liye shallow page cap (jaise <code>P &lt;= 50</code>) rakho jahan seedhe page number pe jaana zaroori ho. Index full sort bachata hai, par gehri pages pe skip entries phir bhi ginni padti hain.</li><li><strong>Optimal:</strong> Public feeds aur infinite scroll ke liye <strong>keyset cursor pagination</strong> use karo, jisme opaque base64 cursor <code>(created_at, id)</code> hota hai. Har request seedha B-tree index mein seek karti hai aur depth chahe jo ho, constant time mein sirf <code>LIMIT 20</code> (ya <code>has_more</code> ke liye <code>21</code>) rows padhti hai.</li></ul>
-<figure class="fig"><figcaption><strong>Offset skipped rows ginta hai jabki cursor seedha seek karta hai</strong><span>Client page 5001 maangta hai. Offset 20 rows padhne se pehle 100,000 skipped entries ginta hai, jabki keyset cursor seedha aakhri id pe seek karke 20 rows padhta hai.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 499 58" role="img" aria-label="Offset skipped rows ginta hai jabki cursor seedha seek karta hai"><title>Offset skipped rows ginta hai jabki cursor seedha seek karta hai</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="211.0" y1="21.0" x2="236.0" y2="21.0" /><polygon class="fig__head" points="243.0,21.0 236.0,25.0 236.0,17.0" /><line class="fig__edge" x1="355.0" y1="21.0" x2="380.0" y2="21.0" /><polygon class="fig__head" points="387.0,21.0 380.0,25.0 380.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">client</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="101.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="158.5" y="21.0">api gateway</tspan></text><rect class="fig__box" x="245.0" y="0.0" width="108.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="299.0" y="21.0">keyset index</tspan></text><rect class="fig__box" x="389.0" y="0.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="436.0" y="21.0">page of 20</tspan></text></svg></figure>
-<p>Keyset cursor pagination ka HTTP contract aur SQL schema pattern yeh hai:</p>
-<figure class="code"><figcaption><span>http</span><button type="button" data-copy>Copy</button></figcaption><pre><code>GET /v1/orders?limit=20&amp;cursor=eyJjcmVhdGVkX2F0IjoiMjAyNi0wNS0wMVQxMDowMDowMFoiLCJpZCI6OTgyNDJ9 HTTP/1.1
-Host: api.example.com
-Accept: application/json</code></pre></figure>
-<figure class="code"><figcaption><span>JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{
-  &quot;items&quot;: [
-    { &quot;id&quot;: 98241, &quot;created_at&quot;: &quot;2026-05-01T09:59:58Z&quot;, &quot;total_cents&quot;: 4900 }
-  ],
-  &quot;next_cursor&quot;: &quot;eyJjcmVhdGVkX2F0IjoiMjAyNi0wNS0wMVQwOTo1ODowMFoiLCJpZCI6OTgyMjJ9&quot;,
-  &quot;has_more&quot;: true
-}</code></pre></figure>
-<figure class="code"><figcaption><span>illustrative</span><span class="code__lang">SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-- Stable keyset pagination ke liye composite index
-CREATE INDEX idx_orders_created_id ON orders (created_at DESC, id DESC);
+<h3 id="hi-estimation-chhui-hui-rows"><a href="#hi-estimation-chhui-hui-rows" tabindex="-1">Estimation: chhui hui rows</a></h3>
+<p>Page size 20 ke saath page 1 ka offset 0 hai aur woh 20 rows chhuta hai. Page 5001 ka offset <code>(5001-1) × 20 = 100,000</code> hai, isliye offset 100,000 skipped + 20 returned = 100,020 rows chhuta hai, jismein 99.98% gir jaati hain. Usi depth par cursor request aakhri key tak seek karke 21 rows padhti hai — 20 return karne ke liye aur 1 <code>has_more</code> set karne ke liye — depth chahe jo ho. Yeh bataye page size ke neeche rows-touched counts hain, naapa hua latency benchmark nahi; asli samay row width, caching aur hardware par depend karta hai.</p>
+<h3 id="hi-code-mein-drift"><a href="#hi-code-mein-drift" tabindex="-1">Code mein drift</a></h3>
+<p>Yeh program drift example ko model karta hai: page size 3, ids newest pehle sorted, pages ke beech ek insert. Yeh offset page 2 aur cursor page 2 saath-saath print karta hai. Pehle guess karo: offset ke neeche kaun sa id do baar aata hai?</p>
+<figure class="code"><figcaption><span>OffsetDriftDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<span class="tok-k">import</span> java.util.List;
 
--- Keyset query: alag COUNT(*) ke bina has_more check karne ke liye 21 rows fetch karo
-SELECT id, created_at, total_cents
-FROM orders
-WHERE (created_at, id) &lt; ('2026-05-01T10:00:00Z', 98242)
-ORDER BY created_at DESC, id DESC
-LIMIT 21;</code></pre></figure>
-<div class="table-wrap"><table><thead><tr><th scope="col">Metric</th><th scope="col">Assumption</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Page 1 rows scanned (offset)</th><td><code>P = 1</code>, <code>size = 20</code>, <code>offset = 0</code></td><td><code>20</code> rows scanned</td></tr><tr><th scope="row">Page 5001 rows scanned (offset)</th><td><code>P = 5001</code>, <code>offset = 100,000</code>, <code>size = 20</code></td><td><code>100,020</code> rows scanned (<code>99.98%</code> bekaar)</td></tr><tr><th scope="row">Page 5001 rows scanned (cursor)</th><td>Keyset <code>(created_at, id)</code> seek, <code>limit = 20</code></td><td><code>20</code> rows scanned (<code>O(log N + 20)</code>)</td></tr><tr><th scope="row"><code>has_more</code> check ki cost</th><td><code>COUNT(*)</code> ke bajaye <code>limit + 1</code> (<code>21</code> rows) lo</td><td><code>1</code> extra row, full count bachta hai</td></tr><tr><th scope="row">Concurrent insert drift</th><td><code>ORDER BY</code> mein unique tie-breaker <code>id</code></td><td><code>0</code> duplicate ya skipped rows</td></tr></tbody></table></div>
+<span class="tok-c">// Offset counts positions; a cursor names a value.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> OffsetDriftDemo {
+    <span class="tok-k">static</span> List&lt;Integer&gt; offsetPage(List&lt;Integer&gt; rows, <span class="tok-k">int</span> page, <span class="tok-k">int</span> size) {
+        <span class="tok-k">int</span> from = (page - <span class="tok-n">1</span>) * size;
+        <span class="tok-k">return</span> rows.subList(from, Math.min(from + size, rows.size()));
+    }
+
+    <span class="tok-k">static</span> List&lt;Integer&gt; cursorPage(List&lt;Integer&gt; rows, <span class="tok-k">int</span> afterId, <span class="tok-k">int</span> size) {
+        List&lt;Integer&gt; out = <span class="tok-k">new</span> ArrayList&lt;&gt;();
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> id : rows) {
+            <span class="tok-k">if</span> (id &lt; afterId &amp;&amp; out.size() &lt; size) {
+                out.add(id);
+            }
+        }
+        <span class="tok-k">return</span> out;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        List&lt;Integer&gt; rows = <span class="tok-k">new</span> ArrayList&lt;&gt;(List.of(<span class="tok-n">10</span>, <span class="tok-n">9</span>, <span class="tok-n">8</span>, <span class="tok-n">7</span>, <span class="tok-n">6</span>, <span class="tok-n">5</span>));
+        System.out.println(<span class="tok-s">&quot;offset page 1: &quot;</span> + offsetPage(rows, <span class="tok-n">1</span>, <span class="tok-n">3</span>));
+        System.out.println(<span class="tok-s">&quot;cursor page 1: &quot;</span> + cursorPage(rows, <span class="tok-n">11</span>, <span class="tok-n">3</span>));
+
+        rows.add(<span class="tok-n">0</span>, <span class="tok-n">11</span>); <span class="tok-c">// a new row arrives at the front</span>
+        System.out.println(<span class="tok-s">&quot;after insert: &quot;</span> + rows);
+        System.out.println(<span class="tok-s">&quot;offset page 2: &quot;</span> + offsetPage(rows, <span class="tok-n">2</span>, <span class="tok-n">3</span>));
+        System.out.println(<span class="tok-s">&quot;cursor page 2 (after id 8): &quot;</span> + cursorPage(rows, <span class="tok-n">8</span>, <span class="tok-n">3</span>));
+
+        rows.remove(Integer.valueOf(<span class="tok-n">11</span>));
+        rows.remove(Integer.valueOf(<span class="tok-n">10</span>)); <span class="tok-c">// now a delete instead</span>
+        System.out.println(<span class="tok-s">&quot;after delete: &quot;</span> + rows);
+        System.out.println(<span class="tok-s">&quot;offset page 2: &quot;</span> + offsetPage(rows, <span class="tok-n">2</span>, <span class="tok-n">3</span>));
+        System.out.println(<span class="tok-s">&quot;cursor page 2 (after id 8): &quot;</span> + cursorPage(rows, <span class="tok-n">8</span>, <span class="tok-n">3</span>));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>offset page 1: [10, 9, 8]
+cursor page 1: [10, 9, 8]
+after insert: [11, 10, 9, 8, 7, 6, 5]
+offset page 2: [8, 7, 6]
+cursor page 2 (after id 8): [7, 6, 5]
+after delete: [9, 8, 7, 6, 5]
+offset page 2: [6, 5]
+cursor page 2 (after id 8): [7, 6, 5]</code></pre></figure>
+<p>Doosra program cursor token aur tiebreaker dikhata hai: do rows ek timestamp share karti hain, aur sirf <code>(created_at, id)</code> pair unhe order karta hai. Yeh ginne ki jagah <code>has_more</code> ke liye <code>limit + 1</code> rows bhi laata hai. Output padhne se pehle decoded cursor guess karo.</p>
+<figure class="code"><figcaption><span>CursorDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<span class="tok-k">import</span> java.util.Base64;
+<span class="tok-k">import</span> java.util.List;
+
+<span class="tok-c">// Opaque cursor over (created_at, id), limit+1 for has_more.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> CursorDemo {
+    <span class="tok-k">record</span> Row(<span class="tok-k">long</span> createdAt, <span class="tok-k">int</span> id) {}
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// Sorted by created_at DESC, id DESC. Note the tied timestamp.</span>
+        List&lt;Row&gt; rows = List.of(
+                <span class="tok-k">new</span> Row(<span class="tok-n">100</span>, <span class="tok-n">9</span>), <span class="tok-k">new</span> Row(<span class="tok-n">100</span>, <span class="tok-n">8</span>), <span class="tok-k">new</span> Row(<span class="tok-n">99</span>, <span class="tok-n">7</span>),
+                <span class="tok-k">new</span> Row(<span class="tok-n">98</span>, <span class="tok-n">6</span>), <span class="tok-k">new</span> Row(<span class="tok-n">97</span>, <span class="tok-n">5</span>));
+        <span class="tok-k">int</span> limit = <span class="tok-n">2</span>;
+
+        List&lt;Row&gt; fetched = rows.subList(<span class="tok-n">0</span>, limit + <span class="tok-n">1</span>); <span class="tok-c">// one extra row</span>
+        <span class="tok-k">boolean</span> hasMore = fetched.size() &gt; limit;
+        List&lt;Row&gt; page = fetched.subList(<span class="tok-n">0</span>, limit);
+        System.out.println(<span class="tok-s">&quot;page ids: &quot;</span> + page.stream().map(Row::id).toList());
+        System.out.println(<span class="tok-s">&quot;has_more: &quot;</span> + hasMore);
+
+        Row last = page.get(page.size() - <span class="tok-n">1</span>);
+        String raw = last.createdAt() + <span class="tok-s">&quot;:&quot;</span> + last.id();
+        String cursor = Base64.getEncoder()
+                .encodeToString(raw.getBytes(StandardCharsets.UTF_8));
+        System.out.println(<span class="tok-s">&quot;next_cursor: &quot;</span> + cursor);
+        String decoded = <span class="tok-k">new</span> String(Base64.getDecoder().decode(cursor),
+                StandardCharsets.UTF_8);
+        System.out.println(<span class="tok-s">&quot;decoded (server side): &quot;</span> + decoded);
+
+        <span class="tok-c">// Next page: rows strictly after (100, 8) in DESC order.</span>
+        <span class="tok-k">for</span> (Row r : rows) {
+            <span class="tok-k">boolean</span> after = r.createdAt() &lt; <span class="tok-n">100</span>
+                    || (r.createdAt() == <span class="tok-n">100</span> &amp;&amp; r.id() &lt; <span class="tok-n">8</span>);
+            <span class="tok-k">if</span> (after) {
+                System.out.println(<span class="tok-s">&quot;next page candidate id: &quot;</span> + r.id());
+            }
+        }
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>page ids: [9, 8]
+has_more: true
+next_cursor: MTAwOjg=
+decoded (server side): 100:8
+next page candidate id: 7
+next page candidate id: 6
+next page candidate id: 5</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
-<p>Maan lo ek client 20 items per page wali order feed ke page 5001 pe scroll karta hai. Offset pagination mein API <code>offset = (5001 - 1) * 20 = 100000</code> nikaalti hai aur <code>OFFSET 100000 LIMIT 20</code> bhejti hai. Database 100,000 index entries chalta hai, un sabko fekta hai, agli 20 rows padhta hai, aur 20 items lautata hai—kul 100,020 rows chhukar. Cursor pagination mein client pichhle response ka opaque <code>next_cursor</code> bhejta hai, jo <code>('2026-05-01T10:00:00Z', 98242)</code> pe decode hota hai. Database us tuple pe ek B-tree seek karta hai, <code>LIMIT 21</code> rows padhta hai, 21st row ko hata kar <code>has_more: true</code> set karta hai, 20th row ka <code>(created_at, id)</code> naye <code>next_cursor</code> mein encode karta hai, aur 20 rows lautata hai. Kul chhui gayi rows: 21, chahe user page 2 pe ho ya page 5001 pe.</p>
+<p>Pehle program mein dono tarike page 1 ke liye [10, 9, 8] dete hain. Id 11 saamne insert hone ke baad list [11, 10, 9, 8, 7, 6, 5] hai; offset page 2 teen rows skip karke [8, 7, 6] deta hai, isliye id 8 do baar dikhta hai, jabki cursor 8 se chhote ids maangkar bina duplicate [7, 6, 5] deta hai. Delete wale case mein list [9, 8, 7, 6, 5] hai; offset page 2 [6, 5] deta hai aur id 7 poori tarah skip ho jaata hai, jabki cursor abhi [7, 6, 5] deta hai. Cursor sthir hai kyunki woh value 8 ka naam leta hai, &quot;chauthi row&quot; wali position ka nahi.</p>
+<p>Doosre program mein page size 2 hai lekin teen rows laayi jaati hain, isliye bina kisi count query ke <code>has_more</code> true hai, aur ids 9 aur 8 return hote hain. Return hui aakhri row <code>(100, 8)</code> hai, jo opaque cursor <code>MTAwOjg=</code> ke roop mein encode hoti hai, jise server wapas <code>100:8</code> decode karta hai. Us pair ke sakhti se baad wali rows ids 7, 6 aur 5 hain; dhyaan do id 9 timestamp 100 share karta hai lekin uska id bada hai, isliye tiebreaker use sahi taur par pichhle page par rakhta hai, repeat ya skip nahi karta.</p>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Sirf screen pe dikhne wali 20 rows bolna aur un 100,000 chhupi rows ko bhool jaana jo offset database se scan karwata hai.</li><li><code>100,020</code> ko universal latency maanna, jabki yeh <code>offset = 100000, size = 20</code> ki row ginti hai.</li><li><code>id</code> jaise unique tie-breaker ke bina sirf <code>created_at</code> pe sort karna, jisse ek hi timestamp pe duplicate ya missing rows aati hain.</li><li>Yeh sochna ki B-tree index lagane se offset <code>O(1)</code> ho jaayega: index jump tez karta hai, par skip entries phir bhi ginni padti hain.</li><li>Wahan cursor lagana jahan product ko seedhe page 5000 pe jump karna zaroori ho.</li></ul>
+<ul><li>Bina tiebreaker sirf <code>created_at</code> se sort karna: tied timestamps page boundaries ko rows skip ya repeat karate hain.</li><li>Sirf 20 return hui rows report karna aur deep offset dwara database ko chalayi gayi 100,000 skipped rows ignore karna.</li><li>Sirf <code>total_pages</code> dikhane ke liye har page request par <code>COUNT(*)</code> chalana, jabki <code>limit + 1</code> <code>has_more</code> ka jawab deta hai.</li><li>Base64 cursor ko secure samajhna: woh encoding hai, encryption nahi, aur clients use decode ya forge kar sakte hain.</li><li>Wahan cursor pagination dena jahan product ko sach mein jump-to-page links chahiye, ya wahan offset jahan users unbounded feed scroll karte hain.</li><li>Sort key ko walk ke beech update hone dena, isliye row cursor ke paar hilkar do baar dikhti hai ya bilkul nahi.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Offset ki cost:</strong> <code>100,000</code> rows skip karke <code>20</code> ka page maangne par database <code>100,020</code> rows chhuta hai, jabki user sirf <code>20</code> dekhta hai.</li><li><strong>Cursor ki speed:</strong> Keyset pagination aakhri <code>(created_at, id)</code> ke baad seedha seek karta hai aur kisi bhi depth pe sirf <code>20</code> (ya <code>limit + 1</code>) rows padhta hai.</li><li><strong>Stable order:</strong> <code>ORDER BY</code> mein hamesha <code>id</code> jaisa unique column rakho taaki concurrent inserts se pages ke beech rows na khiskein.</li><li><strong>Trade-off:</strong> Chhoti admin lists ke liye offset seedha page jump (<code>P = 5001</code>) deta hai, jabki gehri public feeds aur infinite scroll ke liye cursor sahi hai.</li><li><strong><code>COUNT(*)</code> se bacho:</strong> Har page pe alag count query chalane ke bajaye <code>limit + 1</code> rows fetch karke <code>has_more</code> pata karo.</li></ul>
+<ul><li><strong>Offset positions ginta hai.</strong> Deep pages har skipped row chalti hain — offset 100,000 bees return karne ke liye 100,020 rows chhuta hai — aur inserts ya deletes pages ko duplicates aur gaps mein shift karte hain.</li><li><strong>Cursor value ka naam leta hai.</strong> Aakhri key ke sakhti se baad wali rows seedha padhi jaati hain, isliye cost har depth par sthir rehti hai aur cursor se pehle ke badlav agla page shift nahi karte.</li><li><strong>Key total honi chahiye.</strong> <code>ORDER BY</code> aur cursor condition dono mein <code>(created_at, id)</code> jaisa unique, stable, sortable pair use karo; akela timestamp kaafi nahi hai.</li><li><strong>Exact totals default mein chhodo.</strong> <code>has_more</code> ke liye <code>limit + 1</code> rows laao; exact ginna tabhi karo jab UI ko chahiye aur set kaafi chhota ho.</li><li><strong>Offset ki jagah abhi hai.</strong> Numbered pages wali chhoti bounded lists offset ke liye sahi hain, maximum page ya offset cap se guarded.</li></ul>
+<p>Agla chapter realtime-transports hai, jo pages kheenchne se aage badhkar updates ko hote hi push karne par jaata hai.</p>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Agar ek admin table <code>size = 20</code> use karti hai aur user page <code>10001</code> (<code>offset = 200000</code>) pe jump karta hai, to offset kitni rows scan karega aur keyset cursor kitni?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Offset <code>200,020</code> rows scan karega (<code>200,000</code> skipped + <code>20</code> returned). Keyset cursor pagination phir bhi sirf <code>20</code> rows (ya <code>has_more</code> ke liye <code>21</code>) scan karega kyunki woh seedha cursor key pe seek karta hai.</p></div></details>
-<ol start="2"><li>Sirf <code>ORDER BY created_at DESC</code> pagination ke liye unsafe kyun hai, cursor ke saath bhi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Do rows ka <code>created_at</code> timestamp bilkul ek jaisa ho sakta hai. <code>id</code> jaise unique tie-breaker ke bina database un tied rows ka order pakka nahi rakhta, aur <code>created_at &lt; last_ts</code> wala cursor us timestamp ki baaki rows skip kar dega. <code>(created_at, id)</code> se order deterministic banta hai.</p></div></details>
-<ol start="3"><li>Bina <code>SELECT COUNT(*)</code> chalaye API UI ko kaise batayegi ki &quot;Next&quot; button dikhana hai ya nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Page size <code>20</code> ke liye <code>LIMIT 21</code> maango. Agar database <code>21</code> rows lautata hai to <code>has_more: true</code> set karke pehli <code>20</code> rows bhejo; agar <code>20</code> ya usse kam aayein to <code>has_more: false</code> set karo.</p></div></details>
+<ol><li>Page size 25 hai aur user offset pagination se page 4001 kholta hai. Database kitni rows chhuta hai, aur <code>has_more</code> ke saath cursor kitni padhega?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Offset <code>(4001-1) × 25 = 100,000</code> hai, isliye database 100,000 skipped + 25 returned = 100,025 rows chhuta hai. Cursor 26 rows padhta hai: 25 return karne ke liye aur 1 extra <code>has_more</code> ke liye.</p></div></details>
+<ol start="2"><li>Newest pehle sorted rows ids 20, 19, 18, 17, 16 hain, page size 2 hai. Page 1 dikhaya gaya, phir id 21 saamne insert hua. Offset page 2 kya deta hai, aur id 19 ke baad wala cursor kya deta hai?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Insert ke baad list 21, 20, 19, 18, 17, 16 hai. Offset page 2 do rows skip karke [19, 18] deta hai, id 19 repeat karke. Id 19 ke baad wala cursor [18, 17] deta hai, bina repeat ke.</p></div></details>
+<ol start="3"><li>Do orders <code>created_at = 500</code> share karte hain, ids 41 aur 40 ke saath, descending sorted. Cursor ko sirf timestamp ki jagah dono values kyun rakhni chahiye?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Sirf <code>created_at &lt; 500</code> wala cursor us tied row ko skip kar dega jo abhi dikhayi nahi gayi. <code>(500, 41)</code> rakhne se agli query us exact pair ke baad wali rows maang sakti hai, isliye id 40 kho jaane ki jagah agla return hota hai.</p></div></details>
+<ol start="4"><li>Ek admin screen numbered page links ke saath 300 users list karti hai, aur koi page 15 se aage nahi jaata. Offset ya cursor, aur kaun sa guard jodoge?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Offset, kyunki list bounded hai aur jump-to-page hi zaroorat hai. Maximum page ya offset cap jodo taaki client extreme page maangkar bada scan na kara sake.</p></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Page number badhne ke saath <code>OFFSET 100000 LIMIT 20</code> dheema kyun hota jaata hai?</summary><div class="qa__a prose"><p>Sort column pe index hone par bhi database ko 100,000 index entries walk aur count karni padti hain tab jaakar woh 20 rows utha paata hai. Page 1 pe <code>offset = 0</code> hai aur 20 rows chhuti hain, jabki page 5001 pe <code>offset = 100000</code> hai aur 100,020 rows chhuti hain. Page jitna gehra hoga, har request pe utna hi bekaar kaam badhega.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Keyset cursor mein kya store hota hai, aur client ke liye ise opaque kyun rakhna chahiye?</summary><div class="qa__a prose"><p>Cursor mein current page ke aakhri item ka exact sort-key tuple hota hai, jaise <code>(created_at, id)</code>. Ise opaque base64 token mein encode karne se clients SQL filter values ko parse ya forge nahi kar paate aur backend bina client tode cursor ka format badal sakta hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Offset pagination kab abhi bhi sahi choice hoti hai?</summary><div class="qa__a prose"><p>Offset un bounded internal ya admin dashboards ke liye theek hai jahan users ko numbered pages (1, 2, 3...) chahiye aur koi page 10 ya 50 se aage nahi jaata, ya jahan kul data chhota ho. API layer pe ek <code>max_offset</code> guard laga kar deep-page abuse roka ja sakta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Kya B-tree index lagane se deep offset pagination theek ho jaati hai?</summary><div class="qa__a prose"><p>B-tree index mehnga full-table sort hata deta hai jo shallow pages mein madad karta hai, par standard B-trees filtered ranges ke liye subtree row counts nahi rakhte. Engine ko row 100,001 tak pahunchne ke liye phir bhi 100,000 leaf entries ginni padti hain.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>Cursor-paginated feed mein <code>total_pages</code> kaise handle karte hain?</summary><div class="qa__a prose"><p>Aksar exact <code>total_pages</code> hata kar <code>has_more</code> ke saath infinite scroll ya &quot;Load more&quot; button dikhate hain. Agar dikhane ke liye approximate count chahiye, to har page pe <code>COUNT(*)</code> chalane ke bajaye table statistics (jaise PostgreSQL mein <code>reltuples</code>) ya cached approximate counter padho.</p></div></details>
+<details class="note qa" id="hi-q1"><summary>Deep offset pagination dheemi kyun hoti hai?</summary><div class="qa__a prose"><p>Bolo: &quot;Database ko page ikattha karne se pehle har skipped row chal kar girani padti hai, sort column par index hone ke baad bhi. Size 20 ke saath offset 100,000 bees return karne ke liye 100,020 rows chhuta hai. Cursor seedha aakhri key tak seek karke sirf page padhta hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Offset pagination rows duplicate ya skip kaise karti hai?</summary><div class="qa__a prose"><p>Bolo: &quot;Offset positions ginta hai, aur pages ke beech rows insert ya delete hone par positions hilti hain. Saamne insert sab kuch neeche shift kar deta hai, isliye page 1 ki aakhri row page 2 par repeat hoti hai. Cursor dekhi gayi aakhri value ka naam leta hai, isliye usse pehle ke badlav agla page shift nahi karte.&quot;</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Cursor key kaisi honi chahiye?</summary><div class="qa__a prose"><p>Bolo: &quot;Woh unique, sortable aur stable honi chahiye, <code>(created_at, id)</code> jaise tiebreaker ke saath jo <code>ORDER BY</code> aur cursor condition dono mein use ho. Akela timestamp rows tie hone par tootta hai. Clients ko bheja token opaque hai, lekin base64 encoding hai, security nahi.&quot;</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Total pages ke liye COUNT(*) kaise bachaate ho?</summary><div class="qa__a prose"><p>Bolo: &quot;Main limit plus one rows laakar extra row ke hone se has_more set karta hoon, har request par poora filtered set ginne ki jagah. UI ko total chahiye toh approximate ya cached count use karke bolta hoon ki woh approximate hai. Badalte set par exact totals waise bhi turant purane ho jaate hain.&quot;</p></div></details>
+<details class="note qa" id="hi-q5"><summary>Offset abhi sahi chunav kab hai?</summary><div class="qa__a prose"><p>Bolo: &quot;Chhoti, bounded lists ke liye jahan users numbered pages par jump karte hain, jaise admin table, offset zyada simple aur kaafi sahi hai. Main maximum page cap karta hoon taaki koi bada scan na kara sake. Unbounded feeds aur deep scrolling ke liye main cursors use karta hoon.&quot;</p></div></details>
 <h2 id="hi-problems"><a href="#hi-problems" tabindex="-1">Problems</a></h2>
-<p>Query planning, indexing, aur HTTP pagination semantics ko gehrai se samajhne ke liye yeh official docs padho:</p>
-<ol><li><a href="https://www.postgresql.org/docs/current/queries-limit.html" rel="noopener noreferrer" target="_blank">PostgreSQL LIMIT and OFFSET</a></li><li><a href="https://www.postgresql.org/docs/current/indexes-multicolumn.html" rel="noopener noreferrer" target="_blank">PostgreSQL Multicolumn Indexes</a></li><li><a href="https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON" rel="noopener noreferrer" target="_blank">PostgreSQL Row Constructor Comparisons</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html" rel="noopener noreferrer" target="_blank">DynamoDB Query Pagination</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP Semantics (RFC 9110)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8288.html" rel="noopener noreferrer" target="_blank">HTTP Link Header (RFC 8288)</a></li></ol></div>
+<p>Is chapter ke peeche ke official references:</p>
+<ol><li><a href="https://www.postgresql.org/docs/current/queries-limit.html" rel="noopener noreferrer" target="_blank">PostgreSQL LIMIT and OFFSET</a></li><li><a href="https://www.postgresql.org/docs/current/indexes-multicolumn.html" rel="noopener noreferrer" target="_blank">PostgreSQL multicolumn indexes</a></li><li><a href="https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON" rel="noopener noreferrer" target="_blank">PostgreSQL row constructor comparisons</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html" rel="noopener noreferrer" target="_blank">DynamoDB query pagination</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP semantics (RFC 9110)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8288.html" rel="noopener noreferrer" target="_blank">HTTP Link header (RFC 8288)</a></li></ol></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../api-styles/"><span>Pichla</span><strong>gRPC aur GraphQL</strong></a><a class="pager__next" href="../realtime-transports/"><span>Agla</span><strong>WebSockets, SSE and long polling</strong></a></nav>
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">System Design</a> · Chapter 8 of 60</p>
-      <p class="lede">An offset of 100000 plus a page of 20 touches 100020 rows, while a keyset cursor reads only 20.</p>
+      <p class="lede">Offset drift and deep-page cost versus keyset cursors: stable sort keys with a tiebreaker, opaque cursors, has_more without COUNT, and when offset is fine.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>11 min read</li>
         <li><a class="tag" href="../../../search/?tag=pagination">pagination</a> <a class="tag" href="../../../search/?tag=offset">offset</a> <a class="tag" href="../../../search/?tag=cursor">cursor</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-offset-versus-cursor-one-table">Offset versus cursor, one table</a></li><li><a href="#en-drift-duplicates-and-gaps-under-change">Drift: duplicates and gaps under change</a></li><li><a href="#en-deep-offset-total-count-and-cursor-opacity">Deep offset, total count, and cursor opacity</a></li><li><a href="#en-when-offset-is-fine">When offset is fine</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-rows-touched">Estimation: rows touched</a></li><li><a href="#en-drift-in-code">Drift in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>On a deep page, an API feels sluggish even though the screen only shows 20 rows. An interviewer asks how many rows the database actually scanned, not just how many reached the UI. In a real system, a short admin table on page 5 is fine with offset, while a public feed at page 5000 grinds to a halt. Under a simple lesson model—skipping 100,000 rows for a page of 20—offset touches 100,020 rows, whereas a cursor reads only 20. Those numbers are assumptions to compare the two access paths, not a measured production benchmark.</p>
+<p>Reading a long register by counting from the top every time works for page 2 and fails for page 5,000 — and if someone inserts a line while you count, you read one line twice. Pagination has the same two problems: deep pages get slow, and changing data makes pages drift.</p>
+<p>An API that returns everything at once overloads the database, the network, and the phone. Splitting results into pages fixes the size, but the splitting rule decides whether deep pages stay fast and whether users see duplicates or gaps. The interviewer wants both the cost math and the drift story. Where you'll see this in a real job: feeds, order history, search results, and admin tables.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>Pagination splits a large result set into small slices so neither the database nor the client has to transfer the entire table at once. Each slice in this lesson is 20 rows.</p>
-<p>There are two primary mechanisms:</p>
-<ul><li><strong>Offset pagination</strong> skips <code>N</code> rows (<code>OFFSET 100000 LIMIT 20</code>) before returning the next 20. For page <code>P</code> and size <code>20</code>, the skip is <code>(P - 1) * 20</code>. On page 1 the offset is <code>0</code>. On page 5001 the offset is <code>100000</code>, so the database walks <code>100020</code> rows to return <code>20</code>.</li><li><strong>Cursor (keyset) pagination</strong> remembers a unique, stable sort key from the last row of the previous page (for example, <code>id</code> or <code>(created_at, id)</code>). The next query asks for rows strictly after that key with <code>LIMIT 20</code>, scanning only 20 index entries with zero skipped rows.</li></ul>
-<p>Without a unique tie-breaker in <code>ORDER BY</code>, offset can also drift: if a new row is inserted while the user moves to page 2, rows shift and the client sees duplicates or missed items. Even with a B-tree index on the sort column, offset still has to count through the skipped entries.</p>
+<p>Pagination splits a large result set into small pages, so each request returns only one slice — here, 20 rows at a time.</p>
+<p>Offset pagination skips a counted number of rows: page <code>P</code> with size 20 runs <code>OFFSET (P-1) × 20 LIMIT 20</code>. Cursor (keyset) pagination remembers the sort key of the last row returned, and the next query asks for rows strictly after that key. The cursor is that remembered position, usually sent to the client as an opaque token.</p>
+<p>Tiny example: with rows sorted newest first, page 1 returns ids 30 down to 11. Offset page 2 skips 20 rows and returns the next 20. A cursor page 2 instead says &quot;rows after id 11&quot; and reads the next 20 directly.</p>
+<h3 id="en-offset-versus-cursor-one-table"><a href="#en-offset-versus-cursor-one-table" tabindex="-1">Offset versus cursor, one table</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Offset pagination</th><th scope="col">Cursor (keyset) pagination</th></tr></thead><tbody><tr><th scope="row">How it works</th><td>Skip <code>(page-1) × size</code> rows, then take <code>size</code> rows</td><td>Remember the last row's sort key; take rows strictly after it</td></tr><tr><th scope="row">Deep-page cost</th><td>Grows with depth: offset 100,000 touches 100,020 rows to return 20</td><td>Stays flat: seeks to the key and reads 20 rows, or 21 to detect <code>has_more</code></td></tr><tr><th scope="row">Under inserts/deletes</th><td>Rows shift, so users can see duplicates or miss rows between pages</td><td>Position is a value, not a count, so inserts before the cursor do not shift the next page</td></tr><tr><th scope="row">Jump to page 500</th><td>Easy: compute the offset directly</td><td>Not supported; you walk page by page from a known cursor</td></tr><tr><th scope="row">Total count</th><td>Natural to show <code>total_pages</code>, but counting is its own cost</td><td>Usually dropped; show <code>has_more</code> instead of exact totals</td></tr><tr><th scope="row">Requirements</th><td>A stable <code>ORDER BY</code>; no unique key strictly needed to run</td><td>A unique, sortable, stable key with a tiebreaker, ideally indexed</td></tr></tbody></table></div>
+<p>Which one should you pick? Use cursors for feeds, infinite scroll, and any list users walk deeply. Keep offset for small, bounded lists where jumping to a numbered page is the product requirement.</p>
+<h3 id="en-drift-duplicates-and-gaps-under-change"><a href="#en-drift-duplicates-and-gaps-under-change" tabindex="-1">Drift: duplicates and gaps under change</a></h3>
+<p>Offset counts positions, and positions move. Suppose page size is 3 and rows sorted newest first are ids 10, 9, 8, 7, 6, 5. Page 1 returns 10, 9, 8. Now a new row, id 11, is inserted at the front, so the list is 11, 10, 9, 8, 7, 6, 5. Offset page 2 skips 3 rows (11, 10, 9) and returns 8, 7, 6 — id 8 appears on both pages. A delete causes the mirror problem: if id 10 is deleted after page 1, the list becomes 9, 8, 7, 6, 5, offset page 2 skips 9, 8, 7 and returns 6, 5, so id 7 is never shown. A cursor page 2 asks for rows after id 8 and returns 7, 6, 5 in both cases, because the cursor names a value, not a position.</p>
+<p>Cursor stability has conditions. The sort key must be unique, or made unique with a tiebreaker: <code>created_at</code> alone fails when two rows share a timestamp, because &quot;after this timestamp&quot; skips tied rows. Use <code>(created_at, id)</code> in both <code>ORDER BY</code> and the cursor condition, so the order is total. The key should also be stable: updating a row's sort key mid-walk can move it across the cursor. The query filter must match the sort for an efficient seek (you will learn this in the indexing chapter).</p>
+<h3 id="en-deep-offset-total-count-and-cursor-opacity"><a href="#en-deep-offset-total-count-and-cursor-opacity" tabindex="-1">Deep offset, total count, and cursor opacity</a></h3>
+<p>Deep offset is slow because the database must walk and discard every skipped row, even with an index on the sort column. An index avoids sorting the whole table, but the engine still counts through 100,000 index entries to find where row 100,001 starts; a standard B-tree does not store subtree row counts for arbitrary filtered ranges. So offset 100,000 with size 20 touches 100,020 rows to return 20, while a cursor seek reads 20 rows — or 21 when fetching one extra row to compute <code>has_more</code>.</p>
+<p>Exact totals are a separate cost: <code>SELECT COUNT(*)</code> over a large filtered set can scan as much as the page query, and the count changes between pages anyway. Cursor APIs usually skip it — fetch <code>limit + 1</code> rows and set <code>has_more</code> from the extra row. An approximate total can come from a cached counter or table statistics, labelled approximate.</p>
+<p>The cursor token should be opaque: encode the key, for example base64 of <code>created_at:id</code>, so clients pass it back without parsing or inventing values, and the backend can change the format later. Opacity is not security — base64 is encoding, not encryption — so if a forged cursor could leak data, the server must still authorize the query and can sign the token.</p>
+<h3 id="en-when-offset-is-fine"><a href="#en-when-offset-is-fine" tabindex="-1">When offset is fine</a></h3>
+<p>Offset is the right tool when the list is small or bounded, users genuinely jump to numbered pages, and nobody goes deep: an admin table with a few hundred rows, a settings list, a report with page links. Guard it with a maximum offset or page cap so a client cannot request page 1,000,000 and force a huge scan. The mistake is not using offset; it is using offset for an unbounded, ever-growing feed.</p>
+<h3 id="en-failure-modes-and-mitigations"><a href="#en-failure-modes-and-mitigations" tabindex="-1">Failure modes and mitigations</a></h3>
+<p>Duplicate or missing rows between pages come from offset drift or a non-unique sort key. Mitigation: cursor pagination over <code>(created_at, id)</code>, with the same pair in <code>ORDER BY</code> and the cursor condition.</p>
+<p>Slow deep pages come from large offsets. Mitigation: cursors for deep walks, a page cap for offset endpoints, and an index matching the sort and filter.</p>
+<p>Expensive totals come from <code>COUNT(*)</code> on every page request. Mitigation: <code>limit + 1</code> for <code>has_more</code>, and approximate or cached counts only where the UI truly needs a number.</p>
+<p>Broken or forged cursors come from clients editing the token. Mitigation: validate on the server, version the format, and sign it when tampering matters.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>To see how pagination evolves in a system design interview, walk through <strong>brute</strong>, <strong>better</strong>, and <strong>optimal</strong>:</p>
-<ul><li><strong>Brute:</strong> Return the entire list in one <code>SELECT * FROM orders ORDER BY created_at DESC</code> without any limit, or use <code>OFFSET (P - 1) * 20 LIMIT 20</code> on an unindexed timestamp. On deep pages, the database scans and discards up to 100,000 rows per request, and concurrent inserts cause duplicate rows across pages.</li><li><strong>Better:</strong> Add a composite index on <code>(created_at DESC, id DESC)</code> and cap offset at a shallow page limit (such as <code>P &lt;= 50</code>) for admin screens that genuinely need jump-to-page links. The index avoids a full table sort, but deep pages still count through all skipped index entries.</li><li><strong>Optimal:</strong> Switch public feeds and infinite scroll to <strong>keyset cursor pagination</strong> using an opaque base64-encoded cursor <code>(created_at, id)</code>. Every page request seeks directly into the B-tree index and reads only <code>LIMIT 20</code> (or <code>21</code> to compute <code>has_more</code>) rows in constant index-seek time, regardless of depth.</li></ul>
-<figure class="fig"><figcaption><strong>Offset scans skipped rows while cursor seeks directly</strong><span>Client requests page 5001. Offset counts through 100,000 skipped index entries before reading 20 rows, whereas a keyset cursor seeks directly to the last seen id and reads 20 rows.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 499 58" role="img" aria-label="Offset scans skipped rows while cursor seeks directly"><title>Offset scans skipped rows while cursor seeks directly</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="211.0" y1="21.0" x2="236.0" y2="21.0" /><polygon class="fig__head" points="243.0,21.0 236.0,25.0 236.0,17.0" /><line class="fig__edge" x1="355.0" y1="21.0" x2="380.0" y2="21.0" /><polygon class="fig__head" points="387.0,21.0 380.0,25.0 380.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">client</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="101.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="158.5" y="21.0">api gateway</tspan></text><rect class="fig__box" x="245.0" y="0.0" width="108.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="299.0" y="21.0">keyset index</tspan></text><rect class="fig__box" x="389.0" y="0.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="436.0" y="21.0">page of 20</tspan></text></svg></figure>
-<p>Here is the HTTP contract and SQL schema pattern for keyset cursor pagination:</p>
-<figure class="code"><figcaption><span>http</span><button type="button" data-copy>Copy</button></figcaption><pre><code>GET /v1/orders?limit=20&amp;cursor=eyJjcmVhdGVkX2F0IjoiMjAyNi0wNS0wMVQxMDowMDowMFoiLCJpZCI6OTgyNDJ9 HTTP/1.1
-Host: api.example.com
-Accept: application/json</code></pre></figure>
-<figure class="code"><figcaption><span>JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{
-  &quot;items&quot;: [
-    { &quot;id&quot;: 98241, &quot;created_at&quot;: &quot;2026-05-01T09:59:58Z&quot;, &quot;total_cents&quot;: 4900 }
-  ],
-  &quot;next_cursor&quot;: &quot;eyJjcmVhdGVkX2F0IjoiMjAyNi0wNS0wMVQwOTo1ODowMFoiLCJpZCI6OTgyMjJ9&quot;,
-  &quot;has_more&quot;: true
-}</code></pre></figure>
-<figure class="code"><figcaption><span>illustrative</span><span class="code__lang">SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-- Composite index supporting stable keyset pagination
-CREATE INDEX idx_orders_created_id ON orders (created_at DESC, id DESC);
+<h3 id="en-estimation-rows-touched"><a href="#en-estimation-rows-touched" tabindex="-1">Estimation: rows touched</a></h3>
+<p>With page size 20, page 1 has offset 0 and touches 20 rows. Page 5001 has offset <code>(5001-1) × 20 = 100,000</code>, so offset touches 100,000 skipped + 20 returned = 100,020 rows, of which 99.98% are discarded. A cursor request at the same depth seeks to the last key and reads 21 rows — 20 to return plus 1 to set <code>has_more</code> — regardless of depth. These are rows-touched counts under the stated page size, not a measured latency benchmark; actual time depends on row width, caching, and hardware.</p>
+<h3 id="en-drift-in-code"><a href="#en-drift-in-code" tabindex="-1">Drift in code</a></h3>
+<p>This program models the drift example: page size 3, ids sorted newest first, one insert between pages. It prints offset page 2 and cursor page 2 side by side. Guess first: which id appears twice under offset?</p>
+<figure class="code"><figcaption><span>OffsetDriftDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<span class="tok-k">import</span> java.util.List;
 
--- Keyset query: fetches 21 rows to detect has_more without a separate COUNT(*)
-SELECT id, created_at, total_cents
-FROM orders
-WHERE (created_at, id) &lt; ('2026-05-01T10:00:00Z', 98242)
-ORDER BY created_at DESC, id DESC
-LIMIT 21;</code></pre></figure>
-<div class="table-wrap"><table><thead><tr><th scope="col">Metric</th><th scope="col">Assumption</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Page 1 rows scanned (offset)</th><td><code>P = 1</code>, <code>size = 20</code>, <code>offset = 0</code></td><td><code>20</code> rows scanned</td></tr><tr><th scope="row">Page 5001 rows scanned (offset)</th><td><code>P = 5001</code>, <code>offset = 100,000</code>, <code>size = 20</code></td><td><code>100,020</code> rows scanned (<code>99.98%</code> wasted)</td></tr><tr><th scope="row">Page 5001 rows scanned (cursor)</th><td>Keyset <code>(created_at, id)</code> seek, <code>limit = 20</code></td><td><code>20</code> rows scanned (<code>O(log N + 20)</code>)</td></tr><tr><th scope="row"><code>has_more</code> detection cost</th><td>Fetch <code>limit + 1</code> (<code>21</code> rows) instead of <code>COUNT(*)</code></td><td><code>1</code> extra row, avoids full-index count</td></tr><tr><th scope="row">Concurrent insert drift</th><td>Unique tie-breaker <code>id</code> in <code>ORDER BY</code></td><td><code>0</code> duplicate or skipped rows across pages</td></tr></tbody></table></div>
+<span class="tok-c">// Offset counts positions; a cursor names a value.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> OffsetDriftDemo {
+    <span class="tok-k">static</span> List&lt;Integer&gt; offsetPage(List&lt;Integer&gt; rows, <span class="tok-k">int</span> page, <span class="tok-k">int</span> size) {
+        <span class="tok-k">int</span> from = (page - <span class="tok-n">1</span>) * size;
+        <span class="tok-k">return</span> rows.subList(from, Math.min(from + size, rows.size()));
+    }
+
+    <span class="tok-k">static</span> List&lt;Integer&gt; cursorPage(List&lt;Integer&gt; rows, <span class="tok-k">int</span> afterId, <span class="tok-k">int</span> size) {
+        List&lt;Integer&gt; out = <span class="tok-k">new</span> ArrayList&lt;&gt;();
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> id : rows) {
+            <span class="tok-k">if</span> (id &lt; afterId &amp;&amp; out.size() &lt; size) {
+                out.add(id);
+            }
+        }
+        <span class="tok-k">return</span> out;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        List&lt;Integer&gt; rows = <span class="tok-k">new</span> ArrayList&lt;&gt;(List.of(<span class="tok-n">10</span>, <span class="tok-n">9</span>, <span class="tok-n">8</span>, <span class="tok-n">7</span>, <span class="tok-n">6</span>, <span class="tok-n">5</span>));
+        System.out.println(<span class="tok-s">&quot;offset page 1: &quot;</span> + offsetPage(rows, <span class="tok-n">1</span>, <span class="tok-n">3</span>));
+        System.out.println(<span class="tok-s">&quot;cursor page 1: &quot;</span> + cursorPage(rows, <span class="tok-n">11</span>, <span class="tok-n">3</span>));
+
+        rows.add(<span class="tok-n">0</span>, <span class="tok-n">11</span>); <span class="tok-c">// a new row arrives at the front</span>
+        System.out.println(<span class="tok-s">&quot;after insert: &quot;</span> + rows);
+        System.out.println(<span class="tok-s">&quot;offset page 2: &quot;</span> + offsetPage(rows, <span class="tok-n">2</span>, <span class="tok-n">3</span>));
+        System.out.println(<span class="tok-s">&quot;cursor page 2 (after id 8): &quot;</span> + cursorPage(rows, <span class="tok-n">8</span>, <span class="tok-n">3</span>));
+
+        rows.remove(Integer.valueOf(<span class="tok-n">11</span>));
+        rows.remove(Integer.valueOf(<span class="tok-n">10</span>)); <span class="tok-c">// now a delete instead</span>
+        System.out.println(<span class="tok-s">&quot;after delete: &quot;</span> + rows);
+        System.out.println(<span class="tok-s">&quot;offset page 2: &quot;</span> + offsetPage(rows, <span class="tok-n">2</span>, <span class="tok-n">3</span>));
+        System.out.println(<span class="tok-s">&quot;cursor page 2 (after id 8): &quot;</span> + cursorPage(rows, <span class="tok-n">8</span>, <span class="tok-n">3</span>));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>offset page 1: [10, 9, 8]
+cursor page 1: [10, 9, 8]
+after insert: [11, 10, 9, 8, 7, 6, 5]
+offset page 2: [8, 7, 6]
+cursor page 2 (after id 8): [7, 6, 5]
+after delete: [9, 8, 7, 6, 5]
+offset page 2: [6, 5]
+cursor page 2 (after id 8): [7, 6, 5]</code></pre></figure>
+<p>The second program shows the cursor token and the tiebreaker: two rows share one timestamp, and only the <code>(created_at, id)</code> pair orders them. It also fetches <code>limit + 1</code> rows for <code>has_more</code> instead of counting. Guess the decoded cursor before reading the output.</p>
+<figure class="code"><figcaption><span>CursorDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<span class="tok-k">import</span> java.util.Base64;
+<span class="tok-k">import</span> java.util.List;
+
+<span class="tok-c">// Opaque cursor over (created_at, id), limit+1 for has_more.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> CursorDemo {
+    <span class="tok-k">record</span> Row(<span class="tok-k">long</span> createdAt, <span class="tok-k">int</span> id) {}
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// Sorted by created_at DESC, id DESC. Note the tied timestamp.</span>
+        List&lt;Row&gt; rows = List.of(
+                <span class="tok-k">new</span> Row(<span class="tok-n">100</span>, <span class="tok-n">9</span>), <span class="tok-k">new</span> Row(<span class="tok-n">100</span>, <span class="tok-n">8</span>), <span class="tok-k">new</span> Row(<span class="tok-n">99</span>, <span class="tok-n">7</span>),
+                <span class="tok-k">new</span> Row(<span class="tok-n">98</span>, <span class="tok-n">6</span>), <span class="tok-k">new</span> Row(<span class="tok-n">97</span>, <span class="tok-n">5</span>));
+        <span class="tok-k">int</span> limit = <span class="tok-n">2</span>;
+
+        List&lt;Row&gt; fetched = rows.subList(<span class="tok-n">0</span>, limit + <span class="tok-n">1</span>); <span class="tok-c">// one extra row</span>
+        <span class="tok-k">boolean</span> hasMore = fetched.size() &gt; limit;
+        List&lt;Row&gt; page = fetched.subList(<span class="tok-n">0</span>, limit);
+        System.out.println(<span class="tok-s">&quot;page ids: &quot;</span> + page.stream().map(Row::id).toList());
+        System.out.println(<span class="tok-s">&quot;has_more: &quot;</span> + hasMore);
+
+        Row last = page.get(page.size() - <span class="tok-n">1</span>);
+        String raw = last.createdAt() + <span class="tok-s">&quot;:&quot;</span> + last.id();
+        String cursor = Base64.getEncoder()
+                .encodeToString(raw.getBytes(StandardCharsets.UTF_8));
+        System.out.println(<span class="tok-s">&quot;next_cursor: &quot;</span> + cursor);
+        String decoded = <span class="tok-k">new</span> String(Base64.getDecoder().decode(cursor),
+                StandardCharsets.UTF_8);
+        System.out.println(<span class="tok-s">&quot;decoded (server side): &quot;</span> + decoded);
+
+        <span class="tok-c">// Next page: rows strictly after (100, 8) in DESC order.</span>
+        <span class="tok-k">for</span> (Row r : rows) {
+            <span class="tok-k">boolean</span> after = r.createdAt() &lt; <span class="tok-n">100</span>
+                    || (r.createdAt() == <span class="tok-n">100</span> &amp;&amp; r.id() &lt; <span class="tok-n">8</span>);
+            <span class="tok-k">if</span> (after) {
+                System.out.println(<span class="tok-s">&quot;next page candidate id: &quot;</span> + r.id());
+            }
+        }
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>page ids: [9, 8]
+has_more: true
+next_cursor: MTAwOjg=
+decoded (server side): 100:8
+next page candidate id: 7
+next page candidate id: 6
+next page candidate id: 5</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
-<p>Trace a client scrolling to page 5001 of an order feed with 20 items per page. Under offset pagination, the API computes <code>offset = (5001 - 1) * 20 = 100000</code> and sends <code>OFFSET 100000 LIMIT 20</code>. The database walks 100,000 index entries, discards every one of them, reads the next 20 rows, and returns 20 items—having touched 100,020 rows total. Under cursor pagination, the client sends the opaque <code>next_cursor</code> from the previous response, which decodes to <code>('2026-05-01T10:00:00Z', 98242)</code>. The database performs one B-tree seek to that tuple, reads 21 rows (<code>LIMIT 21</code>), trims the 21st row to set <code>has_more: true</code>, encodes the 20th row's <code>(created_at, id)</code> as <code>next_cursor</code>, and returns 20 rows. Total rows touched: 21, regardless of whether the user is on page 2 or page 5001.</p>
+<p>In the first program, both methods return [10, 9, 8] for page 1. After id 11 is inserted at the front, the list is [11, 10, 9, 8, 7, 6, 5]; offset page 2 skips three rows and returns [8, 7, 6], so id 8 is shown twice, while the cursor asks for ids below 8 and returns [7, 6, 5] with no duplicate. In the delete case the list is [9, 8, 7, 6, 5]; offset page 2 returns [6, 5] and id 7 is skipped entirely, while the cursor still returns [7, 6, 5]. The cursor is stable because it names the value 8, not the position &quot;fourth row.&quot;</p>
+<p>In the second program, the page size is 2 but three rows are fetched, so <code>has_more</code> is true without any count query, and ids 9 and 8 are returned. The last returned row is <code>(100, 8)</code>, encoded as the opaque cursor <code>MTAwOjg=</code>, which the server decodes back to <code>100:8</code>. Rows strictly after that pair are ids 7, 6, and 5; note id 9 shares timestamp 100 but has a larger id, so the tiebreaker correctly keeps it on the previous page instead of repeating or skipping it.</p>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Reporting only the 20 returned rows and ignoring the 100,000 skipped rows that offset forces the database to scan.</li><li>Treating <code>100,020</code> as a universal latency number rather than an input-dependent row count for <code>offset = 100000, size = 20</code>.</li><li>Sorting by <code>created_at</code> alone without a unique tie-breaker like <code>id</code>, causing duplicate or missing rows when two records share a timestamp.</li><li>Adding an index and assuming offset becomes <code>O(1)</code>: an index speeds up the jump, but offset still counts through all skipped keys.</li><li>Using cursor pagination when the product strictly requires jumping directly to arbitrary page numbers like page 5000.</li></ul>
+<ul><li>Sorting by <code>created_at</code> alone with no tiebreaker: tied timestamps make page boundaries skip or repeat rows.</li><li>Reporting only the 20 returned rows and ignoring the 100,000 skipped rows a deep offset forces the database to walk.</li><li>Running <code>COUNT(*)</code> on every page request just to render <code>total_pages</code>, when <code>limit + 1</code> answers <code>has_more</code>.</li><li>Treating a base64 cursor as secure: it is encoding, not encryption, and clients can decode or forge it.</li><li>Offering cursor pagination where the product truly needs jump-to-page links, or offset where users scroll an unbounded feed.</li><li>Letting the sort key be updated mid-walk, so a row moves across the cursor and appears twice or not at all.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Offset cost:</strong> Skipping <code>100,000</code> rows for a page of <code>20</code> forces the database to touch <code>100,020</code> rows while the user only sees <code>20</code>.</li><li><strong>Cursor efficiency:</strong> Keyset pagination seeks directly after the last <code>(created_at, id)</code> and reads only <code>20</code> (or <code>limit + 1</code>) rows at any depth.</li><li><strong>Stable ordering:</strong> Always include a unique column like <code>id</code> in <code>ORDER BY</code> so concurrent inserts cannot shift rows between pages.</li><li><strong>Trade-off:</strong> Offset supports arbitrary page jumps (<code>P = 5001</code>) on small admin lists, while cursors fit deep public feeds and infinite scroll.</li><li><strong>Avoid <code>COUNT(*)</code>:</strong> Fetch <code>limit + 1</code> rows to determine <code>has_more</code> instead of running a separate full count query on every page.</li></ul>
+<ul><li><strong>Offset counts positions.</strong> Deep pages walk every skipped row — offset 100,000 touches 100,020 rows to return 20 — and inserts or deletes shift pages into duplicates and gaps.</li><li><strong>Cursor names a value.</strong> Rows strictly after the last key are read directly, so cost stays flat at any depth and changes before the cursor do not shift the next page.</li><li><strong>The key must be total.</strong> Use a unique, stable, sortable pair such as <code>(created_at, id)</code> in both <code>ORDER BY</code> and the cursor condition; a timestamp alone is not enough.</li><li><strong>Skip exact totals by default.</strong> Fetch <code>limit + 1</code> rows for <code>has_more</code>; count exactly only when the UI needs it and the set is small enough.</li><li><strong>Offset still has a place.</strong> Small bounded lists with numbered pages suit offset, guarded by a maximum page or offset cap.</li></ul>
+<p>Next, the realtime-transports chapter moves from pulling pages to pushing updates as they happen.</p>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>If an admin table uses <code>size = 20</code> and a user jumps to page <code>10001</code> (<code>offset = 200000</code>), how many rows does offset scan compared to keyset cursor pagination?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Offset scans <code>200,020</code> rows (<code>200,000</code> skipped + <code>20</code> returned). Keyset cursor pagination still scans only <code>20</code> rows (or <code>21</code> if fetching <code>limit + 1</code> for <code>has_more</code>) because it seeks directly to the cursor key.</p></div></details>
-<ol start="2"><li>Why is <code>ORDER BY created_at DESC</code> alone unsafe for pagination, even with a cursor?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Two rows can share the exact same <code>created_at</code> timestamp. Without a unique tie-breaker like <code>id</code>, the database order between tied rows is not guaranteed, and a cursor filtering <code>created_at &lt; last_ts</code> will skip all other rows sharing that timestamp. Including <code>(created_at, id)</code> makes the sort total and deterministic.</p></div></details>
-<ol start="3"><li>How can an API tell the UI whether a &quot;Next&quot; button should be enabled without running <code>SELECT COUNT(*)</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Request <code>LIMIT 21</code> when the page size is <code>20</code>. If the database returns <code>21</code> rows, set <code>has_more: true</code> and return only the first <code>20</code> rows; if it returns <code>20</code> or fewer, set <code>has_more: false</code>.</p></div></details>
+<ol><li>Page size is 25 and a user opens page 4001 with offset pagination. How many rows does the database touch, and how many would a cursor read with <code>has_more</code>?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Offset is <code>(4001-1) × 25 = 100,000</code>, so the database touches 100,000 skipped + 25 returned = 100,025 rows. A cursor reads 26 rows: 25 to return plus 1 extra for <code>has_more</code>.</p></div></details>
+<ol start="2"><li>Rows sorted newest first are ids 20, 19, 18, 17, 16 with page size 2. Page 1 is shown, then id 21 is inserted at the front. What does offset page 2 return, and what does a cursor after id 19 return?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>After the insert the list is 21, 20, 19, 18, 17, 16. Offset page 2 skips 2 rows and returns [19, 18], repeating id 19. A cursor after id 19 returns [18, 17], with no repeat.</p></div></details>
+<ol start="3"><li>Two orders share <code>created_at = 500</code>, with ids 41 and 40, sorted descending. Why must the cursor carry both values instead of only the timestamp?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>A cursor of only <code>created_at &lt; 500</code> would skip whichever tied row was not yet shown. Carrying <code>(500, 41)</code> lets the next query ask for rows after that exact pair, so id 40 is returned next instead of being lost.</p></div></details>
+<ol start="4"><li>An admin screen lists 300 users with numbered page links, and nobody goes past page 15. Offset or cursor, and what guard do you add?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Offset, because the list is bounded and jump-to-page is the requirement. Add a maximum page or offset cap so a client cannot force a huge scan by requesting an extreme page.</p></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why does <code>OFFSET 100000 LIMIT 20</code> get slower as the page number increases?</summary><div class="qa__a prose"><p>Even with an index on the sort column, the database must traverse and count 100,000 index entries before it can collect the 20 rows to return. Page 1 has <code>offset = 0</code> and touches 20 rows, while page 5001 has <code>offset = 100000</code> and touches 100,020 rows. The deeper the page, the more wasted work per request.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What does a keyset cursor store, and why should it be opaque to the client?</summary><div class="qa__a prose"><p>The cursor stores the exact sort-key tuple of the last item on the current page, such as <code>(created_at, id)</code>. Encoding it as an opaque base64 token prevents clients from parsing or forging SQL filter values and lets the backend change the internal cursor structure without breaking client integrations.</p></div></details>
-<details class="note qa" id="en-q3"><summary>When is offset pagination still the right choice?</summary><div class="qa__a prose"><p>Offset is appropriate for bounded internal or admin dashboards where users expect numbered pages (1, 2, 3...) and rarely go past page 10 or 50, or when the total dataset is small. You can enforce a hard <code>max_offset</code> guard at the API layer to prevent deep-page abuse.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why doesn't adding a B-tree index fix deep offset pagination?</summary><div class="qa__a prose"><p>A B-tree index eliminates the expensive full-table sort, which helps shallow pages, but standard B-trees do not maintain subtree row counts for arbitrary filtered ranges. The engine still walks 100,000 leaf entries sequentially to find where row 100,001 starts.</p></div></details>
-<details class="note qa" id="en-q5"><summary>How do you handle <code>total_pages</code> in a cursor-paginated feed?</summary><div class="qa__a prose"><p>You usually drop exact <code>total_pages</code> and show <code>has_more</code> with an infinite scroll or &quot;Load more&quot; button. If an approximate count is needed for display, read table statistics (such as <code>reltuples</code> in PostgreSQL) or maintain a cached approximate counter rather than running <code>COUNT(*)</code> on every page request.</p></div></details>
+<details class="note qa" id="en-q1"><summary>Why does deep offset pagination get slower?</summary><div class="qa__a prose"><p>Say: &quot;The database must walk and discard every skipped row before collecting the page, even with an index on the sort column. Offset 100,000 with size 20 touches 100,020 rows to return 20. A cursor seeks straight to the last key and reads only the page.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>How does offset pagination duplicate or skip rows?</summary><div class="qa__a prose"><p>Say: &quot;Offset counts positions, and positions move when rows are inserted or deleted between pages. An insert at the front shifts everything down, so the last row of page 1 repeats on page 2. A cursor names the last value seen, so changes before it do not shift the next page.&quot;</p></div></details>
+<details class="note qa" id="en-q3"><summary>What must a cursor key look like?</summary><div class="qa__a prose"><p>Say: &quot;It must be unique, sortable, and stable, with a tiebreaker such as (created_at, id) used in both ORDER BY and the cursor condition. A timestamp alone breaks when rows tie. The token sent to clients is opaque, but base64 is encoding, not security.&quot;</p></div></details>
+<details class="note qa" id="en-q4"><summary>How do you avoid COUNT(*) for total pages?</summary><div class="qa__a prose"><p>Say: &quot;I fetch limit plus one rows and set has_more from whether the extra row exists, instead of counting the whole filtered set on every request. If the UI needs a total, I use an approximate or cached count and say it is approximate. Exact totals on a changing set are stale immediately anyway.&quot;</p></div></details>
+<details class="note qa" id="en-q5"><summary>When is offset still the right choice?</summary><div class="qa__a prose"><p>Say: &quot;For small, bounded lists where users jump to numbered pages, like an admin table, offset is simpler and correct enough. I cap the maximum page so nobody can force a huge scan. For unbounded feeds and deep scrolling, I use cursors.&quot;</p></div></details>
 <h2 id="en-problems"><a href="#en-problems" tabindex="-1">Problems</a></h2>
-<p>Read these official references to deepen your understanding of query planning, indexing, and HTTP pagination semantics:</p>
-<ol><li><a href="https://www.postgresql.org/docs/current/queries-limit.html" rel="noopener noreferrer" target="_blank">PostgreSQL LIMIT and OFFSET</a></li><li><a href="https://www.postgresql.org/docs/current/indexes-multicolumn.html" rel="noopener noreferrer" target="_blank">PostgreSQL Multicolumn Indexes</a></li><li><a href="https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON" rel="noopener noreferrer" target="_blank">PostgreSQL Row Constructor Comparisons</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html" rel="noopener noreferrer" target="_blank">DynamoDB Query Pagination</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP Semantics (RFC 9110)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8288.html" rel="noopener noreferrer" target="_blank">HTTP Link Header (RFC 8288)</a></li></ol></div>
+<p>Official references behind this chapter:</p>
+<ol><li><a href="https://www.postgresql.org/docs/current/queries-limit.html" rel="noopener noreferrer" target="_blank">PostgreSQL LIMIT and OFFSET</a></li><li><a href="https://www.postgresql.org/docs/current/indexes-multicolumn.html" rel="noopener noreferrer" target="_blank">PostgreSQL multicolumn indexes</a></li><li><a href="https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON" rel="noopener noreferrer" target="_blank">PostgreSQL row constructor comparisons</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html" rel="noopener noreferrer" target="_blank">DynamoDB query pagination</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP semantics (RFC 9110)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8288.html" rel="noopener noreferrer" target="_blank">HTTP Link header (RFC 8288)</a></li></ol></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../api-styles/"><span>Previous</span><strong>gRPC and GraphQL</strong></a><a class="pager__next" href="../realtime-transports/"><span>Next</span><strong>WebSockets, SSE and long polling</strong></a></nav>
     </div>

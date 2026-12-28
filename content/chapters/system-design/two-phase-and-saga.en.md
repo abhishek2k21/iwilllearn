@@ -1,122 +1,250 @@
 ---
-title: 2PC and saga
+title: "2PC and saga"
 slug: two-phase-and-saga
 section: system-design
-description: 2PC holds two locks on two participants, and a saga repairs the payment with a refund.
-tags: [2pc, saga, locks]
-template: concept
-code: none
+description: "Two-phase commit blocking and in-doubt transactions, saga compensations that are new business actions, choreography vs orchestration, missing isolation, and the outbox link."
+tags: [2pc, saga, compensation, outbox]
+code: java
 ---
 
 ## Why it matters
 
-When payment and seat reservation live in separate services, a single database lock cannot wrap both into one atomic transaction. If one service takes the money and the other fails to reserve the seat, the user is left stuck in an inconsistent state—and you cannot reason about that failure cleanly without understanding `prepare` and compensating actions. In production, this shows up whenever two participants fail between their respective commits. An interviewer will ask why two-phase commit (2PC) holds locks across phases, and what specific compensating step a saga runs to undo the work. In this lesson, 2PC holds 2 locks (one per participant), and the saga's compensating action is **refund the payment**.
+Booking a trip needs a payment service and a seat service to agree: money taken with no seat, or a seat held with no payment, are both broken states a user can see. One database transaction cannot span two services, so you must choose how the agreement happens.
+
+Two-phase commit makes everyone wait locked until a coordinator decides. A saga lets each step commit immediately and repairs failure with new business actions. Where you'll see this in a real job: checkout, booking, and transfer flows split across services that each own their database.
 
 ## Definition
 
-In **two-phase commit (2PC)**, a coordinator first asks every participant to `prepare` and acquire its lock, and then tells all of them either to `commit` or to `abort`.
+**Two-phase commit (2PC)** is a protocol where a **coordinator** first asks every **participant** to prepare: write the change durably, hold its lock, and vote yes or no. If all vote yes, the coordinator records commit and tells everyone to commit; any no means abort everywhere. With two participants, payment and seat, prepare leaves 2 locks held until the decision arrives.
 
-A **saga** is a sequence of local commits where each service releases its lock immediately. If a later step fails, the workflow executes a **compensating action**—a new business operation that reverses the earlier effect rather than a database rollback.
+A **saga** is a sequence of local transactions, each committing and releasing its lock immediately. If a later step fails, earlier steps are undone by **compensating actions**: new forward business operations, such as refund the payment or release the seat. A compensation is not a database rollback — the original commit already happened and may have been seen by others.
 
-In this lesson's two-participant example (payment and seat), 2PC holds 2 locks until the final decision. If the seat reservation fails in a saga, the compensating step is **refund the payment**; **release the seat** is only needed if a seat was already created before a later step failed.
+The golden rule of this chapter: **2PC hides intermediate state by blocking; a saga exposes intermediate state and repairs it.** Every design choice below is that trade in different clothes.
 
-## How it works
+### 2PC blocking and in-doubt transactions
 
-### 2PC and the locks
+After voting yes in prepare, a participant cannot decide alone. If the coordinator crashes before sending the decision, participants are **in-doubt**: they hold locks, cannot commit, and cannot safely abort, because the coordinator may have recorded commit and told others. They wait — minutes if the coordinator is down that long — while other transactions queue behind those locks. Recovery means the coordinator restarts, reads its decision log, and re-sends the decision; participants must keep prepared state durable until then. A participant that unilaterally guesses (a heuristic decision) can diverge from the others, which is how money and seat end up disagreeing permanently. This blocking window is why 2PC fits short transactions in bounded systems, such as XA across databases in one data center, and fits poorly across independent microservices with their own release and failure cycles.
 
-In Phase 1 (`prepare`), the payment service writes its prepared record and holds its lock, and the seat service does the same—leaving 2 locks held across the two participants. In Phase 2, the coordinator tells both to `commit` if both replied yes, or `abort` otherwise, and the locks are only released once that decision arrives. The entire gap between prepare and decision belongs to both locks simultaneously.
+### Saga compensation vs rollback
 
-If the coordinator goes silent or crashes after `prepare`, both participants block and continue holding their locks. That is the core cost of 2PC: there is no free rollback across a network, so resources stay locked while waiting. The lock count in this lesson is direct—one lock per participant, so 2 participants mean 2 locks, and a third participant would make it 3. Never treat "2" as a measured stopwatch duration from production.
+Compensations run in reverse order of completed steps, and each must be designed before the saga starts: charge → refund, reserve seat → release seat, create shipment → cancel shipment. Three properties surprise beginners. First, a compensation is semantic, not exact: a refund returns money but the original charge, fees, and notifications already happened. Second, a compensation can itself fail — the refund call times out — so it is retried until it succeeds, which requires it to be **idempotent**: retrying refund for the same payment id must not refund twice (you will learn this in the idempotency chapter). Third, some steps have no true compensation: an email already sent cannot be unsent, only followed by a correction. Such steps belong after the point where failure is unlikely, or the design accepts the correction email as the compensation.
 
-When all data lives in a single database and the operation is brief, 2PC or a local transaction works well. When work spans separate services, takes longer, and users cannot wait mid-flow, holding locks across the network becomes too expensive—a seat lock waiting on a slow refund decision recreates the exact stuck state you wanted to avoid.
+### Choreography vs orchestration
 
-### The saga and the compensating step
-
-In a saga, each step commits locally and releases its lock right away. Payment takes the money and drops its lock; when seat reservation fails afterward, you cannot erase the payment with a database rollback because it has already committed outside the seat service's lock. Instead, you run a new forward action—**refund the payment**—as the compensating step.
-
-A refund is not a database rollback because the money has already moved; it is a new business action that reverses the financial effect. Because a refund can also fail transiently, you retry it until it succeeds—which means the refund must be **idempotent** so retrying the same `payment_id` never refunds the user twice.
-
-If the seat had already been reserved and a later step failed, the compensating step for the seat would be **release the seat**. Here, the failure happened before the seat was reserved, so only the payment needs to be undone. Always name the exact step (**refund the payment**) rather than saying "undo" or "compensate," because interviewers want to hear the concrete business action.
-
-Notice the lock difference: during a saga, the two locks are never held together because each local commit frees its lock immediately, whereas in 2PC both locks stay held until the coordinator's decision. In this two-participant count, the coordinator itself holds the decision state, not a third data lock.
-
-### Which one, and when
-
-Use 2PC for short-lived work in a bounded environment where every participant can safely hold locks; use a saga for long-running workflows across separate services where users cannot wait on held locks. Define the compensating action name for every step before you start—**refund the payment** for payment, and **release the seat** once a seat exists—so failure recovery is unambiguous.
-
-The trade-off of a saga is that users can briefly observe the intermediate state (money deducted, seat not yet confirmed, refund in flight), whereas 2PC hides that intermediate state at the cost of holding locks. Whenever you compare them, explicitly mention both the locks and the named refund. Again, 2 participants and 1 named refund are this lesson's sample; adding a third participant would raise the 2PC lock count to 3.
-
-| | 2PC | saga |
+| Row | Choreography | Orchestration |
 | --- | --- | --- |
-| Locks | Two participants, two locks, until the decision | Each local commit releases its own lock |
-| Failure | Abort, before the commit | The compensating step is refund the payment |
-| Wait | If the coordinator is quiet, the locks stay held | The other service's lock is not held |
-| When | Short work, and everyone can lock | Long work, and the services are separate |
-| Mistake | Calling a held lock a saga | Not naming the refund |
+| How it works | Each service reacts to events and emits the next event; no central brain | A coordinator (orchestrator) calls each step and tracks saga state |
+| Visibility | Flow is scattered across services; hard to answer "where is order 42 stuck?" | One place shows step, state, and failures |
+| Coupling | Services know event names, not each other | Orchestrator knows every step; services stay simple |
+| Common pitfall | Cyclic event chains and lost compensations nobody owns | Orchestrator becomes a bottleneck or single point of failure if its state is not durable |
 
-Do not turn two and the refund into a company metric. A third participant would make the locks three. A second business step would have its own compensating name. The lesson sample is two participants and one named refund.
+Which one should you pick? Choreography suits few steps with natural event flow. Orchestration suits many steps, branching, and support questions, provided the orchestrator persists its state and can resume after crashing. Either way, compensations and idempotency are your job; the style only decides who remembers the plan.
+
+### Missing isolation in sagas
+
+A saga has atomicity of outcome (all steps or compensations) but not **isolation**: other transactions can see intermediate state. A report may count a payment whose seat step later fails — a **dirty read** of a saga that will be compensated. Countermeasures are application-level. A **semantic lock** marks the record with a status such as `PENDING` that other logic respects, releasing it when the saga completes. **Commutative updates** (add 10, subtract 10 in any order) reduce conflicts because order stops mattering. Conditional updates with version checks stop a compensation from overwriting a newer legitimate change. Reordering steps helps too: reserve the seat before charging, so the visible intermediate state is the harmless one.
+
+### The outbox link
+
+A saga step must update its database and publish an event; doing both without a shared transaction risks publishing an event for a rolled-back change, or committing silently with no event. The **transactional outbox** writes the business row and an outbox row in one local transaction, and a relay publishes outbox rows afterwards. Delivery is at-least-once, so consumers must be idempotent — the same discipline as compensations (you will learn this in the event-driven chapter). The outbox does not make the saga atomic; it makes each step's local commit and its announcement impossible to separate.
+
+### Failure modes and their mitigations
+
+**Coordinator crash after prepare.** Participants sit in-doubt holding locks. Mitigation: durable coordinator decision log, fast coordinator recovery, timeouts that alert humans instead of guessing, and keeping 2PC transactions short so the window is small.
+
+**Compensation keeps failing.** The refund service is down and the saga cannot finish repairing. Mitigation: retry with backoff, a dead-letter queue plus manual intervention path, and monitoring on saga age — a stuck saga is a user-visible broken state, not background noise.
+
+**Dirty reads of intermediate state.** Reports or users act on a payment that later gets refunded. Mitigation: semantic locks (`PENDING` status), commutative updates, and step ordering that exposes the least harmful state first.
+
+**Duplicate compensation.** A retried refund pays twice. Mitigation: idempotency key per compensation, checked in the same local transaction as the refund itself.
 
 ## Example
 
-There are two participants: payment and the seat. In 2PC there are two locks after prepare, until commit or abort. If the coordinator stays quiet, those same two stay held. There is no third data lock in this count. The coordinator holds the decision. It is not itself a data lock.
+### Estimation: how often compensation runs
 
-In the saga, payment commits and releases the lock. The seat fails. A database rollback cannot touch the payment. The compensating step is refund the payment. You run that name, in a new transaction. The seat was never created, so release the seat is not needed in this case. That name is needed when the seat was created and a later step breaks.
+Suppose a saga has 3 steps and each succeeds 99.9% of the time, independently. All three succeed with probability 0.999 × 0.999 × 0.999 ≈ 0.997, about 99.7%. So roughly 0.3% of sagas need compensation: per 10,000 sagas, about 30 refunds or releases. Compensation is not a rare code path you can leave untested; at volume it runs every day. The same arithmetic punishes long sagas: more steps, more chances to repair.
 
-Change the count and look again. One participant means one lock in 2PC. Two means two. Three means three. The refund name does not come from the count. The name comes from the business effect. The money left, so refund. This is a lesson count. It is not a measured wait from a system.
+For 2PC, the cost is time under lock. If the coordinator is down for 10 minutes after prepare, the prepared rows stay locked for those 10 minutes, and every transaction touching the same seat or account waits or fails. Blocking cost grows with coordinator downtime, not with your traffic.
+
+### 2PC and the in-doubt window in code
+
+This program models prepare, the lock count, and a coordinator crash. Guess first: after the crash, how many locks are held?
+
+```java TwoPcDemo.java run
+// 2PC: prepare holds locks; a silent coordinator leaves them held.
+public class TwoPcDemo {
+    public static void main(String[] args) {
+        String[] participants = {"payment", "seat"};
+        int locksHeld = 0;
+        for (String p : participants) {
+            locksHeld++;
+            System.out.println(p + " prepared, vote yes, locks held = " + locksHeld);
+        }
+        boolean coordinatorAlive = false;
+        if (coordinatorAlive) {
+            System.out.println("coordinator says commit, locks released");
+            locksHeld = 0;
+        } else {
+            System.out.println("coordinator silent: in-doubt, participants must wait");
+        }
+        System.out.println("locks held now = " + locksHeld);
+    }
+}
+```
+
+**Expected output**
+
+```output
+payment prepared, vote yes, locks held = 1
+seat prepared, vote yes, locks held = 2
+coordinator silent: in-doubt, participants must wait
+locks held now = 2
+```
+
+The second program runs a saga where the seat step fails and the refund compensation is retried.
+
+```java SagaDemo.java run
+// Saga: seat fails after payment; refund compensation is idempotent.
+public class SagaDemo {
+    static int refundsDone = 0;
+    static boolean refundedPayment42 = false;
+
+    static void refund(String paymentId) {
+        if (paymentId.equals("pay_42") && refundedPayment42) {
+            System.out.println("refund retry for " + paymentId + " skipped, already done");
+            return;
+        }
+        refundedPayment42 = true;
+        refundsDone++;
+        System.out.println("refund executed for " + paymentId);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("step 1: payment charged (pay_42), committed, lock released");
+        System.out.println("step 2: seat reservation failed");
+        System.out.println("compensating in reverse order:");
+        refund("pay_42");
+        refund("pay_42");
+        System.out.println("refunds executed = " + refundsDone);
+        System.out.println("seat release not needed: seat was never created");
+    }
+}
+```
+
+**Expected output**
+
+```output
+step 1: payment charged (pay_42), committed, lock released
+step 2: seat reservation failed
+compensating in reverse order:
+refund executed for pay_42
+refund retry for pay_42 skipped, already done
+refunds executed = 1
+seat release not needed: seat was never created
+```
+
+## Dry run
+
+In the 2PC program, payment prepares and holds 1 lock, seat prepares and holds the second: 2 participants, 2 locks. The coordinator then goes silent, so neither participant may decide alone — aborting could contradict a commit decision already recorded — and the program ends with both locks still held. That frozen state is the in-doubt window; only coordinator recovery with its decision log ends it.
+
+In the saga program, payment commits and releases its lock immediately, then the seat step fails. There is nothing to roll back, so the compensation runs: refund for pay_42 executes once, and the retry with the same payment id is skipped by the idempotency check, leaving refunds executed at 1. Release the seat is correctly absent, because the seat was never created; compensations exist only for steps that completed.
 
 ## Common mistakes
 
-- Calling the two locks of 2PC a saga wait. A saga does not hold the lock.
-- Calling the compensating step only undo, and not saying refund the payment.
-- Treating the refund as a database rollback. The money has already left.
-- Calling the two locks a measured lock time from a company.
-- Running the refund twice, with no idempotency.
-- Running release the seat after the seat failed, when the seat was never created.
+- Calling a compensation a rollback; it is a new business action that can fail and be seen.
+- Designing saga steps without naming each compensation first, including the non-compensable ones.
+- Retrying a refund without an idempotency key, so the user is refunded twice.
+- Assuming saga intermediate state is invisible; without semantic locks, dirty reads happen.
+- Using 2PC across independent microservices and discovering the in-doubt blocking window in production.
+- Publishing saga events without an outbox, so a crash separates the local commit from its announcement.
 
 ## Summary
 
-- **2PC.** The coordinator asks for prepare, then tells all to commit or all to abort. Two participants mean two locks.
-- **Wait.** If the coordinator is quiet, those two locks stay held. A third participant makes the count three.
-- **Saga.** Each step commits and releases its own lock. If a later step fails, a compensating action runs.
-- **Refund.** If the seat fails, the name is refund the payment. Release the seat is for when the seat was created.
-- **Assumption.** Two locks are the lesson count. This is not a measured wait from a company.
+- **2PC blocks to hide state.** Prepare holds one lock per participant until the coordinator decides.
+- **In-doubt is the cost.** A crashed coordinator leaves prepared participants waiting with locks held.
+- **Saga repairs, not rolls back.** Compensations are new, idempotent business actions that can fail and retry.
+- **No isolation in a saga.** Dirty reads need semantic locks, commutative updates, or step reordering.
+- **Outbox ties step to event.** Local commit and announcement stay inseparable; consumers stay idempotent.
+
+Next, the id-generation chapter shows how distributed systems mint unique ids without a central counter.
 
 ## Practice
 
-1. How many locks do two participants hold in 2PC, and until when?
+1. A 2PC transaction has 4 participants and all vote yes, then the coordinator crashes. How many locks are held, and who can end the wait?
 
 :::answer
-Two locks, from prepare until commit or abort. One for payment, one for the seat. If the coordinator is quiet, both stay held. A third participant would make the count three. This is a lesson count, not a measured time.
+4 locks, one per prepared participant. Only coordinator recovery reading its durable decision log can safely end the wait; participants guessing alone risk diverging from a recorded commit.
 :::
 
-2. If the seat reserve fails, what is the name of the compensating step?
+2. A saga completes charge, reserve hotel, and book cab, then the flight step fails. List the compensations in order.
 
 :::answer
-Refund the payment. Payment has already committed, so a rollback does not erase it. The refund is a new action. Release the seat happens when the seat was already created. In this case the seat was not created, so that name is not needed.
+Reverse order of completed steps: cancel cab, release hotel, refund the charge. The failed flight step itself needs no compensation because it never completed.
+:::
+
+3. A refund compensation times out twice and succeeds on the third attempt, all with the same payment id. How many refunds should execute, and what enforces that?
+
+:::answer
+Exactly 1. An idempotency key on the payment id, checked in the same local transaction as the refund, makes retries skip instead of paying again.
+:::
+
+4. A sales report counts payments in `PENDING` sagas, then refunds make the report wrong. Name the problem and two countermeasures.
+
+:::answer
+A dirty read of saga intermediate state, because sagas lack isolation. Use a semantic lock — report only counts `COMPLETED` status — and reorder steps or use commutative updates so intermediate state is harmless or order-independent.
+:::
+
+5. Your saga grows to 6 steps with branching and support often asks where an order is stuck. Choreography or orchestration, and what must you persist?
+
+:::answer
+Orchestration: one coordinator tracks step and state, answering the support question directly. Persist the orchestrator's saga state durably so it can resume after crashing instead of losing the plan.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why does 2PC hold locks?
+Why does 2PC block, and what is an in-doubt transaction?
 ---
-After prepare, every participant has written yes, but the commit has not happened yet. If the lock is released, someone else can change the data in the middle, and the phase 2 decision becomes a lie. In this lesson there are two participants, so there are two locks, until the decision. If the coordinator is quiet, the wait grows and the locks stay held. That is the cost. There is no free distributed rollback. A third participant turns the lesson count into three.
+Say: "After prepare, participants have voted yes and hold locks, but only the coordinator knows the decision. If it crashes, participants are in-doubt: they cannot commit or abort alone without risking divergence, so locks stay held until the coordinator recovers and replays its decision log. That blocking window is 2PC's core cost."
 :::
 
 :::qa
-How does a saga repair differently from 2PC?
+How is saga compensation different from rollback?
 ---
-A saga lets each local transaction commit and release the lock. When a later step fails, you do not keep holding the old service's lock. You run a compensating action. In this story payment has finished and the seat was not created. The name of the step is refund the payment. That is not a rollback. It is new work that returns the money. 2PC aborts before the commit. A saga repairs after the commit.
+Say: "Rollback erases uncommitted work inside one transaction; compensation is a new forward business action after commits already happened. A refund returns money but does not erase the charge's history or notifications. Compensations can fail, so they retry and must be idempotent."
 :::
 
 :::qa
-Why is it dangerous to run refund the payment twice?
+Choreography or orchestration for a saga?
 ---
-A refund moves new money. If it runs twice, the user gets the money back twice, while it was taken once. So the refund must be idempotent. The same payment id must not create a new transfer the second time. On failure you will run it again, because the compensating step cannot stop. Running it again and paying twice are different things. The first is required. The second is a bug. Release the seat is not the name for this question, because the seat was never created.
+Say: "Choreography lets services react to events with no central brain, which suits few steps but scatters the flow. Orchestration puts state and step order in one coordinator, which suits many steps and support visibility, if its state is durable. Either way I design compensations and idempotency myself."
 :::
 
 :::qa
-Are two locks a production measurement?
+Sagas lack isolation. How do you cope?
 ---
-No. Two is the count of participants in this lesson, one payment and one seat. Do not call two the result of a stopwatch. One participant means one lock. Three services mean three locks, if 2PC prepares all of them. In an interview, say: locks equal the participants, until the decision, and in a saga the compensating step is named refund the payment when the money is gone and the seat was not created.
+Say: "Other transactions can see intermediate state, so I use semantic locks like a PENDING status that readers respect. Commutative updates and version-checked conditional writes reduce conflicts, and I order steps so the visible intermediate state is the harmless one, such as reserving before charging."
 :::
+
+:::qa
+Where does the transactional outbox fit?
+---
+Say: "Each saga step writes its business row and an outbox row in one local transaction, and a relay publishes the event afterwards. That prevents announcing a rolled-back change or committing silently. Delivery is at-least-once, so consumers and compensations stay idempotent."
+:::
+
+:::qa
+When do you still choose 2PC?
+---
+Say: "For short transactions in a bounded system where participants can hold locks briefly, such as XA across databases in one data center. Across independent microservices, the in-doubt blocking window and coupled availability usually make a saga the honest choice."
+:::
+
+## Problems
+
+Official docs behind this course:
+
+1. [PostgreSQL two-phase transactions](https://www.postgresql.org/docs/current/two-phase.html)
+2. [Amazon DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html)
+3. [AWS Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html)
+4. [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
+5. [HTTP idempotent methods (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+6. [Redis transactions](https://redis.io/docs/latest/develop/using-commands/transactions/)

@@ -2,165 +2,255 @@
 title: "Backpressure and dead-letter queues"
 slug: backpressure-dlq
 section: system-design
-description: "Bounded queues, load shedding (429/503), poison pill isolation, aur DLQ retry math."
+description: "Bounded queues, load shedding banam queueing delay, Little's law, poison messages aur alerting ke saath safe DLQ replay."
 tags: ["backpressure","dlq","poison"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Jab producers workers se zyada tezi se kaam bhejne lagein, toh ek unbounded queue memory bhar kar crash ho jaati hai ya hours-long latency backlog bana deti hai. Backpressure ka matlab hai ek clear capacity limit rakhna aur excess load ko `429`/`503` se reject karna taaki system zinda rahe. Doosri taraf, agar ek malformed message (poison pill) har baar crash kare aur queue mein wapas aata rahe, toh worker usi ko retry karne mein phansa rehta hai. Dead-letter queue (DLQ) `maxReceiveCount` retries ke baad us message ko alag kar deti hai taaki baaki traffic chalta rahe.
+Kitchen ka sink picture hai: nal drain se tez chale toh paani badhta hai — nal dheema karo, drain chauda karo, ya overflow dekho. Servers ke saamne wahi hisaab hai. Kaam process hone se tez aaye toh kuch dena padega: ya queue bina hadd badhe jab tak memory ya latency phate, ya system jaldi pushback karke woh load shed kare jo serve nahi kar sakta.
+
+Backpressure wahi pushback hai; dead-letter queue (DLQ) baar-baar fail hota kaam park karti hai taaki woh peeche ke sab ko rokna band kare. Asli job mein yeh har queue consumer aur overloaded API mein dikhta hai.
 
 ## Definition
 
-Backpressure ek mechanism hai jisse downstream consumers apni capacity se zyada aane wale load ko slow down ya shed karte hain.
+**Backpressure** ka matlab hai busy component upstream ko ishara kare ki dheere bhejo ya band karo, chupchaap unlimited kaam nigalne ki jagah. **Dead-letter queue** ek alag queue hai jahan baar-baar fail hone wale messages tay attempts ke baad bheje jaate hain, jaanch aur baad ke replay ke liye. Chhota example: capacity 4 wali queue mein 6 arrivals aayein toh 4 accept aur 2 shed hote hain, yeh dikhane ki jagah ki saare 6 samay par serve honge.
 
-Bounded queue mein ek fixed maximum depth ya in-flight concurrency limit hoti hai; limit bharne par producer ko `429 Too Many Requests` ya `503 Service Unavailable` (`Retry-After`) milta hai (load shedding). Poison message woh corrupt ya invalid payload hai jo worker code mein deterministic failure ya crash trigger karta hai aur retry karne par bhi kabhi succeed nahi hota. Dead-letter queue (DLQ) ek separate queue hai jahan `maxReceiveCount` failed attempts ke baad poison messages move kar diye jaate hain taaki main queue block na ho.
+### Queueing delay banam load shedding
 
-Requirement yeh hai: burst traffic par memory aur p99 latency ko bound karo, aur failing messages ko infinite retry loop se nikaal kar inspectable DLQ mein bhejo.
+Queue bursts sokhti hai, lekin har queued item intezaar karta hai aur purana hota hai. Arrivals service rate se upar rahein toh queue sirf badhti hai: latency chadhti hai, deadlines line mein guzarti hain, aur server woh mehenga kaam karta hai jiska koi intezaar nahi kar raha. Unbounded queue overload hatati nahi; use delay aur phir crash mein badalti hai.
+
+Load shedding kuch kaam jaldi aur saste mein reject karta hai — aam taur par `Retry-After` ke saath 429 ya 503 — taaki accept hua kaam samay par khatam ho. Low-priority ya expire hua kaam pehle, kinare par, mehenga processing se pehle shed karo. Kuch requests tez fail hoti hain, saari ke dheere saath fail hone ki jagah.
+
+### Little's law: system mein kitna hai
+
+Little's law: L = λ × W, jahan L system mein average items, λ arrival rate, aur W andar bitaya average samay hai. λ = 200 per second aur W = 0.5 second par L = 100 in flight hain. Slowdown W ko 2 second kar de toh L 400 — chaar guna memory aur queue slots, traffic badle bina. Isiliye slowdowns queues tez bharte hain, aur L baandhna shedding ka faisla majboor karta hai.
+
+Backlog drain bhi wahi hisaab hai: 6,000 backlog, 100 per second service, 80 per second arrivals — net 20 per second, 300 second yani 5 minute. Arrivals service rate ke barabar hon toh backlog kabhi drain nahi hota; sirf zyada capacity, per item kam kaam, ya shedding theek karta hai.
+
+### Bounded queues aur signal aage bhejna
+
+Har queue aur thread pool baandho. Hadd par soch kar chuno: producer block karo (asli backpressure, pipelines mein accha), error se shed karo (API kinare par accha), ya purane/low-priority items girao (telemetry mein fresh, complete se behtar). Chupchaap kabhi mat badho. Signal upstream bhi jaaye: producer badhte broker backlog mein publish karta rahe toh pressure sirf hata hai. Consumer lag — consumer naye message se kitna peeche hai — yeh batata hai.
+
+### Poison messages aur DLQ
+
+Poison message har baar fail hota hai: bigda payload, parse na hone wala schema, ek input par bug. Use hamesha retry karna peeche ke messages rokta hai, khaas kar ordering matter kare toh. Attempts cap karo (example 3), message error context ke saath DLQ mein bhejo, main queue behne do. DLQ depth zero se upar aur sabse purane message ki umar par alert karo — chup DLQ extra steps wala data loss hai (yeh observability chapter mein seekhoge) — aur DLQ ko retention limit do.
+
+### Replay safety
+
+Pehle root cause theek karo — parser fix deploy karo, bigda data sudharo — warna replay hue messages phir poison honge. Consumer idempotent rakho (idempotency chapter): message aadha succeed ho chuka ho sakta hai, replay double-charge na kare. Limited rate par redrive karo; 50,000 park messages ubharte system mein daalna khud banaya spike hai. Queue aur error rate dekho, aur redrive se pehle jaancho — pichhle hafte ka payment instruction purana ho sakta hai, use discard karo, replay nahi.
+
+### Trade-offs
+
+| Row | Unbounded queue | Bounded + producer block | Bounded + shed (429/503) | N attempts ke baad DLQ |
+| --- | --- | --- | --- | --- |
+| Overload ka vyavhaar | Delay badhta hai, phir crash | Producer consumer ki raftaar par dheema | Extra tez aur dikhai dete hue fail | Poison park, queue behti rehti hai |
+| Accept hue kaam ki latency | Bina hadd bigadti hai | Queue size se bandhi | Surakshit; accept hua kaam khatam hota hai | Normal messages par asar nahi |
+| Data loss | Crash par, shayad saara queued | Producer ke intezaar tak koi nahi | Shed requests, faisle se | Koi nahi agar DLQ monitored aur replayed ho |
+| Kab use karein | Production mein lagbhag kabhi nahi | Pipelines, stream processing | API kinare, user-facing traffic | Fail hote messages wale queue consumers |
+| Aam galti | Maan-na ki queue overload sokh legi | Deadlock agar producer-consumer ek pool share karein | Bina `Retry-After` shed, retry storms laakar | DLQ jis par koi alert ya replay nahi karta |
+
+Kaunsa chunein? Har queue baandho; pipelines mein block karo, kinare par `Retry-After` ke saath shed karo, baar-baar fail messages monitored DLQ mein park karo. Unbounded der se aaya crash hai, strategy nahi.
+
+### Failure modes aur unke ilaaj
+
+**Unbounded queue growth.** Arrivals service rate se upar, memory-latency chadhte hain, process sab ka kaam liye marta hai. Ilaaj: bounded queues, spasht overflow policy — block, shed, ya priority se drop.
+
+**Deadline ke baad queueing.** Callers timeout ho jaate hain, phir server woh kaam karta hai jo koi nahi chahta. Ilaaj: queued kaam par deadlines; deadline guzar chuke items process se pehle girao ya shed karo.
+
+**Poison message ki head-of-line blocking.** Ek bigda message saamne hamesha retry hota hai jabki sehatmand messages peeche intezaar karte hain. Ilaaj: attempts cap karo aur failures DLQ mein bhejo taaki main queue behe.
+
+**DLQ kabristan ban jaaye.** Messages park, alert koi nahi, retention expire, data chupchaap khoya. Ilaaj: depth aur sabse purane message ki umar par alert; malik aur replay/discard ka faisla tay karo.
+
+**Andha mass replay.** Poori DLQ toote ya ubharte system mein ek saath redrive, phir poison ya spike. Ilaaj: pehle root cause theek karo, idempotently aur rate-limit se replay karo, errors dekho.
+
+**Retry storm laane wali shedding.** Reject hue clients turant aur saath retry karte hain, overload dobara bana kar (yeh retries-and-backoff chapter mein seekhoge). Ilaaj: jittered client backoff ke saath `Retry-After`, aur mehenga kaam shuru hone se pehle jaldi shed karo.
 
 ## Example
 
-Brute ka matlab pehla seedha tarika hai. Brute design mein in-memory queue unbounded hoti hai aur worker har failed message ko turant infinite loop mein re-enqueue karta hai. Spike aane par RAM OOM-kill hoti hai aur ek single poison pill saare worker threads ko 100% CPU par freeze kar deta hai.
+### Estimation: Little's law aur drain time
 
-Better ka matlab ek step aage hai, lekin ek kharabi ke saath. Better design mein ek external queue (SQS/Kafka) lagti hai jo memory crash rok leti hai, lekin na admission limit hoti hai aur na DLQ. Backlog minutes se hours tak badh jaata hai aur poison messages weeks tak retry hote rehte hain.
+Arrivals λ = 200 per second, average samay W = 0.5 second: L = 200 × 0.5 = 100 in flight. Slowdown W ko 2 second kare toh L = 200 × 2 = 400 — traffic badle bina chaar guna concurrent kaam. Concurrency 150 par baandho toh extra jaanboojh kar shed ya queue hota hai, galti se 400 tak jama hone ki jagah.
 
-Optimal ka matlab bounded admission + exponential backoff + `maxReceiveCount` DLQ redrive policy hai. Neeche diya gaya diagram normal processing, backpressure rejection, aur DLQ isolation dikhata hai.
+Drain check: backlog 6,000, service 100 per second, arrivals 80 per second. Net drain 20 per second use 6,000 / 20 = 300 second, 5 minute, mein saaf karta hai. Arrivals 100 per second hon toh net drain zero aur backlog permanent, jab tak capacity ya shedding na badle.
 
-:::diagram
-title: Bounded queue sheds excess and isolates poison pills
-caption: Normal messages flow through the bounded queue to workers. Excess arrivals are shed with 429, and poison messages move to the DLQ after 3 attempts.
-lane: Producer | Bounded Queue (max 2000) | Worker Pool | Dead-Letter Queue (DLQ)
-:::
+Pehla program overflow shed karti bounded queue dikhata hai. Guess karo 6 arrivals mein se kitne accept honge.
 
-Neeche ek realistic SQS + worker consumer configuration contract hai jo bounded concurrency aur DLQ threshold define karta hai:
+```java BoundedQueueDemo.java run
+import java.util.ArrayDeque;
+import java.util.Queue;
 
-```yaml
-queue_consumer:
-  main_queue: "orders-events"
-  max_queue_depth: 2000
-  worker_concurrency: 40
-  visibility_timeout_seconds: 30
-  redrive_policy:
-    dead_letter_target_arn: "arn:aws:sqs:ap-south-1:123456:orders-events-dlq"
-    max_receive_count: 3
+// A bounded queue sheds overflow instead of growing without limit.
+public class BoundedQueueDemo {
+    public static void main(String[] args) {
+        int capacity = 4;
+        Queue<String> queue = new ArrayDeque<>();
+        int accepted = 0, shed = 0;
+        for (int i = 1; i <= 6; i++) {
+            if (queue.size() < capacity) {
+                queue.add("m" + i);
+                accepted++;
+            } else {
+                shed++; // load shedding: reject early, do not queue
+            }
+        }
+        System.out.println("arrivals=6 accepted=" + accepted
+            + " shed=" + shed + " queue size=" + queue.size());
+        queue.poll();
+        queue.poll(); // consumer processes two
+        System.out.println("after processing 2, queue size=" + queue.size());
+        queue.add("m7");
+        queue.add("m8");
+        System.out.println("after 2 more arrivals, queue size=" + queue.size());
+    }
+}
 ```
 
-Jab queue depth `2000` reach kar jaaye, toh ingress gateway backpressure signal ke roop mein `429` return karta hai:
+**Expected output** (haath se trace kiya; build is program ko chalata hai)
 
-```http
-POST /events/ingest HTTP/1.1
-Host: api.example.com
-
-HTTP/1.1 429 Too Many Requests
-Retry-After: 5
-Content-Type: application/json
-
-{"error": "QUEUE_SATURATED", "queueDepth": 2000, "maxDepth": 2000}
+```output
+arrivals=6 accepted=4 shed=2 queue size=4
+after processing 2, queue size=2
+after 2 more arrivals, queue size=4
 ```
 
-Ab queue backlog aur DLQ retry math dekho jab producer 1,000 msg/s bhej raha ho aur worker pool 400 msg/s drain kar sakta ho:
+Doosra program attempts cap karke poison message DLQ mein park karta hai; sehatmand behte rehte hain.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Net arrival surplus | 1,000 msg/s in - 400 msg/s out | +600 msg/s backlog growth |
-| Unbounded queue (60s spike) | 60s * 600 msg/s = 36,000 queued | 90s drain lag (`36,000 / 400`) + OOM risk |
-| Bounded queue (`maxDepth: 2,000`) | Fills in `2,000 / 600` = 3.33 s | Excess 600 msg/s shed via `429`; max lag <= 5 s |
-| Poison pill without DLQ | 1 bad msg retried infinitely every 30s | Permanently consumes 1 worker slot & poll budget |
-| Poison pill with `maxReceiveCount: 3` | 3 attempts * 30s visibility timeout | Isolated to DLQ in 90s; 0 ongoing worker waste |
+```java DlqDemo.java run
+import java.util.ArrayList;
+import java.util.List;
 
-Trade-off yeh hai: bounded queue + load shedding kuch requests ko `429` se reject karta hai, lekin existing accepted requests ki p99 latency <= 5s aur service stability bachaata hai. DLQ `maxReceiveCount` bahut chhota (jaise `1`) rakhne se transient DB glitches par valid messages bhi DLQ mein ja sakte hain; `3–5` retries with backoff transient errors ko recover hone ka mauka dete hain.
+// Poison message goes to the DLQ after 3 attempts; others flow.
+public class DlqDemo {
+    public static void main(String[] args) {
+        String[] messages = {"A", "B", "C"};
+        int maxAttempts = 3;
+        List<String> dlq = new ArrayList<>();
+        for (String message : messages) {
+            boolean done = false;
+            for (int attempt = 1; attempt <= maxAttempts && !done; attempt++) {
+                boolean poison = message.equals("B"); // B always fails
+                if (!poison) {
+                    System.out.println(message + " processed on attempt " + attempt);
+                    done = true;
+                } else {
+                    System.out.println(message + " failed attempt " + attempt);
+                }
+            }
+            if (!done) {
+                dlq.add(message);
+                System.out.println(message + " moved to DLQ after "
+                    + maxAttempts + " attempts");
+            }
+        }
+        System.out.println("dlq size=" + dlq.size() + " contents=" + dlq);
+    }
+}
+```
+
+**Expected output** (haath se trace kiya; build is program ko chalata hai)
+
+```output
+A processed on attempt 1
+B failed attempt 1
+B failed attempt 2
+B failed attempt 3
+B moved to DLQ after 3 attempts
+C processed on attempt 1
+dlq size=1 contents=[B]
+```
 
 ## Dry run
 
-Maan lo `orders-events` queue ki `max_queue_depth` `2,000` hai aur worker pool `400 msg/s` process karta hai. Ek flash sale mein traffic `1,000 msg/s` ho jaata hai. Har second `600` extra messages queue mein judte hain, isliye 3.33 seconds mein depth `2,000` par pahunch jaati hai. Iske baad gateway naye arrivals par `429 Too Many Requests` (`Retry-After: 5`) bhejta hai. Queue mein pehle se pade 2,000 messages agle `2,000 / 400 = 5 seconds` mein drain ho jaate hain.
+Pehla program: capacity 4, arrivals m1–m4 accept, size 4. m5 aur m6 bhari queue paakar shed hote hain: accepted=4, shed=2. Consumer do process karta hai, size 2, do naye arrivals use 4 kar dete hain. Kuch hadd se aage queue nahi hota.
 
-Isi beech ek malformed JSON event aata hai. Worker 1 use parse karne par crash/fail karta hai. 30s visibility timeout ke baad message dubara visible hota hai (`receiveCount = 2`), phir fail hota hai, aur teesri baar (`receiveCount = 3`) fail hote hi broker use `orders-events-dlq` mein move kar deta hai. Main queue bina ruke baaki events process karti rehti hai.
+Doosra program: A attempt 1 par succeed. B poison hai, attempts 1–3 fail, cap par DLQ mein jaata hai. C attempt 1 par normal process hota hai, B se ruke bina. DLQ size 1, B liye, fix aur savdhaan replay ke intezaar mein.
 
 ## Common mistakes
 
-- Unbounded in-memory queues banana; spike ke dauran memory exhaust hokar poora service process crash ho jaata hai.
-- DLQ ke bina infinite retries chalana, jisse ek poison pill worker capacity aur logs ko hamesha ke liye jam kar deta hai.
-- `429` ya `503` backpressure response par `Retry-After` header na bhejna, jisse clients turant retry karke retry storm bana dete hain.
-- DLQ mein gire messages par alerting aur redrive tooling na rakhna; DLQ silent graveyard nahi, triage queue honi chahiye.
+- Queues aur thread pools unbounded chhodna, taaki overload memory growth aur phir crash bane.
+- Requests ko unki deadline ke baad queue karna aur phir woh kaam karna jiska koi intezaar nahi kar raha.
+- Poison message ko hamesha retry karna jabki sehatmand messages peeche intezaar karte hain.
+- Bina depth ya sabse purane message ki umar par alert ke DLQ banana, taaki park hua data chupchaap expire ho jaaye.
+- Root cause theek karne se pehle poori DLQ poori raftaar se replay karna.
+- Bina `Retry-After` ke load shed karna, taaki clients turant retry karke overload dobara banayein.
 
 ## Summary
 
-- **Bounded capacity.** Queue depth aur concurrency ko cap karo; excess traffic ko `429`/`503` + `Retry-After` se shed karo taaki p99 lag bounded rahe.
-- **Backlog math.** 1,000 msg/s inflow aur 400 msg/s drain par `max_queue_depth: 2,000` 3.33s mein bharta hai aur max lag 5s par cap rehta hai.
-- **DLQ isolation.** `maxReceiveCount: 3` ke baad poison messages ko DLQ mein bhejo taaki main queue block na ho.
-- **Transient vs permanent.** 3–5 retries with backoff transient network glitches handle karte hain; deterministic parse/schema bugs DLQ mein isolate hote hain.
-- **Redrive loop.** DLQ depth par alert lagao, bug fix karo, aur phir DLQ messages ko main queue mein replay (redrive) karo.
+- **Har queue baandho.** Overflow faisla hona chahiye — block, shed, ya priority se drop — process ke marne tak chup growth kabhi nahi.
+- **Little's law dher ka size batata hai.** L = λ × W: 200 per second par W ko 0.5 se 2 second karna in-flight kaam 100 se 400 kar deta hai, traffic badle bina.
+- **Accept hue kaam ko bachaane jaldi shed karo.** Extra ko `Retry-After` ke saath 429/503 se reject karna accept hui requests ko samay par khatam rakhta hai, sab ke dheere saath fail hone ki jagah.
+- **Poison park karo, behna jaari rakho.** Attempts cap karo, baar-baar ki failures DLQ mein bhejo, aur depth zero se upar aur sabse purane message ki umar par alert karo.
+- **Savdhaani se replay karo.** Pehle root cause theek karo, consumer idempotent rakho, redrive rate-limit karo, aur jo messages kabhi replay nahi hone chahiye unhe discard karo.
 
-Agla chapter Bloom filters dekhta hai jo chhoti bit array se disk lookups bachate hain.
+Agla, event-driven chapter queues par banta hai: systems ek doosre ko seedha call karne ki jagah events par react karte hain.
 
 ## Practice
 
-1. Agar producer 1,000 msg/s bhej raha hai, workers 400 msg/s drain karte hain, aur `max_queue_depth` 2,000 hai, toh queue kitne seconds mein full hogi aur full queue drain hone mein kitna waqt lagega?
+1. Arrivals 300 requests per second hain aur system mein average samay 0.2 second hai. L kya hai? Slowdown samay ko wahi arrival rate par 1 second kar deta hai — ab L kya hai?
 
 :::answer
-Net growth `1,000 - 400 = 600 msg/s` hai, isliye queue `2,000 / 600 = 3.33 seconds` mein full hogi. Full hone par 2,000 messages ko 400 msg/s par drain karne mein `2,000 / 400 = 5 seconds` lagte hain.
+L = λ × W = 300 × 0.2 = 60 requests in flight. W = 1 second par L = 300 × 1 = 300. Traffic nahi badla; slowdown ne akele concurrent kaam paanch guna kar diya.
 :::
 
-2. `maxReceiveCount` ko `1` rakhne ka kya nuksan hai?
+2. Ek backlog mein 9,000 messages hain. Consumers 150 per second process karte hain jabki 120 naye messages per second aate hain. Backlog saaf hone mein kitna samay lagega, aur arrivals 150 per second ho jayein toh kya badalta hai?
 
 :::answer
-Agar `maxReceiveCount = 1` ho, toh ek chhote transient error (jaise 200 ms ka DB timeout ya network blip) par bhi valid message bina retry hue seedha DLQ mein chala jaayega.
+Net drain 150 − 120 = 30 per second hai, isliye saaf karne mein 9,000 / 30 = 300 second, 5 minute, lagte hain. 150 arrivals per second par net drain zero hai aur backlog bina zyada capacity ya shedding ke kabhi saaf nahi hota.
 :::
 
-3. Load shedding mein `429 Too Many Requests` ke saath `Retry-After` header bhejna kyun zaroori hai?
+3. Ek bounded queue ki capacity 3 hai. Consumer busy hote hue paanch messages aate hain, phir consumer 1 process karta hai, phir 2 aur aate hain. Kitne shed hue, aur final queue size kya hai?
 
 :::answer
-Bina `Retry-After` ke clients turant millisecond ke andar retry kar sakte hain, jisse upstream load aur badh jaata hai (retry storm). `Retry-After` clients ko back off karne ka exact signal deta hai.
+Pehle 3 queue bharte hain aur 2 shed hote hain. 1 process karne se size 2 girta hai, 1 slot khaali chhod kar, isliye 2 naye arrivals mein se 1 accept aur 1 shed hota hai. Kul shed 3, final size 3. Har arrival par hadd lagana hi poori baat hai.
 :::
 
-4. Kafka jaise log-based broker mein ek partition par poison pill aane se SQS se alag kya risk hota hai?
+4. Parser bug ke baad DLQ mein 20,000 messages hain. Bug theek ho gaya hai. Consumer idempotent hai aur 500 messages per second process karta hai, normal traffic 400 per second use karta hai. Replay kaise karoge, aur safe rate par kitna samay lagega?
 
 :::answer
-Kafka partition strictly ordered hota hai: agar consumer offset commit kiye bina ek poison message par retry loop mein phans jaaye, toh us partition ke peeche ke saare valid messages block (head-of-line blocking) ho jaate hain jab tak use DLQ topic par produce karke offset aage na badhaya jaaye.
+Us rate par redrive karo jo spare capacity sokh sake: lagbhag 100 per second, isliye 20,000 messages 200 second lete hain. Redrive ke dauraan error rate aur queue lag dekho aur failures phir dikhein toh ruko. Saare 20,000 ek saath daalna consumer aur normal traffic ko duba dega.
 :::
 
 ## Interview Q&A
 
 :::qa
-Backpressure aur rate limiting mein kya farq hai?
+Backpressure kya hai, aur bas badi queue kyun nahi?
 ---
-Rate limiting client/tenant quota enforce karta hai (jaise 100 req/min per API key), chahe backend free ho. Backpressure system ki real-time saturation par based hota hai: jab queue depth ya thread pool full ho jaaye, toh downstream upstream ko slow down ya `429`/`503` signal deta hai.
+Bolo: "Backpressure busy component ka upstream ko ishara hai ki dheere karo ya shed karo, unlimited kaam nigalne ki jagah. Badi queue overload ko sirf der karti hai: latency badhti hai, deadlines line mein guzarti hain, aur process aakhir mein sab ka kaam liye mar jaata hai. Bounded queues faisla jaldi majboor karti hain, jab woh abhi sasta hai."
 :::
 
 :::qa
-Dead-letter queue (DLQ) mein message jaane ke baad operational workflow kya hota hai?
+Little's law numbers ke saath samjhao.
 ---
-(1) CloudWatch/Prometheus alert trigger hota hai jab `dlq_depth > 0`, (2) engineer DLQ payload aur error stack trace inspect karta hai, (3) bug fix deploy ya bad record sanitize karta hai, aur (4) redrive job chala kar messages ko wapas main queue mein replay karta hai.
+Bolo: "L barabar lambda guna W: system mein average items barabar arrival rate guna andar ka average samay. 200 requests per second aur aadha second har ek par 100 in flight hain. Slowdown samay 2 second kar de toh traffic badle bina 400 in flight hain — isiliye slowdowns mein queues bharti hain."
 :::
 
 :::qa
-SQS visibility timeout aur `maxReceiveCount` kaise kaam karte hain?
+Load shedding ya queueing: kaunsa aur kab?
 ---
-Jab worker ek message receive karta hai, woh `visibilityTimeout` (jaise 30s) ke liye doosre workers se chhup jaata hai. Agar worker crash ho ya delete na kare, toh 30s baad message wapas visible hota hai aur `ApproximateReceiveCount` badhta hai. Jab count `maxReceiveCount` (jaise 3) cross karta hai, SQS use DLQ mein move kar deta hai.
+Bolo: "Queueing chhote bursts sokhti hai, lekin lagaataar overload queueing ko deadlines ke baad ke delay mein badal deta hai. Shedding extra ko Retry-After ke saath 429 ya 503 se jaldi reject karta hai, pehle se accept hue kaam ko bacha kar. Main low-priority aur expire hua kaam pehle shed karta hoon, kinare par, mehenga processing se pehle."
 :::
 
 :::qa
-Unbounded queue lagane se system par kya asar padta hai?
+Poison message kya hai aur DLQ kaise madad karti hai?
 ---
-Spike par queue millions of items jama kar leti hai, jisse memory OOM crash ho sakti hai ya processing lag hours tak pahunch jaata hai. Jab tak response banta hai, user timeout kar chuka hota hai aur wasted work badh jaata hai.
+Bolo: "Poison message har attempt fail hota hai — bigda payload ya ek input par bug — aur peeche ke sehatmand messages rokta hai. Capped attempts ke baad woh apne error context ke saath dead-letter queue mein chala jaata hai, main queue phir behti hai, aur hum DLQ depth aur sabse purane message ki umar par alert karte hain taaki kuch chupchaap park na ho."
 :::
 
 :::qa
-Non-blocking reactive backpressure aur HTTP `429` load shedding mein kab kaunsa use hota hai?
+DLQ ko surakshit replay kaise karte ho?
 ---
-Single process ya streaming pipeline (gRPC streams, TCP, Kafka consumers) mein consumer `pause()` / pull-demand se producer ko slow karta hai. Stateless HTTP APIs mein server excess requests hold nahi kar sakta, isliye bounded queue bharne par turant `429` ya `503` return karke load shed karta hai.
+Bolo: "Pehle root cause theek karo, warna messages phir poison honge. Consumer idempotent hona chahiye kyunki message aadha succeed ho chuka ho sakta hai. Phir spare capacity ke sokhne wale limited rate par redrive karo, errors aur lag dekho, aur purane messages ko sab andha replay karne ki jagah discard karo."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke official docs hain jin par yeh course khada hai.
+Is course ke peeche ke official docs:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [SQS dead-letter queues (AWS)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
+2. [SQS visibility timeout (AWS)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+3. [503 Service Unavailable (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503)
+4. [Retry-After header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
+5. [429 Too Many Requests (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)
+6. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)

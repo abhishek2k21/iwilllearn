@@ -1,167 +1,235 @@
 ---
-title: Retries and backoff
+title: "Retries and backoff"
 slug: retries-and-backoff
 section: system-design
-description: "Exponential waits 1, 2, 4, 8 sum to 15; a retry budget of 7 stops after 3 tries. Add jitter and idempotency keys to avoid retry storms."
-tags: [retry, backoff, timeout]
-code: none
+description: "Retry amplification math, exponential backoff with full jitter, retry budgets, retryable errors, and timeouts paired with deadlines."
+tags: ["retry","backoff","timeout"]
+code: java
 ---
 
 ## Why it matters
 
-When a downstream service blips, thousands of clients retrying immediately at `t = 0` hit the recovering server with a synchronized thundering herd—turning a brief dip into a full outage. Exponential backoff spreads retries out over time, and a **retry budget** forces callers to fail fast instead of hanging request threads indefinitely. Under a simple lesson model—doubling base waits `1, 2, 4, 8`—four waits sum to `15` units, while a strict budget of `7` stops after `3` retries (`1 + 2 + 4 = 7`), never starting the `8`-unit wait.
+A busy friend's phone is the picture: if the line is engaged, redialling every second helps nobody, and if a thousand people redial in the same second, the exchange falls over. Services do exactly this to each other. A brief failure triggers retries, the retries add load to a struggling server, and the added load turns a blip into an outage — a retry storm.
+
+Retries are still worth having: many failures really are brief. The craft is retrying slowly, randomly, and rarely enough that the cure is not worse than the disease. Where you'll see this in a real job: every HTTP client, queue consumer, and service-to-service call you configure.
 
 ## Definition
 
-Safe retry design combines four safeguards:
+A **retry** repeats a failed request hoping the failure was temporary. **Backoff** waits longer between attempts, usually doubling each time, and **jitter** randomises that wait so many clients do not retry in lockstep. Tiny example: waits capped at 100, 200, 400, 800 ms spread four retries over about 1.5 seconds at most, instead of four instant repeats in the same millisecond.
 
-- **Exponential backoff:** Doubles the wait after each failed attempt (`1 -> 2 -> 4 -> 8`, summing to `15`) so load on a struggling dependency drops exponentially.
-- **Jitter:** Adds randomness (such as Full Jitter: `random(0, min(cap, base * 2^attempt))`) so callers that failed at the same millisecond do not wake up at the exact same millisecond.
-- **Retry budget / deadline:** Caps total wait time (`budget = 7` allows `3` waits totaling `7`, skipping `8`) and limits retry amplification across a service fleet (often `<= 10–20%` extra requests) so retries cannot overwhelm upstream capacity.
-- **Idempotency:** Retrying a non-idempotent write (`POST /payments`) without an `Idempotency-Key` can execute the side effect twice.
+### Amplification: retries multiply
+
+One retry policy looks harmless; stacked policies multiply. If a client retries 3 times, that is up to 4 attempts. If each of 3 layers in a call chain does the same, one original request can become 4 × 4 × 4 = 64 attempts at the deepest service. At 100 original requests, that is up to 6,400 downstream attempts — arriving exactly when that service is already failing. This is worst-case arithmetic, not everyday traffic, but storms are worst cases by definition.
+
+The defences compose: retry at one layer only (usually the layer closest to the user, or the one that owns the deadline), cap attempts, add backoff with jitter, and enforce a retry budget so retries stay a small fraction of normal traffic.
+
+### Exponential backoff with full jitter
+
+Exponential backoff doubles the wait cap each attempt: with a 100 ms base, caps run 100, 200, 400, 800, 1,600 ms, then a ceiling such as 2,000 ms stops growth. Without jitter, every client that failed together waits the same cap and retries together — the storm just moves to a later, synchronised instant. Full jitter picks the actual sleep uniformly between 0 and the cap, so the average sleep is half the cap and clients spread across the whole window. Honour a server's `Retry-After` header when it sends one; it knows its own recovery better than your formula.
+
+### Retry budgets
+
+A budget caps retries as a share of traffic instead of a count per request. For example, allow retries up to 10% of original requests in a recent window: 1,000 originals earn 100 retry tokens, and when the tokens run out, failures surface immediately instead of retrying. During a real outage this stops the fleet from hammering a dead dependency, while in normal times the few genuine blips still get retried. Per-request attempt caps and a global budget answer different questions; use both.
+
+### Retryable versus non-retryable errors
+
+Retry failures that may heal by themselves: timeouts, connection resets, and 502, 503, 504 responses; retry 429 only after the delay the server asks for. Do not retry errors that repeat identically: 400 validation failures, 401 and 403 auth failures, and most 404s — the same request will earn the same answer, slower. A 409 conflict depends on your semantics; a 500 is ambiguous and deserves a small attempt cap, not blind faith. Retrying a non-retryable error is pure added load with zero chance of success.
+
+### Timeouts and deadlines pair with retries
+
+A retry policy without a per-attempt timeout can hang forever on the first attempt and never retry at all. A timeout that is too short is its own trap: the client gives up and retries while the server is still working, so one request becomes two overlapping executions — which is why retrying a non-idempotent `POST` needs an idempotency key (the idempotency chapter). Set an overall deadline for the whole operation and stop retrying when the next attempt cannot fit inside it. Example: 5 attempts with a 300 ms timeout each and backoff caps summing to 1,500 ms can take up to 5 × 300 + 1,500 = 3,000 ms; if the caller's deadline is 2,000 ms, that policy is already too slow on paper.
+
+Retries handle brief blips; they do not handle a dependency that is down. That is the circuit breaker's job — stop calling, fail fast, and probe occasionally — which is the next chapter. Retries plus a breaker plus a budget is the standard trio.
+
+### Trade-offs
+
+| Row | Immediate retry | Fixed delay | Exponential, no jitter | Exponential + full jitter |
+| --- | --- | --- | --- | --- |
+| Load on struggling server | Highest, instant | Spread but synchronised | Spread, still synchronised | Spread and desynchronised |
+| Recovery speed for brief blip | Fastest | One fixed delay | Fast first, slower later | Fast on average, half the cap |
+| Storm risk | Severe | High | Medium | Lowest of the four |
+| When to use | Almost never across a network | Simple internal jobs | Single client, no fleet effect | Fleets of clients, shared dependency |
+| Common pitfall | Retry storm | Everyone retries at the same tick | Synchronised waves at each cap | Forgetting the cap and the deadline |
+
+Which one should you pick? Exponential backoff with full jitter, a small attempt cap, a per-attempt timeout, an overall deadline, and a retry budget — and retry at only one layer of the call chain.
+
+### Failure modes and their mitigations
+
+**Retry storm.** A failure makes every client retry together, and the retries keep the server down after the original fault clears. Mitigation: backoff with full jitter, attempt caps, and a retry budget.
+
+**Layered amplification.** Client, gateway, and service each retry 3 times, multiplying one request into up to 64. Mitigation: retry at one layer; inner layers fail fast and let the owner of the deadline decide.
+
+**Retrying a non-idempotent POST.** The first attempt actually succeeded but timed out, so the retry creates a second order or charge. Mitigation: idempotency key on the request, or do not retry creates blindly.
+
+**Retrying permanent errors.** Validation and auth failures repeat identically while adding load. Mitigation: classify errors; retry only transient ones, and respect `Retry-After` on 429.
+
+**No timeout, or timeout without deadline.** Attempts hang, or retries run long past when the caller stopped caring. Mitigation: per-attempt timeout plus an overall deadline that cancels further retries.
+
+**Ignoring the server's signal.** The server sends 503 with `Retry-After`, and clients retry sooner anyway. Mitigation: treat `Retry-After` as a minimum wait, then add jitter on top.
 
 ## Example
 
-In an interview, walk through **brute**, **better**, and **optimal**:
+### Estimation: the 64-times worst case
 
-- **Brute:** Retry immediately in a tight `while` loop (`0 ms` pause) with no cap on attempts. Every transient error triggers a `10x` thundering herd, saturating worker threads and keeping the downstream service down.
-- **Better:** Use fixed or deterministic exponential backoff (`1, 2, 4, 8` totaling `15` units) with `max_attempts = 4`. Load spreads across time, but callers that failed together still retry in synchronized waves, and slow upstream callers can exceed their own request deadline.
-- **Optimal:** Pair **exponential backoff with Full Jitter**, a **per-request deadline / retry budget** (`budget = 7` stops after `3` retries), **idempotency keys** on mutating calls, and a **client-side retry budget** that stops retrying non-critical calls if fleet-wide retry ratio exceeds `10%`.
+Assume 3 layers each retry up to 3 times, so each layer makes up to 4 attempts per incoming request. One original request can reach the deepest service 4 × 4 × 4 = 64 times. If 100 users act during an outage, the deepest service can see up to 6,400 attempts while it is least able to serve them. Removing retries from two layers cuts that to 4 attempts per original, 400 total — a sixteen-fold reduction from a configuration change, no new hardware. A 10% retry budget caps it further: 100 originals allow only 10 retries in the window, however the layers are configured.
 
-:::diagram
-title: Exponential backoff with jitter and a retry budget prevents thundering herds
-caption: Callers hit a transient 503, pause with exponential backoff plus jitter, and stop once the retry budget of 7 is spent after 3 attempts instead of firing the 8-unit wait.
-lane: client caller | retry budget (7) | backoff + jitter | downstream api
-:::
+The first program computes that amplification. Guess the deepest-layer attempts before reading the output.
 
-Here is an HTTP retryable `503` response, client retry policy YAML, and retry-budget telemetry payload:
-
-```http
-HTTP/1.1 503 Service Unavailable
-Retry-After: 2
-Content-Type: application/json
-
-{
-  "error": "upstream_overloaded",
-  "retryable": true
+```java RetryAmplificationDemo.java run
+// Retries at stacked layers multiply, they do not add.
+public class RetryAmplificationDemo {
+    public static void main(String[] args) {
+        int retriesPerLayer = 3;
+        int attemptsPerLayer = 1 + retriesPerLayer;
+        int layers = 3;
+        int perOriginal = 1;
+        for (int layer = 1; layer <= layers; layer++) {
+            perOriginal *= attemptsPerLayer;
+            System.out.println("after layer " + layer
+                + ": attempts per original=" + perOriginal);
+        }
+        int originals = 100;
+        System.out.println("originals=" + originals
+            + ", worst-case deepest attempts=" + originals * perOriginal);
+        System.out.println("retry at one layer only: worst-case="
+            + originals * attemptsPerLayer);
+    }
 }
 ```
 
-```yaml
-retry_policy:
-  base_wait_sec: 1
-  multiplier: 2
-  max_wait_sec: 8
-  jitter: full
-  total_wait_budget_sec: 7
-  retryable_statuses: [429, 502, 503, 504]
-  non_retryable_statuses: [400, 401, 403, 404, 422]
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+after layer 1: attempts per original=4
+after layer 2: attempts per original=16
+after layer 3: attempts per original=64
+originals=100, worst-case deepest attempts=6400
+retry at one layer only: worst-case=400
 ```
 
-```json
-{
-  "request_id": "req_904",
-  "idempotency_key": "idem_771a",
-  "attempts": 3,
-  "waits_used": [1, 2, 4],
-  "budget_remaining": 0,
-  "outcome": "STOPPED_AT_BUDGET"
+The second program prints backoff caps and the average full-jitter sleep, which is half the cap. Guess the last cap before reading.
+
+```java BackoffJitterDemo.java run
+// Exponential caps with full jitter: sleep is uniform in [0, cap].
+public class BackoffJitterDemo {
+    public static void main(String[] args) {
+        int baseMs = 100;
+        int ceilingMs = 2000;
+        int totalAverageMs = 0;
+        for (int attempt = 0; attempt < 6; attempt++) {
+            int cap = Math.min(ceilingMs, baseMs * (1 << attempt));
+            int averageSleep = cap / 2; // full jitter averages half the cap
+            totalAverageMs += averageSleep;
+            System.out.println("retry " + (attempt + 1) + ": cap=" + cap
+                + "ms, average sleep=" + averageSleep + "ms");
+        }
+        System.out.println("total average wait=" + totalAverageMs + "ms");
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Full 4-wait backoff sum | Waits `1, 2, 4, 8` (`base = 1`, `mult = 2`) | Total wait = `15` units |
-| Budget-capped retries | `budget = 7`, waits `1, 2, 4` (`+8` exceeds `7`) | `3` tries, `7` used (`8` skipped) |
-| Tighter budget cap | `budget = 6`, waits `1, 2` (`+4 = 7 > 6`) | `2` tries, `3` used (`4` skipped) |
-| Retry storm amplification | `3` tiers each retrying `3x` (`3^3`) | `27x` load spike at database |
-| Full Jitter wave spread | `1,000` failed callers, `max_wait = 8 s` | Spreads `1,000` retries across `0–8 s` |
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+retry 1: cap=100ms, average sleep=50ms
+retry 2: cap=200ms, average sleep=100ms
+retry 3: cap=400ms, average sleep=200ms
+retry 4: cap=800ms, average sleep=400ms
+retry 5: cap=1600ms, average sleep=800ms
+retry 6: cap=2000ms, average sleep=1000ms
+total average wait=2550ms
+```
 
 ## Dry run
 
-Trace a caller with `budget = 7`, `wait = 1`, `used = 0`, and `tries = 0` hitting a `503 Service Unavailable` response:
-- **Attempt 1 fails:** Check `used + wait = 0 + 1 <= 7` (fits). Wait `1` unit (`used = 1`, `tries = 1`, next `wait = 2`).
-- **Attempt 2 fails:** Check `1 + 2 = 3 <= 7` (fits). Wait `2` units (`used = 3`, `tries = 2`, next `wait = 4`).
-- **Attempt 3 fails:** Check `3 + 4 = 7 <= 7` (fits). Wait `4` units (`used = 7`, `tries = 3`, next `wait = 8`).
-- **Attempt 4 fails:** Check `7 + 8 = 15 > 7` (exceeds budget). The caller stops immediately without sleeping `8` units and returns an error to its upstream caller.
+First program: attempts per layer is 1 + 3 = 4. Multiplying across 3 layers gives 4, then 16, then 64 attempts per original request at the deepest service. For 100 originals that is 6,400 worst-case attempts. Retrying at one layer only gives 4 per original, 400 total.
 
-If the budget had been `6`, attempt 3 would check `3 + 4 = 7 > 6` and stop at `2` tries (`used = 3`). Note that `5`xx and `429` trigger retries, whereas `400 Bad Request` or `401 Unauthorized` fail immediately without wasting budget.
+Second program: caps double from the 100 ms base — 100, 200, 400, 800, 1,600 — and the sixth would be 3,200 but the 2,000 ms ceiling holds it at 2,000. Full jitter sleeps uniformly between 0 and the cap, so averages are half the caps: 50, 100, 200, 400, 800, 1,000, summing to 2,550 ms of average total wait across six retries.
 
 ## Common mistakes
 
-- Retrying `4xx` client errors like `400 Bad Request`, `401 Unauthorized`, or `404 Not Found` that will never succeed on retry.
-- Using deterministic exponential backoff (`1, 2, 4, 8`) without jitter, causing all failed clients to collide again in synchronized waves.
-- Retrying at every hop in a multi-tier call chain (`API -> Service A -> Service B`), multiplying traffic by `3^3 = 27x`.
-- Retrying non-idempotent `POST` mutations without an `Idempotency-Key`, risking duplicate orders or double charges.
-- Confusing a single-attempt socket timeout with a total retry budget; both limits are needed to bound tail latency.
+- Retrying immediately with no delay, so a struggling server gets hit harder.
+- Exponential backoff without jitter, so the whole fleet retries in synchronised waves.
+- Retrying at every layer of the call chain, multiplying attempts instead of adding them.
+- Retrying 400 and 403 responses that will fail identically every time.
+- No per-attempt timeout, so the first attempt hangs and no retry ever happens.
+- Retrying a payment POST with no idempotency key, turning one timeout into two charges.
 
 ## Summary
 
-- **Backoff math:** Doubling waits `1, 2, 4, 8` sums to `15` units, spreading load away from the initial failure.
-- **Budget cap:** With a total wait budget of `7`, only `1, 2, 4` fit (`3` tries, `7` used), and the `8`-unit wait never starts.
-- **Jitter matters:** Adding Full Jitter breaks synchronized retry waves across thousands of concurrent callers.
-- **Retryable vs. fatal:** Retry transient `429`/`503`/`504` errors with idempotency keys, and fail fast on `400`/`401`/`404`.
-- **Amplification guard:** Enforce retry budgets at each tier so cascading retries do not amplify a `1x` outage into a `27x` storm.
+- **Retries multiply across layers.** Three retries at each of 3 layers is up to 4 × 4 × 4 = 64 attempts per original request; retry at one layer only.
+- **Backoff plus full jitter spreads load.** Caps double from a base to a ceiling, and sleeping uniformly in [0, cap] averages half the cap and desynchronises clients.
+- **Budgets cap the fleet.** Allowing retries up to a small share of traffic, such as 10%, stops an outage from becoming a self-inflicted storm.
+- **Only transient errors deserve retries.** Timeouts and 502/503/504 yes; validation and auth failures no; 429 waits for `Retry-After`.
+- **Timeouts and deadlines bound the policy.** A per-attempt timeout, an overall deadline, and an idempotency key for creates keep retries from hanging or duplicating work.
+
+Next, the circuit-breaker chapter covers the partner pattern: stop calling a dependency that is down instead of retrying it.
 
 ## Practice
 
-1. With `base_wait = 1` and `multiplier = 2`, how many retries fit inside a total wait budget of `6` units, and how much budget is used?
+1. Two layers each retry up to 2 times. One original request arrives during an outage. What is the worst-case number of attempts at the deepest service, and what does it become if only one layer retries?
 
 :::answer
-`2` tries fit (`1 + 2 = 3` units used). The third wait of `4` would bring `used` to `3 + 4 = 7`, which exceeds the budget of `6`, so the caller stops at `2` tries and `3` units used.
+Each layer makes up to 3 attempts, so two layers give 3 × 3 = 9 attempts per original. Retrying at one layer only gives 3. The saving comes from removing multiplication, not from smaller delays.
 :::
 
-2. Why does deterministic exponential backoff (`1 s, 2 s, 4 s`) without jitter still cause traffic spikes?
+2. Base backoff is 50 ms, ceiling 400 ms, full jitter. List the caps for the first five retries and the average sleep of each.
 
 :::answer
-If `1,000` callers fail at the exact same moment during a `100 ms` outage, all `1,000` sleep for exactly `1 s`, then wake up together at `t = 1 s`, then again at `t = 3 s`, creating synchronized retry waves. Jitter spreads those wake-ups randomly across the interval.
+Caps double: 50, 100, 200, 400, then the ceiling holds 400. Average full-jitter sleeps are half the caps: 25, 50, 100, 200, 200 ms.
 :::
 
-3. If Service A retries `3` times, Service B retries `3` times, and Service C retries `3` times on a slow database, what is the worst-case query amplification?
+3. A service gets 2,000 original requests in a window and the retry budget is 10%. A dependency fails and every request wants 3 retries. How many retries does the budget allow, and what happens to the rest?
 
 :::answer
-`3 × 3 × 3 = 27x` queries hitting the database for every single incoming request—which is why retries belong primarily at the edge or with strict per-request deadlines and fleet retry budgets.
+The budget allows 200 retries in the window. Once those tokens are spent, further failures surface immediately without retrying, protecting the dependency and failing fast for callers.
+:::
+
+4. A call has a 250 ms per-attempt timeout, up to 4 attempts, and backoff caps of 100, 200, 400 ms between them. What is the worst-case total time, and does it fit a 1,500 ms deadline?
+
+:::answer
+Attempts cost up to 4 × 250 = 1,000 ms and waits up to 100 + 200 + 400 = 700 ms, totalling 1,700 ms worst case. It does not fit a 1,500 ms deadline; cut an attempt, shorten the timeout, or lower the caps.
 :::
 
 ## Interview Q&A
 
 :::qa
-What is the difference between a per-attempt timeout and a retry budget?
+Why can retries make an outage worse?
 ---
-A per-attempt timeout bounds how long a single network call may hang before aborting (for example, `500 ms`). A retry budget bounds the total time or total retry volume spent across all attempts (`1 + 2 + 4 = 7`), ensuring the caller returns within its overall SLA.
+Say: "Retries add load exactly when the server is struggling, and stacked policies multiply: 3 retries at each of 3 layers is up to 64 attempts per original request. Synchronised retries keep the server down after the fault clears. Backoff, jitter, budgets, and retrying at one layer keep the cure smaller than the disease."
 :::
 
 :::qa
-Which HTTP status codes should a client retry, and which should it never retry?
+What is full jitter and why use it?
 ---
-Retry transient failures such as `429 Too Many Requests` (honoring `Retry-After`), `502 Bad Gateway`, `503 Service Unavailable`, and `504 Gateway Timeout`. Never retry deterministic client errors like `400`, `401`, `403`, `404`, or `422`.
+Say: "Exponential backoff doubles the wait cap each attempt; full jitter sleeps a uniform random time between zero and that cap, averaging half the cap. Without jitter, every client that failed together retries together in waves. Jitter spreads the fleet across the whole window."
 :::
 
 :::qa
-How does Full Jitter work in exponential backoff?
+Which errors do you retry, and which do you not?
 ---
-Instead of sleeping the full deterministic `wait = min(cap, base * 2^attempt)`, Full Jitter sleeps `random(0, wait)`. This cuts average wait time in half while maximally spreading concurrent callers across the `[0, wait]` window.
+Say: "I retry transient failures: timeouts, connection resets, 502, 503, and 504, and 429 only after Retry-After. I do not retry validation or auth failures like 400, 401, and 403, because the same request earns the same answer. Ambiguous 500s get a small attempt cap."
 :::
 
 :::qa
-Why are idempotency keys mandatory when retrying writes?
+How do timeouts and deadlines interact with retries?
 ---
-A timeout means the client does not know whether the server never received the request, crashed mid-way, or succeeded just as the response was lost. Sending an `Idempotency-Key` lets the server safely deduplicate the retry without double-charging or creating duplicate records.
+Say: "Each attempt needs its own timeout, or the first attempt can hang forever. The whole operation needs a deadline, and retries stop when the next attempt cannot fit inside it. A too-short timeout also duplicates work, so creates need an idempotency key before they are retried."
 :::
 
 :::qa
-How do you prevent retry amplification in a deep microservice call graph?
+What is a retry budget, and how is it different from an attempt cap?
 ---
-Propagate a request deadline (`x-request-deadline`) down the call chain so inner services skip retries when little time remains, and enforce a fleet-wide retry budget (such as capping retries at `10%` of total traffic) or retry only at one designated layer.
+Say: "An attempt cap limits one request; a budget limits the fleet, for example retries up to 10% of original traffic in a window. When the budget is spent, failures surface immediately. It stops a dead dependency being hammered while still retrying genuine blips in normal times."
 :::
 
 ## Problems
 
-Read these official references on exponential backoff, jitter, and retry budgets:
+Official docs behind this course:
 
-1. [AWS SDK Retries and Exponential Backoff](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html)
-2. [AWS Builders' Library: Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
-3. [HTTP 503 Service Unavailable (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503)
-4. [HTTP Retry-After Header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
-5. [HTTP Semantics — Idempotent Methods (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods)
-6. [DynamoDB Error Retries and Exponential Backoff](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html#Programming.Errors.RetryAndBackoff)
+1. [HTTP status codes (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+2. [Retry-After header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
+3. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+4. [SQS visibility timeout (AWS)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+5. [Idempotent (MDN glossary)](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent)
+6. [429 Too Many Requests (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)

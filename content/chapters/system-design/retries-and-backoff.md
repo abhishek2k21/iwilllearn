@@ -1,167 +1,235 @@
 ---
-title: Retries and backoff
+title: "Retries and backoff"
 slug: retries-and-backoff
 section: system-design
-description: "Exponential waits 1, 2, 4, 8 ka yog 15 hai; 7 ka retry budget 3 tries ke baad ruk jaata hai. Retry storms rokne ke liye jitter aur idempotency keys jodo."
-tags: [retry, backoff, timeout]
-code: none
+description: "Retry amplification ka hisaab, full jitter ke saath exponential backoff, retry budgets, retryable errors aur deadline ke saath timeouts."
+tags: ["retry","backoff","timeout"]
+code: java
 ---
 
 ## Why it matters
 
-Jab koi downstream service thodi der ke liye ladkhadaye, aur hazaaron clients `t = 0` par turant retry kar dein, to woh recover hote server par ek saath thundering herd ki tarah girte hain—chhoti si dip ko poora outage bana dete hain. Exponential backoff retries ko samay par failata hai, aur **retry budget** caller ko threads latkane ke bajaye jaldi fail hone par majboor karta hai. Is lesson ke model mein—base waits `1, 2, 4, 8` ko double karte hue—chaar waits ka yog `15` units hai, jabki `7` ka strict budget `3` retries (`1 + 2 + 4 = 7`) ke baad ruk jaata hai aur `8`-unit wait shuru hi nahi karta.
+Busy dost ka phone picture hai: line engaged ho toh har second redial bekaar hai, aur hazaar log ek saath redial karein toh exchange gir jaata hai. Services yahi karti hain: chhoti failure retries shuru karti hai, retries sangharsh karte server par load jodti hain, aur jhatka outage ban jaata hai — retry storm.
+
+Retries phir bhi rakhne layak hain: kai failures sach mein chhoti hoti hain. Hunar hai itna dheere, itna random aur itna kam retry karna ki ilaaj beemari se bura na ho. Asli job mein yeh har HTTP client, queue consumer aur service-to-service call mein dikhta hai jo aap configure karte ho.
 
 ## Definition
 
-Safe retry design char surakshaon ko milati hai:
+**Retry** failed request ko is ummeed mein dohrata hai ki failure temporary thi. **Backoff** attempts ke beech wait lamba karta hai, aam taur par har baar double, aur **jitter** us wait ko random karta hai taaki kai clients ek saath retry na karein. Chhota example: 100, 200, 400, 800 ms par capped waits chaar retries ko zyada se zyada lagbhag 1.5 second mein failaate hain, ek hi millisecond mein chaar turant repeats ki jagah.
 
-- **Exponential backoff:** Har failed attempt ke baad wait ko double karta hai (`1 -> 2 -> 4 -> 8`, kul yog `15`) taaki ladkhadati dependency par load tezi se kam ho.
-- **Jitter:** Wait mein randomness jodta hai (jaise Full Jitter: `random(0, min(cap, base * 2^attempt))`) taaki ek hi millisecond par fail hue callers ek hi millisecond par wapas na aayein.
-- **Retry budget / deadline:** Kul wait time ko cap karta hai (`budget = 7` mein `3` waits kul `7` fit hote hain, `8` skip hota hai) aur fleet-level retry amplification (`<= 10–20%` extra requests) ko rokta hai.
-- **Idempotency:** Bina `Idempotency-Key` ke non-idempotent write (`POST /payments`) retry karne se side effect do baar chal sakta hai.
+### Amplification: retries multiply hoti hain
+
+Ek retry policy nirdosh lagti hai; stacked policies multiply hoti hain. Client 3 baar retry kare toh zyada se zyada 4 attempts. Call chain ki 3 layers mein se har ek wahi kare toh ek original request sabse gehri service par 4 × 4 × 4 = 64 attempts ban sakti hai. 100 original requests par yeh zyada se zyada 6,400 downstream attempts hain — bilkul tab jab woh service pehle se fail ho rahi hai. Yeh worst-case hisaab hai, roz ka traffic nahi, lekin storms paribhasha se worst case hote hain.
+
+Bachaav mil kar kaam karte hain: sirf ek layer par retry karo (aam taur par user ke sabse paas wali, ya deadline ki malik), attempts cap karo, jitter ke saath backoff jodo, aur retry budget lagao taaki retries normal traffic ka chhota hissa rahein.
+
+### Full jitter ke saath exponential backoff
+
+Exponential backoff har attempt par wait cap double karta hai: 100 ms base par caps 100, 200, 400, 800, 1,600 ms chalte hain, phir 2,000 ms jaisi ceiling badhna rok deti hai. Bina jitter ke, saath fail hue saare clients wahi cap wait karke saath retry karte hain — storm bas baad ke ek synchronised pal par chala jaata hai. Full jitter asli sleep ko 0 aur cap ke beech uniformly chunta hai, isliye average sleep cap ki aadhi hoti hai aur clients poori window mein fail jaate hain. Server `Retry-After` header bheje toh uska samman karo; woh apni recovery aapke formula se behtar jaanta hai.
+
+### Retry budgets
+
+Budget retries ko per-request count ki jagah traffic ke hisse ke roop mein cap karta hai. Example: recent window mein original requests ke 10% tak retries allow karo: 1,000 originals 100 retry tokens kamaate hain, aur tokens khatam hote hi failures retry ki jagah turant surface hoti hain. Asli outage mein yeh fleet ko mari hui dependency ko peetne se rokta hai, jabki normal samay mein asli chhoti failures phir bhi retry hoti hain. Per-request attempt caps aur global budget alag sawaalon ke jawab hain; dono use karo.
+
+### Retryable aur non-retryable errors
+
+Woh failures retry karo jo khud theek ho sakti hain: timeouts, connection resets, aur 502, 503, 504 responses; 429 sirf server ke maange delay ke baad retry karo. Woh errors retry mat karo jo bilkul waisi dohraati hain: 400 validation failures, 401 aur 403 auth failures, aur zyadaatar 404 — wahi request wahi jawab laayegi, dheere. 409 conflict aapke semantics par nirbhar hai; 500 ambiguous hai aur chhota attempt cap maangta hai, andha bharosa nahi. Non-retryable error ko retry karna safalta ke zero chance ke saath shudh extra load hai.
+
+### Timeouts aur deadlines retries ke saath jodte hain
+
+Bina per-attempt timeout ke retry policy pehli attempt par hamesha ke liye atak sakti hai aur kabhi retry hi na kare. Bahut chhota timeout apna jaal hai: client haar maan kar retry karta hai jabki server abhi kaam kar raha hai, toh ek request do overlapping executions ban jaati hai — isiliye non-idempotent `POST` ko retry karne ke liye idempotency key chahiye (idempotency chapter). Poore operation ke liye overall deadline rakho aur jab agla attempt usmein fit na ho toh retry band karo. Example: 300 ms timeout wale 5 attempts aur 1,500 ms jodne wale backoff caps zyada se zyada 5 × 300 + 1,500 = 3,000 ms le sakte hain; caller ki deadline 2,000 ms hai toh woh policy kagaz par hi bahut dheemi hai.
+
+Retries chhote jhatke sambhalti hain; band padi dependency nahi sambhalti. Woh circuit breaker ka kaam hai — call band karo, fast fail karo, kabhi-kabhi probe karo — jo agla chapter hai. Retries, breaker aur budget standard trio hai.
+
+### Trade-offs
+
+| Row | Turant retry | Fixed delay | Exponential, bina jitter | Exponential + full jitter |
+| --- | --- | --- | --- | --- |
+| Sangharsh karte server par load | Sabse zyada, turant | Faila lekin synchronised | Faila, phir bhi synchronised | Faila aur desynchronised |
+| Chhoti failure se recovery | Sabse tez | Ek fixed delay | Pehle tez, baad mein dheere | Average mein tez, cap ki aadhi |
+| Storm ka khatra | Gambheer | Zyada | Beech ka | Chaaron mein sabse kam |
+| Kab use karein | Network par lagbhag kabhi nahi | Simple internal jobs | Ek client, fleet effect nahi | Clients ki fleet, shared dependency |
+| Aam galti | Retry storm | Sab ek hi tick par retry karte hain | Har cap par synchronised lehrein | Cap aur deadline bhool jaana |
+
+Kaunsa chunein? Full jitter ke saath exponential backoff, chhota attempt cap, per-attempt timeout, overall deadline aur retry budget — aur call chain ki sirf ek layer par retry.
+
+### Failure modes aur unke ilaaj
+
+**Retry storm.** Ek failure har client ko saath retry karati hai, aur retries server ko asli fault saaf hone ke baad bhi dabaye rakhti hain. Ilaaj: full jitter ke saath backoff, attempt caps aur retry budget.
+
+**Layered amplification.** Client, gateway aur service har ek 3 baar retry karte hain, ek request ko zyada se zyada 64 bana kar. Ilaaj: ek layer par retry karo; andar wali layers fast fail karein aur deadline ke malik ko tay karne dein.
+
+**Non-idempotent POST retry karna.** Pehli attempt sach mein succeed hui thi lekin timeout ho gayi, toh retry doosra order ya charge banati hai. Ilaaj: request par idempotency key, ya creates ko andha retry mat karo.
+
+**Permanent errors retry karna.** Validation aur auth failures load jodte hue bilkul waisi dohraati hain. Ilaaj: errors classify karo; sirf transient retry karo, aur 429 par `Retry-After` ka samman karo.
+
+**Timeout nahi, ya bina deadline ke timeout.** Attempts atakti hain, ya retries caller ke parwah chhodne ke bahut baad tak chalti hain. Ilaaj: per-attempt timeout ke saath overall deadline jo aage ki retries cancel kare.
+
+**Server ke ishare ko nazarandaaz karna.** Server `Retry-After` ke saath 503 bhejta hai, aur clients phir bhi pehle retry karte hain. Ilaaj: `Retry-After` ko minimum wait maano, phir uske upar jitter jodo.
 
 ## Example
 
-Interview mein **brute**, **better**, aur **optimal** ke order mein samjhao:
+### Estimation: 64 guna worst case
 
-- **Brute:** Bina kisi cap aur pause (`0 ms` wait) ke tight `while` loop mein turant retry karna. Har transient error `10x` thundering herd banata hai, worker threads bhar jaate hain, aur downstream service uth hi nahi paati.
-- **Better:** Fixed ya deterministic exponential backoff (`1, 2, 4, 8` kul `15` units) ke saath `max_attempts = 4` lagana. Load samay par failta hai, par jo callers ek saath fail hue the woh phir bhi ek saath waves mein retry karte hain, aur dheeme callers apni request deadline paar kar jaate hain.
-- **Optimal:** **Exponential backoff with Full Jitter** ko **per-request deadline / retry budget** (`budget = 7` par `3` retries ke baad stop), mutations par **idempotency keys**, aur fleet-wide retry ratio `10%` se upar jaane par **client-side retry budget** ke saath jodo.
+3 layers, har ek zyada se zyada 3 retries: har layer 4 attempts. Ek original sabse gehri service tak 4 × 4 × 4 = 64 baar pahunch sakta hai; outage mein 100 users par zyada se zyada 6,400 attempts, jab service sabse kam kaabil hai. Do layers se retries hatane par 4 per original, kul 400 — configuration se solah guna kami. 10% budget aur cap karta hai: 100 originals par sirf 10 retries.
 
-:::diagram
-title: Jitter aur retry budget ke saath exponential backoff thundering herd rokta hai
-caption: Callers ko transient 503 milta hai, woh exponential backoff aur jitter ke saath rukte hain, aur 3 attempts mein 7 ka budget khatam hone par 8-unit wait shuru kiye bina ruk jaate hain.
-lane: client caller | retry budget (7) | backoff + jitter | downstream api
-:::
+Pehla program woh amplification ginata hai. Output padhne se pehle sabse gehri layer ke attempts guess karo.
 
-Yahan retryable `503` HTTP response, client retry policy YAML, aur retry-budget telemetry payload hai:
-
-```http
-HTTP/1.1 503 Service Unavailable
-Retry-After: 2
-Content-Type: application/json
-
-{
-  "error": "upstream_overloaded",
-  "retryable": true
+```java RetryAmplificationDemo.java run
+// Retries at stacked layers multiply, they do not add.
+public class RetryAmplificationDemo {
+    public static void main(String[] args) {
+        int retriesPerLayer = 3;
+        int attemptsPerLayer = 1 + retriesPerLayer;
+        int layers = 3;
+        int perOriginal = 1;
+        for (int layer = 1; layer <= layers; layer++) {
+            perOriginal *= attemptsPerLayer;
+            System.out.println("after layer " + layer
+                + ": attempts per original=" + perOriginal);
+        }
+        int originals = 100;
+        System.out.println("originals=" + originals
+            + ", worst-case deepest attempts=" + originals * perOriginal);
+        System.out.println("retry at one layer only: worst-case="
+            + originals * attemptsPerLayer);
+    }
 }
 ```
 
-```yaml
-retry_policy:
-  base_wait_sec: 1
-  multiplier: 2
-  max_wait_sec: 8
-  jitter: full
-  total_wait_budget_sec: 7
-  retryable_statuses: [429, 502, 503, 504]
-  non_retryable_statuses: [400, 401, 403, 404, 422]
+**Expected output** (haath se trace kiya; build is program ko chalata hai)
+
+```output
+after layer 1: attempts per original=4
+after layer 2: attempts per original=16
+after layer 3: attempts per original=64
+originals=100, worst-case deepest attempts=6400
+retry at one layer only: worst-case=400
 ```
 
-```json
-{
-  "request_id": "req_904",
-  "idempotency_key": "idem_771a",
-  "attempts": 3,
-  "waits_used": [1, 2, 4],
-  "budget_remaining": 0,
-  "outcome": "STOPPED_AT_BUDGET"
+Doosra program backoff caps aur average full-jitter sleep print karta hai, jo cap ki aadhi hoti hai. Padhne se pehle aakhiri cap guess karo.
+
+```java BackoffJitterDemo.java run
+// Exponential caps with full jitter: sleep is uniform in [0, cap].
+public class BackoffJitterDemo {
+    public static void main(String[] args) {
+        int baseMs = 100;
+        int ceilingMs = 2000;
+        int totalAverageMs = 0;
+        for (int attempt = 0; attempt < 6; attempt++) {
+            int cap = Math.min(ceilingMs, baseMs * (1 << attempt));
+            int averageSleep = cap / 2; // full jitter averages half the cap
+            totalAverageMs += averageSleep;
+            System.out.println("retry " + (attempt + 1) + ": cap=" + cap
+                + "ms, average sleep=" + averageSleep + "ms");
+        }
+        System.out.println("total average wait=" + totalAverageMs + "ms");
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Full 4-wait backoff sum | Waits `1, 2, 4, 8` (`base = 1`, `mult = 2`) | Kul wait = `15` units |
-| Budget-capped retries | `budget = 7`, waits `1, 2, 4` (`+8 > 7`) | `3` tries, `7` used (`8` skipped) |
-| Tighter budget cap | `budget = 6`, waits `1, 2` (`+4 = 7 > 6`) | `2` tries, `3` used (`4` skipped) |
-| Retry storm amplification | `3` tiers har ek `3x` retry (`3^3`) | Database par `27x` load spike |
-| Full Jitter wave spread | `1,000` failed callers, `max_wait = 8 s` | `1,000` retries `0–8 s` mein failte hain |
+**Expected output** (haath se trace kiya; build is program ko chalata hai)
+
+```output
+retry 1: cap=100ms, average sleep=50ms
+retry 2: cap=200ms, average sleep=100ms
+retry 3: cap=400ms, average sleep=200ms
+retry 4: cap=800ms, average sleep=400ms
+retry 5: cap=1600ms, average sleep=800ms
+retry 6: cap=2000ms, average sleep=1000ms
+total average wait=2550ms
+```
 
 ## Dry run
 
-Ek caller ko trace karo jiska `budget = 7`, `wait = 1`, `used = 0`, aur `tries = 0` hai aur use `503 Service Unavailable` milta hai:
-- **Attempt 1 fail:** Check `used + wait = 0 + 1 <= 7` (fit hai). `1` unit wait karo (`used = 1`, `tries = 1`, agla `wait = 2`).
-- **Attempt 2 fail:** Check `1 + 2 = 3 <= 7` (fit hai). `2` units wait karo (`used = 3`, `tries = 2`, agla `wait = 4`).
-- **Attempt 3 fail:** Check `3 + 4 = 7 <= 7` (fit hai). `4` units wait karo (`used = 7`, `tries = 3`, agla `wait = 8`).
-- **Attempt 4 fail:** Check `7 + 8 = 15 > 7` (budget se bahar). Caller `8` units wait kiye bina turant ruk jaata hai aur apne upstream caller ko error lautata hai.
+Pehla program: attempts per layer 1 + 3 = 4 hai. 3 layers mein multiply karne se 4, phir 16, phir 64 attempts per original request sabse gehri service par bante hain. 100 originals par yeh 6,400 worst-case attempts hain. Sirf ek layer par retry karne se 4 per original, kul 400, bante hain.
 
-Agar budget `6` hota, to attempt 3 par `3 + 4 = 7 > 6` hota aur caller `2` tries (`used = 3`) par ruk jaata. Dhyaan rahe ki `5xx` aur `429` retry hote hain, jabki `400 Bad Request` ya `401 Unauthorized` bina budget kharch kiye turant fail hote hain.
+Doosra program: caps 100 ms base se double hote hain — 100, 200, 400, 800, 1,600 — aur chhatha 3,200 hota lekin 2,000 ms ceiling use 2,000 par rokti hai. Full jitter 0 aur cap ke beech uniformly sota hai, isliye averages caps ki aadhi hain: 50, 100, 200, 400, 800, 1,000, chhah retries mein kul 2,550 ms average wait jod kar.
 
 ## Common mistakes
 
-- `400 Bad Request`, `401 Unauthorized`, ya `404 Not Found` jaise `4xx` client errors ko retry karna jo dobara chalane par bhi kabhi pass nahi honge.
-- Bina jitter ke deterministic exponential backoff (`1, 2, 4, 8`) lagana, jisse saare failed clients ek hi wave mein dobara takrate hain.
-- Multi-tier call chain (`API -> Service A -> Service B`) ke har hop par retry lagana, jisse traffic `3^3 = 27x` badh jaata hai.
-- Bina `Idempotency-Key` ke non-idempotent `POST` mutations retry karna, jisse duplicate orders ya double charges ban sakte hain.
-- Single-attempt socket timeout ko total retry budget samajh lena; tail latency bound karne ke liye dono limits chahiye.
+- Bina delay ke turant retry karna, taaki sangharsh karta server aur zor se pite.
+- Bina jitter ke exponential backoff, taaki poori fleet synchronised lehron mein retry kare.
+- Call chain ki har layer par retry karna, attempts ko jodne ki jagah multiply karke.
+- 400 aur 403 responses retry karna jo har baar bilkul waisi fail hongi.
+- Per-attempt timeout nahi, taaki pehli attempt atke aur retry kabhi ho hi na.
+- Bina idempotency key ke payment POST retry karna, ek timeout ko do charges bana kar.
 
 ## Summary
 
-- **Backoff math:** `1, 2, 4, 8` ko double karke jodne par `15` units bante hain, jo load ko pehli failure se door failata hai.
-- **Budget cap:** `7` ke total wait budget mein sirf `1, 2, 4` fit hote hain (`3` tries, `7` used), aur `8`-unit wait shuru hi nahi hota.
-- **Jitter zaroori hai:** Full Jitter lagane se hazaaron concurrent callers ki synchronized retry waves toot jaati hain.
-- **Retryable vs. fatal:** Transient `429`/`503`/`504` errors ko idempotency keys ke saath retry karo, aur `400`/`401`/`404` par turant fail karo.
-- **Amplification guard:** Har tier par retry budgets rakho taaki cascading retries `1x` outage ko `27x` storm na bana dein.
+- **Retries layers mein multiply hoti hain.** 3 layers mein har ek par teen retries zyada se zyada 4 × 4 × 4 = 64 attempts per original request hain; sirf ek layer par retry karo.
+- **Backoff aur full jitter load failaate hain.** Caps base se ceiling tak double hote hain, aur [0, cap] mein uniformly sona cap ki aadhi average deta hai aur clients ko desynchronise karta hai.
+- **Budgets fleet ko cap karte hain.** Retries ko traffic ke chhote hisse, jaise 10%, tak allow karna outage ko khud banaye storm banne se rokta hai.
+- **Sirf transient errors retries ke layak hain.** Timeouts aur 502/503/504 haan; validation aur auth failures nahi; 429 `Retry-After` ka intezaar karta hai.
+- **Timeouts aur deadlines policy ko baandhte hain.** Per-attempt timeout, overall deadline, aur creates ke liye idempotency key retries ko atakne ya kaam dohraane se rokte hain.
+
+Agla, circuit-breaker chapter saathi pattern cover karta hai: band padi dependency ko retry karne ki jagah use call karna band karo.
 
 ## Practice
 
-1. `base_wait = 1` aur `multiplier = 2` ke saath, `6` units ke total wait budget mein kitne retries fit honge aur kitna budget use hoga?
+1. Do layers har ek zyada se zyada 2 baar retry karti hain. Outage ke dauraan ek original request aati hai. Sabse gehri service par worst-case attempts kitne hain, aur sirf ek layer retry kare toh kya banta hai?
 
 :::answer
-`2` tries fit hongi (`1 + 2 = 3` units use hue). Teesri wait `4` ki hogi jisse `used = 3 + 4 = 7` ho jaayega jo `6` ke budget se zyada hai, isliye caller `2` tries aur `3` units par ruk jaata hai.
+Har layer zyada se zyada 3 attempts karti hai, toh do layers 3 × 3 = 9 attempts per original deti hain. Sirf ek layer par retry karne se 3 bante hain. Bachat multiplication hatane se aati hai, chhote delays se nahi.
 :::
 
-2. Bina jitter ke deterministic exponential backoff (`1 s, 2 s, 4 s`) abhi bhi traffic spikes kyun paida karta hai?
+2. Base backoff 50 ms hai, ceiling 400 ms, full jitter. Pehli paanch retries ke caps aur har ek ki average sleep likho.
 
 :::answer
-Agar `100 ms` ke outage mein `1,000` callers ek hi pal fail hon, to sabhi `1,000` bilkul `1 s` soyenge, phir `t = 1 s` par ek saath uthenge, aur phir `t = 3 s` par—synchronized waves banate hue. Jitter un wake-ups ko interval mein randomly faila deta hai.
+Caps double hote hain: 50, 100, 200, 400, phir ceiling 400 rokti hai. Average full-jitter sleeps caps ki aadhi hain: 25, 50, 100, 200, 200 ms.
 :::
 
-3. Agar Service A `3` baar, Service B `3` baar, aur Service C `3` baar slow database par retry kare, to worst-case query amplification kya hogi?
+3. Ek service ko window mein 2,000 original requests milti hain aur retry budget 10% hai. Ek dependency fail hoti hai aur har request 3 retries chahti hai. Budget kitni retries allow karta hai, aur baaki ka kya hota hai?
 
 :::answer
-Har ek incoming request ke liye database par `3 × 3 × 3 = 27x` queries aayengi—isliye retries mukhya roop se edge par ya strict per-request deadlines aur fleet retry budgets ke saath lagaye jaate hain.
+Budget window mein 200 retries allow karta hai. Woh tokens kharch hote hi aage ki failures bina retry ke turant surface hoti hain, dependency ko bacha kar aur callers ke liye fast fail karke.
+:::
+
+4. Ek call ka per-attempt timeout 250 ms hai, zyada se zyada 4 attempts, aur unke beech backoff caps 100, 200, 400 ms hain. Worst-case kul samay kya hai, aur kya woh 1,500 ms deadline mein fit hota hai?
+
+:::answer
+Attempts zyada se zyada 4 × 250 = 1,000 ms aur waits zyada se zyada 100 + 200 + 400 = 700 ms lete hain, kul 1,700 ms worst case. Woh 1,500 ms deadline mein fit nahi hota; ek attempt kaato, timeout chhota karo, ya caps ghatao.
 :::
 
 ## Interview Q&A
 
 :::qa
-Per-attempt timeout aur retry budget mein kya farq hai?
+Retries outage ko aur bura kyun bana sakti hain?
 ---
-Per-attempt timeout yeh bound karta hai ki ek akeli network call kitni der latak sakti hai (jaise `500 ms`). Retry budget sabhi attempts ke kul time ya retry volume (`1 + 2 + 4 = 7`) ko bound karta hai, taaki caller apne overall SLA ke andar jawab de sake.
+Bolo: "Retries bilkul tab load jodti hain jab server sangharsh kar raha hai, aur stacked policies multiply hoti hain: 3 layers mein har ek par 3 retries zyada se zyada 64 attempts per original request hain. Synchronised retries fault saaf hone ke baad bhi server ko dabaye rakhti hain. Backoff, jitter, budgets aur ek layer par retry ilaaj ko beemari se chhota rakhte hain."
 :::
 
 :::qa
-Client ko kaun se HTTP status codes retry karne chahiye aur kaun se kabhi nahi?
+Full jitter kya hai aur kyun use karte hain?
 ---
-Transient failures retry karo jaise `429 Too Many Requests` (`Retry-After` maante hue), `502 Bad Gateway`, `503 Service Unavailable`, aur `504 Gateway Timeout`. Deterministic client errors jaise `400`, `401`, `403`, `404`, ya `422` kabhi retry mat karo.
+Bolo: "Exponential backoff har attempt par wait cap double karta hai; full jitter zero aur us cap ke beech uniform random samay sota hai, cap ki aadhi average ke saath. Bina jitter ke, saath fail hue saare clients lehron mein saath retry karte hain. Jitter fleet ko poori window mein faila deta hai."
 :::
 
 :::qa
-Exponential backoff mein Full Jitter kaise kaam karta hai?
+Kaunsi errors retry karte ho, aur kaunsi nahi?
 ---
-Poori deterministic `wait = min(cap, base * 2^attempt)` sone ke bajaye, Full Jitter `random(0, wait)` sota hai. Isse average wait time aadha hota hai aur concurrent callers `[0, wait]` window mein sabse zyada failte hain.
+Bolo: "Main transient failures retry karta hoon: timeouts, connection resets, 502, 503 aur 504, aur 429 sirf Retry-After ke baad. Main 400, 401 aur 403 jaisi validation ya auth failures retry nahi karta, kyunki wahi request wahi jawab laati hai. Ambiguous 500s ko chhota attempt cap milta hai."
 :::
 
 :::qa
-Writes ko retry karte waqt idempotency keys mandatory kyun hoti hain?
+Timeouts aur deadlines retries ke saath kaise jodte hain?
 ---
-Timeout ka matlab hai client ko pata nahi ki server tak request pahunchi hi nahi, beech mein crash hui, ya kaam poora karke response kho gaya. `Idempotency-Key` bhejne se server retry ko safely deduplicate kar paata hai bina double charge ya duplicate record banaye.
+Bolo: "Har attempt ko apna timeout chahiye, warna pehli attempt hamesha atak sakti hai. Poore operation ko deadline chahiye, aur retries tab rukti hain jab agla attempt usmein fit na ho. Bahut chhota timeout kaam bhi dohraata hai, isliye creates ko retry se pehle idempotency key chahiye."
 :::
 
 :::qa
-Deep microservice call graph mein retry amplification kaise rokte hain?
+Retry budget kya hai, aur attempt cap se kaise alag hai?
 ---
-Call chain mein niche tak request deadline (`x-request-deadline`) bhejo taaki andar ki services kam time bachne par retry skip karein, aur fleet-wide retry budget (jaise retries ko kul traffic ke `10%` par cap karna) lagao ya sirf ek hi layer par retry karo.
+Bolo: "Attempt cap ek request ko seemit karta hai; budget fleet ko seemit karta hai, example ke liye window mein original traffic ke 10% tak retries. Budget kharch hote hi failures turant surface hoti hain. Yeh mari hui dependency ko pitne se rokta hai, normal samay mein asli jhatkon ko retry karte hue."
 :::
 
 ## Problems
 
-Exponential backoff, jitter, aur retry budgets par yeh official docs padho:
+Is course ke peeche ke official docs:
 
-1. [AWS SDK Retries and Exponential Backoff](https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html)
-2. [AWS Builders' Library: Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
-3. [HTTP 503 Service Unavailable (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503)
-4. [HTTP Retry-After Header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
-5. [HTTP Semantics — Idempotent Methods (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods)
-6. [DynamoDB Error Retries and Exponential Backoff](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html#Programming.Errors.RetryAndBackoff)
+1. [HTTP status codes (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+2. [Retry-After header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
+3. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+4. [SQS visibility timeout (AWS)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+5. [Idempotent (MDN glossary)](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent)
+6. [429 Too Many Requests (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)

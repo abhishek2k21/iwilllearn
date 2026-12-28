@@ -1,158 +1,277 @@
 ---
-title: Pagination
+title: "Pagination"
 slug: pagination
 section: system-design
-description: Offset 100000 aur page 20 milkar 100020 rows scan karte hain, jabki keyset cursor sirf 20 padhta hai.
-tags: [pagination, offset, cursor]
-code: none
+description: "Offset drift aur deep-page cost banam keyset cursors: tiebreaker ke saath stable sort keys, opaque cursors, bina COUNT ke has_more, aur offset kab theek hai."
+tags: ["pagination","offset","cursor"]
+code: java
 ---
 
 ## Why it matters
 
-Gehri page pe API dheemi lagti hai, jabki screen pe sirf 20 rows dikhti hain. Interviewer poochta hai ki database ne asal mein kitni rows scan ki, sirf itni nahi jitni UI tak pahunchi. Asli system mein chhoti admin table ka page 5 offset se theek chalta hai, par public feed pe page 5000 atak jaata hai. Is lesson ke model mein—100,000 rows skip karke 20 ka page—offset 100,020 rows chhuta hai, jabki cursor sirf 20 padhta hai. Yeh numbers dono paths ko compare karne ki assumptions hain, kisi production app ka naapa hua benchmark nahi.
+Register ko har baar upar se ginkar padhna page 2 par kaam karta hai, page 5,000 par fail hota hai — aur beech mein line insert ho jaaye toh ek line do baar padh lete ho. Pagination ki wahi do problems hain: deep pages dheemi, aur badalta data pages ko drift karata hai.
+
+Sab kuch ek saath return karne wali API database, network aur phone ko overload karti hai. Pages mein baantna size theek karta hai, lekin niyam tay karta hai ki deep pages tez rahengi ya nahi aur duplicates ya gaps dikhenge ya nahi. Interviewer cost aur drift dono chahta hai. Asli job mein yeh feeds, order history, search results aur admin tables par dikhta hai.
 
 ## Definition
 
-Pagination ek bade result set ko chhote tukdon mein baantta hai taaki na database aur na client ko poori table ek saath bhejni pade. Is lesson mein har page ka size 20 rows hai.
+Pagination ek bade result set ko chhote pages mein baantta hai, isliye har request sirf ek tukda return karti hai — yahan, ek baar mein 20 rows.
 
-Do mukhya tarike hain:
+Offset pagination gini hui rows skip karta hai: size 20 ke saath page `P` par `OFFSET (P-1) × 20 LIMIT 20` chalta hai. Cursor (keyset) pagination return hui aakhri row ki sort key yaad rakhta hai, aur agli query us key ke sakhti se baad wali rows maangti hai. Cursor wahi yaad rakhi position hai, jo aam taur par client ko opaque token ke roop mein bheji jaati hai.
 
-- **Offset pagination** `N` rows skip karta hai (`OFFSET 100000 LIMIT 20`) aur phir agli 20 deta hai. Page `P` aur size `20` ke liye skip `(P - 1) * 20` hai. Page 1 pe offset `0` hai. Page 5001 pe offset `100000` hai, isliye database `20` rows dene ke liye `100020` rows chalta hai.
-- **Cursor (keyset) pagination** pichhle page ki aakhri row ka unique, stable sort key yaad rakhta hai (jaise `id` ya `(created_at, id)`). Agla query us key ke bilkul baad se `LIMIT 20` maangta hai, aur bina koi row skip kiye sirf 20 index entries padhta hai.
+Chhota example: rows newest pehle sorted hon toh page 1 ids 30 se 11 tak deta hai. Offset page 2 bees rows skip karke agli 20 deta hai. Cursor page 2 iski jagah kehta hai "id 11 ke baad wali rows" aur agli 20 seedha padhta hai.
 
-`ORDER BY` mein unique tie-breaker na ho to offset galti bhi karta hai: agar user ke page 2 pe jaate waqt nayi row insert ho jaaye, to rows khisak jaati hain aur client ko duplicate ya missing items dikhte hain. B-tree index hone par bhi offset ko skip ki gayi entries ginni padti hain.
+### Offset banam cursor, ek table
+
+| Row | Offset pagination | Cursor (keyset) pagination |
+| --- | --- | --- |
+| Kaise kaam karta hai | `(page-1) × size` rows skip karo, phir `size` rows lo | Aakhri row ki sort key yaad rakho; uske sakhti se baad wali rows lo |
+| Deep-page cost | Depth ke saath badhti hai: offset 100,000 bees return karne ke liye 100,020 rows chhuta hai | Sthir rehti hai: key tak seek karke 20 rows padhta hai, ya `has_more` ke liye 21 |
+| Inserts/deletes ke neeche | Rows shift hoti hain, isliye users ko pages ke beech duplicates dikh sakte hain ya rows miss ho sakti hain | Position value hai, ginti nahi, isliye cursor se pehle ke inserts agla page shift nahi karte |
+| Page 500 par jump | Aasaan: offset seedha hisaab karo | Support nahi; jaane hue cursor se page-by-page chalte ho |
+| Kul ginti | `total_pages` dikhana natural hai, lekin ginna apni cost hai | Aam taur par chhod di jaati hai; exact totals ki jagah `has_more` dikhao |
+| Zarooratein | Stable `ORDER BY`; chalne ke liye unique key sakhti se zaroori nahi | Tiebreaker ke saath unique, sortable, stable key, behtar hai indexed ho |
+
+Kaunsa chunein? Feeds, infinite scroll, aur har us list ke liye cursors use karo jismein users gehra chalte hain. Chhoti, bounded lists ke liye offset rakho jahan numbered page par jump hi product ki zaroorat hai.
+
+### Drift: badlav ke neeche duplicates aur gaps
+
+Offset positions ginta hai, aur positions hilti hain. Maan lo page size 3 hai aur newest pehle sorted rows ids 10, 9, 8, 7, 6, 5 hain. Page 1 deta hai 10, 9, 8. Ab nayi row, id 11, saamne insert hoti hai, isliye list 11, 10, 9, 8, 7, 6, 5 hai. Offset page 2 teen rows (11, 10, 9) skip karke 8, 7, 6 deta hai — id 8 dono pages par aata hai. Delete ulta problem karta hai: page 1 ke baad id 10 delete ho jaaye toh list 9, 8, 7, 6, 5 banti hai, offset page 2 nau, aath, saat skip karke 6, 5 deta hai, isliye id 7 kabhi dikhta hi nahi. Cursor page 2 id 8 ke baad wali rows maangta hai aur dono haal mein 7, 6, 5 deta hai, kyunki cursor value ka naam leta hai, position ka nahi.
+
+Cursor stability ki shartein hain. Sort key unique ho, ya tiebreaker se unique bane: sirf `created_at` tab fail hota hai jab do rows timestamp share karein, kyunki "is timestamp ke baad" tied rows skip kar dega. `ORDER BY` aur cursor condition dono mein `(created_at, id)` use karo, taaki order total ho. Key stable bhi ho: walk ke beech sort-key update ho jaaye toh row cursor ke paar hil sakti hai. Filter sort se match ho, warna seek efficient nahi hoga (yeh indexing chapter mein seekhoge).
+
+### Deep offset, kul ginti aur cursor opacity
+
+Deep offset dheema hai kyunki database har skipped row chal kar girata hai, index hone ke baad bhi. Index sort se bachaata hai, lekin engine 100,000 index entries ginkar chalta hai ki row 100,001 kahan hai; standard B-tree filtered ranges ke subtree counts nahi rakhta. Isliye offset 100,000 bees return karne ke liye 100,020 rows chhuta hai, jabki cursor 20 padhta hai — `has_more` ke liye 21.
+
+Exact totals alag cost hai: bade filtered set par `SELECT COUNT(*)` page query jitna hi scan kar sakta hai, aur ginti pages ke beech badalti bhi rehti hai. Cursor APIs aam taur par use chhod deti hain — `limit + 1` rows laao aur extra row se `has_more` set karo. Approximate total cached counter ya table statistics se aa sakta hai, approximate bolkar.
+
+Cursor token opaque hona chahiye: key ko encode karo, jaise `created_at:id` ka base64, taaki clients use bina parse kiye ya values ghade wapas bhejein, aur backend baad mein format badal sake. Opacity security nahi hai — base64 encoding hai, encryption nahi — isliye forged cursor data leak kar sakta ho toh server ko query authorize karni hi hogi aur woh token sign kar sakta hai.
+
+### Offset kab theek hai
+
+Offset sahi hai jab list chhoti ya bounded ho aur users numbered pages par jump karte hon: kuch sau rows wali admin table ya page links wali report. Maximum page cap se guard karo taaki client page 1,000,000 maangkar bada scan na kara sake. Galti unbounded feed ke liye offset use karna hai.
+
+### Failure modes aur ilaaj
+
+Pages ke beech duplicate ya missing rows offset drift ya non-unique sort key se aati hain. Ilaaj: `(created_at, id)` par cursor pagination, `ORDER BY` aur cursor condition mein wahi pair.
+
+Dheemi deep pages bade offsets se aati hain. Ilaaj: deep walks ke liye cursors, offset endpoints ke liye page cap, aur sort aur filter se match karta index.
+
+Mehngi totals har request par `COUNT(*)` se aati hain. Ilaaj: `has_more` ke liye `limit + 1`; approximate counts sirf zaroorat par.
+
+Forged cursors token edit karne se aate hain. Ilaaj: server par validate karo, sign karo jab tampering important ho.
 
 ## Example
 
-System design interview mein pagination ko **brute**, **better**, aur **optimal** ke order mein samjho:
+### Estimation: chhui hui rows
 
-- **Brute:** Poori list ek saath `SELECT * FROM orders ORDER BY created_at DESC` se bina limit ke bhej dena, ya bina index wale timestamp pe `OFFSET (P - 1) * 20 LIMIT 20` chalana. Gehri pages pe database har request pe 100,000 rows scan karke fek deta hai, aur concurrent inserts se duplicate rows aati hain.
-- **Better:** `(created_at DESC, id DESC)` pe composite index lagao aur admin screens ke liye shallow page cap (jaise `P <= 50`) rakho jahan seedhe page number pe jaana zaroori ho. Index full sort bachata hai, par gehri pages pe skip entries phir bhi ginni padti hain.
-- **Optimal:** Public feeds aur infinite scroll ke liye **keyset cursor pagination** use karo, jisme opaque base64 cursor `(created_at, id)` hota hai. Har request seedha B-tree index mein seek karti hai aur depth chahe jo ho, constant time mein sirf `LIMIT 20` (ya `has_more` ke liye `21`) rows padhti hai.
+Page size 20 ke saath page 1 ka offset 0 hai aur woh 20 rows chhuta hai. Page 5001 ka offset `(5001-1) × 20 = 100,000` hai, isliye offset 100,000 skipped + 20 returned = 100,020 rows chhuta hai, jismein 99.98% gir jaati hain. Usi depth par cursor request aakhri key tak seek karke 21 rows padhti hai — 20 return karne ke liye aur 1 `has_more` set karne ke liye — depth chahe jo ho. Yeh bataye page size ke neeche rows-touched counts hain, naapa hua latency benchmark nahi; asli samay row width, caching aur hardware par depend karta hai.
 
-:::diagram
-title: Offset skipped rows ginta hai jabki cursor seedha seek karta hai
-caption: Client page 5001 maangta hai. Offset 20 rows padhne se pehle 100,000 skipped entries ginta hai, jabki keyset cursor seedha aakhri id pe seek karke 20 rows padhta hai.
-lane: client | api gateway | keyset index | page of 20
-:::
+### Code mein drift
 
-Keyset cursor pagination ka HTTP contract aur SQL schema pattern yeh hai:
+Yeh program drift example ko model karta hai: page size 3, ids newest pehle sorted, pages ke beech ek insert. Yeh offset page 2 aur cursor page 2 saath-saath print karta hai. Pehle guess karo: offset ke neeche kaun sa id do baar aata hai?
 
-```http
-GET /v1/orders?limit=20&cursor=eyJjcmVhdGVkX2F0IjoiMjAyNi0wNS0wMVQxMDowMDowMFoiLCJpZCI6OTgyNDJ9 HTTP/1.1
-Host: api.example.com
-Accept: application/json
-```
+```java OffsetDriftDemo.java run
+import java.util.ArrayList;
+import java.util.List;
 
-```json
-{
-  "items": [
-    { "id": 98241, "created_at": "2026-05-01T09:59:58Z", "total_cents": 4900 }
-  ],
-  "next_cursor": "eyJjcmVhdGVkX2F0IjoiMjAyNi0wNS0wMVQwOTo1ODowMFoiLCJpZCI6OTgyMjJ9",
-  "has_more": true
+// Offset counts positions; a cursor names a value.
+public class OffsetDriftDemo {
+    static List<Integer> offsetPage(List<Integer> rows, int page, int size) {
+        int from = (page - 1) * size;
+        return rows.subList(from, Math.min(from + size, rows.size()));
+    }
+
+    static List<Integer> cursorPage(List<Integer> rows, int afterId, int size) {
+        List<Integer> out = new ArrayList<>();
+        for (int id : rows) {
+            if (id < afterId && out.size() < size) {
+                out.add(id);
+            }
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        List<Integer> rows = new ArrayList<>(List.of(10, 9, 8, 7, 6, 5));
+        System.out.println("offset page 1: " + offsetPage(rows, 1, 3));
+        System.out.println("cursor page 1: " + cursorPage(rows, 11, 3));
+
+        rows.add(0, 11); // a new row arrives at the front
+        System.out.println("after insert: " + rows);
+        System.out.println("offset page 2: " + offsetPage(rows, 2, 3));
+        System.out.println("cursor page 2 (after id 8): " + cursorPage(rows, 8, 3));
+
+        rows.remove(Integer.valueOf(11));
+        rows.remove(Integer.valueOf(10)); // now a delete instead
+        System.out.println("after delete: " + rows);
+        System.out.println("offset page 2: " + offsetPage(rows, 2, 3));
+        System.out.println("cursor page 2 (after id 8): " + cursorPage(rows, 8, 3));
+    }
 }
 ```
 
-```sql illustrative
--- Stable keyset pagination ke liye composite index
-CREATE INDEX idx_orders_created_id ON orders (created_at DESC, id DESC);
+**Expected output**
 
--- Keyset query: alag COUNT(*) ke bina has_more check karne ke liye 21 rows fetch karo
-SELECT id, created_at, total_cents
-FROM orders
-WHERE (created_at, id) < ('2026-05-01T10:00:00Z', 98242)
-ORDER BY created_at DESC, id DESC
-LIMIT 21;
+```output
+offset page 1: [10, 9, 8]
+cursor page 1: [10, 9, 8]
+after insert: [11, 10, 9, 8, 7, 6, 5]
+offset page 2: [8, 7, 6]
+cursor page 2 (after id 8): [7, 6, 5]
+after delete: [9, 8, 7, 6, 5]
+offset page 2: [6, 5]
+cursor page 2 (after id 8): [7, 6, 5]
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Page 1 rows scanned (offset) | `P = 1`, `size = 20`, `offset = 0` | `20` rows scanned |
-| Page 5001 rows scanned (offset) | `P = 5001`, `offset = 100,000`, `size = 20` | `100,020` rows scanned (`99.98%` bekaar) |
-| Page 5001 rows scanned (cursor) | Keyset `(created_at, id)` seek, `limit = 20` | `20` rows scanned (`O(log N + 20)`) |
-| `has_more` check ki cost | `COUNT(*)` ke bajaye `limit + 1` (`21` rows) lo | `1` extra row, full count bachta hai |
-| Concurrent insert drift | `ORDER BY` mein unique tie-breaker `id` | `0` duplicate ya skipped rows |
+Doosra program cursor token aur tiebreaker dikhata hai: do rows ek timestamp share karti hain, aur sirf `(created_at, id)` pair unhe order karta hai. Yeh ginne ki jagah `has_more` ke liye `limit + 1` rows bhi laata hai. Output padhne se pehle decoded cursor guess karo.
+
+```java CursorDemo.java run
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.List;
+
+// Opaque cursor over (created_at, id), limit+1 for has_more.
+public class CursorDemo {
+    record Row(long createdAt, int id) {}
+
+    public static void main(String[] args) {
+        // Sorted by created_at DESC, id DESC. Note the tied timestamp.
+        List<Row> rows = List.of(
+                new Row(100, 9), new Row(100, 8), new Row(99, 7),
+                new Row(98, 6), new Row(97, 5));
+        int limit = 2;
+
+        List<Row> fetched = rows.subList(0, limit + 1); // one extra row
+        boolean hasMore = fetched.size() > limit;
+        List<Row> page = fetched.subList(0, limit);
+        System.out.println("page ids: " + page.stream().map(Row::id).toList());
+        System.out.println("has_more: " + hasMore);
+
+        Row last = page.get(page.size() - 1);
+        String raw = last.createdAt() + ":" + last.id();
+        String cursor = Base64.getEncoder()
+                .encodeToString(raw.getBytes(StandardCharsets.UTF_8));
+        System.out.println("next_cursor: " + cursor);
+        String decoded = new String(Base64.getDecoder().decode(cursor),
+                StandardCharsets.UTF_8);
+        System.out.println("decoded (server side): " + decoded);
+
+        // Next page: rows strictly after (100, 8) in DESC order.
+        for (Row r : rows) {
+            boolean after = r.createdAt() < 100
+                    || (r.createdAt() == 100 && r.id() < 8);
+            if (after) {
+                System.out.println("next page candidate id: " + r.id());
+            }
+        }
+    }
+}
+```
+
+**Expected output**
+
+```output
+page ids: [9, 8]
+has_more: true
+next_cursor: MTAwOjg=
+decoded (server side): 100:8
+next page candidate id: 7
+next page candidate id: 6
+next page candidate id: 5
+```
 
 ## Dry run
 
-Maan lo ek client 20 items per page wali order feed ke page 5001 pe scroll karta hai. Offset pagination mein API `offset = (5001 - 1) * 20 = 100000` nikaalti hai aur `OFFSET 100000 LIMIT 20` bhejti hai. Database 100,000 index entries chalta hai, un sabko fekta hai, agli 20 rows padhta hai, aur 20 items lautata hai—kul 100,020 rows chhukar. Cursor pagination mein client pichhle response ka opaque `next_cursor` bhejta hai, jo `('2026-05-01T10:00:00Z', 98242)` pe decode hota hai. Database us tuple pe ek B-tree seek karta hai, `LIMIT 21` rows padhta hai, 21st row ko hata kar `has_more: true` set karta hai, 20th row ka `(created_at, id)` naye `next_cursor` mein encode karta hai, aur 20 rows lautata hai. Kul chhui gayi rows: 21, chahe user page 2 pe ho ya page 5001 pe.
+Pehle program mein dono tarike page 1 ke liye [10, 9, 8] dete hain. Id 11 saamne insert hone ke baad list [11, 10, 9, 8, 7, 6, 5] hai; offset page 2 teen rows skip karke [8, 7, 6] deta hai, isliye id 8 do baar dikhta hai, jabki cursor 8 se chhote ids maangkar bina duplicate [7, 6, 5] deta hai. Delete wale case mein list [9, 8, 7, 6, 5] hai; offset page 2 [6, 5] deta hai aur id 7 poori tarah skip ho jaata hai, jabki cursor abhi [7, 6, 5] deta hai. Cursor sthir hai kyunki woh value 8 ka naam leta hai, "chauthi row" wali position ka nahi.
+
+Doosre program mein page size 2 hai lekin teen rows laayi jaati hain, isliye bina kisi count query ke `has_more` true hai, aur ids 9 aur 8 return hote hain. Return hui aakhri row `(100, 8)` hai, jo opaque cursor `MTAwOjg=` ke roop mein encode hoti hai, jise server wapas `100:8` decode karta hai. Us pair ke sakhti se baad wali rows ids 7, 6 aur 5 hain; dhyaan do id 9 timestamp 100 share karta hai lekin uska id bada hai, isliye tiebreaker use sahi taur par pichhle page par rakhta hai, repeat ya skip nahi karta.
 
 ## Common mistakes
 
-- Sirf screen pe dikhne wali 20 rows bolna aur un 100,000 chhupi rows ko bhool jaana jo offset database se scan karwata hai.
-- `100,020` ko universal latency maanna, jabki yeh `offset = 100000, size = 20` ki row ginti hai.
-- `id` jaise unique tie-breaker ke bina sirf `created_at` pe sort karna, jisse ek hi timestamp pe duplicate ya missing rows aati hain.
-- Yeh sochna ki B-tree index lagane se offset `O(1)` ho jaayega: index jump tez karta hai, par skip entries phir bhi ginni padti hain.
-- Wahan cursor lagana jahan product ko seedhe page 5000 pe jump karna zaroori ho.
+- Bina tiebreaker sirf `created_at` se sort karna: tied timestamps page boundaries ko rows skip ya repeat karate hain.
+- Sirf 20 return hui rows report karna aur deep offset dwara database ko chalayi gayi 100,000 skipped rows ignore karna.
+- Sirf `total_pages` dikhane ke liye har page request par `COUNT(*)` chalana, jabki `limit + 1` `has_more` ka jawab deta hai.
+- Base64 cursor ko secure samajhna: woh encoding hai, encryption nahi, aur clients use decode ya forge kar sakte hain.
+- Wahan cursor pagination dena jahan product ko sach mein jump-to-page links chahiye, ya wahan offset jahan users unbounded feed scroll karte hain.
+- Sort key ko walk ke beech update hone dena, isliye row cursor ke paar hilkar do baar dikhti hai ya bilkul nahi.
 
 ## Summary
 
-- **Offset ki cost:** `100,000` rows skip karke `20` ka page maangne par database `100,020` rows chhuta hai, jabki user sirf `20` dekhta hai.
-- **Cursor ki speed:** Keyset pagination aakhri `(created_at, id)` ke baad seedha seek karta hai aur kisi bhi depth pe sirf `20` (ya `limit + 1`) rows padhta hai.
-- **Stable order:** `ORDER BY` mein hamesha `id` jaisa unique column rakho taaki concurrent inserts se pages ke beech rows na khiskein.
-- **Trade-off:** Chhoti admin lists ke liye offset seedha page jump (`P = 5001`) deta hai, jabki gehri public feeds aur infinite scroll ke liye cursor sahi hai.
-- **`COUNT(*)` se bacho:** Har page pe alag count query chalane ke bajaye `limit + 1` rows fetch karke `has_more` pata karo.
+- **Offset positions ginta hai.** Deep pages har skipped row chalti hain — offset 100,000 bees return karne ke liye 100,020 rows chhuta hai — aur inserts ya deletes pages ko duplicates aur gaps mein shift karte hain.
+- **Cursor value ka naam leta hai.** Aakhri key ke sakhti se baad wali rows seedha padhi jaati hain, isliye cost har depth par sthir rehti hai aur cursor se pehle ke badlav agla page shift nahi karte.
+- **Key total honi chahiye.** `ORDER BY` aur cursor condition dono mein `(created_at, id)` jaisa unique, stable, sortable pair use karo; akela timestamp kaafi nahi hai.
+- **Exact totals default mein chhodo.** `has_more` ke liye `limit + 1` rows laao; exact ginna tabhi karo jab UI ko chahiye aur set kaafi chhota ho.
+- **Offset ki jagah abhi hai.** Numbered pages wali chhoti bounded lists offset ke liye sahi hain, maximum page ya offset cap se guarded.
+
+Agla chapter realtime-transports hai, jo pages kheenchne se aage badhkar updates ko hote hi push karne par jaata hai.
 
 ## Practice
 
-1. Agar ek admin table `size = 20` use karti hai aur user page `10001` (`offset = 200000`) pe jump karta hai, to offset kitni rows scan karega aur keyset cursor kitni?
+1. Page size 25 hai aur user offset pagination se page 4001 kholta hai. Database kitni rows chhuta hai, aur `has_more` ke saath cursor kitni padhega?
 
 :::answer
-Offset `200,020` rows scan karega (`200,000` skipped + `20` returned). Keyset cursor pagination phir bhi sirf `20` rows (ya `has_more` ke liye `21`) scan karega kyunki woh seedha cursor key pe seek karta hai.
+Offset `(4001-1) × 25 = 100,000` hai, isliye database 100,000 skipped + 25 returned = 100,025 rows chhuta hai. Cursor 26 rows padhta hai: 25 return karne ke liye aur 1 extra `has_more` ke liye.
 :::
 
-2. Sirf `ORDER BY created_at DESC` pagination ke liye unsafe kyun hai, cursor ke saath bhi?
+2. Newest pehle sorted rows ids 20, 19, 18, 17, 16 hain, page size 2 hai. Page 1 dikhaya gaya, phir id 21 saamne insert hua. Offset page 2 kya deta hai, aur id 19 ke baad wala cursor kya deta hai?
 
 :::answer
-Do rows ka `created_at` timestamp bilkul ek jaisa ho sakta hai. `id` jaise unique tie-breaker ke bina database un tied rows ka order pakka nahi rakhta, aur `created_at < last_ts` wala cursor us timestamp ki baaki rows skip kar dega. `(created_at, id)` se order deterministic banta hai.
+Insert ke baad list 21, 20, 19, 18, 17, 16 hai. Offset page 2 do rows skip karke [19, 18] deta hai, id 19 repeat karke. Id 19 ke baad wala cursor [18, 17] deta hai, bina repeat ke.
 :::
 
-3. Bina `SELECT COUNT(*)` chalaye API UI ko kaise batayegi ki "Next" button dikhana hai ya nahi?
+3. Do orders `created_at = 500` share karte hain, ids 41 aur 40 ke saath, descending sorted. Cursor ko sirf timestamp ki jagah dono values kyun rakhni chahiye?
 
 :::answer
-Page size `20` ke liye `LIMIT 21` maango. Agar database `21` rows lautata hai to `has_more: true` set karke pehli `20` rows bhejo; agar `20` ya usse kam aayein to `has_more: false` set karo.
+Sirf `created_at < 500` wala cursor us tied row ko skip kar dega jo abhi dikhayi nahi gayi. `(500, 41)` rakhne se agli query us exact pair ke baad wali rows maang sakti hai, isliye id 40 kho jaane ki jagah agla return hota hai.
+:::
+
+4. Ek admin screen numbered page links ke saath 300 users list karti hai, aur koi page 15 se aage nahi jaata. Offset ya cursor, aur kaun sa guard jodoge?
+
+:::answer
+Offset, kyunki list bounded hai aur jump-to-page hi zaroorat hai. Maximum page ya offset cap jodo taaki client extreme page maangkar bada scan na kara sake.
 :::
 
 ## Interview Q&A
 
 :::qa
-Page number badhne ke saath `OFFSET 100000 LIMIT 20` dheema kyun hota jaata hai?
+Deep offset pagination dheemi kyun hoti hai?
 ---
-Sort column pe index hone par bhi database ko 100,000 index entries walk aur count karni padti hain tab jaakar woh 20 rows utha paata hai. Page 1 pe `offset = 0` hai aur 20 rows chhuti hain, jabki page 5001 pe `offset = 100000` hai aur 100,020 rows chhuti hain. Page jitna gehra hoga, har request pe utna hi bekaar kaam badhega.
+Bolo: "Database ko page ikattha karne se pehle har skipped row chal kar girani padti hai, sort column par index hone ke baad bhi. Size 20 ke saath offset 100,000 bees return karne ke liye 100,020 rows chhuta hai. Cursor seedha aakhri key tak seek karke sirf page padhta hai."
 :::
 
 :::qa
-Keyset cursor mein kya store hota hai, aur client ke liye ise opaque kyun rakhna chahiye?
+Offset pagination rows duplicate ya skip kaise karti hai?
 ---
-Cursor mein current page ke aakhri item ka exact sort-key tuple hota hai, jaise `(created_at, id)`. Ise opaque base64 token mein encode karne se clients SQL filter values ko parse ya forge nahi kar paate aur backend bina client tode cursor ka format badal sakta hai.
+Bolo: "Offset positions ginta hai, aur pages ke beech rows insert ya delete hone par positions hilti hain. Saamne insert sab kuch neeche shift kar deta hai, isliye page 1 ki aakhri row page 2 par repeat hoti hai. Cursor dekhi gayi aakhri value ka naam leta hai, isliye usse pehle ke badlav agla page shift nahi karte."
 :::
 
 :::qa
-Offset pagination kab abhi bhi sahi choice hoti hai?
+Cursor key kaisi honi chahiye?
 ---
-Offset un bounded internal ya admin dashboards ke liye theek hai jahan users ko numbered pages (1, 2, 3...) chahiye aur koi page 10 ya 50 se aage nahi jaata, ya jahan kul data chhota ho. API layer pe ek `max_offset` guard laga kar deep-page abuse roka ja sakta hai.
+Bolo: "Woh unique, sortable aur stable honi chahiye, `(created_at, id)` jaise tiebreaker ke saath jo `ORDER BY` aur cursor condition dono mein use ho. Akela timestamp rows tie hone par tootta hai. Clients ko bheja token opaque hai, lekin base64 encoding hai, security nahi."
 :::
 
 :::qa
-Kya B-tree index lagane se deep offset pagination theek ho jaati hai?
+Total pages ke liye COUNT(*) kaise bachaate ho?
 ---
-B-tree index mehnga full-table sort hata deta hai jo shallow pages mein madad karta hai, par standard B-trees filtered ranges ke liye subtree row counts nahi rakhte. Engine ko row 100,001 tak pahunchne ke liye phir bhi 100,000 leaf entries ginni padti hain.
+Bolo: "Main limit plus one rows laakar extra row ke hone se has_more set karta hoon, har request par poora filtered set ginne ki jagah. UI ko total chahiye toh approximate ya cached count use karke bolta hoon ki woh approximate hai. Badalte set par exact totals waise bhi turant purane ho jaate hain."
 :::
 
 :::qa
-Cursor-paginated feed mein `total_pages` kaise handle karte hain?
+Offset abhi sahi chunav kab hai?
 ---
-Aksar exact `total_pages` hata kar `has_more` ke saath infinite scroll ya "Load more" button dikhate hain. Agar dikhane ke liye approximate count chahiye, to har page pe `COUNT(*)` chalane ke bajaye table statistics (jaise PostgreSQL mein `reltuples`) ya cached approximate counter padho.
+Bolo: "Chhoti, bounded lists ke liye jahan users numbered pages par jump karte hain, jaise admin table, offset zyada simple aur kaafi sahi hai. Main maximum page cap karta hoon taaki koi bada scan na kara sake. Unbounded feeds aur deep scrolling ke liye main cursors use karta hoon."
 :::
 
 ## Problems
 
-Query planning, indexing, aur HTTP pagination semantics ko gehrai se samajhne ke liye yeh official docs padho:
+Is chapter ke peeche ke official references:
 
 1. [PostgreSQL LIMIT and OFFSET](https://www.postgresql.org/docs/current/queries-limit.html)
-2. [PostgreSQL Multicolumn Indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html)
-3. [PostgreSQL Row Constructor Comparisons](https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON)
-4. [DynamoDB Query Pagination](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html)
-5. [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
-6. [HTTP Link Header (RFC 8288)](https://www.rfc-editor.org/rfc/rfc8288.html)
+2. [PostgreSQL multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html)
+3. [PostgreSQL row constructor comparisons](https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON)
+4. [DynamoDB query pagination](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html)
+5. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+6. [HTTP Link header (RFC 8288)](https://www.rfc-editor.org/rfc/rfc8288.html)

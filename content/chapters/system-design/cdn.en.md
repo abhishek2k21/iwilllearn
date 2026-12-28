@@ -2,163 +2,273 @@
 title: "Content delivery network"
 slug: cdn
 section: system-design
-description: "Edge caching, Cache-Control headers, cache key scoping, and origin bandwidth savings math."
+description: "Edge caching with TTL and stale-while-revalidate, cache-key design, origin shielding, signed URLs, purge limits, and bandwidth math."
 tags: ["cdn","edge","origin"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-A large static file or cacheable response is slow when every byte travels from a distant origin server. A CDN (Content Delivery Network) places copies at edge PoPs (Points of Presence) geographically close to users, cutting round-trip time (RTT). The authoritative source machine is the origin. On an edge hit, the response returns in ~15 ms without touching the origin. On an edge miss, the request goes to the origin and the edge caches the response for subsequent users. In production, public images and JS bundles serve from the edge, while user-specific HTML must carry `Cache-Control: private` so one user's page is never served to another.
+A famous sweet shop keeps one kitchen, but opens small counters in every city so customers do not travel across the country for one box. A CDN is those counters: copies of your content sit near users, and the kitchen — the origin — is visited only when a counter runs out.
+
+Without a CDN, every image and script travels from one distant origin, so latency and origin bandwidth grow with every user. With a careless CDN, one user's private page can be served to another. The interviewer wants both: how the edge saves the origin, and how you keep private or fresh content safe. Where you'll see this in a real job: images, JS bundles, videos, and public API responses.
 
 ## Definition
 
-A CDN is a globally distributed network of edge servers that caches and serves content close to end users.
+A CDN (content delivery network) is a network of edge servers, called PoPs (points of presence), that cache copies of content close to users and serve them without touching the origin.
 
-The edge is the nearest PoP server receiving the client's request. The origin is the central application server or object store (such as S3) holding the source of truth. A cache hit means the edge has a valid copy and the origin sees zero requests. A cache miss means the edge lacks a fresh copy, so it fetches from the origin, returns it to the client, and stores it locally.
+The origin is the source of truth: your app server or object store. A hit means the edge had a fresh copy and the origin saw no request. A miss means the edge fetched from the origin, served the user, and stored a copy for the next user. TTL (time-to-live) says how long that copy stays fresh.
 
-The cache key determines which requests share a cached object, typically `(host, path, query)`. If a response varies by `Accept-Encoding` or `Authorization`, you need `Vary` or `Cache-Control: private`. Invalidation (purging) asks global edge PoPs to drop stale copies, which is slower than deleting a single Redis key because it must propagate across cities.
+Tiny example: the first Mumbai user to ask for a hero image misses and waits for the origin; the next thousand Mumbai users hit the edge copy.
 
-The requirement is clear: serve public assets fast to distant users while saving origin bandwidth, and never cache personalized responses on a shared edge.
+### Static, dynamic, and private content
+
+| Row | Static assets | Cacheable dynamic | Private or personalized |
+| --- | --- | --- | --- |
+| Examples | Images, JS/CSS bundles, fonts, videos | Public product page, menu JSON, price list | Profile, orders, dashboard, anything with a login |
+| Cache rule | `public`, long TTL, `immutable` with a hashed filename | `public` with a short TTL, or `s-maxage` for the CDN only | `private, no-store`; the shared edge must not store it |
+| Cache key | Host + path; the hash in the name is the version | Host + path + only the query parts that change the response | No shared key; bypass the edge cache |
+| Freshness plan | New deploy, new hashed URL; no purge needed | Short TTL plus stale-while-revalidate | Always from origin, or a very short private browser cache |
+| Main risk | Long TTL on an unversioned name serves old code | Stale price within the TTL window | Leaking one user's page to another user |
+
+Which rule should you pick? Classify every route first. Most CDN incidents are a classification mistake, not a CDN failure.
+
+### Cache key, TTL, and stale-while-revalidate
+
+The cache key decides which requests share one cached copy: usually host plus path, plus selected query parameters and headers. If a parameter that changes the response, such as `lang=hi` versus `lang=en`, is left out, the first language cached is served to everyone. If a tracking parameter that changes nothing, such as `utm_source`, is left in, every campaign value creates a separate copy and the hit ratio collapses. Cookies are the same trap: all cookies in the key make almost every request unique, while ignoring a response-changing cookie serves the wrong variant. `Vary` tells caches which headers the response depends on, such as `Accept-Encoding`.
+
+TTL is the freshness clock. `max-age` applies to browsers and shared caches; `s-maxage` overrides it for shared caches like a CDN, so the edge can hold a copy for an hour while browsers hold it for a minute. Stale-while-revalidate softens expiry: within a grace window after the TTL, the edge serves the stale copy immediately and refreshes it in the background, so users do not wait for the origin. The trade-off is honest: during that window users can see the previous version, so it fits a menu or a product list, not a balance or a seat count.
+
+### Invalidation limits, shielding, and signed URLs
+
+Purging asks every PoP to drop a copy, but the purge must propagate to all of them. That takes time — typically seconds, sometimes longer — and until it lands, some PoPs still serve the old copy. A purge is not an instant, global delete. For static assets, avoid needing one: put a content hash in the filename, such as `/app.8f3a2c.js`, give it a year-long immutable TTL, and let each deploy publish a new URL.
+
+Origin shielding puts a mid-tier cache between the PoPs and the origin. When many PoPs miss on the same asset at once, the shield collapses those misses into one origin fetch and shares the result.
+
+A signed URL grants time-limited access to a private object: the URL carries an expiry and a signature the edge verifies. It suits paid downloads and private videos. Anyone holding the link can use it until expiry, so keep the expiry short; a leaked link cannot be un-shared except by waiting or rotating the key.
+
+### Anycast versus DNS routing
+
+Users must first reach a nearby PoP. With DNS routing, the DNS answer points each user at a chosen PoP using location and load, but cached answers make changes spread slowly. With anycast, many PoPs announce the same IP and network routing picks a nearby one, with faster failover but less direct control. Either way, routing picks the PoP; the cache key and TTL decide what it may serve.
+
+### Failure modes and mitigations
+
+A purge that has not propagated yet serves stale content from some PoPs while others are fresh, so users see mixed versions. Mitigation: hashed filenames for static assets, short TTLs for dynamic content, and never design a flow that needs an instant global delete.
+
+A wrong cache key poisons the cache: a personalized or wrong-language response stored under a shared key is served to everyone. Mitigation: classify routes, mark private responses `private, no-store`, include response-changing parameters in the key, and exclude tracking parameters.
+
+A cold cache or viral asset makes many PoPs miss together and stampede the origin. Mitigation: origin shielding, stale-while-revalidate, and pre-warming important assets.
+
+An origin outage is partly hidden: fresh and grace-window stale copies keep serving, but uncached and private requests still fail. A CDN reduces origin load; it does not make the origin optional.
 
 ## Example
 
-Brute means the first naive approach. In a brute design, every user worldwide fetches 200 KB images and JS bundles directly from one central origin (e.g., `us-east-1`). Distant users pay 180 ms+ RTT, and origin egress costs and CPU load grow linearly with traffic.
+### Estimation: bandwidth and origin load
 
-Better means an improved step that still leaves a flaw. In a better design, a CDN is placed in front of the origin, but personalized HTML lacks `Cache-Control: private` or static assets use unversioned URLs (`/app.js`). That either leaks one logged-in user's page to another or serves stale JS during global purge propagation.
+Suppose a 250 KB image is requested 8,000 times per second and the edge hit ratio is 95%. Hits are 7,600 per second from the edge. Misses are 5% of 8,000, so 400 requests per second reach the origin. Origin bandwidth is 400 × 250 KB = 100,000 KB per second, about 100 MB/s, while the edge serves 7,600 × 250 KB = 1,900,000 KB per second, about 1.9 GB/s. Without the CDN the origin would serve all 8,000 × 250 KB = 2,000,000 KB per second, about 2 GB/s. These are decimal units and a stated assumption, not a measured benchmark.
 
-Optimal means a production-ready CDN architecture: content-hashed static URLs (`/app.8f3a2c.js`) with `max-age=31536000, immutable`, `Cache-Control: private, no-store` on personalized routes, and an Origin Shield to collapse misses. The diagram below shows the edge hit and miss paths.
+Latency follows distance: if a nearby PoP answers in about 15 ms and a cross-region origin in about 180 ms, each hit saves about 165 ms. Exact numbers vary by city; hits being much faster is the point.
 
-:::diagram
-title: The edge answers a hit
-caption: If the edge has a copy, the origin sees no request. A miss goes to the origin, and then the edge stores the response.
-lane: Browser | Edge Cache (PoP) | Origin Shield | Origin (S3 / App)
-:::
+### Edge behaviour in code
 
-Below is a realistic HTTP response contract for an immutable static asset served from the edge:
+This program models one PoP: a cache map, a simulated clock, a cache key that keeps `lang` but drops `utm_source`, stale-while-revalidate, a private bypass, and a signed-URL expiry check. The signature check is a toy comparison to show the shape; a real edge verifies a cryptographic signature. Guess first: which requests reach the origin?
 
-```http
-GET /assets/hero.8f3a2c.webp HTTP/1.1
-Host: cdn.example.com
+```java EdgeCacheDemo.java run
+import java.util.HashMap;
+import java.util.Map;
 
-HTTP/1.1 200 OK
-Content-Type: image/webp
-Content-Length: 204800
-Cache-Control: public, max-age=31536000, immutable
-X-Cache: HIT
-Age: 43200
+// One edge PoP: cache key, TTL, stale-while-revalidate, private bypass.
+public class EdgeCacheDemo {
+    static Map<String, String> edge = new HashMap<>();
+    static Map<String, Integer> storedAt = new HashMap<>();
+    static int now = 0; // simulated clock, in seconds
+    static int originFetches = 0;
+
+    static String key(String path, String lang) {
+        // lang changes the response, so it is in the key.
+        // utm_source changes nothing, so it is left out.
+        return path + "?lang=" + lang;
+    }
+
+    static String get(String path, String lang, int ttl, int grace) {
+        String k = key(path, lang);
+        Integer at = storedAt.get(k);
+        if (at != null && now - at < ttl) {
+            return "HIT " + k + " -> " + edge.get(k);
+        }
+        if (at != null && now - at < ttl + grace) {
+            String stale = edge.get(k);
+            originFetches++; // background refresh, user does not wait
+            edge.put(k, "menu-v2");
+            storedAt.put(k, now);
+            return "STALE " + k + " -> " + stale + " (refreshing)";
+        }
+        originFetches++;
+        edge.put(k, "menu-v1");
+        storedAt.put(k, now);
+        return "MISS " + k + " -> menu-v1";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(get("/menu", "en", 60, 30));
+        System.out.println(get("/menu", "en", 60, 30)); // utm differs, same key
+        System.out.println(get("/menu", "hi", 60, 30)); // lang differs, new key
+        now = 70; // past the 60s TTL, inside the 30s grace window
+        System.out.println(get("/menu", "en", 60, 30));
+        System.out.println(get("/menu", "en", 60, 30));
+        // Private route: never stored on the shared edge.
+        originFetches++;
+        System.out.println("BYPASS /api/me -> origin (private, no-store)");
+        // Signed URL: expiry is checked at the edge.
+        int expiresAt = 100;
+        System.out.println("signed url at t=90 -> " + (90 < expiresAt ? "allowed" : "denied"));
+        System.out.println("signed url at t=110 -> " + (110 < expiresAt ? "allowed" : "denied"));
+        System.out.println("origin fetches: " + originFetches);
+    }
+}
 ```
 
-For personalized endpoints, the CDN behavior disables caching and forwards auth headers:
+**Expected output**
 
-```yaml
-cdn_behaviors:
-  - path_pattern: "/assets/*"
-    cache_policy: caching_optimized
-    ttl_seconds: 31536000
-    origin_shield: true
-  - path_pattern: "/api/me/*"
-    cache_policy: caching_disabled
-    forward_headers: ["Authorization", "Cookie"]
-    response_cache_control: "private, no-store"
+```output
+MISS /menu?lang=en -> menu-v1
+HIT /menu?lang=en -> menu-v1
+MISS /menu?lang=hi -> menu-v1
+STALE /menu?lang=en -> menu-v1 (refreshing)
+HIT /menu?lang=en -> menu-v2
+BYPASS /api/me -> origin (private, no-store)
+signed url at t=90 -> allowed
+signed url at t=110 -> denied
+origin fetches: 4
 ```
 
-Now check the capacity, latency, and egress math for a 200 KB image at 10,000 req/s:
+The second program shows why a purge is not instant and what an origin shield saves. Four PoPs receive the purge at different seconds; twenty PoPs miss on one asset with and without a shield. Guess how many PoPs still serve the old copy at second 6.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Total edge traffic | 10,000 req/s for 200 KB image | 2.0 GB/s total egress to users |
-| Edge hit ratio | 90% served at nearest PoP (15 ms p99) | 9,000 req/s hit at edge |
-| Origin miss traffic | 10% miss rate (180 ms p99 cross-region) | 1,000 req/s reach origin |
-| Origin bandwidth saved | `9,000 req/s * 200 KB` | 1.8 GB/s saved (only 200 MB/s at origin) |
-| Latency improvement | Edge 15 ms vs Origin 180 ms | 165 ms saved per cache hit (12x faster) |
+```java PurgeShieldDemo.java run
+// Purge propagation delay and origin-shield request collapsing.
+public class PurgeShieldDemo {
+    public static void main(String[] args) {
+        String[] pops = {"Mumbai", "Delhi", "Singapore", "Frankfurt"};
+        int[] purgeLandsAt = {2, 5, 9, 20}; // seconds after the purge call
+        int checkAt = 6;
+        int stillStale = 0;
+        for (int i = 0; i < pops.length; i++) {
+            boolean stale = checkAt < purgeLandsAt[i];
+            if (stale) {
+                stillStale++;
+            }
+            System.out.println(pops[i] + " at t=6 -> " + (stale ? "old copy" : "purged"));
+        }
+        System.out.println("still stale at t=6: " + stillStale + " of " + pops.length);
 
-The trade-off has two sides. Edge caching dramatically cuts latency and origin egress cost for public bytes. However, global invalidation (`PURGE /menu.json`) takes seconds to reach every PoP worldwide, so static assets avoid relying on purges by using content-hashed filenames (`/app.8f3a2c.js`) where every deploy introduces a brand-new URL.
+        int missingPops = 20;
+        System.out.println("origin fetches without shield: " + missingPops);
+        System.out.println("origin fetches with shield: 1");
+        System.out.println("fetches saved: " + (missingPops - 1));
+    }
+}
+```
+
+**Expected output**
+
+```output
+Mumbai at t=6 -> purged
+Delhi at t=6 -> purged
+Singapore at t=6 -> old copy
+Frankfurt at t=6 -> old copy
+still stale at t=6: 2 of 4
+origin fetches without shield: 20
+origin fetches with shield: 1
+fetches saved: 19
+```
+
 
 ## Dry run
 
-A user in Mumbai requests `GET /assets/hero.8f3a2c.webp`. Anycast DNS routes the user to the Mumbai edge PoP. On the first request, the edge has no copy (`X-Cache: MISS`), so it routes through Origin Shield to the `us-east-1` S3 origin to fetch 200 KB (180 ms), returns it to the user, and stores it on local SSD with `max-age=31536000, immutable`.
+In the first program, the first `/menu?lang=en` request misses, fetches menu-v1 from the origin, and stores it at time 0. The second English request hits the same key, because a different `utm_source` is not part of the key. The Hindi request builds a different key, so it misses and fetches separately — that separation is what stops English content leaking to Hindi users. At t=70 the English copy is 70 seconds old: past its 60-second TTL but inside the 30-second grace window, so the edge serves stale menu-v1 immediately and refreshes in the background; the next request hits menu-v2. The private route bypasses the edge cache entirely. The signed URL is allowed at t=90 and denied at t=110 because it expired at t=100. Origin fetches total 4: the two misses, the background refresh, and the private bypass.
 
-Over the next second, 9 more users in Mumbai request the same image. The edge PoP responds directly from memory/SSD with `X-Cache: HIT` and `Age: 1` in 15 ms. The origin saw only 1 out of 10 requests and saved 1,800 KB of egress. Meanwhile, if a user calls `/api/me/orders`, the CDN matches `caching_disabled` and forwards the request straight to the origin app.
+In the second program, the purge lands at seconds 2, 5, 9, and 20. At t=6 only Mumbai and Delhi have applied it, so Singapore and Frankfurt still serve the old copy: 2 of 4 PoPs are stale, which is the purge limit in miniature. Twenty PoPs missing together cost 20 origin fetches without a shield and 1 with a shield, saving 19.
 
 ## Common mistakes
 
-- Caching personalized or authenticated HTML/JSON at the edge without `Cache-Control: private`, leaking one user's data to another.
-- Counting edge hits as origin traffic; at a 90% hit ratio, the origin only sees the 10% miss traffic.
-- Putting a long TTL on unversioned filenames (`/bundle.js`) and expecting a global `PURGE` to take effect in 0 ms everywhere.
-- Ignoring the `Vary` header when the origin serves different bytes for `Accept-Encoding: br` vs `gzip`.
+- Caching a personalized page on the shared edge without `private, no-store`: one user's page is served to another.
+- Leaving a response-changing parameter such as `lang` out of the cache key, or leaving tracking parameters in it and destroying the hit ratio.
+- Putting a long TTL on an unversioned filename such as `/app.js` and expecting a purge to fix it instantly everywhere.
+- Treating stale-while-revalidate as free freshness: users inside the grace window see the previous version.
+- Sharing a signed URL as if it were private to one person: anyone holding the link can use it until expiry.
+- Assuming the CDN makes the origin optional: misses, private routes, and cold content still need a healthy origin.
 
 ## Summary
 
-- **Edge vs origin.** A CDN caches public copies at edge PoPs near users while keeping the origin as the source of truth.
-- **Bandwidth & latency math.** For a 200 KB asset at 10,000 req/s and 90% hit rate, 1.8 GB/s of origin egress is saved and hit latency drops from 180 ms to 15 ms.
-- **Private data safety.** Mark user-specific responses `Cache-Control: private, no-store` so shared edge caches never store them.
-- **Content-hashed URLs.** Global purges are eventual; name static assets `/app.<hash>.js` and cache them as `immutable`.
-- **Origin Shield.** A mid-tier shield collapses duplicate misses from multiple edge PoPs into a single origin fetch.
+- **Edge copies, origin truth.** Hits serve near the user and never touch the origin; misses fetch, serve, and store.
+- **Classify before caching.** Static assets get hashed names and long TTLs, public dynamic content gets a short TTL, and private content stays off the shared edge.
+- **The cache key is a correctness choice.** Include what changes the response, such as `lang`; exclude what does not, such as `utm_source`; use `Vary` for header-dependent variants.
+- **Purge is eventual, not instant.** Propagation takes time, so hashed filenames and TTLs carry freshness; stale-while-revalidate trades a bounded stale window for no waiting.
+- **Shield and sign deliberately.** Origin shielding collapses many PoP misses into one origin fetch, and signed URLs grant access to whoever holds the link until expiry.
 
-The next chapter examines how distributed databases manage consistency levels across replicas.
+Next, the cache-patterns chapter returns to the app side: who fills the cache, and who writes the database.
 
 ## Practice
 
-1. If a 200 KB file receives 10,000 req/s and the CDN edge hit ratio is 90%, how many req/s and how much bandwidth reach the origin?
+1. A 100 KB asset is requested 5,000 times per second with a 90% edge hit ratio. How many requests and how much bandwidth reach the origin each second?
 
 :::answer
-10% misses means 1,000 req/s reach the origin. `1,000 * 200 KB = 200 MB/s` of origin egress is used, while `9,000 * 200 KB = 1.8 GB/s` is served from the edge.
+Misses are 10% of 5,000, so 500 requests per second reach the origin. Origin bandwidth is 500 × 100 KB = 50,000 KB per second, about 50 MB/s. The edge serves the other 4,500 requests.
 :::
 
-2. Why are content-hashed filenames (`/app.8f3a2c.js`) preferred over global CDN purges for static JS/CSS assets?
+2. Your menu response changes with `lang` but not with `utm_source`. What belongs in the cache key, and what breaks if you choose wrongly each way?
 
 :::answer
-A global purge takes seconds or minutes to propagate to every PoP worldwide, risking mixed old and new assets. Content-hashed filenames create a new URL on every build, eliminating the need to purge and making `max-age=31536000, immutable` safe.
+`lang` belongs in the key and `utm_source` does not. Leaving `lang` out serves the first cached language to everyone. Leaving `utm_source` in creates a separate copy per campaign value and collapses the hit ratio.
 :::
 
-3. Which `Cache-Control` header should be set on a user-specific `/api/me/profile` response and why?
+3. A purge lands at four PoPs after 3, 8, 15, and 40 seconds. At second 10, how many PoPs still serve the old copy?
 
 :::answer
-Set `Cache-Control: private, no-store` so shared CDN edge servers never store the response and one user's private profile cannot leak to another user.
+Two PoPs have applied it (3 and 8 seconds), so the PoPs landing at 15 and 40 seconds still serve the old copy: 2 of 4. A purge is eventual, not an instant global delete.
 :::
 
-4. What problem does an Origin Shield solve in a CDN architecture?
+4. Thirty PoPs miss on the same new video thumbnail at once. How many origin fetches happen with and without an origin shield?
 
 :::answer
-Without an Origin Shield, if 20 separate edge PoPs miss on the same asset at once, 20 requests hit the origin. An Origin Shield acts as a shared mid-tier cache that collapses those 20 misses into 1 origin fetch.
+Without a shield, up to 30 origin fetches, one per missing PoP. With a shield collapsing the misses, 1 origin fetch serves all thirty. The shield saves 29 fetches.
 :::
 
 ## Interview Q&A
 
 :::qa
-How do latency and origin load differ between a CDN edge hit and miss?
+Why is CDN invalidation not instant, and what do you do instead?
 ---
-On an edge hit, the response returns from the nearest PoP in ~10–20 ms RTT and the origin receives zero traffic. On a miss, the edge must traverse to the origin region (150–200 ms+ RTT) and then caches the response according to `Cache-Control` headers for subsequent users.
+Say: "A purge must propagate to every PoP, so for a while some PoPs serve the old copy and others the new one. For static assets I use content-hashed filenames with a long immutable TTL, so a deploy publishes a new URL and no purge is needed. Dynamic content gets a short TTL instead."
 :::
 
 :::qa
-What is the risk if an authenticated page is accidentally cached by a CDN?
+How do you design a cache key?
 ---
-It causes a severe data leak: User A's personal dashboard or session data is stored under the shared key `/dashboard` and served to User B. Prevent this by setting `Cache-Control: private, no-store` and disabling caching on authenticated routes.
+Say: "The key includes whatever changes the response, such as language or encoding, and excludes whatever does not, such as tracking parameters. Including too much destroys the hit ratio; including too little serves the wrong variant to everyone. Private responses do not get a shared key at all."
 :::
 
 :::qa
-What is the difference between `Cache-Control: max-age` and `s-maxage`?
+What does stale-while-revalidate trade away?
 ---
-`max-age` applies to both browsers and shared caches, while `s-maxage` overrides `max-age` only for shared caches (CDNs/proxies). This lets you cache at the CDN for 1 hour (`s-maxage=3600`) while keeping browser caching at 60 seconds (`max-age=60`).
+Say: "After the TTL, the edge serves the stale copy immediately and refreshes in the background, so users never wait for the origin. In exchange, users inside the grace window see the previous version. I use it for menus and listings, not for balances or seat counts."
 :::
 
 :::qa
-Why is CDN invalidation not instantaneous, and what is the alternative?
+What problem does an origin shield solve?
 ---
-A CDN has hundreds of PoPs globally; broadcasting and applying a purge across all of them takes seconds. For static assets, teams use content-hashed URLs (`/app.8f3a2c.js`) or `stale-while-revalidate` instead of relying on instant purges.
+Say: "When many PoPs miss on the same asset together, each would fetch from the origin at once. The shield is a mid-tier cache that collapses those misses into one origin fetch and shares the result. It protects the origin during cold starts and viral spikes."
 :::
 
 :::qa
-How can a CDN still help dynamic APIs when responses are uncacheable?
+Anycast or DNS routing to the edge?
 ---
-Even with `caching_disabled`, edge PoPs terminate TLS close to the user and maintain persistent, tuned TCP/HTTP2 connections back to the origin, saving TLS handshake round-trips and reducing tail latency.
+Say: "DNS routing chooses a PoP in the DNS answer, which allows location and load choices but spreads slowly because answers are cached. Anycast announces one IP from many PoPs and lets network routing pick a nearby one, with faster failover but less direct control. Both only choose the PoP; TTL and the cache key decide what it serves."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis docs behind this course.
+Official docs behind this course:
 
 1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
 2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)

@@ -2,154 +2,249 @@
 title: Queues
 slug: queues
 section: system-design
-description: "Queue producer ko dheeme consumer se alag karti hai. 25/sec pe 300 jobs ka backlog 12 seconds mein drain hota hai."
-tags: [queue, backlog, drain]
-code: none
+description: "Queue counter par lagi order slips jaisi hai: producer chhod kar chala jaata hai, worker apni pace par uthata hai, aur worker gayab ho toh slip wapas aa jaati hai. Drain hisaab, visibility timeout, FIFO banaam standard, aur depth se autoscaling."
+tags: [queue, backlog, visibility-timeout, fifo]
+code: java
 ---
 
 ## Why it matters
 
-Agar ek API handler dheeme kaam—jaise PDF banana, video resize karna, ya email bhejna—ke khatam hone ka wait kare, to user bhi wait karta hai aur traffic spike mein connection pools bhar jaate hain. Producer aur consumer ke beech queue rakhne se HTTP call turant `202 Accepted` return kar sakti hai, aur workers backlog ko asynchronously khatam karte hain. Interview mein aapko queue depth, drain time, aur failure handling batani hoti hai. Is lesson ke model mein peak depth `3` tak jaati hai aur `25` jobs/sec par `300` jobs ka backlog `12` seconds mein saaf hota hai.
+Bheed wale food counter par cashier khana nahi banata. Woh order slip par likh kar spike par lagata hai aur agle customer ko leta hai; cooks apni pace par slips uthate hain. Message queue wahi spike hai: producer kaam chhod kar chala jaata hai, consumers taiyaar hone par uthate hain.
+
+Queue na ho toh PDF banane wali API user ko dheeme job ka wait karati hai, aur spike request threads bhar deta hai. Queue ho toh broker ke job store karte hi API `202 Accepted` deti hai, workers peeche backlog drain karte hain. Interviewer drain hisaab, redelivery aur scaling limits sunta hai. Asli job mein yeh exports, emails aur tez API ke peeche ke har dheeme job mein dikhta hai.
 
 ## Definition
 
-Message queue ek durable buffer hai jo **producers** (jo kaam daalte hain) ko **consumers** (jo kaam nikaal kar chalate hain) se alag rakhta hai:
+Message queue producers aur consumers ke beech ek durable buffer hai. Producer messages daalta hai; consumer message leta hai, process karta hai, phir use delete karke acknowledge karta hai. Queue depth matlab kitne messages wait kar rahe hain. Queue job ko tez nahi karti; woh wait ko user ki request se buffer mein le jaati hai, jahan aap use naap sakte ho aur uske hisaab se scale kar sakte ho.
 
-- **Queue depth:** Buffer mein abhi kitne pending messages pade hain. Depth tab badhti hai jab arrival rate consumer ke completion rate se zyada ho.
-- **Drain time:** `ceil(depth / completion_rate)` seconds—jab naye arrivals ruk jaayein ya capacity se kam hon, to worker pool backlog ko kitni der mein khatam karega. Queue kaam ko tez nahi karti; woh wait ko request path se buffer pe shift karti hai.
-- **At-least-once delivery:** Broker ek hi message ko do baar de sakta hai (jaise agar consumer acknowledge karne se pehle crash ho jaaye). Isliye handlers **idempotent** hone chahiye taaki duplicate delivery dobara side effect na kare.
-- **Dead-letter queue (DLQ):** Ek alag quarantine queue jahan poison messages (jo baar-baar fail hon) `max_receives` retries ke baad bheje jaate hain taaki woh peeche ke sahi messages ko na rokein.
+Chhota example: 300 export jobs ek saath aaye aur worker pool 25 jobs per second khatam karta hai. Naye jobs na aayein toh backlog 300 / 25 = 12 seconds mein drain hoga. Producer ne milliseconds mein jawab diya; aakhiri job ne phir bhi lagbhag 12 seconds wait kiya. Dono baatein sach hain, aur achha design dono bolta hai.
+
+### Queue banaam log ya stream
+
+Yeh alag consumption models hain, sirf products nahi. Queue mein competing consumers kaam baant-te hain: har message ek consumer ko milta hai aur acknowledgement par delete hota hai, der se aaya consumer sirf naya kaam dekhta hai. Log ya stream mein (yeh kafka-streams chapter mein seekhoge) messages order mein rakhe rehte hain, har group apna offset rakhta hai, naya group purane messages replay kar sakta hai. Kuch products line dhundhli karte hain, isliye product se pehle model bolo: work distribution ya replayable history.
+
+### Standard banaam FIFO queues
+
+| Row | Standard queue | FIFO queue | Log / stream |
+| --- | --- | --- | --- |
+| Ordering | Best effort; messages order se bahar aa sakte hain | Ek message group ke andar ordered | Ek partition ke andar ordered |
+| Message kise milta hai | Ek competing consumer ko | Ek competing consumer ko | Har consumer group ko, apne offset par |
+| Success ke baad | Acknowledgement par delete | Acknowledgement par delete | Retention limit tak rakha rehta hai |
+| Throughput ki shape | Chauda scale hota hai; bahut parallel consumers | Group parallelism par rukta hai; ek group ek lane | Per group parallelism partition count par rukta hai |
+| Replay | Nahi; delete hua kaam gaya | Nahi | Haan, offset peeche le jaakar |
+| Kab use karein | Independent jobs: emails, exports, thumbnails | Per-account ya per-order steps jo sequence mein rehne chahiye | Event history jo kai readers ko poori chahiye |
+| Aam galti | Order ya exactly-once maan lena | Ek global group sab serialize kar de | Use job queue samajhna aur offset kabhi aage na badhana |
+
+Kaunsa chunein? Independent jobs ke liye default standard queue. FIFO tabhi jab ek named group ke andar order asli zaroorat ho, groups chhote aur bahut rakho — per account, poore system ke liye ek nahi. Log tab jab kai readers ko poori history ya replay chahiye.
+
+FIFO ek group ke andar order rakhta hai, groups ke paar nahi, aur retry hua message do baar process ho sakta hai: "ordered" ka matlab kabhi "exactly once" nahi hota (yeh delivery-guarantees chapter mein seekhoge).
+
+### Visibility timeout aur redelivery
+
+Consumer message leta hai toh broker use baaki consumers se visibility timeout tak chhupa deta hai, maan lo 30 seconds. Consumer samay par delete kar de toh job khatam. Consumer crash ho jaaye, ya 30 seconds se zyada le le, toh message phir dikhne lagta hai aur doosra consumer use le leta hai. Yahi redelivery safety net hai — aur duplicates ki jad bhi.
+
+Timeout bahut chhota ho toh sehatmand dheema worker apna message doosre worker ko kho deta hai; dono job chalate hain. Bahut bada ho toh sach mein crash hue worker ka job poora timeout wait karta hai. Timeout normal high-percentile job time se upar rakho, lambe jobs ke liye jahan broker support kare wahan heartbeat se badhao, aur handler idempotent rakho taaki duplicate delivery duplicate side effect na kare.
+
+### Consumers scale karna, aur uski limits
+
+Consumers badhane se drain rate tabhi badhta hai jab tak kuch aur saturate na ho. Har worker 5 jobs per second khatam karta hai (200 ms per job): 5 workers 25, 20 workers 100 per second — jab tak database sirf 60 writes per second na le. 12 workers (60 / 5) ke baad extra workers database ka wait karte hain. Ordering doosri ceiling hai: ek FIFO group ya log partition ek lane hai. Consumers downstream limit se scale karo, ummeed se nahi.
+
+Sirf depth autoscaling signal ke roop mein dhokha deti hai: tez drain hote 600 taaza messages un 50 se sehatmand ho sakte hain jinka sabse purana das minute se wait kar raha hai. Backlog per worker aur sabse purani age par scale karo. Per worker 50 waiting ka target depth 600 ko 12 workers banata hai — yahi database ceiling bhi hai. Sabse purani age par alert rakho; user wahi wait mehsoos karta hai.
+
+### Poison messages, ek jhalak
+
+Poison message har baar fail hota hai: kharab payload, deleted account, bug chalane wali data shape. Limit na ho toh hamesha redeliver hoga. Ilaaj maximum receive count hai — 5 failed receives ke baad broker use dead-letter queue (DLQ) mein bhejta hai, sehatmand messages chalte rehte hain. Poora handling backpressure-dlq chapter mein aayega; retries bounded hon aur failure dikhai de.
+
+### Failure modes aur unke ilaaj
+
+**Job ke beech worker crash.** Message delete nahi hota, visibility timeout khatam hota hai, doosra worker retry karta hai. Ilaaj: idempotent handlers, kyunki pehla worker crash se pehle side effect khatam kar chuka ho sakta hai.
+
+**Job se chhota visibility timeout.** 30-second timeout par 40-second job do baar deliver hokar saath-saath chalta hai. Ilaaj: timeout normal job time se upar, heartbeat extension, aur idempotency.
+
+**Drain rate se zyada arrivals.** 25 jobs per second aayein aur workers 25 drain karein toh backlog kabhi nahi ghatega; usse zyada par woh retention ya memory limit tak badhega. Ilaaj: consumers downstream ceiling tak scale karo, phir producer par backpressure ya rate limiting lagao.
+
+**Poison message loop.** Ek kharab message milta hai, fail hota hai, hamesha wapas aata hai. Ilaaj: maximum receive count ke saath DLQ, aur DLQ depth par alarm.
+
+**Ek garam FIFO group.** Saare messages ek group key saajha karte hain, processing serialize ho jaati hai. Ilaaj: usi entity se group karo jise sach mein order chahiye, jaise account id.
+
+**Sirf depth par autoscaling.** Fleet bade taaza backlog par scale hoti hai, chhota purana backlog chhoot jaata hai. Ilaaj: depth per worker ke saath sabse purane message ki age jodo, aur downstream capacity par cap rakho.
 
 ## Example
 
-Interview mein **brute**, **better**, aur **optimal** ke order mein samjhao:
+### Estimation: drain time net rate hai
 
-- **Brute:** Dheema kaam seedha HTTP request thread ke andar chalana. Agar ek job `800 ms` leti hai aur `300` requests ek saath aa jaayein, to request threads block ho jaate hain, timeouts failte hain, aur user spinner dekhta rehta hai.
-- **Better:** Web server process ke andar in-memory queue mein jobs daalna. API tez jawab deti hai, par process restart hone par saare pending jobs kho jaate hain aur aap consumers ko web tier se alag scale nahi kar sakte.
-- **Optimal:** **Durable distributed queue** (jaise SQS ya RabbitMQ) use karo jisme **visibility timeouts**, **idempotent consumers**, **autoscaled worker pools**, aur poison messages ke liye **DLQ** ho. Producer `202 Accepted` ke saath job ID deta hai aur workers backlog ko steady rate pe drain karte hain.
+Drain time depth ko net rate se bhaag dena hai, aur net rate aate rehne wale arrivals ghata deta hai. 300 jobs ka backlog 25 per second par arrivals rukne par 12 seconds mein, 10 per second aate rehne par 20 seconds mein (net 15), aur 25 per second aate rehne par kabhi nahi (net zero) drain hota hai. Queue burst sambhalti hai; lagatar overload theek nahi karti.
 
-:::diagram
-title: Durable queue aur DLQ ke zariye producer dheeme consumer se alag hota hai
-caption: Producers jobs enqueue karke turant 202 Accepted return karte hain. Workers batches uthate hain, success par ack karte hain, aur baar-baar fail hone wale jobs ko DLQ mein bhejte hain.
-lane: api producer | durable queue | worker pool | dead-letter queue
-:::
-
-Yahan HTTP async job contract, SQS-style queue config, aur response payload hai:
-
-```http
-POST /v1/exports HTTP/1.1
-Host: api.example.com
-Content-Type: application/json
-
-{ "account_id": "acct_901", "format": "csv" }
-```
-
-```json
-{
-  "job_id": "job_7741",
-  "status": "ACCEPTED",
-  "status_url": "/v1/exports/job_7741"
-}
-```
+Asli queue configuration, SQS-style, aisi dikhti hai. Yeh page broker nahi chalata, isliye fence ko copy-ready configuration samjho, live result nahi.
 
 ```yaml
 queue:
   name: exports-jobs
   visibility_timeout_sec: 30
   message_retention_sec: 345600
-  receive_wait_time_sec: 20
   redrive_policy:
     dead_letter_target: exports-jobs-dlq
     max_receive_count: 5
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Peak burst depth | Events `+1, +1, +1, -1, +1, -1` | Max depth = `3`, final depth = `2` |
-| Backlog drain time | `300` queued jobs, `25` jobs/sec drain | `ceil(300 / 25) = 12` seconds |
-| Slower consumer drain | `300` queued jobs, `20` jobs/sec drain | `ceil(300 / 20) = 15` seconds |
-| Poison message quarantine | `max_receive_count = 5`, `30 s` visibility | Max `~150 s` ke baad DLQ mein |
-| Producer HTTP latency | Sirf enqueue (`2 ms` broker ACK) | `202 Accepted` `< 10 ms` mein |
+### Code mein drain hisaab
+
+Yeh program upar wale teen arrival rates par drain time nikaalta hai. Output padhne se pehle beech wala jawab guess karo.
+
+```java QueueDrainDemo.java run
+// Drain time depends on the net rate: drain minus arrivals.
+public class QueueDrainDemo {
+    static void report(int depth, int drainPerSec, int arrivalsPerSec) {
+        int net = drainPerSec - arrivalsPerSec;
+        if (net <= 0) {
+            System.out.println("arrivals " + arrivalsPerSec
+                + "/s: never drains (net " + net + "/s)");
+        } else {
+            int seconds = (depth + net - 1) / net; // ceil division
+            System.out.println("arrivals " + arrivalsPerSec
+                + "/s: drains in " + seconds + "s");
+        }
+    }
+
+    public static void main(String[] args) {
+        report(300, 25, 0);
+        report(300, 25, 10);
+        report(300, 25, 25);
+    }
+}
+```
+
+**Expected output**
+
+```output
+arrivals 0/s: drains in 12s
+arrivals 10/s: drains in 20s
+arrivals 25/s: never drains (net 0/s)
+```
+
+Doosra program job se chhota visibility timeout dikhata hai. Worker A t=0 par job leta hai aur use 40 seconds chahiye; timeout 30 hai.
+
+```java VisibilityDemo.java run
+// A job slower than its visibility timeout is delivered twice.
+public class VisibilityDemo {
+    public static void main(String[] args) {
+        int visibilitySec = 30;
+        int jobSec = 40;
+        int deliveries = jobSec > visibilitySec ? 2 : 1;
+        System.out.println("worker A receives job at t=0");
+        if (deliveries == 2) {
+            System.out.println("t=" + visibilitySec
+                + ": still running, message visible again");
+            System.out.println("worker B receives the same job");
+        }
+        System.out.println("deliveries=" + deliveries);
+        System.out.println("side effects without idempotency=" + deliveries);
+        System.out.println("side effects with idempotency=1");
+    }
+}
+```
+
+**Expected output**
+
+```output
+worker A receives job at t=0
+t=30: still running, message visible again
+worker B receives the same job
+deliveries=2
+side effects without idempotency=2
+side effects with idempotency=1
+```
 
 ## Dry run
 
-Chhe enqueue/dequeue events ke burst aur phir 300-job backlog drain ko trace karo. Pehle teen lagataar enqueue events (`+1, +1, +1`) queue depth ko `1`, `2`, aur `3` tak le jaate hain, jisse peak depth `3` ho jaati hai. Ek worker ek job dequeue karta hai (`-1`), jisse depth `2` hoti hai par peak `3` rehti hai. Agla enqueue (`+1`) depth phir `3` karta hai, aur aakhri dequeue (`-1`) depth ko `2` pe chhodta hai. Ab maan lo ek spike mein `300` export jobs jama ho gayi hain jabki worker pool `25` jobs/sec khatam karta hai. `300 / 25` karne par bilkul `12` seconds (`ceil((300 + 25 - 1) / 25) = 12`) lagte hain backlog saaf hone mein. Agar ek worker beech kaam mein crash ho jaaye, to uska `30 s` visibility timeout khatam hota hai, broker message doosre worker ko deta hai, aur `5` failed attempts ke baad poison message `exports-jobs-dlq` mein chala jaata hai.
+Pehla program: depth 300, drain 25 per second. Arrivals na hon toh ceil(300 / 25) = 12 seconds. 10 arrivals per second par net 15, 300 / 15 = 20 seconds. 25 arrivals par net 0 hai; guard pakadta hai aur program zero se bhaag dene ke bajaye bolta hai backlog kabhi drain nahi hoga.
+
+Doosra program: job ko 40 seconds chahiye lekin message 30 par wapas dikhta hai, isliye deliveries 2 hai aur B, A ke chalte hue shuru ho jaata hai. Idempotency na ho toh dono side effect karte hain; job id par check ho toh doosri run skip hoti hai aur side effects 1 rehte hain.
 
 ## Common mistakes
 
-- Client ko yeh bol dena ki kaam `COMPLETED` ho gaya jabki queue ne sirf message accept (`202 Accepted`) kiya hai.
-- At-least-once delivery ke neeche non-idempotent consumers likhna, jisse retry par duplicate emails ya double charges ho jaayein.
-- Dead-Letter Queue (DLQ) ke bina poison messages ko queue ke sir par hamesha retry karte rehna.
-- Yeh maan lena ki queue raw processing throughput badhati hai; woh sirf overflow buffer karti hai aur bursts ko smooth karti hai.
-- `visibility_timeout` ko worker ke p99 processing time se chhota rakhna, jisse samay se pehle duplicate deliveries hone lagein.
+- Client ko job completed bolna jab queue ne use sirf accept kiya hai; `202 Accepted` matlab stored, done nahi.
+- Standard queue order rakhegi yeh maan lena, ya FIFO ordering ko exactly-once processing samajhna.
+- Visibility timeout normal job time se neeche rakhna, phir duplicates ke liye broker ko dosh dena.
+- At-least-once delivery ke neeche non-idempotent handler likhna.
+- Consumers ko downstream database ya single-group ordering ceiling se aage scale karna.
+- Sirf depth par autoscale karna jab sabse purana message chupchaap purana ho raha ho, aur poison messages ko bina receive limit ya DLQ ke retry karna.
 
 ## Summary
 
-- **Decoupling:** Queue kaam buffer karti hai taaki producers dheeme consumers ka wait kiye bina `202 Accepted` pe khatam ho sakein.
-- **Peak vs. final depth:** `+1, +1, +1, -1, +1, -1` ki sequence peak depth `3` tak jaati hai, bhale hi aakhri depth `2` rahe.
-- **Drain math:** `25` jobs/sec par `300` jobs saaf hone mein `12` seconds lagte hain; rate `20` jobs/sec ho to `15` seconds lagte hain.
-- **Idempotency:** At-least-once delivery ka matlab hai handler ko ek hi message do baar mil sakta hai, isliye use replay-safe hona chahiye.
-- **DLQ isolation:** Baar-baar fail hone wale poison messages ko `max_receive_count` attempts ke baad DLQ mein bhejo taaki baaki jobs chalti rahein.
+- **Queue wait ko jagah badalti hai.** Broker ke job store karne par producer `202 Accepted` deta hai; consumers apni pace par drain karte hain, aur aakhiri job ka wait design ka hissa hai.
+- **Drain time net rate hai.** 300 jobs 25 per second par bina arrivals 12 seconds, 10 arrivals per second par 20 seconds, aur 25 arrivals per second par kabhi drain nahi hote.
+- **Queue log nahi hai.** Queue har message ek consumer ko dekar acknowledgement par delete karti hai; log messages har group ke padhne aur replay ke liye rakhta hai.
+- **Visibility timeout duplicates aur recovery ka trade-off hai.** Chhota timeout dheeme jobs duplicate karta hai, bada crash recovery der se karta hai; idempotent handlers redelivery ko surakshit rakhte hain.
+- **Scaling ki ceilings hain.** Downstream capacity aur per-group ordering useful consumers rok-te hain; backlog per worker aur sabse purani age par scale karo, poison retries DLQ mein bandho.
+
+Aage delivery-guarantees chapter poochta hai ki redelivery sach mein kya vaada karti hai: at-most-once, at-least-once, aur exactly-once broker feature kyun nahi, consumer ki property kyun hai.
 
 ## Practice
 
-1. `enqueue, enqueue, enqueue, dequeue, enqueue, dequeue` sequence ke liye peak queue depth aur final queue depth kya hogi?
+1. Backlog mein 900 jobs hain. Workers 30 jobs per second drain karte hain aur 15 naye jobs per second aate rehte hain. Backlog kitni der mein saaf hoga?
 
 :::answer
-Peak queue depth `3` hai (teesre enqueue aur chauthe enqueue ke baad), jabki aakhri dequeue ke baad final queue depth `2` hai.
+Net rate 30 - 15 = 15 jobs per second hai, isliye 900 / 15 = 60 seconds. Arrivals bhoolne par galat vaada 30 seconds hota.
 :::
 
-2. Agar `300` jobs ka backlog `25` jobs/sec ke bajaye `20` jobs/sec par drain ho, to kitna time lagega?
+2. Har worker 4 jobs per second khatam karta hai aur traffic ko 72 jobs per second chahiye, lekin database sirf 48 writes per second leta hai. Kitne workers kaam ke hain, aur queue ka kya hoga?
 
 :::answer
-`15` seconds (`ceil(300 / 20) = 15`), jabki `25` jobs/sec par `12` seconds lagte the.
+72 / 4 = 18 workers traffic se milte, lekin database useful workers ko 48 / 4 = 12 par rokta hai. Drain 48 per second par rukega, isliye backlog 72 - 48 = 24 jobs per second badhega, jab tak arrivals na ghatein, database scale na ho, ya producers rate-limit na hon.
 :::
 
-3. Jab producer ne job sirf ek hi baar enqueue ki hai, tab bhi queue consumer ko idempotent kyun hona chahiye?
+3. Job ka normal processing time 35 seconds hai aur visibility timeout 20 seconds. Kya hoga, aur kaun se do badlaav theek karenge?
 
 :::answer
-Distributed queues aksar at-least-once delivery deti hain. Agar worker side effects poora karne ke baad message acknowledge (delete) karne se pehle crash ho jaaye, ya visibility timeout khatam ho jaaye, to broker wahi message doosre worker ko dobara bhej deta hai.
+Har job chalte hue t=20 par phir dikhne lagega, isliye doosra worker use saath-saath chalega. Timeout normal processing time se upar karo (ya heartbeat se badhao), aur handler idempotent rakho taaki bachi hui duplicate delivery duplicate side effect na kare. Bade timeout ki keemat sach-much crash hue worker ki dheemi recovery hai.
+:::
+
+4. Ek team "safe rehne" ke liye saare orders ek FIFO message group mein daal deti hai aur throughput gir jaata hai. Kya galat hua, aur ilaaj kya hai?
+
+:::answer
+Ordering per group hoti hai, isliye ek global group ek serial lane hai; consumers uske paar parallel nahi ho sakte. Us entity se group karo jise sequence chahiye, jaise account ya order id, taaki independent entities parallel chalein aur har entity ke steps ordered rahein.
 :::
 
 ## Interview Q&A
 
 :::qa
-Queue use karne par HTTP producer asal mein kis cheez ka wait karta hai?
+Queue use karne par producer sach mein kis cheez ka wait karta hai?
 ---
-Woh sirf queue broker ke message ko durably accept aur acknowledge karne ka wait karta hai, consumer ke kaam khatam karne ka nahi. Isse API jaldi `202 Accepted` return kar paati hai aur client baad mein status poll ya listen karta hai.
+Say: "Sirf broker ke message durably store karke acknowledge karne ka, consumer ke job khatam karne ka nahi. Isiliye API jaldi 202 Accepted de sakti hai. Client phir status endpoint poll karta hai ya job poora hone par callback paata hai."
 :::
 
 :::qa
-Backlog drain time kaise nikaalte hain, aur agar arrivals capacity se zyada rahein to kya hoga?
+Drain time kaise nikaalte ho, aur queue kab kabhi drain nahi hoti?
 ---
-Drain time `ceil(backlog_depth / consumer_rate)` hota hai. `25` jobs/sec par `300` jobs ke liye yeh `12` seconds hai. Agar arrival rate lagataar `25` jobs/sec se upar rahe, to queue bina ruke badhti jaayegi jab tak aap consumers autoscale na karein ya producer par backpressure/rate limiting na lagayein.
+Say: "Drain time depth ko net rate se bhaag dena hai, drain rate ghata arrival rate. 300 jobs 25 per second par 10 arrivals ke saath 300 baanta 15, matlab 20 seconds. Arrivals drain rate ke barabar ya zyada hon toh backlog kabhi saaf nahi hota; queue bursts sambhalti hai, lagatar overload nahi."
 :::
 
 :::qa
-Poison message kya hota hai aur aap use queue ko rokne se kaise bachaate hain?
+Queue ya log: kaise chunte ho?
 ---
-Poison message ek kharab ya unprocessable job hai jo har attempt pe fail hoti hai. Isolation ke bina retries use baar-baar wapas daalte hain. Aap `max_receive_count` (jaise `5`) aur redrive policy lagate hain jo use inspection ke liye Dead-Letter Queue (DLQ) mein bhej deti hai.
+Say: "Queue kaam baant-ti hai: har message ek competing consumer ko milta hai aur acknowledgement par delete hota hai. Log messages rakhta hai, har consumer group apna offset rakhta hai, aur replay mumkin hai. Jo job koi bhi free worker ek baar kare uske liye queue, aur jahan kai readers ko poori history chahiye wahan log chunta hoon."
 :::
 
 :::qa
-Agar `visibility_timeout` bahut kam set kiya jaaye to kya hota hai?
+Visibility timeout kya karta hai, aur use kaise set karte ho?
 ---
-Agar ek job ko chalne mein `40` seconds lagte hain par `visibility_timeout` `30` seconds hai, to broker maan leta hai ki worker mar gaya aur `t = 30 s` par wahi message doosre worker ko dikha deta hai—jisse do workers ek saath wahi kaam chala dete hain.
+Say: "Message lene par woh timeout tak chhup jaata hai; delete karna success ka acknowledgement hai, aur timeout khatam hone par woh redelivery ke liye dikhne lagta hai. Main use normal processing time se upar rakhta hoon aur lambe jobs ke liye badhata hoon, kyunki chhota timeout sehatmand kaam duplicate karta hai aur bada crash recovery der se karta hai. Har haal mein handler idempotent rehta hai."
 :::
 
 :::qa
-Kya queue lagane se system ka throughput badh jaata hai?
+Consumers autoscale kaise karte ho?
 ---
-Nahi. Queue jobs ko tez process nahi karti; woh traffic bursts ko absorb karti hai taaki producers responsive rahein aur workers steady rate pe kaam karein. Throughput badhane ke liye aapko consumer pool scale karna hoga ya worker logic tez karni hogi.
+Say: "Backlog per worker aur sabse purane message ki age par, kyunki sirf depth chhupa deti hai ki user kitna wait kar raha hai. Fleet ko downstream ceiling par cap rakhta hoon — database write capacity ya per-group ordering — kyunki uske aage ke workers database ke andar queue lagate hain."
 :::
 
 ## Problems
 
-Durable queues, visibility timeouts, aur HTTP async responses par yeh official docs padho:
+Is chapter ke peeche ke official docs:
 
 1. [Amazon SQS Developer Guide](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-2. [SQS Visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
-3. [SQS Dead-Letter Queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
-4. [HTTP 202 Accepted (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202)
-5. [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
-6. [Redis Streams Introduction](https://redis.io/docs/latest/develop/data-types/streams/)
+2. [SQS visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+3. [SQS FIFO queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html)
+4. [SQS dead-letter queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
+5. [HTTP 202 Accepted (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202)
+6. [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/)

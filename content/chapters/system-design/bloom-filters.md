@@ -2,159 +2,296 @@
 title: "Bloom filters"
 slug: bloom-filters
 section: system-design
-description: "Probabilistic bit array: 0% false negatives, bounded false positives, memory sizing, aur disk/DB lookup bachat."
+description: "Ek bit array jismein false negatives nahi hote aur false-positive rate bandha hota hai: p aur optimal-k ka hisaab, counting aur scalable variants, aur lookup ki bachat."
 tags: ["bloom","bits","memory"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Har missing key lookup ke liye disk par SSTable ya primary database check karna bahut mehnga padta hai, khaaskar jab attackers ya crawlers millions of non-existent IDs query karein (cache penetration). Agar aap saari valid keys ko RAM mein `HashSet` mein rakhein, toh 10 million keys ke liye 320+ MB RAM lagti hai. Bloom filter ek compact bit array hai jo sirf ~11.4 MB RAM mein wahi membership test karta hai: agar bit `0` mila toh key **pakka nahi hai** (0% false negatives), isliye 99% negative lookups bina disk ya DB touch kiye turant reject ho jaati hain.
+Librarian index card dekhkar pakka bol sakta hai, "yeh kitaab shelves par nahi hai" — aur shelves tak tabhi jaata hai jab card "shayad hai" bole. Bloom filter wahi card hai: "pakka absent" saste mein, "shayad present" tab jab asli check zaroori ho.
+
+Har missing key ke liye database check mehnga hai, khaaskar jab attackers millions of non-existent IDs probe karein. Har valid key hash set mein rakhna exact lekin bhaari hai. Interviewer sauda chahta hai: thodi memory aur bandhi error rate ke badle zyadaatar bekaar lookups chhod dena. Asli job mein yeh cache-penetration guards, storage-engine file checks aur username-availability pre-checks par dikhta hai.
 
 ## Definition
 
-Bloom filter ek space-efficient probabilistic data structure hai jo `m` bits ki array aur `k` independent hash functions se set membership test karta hai.
+Bloom filter `m` bits ki array aur `k` hash functions hai, jo test karta hai ki koi key set mein ho sakti hai ya nahi.
 
-Insert karne par `k` hash functions key ko `k` bit positions par map karke unhe `1` set karte hain. Query karne par agar unmein se koi bhi ek bit `0` ho, toh key **definitely absent** hai (0% false negatives). Agar saare `k` bits `1` hon, toh key **probably present** hai—kyunki doosri keys ke hashes un bits ko `1` kar chuke ho sakte hain (false positive).
+Key insert karne ke liye use `k` tarah hash karke woh `k` bits 1 set karo. Query karne ke liye use wahi `k` tarah hash karo: koi bit 0 mila toh key pakka kabhi insert nahi hui; saare bits 1 mile toh key shayad present hai, kyunki doosri keys ne woh bits set kiye ho sakte hain. Doosra case false positive hai, aur caller ko asli store se confirm karna hoga.
 
-Standard Bloom filter mein `delete` support nahi hota, kyunki ek bit `0` karne se kisi doosri key ki membership toot sakti hai. Deletion chahiye toh Counting Bloom Filter (counters per bucket) ya periodic rebuild use hota hai.
+Chhota example: `k = 3` wale 32-bit filter mein `apple`, `banana` aur `cherry` insert karo. `mango` query karne par 0 bit milta hai, isliye woh pakka absent hai. `potato` query karne par teeno bits doosre shabdon se set milte hain, isliye woh present lagta hai jabki kabhi insert nahi hua.
 
-Requirement yeh hai: negative lookups ko disk/DB se pehle RAM mein hi saste mein filter karo, aur false positive rate `p` (jaise 1%) ko memory budget ke andar control rakho.
+### Hisaab: false-positive rate aur optimal k
+
+Maan lo hash functions independent uniform random choices jaise behave karte hain. `m` bits mein `k` hashes ke saath `n` keys insert karne ke baad, kisi bit ke abhi 0 hone ki probability lagbhag `e^(-kn/m)` hai, isliye absent key ke liye false-positive probability hai:
+
+`p = (1 - e^(-kn/m))^k`
+
+Fixed memory per key, `m/n`, ke liye sabse achha hash count `k = (m/n) × ln 2` hai, jahan `ln 2` lagbhag 0.693 hai. Usse zyada hashes saboot jodne se tez bits set karte hain; kam hashes tumhare khareede bits barbaad karte hain. Practice mein `k` poori sankhya par round hota hai.
+
+Kaam ke numbers: 1% false-positive rate ke liye formula ko lagbhag 9.6 bits per key chahiye. `m/n = 9.6` ke saath optimal `k = 9.6 × 0.693 = 6.65` hai, isliye `k = 7` lo. Check karo: `kn/m = 7 ÷ 9.6 = 0.729`, `e^(-0.729)` lagbhag 0.482 hai, isliye `p = (1 - 0.482)^7 = 0.518^7`, jo lagbhag 0.010 hai — vaada kiya 1%. 10 million keys ke liye `m = 96 million bits = 12 MB` (11.4 MiB) hai. Maane hue 32 bytes per key par hash set ko lagbhag 320 MB chahiye hoga, lagbhag 27 guna zyada, haalaanki asli hash-set cost key size aur implementation par depend karti hai.
+
+Do imaandaari wali baatein. Pehli, formula independent, uniform hashes maanta hai; asli implementations aksar do base hashes se `k` positions nikaalte hain (double hashing), jo achhe hashes ke saath achha kaam karta hai lekin approximation hai, aur kharaab ya adversarial keys formula se bura kar sakti hain. Doosri, `p` sirf designed `n` ke paas rehta hai: insertions usi 96-million-bit filter mein `k = 7` ke saath dugni hokar 20 million ho jaayein, toh `kn/m = 1.458`, `e^(-1.458)` lagbhag 0.233 hai, aur `p = 0.767^7` lagbhag 0.157 hai — 15.7% false-positive rate, 1% design se kahin upar, haalaanki 100% nahi.
+
+### False negatives nahi — shartein batakar
+
+Standard bloom filter mein false negatives nahi hote: insert hui key ko hamesha apne saare bits set milte hain, kyunki insertion ne unhe set kiya aur kuch unhe clear nahi karta. Yeh guarantee sirf apni sharton par rehti hai: key sach mein insert hui ho, koi deletion ya bit-clearing na hua ho, aur query wahi `m`, `k` aur hash functions use kare. Koi shart todo — bits clear karke delete karo, alag hashes se rebuild karo, array corrupt karo — aur false negatives mumkin ho jaate hain. "Shayad present hai" ko hamesha asli store se confirm karo; "pakka absent hai" woh jawab hai jis par bharosa kar sakte ho.
+
+### Variants: counting aur scalable
+
+| Row | Standard bloom | Counting bloom | Scalable bloom |
+| --- | --- | --- | --- |
+| Kaise kaam karta hai | `m` bits; insert `k` bits set karta hai | Bits ki jagah `k` counters per key; insert badhata hai, delete ghatata hai | Standard filters ki chain; ek bhar jaaye toh bada wala jodo |
+| Deletes | Support nahi; bit clear karna doosri keys tod sakta hai | Support hai, jab tak counters overflow na hon | Har filter ke andar support nahi |
+| Memory | `p = 1%` par lagbhag 9.6 bits per key | 4-bit counters ke saath lagbhag 4 guna zyada: 10-million-key example ke liye 48 MB | Set ke saath badhti hai; kul layers ka jod hai |
+| Query cost | Ek array mein `k` bit checks | `k` counter checks | Har layer check karo jab tak ek shayad na bole; cost layers ke saath badhti hai |
+| Mukhya risk | Design `n` se zyada bharne par `p` tez badhta hai | Counter overflow, aur kabhi insert na hui key delete karna counts bigaadta hai | Layers ki false-positive rates jud jaati hain, jab tak har nayi layer tight na ki jaaye |
+
+Kaunsa chunein? Standard filter se shuru karo aur set badle toh use samay-samay par rebuild karo. Counting tabhi lo jab deletes sach mein zaroori hon, aur scalable tabhi jab final set size sach mein agyaat ho.
+
+### Failure modes aur ilaaj
+
+Zyada bharna shaant failure hai: `n` design point se aage badhta hai toh bits saturate hote hain aur `p` chadhta hai, isliye zyada absent keys database tak jaati hain. Ilaaj: asli `n` ke liye headroom ke saath size karo, set bits ka fraction dekho, aur `p` bigadne se pehle bada rebuild karo ya scalable layer jodo.
+
+"Shayad present hai" ko saboot samajhna correctness failure hai: design point par lagbhag 1% absent keys present lagti hain. Ilaaj: positive ko hamesha database ya disk se confirm karo; filter sirf negative lookups bachaata hai.
+
+Standard filter se bits clear karke delete karna un bits ko share karne wali doosri keys ke liye false negatives banata hai — wahi ek error jo structure kabhi na karne ka vaada karta hai. Ilaaj: counting counters, ya fresh filter rebuild karke swap karna.
+
+Purana filter operational failure hai: database mein judi lekin filter mein abhi na judi keys pakka absent padhti hain. Ilaaj: database write se pehle ya uske saath filter mein insert karo, aur rebuild hue filters atomically swap karo taaki queries aadha bana array kabhi na dekhein.
 
 ## Example
 
-Brute ka matlab pehla seedha tarika hai. Brute design mein har negative lookup seedha database ya saari SSTable files scan karta hai. Cache miss hone par har non-existent `userId` DB par disk I/O kharch karta hai.
+### Estimation: bache hue lookups
 
-Better ka matlab ek step aage hai, lekin ek kharabi ke saath. Better design mein saari valid keys ek in-memory `HashSet<String>` mein rakhi jaati hain. Exact answer milta hai, par 10 million keys ke liye 320–640 MB RAM aur heavy GC pressure lagta hai.
+Maan lo har second 10,000 requests aisi keys maangti hain jo exist nahi karti — cache-patterns chapter wala cache-penetration pattern. Bina filter ke saari 10,000 database tak jaati hain. `p = 1%` wale filter ke saath lagbhag 9,900 memory mein 0 bit par reject ho jaati hain, aur lagbhag 100 false positives per second database tak jaakar kuch nahi paate. Filter present keys ke database checks nahi hatata; absent keys ke zyadaatar checks hatata hai. 10 million valid keys ke liye uski memory upar hisaab ki hui 12 MB hai.
 
-Optimal ka matlab production-ready Bloom filter hai: ~9.6 bits per key (`p = 0.01`, `k = 7` hashes) jo ~11.4 MB mein 10M keys fit karta hai aur 99% negative lookups ko disk se pehle hi rok deta hai. Neeche diya gaya diagram lookup path dikhata hai.
+### Code mein bloom filter
 
-:::diagram
-title: Bloom filter skips disk on zero bit
-caption: If any hashed bit is 0, the key is definitely absent and disk is skipped. Only when all k bits are 1 does the read check disk or DB.
-lane: Lookup Request | Bloom Filter (RAM) | SSTable or DB (Disk) | Return Result
-:::
+Yeh program definition wala 32-bit, `k = 3` filter banata hai. Do base hash functions `h1 + i × h2` ke roop mein judte hain (double hashing), aur positions print hote hain taaki trace haath se check ho sake. Pehle guess karo: chaar queries mein false positive kaun si hai?
 
-Neeche ek realistic RocksDB / cache-guard Bloom filter configuration aur status contract hai:
+```java BloomDemo.java run
+import java.util.BitSet;
 
-```yaml
-bloom_filter_policy:
-  expected_items_n: 10000000
-  target_false_positive_p: 0.01
-  bits_per_item: 9.6
-  total_memory_mb: 11.4
-  hash_functions_k: 7
-  rebuild_interval_hours: 24
-```
+// Standard bloom filter: definitely absent, or probably present.
+public class BloomDemo {
+    static final int M = 32; // bits
+    static final int K = 3;  // hash positions per key
+    static BitSet bits = new BitSet(M);
 
-Aur jab lookup service Bloom filter check karti hai, toh telemetry aur response contract aisa dikhta hai:
+    static int[] positions(String key) {
+        int h1 = 0;
+        int h2 = 7;
+        for (char c : key.toCharArray()) {
+            h1 = h1 * 31 + c;
+            h2 = h2 * 37 + c;
+        }
+        h2 = h2 | 1; // odd step spreads positions better
+        int[] pos = new int[K];
+        for (int i = 0; i < K; i++) {
+            pos[i] = Math.floorMod(h1 + i * h2, M);
+        }
+        return pos;
+    }
 
-```json
-{
-  "lookupKey": "user:99999999",
-  "bloomResult": "DEFINITELY_ABSENT",
-  "bitsChecked": 7,
-  "diskQueriesExecuted": 0,
-  "latencyMs": 0.05
+    static void add(String key) {
+        for (int p : positions(key)) {
+            bits.set(p);
+        }
+        System.out.println("add " + key + " -> bits "
+                + java.util.Arrays.toString(positions(key)));
+    }
+
+    static void query(String key) {
+        boolean maybe = true;
+        for (int p : positions(key)) {
+            if (!bits.get(p)) {
+                maybe = false;
+            }
+        }
+        System.out.println("query " + key + " -> bits "
+                + java.util.Arrays.toString(positions(key))
+                + " : " + (maybe ? "probably present" : "definitely absent"));
+    }
+
+    public static void main(String[] args) {
+        add("apple");
+        add("banana");
+        add("cherry");
+        query("apple");
+        query("mango");
+        query("potato"); // never inserted: watch this one
+        System.out.println("bits set: " + bits.cardinality() + " of " + M);
+    }
 }
 ```
 
-Ab memory sizing aur disk I/O bachat ka math dekho `n = 10,000,000` keys aur `10,000` negative lookups/s par:
+**Expected output**
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Full `HashSet` memory | 10M keys * ~32 bytes key + object overhead | ~320–500 MB RAM |
-| Bloom filter memory (`p = 0.01`) | 10M keys * 9.6 bits/key (`m = 96M bits`) | ~11.4 MB RAM (~28x smaller) |
-| Optimal hash count (`k`) | `k = 0.693 * (m / n)` for 9.6 bits/key | `k = 7` hash probes |
-| Negative lookups without Bloom | 10,000 missing-key req/s hit DB (5 ms) | 10,000 DB disk reads/s |
-| Negative lookups with Bloom (`p=0.01`) | 99% rejected in RAM (0.05 ms); 1% FP hit DB | 100 DB disk reads/s (9,900/s saved) |
+```output
+add apple -> bits [26, 31, 4]
+add banana -> bits [5, 22, 7]
+add cherry -> bits [25, 6, 19]
+query apple -> bits [26, 31, 4] : probably present
+query mango -> bits [2, 31, 28] : definitely absent
+query potato -> bits [7, 6, 5] : probably present
+bits set: 9 of 32
+```
 
-Trade-off yeh hai: Bloom filter RAM ko ~28x kam karta hai aur kabhi false negative nahi deta, lekin ~1% false positives par ek extra disk/DB check karaata hai aur standard version mein single key delete nahi kar sakta. Agar `expected_items_n` se zyada keys insert ho jaayein, toh bit array saturate hokar false positive rate tezi se badhta hai.
+Doosra program dikhata hai standard deletion guarantee kyun todti hai, aur counters use kaise theek karte hain. `guava` aur `peach` bit 17 share karte hain. Guess karo `guava` ko dono tarah delete karne par `peach` ka kya hota hai.
+
+```java CountingBloomDemo.java run
+import java.util.BitSet;
+
+// Why clearing bits breaks other keys, and counters fix it.
+public class CountingBloomDemo {
+    static int[] positions(String key) {
+        int h1 = 0;
+        int h2 = 7;
+        for (char c : key.toCharArray()) {
+            h1 = h1 * 31 + c;
+            h2 = h2 * 37 + c;
+        }
+        h2 = h2 | 1;
+        int[] pos = new int[3];
+        for (int i = 0; i < 3; i++) {
+            pos[i] = Math.floorMod(h1 + i * h2, 32);
+        }
+        return pos;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("guava bits "
+                + java.util.Arrays.toString(positions("guava")));
+        System.out.println("peach bits "
+                + java.util.Arrays.toString(positions("peach")));
+
+        // Standard filter: delete by clearing bits.
+        BitSet bits = new BitSet(32);
+        for (int p : positions("guava")) bits.set(p);
+        for (int p : positions("peach")) bits.set(p);
+        for (int p : positions("guava")) bits.clear(p); // unsafe delete
+        boolean peachMaybe = true;
+        for (int p : positions("peach")) {
+            if (!bits.get(p)) peachMaybe = false;
+        }
+        System.out.println("standard delete guava -> peach present? " + peachMaybe);
+
+        // Counting filter: delete by decrementing counters.
+        int[] counters = new int[32];
+        for (int p : positions("guava")) counters[p]++;
+        for (int p : positions("peach")) counters[p]++;
+        for (int p : positions("guava")) counters[p]--; // safe delete
+        boolean peachCounted = true;
+        boolean guavaCounted = true;
+        for (int p : positions("peach")) {
+            if (counters[p] == 0) peachCounted = false;
+        }
+        for (int p : positions("guava")) {
+            if (counters[p] == 0) guavaCounted = false;
+        }
+        System.out.println("counting delete guava -> peach present? " + peachCounted
+                + ", guava present? " + guavaCounted);
+        System.out.println("shared counter at bit 17: " + counters[17]);
+    }
+}
+```
+
+**Expected output**
+
+```output
+guava bits [30, 17, 4]
+peach bits [17, 22, 27]
+standard delete guava -> peach present? false
+counting delete guava -> peach present? true, guava present? false
+shared counter at bit 17: 1
+```
 
 ## Dry run
 
-Maan lo `10,000,000` valid user IDs ke liye `11.4 MB` ka Bloom filter (`k = 7`) RAM mein loaded hai. Ek client `user:99999999` query karta hai jo database mein exist nahi karti. Service key par 7 hash probes chalati hai: pehle 2 probes `1` milte hain, lekin teesre probe par bit `0` milta hai. Service turant ruk jaati hai (`DEFINITELY_ABSENT`), DB ko `0` queries jaati hain, aur `404` `0.05 ms` mein return hota hai.
+Pehle program mein `apple`, `banana` aur `cherry` insert karne se nau alag bits set hote hain: 26, 31, 4, 5, 22, 7, 25, 6 aur 19. `apple` query karne par uske apne teeno bits set milte hain, isliye woh shayad present hai — aur asli system store mein confirm karega. `mango` ko bits 2, 31 aur 28 chahiye; bits 2 aur 28 zero hain, isliye `mango` pakka absent hai aur koi database check nahi chalta. `potato` ko bits 7, 6 aur 5 chahiye, jo `banana` (5 aur 7) aur `cherry` (6) ne set kiye the, isliye teeno 1 hain aur `potato` false positive hai: shayad present, lekin confirm karne wala database check kuch nahi paayega. 32 mein se 9 bits set hain, isliye is chhote filter ki false-positive sambhavna 1% production sizing se kahin zyada hai.
 
-Agli `10,000` negative queries mein se `9,900` queries isi tarah bit `0` par RAM mein hi reject ho jaati hain. Sirf `100` queries (`1%` false positives) par saare 7 bits `1` milte hain; woh DB check karti hain, row missing paati hain, aur `404` return karti hain. Koi bhi valid key kabhi miss nahi hoti.
+Doosre program mein `guava` bits 30, 17 aur 4 use karta hai, aur `peach` 17, 22 aur 27, isliye bit 17 shared hai. Standard filter mein `guava` ke bits clear karne se 17 bhi clear ho jaata hai, isliye `peach` ab absent padhta hai jabki woh insert hua tha — false negative. Counters ke saath bit 17 dono inserts ke baad 2 rakhta hai aur `guava` delete karne ke baad 1, isliye `peach` present rehta hai jabki `guava` absent padhta hai kyunki uske bits 30 aur 4 zero par laut gaye.
 
 ## Common mistakes
 
-- Bit `1` milne par bina DB/disk check kiye key ko "present" maan lena; bit `1` sirf "maybe present" kehta hai, false positive ho sakta hai.
-- Standard Bloom filter se key delete karne ki koshish karna; ek bit `0` karne se doosri keys ke liye false negatives aa jaate hain.
-- Expected item count `n` underestimate karna; jab array mein `n` se 2x keys insert ho jaati hain, toh almost saare bits `1` hokar filter bekaar ho jaata hai.
-- Bloom filter ko exact deduplication ya financial ledger ke liye use karna jahan 1% false positive unacceptable ho.
+- "Shayad present hai" ko saboot samajhkar confirm karne wala database ya disk check chhod dena.
+- Standard filter se bits clear karke delete karna, un bits ko share karne wali keys ke liye false negatives banana.
+- Aaj ke `n` ke liye bina headroom size karna: insertions dugni hone se worked example 1% se lagbhag 15.7% false positives par gaya.
+- Kamzor ya correlated hash functions use karte hue formula ko guarantee bolna; hisaab independent, uniform hashes maanta hai.
+- Nayi keys filter mein insert karna bhool jaana, isliye asli keys pakka absent padhti hain.
+- Bloom filter wahan use karna jahan exact jawab chahiye aur false positive sirf extra lookup nahi hai, jaise bina confirmation step ke payment ya permission check.
 
 ## Summary
 
-- **Zero false negatives.** Agar ek bhi hashed bit `0` hai, toh key set mein pakka nahi hai; agar saare `k` bits `1` hain, toh key shayad hai.
-- **28x memory bachat.** 10M keys ke liye 1% false positive rate par ~9.6 bits/key lagti hain (~11.4 MB RAM vs ~320+ MB HashSet).
-- **99% disk I/O reduction.** 10,000 negative lookups/s par 9,900 queries RAM mein hi reject hoti hain; sirf 100 false positives DB tak jaate hain.
-- **No delete in standard filter.** Deletion ke liye Counting Bloom Filter use karo ya background mein naya filter rebuild karke swap karo.
-- **Production uses.** LSM-tree SSTables (RocksDB, Cassandra), cache penetration guards, aur malicious URL checks mein use hota hai.
+- **Sirf do jawab.** 0 bit matlab pakka absent; saare 1 bits matlab shayad present, aur asli store mein confirm karna zaroori hai.
+- **Hisaab size tay karta hai.** `p = (1 - e^(-kn/m))^k` aur optimal `k = (m/n) × ln 2`; lagbhag 9.6 bits per key `k = 7` ke saath `p` ko 1% ke paas deta hai.
+- **Memory hi jeet hai.** Dus million keys ko `p = 1%` par lagbhag 12 MB chahiye, maane hue 32 bytes per key par hash set ke lagbhag 320 MB ke muqable.
+- **False negatives nahi, sharton ke saath.** Guarantee ko asli insertion, bit-clearing deletes ka na hona, aur query samay wahi hashes aur size chahiye.
+- **Variants ki keemat hai.** Counting filters 4-bit counters ke saath lagbhag chaar guna memory par deletes dete hain; scalable filters agyaat growth sambhalte hain lekin layer costs aur error rates judte hain.
 
-Agla chapter bulkheads dekhta hai jo thread pools aur connection pools ko isolate karke ek slow dependency se poora system girne se bachate hain.
+Agla chapter crdts hai, jo un data types ko dekhta hai jinhe replicas bina coordination merge kar sakti hain.
 
 ## Practice
 
-1. Agar ek Bloom filter kisi key ke liye `k = 7` positions check kare aur unmein se 6 bits `1` aur 1 bit `0` mile, toh result kya hoga?
+1. Ek filter `n = 2 million` keys ke liye lagbhag 9.6 bits per key aur `k = 7` ke saath design hai. Use kitni memory chahiye, MB mein?
 
 :::answer
-Key **definitely absent** hai (0% false negative). Membership ke liye saare `k = 7` bits `1` hone zaroori hain; ek bhi `0` bit prove karta hai ki yeh key kabhi insert nahi hui.
+`m = 2,000,000 × 9.6 = 19.2 million bits`. 8 se bhaag dene par 2.4 million bytes, lagbhag 2.4 MB milta hai. False-positive rate 1% ke paas tabhi rehta hai jab insertions 2 million ke paas rahein.
 :::
 
-2. `n = 10,000,000` keys ke liye 1% false positive rate (`9.6` bits/key) par kitni RAM lagegi?
+2. `m/n = 14.4` bits per key ke saath optimal `k` kya hai, poori sankhya par round karke?
 
 :::answer
-`10,000,000 * 9.6 bits = 96,000,000 bits = 12,000,000 bytes ≈ 11.4 MB` RAM.
+`k = (m/n) × ln 2 = 14.4 × 0.693 = 9.98`, isliye `k = 10` lo. Yeh sizing lagbhag 0.1% false-positive rate ko target karti hai.
 :::
 
-3. Standard Bloom filter mein kisi key ko delete karna unsafe kyun hota hai?
+3. Ek service ko har second 6,000 absent-key requests milti hain aur uske filter ka `p = 2%` hai. Lagbhag kitni requests per second abhi database tak jaati hain?
 
 :::answer
-Kyunki ek bit position kai alag keys ke hashes se share hoti hai. Agar aap kisi key ke `k` bits ko `0` karein, toh doosri valid keys jo unhi bits par map hoti thin, ab false negative dene lagengi.
+6,000 ka lagbhag 2%, isliye 120 requests per second false positives hain aur database tak jaati hain. Baaki 5,880 memory mein reject ho jaati hain.
 :::
 
-4. Agar `10,000` missing-key requests/s aa rahi hon aur Bloom filter ka false positive rate `1%` ho, toh kitni requests phir bhi database tak jaayengi?
+4. Tumhara filter 5 million keys ke liye design tha aur ab bina resize 10 million rakhta hai. `p` ka lagbhag kya hota hai, aur do ilaaj kya hain?
 
 :::answer
-`1% of 10,000 = 100` requests/s par saare bits `1` milenge (false positive) aur woh database check karengi, jabki `9,900` requests/s RAM mein hi reject ho jaayengi.
+Insertions design point se dugni ho gayi, isliye `p` tez badhta hai — worked sizing mein lagbhag 1% se lagbhag 15.7%. Ilaaj: bada filter rebuild karke atomically swap karo, ya scalable filter use karo jo nayi layer jodta hai.
 :::
 
 ## Interview Q&A
 
 :::qa
-Bloom filter false negative kyun nahi de sakta, par false positive de sakta hai?
+Bloom filter mein false positives kyun ho sakte hain lekin false negatives kyun nahi?
 ---
-Insert karte waqt key ke `k` bits `1` set kiye jaate hain aur kabhi `0` nahi kiye jaate. Isliye jo key insert hui hai uske saare `k` bits hamesha `1` rahenge (0% false negative). Lekin doosri keys ke hashes mil kar kisi absent key ke `k` bits ko `1` kar sakte hain, jisse false positive hota hai.
+Bolo: "Key insert karne se uske k bits set hote hain, aur kuch unhe clear nahi karta, isliye insert hui key ko hamesha apne saare bits set milte hain. Absent key ko bhi doosri keys se set hue saare bits mil sakte hain, yahi false positive hai. Guarantee tabhi rehti hai jab deletes na hon aur wahi hashes use hon."
 :::
 
 :::qa
-LSM-tree databases (RocksDB, Cassandra) Bloom filters kyun use karte hain?
+Bloom filter ka size kaise tay karte ho?
 ---
-LSM-tree mein ek key kai SSTable files mein search karni pad sakti hai. Har SSTable ke saath ek chhota Bloom filter RAM mein rakhne se reader un SSTables ko skip kar deta hai jahan bit `0` milta hai, jisse random read disk I/O bahut kam ho jaata hai.
+Bolo: "Main pehle false-positive rate chunta hoon: lagbhag 9.6 bits per key 1% deta hai. Phir optimal k bits-per-key guna ln 2 hai, isliye lagbhag 7 hashes. 10 million keys ke liye yeh 96 million bits, lagbhag 12 MB hai, aur commit karne se pehle main formula se p check karta hoon."
 :::
 
 :::qa
-Cache penetration attack kya hota hai aur Bloom filter ise kaise rokta hai?
+Production mein bloom filter kahan madad karta hai?
 ---
-Cache penetration mein attacker millions of non-existent IDs request karta hai; cache har baar miss hota hai aur saara load database par girta hai. Redis ke aage valid IDs ka Bloom filter rakhne se non-existent IDs RAM mein hi `404` par reject ho jaati hain.
+Bolo: "Yeh absent keys ke mehnge lookups ki raksha karta hai: cache-penetration traffic, ya yeh check karna ki kaun si storage files mein key ho sakti hai. Pakka-absent jawab database ya disk ko poori tarah chhod dete hain. Shayad-present jawab abhi asli store mein confirm hote hain, isliye correctness kabhi filter par depend nahi karti."
 :::
 
 :::qa
-Agar dataset grow hota rahe aur `n` initial estimate se double ho jaaye toh kya karein?
+Set filter se bada ho jaaye toh kya tootta hai?
 ---
-Bit array fill ratio badhne par false positive rate tezi se spike karta hai. Iske liye Scalable Bloom Filters (naya bada filter chain karna) ya periodic background rebuild + atomic swap use karte hain.
+Bolo: "Bits saturate hote hain aur false-positive rate chadhta hai; mere example mein insertions dugni hone se woh 1% se lagbhag 15.7% ho gaya. Main headroom ke saath size karta hoon, set bits ka fraction dekhta hoon, aur bigadne se pehle bada rebuild karta hoon ya scalable layer jodta hoon."
 :::
 
 :::qa
-Bloom filter aur Cuckoo filter mein kya mukhya farq hai?
+Counting ya scalable: variant ki keemat kab dete ho?
 ---
-Standard Bloom filter deletion support nahi karta. Cuckoo filter fingerprints ko cuckoo hash table mein store karta hai, isliye woh `delete` support karta hai aur low false-positive rates (< 3%) par aksar kam space leta hai.
+Bolo: "Counting filters bits ki jagah counters rakhte hain taaki deletes kaam karein, 4-bit counters ke saath lagbhag chaar guna memory par. Scalable filters final size agyaat ho toh badi layers jodte hain, lekin query cost aur error rates layers mein judte hain. Warna main standard filter rakhkar use samay-samay par rebuild karta hoon."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke official docs hain jin par yeh course khada hai.
+Is course ke peeche ke official docs:
 
 1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
 2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
