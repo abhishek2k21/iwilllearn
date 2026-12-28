@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">Your dashboard header remounts and loses its search text on every navigation, and one section needs different chrome. In 90 seconds: how do nested layouts, templates, and route groups solve this?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">layout.js wraps child pages with common header and sidebar. Nested layouts add section UI, and layout stays mounted when page changes.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">Layouts persist across navigation within their segment, so header state and scroll survive page changes; templates remount deliberately when fresh state per navigation is wanted. Nested layouts layer section chrome, and route groups organize folders without adding URL segments, letting marketing and dashboard have different shells. Trade-off: a layout cannot easily read search params of children, so data that changes per page belongs in the page.</p>
         </div>
       </div>
@@ -213,7 +213,7 @@ root&gt;account&gt;order:9</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A layout wraps the page and stays mounted." aria-label="Play: A layout wraps the page and stays mounted.">🔊</button><span class="speak__say">A layout wraps the page and stays mounted.</span><span class="speak__gloss">Header har click pe flash nahi hona chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I render children. That slot is the current page." aria-label="Play: I render children. That slot is the current page.">🔊</button><span class="speak__say">I render children. That slot is the current page.</span><span class="speak__gloss">children bhoolne se page khaali ho jaata hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Nested layouts add section chrome inside the root." aria-label="Play: Nested layouts add section chrome inside the root.">🔊</button><span class="speak__say">Nested layouts add section chrome inside the root.</span><span class="speak__gloss">html tag sirf root mein hota hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Layout state survives navigation. Page state resets when you leave." aria-label="Play: Layout state survives navigation. Page state resets when you leave.">🔊</button><span class="speak__say">Layout state survives navigation. Page state resets when you leave.</span><span class="speak__gloss">Draft ko header mein mat chhupao.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not copy the header into every page file." aria-label="Play: I do not copy the header into every page file.">🔊</button><span class="speak__say">I do not copy the header into every page file.</span><span class="speak__gloss">Copy drift karti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A template remounts when I want state to reset." aria-label="Play: A template remounts when I want state to reset.">🔊</button><span class="speak__say">A template remounts when I want state to reset.</span><span class="speak__gloss">Layout reset nahi karta.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A layout wraps the page and stays mounted." aria-label="Play: A layout wraps the page and stays mounted."><span aria-hidden="true">🔊</span></button><span class="speak__say">A layout wraps the page and stays mounted.</span><span class="speak__gloss">Header har click pe flash nahi hona chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I render children. That slot is the current page." aria-label="Play: I render children. That slot is the current page."><span aria-hidden="true">🔊</span></button><span class="speak__say">I render children. That slot is the current page.</span><span class="speak__gloss">children bhoolne se page khaali ho jaata hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Nested layouts add section chrome inside the root." aria-label="Play: Nested layouts add section chrome inside the root."><span aria-hidden="true">🔊</span></button><span class="speak__say">Nested layouts add section chrome inside the root.</span><span class="speak__gloss">html tag sirf root mein hota hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Layout state survives navigation. Page state resets when you leave." aria-label="Play: Layout state survives navigation. Page state resets when you leave."><span aria-hidden="true">🔊</span></button><span class="speak__say">Layout state survives navigation. Page state resets when you leave.</span><span class="speak__gloss">Draft ko header mein mat chhupao.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not copy the header into every page file." aria-label="Play: I do not copy the header into every page file."><span aria-hidden="true">🔊</span></button><span class="speak__say">I do not copy the header into every page file.</span><span class="speak__gloss">Copy drift karti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A template remounts when I want state to reset." aria-label="Play: A template remounts when I want state to reset."><span aria-hidden="true">🔊</span></button><span class="speak__say">A template remounts when I want state to reset.</span><span class="speak__gloss">Layout reset nahi karta.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -282,11 +282,11 @@ root&gt;account&gt;order:9</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">Your dashboard header remounts and loses its search text on every navigation, and one section needs different chrome. In 90 seconds: how do nested layouts, templates, and route groups solve this?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">layout.js wraps child pages with common header and sidebar. Nested layouts add section UI, and layout stays mounted when page changes.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">Layouts persist across navigation within their segment, so header state and scroll survive page changes; templates remount deliberately when fresh state per navigation is wanted. Nested layouts layer section chrome, and route groups organize folders without adding URL segments, letting marketing and dashboard have different shells. Trade-off: a layout cannot easily read search params of children, so data that changes per page belongs in the page.</p>
         </div>
       </div>
@@ -360,7 +360,7 @@ root&gt;account&gt;order:9</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A layout wraps the page and stays mounted." aria-label="Play: A layout wraps the page and stays mounted.">🔊</button><span class="speak__say">A layout wraps the page and stays mounted.</span><span class="speak__gloss">The header should not flash on every click.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I render children. That slot is the current page." aria-label="Play: I render children. That slot is the current page.">🔊</button><span class="speak__say">I render children. That slot is the current page.</span><span class="speak__gloss">Forgetting children leaves the page empty.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Nested layouts add section chrome inside the root." aria-label="Play: Nested layouts add section chrome inside the root.">🔊</button><span class="speak__say">Nested layouts add section chrome inside the root.</span><span class="speak__gloss">The html tag lives only in the root.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Layout state survives navigation. Page state resets when you leave." aria-label="Play: Layout state survives navigation. Page state resets when you leave.">🔊</button><span class="speak__say">Layout state survives navigation. Page state resets when you leave.</span><span class="speak__gloss">Do not hide a draft in the header.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not copy the header into every page file." aria-label="Play: I do not copy the header into every page file.">🔊</button><span class="speak__say">I do not copy the header into every page file.</span><span class="speak__gloss">A copy drifts.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A template remounts when I want state to reset." aria-label="Play: A template remounts when I want state to reset.">🔊</button><span class="speak__say">A template remounts when I want state to reset.</span><span class="speak__gloss">A layout does not reset.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A layout wraps the page and stays mounted." aria-label="Play: A layout wraps the page and stays mounted."><span aria-hidden="true">🔊</span></button><span class="speak__say">A layout wraps the page and stays mounted.</span><span class="speak__gloss">The header should not flash on every click.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I render children. That slot is the current page." aria-label="Play: I render children. That slot is the current page."><span aria-hidden="true">🔊</span></button><span class="speak__say">I render children. That slot is the current page.</span><span class="speak__gloss">Forgetting children leaves the page empty.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Nested layouts add section chrome inside the root." aria-label="Play: Nested layouts add section chrome inside the root."><span aria-hidden="true">🔊</span></button><span class="speak__say">Nested layouts add section chrome inside the root.</span><span class="speak__gloss">The html tag lives only in the root.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Layout state survives navigation. Page state resets when you leave." aria-label="Play: Layout state survives navigation. Page state resets when you leave."><span aria-hidden="true">🔊</span></button><span class="speak__say">Layout state survives navigation. Page state resets when you leave.</span><span class="speak__gloss">Do not hide a draft in the header.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I do not copy the header into every page file." aria-label="Play: I do not copy the header into every page file."><span aria-hidden="true">🔊</span></button><span class="speak__say">I do not copy the header into every page file.</span><span class="speak__gloss">A copy drifts.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A template remounts when I want state to reset." aria-label="Play: A template remounts when I want state to reset."><span aria-hidden="true">🔊</span></button><span class="speak__say">A template remounts when I want state to reset.</span><span class="speak__gloss">A layout does not reset.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

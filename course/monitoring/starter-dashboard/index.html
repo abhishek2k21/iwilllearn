@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">DevOps</p><ol class="chapter-nav"><li><a href="../../../course/git-devops/">Git, Linux &amp; DevOps</a></li><li><a href="../../../course/docker/">Docker</a></li><li><a href="../../../course/kubernetes/">Kubernetes</a></li><li><a href="../../../course/cicd/">CI/CD with Jenkins &amp; GitHub Actions</a></li><li><a href="../../../course/aws/">Cloud Basics with AWS</a></li><li><span class="soon"><span class="nav-title">Logging with ELK / Kibana</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Monitoring &amp; Alerting</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Observability &amp; Incident Handling</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Product Analytics</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">You get one hour to build a first dashboard for a new service. In 90 seconds: which four panels, which queries, and what breaks first?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">We make panels for request rate, error rate, latency and saturation using PromQL queries. That covers golden signals. If metrics labels change, panels break and show no data, so naming must be stable.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">Four panels matching the golden signals: rate of requests, error ratio, p95 latency from the histogram, and saturation like pool queue. Each panel is just a PromQL query, so stable metric names and labels are the contract; when a rename empties a panel I treat it as a breaking change and version dashboards in git.</p>
         </div>
       </div>
@@ -203,7 +203,7 @@ no datapoint</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The starter panel is a query, not a number." aria-label="Play: The starter panel is a query, not a number.">🔊</button><span class="speak__say">The starter panel is a query, not a number.</span><span class="speak__gloss">Starter panel query hai, number nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Five minutes is a range window, not a percentile." aria-label="Play: Five minutes is a range window, not a percentile.">🔊</button><span class="speak__say">Five minutes is a range window, not a percentile.</span><span class="speak__gloss">Paanch minute range window hai, percentile nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An empty panel is not zero traffic." aria-label="Play: An empty panel is not zero traffic.">🔊</button><span class="speak__say">An empty panel is not zero traffic.</span><span class="speak__gloss">Khali panel zero traffic nahi hota.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="rate belongs on a counter." aria-label="Play: rate belongs on a counter.">🔊</button><span class="speak__say">rate belongs on a counter.</span><span class="speak__gloss">rate counter pe lagta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This is not Amazon traffic." aria-label="Play: This is not Amazon traffic.">🔊</button><span class="speak__say">This is not Amazon traffic.</span><span class="speak__gloss">Yeh Amazon ka traffic nahi hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not paste your graph number back into the lesson." aria-label="Play: Do not paste your graph number back into the lesson.">🔊</button><span class="speak__say">Do not paste your graph number back into the lesson.</span><span class="speak__gloss">Apne graph ka number lesson mein wapas mat likho.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The starter panel is a query, not a number." aria-label="Play: The starter panel is a query, not a number."><span aria-hidden="true">🔊</span></button><span class="speak__say">The starter panel is a query, not a number.</span><span class="speak__gloss">Starter panel query hai, number nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Five minutes is a range window, not a percentile." aria-label="Play: Five minutes is a range window, not a percentile."><span aria-hidden="true">🔊</span></button><span class="speak__say">Five minutes is a range window, not a percentile.</span><span class="speak__gloss">Paanch minute range window hai, percentile nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An empty panel is not zero traffic." aria-label="Play: An empty panel is not zero traffic."><span aria-hidden="true">🔊</span></button><span class="speak__say">An empty panel is not zero traffic.</span><span class="speak__gloss">Khali panel zero traffic nahi hota.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="rate belongs on a counter." aria-label="Play: rate belongs on a counter."><span aria-hidden="true">🔊</span></button><span class="speak__say">rate belongs on a counter.</span><span class="speak__gloss">rate counter pe lagta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This is not Amazon traffic." aria-label="Play: This is not Amazon traffic."><span aria-hidden="true">🔊</span></button><span class="speak__say">This is not Amazon traffic.</span><span class="speak__gloss">Yeh Amazon ka traffic nahi hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not paste your graph number back into the lesson." aria-label="Play: Do not paste your graph number back into the lesson."><span aria-hidden="true">🔊</span></button><span class="speak__say">Do not paste your graph number back into the lesson.</span><span class="speak__gloss">Apne graph ka number lesson mein wapas mat likho.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -272,11 +272,11 @@ no datapoint</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">You get one hour to build a first dashboard for a new service. In 90 seconds: which four panels, which queries, and what breaks first?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">We make panels for request rate, error rate, latency and saturation using PromQL queries. That covers golden signals. If metrics labels change, panels break and show no data, so naming must be stable.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">Four panels matching the golden signals: rate of requests, error ratio, p95 latency from the histogram, and saturation like pool queue. Each panel is just a PromQL query, so stable metric names and labels are the contract; when a rename empties a panel I treat it as a breaking change and version dashboards in git.</p>
         </div>
       </div>
@@ -340,7 +340,7 @@ no datapoint</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The starter panel is a query, not a number." aria-label="Play: The starter panel is a query, not a number.">🔊</button><span class="speak__say">The starter panel is a query, not a number.</span><span class="speak__gloss">Use this as the definition.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Five minutes is a range window, not a percentile." aria-label="Play: Five minutes is a range window, not a percentile.">🔊</button><span class="speak__say">Five minutes is a range window, not a percentile.</span><span class="speak__gloss">Use this about 5m.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An empty panel is not zero traffic." aria-label="Play: An empty panel is not zero traffic.">🔊</button><span class="speak__say">An empty panel is not zero traffic.</span><span class="speak__gloss">Use this when the chart is blank.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="rate belongs on a counter." aria-label="Play: rate belongs on a counter.">🔊</button><span class="speak__say">rate belongs on a counter.</span><span class="speak__gloss">Use this about the expr.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This is not Amazon traffic." aria-label="Play: This is not Amazon traffic.">🔊</button><span class="speak__say">This is not Amazon traffic.</span><span class="speak__gloss">Use this about the company box.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not paste your graph number back into the lesson." aria-label="Play: Do not paste your graph number back into the lesson.">🔊</button><span class="speak__say">Do not paste your graph number back into the lesson.</span><span class="speak__gloss">Use this after you connect Prometheus.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The starter panel is a query, not a number." aria-label="Play: The starter panel is a query, not a number."><span aria-hidden="true">🔊</span></button><span class="speak__say">The starter panel is a query, not a number.</span><span class="speak__gloss">Use this as the definition.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Five minutes is a range window, not a percentile." aria-label="Play: Five minutes is a range window, not a percentile."><span aria-hidden="true">🔊</span></button><span class="speak__say">Five minutes is a range window, not a percentile.</span><span class="speak__gloss">Use this about 5m.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An empty panel is not zero traffic." aria-label="Play: An empty panel is not zero traffic."><span aria-hidden="true">🔊</span></button><span class="speak__say">An empty panel is not zero traffic.</span><span class="speak__gloss">Use this when the chart is blank.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="rate belongs on a counter." aria-label="Play: rate belongs on a counter."><span aria-hidden="true">🔊</span></button><span class="speak__say">rate belongs on a counter.</span><span class="speak__gloss">Use this about the expr.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This is not Amazon traffic." aria-label="Play: This is not Amazon traffic."><span aria-hidden="true">🔊</span></button><span class="speak__say">This is not Amazon traffic.</span><span class="speak__gloss">Use this about the company box.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not paste your graph number back into the lesson." aria-label="Play: Do not paste your graph number back into the lesson."><span aria-hidden="true">🔊</span></button><span class="speak__say">Do not paste your graph number back into the lesson.</span><span class="speak__gloss">Use this after you connect Prometheus.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
