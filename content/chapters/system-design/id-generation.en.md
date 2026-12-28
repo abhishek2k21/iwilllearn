@@ -1,170 +1,243 @@
 ---
-title: ID generation
+title: "ID generation"
 slug: id-generation
 section: system-design
-description: Fixed time 1000, node 3, and sequence 7 produce ID 1024055. Keeping time in the high bits ensures later IDs always sort larger.
-tags: [snowflake, uuid, ids]
-code: none
+description: "Snowflake IDs (41-bit timestamp, 10-bit worker, 12-bit sequence), UUIDv4 versus UUIDv7, and segment allocation — unique IDs without a central lock."
+tags: ["snowflake", "uuid", "ids"]
+code: java
 ---
 
 ## Why it matters
 
-A single database auto-increment counter breaks down on a second writer — both hand out `1`. A random UUID avoids collisions, but it does not sort by time and scatters database B-tree index writes. Generating time-ordered IDs across many machines without a central lock requires three parts: time, node, and sequence. In this lesson's compact layout, time `1000`, node `3`, and sequence `7` produce `1024055`.
+Picture a railway ticket printed with the date first, then the counter number, then a serial number within the minute. Tickets sort by date on their own, and two counters never print the same ticket because their counter numbers differ. That picture is exact for a Snowflake ID.
+
+Without a plan, two writers both hand out ID `1`, or random IDs scatter index writes across disk. Interviewers ask how many machines mint unique, roughly time-ordered IDs without a central counter per ID. Real jobs: order IDs, post IDs, sharded-database primary keys.
 
 ## Definition
 
-An ID generator issues unique identifiers across distributed nodes without collisions. Auto-increment relies on a single counter, creating a write bottleneck or conflict across multiple writers. Random UUIDv4 requires no coordinator, but random keys cause scattered B-tree leaf writes and frequent page splits.
+An **ID generator** issues identifiers unique across machines. A **Snowflake ID** packs a timestamp (high bits), worker ID (middle), and per-millisecond sequence (low bits) into one 64-bit integer. A **UUID** is 128 bits; version 4 is random, version 7 starts with a timestamp.
 
-A Snowflake-style ID packs three fields into one integer: timestamp in the high bits, node ID in the middle, and a per-millisecond sequence in the low bits. Placing time in the high bits ensures later IDs sort larger than earlier ones, and each node generates IDs independently without talking to other nodes. Modern 128-bit formats like UUIDv7 and ULID apply the same principle by placing a 48-bit millisecond timestamp in the high bits followed by random bits, giving B-tree index locality without needing node-ID coordination.
+The golden rule of this chapter: **uniqueness comes from fields that cannot overlap, and time order comes from putting time in the highest bits.**
 
-| | Auto-increment | UUIDv4 | Snowflake-style |
-| --- | --- | --- | --- |
-| Ordering | Follows one counter | Random, no time order | Time in high bits, later is larger |
-| Coordination | Single writer / DB lock | No coordinator | Unique node ID at startup only |
-| Index locality | Sequential, cache-friendly | Random page splits | Mostly append-only B-tree writes |
-| Common pitfall | Two DBs both issue `1` | 128-bit size, random index | Two nodes share the same node ID |
+Tiny example: timestamp 1000 ms, worker 3, sequence 7. Because the fields sit in separate bit ranges, no other worker, millisecond, or sequence value can produce the same integer.
+
+### How it works
+
+### The Snowflake layout, with the math
+
+This chapter uses the classic layout: 1 sign bit (kept 0, so IDs stay positive), 41 bits of millisecond timestamp since a custom epoch, 10 bits of worker ID, and 12 bits of sequence. That is `1 + 41 + 10 + 12 = 64` bits, one `long`.
+
+- **Timestamp:** `2^41` milliseconds is about 69.7 years from the custom epoch (`2^41 / (1000 × 60 × 60 × 24 × 365.25)`). Epoch at launch and the field outlives the product; 1970 wastes decades.
+- **Worker:** `2^10 = 1024` workers, each generator owning a distinct ID — via coordinator/lease (`leader-election`, next, covers leases) or deployment config. Two generators sharing a worker ID, millisecond, and sequence produce duplicates: the classic Snowflake accident.
+- **Sequence:** `2^12 = 4096` IDs per millisecond per worker, about 4.1 million per second. Across 1024 workers the format ceiling is `1024 × 4096 ≈ 4.19 million` IDs per millisecond — not a throughput promise. A 4097th ID in one millisecond waits for the next; sequence must never overflow into worker bits.
+
+Time in the high bits makes a later millisecond's IDs sort after every earlier one — roughly time-ordered keys, append-mostly inserts. Roughly, not strictly: a later real-time ID from a slow-clock worker can sort before an earlier fast-clock one. Per-worker monotonicity, approximate global order, no total order.
+
+### The clock is the weak point
+
+The timestamp is a wall clock, and wall clocks jump — NTP corrections can move them backwards. If the clock goes back to a millisecond the worker already used, the sequence can repeat and IDs collide. Production generators handle it explicitly: for a small backward jump, wait until the clock catches up to the last timestamp used; for a large jump, refuse to generate and alert, because something is wrong with the machine. Silently generating anyway is how duplicates happen.
+
+Clock skew between workers also leaks into ordering, as noted above, and IDs leak information: anyone can read the creation millisecond and worker out of a Snowflake ID, and sequence gaps hint at volume. An ID is not a secret and not an authorization check.
+
+### UUIDv4 versus UUIDv7
+
+**UUIDv4** is 122 random bits (the other 6 bits are fixed version and variant markers) in 16 bytes, usually written as 36 characters with hyphens. No coordination at all, and collisions are negligible: with a billion IDs, the birthday-bound collision chance is about `10^18 / (2 × 2^122) ≈ 10^-19`. The cost is index locality: random keys insert at random positions in a B-tree (the `indexing` chapter), so once the index outgrows memory, inserts touch random pages and split them often. On a small table that fits in cache, this barely matters; on a huge one, it does.
+
+**UUIDv7** (RFC 9562) puts a 48-bit Unix millisecond timestamp first, then 74 random bits. New IDs sort after old ones at millisecond granularity, so inserts go to the right edge again — but still 16 bytes against Snowflake's 8, and order within one millisecond is random unless a counter fills some random bits. In exchange, no worker IDs to coordinate. At 100 million rows the raw size difference alone is `100,000,000 × 8 = 800 MB`, before index overhead.
+
+### Database auto-increment and segment allocation
+
+A single database sequence or `AUTO_INCREMENT` column is simple, compact, and perfectly ordered — and it makes one database the bottleneck and single point of failure for ID generation, and two shards each start at 1. (A database sequence is usually fast; the problem is centralization and sharding, not raw speed.)
+
+**Segment allocation** splits the difference: a server takes a block of, say, 1000 IDs from the database at once and hands them out locally. Database hits drop by the block size — 2,000,000 IDs a day is 2,000 allocations. The costs: a crash skips the unused remainder forever, so gaps are normal, and ordering is rough, since A may issue from block 1–1000 while B issues from 1001–2000. Disjoint blocks guarantee uniqueness, not order or gaplessness.
+
+| Question | Auto-increment | Segment allocation | UUIDv4 | UUIDv7 | Snowflake |
+| --- | --- | --- | --- | --- | --- |
+| Size | 8 bytes | 8 bytes | 16 bytes | 16 bytes | 8 bytes |
+| Order | Exact, one counter | Rough, gaps on crash | None | By millisecond | By millisecond, per worker exact |
+| Coordination | Every ID hits one DB | One DB hit per block | None | None | Worker ID assigned once |
+| Index locality | Append at right edge | Mostly append | Random inserts | Append-mostly | Append-mostly |
+| Main pitfall | Shards collide; DB is a bottleneck | Gaps; block held by dead server | Random page splits at scale | 16 bytes; time leaks | Duplicate worker ID; clock jumps back |
+
+Which to pick? One database: auto-increment. Many writers, no coordinator wanted: UUIDv7. Compact 64-bit keys at high rate, and you can run worker-ID assignment: Snowflake. Existing numeric IDs with a database you still trust: segments.
+
+### Failure modes
+
+- **Duplicate worker ID.** Two generators with worker 3 mint identical IDs in the same millisecond. Mitigation: assign worker IDs through a lease or coordinator, and never reuse one while the old holder might still be alive.
+- **Clock moves backwards.** NTP correction replays a used millisecond. Mitigation: wait out small jumps, refuse and alert on large ones; never generate with a timestamp below the last one used.
+- **Sequence overflow.** More than 4096 IDs in one millisecond on one worker. Mitigation: wait for the next millisecond; overflowing into the worker bits corrupts uniqueness.
+- **Timestamp field exhaustion.** 41 bits from the custom epoch ends after about 69.7 years. Mitigation: choose the epoch deliberately and know the end date; it is a calendar problem, not a surprise.
+- **Hot right edge.** Perfectly sequential keys concentrate inserts on the last index page, which can contend under heavy write load. Time-ordered-but-spread keys (UUIDv7's random tail, Snowflake's worker bits) soften this.
+- **IDs treated as secrets.** Snowflake and UUIDv7 reveal creation time; sequential IDs reveal volume and invite guessing. Authorization must check ownership, never "the ID looks unguessable".
 
 ## Example
 
-Brute is using a single database `SERIAL` or `AUTO_INCREMENT` column. It is simple on one writer, but two regions or shards can both issue `1`, and a single counter becomes a write bottleneck.
+First, compose and decompose a Snowflake ID with fixed inputs: timestamp 86,400,000 ms (one day after epoch), worker 3, sequence 7, then 8, then next millisecond. Guess the largest first.
 
-Better is generating random UUIDv4 values on each application server. There is zero coordination and collisions are negligible, yet 128-bit random keys insert at random B-tree positions and hurt buffer-pool cache hit rates.
+```java SnowflakeId.java run
+public class SnowflakeId {
+    // Layout: 41-bit timestamp | 10-bit worker | 12-bit sequence.
+    static long compose(long timestampMs, long workerId, long sequence) {
+        return (timestampMs << 22) | (workerId << 12) | sequence;
+    }
 
-Optimal is a time-ordered 64-bit Snowflake-style ID: timestamp in the high bits, a unique node ID in the middle, and a local sequence counter in the low bits.
-
-:::diagram
-title: Time-ordered distributed ID layout
-caption: Timestamp sits in the high bits for chronological sorting, node ID isolates workers without locks, and sequence handles bursts within one tick.
-lane: timestamp (high bits) | node ID (middle bits) | sequence (low bits)
-:::
-
-The lesson's compact bit layout compared with a production 64-bit Snowflake contract looks like this in YAML:
-
-```yaml
-id_generator:
-  lesson_layout:
-    formula: "(time << 10) | (node << 4) | seq"
-    time_bits: 10
-    node_bits: 6
-    seq_bits: 4
-  production_snowflake_64bit:
-    sign_bit: 1        # always 0
-    timestamp_bits: 41 # ms since custom epoch (~69 years)
-    node_bits: 10      # up to 1,024 nodes
-    sequence_bits: 12  # up to 4,096 IDs/ms per node
-```
-
-With fixed inputs `time = 1000`, `node = 3`, `seq = 7` and the next tick `1001`, the allocated IDs look like this:
-
-```json
-{
-  "lesson_id": {
-    "time": 1000,
-    "node": 3,
-    "sequence": 7,
-    "computed_id": 1024055
-  },
-  "order_check": {
-    "earlier_time_1000_seq_7": 1024007,
-    "later_time_1001_seq_1": 1025025,
-    "later_is_greater": true
-  }
+    public static void main(String[] args) {
+        long ts = 86_400_000L; // one day after the custom epoch
+        long id7 = compose(ts, 3, 7);
+        long id8 = compose(ts, 3, 8);
+        long nextMs = compose(ts + 1, 3, 0);
+        System.out.println("seq 7 id=" + id7);
+        System.out.println("seq 8 id=" + id8);
+        System.out.println("next ms seq 0 id=" + nextMs);
+        System.out.println("decoded ts=" + (id7 >> 22)
+                + " worker=" + ((id7 >> 12) & 0x3FF)
+                + " seq=" + (id7 & 0xFFF));
+        System.out.println("next ms is larger: " + (nextMs > id8));
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Lesson ID math | `(1000 << 10) \| (3 << 4) \| 7` | `1024000 + 48 + 7 = 1,024,055` |
-| Time-order check | `(1000 << 10) \| 7` vs `(1001 << 10) \| 1` | `1,024,007 < 1,025,025` |
-| Production timestamp range | 41 bits at 1 ms resolution | ~69.7 years from custom epoch |
-| Per-node burst rate | 12-bit sequence per ms | 4,096 IDs/ms (~4.09M IDs/s/node) |
-| Cluster capacity | 1,024 nodes × 4,096 IDs/ms | ~4.19M IDs/ms cluster-wide |
+**Expected output**
+
+```output
+seq 7 id=362387865612295
+seq 8 id=362387865612296
+next ms seq 0 id=362387869806592
+decoded ts=86400000 worker=3 seq=7
+next ms is larger: true
+```
+
+Line by line: `timestampMs << 22` shifts time above the 10 worker bits and 12 sequence bits (`10 + 12 = 22`); `workerId << 12` puts the worker above the sequence. The fields never overlap, so OR-ing them is exact. Decoding reverses the shifts and masks with `0x3FF` (10 bits) and `0xFFF` (12 bits). (Outputs here are hand-traced from the shifts; the arithmetic is shown in the dry run.)
+
+Second, segment allocation: two servers take blocks of 1000, one crashes, and its unused IDs become a gap.
+
+```java SegmentAllocator.java run
+public class SegmentAllocator {
+    static long nextBlockStart = 1; // in production this row lives in the database
+
+    static long[] takeBlock(int size) {
+        long start = nextBlockStart;
+        nextBlockStart += size;
+        return new long[]{start, start + size - 1};
+    }
+
+    public static void main(String[] args) {
+        long[] blockA = takeBlock(1000);
+        long[] blockB = takeBlock(1000);
+        System.out.println("A block " + blockA[0] + "-" + blockA[1]);
+        System.out.println("B block " + blockB[0] + "-" + blockB[1]);
+        System.out.println("A issues " + blockA[0] + ", " + (blockA[0] + 1)
+                + ", " + (blockA[0] + 2));
+        System.out.println("B issues " + blockB[0]);
+        long usedByA = 3;
+        System.out.println("A crashes; unused IDs skipped: " + (1000 - usedByA));
+        long[] blockA2 = takeBlock(1000);
+        System.out.println("A restarts with block " + blockA2[0] + "-" + blockA2[1]);
+    }
+}
+```
+
+**Expected output**
+
+```output
+A block 1-1000
+B block 1001-2000
+A issues 1, 2, 3
+B issues 1001
+A crashes; unused IDs skipped: 997
+A restarts with block 2001-3000
+```
 
 ## Dry run
 
-In the lesson formula `(time << 10) | (node << 4) | seq`, plug in `time = 1000`, `node = 3`, and `seq = 7`. `1000 * 1024 = 1024000`, `3 * 16 = 48`, and adding `7` yields `1024055` because the bit fields do not overlap. Now compare `time = 1000, seq = 7` (`1024007`) against the next tick `time = 1001, seq = 1` (`1025025`): even though the earlier ID has sequence `7` and the later ID has `1`, the later ID sorts larger because time sits in the high bits.
+In `SnowflakeId`, `86,400,000 << 22` is `86,400,000 × 4,194,304 = 362,387,865,600,000`. Worker 3 adds `3 << 12 = 12,288` and sequence 7 adds 7, giving `362,387,865,612,295`. Sequence 8 is one more. The next millisecond adds a full `2^22 = 4,194,304` at the timestamp position, so its sequence-0 ID, `362,387,869,806,592`, beats every ID from the previous millisecond — time in the high bits doing exactly its job. Decoding shifts right and masks, recovering 86400000, 3, and 7.
+
+In `SegmentAllocator`, blocks are disjoint: 1–1000, 1001–2000, then 2001–3000 after the crash. A used 3 IDs, so `1000 - 3 = 997` are skipped forever. Uniqueness held; gaplessness did not — that trade is the whole design.
 
 ## Common mistakes
 
-- Assigning the same node ID to two workers, causing duplicate IDs in the same millisecond and sequence.
-- Placing the sequence above the timestamp, which breaks chronological sort order.
-- Using random UUIDv4 as a clustered primary key without accounting for B-tree page splits.
-- Ignoring NTP clock skew; if the wall clock jumps backward, duplicate IDs can be generated.
-- Confusing the lesson's compact shifts (10, 4) with production 64-bit Snowflake widths (41, 10, 12).
+- **Sharing a worker ID.** The fastest route to duplicate Snowflake IDs. Assign worker IDs by lease or config, and retire them carefully.
+- **Ignoring backward clock jumps.** "NTP will handle it" is how duplicates are born. Wait or refuse; never reuse a timestamp.
+- **Letting the sequence overflow.** 4097 IDs in a millisecond must wait, not spill into the worker bits.
+- **UUIDv4 primary keys on a huge table, unexamined.** Random inserts split pages across the whole index once it outgrows memory. UUIDv7 keeps the format and fixes locality.
+- **Expecting gapless segment IDs.** Crashes skip the rest of a block by design. If gaps are unacceptable, this is the wrong scheme.
+- **Sorting Snowflake IDs and claiming exact global order.** Worker clocks skew; order is approximate across workers, exact within one.
 
 ## Summary
 
-- **Auto-increment.** Simple on one database counter, but bottlenecks or collides across multiple writers.
-- **UUIDv4.** Needs no coordinator, but random keys scatter B-tree index writes.
-- **Snowflake layout.** Packing timestamp, node ID, and sequence into 64 bits gives lock-free, time-ordered IDs.
-- **Time dominance.** `1024007 < 1025025` proves a smaller sequence on a later tick still sorts larger.
-- **Clock safety.** Production generators require unique node IDs and protection against backward clock jumps.
+- Snowflake packs 41-bit millisecond timestamp, 10-bit worker, and 12-bit sequence into 64 bits: about 69.7 years of range, 1024 workers, 4096 IDs per millisecond per worker.
+- Uniqueness comes from non-overlapping fields; time in the high bits makes later milliseconds sort larger, giving append-mostly index inserts and approximate global order.
+- The weak points are operational: duplicate worker IDs and backward clock jumps cause collisions, so assign workers by lease and wait-or-refuse on clock jumps.
+- UUIDv4 needs no coordination and collisions are negligible, but random keys scatter B-tree inserts; UUIDv7 restores time order at the same 16-byte size, against Snowflake's 8.
+- Auto-increment centralizes on one database; segment allocation amortizes that with blocks, trading gaps and rough ordering for far fewer database hits.
+
+Next, the `leader-election` chapter answers the question this one postponed: how does exactly one node hold a lease — for a worker ID, or for leadership itself?
 
 ## Practice
 
-1. In the lesson layout `(time << 10) | (node << 4) | seq`, how do `time = 1000`, `node = 3`, and `seq = 7` combine into `1024055`?
+1. Using the layout in this chapter, compute the ID for timestamp 2,000,000 ms, worker 5, sequence 9. Show the three parts.
 
 :::answer
-`1000 << 10` equals `1000 * 1024 = 1024000`. `3 << 4` equals `3 * 16 = 48`. Sequence `7` sits in the low bits. Because the fields do not overlap, `1024000 + 48 + 7 = 1024055`.
+Timestamp part: `2,000,000 << 22 = 2,000,000 × 4,194,304 = 8,388,608,000,000`. Worker part: `5 << 12 = 20,480`. Sequence: 9. The fields do not overlap, so the ID is `8,388,608,000,000 + 20,480 + 9 = 8,388,608,020,489`.
 :::
 
-2. Why does a later timestamp with sequence `1` still sort larger than an earlier timestamp with sequence `7`?
+2. A variant layout uses 39 timestamp bits, 12 worker bits, and 12 sequence bits (plus the sign bit). How many workers, how many IDs per millisecond per worker, and roughly how many years of timestamp range?
 
 :::answer
-Because time occupies the high bits (`<< 10`). `time = 1000, seq = 7` produces `1024007`, whereas `time = 1001, seq = 1` produces `1025025`. Advancing time by 1 adds `1024`, which a sequence of `7` cannot overtake.
+Workers: `2^12 = 4096`. Sequence: `2^12 = 4096` IDs per millisecond per worker, unchanged. Timestamp: `2^39` milliseconds is about `69.7 / 4 ≈ 17.4` years, since 2 fewer bits quarter the range. More workers, much shorter life — that is the trade the bit budget forces.
 :::
 
-3. In a production 64-bit Snowflake generator, how many IDs can one node generate in a single millisecond?
+3. A service mints 5,000,000 IDs a day using segment allocation with block size 500. Roughly how many database allocations a day, and what happens to IDs when a server crashes mid-block?
 
 :::answer
-A 12-bit sequence field allows `2^12 = 4,096` IDs per millisecond per node. If demand exceeds 4,096 in one millisecond, the node waits until the next millisecond tick.
+About `5,000,000 / 500 = 10,000` allocations a day, instead of 5,000,000 individual counter hits. On a crash, the unused remainder of that server's block is skipped forever, leaving a gap; uniqueness is unaffected because blocks never overlap.
+:::
+
+4. A worker's clock jumps backwards by 3 seconds while it is minting Snowflake IDs. A teammate says: "Just keep generating; the sequence will sort it out." Why is that wrong, and what should the generator do?
+
+:::answer
+The worker would revisit milliseconds it already used, and with the same worker ID and repeating sequence values it can mint IDs it already issued — duplicates. The generator should wait until the clock passes the last timestamp it used, and for a jump as large as 3 seconds, refuse and alert rather than silently wait or generate.
 :::
 
 ## Interview Q&A
 
 :::qa
-What is the difference between auto-increment, UUIDv4, and Snowflake-style IDs?
+How does a Snowflake ID work?
 ---
-Auto-increment relies on a single database counter and bottlenecks under multiple writers. UUIDv4 needs no coordination but scatters B-tree indexes with random keys. Snowflake-style IDs pack time, node ID, and sequence into a 64-bit integer for lock-free, time-ordered generation.
+Say: "It packs a 41-bit millisecond timestamp, a 10-bit worker ID, and a 12-bit per-millisecond sequence into one 64-bit integer. That gives about 69.7 years from a custom epoch, 1024 workers, and 4096 IDs per millisecond per worker. Time in the high bits makes IDs sort roughly by creation time, so index inserts stay at the right edge."
 :::
 
 :::qa
-Why do Snowflake IDs sort chronologically?
+What breaks Snowflake IDs in production?
 ---
-The timestamp is placed in the most significant bits (right after the sign bit). Every new millisecond produces a larger integer than any previous millisecond, even when the sequence resets to `0` or `1`.
+Say: "Two generators sharing a worker ID, and clocks jumping backwards, both produce duplicates. I assign worker IDs through a lease or coordinator and never reuse one while the old holder may live. On a backward clock jump the generator waits for small jumps and refuses with an alert for large ones, instead of reusing a timestamp."
 :::
 
 :::qa
-What happens if the system clock jumps backward due to NTP?
+UUIDv4 or UUIDv7 for a primary key?
 ---
-If the clock moves backward, a generator could reuse an earlier timestamp and sequence, creating duplicate IDs. Production systems wait out small backward drifts or refuse requests and alert if skew exceeds a threshold.
+Say: "Both are 16 bytes and need no coordination, and v4 collisions are negligible. But v4 is random, so inserts scatter across the B-tree and split pages once the index outgrows memory. V7 puts a 48-bit millisecond timestamp first, so inserts are append-mostly again; I pick v7 unless creation time must not leak from the ID."
 :::
 
 :::qa
-How does UUIDv4 hurt database index performance?
+When is segment allocation the right answer?
 ---
-Because UUIDv4 is random, each insert lands on an arbitrary B-tree leaf page rather than the rightmost page. When the working set exceeds RAM, this causes extra disk I/O and frequent page splits.
+Say: "When IDs must stay numeric and a database counter exists but hitting it per ID is too much: servers take blocks of, say, 1000 IDs and issue locally, cutting database hits by the block size. The price is gaps when a server crashes mid-block and only rough ordering across servers. If gaps are unacceptable, it is the wrong scheme."
 :::
 
 :::qa
-How are 10-bit node IDs assigned safely in a cluster?
+Do Snowflake IDs give you exact time order?
 ---
-At startup, each worker acquires a unique `0..1023` node ID from a coordinator like ZooKeeper/etcd, a database lease table, or a StatefulSet pod ordinal so two nodes never collide.
-:::
-
-:::qa
-When is UUIDv7 or ULID a better choice than Snowflake?
----
-When you want standard 128-bit UUID compatibility without operating a coordinator like ZooKeeper or etcd to assign unique node IDs. UUIDv7 places a 48-bit Unix millisecond timestamp in the high bits and random bits below, preserving time-ordered B-tree inserts with zero node-ID setup.
+Say: "Within one worker, yes — IDs increase monotonically if clock jumps are handled. Across workers, only approximately, because their clocks skew, so a later real-time ID from a slow-clock worker can sort earlier. If I need an exact global order, that is a consensus or single-counter problem, not an ID-format problem."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis pages behind this course.
+Official docs behind this chapter:
 
-1. [DynamoDB auto-generated partition keys](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html)
-2. [PostgreSQL UUID and sequence types](https://www.postgresql.org/docs/current/datatype-uuid.html)
-3. [UUID Specification (RFC 9562)](https://www.rfc-editor.org/rfc/rfc9562.html)
-4. [MDN Crypto.randomUUID()](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID)
-5. [Redis INCR atomic counters](https://redis.io/docs/latest/commands/incr/)
-6. [PostgreSQL B-Tree indexes](https://www.postgresql.org/docs/current/btree.html)
+1. [RFC 9562: Universally Unique IDentifiers (UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html)
+2. [PostgreSQL: UUID type](https://www.postgresql.org/docs/current/datatype-uuid.html)
+3. [PostgreSQL: sequence manipulation functions](https://www.postgresql.org/docs/current/functions-sequence.html)
+4. [PostgreSQL B-tree indexes](https://www.postgresql.org/docs/current/btree.html)
+5. [DynamoDB partition key design](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html)
+6. [MDN crypto.randomUUID()](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID)

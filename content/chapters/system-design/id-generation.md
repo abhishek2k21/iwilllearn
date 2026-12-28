@@ -1,170 +1,243 @@
 ---
-title: ID generation
+title: "ID generation"
 slug: id-generation
 section: system-design
-description: Fixed time 1000, node 3, aur sequence 7 se ID 1024055 banti hai. Time high bits mein hone se baad wali ID hamesha badi sort hoti hai.
-tags: [snowflake, uuid, ids]
-code: none
+description: "Snowflake ID (41-bit timestamp, 10-bit worker, 12-bit sequence), UUIDv4 banam UUIDv7, aur segment allocation — bina central lock ke unique ID."
+tags: ["snowflake", "uuid", "ids"]
+code: java
 ---
 
 ## Why it matters
 
-Ek database ka auto-increment doosre writer pe nahi tikta — dono apna `1` de dete hain. Random UUID takrata nahi, lekin time se sort nahi hota aur database B-tree index ko bikherta hai. Kai machines pe bina central lock ke time-ordered ID banane ke liye aapko time, node, aur sequence chahiye. Is lesson ke small-bit layout mein time `1000`, node `3`, aur sequence `7` se `1024055` banta hai.
+Railway ticket samjho: pehle date, phir counter number, phir minute ke andar ka serial. Tickets date se sort ho jaate hain, aur do counter ek ticket nahi chhaapte kyunki counter number alag hain. Snowflake ID ke liye tasveer sahi hai.
+
+Plan na ho toh do writers dono ID `1` de dete hain, ya random ID index writes disk par bikhra dete hain. Interviewer poochta hai kai machines central counter bina unique, lagbhag time-ordered ID kaise banayein. Asli job: order ID, post ID, sharded database ki primary key.
 
 ## Definition
 
-ID generator woh unique number deta hai jo distributed nodes pe takraye nahi. Auto-increment ek single counter pe depend karta hai, isliye multi-writer setup mein bottleneck ya collision laata hai. Random UUIDv4 ko coordinator nahi chahiye, par random keys B-tree leaf pages mein random writes aur page splits karti hain.
+**ID generator** woh hai jo machines ke paar unique identifiers deta hai. **Snowflake ID** teen fields ko ek 64-bit integer mein pack karta hai: high bits mein timestamp, beech mein worker ID, aur low bits mein per-millisecond sequence. **UUID** ek 128-bit identifier hai; version 4 random hai, version 7 timestamp se shuru hota hai.
 
-Snowflake-style ID teen hisson ko ek 64-bit integer mein pack karta hai: high bits mein timestamp, beech mein node ID, aur low bits mein per-millisecond sequence. High bits mein time hone se baad wali IDs hamesha pehle wali se badi hoti hain, aur har node apni IDs bina kisi doosre node se poochhe generate kar sakta hai. UUIDv7 aur ULID bhi isi idea ko 128-bit format mein laate hain: pehle 48 bits mein Unix millisecond timestamp aur baaki bits mein randomness, taaki coordination ke bina B-tree locality bani rahe.
+Is chapter ka golden rule yaad rakho: **uniqueness un fields se aati hai jo overlap nahi kar sakte, aur time order time ko sabse upar wale bits mein rakhne se aata hai.**
 
-| | Auto-increment | UUIDv4 | Snowflake-style |
-| --- | --- | --- | --- |
-| Order | Ek counter ke hisaab se | Random, time order nahi | Time high bits mein, baad wali badi |
-| Coordination | Single writer / DB lock | Coordinator nahi | Sirf startup pe unique node ID |
-| Index locality | Sequential, cache-friendly | Random page splits | Mostly append-only B-tree writes |
-| Common pitfall | 2 DBs dono `1` de dete hain | 128-bit size, random index | 2 nodes same node ID le lein |
+Chhota example: timestamp 1000 ms, worker 3, sequence 7. Alag bit ranges matlab koi doosra worker, millisecond, ya sequence wahi integer nahi bana sakta.
+
+### How it works
+
+### Snowflake layout, math ke saath
+
+Is chapter mein classic layout hai: 1 sign bit (0 rakha jaata hai, taaki ID positive rahein), custom epoch se millisecond timestamp ke 41 bits, worker ID ke 10 bits, aur sequence ke 12 bits. Kul `1 + 41 + 10 + 12 = 64` bits, ek `long`.
+
+- **Timestamp:** `2^41` milliseconds custom epoch se lagbhag 69.7 saal hain (`2^41 / (1000 × 60 × 60 × 24 × 365.25)`). Epoch launch date par rakho toh field product se zyada jeeyegi; 1970 dashkon ki range bekaar karega.
+- **Worker:** `2^10 = 1024` workers, har generator ka alag ID — coordinator/lease se (agla `leader-election`) ya config se. Ek worker ID, millisecond, aur sequence share ho toh duplicate ID: yahi classic Snowflake haadsa hai.
+- **Sequence:** `2^12 = 4096` ID per millisecond per worker, lagbhag 4.1 million per second. 1024 workers par format ki chhat `1024 × 4096 ≈ 4.19 million` ID per millisecond hai — throughput ka waada nahi. 4097th ID agle millisecond ka intezaar kare; sequence worker bits mein overflow kabhi na ho.
+
+Time high bits mein hai, isliye baad wale millisecond ki ID pehle ki har ID ke baad sort hoti hai — lagbhag time-ordered keys, append-mostly inserts. Pakka nahi: slow-clock worker ki baad wali ID fast-clock wali se pehle sort ho sakti hai. Per-worker monotonicity pakki, global order lagbhag.
+
+### Clock hi kamzor kadi hai
+
+Timestamp wall clock hai, aur wall clocks kudti hain — NTP unhe use hue millisecond par peeche le jaaye toh sequence repeat hokar ID takra sakti hain. Production mein: chhota backward jump, clock ke aakhri timestamp tak intezaar; bada jump, mana karke alert. Chup-chaap generate karna hi duplicates banata hai.
+
+ID jaankari leak karti hai: Snowflake ID se creation millisecond aur worker padha ja sakta hai, sequence gap volume batate hain. ID na secret hai, na authorization check.
+
+### UUIDv4 banam UUIDv7
+
+**UUIDv4** 16 bytes mein 122 random bits hai (6 fixed version/variant bits), hyphens ke saath 36 characters. Coordination nahi, collision na ke barabar: ek billion IDs par chance lagbhag `10^18 / (2 × 2^122) ≈ 10^-19`. Keemat index locality hai: random keys B-tree mein random jagah insert hoti hain (`indexing`); index memory se bada ho toh inserts random pages split karte hain. Chhoti cached table par farak kam; bahut badi par zyada.
+
+**UUIDv7** (RFC 9562) pehle 48-bit Unix millisecond timestamp, phir 74 random bits rakhta hai. Nayi ID purani ke baad sort hoti hai, inserts right edge par jaate hain — par 16 bytes Snowflake ke 8 ke mukable, aur millisecond ke andar order random hai jab tak counter na use ho. Badle mein worker ID coordinate nahi karne padte. 100 million rows par raw size farak hi `100,000,000 × 8 = 800 MB` hai.
+
+### Database auto-increment aur segment allocation
+
+Ek sequence ya `AUTO_INCREMENT` seedha, compact, pakka ordered hai — aur ek database ko bottleneck aur single point of failure banata hai; do shards dono 1 se shuru karte hain. (Sequence tez hota hai; problem centralization aur sharding hai, speed nahi.)
+
+**Segment allocation** beech ka raasta hai: server database se 1000 IDs ka block le kar local baant-ta hai. Hits block size se ghat-te hain — din ke 2,000,000 ID matlab 2,000 allocations. Keemat: crash par unused hissa hamesha skip (gap aam hai), ordering lagbhag, kyunki A 1–1000 se de raha ho sakta hai jab B 1001–2000 se de. Alag blocks uniqueness dete hain, order ya gaplessness nahi.
+
+| Sawaal | Auto-increment | Segment allocation | UUIDv4 | UUIDv7 | Snowflake |
+| --- | --- | --- | --- | --- | --- |
+| Size | 8 bytes | 8 bytes | 16 bytes | 16 bytes | 8 bytes |
+| Order | Pakka, ek counter | Lagbhag, crash par gap | Koi nahi | Millisecond tak | Millisecond tak, per worker pakka |
+| Coordination | Har ID ek DB ko hit karti hai | Har block par ek DB hit | Koi nahi | Koi nahi | Worker ID ek baar assign |
+| Index locality | Right edge par append | Zyadaatar append | Random inserts | Append-mostly | Append-mostly |
+| Common pitfall | Shards takraate hain; DB bottleneck | Gap; mare server ke paas block | Scale par random page splits | 16 bytes; time leak hota hai | Duplicate worker ID; clock peeche kudta hai |
+
+Chuno: ek database, auto-increment; kai writers, coordinator nahi, UUIDv7; tez rate par compact 64-bit keys worker-ID assignment ke saath, Snowflake; maujooda numeric ID aur bharosemand database, segments.
+
+### Failure modes
+
+- **Duplicate worker ID.** Worker 3 wale do generators ek hi millisecond mein ek jaise ID banate hain. Ilaj: worker ID lease ya coordinator se do, aur purana holder zinda ho sakta ho tab tak use dobara kabhi mat do.
+- **Clock peeche chala jaaye.** NTP correction use hue millisecond ko dobara le aata hai. Ilaj: chhote jump ka intezaar karo, bade par mana karke alert karo; aakhri use hue timestamp se neeche ka timestamp kabhi mat use karo.
+- **Sequence overflow.** Ek worker par ek millisecond mein 4096 se zyada ID. Ilaj: agle millisecond ka intezaar karo; worker bits mein overflow uniqueness bigaad deta hai.
+- **Timestamp field khatam.** Custom epoch se 41 bits lagbhag 69.7 saal baad khatam hote hain. Ilaj: epoch soch kar chuno aur end date jaano; yeh calendar ki problem hai, surprise nahi.
+- **Garam right edge.** Sequential keys inserts aakhri index page par jama karti hain, jo bhaari load par contend kar sakta hai. Phaili time-ordered keys (UUIDv7 random tail, Snowflake worker bits) ise naram karti hain.
+- **ID ko secret samajhna.** Snowflake/UUIDv7 creation time batate hain; sequential ID volume bata kar guessing bulati hai. Authorization ownership check kare, "ID guess nahi hogi" par na ruke.
 
 ## Example
 
-Brute ka matlab hai single database `SERIAL` / `AUTO_INCREMENT` counter use karna. Ek writer pe yeh simple hai, par do regions ya do shards mein dono `1` de sakte hain aur single DB write bottleneck ban jaati hai.
+Pehle fixed inputs se Snowflake ID banao aur todo: timestamp 86,400,000 ms (epoch ke ek din baad), worker 3, sequence 7, phir 8, phir agla millisecond. Pehle andaaza lagao sabse bada kaun sa hai.
 
-Better ka matlab hai har app server pe random UUIDv4 generate karna. Coordination zero hai aur collision practically impossible hai, lekin 128-bit random strings B-tree index mein random locations pe insert hoti hain aur cache miss badhati hain.
+```java SnowflakeId.java run
+public class SnowflakeId {
+    // Layout: 41-bit timestamp | 10-bit worker | 12-bit sequence.
+    static long compose(long timestampMs, long workerId, long sequence) {
+        return (timestampMs << 22) | (workerId << 12) | sequence;
+    }
 
-Optimal ka matlab hai time-ordered 64-bit Snowflake-style ID: high bits mein timestamp, middle bits mein unique node ID, aur low bits mein sequence counter.
-
-:::diagram
-title: Time-ordered distributed ID layout
-caption: Timestamp sits in the high bits for chronological sorting, node ID isolates workers without locks, and sequence handles bursts within one tick.
-lane: timestamp (high bits) | node ID (middle bits) | sequence (low bits)
-:::
-
-Lesson ke small-bit layout aur production 64-bit Snowflake contract ka comparison YAML mein aise dikhta hai:
-
-```yaml
-id_generator:
-  lesson_layout:
-    formula: "(time << 10) | (node << 4) | seq"
-    time_bits: 10
-    node_bits: 6
-    seq_bits: 4
-  production_snowflake_64bit:
-    sign_bit: 1        # always 0
-    timestamp_bits: 41 # ms since custom epoch (~69 years)
-    node_bits: 10      # up to 1,024 nodes
-    sequence_bits: 12  # up to 4,096 IDs/ms per node
-```
-
-Fixed inputs `time = 1000`, `node = 3`, `seq = 7` aur agle tick `1001` ka JSON output aisa banta hai:
-
-```json
-{
-  "lesson_id": {
-    "time": 1000,
-    "node": 3,
-    "sequence": 7,
-    "computed_id": 1024055
-  },
-  "order_check": {
-    "earlier_time_1000_seq_7": 1024007,
-    "later_time_1001_seq_1": 1025025,
-    "later_is_greater": true
-  }
+    public static void main(String[] args) {
+        long ts = 86_400_000L; // one day after the custom epoch
+        long id7 = compose(ts, 3, 7);
+        long id8 = compose(ts, 3, 8);
+        long nextMs = compose(ts + 1, 3, 0);
+        System.out.println("seq 7 id=" + id7);
+        System.out.println("seq 8 id=" + id8);
+        System.out.println("next ms seq 0 id=" + nextMs);
+        System.out.println("decoded ts=" + (id7 >> 22)
+                + " worker=" + ((id7 >> 12) & 0x3FF)
+                + " seq=" + (id7 & 0xFFF));
+        System.out.println("next ms is larger: " + (nextMs > id8));
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Lesson ID math | `(1000 << 10) \| (3 << 4) \| 7` | `1024000 + 48 + 7 = 1,024,055` |
-| Time-order check | `(1000 << 10) \| 7` vs `(1001 << 10) \| 1` | `1,024,007 < 1,025,025` |
-| Production timestamp range | 41 bits at 1 ms resolution | ~69.7 years from custom epoch |
-| Per-node burst rate | 12-bit sequence per ms | 4,096 IDs/ms (~4.09M IDs/s/node) |
-| Cluster capacity | 1,024 nodes × 4,096 IDs/ms | ~4.19M IDs/ms cluster-wide |
+**Expected output**
+
+```output
+seq 7 id=362387865612295
+seq 8 id=362387865612296
+next ms seq 0 id=362387869806592
+decoded ts=86400000 worker=3 seq=7
+next ms is larger: true
+```
+
+Line by line: `timestampMs << 22` time ko 10 worker bits aur 12 sequence bits ke upar le jaata hai (`10 + 12 = 22`); `workerId << 12` worker ko sequence ke upar rakhta hai. Fields kabhi overlap nahi karte, isliye unhe OR karna exact hai. Decode shifts ulta karke `0x3FF` (10 bits) aur `0xFFF` (12 bits) se mask karta hai. (Output haath se trace kiye gaye hain; arithmetic dry run mein hai.)
+
+Doosra, segment allocation: do servers 1000 ke block lete hain, ek crash ho jaata hai, aur uski unused IDs gap ban jaati hain.
+
+```java SegmentAllocator.java run
+public class SegmentAllocator {
+    static long nextBlockStart = 1; // in production this row lives in the database
+
+    static long[] takeBlock(int size) {
+        long start = nextBlockStart;
+        nextBlockStart += size;
+        return new long[]{start, start + size - 1};
+    }
+
+    public static void main(String[] args) {
+        long[] blockA = takeBlock(1000);
+        long[] blockB = takeBlock(1000);
+        System.out.println("A block " + blockA[0] + "-" + blockA[1]);
+        System.out.println("B block " + blockB[0] + "-" + blockB[1]);
+        System.out.println("A issues " + blockA[0] + ", " + (blockA[0] + 1)
+                + ", " + (blockA[0] + 2));
+        System.out.println("B issues " + blockB[0]);
+        long usedByA = 3;
+        System.out.println("A crashes; unused IDs skipped: " + (1000 - usedByA));
+        long[] blockA2 = takeBlock(1000);
+        System.out.println("A restarts with block " + blockA2[0] + "-" + blockA2[1]);
+    }
+}
+```
+
+**Expected output**
+
+```output
+A block 1-1000
+B block 1001-2000
+A issues 1, 2, 3
+B issues 1001
+A crashes; unused IDs skipped: 997
+A restarts with block 2001-3000
+```
 
 ## Dry run
 
-Lesson formula `(time << 10) | (node << 4) | seq` mein `time = 1000`, `node = 3`, `seq = 7` rakho. `1000 * 1024 = 1024000`, `3 * 16 = 48`, aur `7` jodne par `1024055` milta hai kyunki bit fields overlap nahi karte. Ab `time = 1000, seq = 7` (`1024007`) ko agle tick `time = 1001, seq = 1` (`1025025`) se compare karo: pehle ID ka sequence `7` bada hone ke baad bhi baad wala ID bada hai kyunki time high bits mein baitha hai.
+`SnowflakeId` mein `86,400,000 << 22 = 362,387,865,600,000`; worker 3 `3 << 12 = 12,288` aur sequence 7 jodta hai, kul `362,387,865,612,295`. Agla millisecond poora `2^22 = 4,194,304` jodta hai, isliye uski sequence-0 ID pehle millisecond ki har ID ko hara deti hai. Decode shift aur mask se 86400000, 3, 7 wapas laata hai.
+
+`SegmentAllocator` mein blocks banawat se hi alag hain: 1–1000, 1001–2000, phir crash ke baad 2001–3000. A ne apne block se 3 ID use ki, isliye `1000 - 3 = 997` ID hamesha ke liye skip ho gayin. Uniqueness poori der bani rahi; gaplessness nahi. Yahi trade poora design hai.
 
 ## Common mistakes
 
-- Two nodes ko same node ID de dena, jisse same millisecond aur sequence pe ID collision ho jaaye.
-- Sequence ko time se upar rakh dena, jisse baad ki ID chhoti sort ho.
-- Random UUIDv4 ko clustered primary key banana aur B-tree page splits bhool jaana.
-- Clock skew (NTP backward jump) ko ignore karna; wall clock peeche jaaye to duplicate ID ban sakti hai.
-- Lesson ke small shifts (10, 4) ko production 64-bit Snowflake (41, 10, 12) samajh lena.
+- **Worker ID share karna.** Duplicate Snowflake ID ka sabse tez raasta. Worker ID lease ya config se do, aur unhe sambhal kar retire karo.
+- **Backward clock jump ko nazarandaaz karna.** "NTP sambhal lega" yahi duplicates ki jad hai. Intezaar karo ya mana karo; timestamp dobara kabhi mat use karo.
+- **Sequence ko overflow hone dena.** Ek millisecond mein 4097 ID ko intezaar karna hoga, worker bits mein nahi ghusna.
+- **Bahut badi table par bina soche UUIDv4 primary key.** Index memory se bada ho jaaye toh random inserts poore index mein pages split karte hain. UUIDv7 format rakhta hai aur locality theek karta hai.
+- **Segment ID se gapless hone ki ummeed.** Crash par block ka baaki hissa design se skip hota hai. Gap chalega hi nahi toh yeh galat scheme hai.
+- **Snowflake ID sort karke pakke global order ka daava.** Worker clocks skew karti hain; order workers ke paar lagbhag hai, ek ke andar pakka.
 
 ## Summary
 
-- **Auto-increment.** Ek DB counter pe simple hai, par multi-writer scale pe collide ya bottleneck hota hai.
-- **UUIDv4.** Coordinator nahi maangta, par random hone se B-tree index locality kharab karta hai.
-- **Snowflake layout.** High bits mein timestamp, beech mein node ID, aur neeche sequence bina central lock ke sorted 64-bit IDs deta hai.
-- **Time dominance.** `1024007 < 1025025` dikhata hai ki time high bits mein hone se chhota sequence bhi order nahi bigaad sakta.
-- **Clock safety.** Production mein unique node IDs aur NTP clock-backward protection zaroori hai.
+- Snowflake 41-bit millisecond timestamp, 10-bit worker, aur 12-bit sequence ko 64 bits mein pack karta hai: lagbhag 69.7 saal ki range, 1024 workers, 4096 ID per millisecond per worker.
+- Uniqueness overlap na karne wale fields se aati hai; high bits mein time baad wale milliseconds ko bada sort karata hai, jisse append-mostly index inserts aur lagbhag global order milta hai.
+- Kamzor kadiyaan operational hain: duplicate worker ID aur backward clock jump collision karate hain, isliye worker lease se do aur clock jump par intezaar-ya-mana karo.
+- UUIDv4 ko coordination nahi chahiye aur collision na ke barabar hai, par random keys B-tree inserts bikhra deti hain; UUIDv7 wahi 16-byte size par time order wapas laata hai, Snowflake ke 8 ke mukable.
+- Auto-increment ek database par kendrit hota hai; segment allocation blocks se use amortize karta hai, gap aur lagbhag ordering ke badle bahut kam database hits lekar.
+
+Agla `leader-election` taala gaya sawaal suljhata hai: exactly ek node lease kaise pakde — worker ID ke liye, ya leadership ke liye?
 
 ## Practice
 
-1. Lesson layout `(time << 10) | (node << 4) | seq` mein `time = 1000`, `node = 3`, `seq = 7` se `1024055` kaise banta hai?
+1. Is chapter ke layout se timestamp 2,000,000 ms, worker 5, sequence 9 ki ID nikalo. Teen hisse dikhao.
 
 :::answer
-`1000 << 10` equals `1000 * 1024 = 1024000`. `3 << 4` equals `3 * 16 = 48`. Sequence `7` low bits mein baithta hai. Teeno non-overlapping fields milkar `1024000 + 48 + 7 = 1024055` banate hain.
+Timestamp hissa: `2,000,000 << 22 = 2,000,000 × 4,194,304 = 8,388,608,000,000`. Worker hissa: `5 << 12 = 20,480`. Sequence: 9. Fields overlap nahi karte, isliye ID `8,388,608,000,000 + 20,480 + 9 = 8,388,608,020,489` hai.
 :::
 
-2. Jab `earlier` ka sequence `7` hai aur `later` ka sequence `1` hai, tab bhi `later` bada kyun sort hota hai?
+2. Ek variant layout 39 timestamp bits, 12 worker bits, aur 12 sequence bits use karta hai (sign bit ke saath). Kitne workers, per worker per millisecond kitni ID, aur timestamp range lagbhag kitne saal?
 
 :::answer
-Kyunki time high bits mein hai (`<< 10`). `time = 1000, seq = 7` gives `1024007`, jabki `time = 1001, seq = 1` gives `1025025`. Ek time tick ka jump `1024` jodta hai, jise sequence `7` hara nahi sakta.
+Workers: `2^12 = 4096`. Sequence: `2^12 = 4096` ID per millisecond per worker, bina badlaav. Timestamp: `2^39` milliseconds lagbhag `69.7 / 4 ≈ 17.4` saal hain, kyunki 2 bits kam range ko chaar guna chhota kar dete hain. Zyada workers, bahut chhoti zindagi — bit budget yahi trade majboor karta hai.
 :::
 
-3. Production 64-bit Snowflake mein ek node ek millisecond mein maximum kitni IDs bana sakta hai?
+3. Ek service segment allocation se din ki 5,000,000 ID banati hai, block size 500 hai. Din mein lagbhag kitne database allocations, aur server block ke beech crash ho toh IDs ka kya hota hai?
 
 :::answer
-12-bit sequence field `2^12 = 4,096` IDs per millisecond per node allow karta hai. Agar 4,096 se zyada requests aayein to generator agle millisecond tak wait karta hai.
+Lagbhag `5,000,000 / 500 = 10,000` allocations roz, 5,000,000 alag counter hits ki jagah. Crash par us server ke block ka unused baaki hissa hamesha ke liye skip ho jaata hai, gap chhod kar; uniqueness par asar nahi padta kyunki blocks kabhi overlap nahi karte.
+:::
+
+4. Snowflake ID banate waqt ek worker ki clock 3 second peeche kud jaati hai. Saathi kehta hai: "Generate karte raho; sequence sambhal legi." Yeh galat kyun hai, aur generator ko kya karna chahiye?
+
+:::answer
+Worker un milliseconds par wapas jaayega jo woh pehle use kar chuka hai, aur ek hi worker ID aur repeat hoti sequence values ke saath woh wahi ID dobara bana sakta hai jo pehle de chuka hai — duplicates. Generator ko clock ke aakhri use hue timestamp se aage nikalne ka intezaar karna chahiye, aur 3 second jitne bade jump par chup-chaap intezaar ya generate karne ki jagah mana karke alert karna chahiye.
 :::
 
 ## Interview Q&A
 
 :::qa
-Auto-increment, UUIDv4, aur Snowflake-style ID mein farq kya hai?
+Snowflake ID kaise kaam karti hai?
 ---
-Auto-increment ek single DB counter pe rely karta hai aur multi-writer pe bottleneck banta hai. UUIDv4 bina coordination ke unique hai par random hone se B-tree indexes scatter karta hai. Snowflake-style ID 64-bit integer mein time, node ID, aur sequence pack karta hai, jisse lock-free aur time-ordered IDs milti hain.
+Say: "Yeh 41-bit millisecond timestamp, 10-bit worker ID, aur 12-bit per-millisecond sequence ko ek 64-bit integer mein pack karti hai. Isse custom epoch se lagbhag 69.7 saal, 1024 workers, aur 4096 ID per millisecond per worker milte hain. High bits mein time ID ko lagbhag creation time se sort karata hai, isliye index inserts right edge par rehte hain."
 :::
 
 :::qa
-Snowflake IDs time se sort kyun hoti hain?
+Production mein Snowflake ID kya todta hai?
 ---
-Timestamp sabse high bits mein rakha jaata hai (sign bit ke baad). Isliye har naya millisecond pichle millisecond se bada integer banata hai, chahe sequence counter reset hokar `0` ya `1` ho jaaye.
+Say: "Do generators ka ek worker ID share karna, aur clocks ka peeche kudna, dono duplicates banate hain. Main worker ID lease ya coordinator se deta hoon aur purana holder zinda ho sakta ho tab tak use dobara nahi deta. Backward clock jump par generator chhote jump ka intezaar karta hai aur bade par alert ke saath mana kar deta hai, timestamp dobara use karne ki jagah."
 :::
 
 :::qa
-Agar NTP clock peeche jump kar jaaye (clock skew) to kya hoga?
+Primary key ke liye UUIDv4 ya UUIDv7?
 ---
-Wall clock peeche jaane par generator purane timestamp pe wahi sequence dubara de sakta hai, jisse duplicate ID banegi. Production systems chhote skew pe agle tick tak wait karti hain, ya bade skew pe error throw karke node ko rotation se hatati hain.
+Say: "Dono 16 bytes hain aur coordination nahi maangte, aur v4 collision na ke barabar hai. Par v4 random hai, isliye inserts B-tree mein bikharte hain aur index memory se bada ho toh pages split karte hain. V7 pehle 48-bit millisecond timestamp rakhta hai, isliye inserts phir append-mostly ho jaate hain; main v7 chunta hoon jab tak creation time ID se leak na hona ho."
 :::
 
 :::qa
-UUIDv4 database index performance ko kaise slow karta hai?
+Segment allocation sahi jawab kab hai?
 ---
-UUIDv4 random hota hai, isliye har insert B-tree ke kisi random leaf page pe jaata hai. Cache mein saare pages fit na hon to disk I/O aur page splits badhte hain, jabki time-ordered IDs right-most leaf page pe append hoti hain.
+Say: "Jab ID numeric rehni chahiye aur database counter hai par har ID par hit zyada hai: servers 1000 ID ke block le kar local baant-te hain, hits block size se ghat jaate hain. Keemat crash par gap aur lagbhag ordering hai. Gap chalega hi nahi toh yeh galat scheme hai."
 :::
 
 :::qa
-10-bit node IDs distributed cluster mein kaise assign karte hain?
+Kya Snowflake ID pakka time order deti hai?
 ---
-Startup pe har worker ZooKeeper/etcd, database lease, ya pod ordinal se apna unique `0..1023` node ID leta hai, taaki do boxes kabhi ek hi node ID na chunein.
-:::
-
-:::qa
-UUIDv7 ya ULID Snowflake se kab behtar hota hai?
----
-Jab aapko 64-bit integer ke bajaye standard 128-bit UUID column chahiye aur node ID manage karne ke liye ZooKeeper ya etcd nahi chalana hai. UUIDv7 high 48 bits mein millisecond timestamp aur baaki bits mein random data rakhta hai, jisse time-ordered B-tree inserts bina node-ID coordination ke milte hain.
+Say: "Ek worker ke andar haan — clock jumps handle hon toh ID monotonic badhti hai. Workers ke paar sirf lagbhag, kyunki unki clocks skew karti hain, isliye slow-clock worker ki baad wali real-time ID pehle sort ho sakti hai. Pakka global order chahiye toh woh consensus ya single-counter ki problem hai, ID format ki nahi."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke pages hain jin pe yeh course khada hai.
+Is chapter ke peeche ke official docs:
 
-1. [DynamoDB auto-generated partition keys](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html)
-2. [PostgreSQL UUID and sequence types](https://www.postgresql.org/docs/current/datatype-uuid.html)
-3. [UUID Specification (RFC 9562)](https://www.rfc-editor.org/rfc/rfc9562.html)
-4. [MDN Crypto.randomUUID()](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID)
-5. [Redis INCR atomic counters](https://redis.io/docs/latest/commands/incr/)
-6. [PostgreSQL B-Tree indexes](https://www.postgresql.org/docs/current/btree.html)
+1. [RFC 9562: Universally Unique IDentifiers (UUIDs)](https://www.rfc-editor.org/rfc/rfc9562.html)
+2. [PostgreSQL: UUID type](https://www.postgresql.org/docs/current/datatype-uuid.html)
+3. [PostgreSQL: sequence manipulation functions](https://www.postgresql.org/docs/current/functions-sequence.html)
+4. [PostgreSQL B-tree indexes](https://www.postgresql.org/docs/current/btree.html)
+5. [DynamoDB partition key design](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html)
+6. [MDN crypto.randomUUID()](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID)

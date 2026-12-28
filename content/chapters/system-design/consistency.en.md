@@ -2,170 +2,240 @@
 title: "Consistency models"
 slug: consistency
 section: system-design
-description: "Strong vs eventual consistency, the quorum overlap rule (R + W > N), read-your-writes, and latency trade-offs."
+description: "Linearizability, sequential, causal and eventual consistency defined precisely, tunable quorum R + W > N, read-repair and anti-entropy."
 tags: ["consistency","quorum","stale"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-In a distributed database, a reader sometimes sees the newest write and sometimes sees an older value. Replicas catch up asynchronously, so reads during that gap can return stale data. An interviewer asks which consistency guarantee you are promising, and how many copies must agree before an operation is considered committed. In production, an account balance or inventory check cannot read a stale replica, whereas a social feed or view counter can lag briefly. That decision directly governs p99 latency and availability.
+Branch notice boards show the same price list, but the courier updates them at different times, so two branches honestly show different prices. A consistency model is your promise about that gap: who may see the old price, for how long, and in what order.
+
+Without a named promise, "usually fresh" leaks into production as vanishing edits and balances that go backwards. With the strongest promise everywhere, every read pays coordination latency even for a view counter nobody audits. The interviewer wants the spectrum and the price of each step. Where you'll see this in a real job: balances and inventory on the strong end, feeds and counters on the relaxed end.
 
 ## Definition
 
-A consistency model is the contract defining which values readers may observe after concurrent writes.
+A **consistency model** is the contract for which values readers may observe, and in what order, when data lives on several replicas that update at different times. It is a spectrum of promises, not a strong-versus-eventual switch. From strongest to weakest of the models in this chapter:
 
-Strong consistency (linearizability) means every read observes the most recent committed write, regardless of which node serves it. Eventual consistency means replicas converge over time, so reads during the replication gap may return stale data. Read-your-writes consistency guarantees that a user never sees an older version after their own write, even if other users see it slightly later.
+- **Linearizability** (what people usually mean by "strong consistency"): every operation appears to take effect at one instant between its start and its finish, and real time is respected — if a write finished before a read started, that read must see the write or a newer one. The system behaves like a single copy.
+- **Sequential consistency:** all processes see operations in one common order, and each process's own operations keep their program order — but real time is not respected. If process A finishes writing x=1 and process B then reads x, B may still get the old value, as long as the common order places B's read before A's write. If A itself reads after its own write, it must see x=1.
+- **Causal consistency:** operations that are causally related — a comment written after reading a post — appear in that order everywhere: whoever sees the comment must already see the post. Concurrent, unrelated operations may appear in different orders on different replicas.
+- **Eventual consistency:** if writes stop, all replicas converge to the same value eventually. The model itself promises no time bound; a read during the gap may return any older value, and two readers may disagree.
 
-The quorum overlap rule governs read/write intersection: with `N` replicas, a write acknowledging from `W` nodes, and a read querying `R` nodes for the highest version, whenever `R + W > N`, the read set and write set overlap on at least one node guaranteed to hold the latest write.
+Separate from that ladder sit **session guarantees** (read-your-writes, monotonic reads, from the databases-replication chapter): promises to one client about its own view, which can be layered on a weaker model cheaply with version tokens.
 
-The requirement is clear: decide per endpoint whether stale reads are acceptable or whether `R + W > N` quorums or primary pinning are required.
+The golden rule of this chapter: **name the promise per data type, then pay only for that promise.** "Strong everywhere" and "eventual everywhere" are both design failures; the skill is placing each feature on the spectrum.
+
+### The spectrum, priced
+
+| Row | Linearizable | Sequential | Causal | Eventual |
+| --- | --- | --- | --- | --- |
+| Promise | Single-copy behaviour, real time respected. | One common order, program order kept, real time not. | Cause before effect, everywhere. | Convergence if writes stop; no bound. |
+| Stale read possible? | No, not after the write completed. | Yes, for another process's completed write. | Yes, for unrelated concurrent writes. | Yes, until replicas catch up. |
+| Typical cost | Coordination on reads and writes; unavailable on the minority side of a partition. | Ordering coordination, slightly cheaper than linearizable. | Tracking dependencies (versions) per write. | Cheapest and most available; conflicts are yours to resolve. |
+| Fits | Balances, inventory, locks, uniqueness. | Rarely chosen directly; know it to define the ladder. | Feeds, comments, collaborative editing. | Counters, likes, analytics, DNS-style data. |
+| Common pitfall | Paying for it on data nobody audits. | Assuming it forbids stale reads; it does not. | Forgetting a dependency the app created outside the database. | Assuming "eventual" means "within a second"; the model sets no bound. |
+
+Which one should you pick? The weakest model whose broken promise no user can detect or be harmed by — then add session guarantees where one user's own view must not go backwards.
+
+### Tunable consistency: quorums
+
+Leaderless and some replicated stores let each operation choose how many replicas must answer. With `N` replicas, a write acknowledged by `W` of them and a read answered by `R` of them, whenever `R + W > N` the two sets must overlap on at least one replica, and that replica holds the latest completed write — provided versions are compared correctly and the quorum is strict, not "sloppy" (writing to stand-in nodes during a partition breaks the overlap argument). The reader takes the highest version among the `R` answers.
+
+The knobs trade against each other. `W = N, R = 1`: reads are single-node fast, but one dead replica blocks writes. `W = 1, R = N`: writes are fast, reads pay for everyone. `R + W <= N`: both are fast and available, and stale reads are back on the table. Some stores expose `R` and `W` per query, so one table can serve a strong balance read and an eventual counter read — tunable consistency. Quorum overlap alone is still not a blank cheque for linearizability: concurrent writes need a real ordering rule, and last-writer-wins by wall clock can silently discard the truly later write when clocks skew. Full ordering machinery is its own topic (you will learn this in the consensus-quorum chapter).
+
+### How replicas converge: read-repair and anti-entropy
+
+Two mechanisms close the gap. **Read-repair:** a quorum read that gets differing versions returns the newest and writes it back to the lagging replicas it heard from; it only heals data that is read. **Anti-entropy:** replicas periodically compare data summaries (often Merkle-tree hashes, so only differing ranges move) and copy what is missing; it heals everything, including cold data, at steady background cost. Production commonly runs both.
+
+### Failure modes and their mitigations
+
+**Stale read.** A read lands on a replica that has not applied the latest write. It returns success with an old value — not an error. Mitigation: quorum reads where freshness matters, session tokens where only the writer's own view matters, and honesty in the API about which one a given endpoint promises.
+
+**Going backwards.** A user sees version 10, then a later read returns version 8 from a more lagging replica. Mitigation: monotonic reads via a last-seen version token; refuse or re-route answers older than the token.
+
+**Lost update.** Two clients write the same key concurrently on different replicas; reconciliation keeps one and drops the other. Mitigation: version vectors to detect true concurrency instead of pretending wall clocks order everything, then merge, keep both, or surface the conflict — chosen per data type, in advance.
+
+**Quorum unavailable.** A partition leaves a minority side that cannot gather `W` acknowledgements, so writes there fail or queue. That is the price of the overlap promise, not a bug. Mitigation: choose `R` and `W` knowing which side must keep serving, and never quietly fall back to `W = 1` while still advertising strong reads.
+
+**Clock-skew last-writer-wins.** A replica with a fast clock stamps an older write as newest, and the real latest write loses. Mitigation: logical versions or hybrid clocks for ordering; treat wall-clock timestamps as display data, not truth.
 
 ## Example
 
-Brute means the first naive approach. In a brute design, reads hit any random replica and writes return after hitting a single local node (`W = 1, R = 1`). Users refresh their profile right after editing it and see their changes disappear.
+### Estimation: what each quorum setting tolerates
 
-Better means an improved step that still leaves a flaw. In a better design, writes go to 2 nodes while reads hit 1 random node (`N = 5, W = 2, R = 1`, where `2 + 1 <= 5`). "Usually latest" is not a real model—whenever a replica lags, stale reads still leak through.
+Take `N = 5` replicas. A setting tolerates `N - W` dead replicas for writes and `N - R` for reads, because that many can be missing while the quorum still forms. `W = 3, R = 3`: overlap (3 + 3 = 6 > 5), tolerates 2 dead for both reads and writes. `W = 5, R = 1`: overlap, reads tolerate 4 dead, writes tolerate 0 — one dead replica stops all writes. `W = 2, R = 4`: overlap, writes tolerate 3 dead, reads tolerate 1; a write-heavy, read-rare shape. `W = 1, R = 1`: tolerates 4 dead either way and promises almost nothing about freshness.
 
-Optimal means explicit quorum rules and session consistency: `R + W > N` (such as `N = 5, W = 3, R = 3`) for strong reads, and `W = 1, R = 1` paired with `X-Min-Version` / read-your-writes tokens on critical user flows. The diagram below shows the replication lag window.
+Latency follows the slowest answer you wait for. If three replicas answer in 2, 9, and 14 ms, an `R = 3` read waits 14 ms, while `R = 2` waits 9 ms and takes the newer of two versions. Those are assumed numbers for the shape of the argument; your cluster's measured percentiles replace them.
 
-:::diagram
-title: The replica can still show v1
-caption: The write v2 is on the primary. The replica can still return v1 until replication catches up. That gap is the consistency window.
-lane: Write v2 | Primary (v2) | Replica (still v1) | Replica catches up (v2)
-:::
+### Quorum read and read-repair in code
 
-Below is a realistic distributed store policy contract defining quorum settings and a strong read request:
+Five replicas hold versions [10, 10, 10, 9, 8]: a `W = 3` write reached three of them. Guess first: what does an `R = 3` read from nodes 0, 3, 4 return, and what does an `R = 1` read from node 4 return?
 
-```json
-{
-  "cluster": {
-    "replicationFactorN": 5,
-    "writeQuorumW": 3,
-    "readQuorumR": 3,
-    "overlapGuarantee": "R + W > N (6 > 5)"
-  },
-  "clientRequest": {
-    "key": "account:8812:balance",
-    "consistentRead": true,
-    "minVersion": 10
-  }
+```java QuorumDemo.java run
+// N=5, W=3: an R=3 read overlaps the write set and finds v10.
+public class QuorumDemo {
+    public static void main(String[] args) {
+        int[] versions = {10, 10, 10, 9, 8};
+        int[] readNodes = {0, 3, 4};
+        int newest = 0;
+        for (int node : readNodes) {
+            System.out.println("node " + node + " answers v" + versions[node]);
+            newest = Math.max(newest, versions[node]);
+        }
+        System.out.println("R=3 read returns v" + newest);
+        for (int node : readNodes) {
+            if (versions[node] < newest) {
+                System.out.println("read-repair node " + node + ": v" + versions[node] + " -> v" + newest);
+            }
+        }
+        System.out.println("R=1 read from node 4 returns v" + versions[4] + " (stale)");
+        System.out.println("R+W>N for R=3,W=3,N=5: " + (3 + 3 > 5));
+        System.out.println("R+W>N for R=2,W=2,N=5: " + (2 + 2 > 5));
+    }
 }
 ```
 
-When reading from an eventual replica, a client can enforce read-your-writes by passing its last written version:
+**Expected output**
 
-```http
-GET /users/42/profile HTTP/1.1
-Host: api.example.com
-X-Min-Version: 10
-
-HTTP/1.1 200 OK
-X-Served-By: replica-2
-X-Data-Version: 10
+```output
+node 0 answers v10
+node 3 answers v9
+node 4 answers v8
+R=3 read returns v10
+read-repair node 3: v9 -> v10
+read-repair node 4: v8 -> v10
+R=1 read from node 4 returns v8 (stale)
+R+W>N for R=3,W=3,N=5: true
+R+W>N for R=2,W=2,N=5: false
 ```
 
-Now check the capacity, latency, and consistency math on a 5-node cluster (`N = 5`):
+The second program enforces session guarantees with a version token: a replica may serve this client only at or past the version the client already wrote or saw.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Strong quorum (`W=3, R=3`) | `3 + 3 = 6 > 5` (cross-AZ RTT 10 ms) | 0 stale reads; ~12 ms p99 latency |
-| Asymmetric quorum (`W=5, R=1`) | Fast local reads, all-node writes | 2 ms read p99; writes fail if 1 node down |
-| Eventual (`W=1, R=1`) | `1 + 1 = 2 <= 5` (async lag 50 ms) | 2 ms p99 latency; stale reads possible for 50 ms |
-| Quorum fault tolerance | `N = 5, W = 3, R = 3` | Tolerates up to 2 node failures |
+```java SessionGuaranteeDemo.java run
+// Version token: never serve this client a version older than it saw.
+public class SessionGuaranteeDemo {
+    public static void main(String[] args) {
+        int minVersion = 10; // this client just wrote v10
+        int[] replicaVersions = {8, 9, 10};
+        for (int v : replicaVersions) {
+            System.out.println("replica at v" + v + " serves client: " + (v >= minVersion));
+        }
+        int lastSeen = 10;
+        int[] laterReads = {9, 11};
+        for (int v : laterReads) {
+            boolean ok = v >= lastSeen;
+            System.out.println("later read v" + v + " accepted: " + ok);
+            if (ok) {
+                lastSeen = v;
+            }
+        }
+        System.out.println("client token now v" + lastSeen);
+    }
+}
+```
 
-The trade-off has two sides. `R + W > N` guarantees overlap and eliminates stale reads, but every read and write pays multi-node RTT and lower throughput. `W = 1, R = 1` is fast and highly available, yet can return version `8` or `9` while the primary is already at version `10`.
+**Expected output**
+
+```output
+replica at v8 serves client: false
+replica at v9 serves client: false
+replica at v10 serves client: true
+later read v9 accepted: false
+later read v11 accepted: true
+client token now v11
+```
 
 ## Dry run
 
-Suppose `N = 5` replicas exist: 3 nodes have committed version `10` (`W = 3`), while 2 replicas are still at versions `9` and `8` due to async lag. A client issues a strong read (`R = 3`). The coordinator queries 3 nodes and receives versions `[10, 9, 8]`. Because `3 + 3 = 6 > 5`, at least one node in the read set holds version `10`. The coordinator returns version `10` to the client and triggers background read-repair to bring the `9` and `8` replicas up to date.
+In the quorum program, nodes 0, 3, and 4 answer v10, v9, and v8. The coordinator returns the maximum, v10 — guaranteed present because `R + W = 6 > 5` forces the read set and the write set to share a node. It then read-repairs nodes 3 and 4 up to v10, so the next read is likelier to be fresh even at `R = 1`. The `R = 1` read from node 4 shows the other contract: v8, stale, returned successfully. Finally, `R = 2, W = 2` fails the overlap test (4 is not greater than 5), so those sets can miss each other entirely.
 
-By contrast, if the client issues an eventual read (`R = 1`) and lands on the node at version `8`, it receives `8`. That is not an error—it is the expected behavior of the chosen consistency contract.
+In the session program, the client carries `minVersion = 10` from its own write. Replicas at v8 and v9 refuse it (in production: wait, redirect, or retry elsewhere); the v10 replica serves it — read-your-writes without a quorum. Later v9 is rejected because the client saw v10 (monotonic reads); v11 is accepted and the token advances.
 
 ## Common mistakes
 
-- Calling `"usually latest"` a consistency model; systems require an explicit contract (linearizable, sequential, causal, read-your-writes, or eventual).
-- Configuring `W = 2, R = 2, N = 5` and expecting strong consistency; `2 + 2 = 4 <= 5`, so the read and write sets can miss each other and return stale data.
-- Forgetting read-your-writes under eventual consistency, causing users to see their own edits disappear on page refresh.
-- Confusing a stale read with a failed read; a stale read returns `200 OK` with an older version.
+- Saying "strong versus eventual" as if nothing exists between, then being unable to place causal or session guarantees.
+- Configuring `R = 2, W = 2, N = 5` and calling it strong; 2 + 2 = 4 is not greater than 5.
+- Treating a stale read as an error to retry blindly; it is the contract you chose, returning success.
+- Using wall-clock last-writer-wins and trusting it under clock skew.
+- Promising linearizability from quorum overlap alone while using sloppy quorums or unordered concurrent writes.
+- Forgetting anti-entropy, so cold data that nobody reads stays diverged indefinitely.
 
 ## Summary
 
-- **Strong vs eventual.** Strong consistency always returns the latest committed write; eventual consistency can return older versions during the replication window.
-- **Quorum overlap (`R + W > N`).** With `N = 5`, setting `W = 3, R = 3` (`6 > 5`) guarantees that read and write sets share at least one up-to-date node.
-- **Read-your-writes.** Using `X-Min-Version` or short-lived primary pinning prevents users from seeing stale data right after their own write.
-- **Latency trade-off.** `W=3, R=3` takes ~12 ms cross-AZ and tolerates 2 node failures; `W=1, R=1` returns in 2 ms but can serve stale reads during lag.
-- **Read repair.** When a quorum read observes `[10, 9, 8]`, the coordinator returns `10` and asynchronously repairs the lagging replicas.
+- **A spectrum, not a switch.** Linearizable, sequential, causal, and eventual promise strictly less in that order; session guarantees layer on top per client.
+- **Definitions are testable.** Sequential consistency still allows another process to read stale; eventual promises convergence with no time bound.
+- **Quorums make it tunable.** `R + W > N` forces overlap; the split between `R` and `W` prices read latency, write latency, and failure tolerance (`N - R`, `N - W`).
+- **Convergence is machinery.** Read-repair heals hot data on the read path; anti-entropy heals everything in the background.
+- **Overlap is not magic.** Sloppy quorums, concurrent writes, and skewed clocks each break naive quorum claims; ordering needs versions or consensus.
 
-The next chapter examines database replication lag and primary-replica failover failure modes in detail.
+Next, the acid-base-pacelc chapter puts these promises next to availability and latency during partitions.
 
 ## Practice
 
-1. With `N = 5` nodes and `W = 2`, what is the minimum value of `R` required to satisfy `R + W > N`?
+1. With `N = 5` and `W = 2`, what is the smallest `R` that guarantees overlap, and how many dead replicas do reads then tolerate?
 
 :::answer
-`R` must be at least `4`, because `4 + 2 = 6 > 5`. Setting `R = 3` gives `3 + 2 = 5`, which is not strictly greater than `N` and can miss the latest write.
+`R` must satisfy `R + 2 > 5`, so `R = 4` is the smallest. Reads then tolerate `N - R = 1` dead replica; writes tolerate `N - W = 3`.
 :::
 
-2. What is the main operational downside of `W = 5, R = 1, N = 5`?
+2. A store runs `N = 3, W = 3, R = 1`. One replica dies. Which operations keep working, and which stop?
 
 :::answer
-Reads are fast (`R = 1`) and strongly consistent, but if even a single node goes down or becomes partitioned, `W = 5` cannot be met and all writes fail.
+Reads keep working (`R = 1` needs any one live replica, and overlap held while writes succeeded). Writes stop, because `W = 3` needs all three replicas and only two are alive.
 :::
 
-3. Why can a user see their old name after refreshing their profile, and how do you fix it?
+3. Process A writes x=1 and the write completes. Process B then reads x and gets the old value. Which models allow this, and which forbid it?
 
 :::answer
-The write landed on the primary, but the refresh read hit a lagging replica. Fix it with read-your-writes: route that user's reads to the primary for a short window after a write, or enforce `X-Min-Version` on the replica.
+Linearizability forbids it, because real time is respected. Sequential consistency allows it if the common order places B's read before A's write. Causal and eventual also allow it, since B's read has no causal link to A's write.
 :::
 
-4. What is read repair?
+4. A comment is visible on a replica but the post it replies to is not. Which guarantee is broken, and what mechanism prevents it?
 
 :::answer
-When a quorum read (`R = 3`) receives differing versions like `[10, 9, 8]`, the coordinator returns the newest version (`10`) to the client and asynchronously sends `10` to update the lagging replicas (`9` and `8`).
+Causal consistency is broken: the comment causally depends on the post, so the post must be visible first. Tracking each write's dependencies (the versions it read) and applying a write only after its dependencies prevents it.
 :::
 
 ## Interview Q&A
 
 :::qa
-How does `R + W > N` guarantee strong consistency?
+Linearizable, sequential, causal, eventual: define each in one line.
 ---
-By the pigeonhole principle, if a write is acknowledged by `W` of `N` nodes and a read queries `R` of `N` nodes where `R + W > N`, the two sets must intersect on at least one node. Picking the highest version among the `R` responses yields the latest write.
+Say: "Linearizable behaves like one copy and respects real time. Sequential gives one common order keeping each process's program order, but another process can still read stale. Causal keeps cause before effect while unrelated writes may reorder. Eventual promises convergence if writes stop, with no time bound."
 :::
 
 :::qa
-What is the difference between Read-Your-Writes and Monotonic Reads?
+How does R + W > N help, and where does the argument break?
 ---
-Read-your-writes guarantees a user never sees data older than their own most recent write. Monotonic Reads guarantees that once a user observes version `10`, subsequent reads will never go backward in time to version `8`, even if routed to another replica.
+Say: "With N replicas, a write on W and a read from R must share a replica when R plus W exceeds N, so the read sees the latest completed write if versions compare correctly. It breaks with sloppy quorums, unordered concurrent writes, and wall-clock last-writer-wins under skew. Overlap is necessary bookkeeping, not full linearizability by itself."
 :::
 
 :::qa
-Can `W = 3, R = 3, N = 5` still have anomalies under clock skew or concurrent writes?
+Read-repair or anti-entropy?
 ---
-Yes, if conflict resolution relies on physical wall-clock timestamps (LWW) with clock skew, or if concurrent writes have no total order. True linearizability requires consensus (Raft/Paxos) or version vectors plus read-repair.
+Say: "Both. Read-repair fixes lagging replicas a quorum read just heard from, which heals hot keys fast. Anti-entropy compares data summaries in the background and heals everything, including cold keys nobody reads. Read-repair alone leaves cold divergence forever."
 :::
 
 :::qa
-When would you choose an asymmetric quorum like `W = 4, R = 2, N = 5`?
+How do you keep read-your-writes on an eventually consistent store?
 ---
-When the workload is heavily read-dominated and you want reads to touch fewer nodes (`R = 2`) for lower read latency, while writes can tolerate higher latency and lower availability (`W = 4`).
+Say: "The client carries the version it wrote as a token, and a replica serves it only once it has applied that version, otherwise the read waits or routes elsewhere. The same token, updated to the newest version seen, gives monotonic reads. It is a per-session promise, far cheaper than strong reads for everyone."
 :::
 
 :::qa
-Which real-world features fit eventual consistency well?
+Which data gets strong consistency in your design, and which does not?
 ---
-Social media like counts, product view counters, DNS propagation, and analytics dashboards where a few milliseconds or seconds of lag is acceptable in exchange for low latency and high availability.
+Say: "Balances, inventory, and uniqueness get linearizable reads because a stale answer causes real harm. Feeds, counters, and likes get causal or eventual with session guarantees, because a brief lag is invisible. I name the promise per data type and pay coordination cost only where the harm is."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis docs behind this course.
+Official docs behind this course:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+2. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+3. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+4. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+5. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
+6. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)

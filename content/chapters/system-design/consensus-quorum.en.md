@@ -2,168 +2,249 @@
 title: "Consensus and quorum"
 slug: consensus-quorum
 section: system-design
-description: "Raft leader election, majority quorum math, term fencing tokens, and odd cluster sizing (3 vs 5 nodes)."
-tags: ["consensus","quorum"]
-code: none
+description: "Majority quorums, R + W > N and its caveats, Raft leader election and log replication, Paxos shape, and odd cluster sizing."
+tags: ["consensus", "quorum"]
+code: java
 ---
 
 ## Why it matters
 
-Distributed databases, lock services (etcd, ZooKeeper), and metadata stores must agree on one truth: "Who is the current primary leader?" If a network partition causes two nodes to both believe they are leader (split-brain), both accept conflicting writes and corrupt state. Consensus protocols (Raft, Paxos) use majority quorums (`floor(N/2) + 1`) and monotonic `term` numbers to guarantee at most one leader per term and zero lost committed writes.
+Five committee members must sign a decision before it counts, and the same five people cannot form two different majorities in two separate rooms. That one fact is how distributed nodes agree on a single leader and a single order of writes, even when some nodes crash or the network splits. Without it, two sides can both crown a leader and accept conflicting writes, which is split-brain. Where you'll see this in a real job: metadata stores, lock services, and the control plane that decides who the primary is.
 
 ## Definition
 
-Consensus is the protocol by which a cluster of distributed nodes agrees on a single value, log order, or leader despite crashes and network partitions.
+Consensus is agreement among nodes on one value, one leader, or one log order, despite crashes and partitions. A quorum is the minimum number of nodes that must take part for a decision to count; a majority quorum is floor(N/2) + 1 of N nodes.
 
-A **majority quorum** is `floor(N/2) + 1` nodes. Because no two distinct majorities can exist in an `N`-node cluster, every quorum decision intersects with the previous one on at least one node. **Raft** splits consensus into three parts: (1) **Leader Election** (randomized election timeouts + majority votes), (2) **Log Replication** (leader sends `AppendEntries` and commits once a majority ACKs), and (3) **Safety / Term Fencing** (`term` increments on every election; any stale leader seeing a higher `term` steps down immediately).
+Tiny example: with 5 nodes, a majority is 3. Any two groups of 3 drawn from the same 5 share at least one node, so two conflicting decisions cannot both collect a majority without that shared node seeing both.
 
-A **fencing token** is a monotonically increasing number (such as Raft `term` + `logIndex`) passed to storage so a zombie leader waking from a pause cannot overwrite newer state.
+Nodes here crash or go silent but do not lie; agreement against lying nodes is out of scope.
 
-The requirement is clear: maintain at most one active leader during any split or crash, and never roll back committed log entries.
+### Quorum math: N, R, and W
+
+For replicated data, N is the number of copies, W is how many copies must acknowledge a write, and R is how many copies a read contacts, returning the newest version it finds. If R + W > N, the read set and write set must overlap in at least R + W - N nodes, so the read meets at least one copy holding that write. With N = 5, W = 3, R = 3, the overlap is at least 1. With W = 2, R = 2, the sum is 4, which is not greater than 5, so a read can miss the write entirely.
+
+If W > N/2, any two writes overlap; if R > N/2, any two reads overlap. Writes tolerate N - W failures and reads N - R, so N = 5, W = 4, R = 2 tolerates 1 write failure but 3 read failures: available reads bought with fragile writes.
+
+Cluster size follows: N = 2f + 1 nodes tolerate f failures, so 3 tolerate 1, 5 tolerate 2, and 7 tolerate 3. Four nodes need a quorum of 3, tolerate only 1, and stall on a 2-versus-2 split, so consensus clusters are usually 3 or 5.
+
+### When R + W > N still serves stale data
+
+The overlap rule is conditional, not magic. It holds only if the write really reached W copies before being acknowledged, the read really contacts R copies of the same set, and the read picks the newest version by a trustworthy version comparison.
+
+Sloppy quorum breaks it: when the intended copies are unreachable, some stores count a write on a substitute node outside the set, with a hint to hand it off later. That improves availability, but the read set may now miss the write, so the strict overlap guarantee is gone until handoff completes.
+
+Concurrent writes break the simple story too: two writes can each reach W copies in different orders, and a read may meet either first. Overlap does not order competing writes, and wall-clock timestamps are weak under clock skew; consensus below exists to give one agreed order. Read repair pushes the newest version to stale copies a read met, but does not fix that read.
+
+### Raft and Paxos, the shape
+
+Raft splits consensus into leader election and log replication. Nodes are followers, candidates, or leader, and time is divided into terms, numbered increasingly. A follower that hears no heartbeat within a randomized election timeout becomes a candidate, raises the term, and asks for votes; a candidate with a majority of votes, and a log at least as up to date as the voters', becomes leader for that term. Randomized timeouts make it likely one candidate starts first, avoiding repeated split votes.
+
+The leader appends commands to its log and replicates them. An entry is committed once a majority store it, leader included; only then is it applied and safely acknowledged. It cannot later be lost: any future leader needs a majority, which overlaps the committing majority, and voters refuse a candidate missing committed entries. An uncommitted entry on a minority may be overwritten, so a client with no answer must retry idempotently (idempotency chapter).
+
+Paxos uses proposers, acceptors, and learners: a majority of acceptors accept a numbered proposal, and higher numbers override lower ones. Multi-Paxos adds a stable leader to order many values. Raft is taught first because its roles are explicit; the safety core, majority intersection plus increasing numbers, is shared.
+
+| Row | Raft | Paxos | Quorum read/write (no leader) |
+| --- | --- | --- | --- |
+| What it is | Leader election plus replicated log | Numbered proposals accepted by a majority | Each operation contacts R or W copies directly |
+| Order guarantee | One agreed log order for all commands | One agreed value per slot; Multi-Paxos orders many | No total order; concurrent writes can conflict |
+| During a partition | Majority side elects a leader and commits; minority refuses | Majority side can still accept proposals | Depends on R and W; sloppy quorum may accept and diverge |
+| When to use | Metadata, locks, configuration, primary election | Same agreement problems, where its shape fits | High-throughput data where conflicts are mergeable |
+| Cost | Majority round trip and disk sync per commit | Similar majority cost, more moving parts to implement | Cheaper per operation, but merging is your problem |
+| Common pitfall | Treating uncommitted entries as durable | Implementing single-decree Paxos and calling it a log | Believing R + W > N orders concurrent writes |
+
+Which one should you pick? Use consensus where one agreed order protects correctness, such as who leads or what configuration is current. Use plain quorum reads and writes where throughput matters and conflicts can be merged.
+
+### Failure modes and their mitigations
+
+Split vote: two candidates split the votes so nobody reaches a majority. Mitigation: randomized election timeouts, then a new term; one candidate usually starts first and wins.
+
+Leader crash mid-write: the entry reached a minority and was never committed, so it may vanish under the next leader. Mitigation: acknowledge clients only after majority commit, and make client retries idempotent.
+
+Minority partition: the smaller side cannot elect a leader and must refuse writes. Mitigation: this refusal is the safety mechanism; route clients to the majority side and return a clear retryable error.
+
+Stale leader after a long pause: an old leader wakes believing it still leads and writes with an old term. Mitigation: every message and storage write carries the term, and anything seeing a higher term steps down or is rejected; this check is a fencing token (you will learn leader leases in the leader-election chapter).
+
+Slow majority: commit waits for the slowest majority node, disk sync included, so cross-region placement taxes every write. Mitigation: nearby zones, 3 or 5 nodes, and bulk data outside the log.
+
+Even cluster size: 4 nodes tolerate no more than 3 and stall on a 2-versus-2 split. Mitigation: odd sizes; with 5, maintenance plus one crash still leaves a majority.
 
 ## Example
 
-Brute means the first naive approach. In a brute design, a 2-node cluster promotes a standby based on a simple heartbeat timeout without a quorum vote. When the link between them drops, both nodes declare each other dead and both become primary—classic split-brain.
+### Estimation: sizing and commit latency
 
-Better means an improved step that still leaves a flaw. In a better design, a `4`-node cluster is deployed or storage skips checking `term` fencing tokens. A `4`-node cluster costs more than `3` nodes yet still tolerates only `1` failure, and a stale leader waking from a GC pause can overwrite newer data.
+A 5-node cluster tolerates 2 failures, so maintenance plus one crash still leaves a majority of 3; a 3-node cluster loses quorum in that same week. Seven tolerates 3 but waits for 4 acknowledgements instead of 3.
 
-Optimal means an odd-sized Raft cluster (`N = 5`) + majority quorum (`3`) + monotonic `term` fencing. The diagram below shows Raft log replication and majority commit.
+Assume an 8 ms follower round trip and 2 ms disk sync. The leader waits for the second-fastest follower, so a commit takes roughly 8 + 2 = 10 ms: the price of an agreed order, and why consensus guards metadata, not bulk data.
 
 :::diagram
-title: Raft leader commits on majority quorum
-caption: Client writes to Leader (Term 7). Leader replicates AppendEntries to Followers; once 2 followers ACK (3/5 quorum), the entry commits.
-lane: Client Write | Leader (Term 7) | 2 Followers ACK (3 of 5) | Committed State
+title: Raft commit on a majority
+caption: The leader replicates one log entry; once a majority of five store it, the entry is committed and cannot be lost.
+lane: Client write | Leader appends entry | Two followers store it | 3 of 5: committed
+lane: Minority side | Candidate asks for votes | Only 2 of 5 votes | No leader, writes refused
 :::
 
-Below is a realistic etcd / Raft cluster configuration and leader lease contract:
+### Quorum math in code
 
-```yaml
-consensus_cluster:
-  protocol: raft
-  nodes: 5
-  quorum_size: 3
-  heartbeat_interval_ms: 100
-  election_timeout_min_ms: 1000
-  election_timeout_max_ms: 2000
-  leader_lease_check: true
-```
+Guess first: which of the three read/write settings below guarantee overlap?
 
-When the leader replicates a log entry to followers, the `AppendEntries` RPC contract carries `term`, `prevLogIndex`, and `leaderCommit`:
+```java QuorumMathDemo.java run
+// Majority sizes and the R + W > N overlap rule.
+public class QuorumMathDemo {
+    static void cluster(int n) {
+        int quorum = n / 2 + 1;
+        System.out.println("N=" + n + " quorum=" + quorum
+                + " tolerates=" + (n - quorum));
+    }
 
-```json
-{
-  "rpc": "AppendEntries",
-  "term": 7,
-  "leaderId": "node-1",
-  "prevLogIndex": 41,
-  "prevLogTerm": 7,
-  "entries": [{"index": 42, "cmd": "SET lock:order-99 node-1"}],
-  "leaderCommit": 41
+    static void check(int n, int w, int r) {
+        boolean overlap = r + w > n;
+        System.out.println("N=" + n + " W=" + w + " R=" + r
+                + " overlap=" + overlap
+                + " minShared=" + Math.max(0, r + w - n));
+    }
+
+    public static void main(String[] args) {
+        cluster(3);
+        cluster(4);
+        cluster(5);
+        cluster(7);
+        check(5, 3, 3);
+        check(5, 2, 2);
+        check(5, 4, 2);
+    }
 }
 ```
 
-Now check the cluster sizing (`N`), fault tolerance, and split behavior math:
+**Expected output**
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| `N = 3` cluster | Quorum = `floor(3/2)+1 = 2` | Tolerates `1` failure; split `2 vs 1` -> 1 leader |
-| `N = 4` cluster | Quorum = `floor(4/2)+1 = 3` | Tolerates `1` failure (same as 3, worse on `2 vs 2` split: 0 leaders!) |
-| `N = 5` cluster | Quorum = `floor(5/2)+1 = 3` | Tolerates `2` failures; split `3 vs 2` -> 1 leader, 0 on minority |
-| `N = 7` cluster | Quorum = `floor(7/2)+1 = 4` | Tolerates `3` failures; higher write RTT (4 ACKs needed) |
-| Randomized election timeout | `1000–2000 ms` across nodes | Prevents split-vote loops; elects new leader in ~1.5s |
+```output
+N=3 quorum=2 tolerates=1
+N=4 quorum=3 tolerates=1
+N=5 quorum=3 tolerates=2
+N=7 quorum=4 tolerates=3
+N=5 W=3 R=3 overlap=true minShared=1
+N=5 W=2 R=2 overlap=false minShared=0
+N=5 W=4 R=2 overlap=true minShared=1
+```
 
-The trade-off has two sides. A `5`-node cluster survives `2` simultaneous failures (e.g., 1 node down for maintenance plus 1 unexpected crash), which a `3`-node cluster cannot. Moving to `7` nodes increases write latency because the leader must wait for 4 follower ACKs instead of 3. That is why etcd, Consul, and ZooKeeper almost always run `3` or `5` nodes in production.
+The second program models one Raft commit and one failed minority election in a 5-node cluster at term 7.
+
+```java RaftCommitDemo.java run
+// Commit needs a majority; a minority cannot elect a leader.
+public class RaftCommitDemo {
+    public static void main(String[] args) {
+        int n = 5, quorum = n / 2 + 1, stored = 1; // leader itself
+        System.out.println("term 7 leader stored entry 42, count=" + stored);
+        for (int follower = 1; follower <= 2; follower++) {
+            stored++;
+            System.out.println("follower " + follower + " stored, count=" + stored);
+        }
+        System.out.println("committed=" + (stored >= quorum));
+        int minorityVotes = 2;
+        System.out.println("minority votes=" + minorityVotes
+                + " leader=" + (minorityVotes >= quorum));
+    }
+}
+```
+
+**Expected output**
+
+```output
+term 7 leader stored entry 42, count=1
+follower 1 stored, count=2
+follower 2 stored, count=3
+committed=true
+minority votes=2 leader=false
+```
 
 ## Dry run
 
-Suppose a 5-node Raft cluster (`node-1` through `node-5`) is running at `term = 7` with `node-1` as leader. A network partition isolates `node-1, node-2, node-3` in AZ-A from `node-4, node-5` in AZ-B. A client sends a write to `node-1`: `node-1` replicates entry `42` to `node-2` and `node-3`. Together they form a `3/5` majority quorum, so entry `42` commits.
-
-Meanwhile in AZ-B, `node-4`'s election timeout expires and it sends `RequestVote` for `term = 8`. `node-5` votes for it, giving only `2` votes—short of the `3`-vote quorum. AZ-B elects `0` leaders and rejects writes, preventing split-brain.
+In the first program, integer division gives the quorum directly: 3/2 + 1 = 2, 4/2 + 1 = 3, 5/2 + 1 = 3, and 7/2 + 1 = 4, so tolerated failures print 1, 1, 2, and 3; note that 4 nodes tolerate no more than 3. The checks print overlap true for W = 3, R = 3 (sum 6, at least 1 shared) and for W = 4, R = 2 (sum 6, at least 1 shared), but false for W = 2, R = 2, whose sum 4 does not exceed 5. In the second program, the leader counts itself first, so `stored` starts at 1; two follower acknowledgements raise it to 3, which meets the quorum of 3, so `committed` prints true without waiting for the remaining two followers. The minority candidate collects only 2 votes, below quorum, so `leader` prints false and that side must refuse writes.
 
 ## Common mistakes
 
-- Sizing a consensus cluster with an even number of nodes (`2`, `4`, `6`); a `4`-node cluster freezes completely during a `2 vs 2` split (0 leaders) while offering no better fault tolerance than `3` nodes.
-- Using a consensus cluster as a high-throughput data plane (such as 100k writes/s bulk storage); consensus is built for metadata, locks, and config, while bulk data belongs on sharded partitions.
-- Ignoring fencing tokens (`term`); if an old leader wakes from a long GC pause and writes to storage without a `term` check, it can overwrite newer committed state.
-- Setting `election_timeout` close to `heartbeat_interval`; `election_timeout` must be randomized and 5–10x larger than `heartbeat_interval` to avoid spurious elections.
+- Sizing a consensus cluster with an even number of nodes, paying for 4 while tolerating the same 1 failure as 3.
+- Believing R + W > N is unconditional, while sloppy quorum, hinted handoff, or a write acknowledged early quietly breaks the overlap.
+- Treating an uncommitted log entry as durable, when a new leader may overwrite it.
+- Letting a stale leader write without a term check, so a paused old leader overwrites newer committed state.
+- Putting bulk, high-throughput data through consensus, when every commit pays a majority round trip and disk sync.
+- Placing consensus nodes across far-apart regions, then wondering why every write is slow.
 
 ## Summary
 
-- **Majority quorum.** `floor(N/2) + 1` ensures at most one partition can hold a majority, preventing split-brain.
-- **Odd sizes (`3` or `5`).** A `5`-node cluster tolerates `2` failures and keeps `1` leader in a `3 vs 2` split; a `4`-node cluster stalls in a `2 vs 2` split.
-- **Raft safety.** Randomized election timeouts prevent split-vote loops, and monotonic `term` numbers force stale leaders to step down.
-- **Fencing tokens.** Check monotonic `term`/`index` at the storage layer so zombie leaders cannot overwrite newer writes.
-- **Control plane fit.** Consensus clusters (etcd, ZooKeeper, Raft) excel at coordination and metadata where correctness outweighs raw throughput.
+- **Majority intersection.** Any two majorities share a node, so conflicting decisions cannot both collect one.
+- **Odd sizes.** 2f + 1 nodes tolerate f failures; 3 and 5 are the usual choices, and 4 buys nothing over 3.
+- **Quorum conditions.** R + W > N gives read/write overlap, W > N/2 gives write/write overlap, and both hold only under their stated conditions.
+- **Raft shape.** Randomized-timeout election by majority, leader log replication, commit once a majority stores the entry.
+- **Committed means kept.** A majority-committed entry survives leader crashes; an uncommitted one may be overwritten, so clients need idempotent retries.
 
-The next chapter covers consistent hashing, which minimizes key movement when nodes are added or removed in sharded caches and databases.
+Next, the queues chapter moves from agreeing on order to handing work between producers and consumers.
 
 ## Practice
 
-1. If a `5`-node Raft cluster splits into `3` nodes and `2` nodes, how many leaders exist and which side commits writes?
+1. With N = 7, W = 4, R = 4, is overlap guaranteed, what is the minimum shared count, and how many failures do reads and writes each tolerate?
 
 :::answer
-Exactly `1` leader runs on the 3-node side because it holds the majority quorum `floor(5/2) + 1 = 3`. The 2-node minority side elects `0` leaders and rejects writes.
+R + W = 8 > 7, so overlap is guaranteed with at least 8 - 7 = 1 shared node. Writes tolerate N - W = 3 failures and reads tolerate N - R = 3 failures.
 :::
 
-2. Why are odd cluster sizes (`3` or `5`) preferred over `4` nodes?
+2. A 6-node cluster is proposed because "more nodes must be safer". Compare its quorum and fault tolerance with 5 nodes.
 
 :::answer
-A `4`-node cluster has a quorum of `3`, so it still tolerates only `1` node failure (same as `3` nodes), yet in a `2 vs 2` partition neither side has a quorum and the entire cluster stalls.
+Six nodes need a quorum of 6/2 + 1 = 4 and tolerate 6 - 4 = 2 failures, exactly the same tolerance as 5 nodes with quorum 3. The extra node adds cost and a larger majority to wait for, and a 3-versus-3 split leaves no side with a quorum.
 :::
 
-3. Why does Raft randomize election timeouts (e.g., `1000–2000 ms`)?
+3. A store uses N = 3, W = 2, R = 2, but during a failure it counts a write on a substitute node outside the replica set. A read then returns the old value. Did R + W > N fail?
 
 :::answer
-If every follower had an identical `1000 ms` timeout, all followers would become candidates at once after a leader crash, vote for themselves (split vote), and fail to reach a majority. Randomization lets one candidate start first and win cleanly.
+The arithmetic did not fail; its conditions did. Sloppy quorum counted a substitute outside the set, so the read set of the real replicas could miss the write until hinted handoff completes. The strict overlap guarantee returns only when the write reaches the intended set.
 :::
 
-4. What is a fencing token and how does it prevent corruption during a GC pause?
+4. A Raft leader stores an entry on itself and one follower in a 5-node cluster, then crashes before answering the client. Is the entry committed, and what should the client do?
 
 :::answer
-A fencing token is a monotonically increasing number (like Raft `term`) issued with each leader lease. If an old leader wakes from a GC pause and sends a write with stale `term=6`, storage rejects it because it has already seen `term=7`.
+No: 2 copies are below the majority of 3, so the entry is uncommitted and a new leader may overwrite it. The client got no answer, so it should retry with an idempotency key rather than assuming the write either happened or did not.
 :::
 
 ## Interview Q&A
 
 :::qa
-How do Raft and Paxos compare conceptually and practically?
+Why does a majority quorum prevent split-brain?
 ---
-Both achieve consensus using majority quorums (`N/2 + 1`) and monotonic term/proposal numbers. Paxos starts from single-decree consensus with Multi-Paxos optimizations left to implementers; Raft explicitly decomposes consensus into leader election, log replication, and safety so it is easier to understand and implement.
+Say: "Any two majorities of the same cluster share at least one node, so both sides of a partition cannot collect one. The minority side cannot elect a leader or commit, and must refuse. That deliberate refusal is what keeps one agreed history."
 :::
 
 :::qa
-Why is a 5-node cluster often preferred over a 3-node cluster in production?
+What does R + W > N guarantee, and when does it break?
 ---
-In a 3-node cluster, if 1 node is down for planned maintenance and a second node crashes, the cluster loses quorum (1/3 up). A 5-node cluster can have 1 node in maintenance and still survive another unexpected crash (3/5 up).
+Say: "It guarantees the read set and write set overlap, so a read meets a copy holding the write, provided the write reached W copies before acknowledgement and the read picks the newest version. Sloppy quorum with hinted handoff breaks the overlap by counting a substitute node. Concurrent writes also still need an ordering rule."
 :::
 
 :::qa
-What is a "split vote" in Raft and how does it resolve?
+How does Raft commit a write?
 ---
-If two candidates start an election in the same `term` and each receives 2 votes in a 5-node cluster, neither reaches the quorum of 3. Both wait out their randomized election timeouts and start a new term; whichever times out first wins the majority.
+Say: "A leader elected by majority vote for a term appends the command to its log and replicates it to followers. Once a majority, leader included, store the entry, it is committed and can be acknowledged. Any future leader must overlap that majority, so a committed entry cannot be lost."
 :::
 
 :::qa
-Can followers serve reads directly in Raft without contacting the leader?
+Raft or Paxos: what is the practical difference?
 ---
-For linearizable reads, reads must go through the leader (or use leader leases / `ReadIndex`) because a follower may lag behind the latest commit. If the application can tolerate slightly stale reads, follower reads can be enabled.
+Say: "Both rest on majority intersection and increasing term or proposal numbers. Paxos agrees one value per slot with proposers and acceptors, and Multi-Paxos adds a stable leader. Raft makes the leader, election, and log explicit, which most teams find easier to implement and reason about."
 :::
 
 :::qa
-Why does cross-region Raft hurt write throughput?
+Why are consensus clusters usually 3 or 5 nodes?
 ---
-Every committed write requires network round-trips and disk `fsync` from a majority of followers. At 50–100 ms cross-region RTT, write throughput drops sharply, so Raft nodes are typically placed across 3 availability zones within a single region.
+Say: "Odd sizes maximise tolerance per node: 3 nodes tolerate 1 failure and 5 tolerate 2, while 4 tolerates only 1 and stalls on a 2-versus-2 split. Five also survives maintenance plus one crash. Larger clusters wait for bigger majorities, so commits get slower."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis docs behind this course.
+Official docs behind this chapter:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+2. [Redis cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+3. [Redis distributed locks](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/)
+4. [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
+5. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+6. [DynamoDB global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)

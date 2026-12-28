@@ -2,165 +2,267 @@
 title: "Database replication"
 slug: databases-replication
 section: system-design
-description: "Primary-replica WAL streaming, async vs sync replication, lag-aware read routing, aur failover RPO trade-offs."
+description: "Single-leader, multi-leader aur leaderless replication, sync vs async, replication lag, session guarantees, aur failover split-brain."
 tags: ["replication","replica","lag"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Ek akela database single point of failure hai. Replication ka matlab hai data ki multiple copies rakhna taaki ek machine ya availability zone fail hone par bhi service aur data bache rahein. Primary database writes leta hai aur Write-Ahead Log (WAL) changes replicas ko stream karta hai. Agar replication asynchronous ho, toh replica kuch milliseconds peeche reh sakti hai—ise replication lag kehte hain. Is lag ke dauran replica par read karne se user apna abhi kiya hua write miss kar sakta hai. Production mein product catalog reads replicas par offload hote hain, jabki payment confirmation aur read-your-writes primary par rehte hain.
+Head office ke paas master register hai; har branch ke paas photocopy hai jo courier baad mein update karta hai. Replication wahi hai: ek database writes leta hai, copies peeche chalti hain, aur copy kuch der purani ho sakti hai.
+
+Copies na hon toh ek machine marne par poori service girti hai, aur har read writes se ek node par ladta hai. Laparwahi se lagao toh user order karke refresh karta hai aur order gayab milta hai. Interviewer dono chahta hai: copies safety aur read capacity kaise dein, stale surprise kaise ruke. Asli job mein yeh catalog reads replicas par, payment confirmation primary par dikhta hai.
 
 ## Definition
 
-Database replication primary node se ek ya zyada replica nodes par continuous data copy karne ka process hai, taaki fault tolerance aur read scaling mile.
+**Replication** matlab ek hi data kai database nodes par rakhna, taaki ek node fail ho toh service bache aur reads copies par bantein.
 
-Primary woh leader node hai jo saari writes accept karta hai aur WAL (Write-Ahead Log) records generate karta hai. Read replica woh follower node hai jo WAL replay karke apni copy update karti hai. Replication lag woh time ya LSN (Log Sequence Number) gap hai jitna replica primary se peeche hai.
+Aam setup mein ek node **leader** (primary bhi kehte hain) hota hai: saare writes wahi leta hai aur har change **WAL** (write-ahead log) mein likhta hai, jo changes ki ek ordered list hai. **Followers** (replicas) usi log ko order mein replay karke bilkul waisi copy ban jaate hain. **Replication lag** batata hai follower leader se kitna peeche hai, time mein ya log position (LSN, log sequence number) mein.
 
-Asynchronous replication writer ko primary disk commit ke turant baad ACK de deti hai; replica baad mein apply karti hai. Synchronous replication kam se kam ek standby replica se WAL flush ACK ka wait karti hai before returning `COMMIT`. Failover kisi replica ko naya primary promote karta hai: agar promoted replica async lag mein peeche thi, toh unapplied transactions kho jaati hain (ise RPO — Recovery Point Objective kehte hain).
+Chhota example: leader time 0 par order 101 commit karta hai. 40 ms peeche wala follower time 40 se pehle order 101 ko jaanta hi nahi. Time 10 par us follower ko gaya read imaandaari se bolega "aisa order nahi hai".
 
-Requirement yeh hai: read traffic scale karo aur primary crash par data loss control karo, bina lag-sensitive reads ko stale data dikhaye.
+Is chapter ka golden rule: **replica ek delay wali copy hai, doosri sachchai nahi.** Neeche ke saare faisle yahi tay karte hain ki delay kitna chalega aur use kaun dekh sakta hai.
+
+### Teen topologies
+
+| Row | Single-leader | Multi-leader | Leaderless |
+| --- | --- | --- | --- |
+| Writes kaun leta hai | Ek leader; followers sirf replay karte hain. | Kai leaders, har region mein ek; har leader doosron ke changes replay karta hai. | Koi bhi replica write lekar baakiyon tak failata hai. |
+| Conflict ka risk | Koi nahi: changes ka ek order hai. | Asli: do leaders ek row ek saath badal sakte hain; merge ya winner chahiye. | Asli: alag replicas ke ek-saath writes version check se suljhte hain. |
+| Failover | Follower leader banta hai; promotion fence karna padega (neeche). | Mara region doosre leader ko likhta hai, conflicts badhte hain. | Leader nahi; reads/writes kai replicas se versions compare karte hain. |
+| Kab use karein | Zyadaatar apps ka default: ek region, saaf ordering. | Kai regions mein writes ek saath tez chahiye hon. | Availability sabse pehle, aur data reconciliation jhel sakta ho. |
+| Aam galti | Follower ko current maan lena; woh lag jitna hi fresh hai. | "Conflicts rare hain" maan kar ignore karna; woh hot row par aate hain. | "Koi bhi node" matlab "coordination nahi" maan lena; version compare hi coordination hai. |
+
+Kaunsi chunein? Single-leader se shuru karo. Multi-leader ya leaderless tabhi, jab cross-region latency ya availability majboor kare, kyunki tum conflict handling khareed rahe ho. Leaderless ka quorum hisaab alag topic hai (yeh consistency chapter mein seekhoge).
+
+### Synchronous vs asynchronous
+
+| Row | Asynchronous | Synchronous (ek standby) |
+| --- | --- | --- |
+| Client ko "committed" kab sunta hai | Jaise hi leader apna WAL flush karta hai. | Jab standby bhi WAL flush karke acknowledge kar de, uske baad. |
+| Write latency | Sabse kam: sirf local flush. | Local flush + ek network round trip. |
+| Leader mar jaaye toh data loss | Jo writes followers tak nahi pahunche, woh gaye. | Acknowledge hue writes mein se koi nahi, basharte woh standby bache aur promote ho. |
+| Standby mar jaaye toh | Writes chalte rehte hain; lag badhta hai jab tak woh wapas na aaye. | Writes atak jaate hain, jab tak tum jaanboojhkar async par na giro aur loss ka risk na lo. |
+
+Semi-synchronous ek follower ka wait karta hai, lekin timeout ke baad rukna band kar deta hai. Yeh aam loss bandh deta hai; zero loss ka vaada nahi karta, kyunki timeout wala raasta async hai. "Sync matlab zero loss" bina bataye kaunsi standby bachegi, jhootha absolute hai.
+
+### Lag, aur woh guarantees jo user ko mehsoos hoti hain
+
+Lag fixed nahi hai. Woh badhta hai jab leader follower ke replay se tez likhe, follower ki disk/CPU saturate ho, lambi analytics query replay roke, ya bada transaction ek saath aaye. Bhaari reads wala follower aur peeche girta hai — feedback loop.
+
+Teen session guarantees batati hain ki ek user ko kya mehsoos hona chahiye, bhale doosre users purana data dekhein:
+
+- **Read-your-writes:** tumhara agla read tumhari likhai dikhaye, purani value kabhi nahi. Ilaaj: kuch der reads leader par pin karo, ya commit position (LSN/version) bhejo; follower utna replay karke hi serve kare.
+- **Monotonic reads:** version 10 dekhne ke baad reads version 8 par wapas na jaayein. Ilaaj: session ek follower par chipkao, ya last dekha version rakho aur purana jawab mana karo. Follower mare toh sticky toot sakta hai; version token mazboot hai.
+- **Writes-follow-reads:** version 10 padhkar kiya write version 10 ke baad lage, version 8 wali copy par nahi. Ilaaj: read ka version write ke saath bhejo; write catch-up node par hi lagao.
+
+Yeh per-session vaade hain, har read ko sabse nayi likhai dikhane se saste aur kamzor. Consistency models ka poora menu baad mein aata hai (yeh consistency chapter mein seekhoge).
+
+### Failure modes aur unke ilaaj
+
+**Failover data loss.** Leader mara; sabse catch-up follower promote hua. Async mein woh acknowledged writes gayab hain jo kisi bache follower tak pahunche hi nahi. Ilaaj: na khone wale data ke liye sync standby; promotion mein sabse aage replay wala chuno, pehle jawab dene wala nahi.
+
+**Split-brain.** Purana leader mara nahi, partition se kata hai. Follower promote hua, ab do leaders alag-alag writes le rahe hain. Ilaaj: fencing — purane leader ko roko/block karo (STONITH), aur har term par epoch lagao taaki storage purane epoch ke writes reject kare. Leader election alag topic hai (yeh leader-election chapter mein seekhoge).
+
+**Stale-read surprise.** Write ke turant baad read peeche wale follower par gir gaya. Ilaaj: upar wale session fixes, aur lag-aware routing — har follower ka lag naapo aur threshold se upar wale ko read pool se hata do, taaki atka follower kisi ko serve na kare.
+
+**WAL ka dher.** Follower ghanton down hai; leader uske log segments rakhta hai aur disk bhar jaati hai. Ilaaj: retention cap aur alert; der se mare follower ko fresh snapshot se dobara banao.
+
+**Sync standby ka atakna.** Standby mara aur har commit wait kar raha hai. Ilaaj: pehle se tay karo — writes roko (data) ya async par giro (availability) — aur zor se alert karo. Incident ke beech ka faisla dono khota hai.
 
 ## Example
 
-Brute ka matlab pehla seedha tarika hai. Brute design mein sirf ek single primary database hota hai: koi replica nahi. Read traffic badhne par CPU 100% ho jaata hai aur disk ya host crash par poora app down ho jaata hai.
+### Estimation: read scaling aur lag loss
 
-Better ka matlab ek step aage hai, lekin ek kharabi ke saath. Better design mein ek async read replica jod di jaati hai aur saare `SELECT` queries blind tarike se replica par bhej diye jaate hain. Read load toh bat jaata hai, par checkout ke turant baad user apna order missing paata hai aur sudden primary crash par recent writes kho jaati hain.
+Maan lo 5,000 writes aur 25,000 reads per second hain, 4 async followers reads serve karte hain. Har follower 25,000 / 4 = 6,250 reads per second uthata hai; leader writes ke liye bachta hai. Phir bhi har follower saare 5,000 writes replay karta hai: replicas reads baantte hain, writes kabhi nahi.
 
-Optimal ka matlab production-ready replication topology hai: 1 primary + 1 synchronous standby (zero-RPO failover ke liye) + N asynchronous read replicas (read scaling ke liye), saath mein lag-aware routing aur write-after-read primary pinning. Neeche diya gaya diagram write aur replication flow dikhata hai.
+Lag ka hisaab: 40 ms par raaste mein 5,000 × 0.04 = 200 writes hain. Leader usi pal mare aur kisi follower ko woh na mile hon, toh lagbhag 200 acknowledged writes kho sakte hain. Interview mein is number ko defend karo, "async" shabd ko nahi. Sync standby yeh loss khatm karke har commit par ek round trip leta hai.
 
-:::diagram
-title: The write lands on the primary first
-caption: The write lands on the primary first. The replica applies the same change afterwards. A read on the replica can be a moment behind.
-lane: Client Write | Primary (WAL Commit) | Async Replica (Applies WAL) | Read Query
-:::
-
-Neeche ek realistic PostgreSQL monitoring query hai jo primary aur replicas ke beech WAL byte lag aur replay delay check karti hai:
+Asli PostgreSQL leader par lag dekhne ki query yeh hai; result ek sample hai, tumhare numbers alag honge:
 
 ```sql illustrative
-SELECT client_addr,
-       state,
-       sync_state,
+SELECT client_addr, state, sync_state,
        pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn) AS lag_bytes,
        replay_lag
 FROM pg_stat_replication;
 ```
 
-Aur application-side DB router config mein lag threshold aur read-your-writes pinning define hote hain:
+### Code mein lag aur read-your-writes
 
-```yaml
-db_routing:
-  primary: "pg-primary.internal:5432"
-  sync_standby: "pg-standby-az2.internal:5432"
-  read_replicas:
-    - "pg-read-1.internal:5432"
-    - "pg-read-2.internal:5432"
-  max_replica_lag_ms: 100
-  pin_reads_to_primary_after_write_ms: 2000
+Yeh program ek leader aur 40 ms peeche wale ek follower ko simulate karta hai. Clock ek plain counter hai, isliye output kabhi nahi badalta. Guess karo: kin times par replica read "stale" bolega?
+
+```java ReplicationLagDemo.java run
+// One leader, one follower 40 ms behind: reads can miss fresh writes.
+public class ReplicationLagDemo {
+    static int primaryVersion = 0;
+    static int replicaVersion = 0;
+    static int[] applyAt = new int[10];
+    static int[] versions = new int[10];
+    static int pending = 0;
+
+    static void write(int t) {
+        primaryVersion++;
+        applyAt[pending] = t + 40;
+        versions[pending] = primaryVersion;
+        pending++;
+        System.out.println("t=" + t + " write v" + primaryVersion
+                + " on primary, replica applies at t=" + (t + 40));
+    }
+
+    static void readReplica(int t) {
+        for (int i = 0; i < pending; i++) {
+            if (applyAt[i] <= t && versions[i] > replicaVersion) {
+                replicaVersion = versions[i];
+            }
+        }
+        System.out.println("t=" + t + " replica read -> v" + replicaVersion
+                + (replicaVersion < primaryVersion ? " (stale)" : ""));
+    }
+
+    public static void main(String[] args) {
+        write(0);
+        readReplica(10);
+        System.out.println("t=10 primary read -> v" + primaryVersion + " (read-your-writes pin)");
+        readReplica(50);
+        write(60);
+        readReplica(80);
+        readReplica(110);
+    }
+}
 ```
 
-Ab capacity, latency, aur failover RPO math dekho ek system par jo 5,000 writes/s aur 25,000 reads/s handle karta hai:
+**Expected output**
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Read scaling | 25,000 reads/s across 1 primary + 4 replicas | 5,000 reads/s per node (80% offloaded) |
-| Async replication write p99 | Local WAL flush only (1.5 ms) | 1.5 ms write p99; ~40 ms typical lag |
-| Async crash RPO | 5,000 writes/s * 40 ms unshipped WAL | Up to ~200 committed writes lost |
-| Sync standby write p99 | Local flush (1.5 ms) + cross-AZ RTT (2.5 ms) | 4.0 ms write p99; RPO = 0 (0 writes lost) |
-| Lag-aware circuit breaker | `max_replica_lag_ms: 100` | Replicas > 100 ms lag auto-drained from read pool |
+```output
+t=0 write v1 on primary, replica applies at t=40
+t=10 replica read -> v0 (stale)
+t=10 primary read -> v1 (read-your-writes pin)
+t=50 replica read -> v1
+t=60 write v2 on primary, replica applies at t=100
+t=80 replica read -> v1 (stale)
+t=110 replica read -> v2
+```
 
-Trade-off yeh hai: async replicas fast writes aur high read throughput deti hain, lekin crash failover par RPO > 0 (data loss) aur normal reads par lag window chhodti hain. Synchronous replication zero data loss (RPO = 0) deti hai, par har commit ko cross-AZ network round-trip (+2.5 ms) ka wait karna padta hai aur agar standby down ho toh writes block ho sakti hain (jab tak quorum sync ya async fallback na ho).
+Doosra program sync chunne ki keemat batata hai aur fencing dikhata hai: purane epoch wala purana leader mana kar diya jaata hai.
+
+```java SyncVsAsyncDemo.java run
+// Async vs sync: latency paid per write vs writes lost on failover.
+public class SyncVsAsyncDemo {
+    public static void main(String[] args) {
+        int writesPerSecond = 5000;
+        int lagMs = 40;
+        int atRisk = writesPerSecond * lagMs / 1000;
+        double localFlushMs = 1.5;
+        double roundTripMs = 2.5;
+        System.out.println("async: commit in " + localFlushMs + " ms, up to " + atRisk + " writes lost if leader dies");
+        System.out.println("sync: commit in " + (localFlushMs + roundTripMs) + " ms, 0 acknowledged writes lost");
+        int currentEpoch = 2;
+        int oldLeaderEpoch = 1;
+        System.out.println("old leader (epoch " + oldLeaderEpoch + ") write accepted: " + (oldLeaderEpoch == currentEpoch));
+        System.out.println("new leader (epoch " + currentEpoch + ") write accepted: " + (currentEpoch == currentEpoch));
+    }
+}
+```
+
+**Expected output**
+
+```output
+async: commit in 1.5 ms, up to 200 writes lost if leader dies
+sync: commit in 4.0 ms, 0 acknowledged writes lost
+old leader (epoch 1) write accepted: false
+new leader (epoch 2) write accepted: true
+```
 
 ## Dry run
 
-Ek user `POST /orders` bhejta hai. Order Service primary DB par `INSERT` commit karti hai. Sync standby 2.5 ms mein WAL flush ACK bhejti hai, isliye client ko `201 Created` 4 ms mein milta hai aur router user session ke liye `pin_reads_to_primary_after_write_ms: 2000` set kar deta hai.
+Pehla write t=0 par v1 lagta hai, replica tak t=40 par scheduled. t=10 par replica v0 deta hai, stale — gayab order wala bug. Wahi user primary par pinned hai, use v1 dikhta hai: read-your-writes nibha. t=50 tak replica v1 apply kar chuka hai. t=60 wala write pattern dohrata hai: t=80 stale v1, t=110 v2. Replica peeche kabhi nahi jaata; lag sach ko der karta hai, ulta nahi ghumata.
 
-Agle 200 ms mein user `/orders` page refresh karta hai: kyunki 2-second pin active hai, `SELECT` primary par jaata hai aur naya order turant dikhta hai. Wahin ek doosra user product catalog browse kar raha hai; uski `SELECT` query `pg-read-1` replica par jaati hai jiska `replay_lag` 15 ms (`< 100 ms`) hai. Agar `pg-read-1` par heavy batch job ke karan lag 350 ms ho jaaye, toh router use read pool se hata kar traffic `pg-read-2` par shift kar deta hai.
+Doosre program mein 5,000 × 40 ms = 200 writes raaste mein hain, async loss ki had. Sync 1.5 + 2.5 = 4.0 ms per commit dekar use acknowledged writes ke liye zero karta hai. Epoch check fencing dikhata hai: epoch 2 ke baad purane leader ka epoch-1 write reject hota hai.
 
 ## Common mistakes
 
-- Read replicas ko failover ke liye safe maan lena bina lag check kiye; ek lagging async replica promote karne se committed transactions permanently kho sakti hain.
-- Write ke turant baad wale read ko bhi replica par bhejna, jisse user apna naya order ya comment gayab dekhta hai.
-- Read replicas add karke write throughput badhne ki ummeed karna; har replica ko bhi saare writes (WAL) replay karne padte hain, isliye write scaling ke liye sharding chahiye.
-- Multi-replica read pool mein `max_replica_lag_ms` health check na lagana, jisse ek stuck replica purana data serve karti rehti hai.
+- Har read replicas ko bhejna, user ke apne write ke turant baad wala read bhi, phir "gayab" orders debug karna.
+- Dheeme writes theek karne ke liye replicas jodna. Har replica har write replay karta hai; write scaling ko doosra tool chahiye (yeh sharding chapter mein seekhoge).
+- Jo follower pehle jawab de use promote kar dena, bina dekhe kisne sabse aage tak replay kiya hai.
+- Semi-synchronous ko "zero data loss" kehna, jabki uska timeout wala raasta chupchaap async par gir jaata hai.
+- Average lag dekhna, sabse kharab follower ka nahi; users sabse kharab par bhi girte hain.
+- Log retention bhoolna: mara hua follower chupchaap leader ki disk bhar deta hai.
 
 ## Summary
 
-- **Primary vs replica.** Primary writes accept karke WAL stream karta hai; replicas WAL replay karke read traffic offload karti hain.
-- **Async vs sync.** Async replication 1.5 ms write p99 deti hai par crash par ~40 ms (~200 writes at 5k/s) kho sakti hai; sync standby 4 ms leti hai aur RPO = 0 rakhti hai.
-- **Read-your-writes.** Write ke baad 2 seconds tak user ki reads primary par pin karo taaki stale replica confusion na ho.
-- **Lag-aware routing.** `pg_stat_replication` se lag monitor karo aur 100 ms threshold cross karne wali replica ko read pool se drain karo.
-- **Read vs write scaling.** Replicas sirf reads scale karti hain; write throughput badhane ke liye horizontal sharding zaroori hai.
+- **Ek leader, delay wali copies.** Leader saare writes apne WAL mein order karta hai; followers use replay karte hain aur lag se peeche rehte hain.
+- **Topology conflict ka faisla hai.** Single-leader write conflicts se bachata hai; multi-leader aur leaderless regional speed ya availability khareedte hain aur reconciliation se keemat dete hain.
+- **Sync latency ke badle loss deta hai.** Async local-flush time mein commit hota hai aur lag × write-rate writes kho sakta hai (hamare hisaab mein 200); ek sync standby ek round trip leta hai aur acknowledge hue writes bachata hai.
+- **Session guarantees user ko dikhne wale bug theek karti hain.** Read-your-writes aur monotonic reads leader pinning ya version tokens se nibhte hain, har read ko leader par bhejne se nahi.
+- **Failover ko fencing chahiye.** Epoch check aur purane leader ko roke bina promotion split-brain ko bulawa hai, jahan do leaders alag-alag jaate hain.
 
-Agla chapter dikhata hai ki jab ek single primary ki write capacity bhar jaaye, toh data ko shards mein kaise baanta jaata hai.
+Agla, sharding chapter data ko hi baant deta hai jab ek leader ki write ceiling hi problem ho.
 
 ## Practice
 
-1. Agar ek system 5,000 writes/s handle karta hai aur async replica 40 ms peeche hai, toh primary ke sudden crash par lagbhag kitni committed writes kho sakti hain?
+1. Ek leader har second 2,000 writes leta hai aur uske followers 250 ms peeche hain. Leader mar jaaye toh lagbhag kitne acknowledge hue writes khatre mein hain?
 
 :::answer
-`5,000 writes/s * 0.04 s = 200` committed writes jo primary par ack ho chuki thin par replica tak WAL mein nahi pahunchi thin, failover par kho sakti hain.
+2,000 × 0.25 = 500 writes raaste mein hain. Async replication mein, kisi bache hue follower ko woh na mile hon toh lagbhag 500 acknowledge hue writes kho sakte hain.
 :::
 
-2. Read replicas add karne se system ki write capacity kyun nahi badhti?
+2. Reads har second 12,000 hain aur tumhare paas 3 read replicas hain. Reads barabar bantein toh har replica kitne reads per second uthayega, aur leader 3,000 writes per second le toh har replica ko kitne writes replay karne padenge?
 
 :::answer
-Kyunki har read replica ko primary ke saare writes (WAL stream) ko apne disk aur indexes par replay karna padta hai. Replicas reads ko scale karti hain, writes ko nahi; write scaling ke liye sharding chahiye.
+Har replica 12,000 / 3 = 4,000 reads per second uthayega. Har ek ko saare 3,000 writes per second phir bhi replay karne padenge, kyunki replication har write har follower tak copy karta hai.
 :::
 
-3. User ke order place karne ke turant baad order history page par naya order kyun nahi dikh sakta, aur iska fix kya hai?
+3. Ek user apni profile badalti hai, refresh karti hai, purana naam dekhti hai, phir refresh karke naya naam dekhti hai. Kaunsi guarantee tooti, aur do ilaaj batao.
 
 :::answer
-Kyunki write primary par gaya par agla `SELECT` ek async read replica par gaya jo abhi 30–50 ms peeche hai. Fix: write ke baad kuch seconds (`pin_reads_to_primary_after_write_ms`) ke liye us user ki reads primary par route karo.
+Read-your-writes tooti: uske refresh ne peeche wala replica padha. Ilaaj: write ke baad kuch der uske reads leader par pin karo, ya write ka version/LSN read ke saath bhejo aur sirf us replica se serve karo jo utna replay kar chuka ho.
 :::
 
-4. Synchronous replication ka primary write latency aur availability par kya asar padta hai?
+4. Peak traffic par tumhari sync standby mar jaati hai. Do imaandaar choices kya hain, aur har ek kya risk leti hai?
 
 :::answer
-Har write ko cross-AZ standby ke WAL flush ACK ka wait karna padta hai (jaise +2.5 ms latency). Saath hi agar sync standby down ho jaaye aur koi backup sync node na ho, toh primary writes block ho sakti hain.
+Standby wapas aane tak writes roko, acknowledge hua data bachao lekin availability kho do; ya async par giro, writes chalao lekin yeh risk lo ki leader crash ab haal ke acknowledge hue writes kho sakta hai. Yeh chunav pehle se configure aur alert hona chahiye, usi pal banaya hua nahi.
 :::
 
 ## Interview Q&A
 
 :::qa
-Async aur semi-synchronous / synchronous replication mein kya farq hai?
+Async ya sync replication: kaunsa chunoge?
 ---
-Async replication mein primary local WAL flush karte hi client ko commit return kar deta hai; replica baad mein apply karti hai (low latency, non-zero RPO). Synchronous replication mein primary kam se kam ek standby se WAL receipt/flush ACK milne ke baad hi client ko commit deta hai (zero RPO, higher write latency).
+Say: "Async leader ke local flush ke baad commit hota hai, isliye writes tez hain, lekin leader crash raaste wale writes kho sakta hai — lag guna write rate. Ek synchronous standby har commit par ek network round trip leta hai aur acknowledge hue writes bachata hai. Jo data kho nahi sakta uske liye sync, read scaling ke liye async replicas use karta hoon."
 :::
 
 :::qa
-Failover ke dauran split-brain kya hota hai aur ise kaise rokte hain?
+Split-brain kya hai aur use kaise rokte ho?
 ---
-Agar purana primary network partition ke baad bhi zinda rahe aur naya replica promote ho jaaye, toh dono khud ko primary maan kar writes lene lagenge (split-brain). Ise STONITH/fencing tokens, lease timeouts, aur consensus-based leader election (Patroni/etcd/Raft) se rokte hain.
+Say: "Split-brain matlab partition se kata purana leader aur naya promote hua leader dono writes lein aur alag-alag jaayein. Main use fencing se rokta hoon: purane leader ko roko ya block karo, aur har leadership term par epoch lagao taaki storage purane epoch wale writes reject kare. Fencing ke bina sirf promotion surakshit nahi hai."
 :::
 
 :::qa
-Read-after-write consistency bina saare reads primary par bheje kaise paayi jaati hai?
+Saare reads leader par bheje bina read-your-writes kaise dete ho?
 ---
-Do common tarike hain: (1) write ke baad 1–2 seconds tak sirf us user ki reads primary par pin karo, ya (2) write response mein primary ka current LSN/version bhejo aur replica tabhi serve kare jab uska `replay_lsn >= client_lsn` ho.
+Say: "Main sirf likhne wale user ke reads kuch der leader par pin karta hoon, ya commit position wapas deta hoon aur replica tab serve karta hai jab woh utna replay kar chuka ho. Baaki sab replicas se padhte rehte hain. Guarantee wahan nibhti hai jahan user use mehsoos karta hai, chhoti keemat par."
 :::
 
 :::qa
-Replica lag achanak kyun badh jaata hai?
+Replicas write throughput mein madad kyun nahi karte?
 ---
-Common reasons: primary par bada bulk `UPDATE`/`DELETE` ya `ALTER TABLE`, replica par long-running analytical query jo WAL replay ko block kare, ya replica ki disk IOPS/CPU saturation.
+Say: "Har replica ko har write replay karna padta hai, isliye har ek leader ka poora write kaam aur apna read hissa karta hai. Replicas read load baantte hain aur fault tolerance dete hain. Ek leader ke writes saturate hon toh jawab data ko shard karna hai, uski aur copies nahi."
 :::
 
 :::qa
-Agar ek system mein 80% reads aur 20% writes hain, toh replication topology kaise design karoge?
+Production mein replication lag achanak kyun badhta hai?
 ---
-1 primary + 1 sync standby (zero-RPO HA ke liye) + 2–4 async read replicas (80% read traffic offload karne ke liye), lag-threshold health checks ke saath taaki slow replicas automatically drain ho jaayein.
+Say: "Follower leader ke likhne ki raftaar se replay nahi kar pa raha: saturated disk ya CPU, replay rokne wali lambi analytics query, ya ek saath aaya bahut bada transaction. Us follower par bhaari reads use aur bigaadte hain, isliye main reads naape hue lag se route karta hoon aur threshold se upar wale followers hata deta hoon."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke official docs hain jin par yeh course khada hai.
+Is course ke peeche ke official docs:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+2. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+3. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
+4. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+5. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
+6. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)

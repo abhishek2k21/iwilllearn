@@ -1,131 +1,247 @@
 ---
-title: Leader election
+title: "Leader election"
 slug: leader-election
 section: system-design
-description: One machine is chosen to write, the others read, and one expired lease means one election.
-tags: [lease, election, split-brain]
-template: concept
-code: none
+description: "Choosing one writer with majority votes and a lease, and using monotonic fencing tokens so a stale leader cannot write after losing leadership."
+tags: ["lease", "election", "split-brain", "fencing"]
+code: java
 ---
 
 ## Why it matters
 
-When three replicas maintain a shared register, concurrent writes from two nodes leave the next read ambiguous — there is no single source of truth for which write won. In production, distributed systems need a single active writer to prevent conflicting histories, which is why interviewers ask how you enforce who holds the write lock. In this lesson, one leader writes while the others read, and a 10-second lease expiring once triggers exactly one election.
+Picture one microphone and three speakers. Only the person holding the mic should talk; if two people grab a mic each, the room hears two speeches at once. The picture is exact: many machines can serve reads, but for one job — writing the primary copy, running the nightly billing — exactly one should act.
+
+Without election, a crashed primary means no writer; a duplicated cron job means two. Interviewers ask how you pick one leader *and* stop the old one writing. Real jobs: database primaries, job schedulers, etcd/ZooKeeper metadata services.
 
 ## Definition
 
-**Leader election** is the process of choosing a single node to coordinate writes while the remaining nodes follow as readers.
+**Leader election** is choosing one node, the **leader**, to do a job the others must not do at the same time. The others are **followers**. A **lease** is leadership with an expiry: renew it, or leadership can pass on. A **fencing token** increases with every new leader; storage remembers the highest accepted and rejects smaller ones.
 
-A **lease** acts as a time-bounded lock on that write authority: when the timer expires without renewal, the leader loses the right to write and a new election runs. If two nodes ever write at the same time, the cluster enters **split brain**.
+The golden rule of this chapter: **a timeout can suspect a leader is dead, but only fencing at the storage stops a stale leader from writing.**
 
-To keep the numbers concrete: with a 10-second lease, normal renewals keep the election count at `0`, a single lease expiry triggers `1` election, and two concurrent writers produce a split-brain writer count of `2`.
+Tiny example: A leads with token 41. A freezes, its lease expires, B is elected with token 42 and writes. A wakes up and writes with token 41. Storage has already seen 42, so it rejects A.
 
-## How it works
+### How it works
 
-### Leases and renewals
+### Election needs a majority
 
-The cluster grants the leader a lease with a fixed expiry (10 seconds in this lesson). As long as the lease is valid, that node is the sole writer; other nodes inspect the lease, see that they are not the holder, and refuse writes, though they can still serve slightly stale reads from their local copy.
+The `consensus-quorum` chapter covered the voting math; here it decides who may lead. In a 3-node cluster a majority is `3/2 + 1 = 2` (integer division); in a 5-node cluster it is 3. A candidate needs votes from a majority, so two candidates in the same term cannot both win: any two majorities overlap in at least one node, and that node votes once per term.
 
-Before the 10 seconds run out, the active leader renews the lease to retain write authority. Renewal is not an election — counting renewals as elections would inflate your count even though leadership never changed. In our baseline, renewals keep the election count at `0` while work continues uninterrupted.
+In a partition, only the majority side can elect; the minority must stop leading — the availability price of at most one leader, the CP choice from `cap`. Even sizes buy nothing: 4 nodes need 3 votes, the same one-failure tolerance as 3, so clusters are usually odd-sized.
 
-### One expiry, one election
+### Heartbeat, timeout, lease — three different things
 
-If the leader crashes or stops renewing, the lease reaches its 10-second expiry and the cluster runs a single election. One node wins, acquires a fresh lease, and increments the election count to `1` — one expiry, one election. Never trigger an election just because a heartbeat arrives late while the current lease is still valid.
+A **heartbeat** is only a ping: "I answered." A **timeout** is a guess: "no answer for X seconds, so probably dead." Silence cannot distinguish crashed from slow — a long garbage-collection (GC) pause, a stalled disk, or a delayed network all look identical to a crash. That is why a timeout alone is never sufficient for safety.
 
-Keep in mind that a **heartbeat** is merely a liveness ping confirming a node responded, whereas a **lease** is an explicit, time-bound right to write. A single missed ping can easily happen due to a transient network hiccup; electing a new leader on every missed ping while the old lease is still active lets two nodes both believe they are the leader.
+A **lease** turns the guess into a contract with a deadline: renew before expiry, or followers may elect after it ends. Short lease: fast failover, but a brief GC pause triggers needless elections. Long lease: stable, but a real crash leaves no leader longer. With a 10-second lease renewed every 3 seconds, a crash is detected roughly 3 to 10 seconds after it happens — 10 if the leader died just after renewing, about 3 if it died just before the next renewal — plus the election itself.
 
-### Split brain
+### The GC-pause trap and fencing tokens
 
-**Split brain** occurs when two leaders write concurrently — for example, node A holds a lease until second 10, but node B starts writing early without waiting for expiry. Both updates get accepted, subsequent reads can return either value, and the cluster loses a single coherent history (writer count = `2`). The fix is strict: nobody writes until the previous lease has fully expired, and only the winner of that single election acquires the next lease. Overlapping leases mean the protocol has already failed, even if both nodes appear healthy.
+Here is the failure that breaks naive leases. A holds a lease until second 10. At second 8, A's process freezes in a GC pause. The lease expires, B is elected with a higher fencing token and writes. At second 14, A resumes. Inside A, almost no time seems to have passed; it still believes it is leader and writes. Two leaders have now written: **split brain**.
 
-:::diagram
-title: One lease and one writer
-caption: The writer holds the lease and is the only node that writes. When the lease ends, the readers run one election before any new writer is chosen.
-lane: writer | lease | readers
-:::
+Checking "am I still leader?" just before writing does not fix this, because the pause can happen between the check and the write. The fix is the fencing token, checked by the storage itself on every write:
 
-Use a lease whenever you need one writer and many readers: heartbeats detect silence, while elections always wait for lease expiry so two writers never overlap. The values `10` seconds, `1` expiry, and `1` election are lesson assumptions rather than a specific product's timer — adjust the lease duration and the failover window scales with it.
+```text
+A leader, token 41 ---- GC pause ---- lease expires
+B elected, token 42 -> write(42) accepted, storage remembers 42
+A wakes, still thinks it leads -> write(41) REJECTED (41 < 42)
+```
 
-To recap: one leader writes, followers read, renewals are not elections, one expiry triggers one election, and overlapping leases cause split brain where trusting both writes is dangerous.
+Tokens must be **monotonic**: every new leader gets a strictly larger token than any before it. A Raft term, an etcd revision, or a ZooKeeper sequential-node suffix can all serve, because consensus already orders them. The same leader writes many times with its one token, so storage accepts a token equal to the highest seen and rejects only smaller ones.
 
-| | lease | heartbeat | split brain |
+One honest limit: fencing rejects a stale write only after storage has seen the newer token. If A's stale write arrives before B's first write, storage cannot yet know A is stale. Fencing shrinks the danger window; designs that cannot tolerate even that need the write itself to go through consensus, as Raft log replication does.
+
+### How etcd and ZooKeeper do it
+
+Both sit on consensus, so "who is leader?" is itself agreed by a majority.
+
+In **ZooKeeper**, each candidate creates an **ephemeral sequential node** — ephemeral means ZooKeeper deletes it when the creator's session ends, sequential means the name gets an increasing suffix. The smallest suffix leads. Each follower watches only its predecessor, so when the leader's node disappears, exactly one follower wakes, not the whole herd. The node disappears when the session *times out*, not the instant the process crashes.
+
+In **etcd**, a candidate puts a leader key attached to a **lease** with a TTL (time to live) and keeps renewing it with keepalive messages. If renewals stop, the lease expires, etcd deletes the key, and watchers see the deletion and race for leadership. The key's creation revision increases over time, so it can double as a fencing token.
+
+| Question | Timeout only | Lease only | Lease + fencing token |
 | --- | --- | --- | --- |
-| What it is | A right to write until a time | A ping that the node answered | Two nodes both writing |
-| Lesson count | One expiry, then one election | A missed ping is not yet an election | Two writers, two stories |
-| When you use it | You need one writer | You want to notice silence | Never on purpose |
-| What you wait for | The expiry time | The lease to end before you elect | Two leases that overlap |
-| Common pitfall | Forgetting to renew | Electing while the lease is valid | Accepting both writes |
+| What it is | Elect when pings stop | Leadership expires unless renewed | Lease, plus storage checks a rising token |
+| Stale leader writes? | Yes, if it was only slow | Yes, after a long pause | Rejected once storage saw the newer token |
+| Failover speed | Fast, often too eager | Bounded by lease length | Bounded by lease length |
+| Main pitfall | Slow looks exactly like dead | GC pause outlives the lease | Token issued but never checked by storage |
 
-Always pair a lease for write authority with heartbeats for liveness monitoring, and wait for lease expiry before running a single election — never treat overlapping leases as a successful failover.
+Which to pick? For correctness — money, primary writes — lease plus fencing, or full consensus. A plain timeout is fine only when duplicate work is merely wasteful, like two nodes sending the same reminder email.
+
+### Failure modes
+
+- **Split brain.** A partition or pause leaves two nodes believing they lead. Majority voting prevents two *elected* leaders in one term; fencing stops the older one's writes from landing.
+- **GC pause past lease expiry.** The classic stale-leader write above. Mitigation: fencing tokens checked at storage, and a leader that stops itself before expiry using a monotonic clock — helpful, but never sufficient alone.
+- **Clock skew.** Lease expiry judged on different machines' wall clocks disagrees. Let the coordination service own expiry, and measure durations with monotonic clocks, not wall time.
+- **Flapping.** Too-short leases elect a new leader on every hiccup; the cluster elects instead of working. Renew well inside the lease (every 3 seconds for 10) with margin for observed pauses.
+- **Minority partition has no leader.** By design, not a bug: the alternative is two leaders. If the job must keep running on both sides, it is not a leader-election problem — look at the `crdts` chapter later in this section.
+- **Fencing not enforced downstream.** A token that storage, or an external API, never checks protects nothing. If the downstream cannot check tokens, use idempotency keys (the `idempotency` chapter) so a duplicate action is harmless.
 
 ## Example
 
-Watch the clock. At second 0, node A holds the lease. The expiry is second 10. At second 6, A renews. You do not elect. The election count for this window is 0.
+First, the fencing check. Guess which writes land: A at token 41, B at 42, stale A at 41 again, then B at 42.
 
-Then A stops. The lease expires once, at second 10. You run one election. Node B wins and becomes the only writer. The other nodes read. The election count for that expiry is 1.
+```java FencingStore.java run
+public class FencingStore {
+    static long highestToken = 0;
+    static String value = "(empty)";
 
-If A still writes after second 10 and B writes too, there are 2 writers. That is split brain. To see the bug, count writers. To see the expiry, count elections. The two counts are different.
+    // Storage accepts a write only if its token is not older than the newest seen.
+    static void write(String node, long token, String newValue) {
+        if (token < highestToken) {
+            System.out.println(node + " token " + token
+                    + " REJECTED, store already saw " + highestToken);
+            return;
+        }
+        highestToken = token;
+        value = newValue;
+        System.out.println(node + " token " + token + " accepted, value=" + value);
+    }
 
-A wrong design elects on three missed heartbeats, before second 10. That design can report 3 elections while the lease is still valid. The lesson count forbids that. One expiry, one election.
+    public static void main(String[] args) {
+        write("A", 41, "balance=900");          // A is leader
+        write("B", 42, "balance=850");          // B elected after A's lease expired
+        write("A", 41, "balance=900 (stale)");  // A wakes from its pause
+        write("B", 42, "balance=800");          // same leader, same token: fine
+        System.out.println("final value=" + value);
+    }
+}
+```
 
-Try it yourself. The lease expires twice and nobody renews. How many elections are there?
+**Expected output**
 
-:::answer
-2. Each expiry is one election. Two expiries, two elections. A renewal in between would not add a third election, because the same writer still holds the lease. Renewal leaves that window at 0.
-:::
+```output
+A token 41 accepted, value=balance=900
+B token 42 accepted, value=balance=850
+A token 41 REJECTED, store already saw 42
+B token 42 accepted, value=balance=800
+final value=balance=800
+```
+
+Line by line: `highestToken` is storage's memory of the newest leader it has seen. The `if` is the whole fence — smaller token, rejected write. Equal tokens pass, because one leader writes many times during its term. (Outputs in this chapter are hand-traced; the logic is small enough to follow exactly.)
+
+Second, who may elect during a partition. A 3-node cluster splits into `[A]` and `[B, C]`.
+
+```java QuorumElection.java run
+public class QuorumElection {
+    static boolean canElect(int reachable, int total) {
+        return reachable >= total / 2 + 1; // a majority must be reachable
+    }
+
+    public static void main(String[] args) {
+        System.out.println("3 nodes, majority=" + (3 / 2 + 1));
+        System.out.println("partition [A] can elect: " + canElect(1, 3));
+        System.out.println("partition [B,C] can elect: " + canElect(2, 3));
+        System.out.println("5 nodes, majority=" + (5 / 2 + 1));
+        System.out.println("partition of 2 can elect: " + canElect(2, 5));
+        System.out.println("partition of 3 can elect: " + canElect(3, 5));
+    }
+}
+```
+
+**Expected output**
+
+```output
+3 nodes, majority=2
+partition [A] can elect: false
+partition [B,C] can elect: true
+5 nodes, majority=3
+partition of 2 can elect: false
+partition of 3 can elect: true
+```
+
+## Dry run
+
+In `FencingStore`, A's first write sets `highestToken` to 41. B's write raises it to 42. A's stale write now fails the check `41 < 42` and changes nothing — the split brain happened in A's head, but never reached the data. B's second write carries 42 again, passes, and the final value is B's `balance=800`.
+
+In `QuorumElection`, `total / 2 + 1` is integer math: `3 / 2 + 1 = 2` and `5 / 2 + 1 = 3`. The lone node A cannot elect itself, so the old leader on the minority side must step down even though it is perfectly healthy. Only `[B, C]` can produce the next leader — and its token will be larger than A's, which is what makes the first program's fence work.
 
 ## Common mistakes
 
-- Electing when a heartbeat is missed while the lease is still valid. Three missed pings before second 10 are not three elections.
-- Letting the old leader write after the lease has ended.
-- Counting a renewal as a new election. The renewal at second 6 has a count of 0.
-- Calling the 10 seconds in the lesson a measured timeout from a product.
-- Accepting both writes from two overlapping leases. Two writers are split brain.
+- **Electing on missed heartbeats alone.** Slow and dead look the same; you get two leaders. Use majority voting plus a lease.
+- **Believing the lease alone is safety.** A pause longer than the lease revives a stale leader. Add fencing tokens, checked by storage.
+- **Issuing tokens nobody checks.** The check must live in the resource being protected, atomically with the write.
+- **Even-sized clusters.** 4 nodes tolerate the same one failure as 3, but need 3 votes instead of 2. Prefer 3 or 5.
+- **Lease too short.** Every GC pause becomes an election. Size the lease from observed pause and network delays, with margin.
+- **Treating minority unavailability as a bug to patch.** Letting both sides lead is split brain with extra steps.
 
 ## Summary
 
-- **One writer.** The node that holds the lease is the one that writes, and the other nodes only read.
-- **Renewal.** The renewal at second 6 keeps the same leader and the election count stays 0.
-- **One expiry.** When the lease ends once at second 10, you run one election, and the count is 1.
-- **Split brain.** Two leaders that both write, a writer count of 2, leave you with two stories.
-- **Heartbeat.** A ping is not a lease. Do not elect on three missed pings while 10 seconds still remain.
+- Leader election picks one node for a job only one may do; followers wait, and a lease bounds how long leadership lasts without renewal.
+- A candidate needs a majority (`floor(N/2) + 1`), so only the majority side of a partition can elect, and even-sized clusters waste a node.
+- A timeout only suspects death — slow and dead are indistinguishable — so timeout alone can never guarantee one writer.
+- A GC pause longer than the lease creates a stale leader; monotonic fencing tokens, checked by storage on every write, reject its writes.
+- ZooKeeper uses ephemeral sequential nodes (smallest leads, watch your predecessor); etcd attaches the leader key to a lease that deletes it on expiry.
+
+Next, the `bloom-filters` chapter switches from "who may write?" to a cheaper question: "is this item definitely not in the set?"
 
 ## Practice
 
-1. The lease expires once and nobody renews. How many elections run, and what does renewal change?
+1. A 5-node cluster partitions into sides of 2 and 3, and the old leader is on the side of 2. Who can elect a leader, and what must the old leader do?
 
 :::answer
-1 election. In this lesson one expiry means one election. If a renewal happens before expiry, such as at second 6, the count of new elections stays 0, because the same writer still holds the lease. Do not add renewal into the election count. Two expiries mean 2 elections.
+A majority of 5 is `5 / 2 + 1 = 3`, so only the side of 3 can elect. The old leader, on the side of 2, cannot renew through a majority and must step down when its lease expires, even though it is healthy. Its fencing token is now older than the new leader's, so storage will reject its later writes.
 :::
 
-2. Two nodes still hold a lease and both writes are accepted. What is the failure, and how many writers are there?
+2. A lease lasts 15 seconds and the leader renews every 5 seconds. The leader crashes. Roughly how long until followers may elect, in the best and worst case?
 
 :::answer
-The failure is split brain, and there are 2 writers. A later read can return either write, so one story does not form. You should have waited for one lease to end, until second 10, then one election. Leases that overlap in time are the bug.
+Worst case: it crashed just after a renewal, so the full 15 seconds remain. Best case: it crashed just before a renewal was due, about 10 seconds after the last renewal, so roughly 5 seconds remain. Election time comes on top of that wait.
+:::
+
+3. Storage has accepted writes with tokens 17 and then 19. Writes now arrive with tokens 18, 19, and 20, in that order. Which are accepted?
+
+:::answer
+Token 18 is rejected, because storage has already seen 19 and `18 < 19`. Token 19 is accepted — same leader writing again. Token 20 is accepted and becomes the new highest, so any later write with 19 or less is rejected.
+:::
+
+4. A leader's lease is 10 seconds. It freezes for 25 seconds in a GC pause, then wakes and immediately checks "am I still leader?" with the coordination service before writing. Is the check enough? Why or why not?
+
+:::answer
+The check helps here — it would learn the lease is gone — but it is not enough in general. The pause could just as well happen between the check and the write, so the answer is stale when acted on. Safety needs the fencing token checked by storage at write time.
 :::
 
 ## Interview Q&A
 
 :::qa
-What is the difference between a lease and a heartbeat?
+Why is a timeout not enough to declare a leader dead?
 ---
-A heartbeat is a ping. You learn that the node answered, and that is all. A lease is the right to write, and it runs until a time. In this lesson that time is 10 seconds, from second 0 to second 10. A missed ping does not start an election while the lease is valid. Three missed pings before second 10 are not three elections. You wait for expiry first, then you run one election. Calling the two the same thing is a wrong design.
+Say: "Silence cannot tell crashed from slow — a GC pause or a delayed network looks exactly like a crash. A timeout only creates suspicion, so electing purely on missed heartbeats can produce two leaders. I combine majority voting and a lease for election, and fencing tokens for safety."
 :::
 
 :::qa
-What is split brain in this lesson?
+What is split brain, and how do you prevent it?
 ---
-Two leaders write at the same time. If the lease of node A still runs until second 10 and node B also accepts an update, a later read can show either value. You cannot choose one story. The writer count becomes 2. The repair is that the old lease must expire, and only the winner of that one election becomes the next writer. Do not treat the overlap as fine.
+Say: "Split brain is two nodes both believing they lead and both writing, usually after a partition or a long pause. Majority voting means only one side can elect a leader in a term. Fencing tokens then stop the old leader's writes from landing at storage."
 :::
 
 :::qa
-Why is renewal not an election?
+What is a fencing token and where is it checked?
 ---
-Renewal gives the same leader more time. The writer did not change, so the election count does not change. In this lesson the renewal at second 6 leaves that window at 0 new elections. If you elect on every renew, the count grows while the right stays with the same machine. An election happens when the lease expires, once per expiry, and the count is 1 at second 10.
+Say: "It is a strictly increasing number issued to each new leader, like a Raft term or an etcd revision. Every write carries it, and storage remembers the highest token it has accepted and rejects smaller ones. The check must live in the storage itself, atomically with the write — a token nobody checks protects nothing."
 :::
 
 :::qa
-What do you do when two leases overlap?
+How do ZooKeeper and etcd elect a leader?
 ---
-You stop both writes. An overlap means split brain, a writer count of 2, even if both nodes look fine. No new write runs until only one lease remains. Then one election happens and the winner writes alone. The number 10 seconds does not prove this overlap. It is only the timer in this lesson. Two expiries, with no renewal, are two elections.
+Say: "In ZooKeeper, candidates create ephemeral sequential nodes, the smallest suffix leads, and each follower watches only its predecessor; when the leader's session times out, its node vanishes and one follower wakes. In etcd, the leader key is attached to a lease kept alive by renewals, and expiry deletes the key so watchers can race. Both sit on consensus, so the result is agreed by a majority."
 :::
+
+:::qa
+How do you choose a lease duration?
+---
+Say: "It trades failover speed against stability: a short lease fails over fast but elects a new leader on every GC pause or network hiccup. A 10-second lease renewed every 3 seconds detects a crash in roughly 3 to 10 seconds. I size it from observed pause and delay, with margin, and rely on fencing for safety rather than on the lease alone."
+:::
+
+## Problems
+
+Official docs, plus the primary etcd/ZooKeeper docs:
+
+1. [Redis distributed locks](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/)
+2. [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
+3. [Redis cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+4. [Redis EXPIRE](https://redis.io/docs/latest/commands/expire/)
+5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+6. [PostgreSQL warm standby](https://www.postgresql.org/docs/current/warm-standby.html)
+7. [etcd API: leases and keepalive](https://etcd.io/docs/v3.5/learning/api/)
+8. [ZooKeeper recipes: locks and leader election](https://github.com/apache/zookeeper/blob/master/zookeeper-website/app/pages/_docs/docs/_mdx/developer/recipes.mdx)

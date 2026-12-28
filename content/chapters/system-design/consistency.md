@@ -2,170 +2,240 @@
 title: "Consistency models"
 slug: consistency
 section: system-design
-description: "Strong vs eventual consistency, quorum overlap rule (R + W > N), read-your-writes, aur latency trade-offs."
+description: "Linearizability, sequential, causal aur eventual consistency saaf shabdon mein, tunable quorum R + W > N, read-repair aur anti-entropy."
 tags: ["consistency","quorum","stale"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Distributed database mein kabhi reader ko sabse nayi likhai dikhti hai, aur kabhi purani. Replicas async tarike se catch up karti hain, isliye beech ki window mein read stale ho sakti hai. Interviewer yeh poochta hai ki aap client ko kaun sa consistency guarantee de rahe ho, aur kitni copies agree karein usse pehle ki operation committed maana jaaye. Production mein account balance ya inventory deduction stale replica se nahi padh sakte, jabki social feed ya view count thodi der peeche chal sakta hai. Yeh faisla seedha p99 latency aur availability ko control karta hai.
+Branch ke notice boards ek price list dikhate hain, lekin courier unhe alag time par update karta hai; kuch der do branches alag prices dikhati hain. Consistency model us gap ka vaada hai: purani price kaun dekhe, kitni der, kis order mein.
+
+Naam wala vaada na ho toh "aam taur par fresh" gayab edits aur peeche jaate balances bankar leak hota hai. Har jagah sabse mazboot vaada ho toh har read coordination latency deta hai, view counter bhi. Interviewer spectrum aur har kadam ki keemat chahta hai. Asli job mein balances/inventory mazboot sire par, feeds/counters dheele sire par hain.
 
 ## Definition
 
-Consistency model yeh contract hai ki concurrent writes ke baad readers ko kaun si value dikh sakti hai.
+**Consistency model** woh contract hai ki readers kaunsi values, kis order mein dekhein, jab replicas alag time par update hon. Yeh spectrum hai, strong-versus-eventual switch nahi. Mazboot se kamzor tak:
 
-Strong consistency (linearizability) ka matlab hai har read sabse latest committed write dekhe, chahe kisi bhi node par jaaye. Eventual consistency ka matlab hai replicas baad mein catch up karein, isliye replication gap ke dauran read purani value (stale read) de sakti hai. Read-your-writes consistency guarantee karti hai ki ek user apni khud ki write ke turant baad purani value nahi dekhega, bhale hi doosre users ko thodi der baad dikhe.
+- **Linearizability** ("strong consistency" ka aam matlab): har operation start-finish ke beech ek pal par asar karta lagta hai, real time ka samman hota hai — write read se pehle khatm hua ho toh read use ya naye ko zaroor dekhega. System ek copy jaisa hai.
+- **Sequential consistency:** sab ek common order dekhte hain, har process ka program order nibhta hai — lekin real time ka samman nahi. A x=1 likhkar khatm kare aur B phir x padhe, toh B ko purani value mil sakti hai, agar common order B ke read ko A ke write se pehle rakhe. A khud padhe toh x=1 zaroor milega.
+- **Causal consistency:** causally jude operations — post padhkar likha comment — har jagah usi order mein dikhte hain: comment dikha toh post pehle dikha hoga. Bina jude ek-saath operations alag order mein dikh sakte hain.
+- **Eventual consistency:** writes rukein toh replicas aakhir mein ek value par aate hain. Model koi time bound nahi deta; gap mein read purani value de sakta hai, do readers alag baat kar sakte hain.
 
-Quorum rule overlap tay karta hai: agar cluster mein `N` replicas hain, write `W` nodes se ACK leta hai, aur read `R` nodes se padh kar latest version chunta hai, toh jab `R + W > N` ho, read set aur write set kam se kam ek node par overlap karte hain. Us ek node ke paas latest version zaroor hota hai.
+Seedhi se alag **session guarantees** hain (read-your-writes, monotonic reads, databases-replication chapter se): ek client ke apne view ke vaade, jo version tokens se kamzor model par saste chadhte hain.
 
-Requirement yeh hai: har endpoint ke liye tay karo ki stale read acceptable hai ya `R + W > N` quorum ya primary-pinning zaroori hai.
+Is chapter ka golden rule: **har data type ke liye vaada naam se batao, phir sirf usi vaade ki keemat do.** "Har jagah strong" aur "har jagah eventual" dono design failures hain; hunar har feature ko spectrum par sahi jagah rakhna hai.
+
+### Spectrum, keemat ke saath
+
+| Row | Linearizable | Sequential | Causal | Eventual |
+| --- | --- | --- | --- | --- |
+| Vaada | Ek copy jaisa bartav, real time ka samman. | Ek common order, program order nibha, real time nahi. | Cause effect se pehle, har jagah. | Writes rukein toh convergence; koi bound nahi. |
+| Stale read mumkin? | Nahi, write khatm hone ke baad nahi. | Haan, doosre process ke khatm hue write ke liye. | Haan, bina jude ek-saath writes ke liye. | Haan, jab tak replicas catch up na karein. |
+| Aam keemat | Reads/writes par coordination; partition ke minority side par unavailable. | Ordering coordination, thoda sasta. | Har write ki dependencies track karna. | Sabse sasta, sabse available; conflicts tumhare. |
+| Kahan fit hai | Balances, inventory, locks, uniqueness. | Seedha kam hi chuna jaata hai; seedhi define karne ke liye jaano. | Feeds, comments, collaborative editing. | Counters, likes, analytics, DNS jaisa data. |
+| Aam galti | Bina audit wale data par keemat dena. | Maan lena yeh stale reads rokta hai; nahi rokta. | App ki bahar banayi dependency bhoolna. | "Eventual" matlab "ek second mein" maan lena; bound nahi hai. |
+
+Kaunsa chunein? Sabse kamzor model jiska toota vaada user pakad ya usse nuksaan na uthaye — phir session guarantees wahan jodo jahan apna view peeche na jaaye.
+
+### Tunable consistency: quorums
+
+Kuch stores har operation ko chunne dete hain ki kitne replicas jawab dein. `N` replicas, `W` se acknowledged write, `R` se jawab mila read — `R + W > N` ho toh dono sets ek replica par overlap karenge hi, aur woh sabse nayi khatm likhai rakhta hai — basharte versions sahi compare hon aur quorum strict ho, "sloppy" nahi (stand-in nodes par likhna dalil tod deta hai). Reader sabse uncha version leta hai.
+
+Knobs trade karte hain. `W = N, R = 1`: reads tez, ek mara replica writes rokta hai. `W = 1, R = N`: writes tez, reads sabki keemat dete hain. `R + W <= N`: dono tez, stale reads wapas. Kuch stores `R`/`W` per query dete hain — ek table strong balance aur eventual counter dono serve kare: tunable consistency. Overlap akela linearizability ka blank cheque nahi: ek-saath writes ko ordering rule chahiye, aur wall-clock last-writer-wins skew par baad wala write gira sakta hai. Ordering machinery alag topic hai (yeh consensus-quorum chapter mein seekhoge).
+
+### Replicas ek kaise hote hain: read-repair aur anti-entropy
+
+Do mechanisms gap band karte hain. **Read-repair:** quorum read ko alag versions milein toh coordinator sabse naya deta hai aur peeche wale replicas par likh deta hai; sirf padha data theek hota hai. **Anti-entropy:** replicas summaries compare karte hain (aksar Merkle-tree hashes; sirf alag ranges move hote hain) aur missing copy karte hain; sab theek hota hai, thanda data bhi, background keemat par. Production dono chalata hai.
+
+### Failure modes aur unke ilaaj
+
+**Stale read.** Read peeche wale replica par gira; purani value, success ke saath — error nahi. Ilaaj: freshness par quorum reads, apne view par session tokens, aur API mein imaandaari ki endpoint kya vaada karta hai.
+
+**Peeche jaana.** User version 10 dekhta hai, phir baad wala read zyada peeche wale replica se version 8 deta hai. Ilaaj: last-seen version token se monotonic reads; token se purane jawab mana karo ya doosri jagah bhejo.
+
+**Lost update.** Do clients ek key alag replicas par ek saath likhte hain; ek rehta hai, doosra girta hai. Ilaaj: version vectors se concurrency pakdo, phir merge karo, dono rakho, ya conflict dikhao — pehle se chuna hua.
+
+**Quorum unavailable.** Partition ki minority side `W` acknowledgements nahi jama kar sakti; writes fail/queue hote hain. Yeh vaade ki keemat hai, bug nahi. Ilaaj: `R`/`W` jaankar chuno kaunsi side serve kare; strong reads bolte hue chupchaap `W = 1` par mat giro.
+
+**Clock-skew last-writer-wins.** Tez clock wala replica purane write ko sabse naya stamp kar deta hai, aur asli sabse naya write haar jaata hai. Ilaaj: ordering ke liye logical versions ya hybrid clocks; wall-clock timestamps ko display data samjho, sach nahi.
 
 ## Example
 
-Brute ka matlab pehla seedha tarika hai. Brute design mein har read kisi bhi random replica se padhta hai aur har write sirf ek local node par likh kar return kar deta hai (`W = 1, R = 1`). Isse user apna hi abhi kiya hua profile edit refresh par gayab paata hai.
+### Estimation: har quorum setting kya jhelti hai
 
-Better ka matlab ek step aage hai, lekin ek kharabi ke saath. Better design mein writes 2 nodes par jaate hain par reads 1 random node se hote hain (`N = 5, W = 2, R = 1`, `2 + 1 <= 5`). "Usually latest" koi formal model nahi hai—jab replica lag karta hai toh stale reads phir bhi leak hoti hain.
+`N = 5` lo. Setting writes ke liye `N - W`, reads ke liye `N - R` mare replicas jhelti hai. `W = 3, R = 3`: overlap (6 > 5), dono ke liye 2 mare. `W = 5, R = 1`: reads 4 mare, writes 0 — ek mara replica writes rokta hai. `W = 2, R = 4`: writes 3, reads 1. `W = 1, R = 1`: dono 4, freshness ka lagbhag koi vaada nahi.
 
-Optimal ka matlab explicit quorum aur session consistency hai: strong reads ke liye `R + W > N` (jaise `N = 5, W = 3, R = 3`), aur eventual reads ke liye `W = 1, R = 1` ke saath critical user actions par `X-Min-LSN` / read-your-writes token. Neeche diya gaya diagram replication lag window dikhata hai.
+Latency sabse dheeme waited jawab ke peeche chalti hai. Jawab 2, 9, 14 ms hon toh `R = 3` read 14 ms, `R = 2` read 9 ms wait karta hai. Yeh maane numbers hain; cluster ke percentiles inki jagah lete hain.
 
-:::diagram
-title: The replica can still show v1
-caption: The write v2 is on the primary. The replica can still return v1 until replication catches up. That gap is the consistency window.
-lane: Write v2 | Primary (v2) | Replica (still v1) | Replica catches up (v2)
-:::
+### Code mein quorum read aur read-repair
 
-Neeche ek realistic distributed store read/write policy contract hai jo quorum aur consistency mode define karta hai:
+Paanch replicas versions [10, 10, 10, 9, 8] rakhe hain: `W = 3` write unmein se teen tak pahuncha. Guess karo: nodes 0, 3, 4 se `R = 3` read kya deta hai, aur node 4 se `R = 1` read kya deta hai?
 
-```json
-{
-  "cluster": {
-    "replicationFactorN": 5,
-    "writeQuorumW": 3,
-    "readQuorumR": 3,
-    "overlapGuarantee": "R + W > N (6 > 5)"
-  },
-  "clientRequest": {
-    "key": "account:8812:balance",
-    "consistentRead": true,
-    "minVersion": 10
-  }
+```java QuorumDemo.java run
+// N=5, W=3: an R=3 read overlaps the write set and finds v10.
+public class QuorumDemo {
+    public static void main(String[] args) {
+        int[] versions = {10, 10, 10, 9, 8};
+        int[] readNodes = {0, 3, 4};
+        int newest = 0;
+        for (int node : readNodes) {
+            System.out.println("node " + node + " answers v" + versions[node]);
+            newest = Math.max(newest, versions[node]);
+        }
+        System.out.println("R=3 read returns v" + newest);
+        for (int node : readNodes) {
+            if (versions[node] < newest) {
+                System.out.println("read-repair node " + node + ": v" + versions[node] + " -> v" + newest);
+            }
+        }
+        System.out.println("R=1 read from node 4 returns v" + versions[4] + " (stale)");
+        System.out.println("R+W>N for R=3,W=3,N=5: " + (3 + 3 > 5));
+        System.out.println("R+W>N for R=2,W=2,N=5: " + (2 + 2 > 5));
+    }
 }
 ```
 
-Aur jab eventual replica read use ho, toh client apni write ke baad `X-Min-Version` header bhej kar read-your-writes enforce kar sakta hai:
+**Expected output**
 
-```http
-GET /users/42/profile HTTP/1.1
-Host: api.example.com
-X-Min-Version: 10
-
-HTTP/1.1 200 OK
-X-Served-By: replica-2
-X-Data-Version: 10
+```output
+node 0 answers v10
+node 3 answers v9
+node 4 answers v8
+R=3 read returns v10
+read-repair node 3: v9 -> v10
+read-repair node 4: v8 -> v10
+R=1 read from node 4 returns v8 (stale)
+R+W>N for R=3,W=3,N=5: true
+R+W>N for R=2,W=2,N=5: false
 ```
 
-Ab capacity, latency, aur consistency math dekho ek 5-node cluster (`N = 5`) par:
+Doosra program version token se session guarantees enforce karta hai: replica is client ko sirf us version par ya usse aage serve kar sakta hai jo client pehle likh ya dekh chuka hai.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Strong quorum (`W=3, R=3`) | `3 + 3 = 6 > 5` (cross-AZ RTT 10 ms) | 0 stale reads; ~12 ms p99 latency |
-| Asymmetric quorum (`W=5, R=1`) | Fast local reads, all-node writes | 2 ms read p99; writes fail if 1 node down |
-| Eventual (`W=1, R=1`) | `1 + 1 = 2 <= 5` (async replication lag 50 ms) | 2 ms p99 latency; stale reads possible for 50 ms |
-| Quorum fault tolerance | `N = 5, W = 3, R = 3` | Tolerates up to 2 node failures |
+```java SessionGuaranteeDemo.java run
+// Version token: never serve this client a version older than it saw.
+public class SessionGuaranteeDemo {
+    public static void main(String[] args) {
+        int minVersion = 10; // this client just wrote v10
+        int[] replicaVersions = {8, 9, 10};
+        for (int v : replicaVersions) {
+            System.out.println("replica at v" + v + " serves client: " + (v >= minVersion));
+        }
+        int lastSeen = 10;
+        int[] laterReads = {9, 11};
+        for (int v : laterReads) {
+            boolean ok = v >= lastSeen;
+            System.out.println("later read v" + v + " accepted: " + ok);
+            if (ok) {
+                lastSeen = v;
+            }
+        }
+        System.out.println("client token now v" + lastSeen);
+    }
+}
+```
 
-Trade-off yeh hai: `R + W > N` strong overlap deta hai aur stale reads khatam karta hai, lekin har read aur write ko multiple nodes ke RTT ka wait karna padta hai aur throughput ghat ta hai. `W = 1, R = 1` fast aur highly available hai, lekin replication lag ke dauran version `8` ya `9` return kar sakta hai jab primary version `10` par ho.
+**Expected output**
+
+```output
+replica at v8 serves client: false
+replica at v9 serves client: false
+replica at v10 serves client: true
+later read v9 accepted: false
+later read v11 accepted: true
+client token now v11
+```
 
 ## Dry run
 
-Maan lo `N = 5` replicas hain: 3 nodes par version `10` commit ho chuka hai (`W = 3`), jabki 2 replicas async lag ke karan abhi version `9` aur `8` par hain. Ek client strong read (`R = 3`) bhejta hai. Coordinator 3 nodes se versions maangta hai: use `[10, 9, 8]` milte hain. Kyunki `3 + 3 = 6 > 5`, kam se kam ek node ke paas latest version `10` zaroor hai. Coordinator max version `10` return karta hai aur background mein read-repair se `9` aur `8` ko update kar deta hai.
+Quorum program mein nodes 0, 3, 4, v10, v9, v8 dete hain. Coordinator v10 deta hai — guaranteed, kyunki `R + W = 6 > 5` sets ko node share karata hai. Phir nodes 3, 4 v10 tak read-repair hote hain. Node 4 se `R = 1` read v8 deta hai: stale, success ke saath. `R = 2, W = 2` overlap fail hai (4 > 5 nahi), sets miss kar sakte hain.
 
-Wahin agar client eventual read (`R = 1`) bhejta hai aur request version `8` wale node par chali jaati hai, toh client ko purani value `8` milti hai. Yeh error nahi hai—yeh chosen consistency contract ka expected result hai.
+Session program mein client `minVersion = 10` rakhta hai. v8/v9 replicas mana karte hain (production mein wait/redirect/retry); v10 wala serve karta hai: bina quorum read-your-writes. Baad ka v9 reject hai kyunki client v10 dekh chuka hai (monotonic reads); v11 accept, token 11.
 
 ## Common mistakes
 
-- `"Usually latest"` ko consistency model batana; systems ko clear model (linearizable, sequential, causal, read-your-writes, ya eventual) chahiye.
-- `W = 2, R = 2, N = 5` rakh kar strong consistency expect karna; `2 + 2 = 4 <= 5`, isliye read set aur write set bina overlap kiye stale data padh sakte hain.
-- Eventual consistency mein read-your-writes bhool jaana, jisse user form submit karne ke baad refresh par apna change gayab dekhta hai.
-- Stale read ko failed read samajhna; stale read `200 OK` ke saath purani version return karta hai.
+- "Strong versus eventual" aise kehna jaise beech mein kuch hai hi nahi, phir causal ya session guarantees ko rakh na paana.
+- `R = 2, W = 2, N = 5` configure karke use strong kehna; 2 + 2 = 4, 5 se bada nahi hai.
+- Stale read ko andhe tareeke se retry karne wala error samajhna; woh tumhara chuna contract hai, success deta hua.
+- Wall-clock last-writer-wins use karna aur clock skew ke neeche us par bharosa karna.
+- Sloppy quorums ya bina order wale ek-saath writes use karte hue sirf quorum overlap se linearizability ka vaada karna.
+- Anti-entropy bhoolna, taaki thanda data jo koi nahi padhta woh hamesha ke liye alag rahe.
 
 ## Summary
 
-- **Strong vs eventual.** Strong consistency latest write dikhati hai; eventual consistency lag window mein purani version dikha sakti hai.
-- **Quorum overlap (`R + W > N`).** `N = 5` par `W = 3, R = 3` (`6 > 5`) guarantee karta hai ki read set aur write set kam se kam ek latest node share karein.
-- **Read-your-writes.** `X-Min-Version` ya primary-pinning se user apni hi write ke turant baad stale data nahi dekhta.
-- **Latency trade-off.** `W=3, R=3` ~12 ms cross-AZ latency leta hai aur 2 node failures jhelta hai; `W=1, R=1` 2 ms mein laut ta hai par lag window mein stale ho sakta hai.
-- **Read repair.** Jab quorum read ko `[10, 9, 8]` versions milein, coordinator `10` return karta hai aur peeche wali replicas ko async repair karta hai.
+- **Spectrum hai, switch nahi.** Linearizable, sequential, causal, aur eventual usi order mein sakhti se kam vaada karte hain; session guarantees per client upar chadhti hain.
+- **Definitions test ho sakti hain.** Sequential consistency phir bhi doosre process ko stale padhne deti hai; eventual bina time bound ke convergence ka vaada karti hai.
+- **Quorums use tunable banate hain.** `R + W > N` overlap majboor karta hai; `R` aur `W` ke beech ka bantwara read latency, write latency, aur failure tolerance (`N - R`, `N - W`) ki keemat tay karta hai.
+- **Convergence machinery hai.** Read-repair read raaste par hot data theek karta hai; anti-entropy background mein sab theek karta hai.
+- **Overlap jaadu nahi hai.** Sloppy quorums, ek saath hue writes, aur skewed clocks har ek naive quorum daave ko todte hain; ordering ko versions ya consensus chahiye.
 
-Agla chapter database replication lag aur primary-replica failover ke failure modes ko detail mein dekhta hai.
+Agla, acid-base-pacelc chapter in vaadon ko partitions ke dauran availability aur latency ke saath rakhta hai.
 
 ## Practice
 
-1. Agar `N = 5` nodes hain aur `W = 2` hai, toh strong overlap (`R + W > N`) ke liye `R` ki minimum value kya honi chahiye?
+1. `N = 5` aur `W = 2` ke saath overlap guarantee karne wala sabse chhota `R` kya hai, aur reads phir kitne mare replicas jhelti hain?
 
 :::answer
-`R` kam se kam `4` hona chahiye, kyunki `4 + 2 = 6 > 5`. Agar `R = 3` rakha toh `3 + 2 = 5`, jo `N` se bada nahi hai aur overlap fail ho sakta hai.
+`R` ko `R + 2 > 5` nibhana hai, isliye sabse chhota `R = 4` hai. Reads phir `N - R = 1` mara replica jhelti hain; writes `N - W = 3` jhelti hain.
 :::
 
-2. `W = 5, R = 1, N = 5` configuration ka sabse bada nuksan kya hai?
+2. Ek store `N = 3, W = 3, R = 1` chalata hai. Ek replica mar jaata hai. Kaunse operations chalte rehte hain, aur kaunse ruk jaate hain?
 
 :::answer
-Ismein reads bahut fast (`R = 1`) aur strong rehte hain, lekin agar ek bhi node down ya partitioned ho jaaye toh `W = 5` poora nahi ho paayega aur saari writes fail ho jaayengi.
+Reads chalte rehte hain (`R = 1` ko koi ek zinda replica chahiye, aur writes safal hote waqt overlap nibha tha). Writes ruk jaate hain, kyunki `W = 3` ko teeno replicas chahiye aur sirf do zinda hain.
 :::
 
-3. User profile update karne ke baad refresh par purana naam kyun dikh sakta hai aur ise kaise fix karte hain?
+3. Process A x=1 likhta hai aur write khatm ho jaata hai. Process B phir x padhta hai aur purani value paata hai. Kaunse models iski ijaazat dete hain, aur kaunse mana karte hain?
 
 :::answer
-Kyunki write primary par gaya par refresh request ek lagging read replica par chali gayi. Ise read-your-writes se fix karte hain: write ke baad kuch seconds tak us user ki reads primary par route karo ya `X-Min-Version` token check karo.
+Linearizability mana karti hai, kyunki real time ka samman hota hai. Sequential consistency ijaazat deti hai agar common order B ke read ko A ke write se pehle rakhe. Causal aur eventual bhi ijaazat dete hain, kyunki B ke read ka A ke write se koi causal link nahi hai.
 :::
 
-4. Read repair kya hota hai?
+4. Ek comment replica par dikh raha hai lekin woh post nahi jis ka woh jawab hai. Kaunsi guarantee tooti, aur kaunsa mechanism use rokta hai?
 
 :::answer
-Jab `R = 3` quorum read par coordinator ko versions `[10, 9, 8]` milte hain, toh woh client ko latest `10` return karta hai aur peeche wali replicas (`9` aur `8`) ko background mein version `10` bhej kar sync kar deta hai.
+Causal consistency tooti: comment causally post par nirbhar hai, isliye post pehle dikhna chahiye. Har write ki dependencies (usne jo versions padhe) track karna aur write ko uski dependencies ke baad hi apply karna use rokta hai.
 :::
 
 ## Interview Q&A
 
 :::qa
-Quorum formula `R + W > N` strong consistency kaise guarantee karta hai?
+Linearizable, sequential, causal, eventual: har ek ko ek line mein define karo.
 ---
-Pigeonhole principle se agar total `N` nodes mein se `W` nodes par write commit hua hai aur `R` nodes se read kiya gaya hai jahan `R + W > N`, toh read aur write sets mein kam se kam 1 node common hoga. Coordinator saare `R` responses mein se highest version chunta hai, jo latest write hota hai.
+Say: "Linearizable ek copy jaisa bartav karta hai aur real time ka samman karta hai. Sequential ek common order deta hai jo har process ka program order rakhta hai, lekin doosra process phir bhi stale padh sakta hai. Causal cause ko effect se pehle rakhta hai jabki bina jude writes reorder ho sakte hain. Eventual writes rukein toh convergence ka vaada karta hai, bina time bound ke."
 :::
 
 :::qa
-Read-your-writes aur Monotonic Reads mein kya farq hai?
+R + W > N kaise madad karta hai, aur dalil kahan toot-ti hai?
 ---
-Read-your-writes guarantee karta hai ki ek user apni khud ki write ke baad purana data nahi dekhega. Monotonic Reads guarantee karta hai ki agar user ne version `10` dekh liya, toh uski agli read kabhi version `8` (peeche time mein) nahi dikhayegi, chahe doosri replica par jaaye.
+Say: "N replicas ke saath W par hua write aur R se hua read ek replica share karne hi padenge jab R plus W, N se bada ho, isliye versions sahi compare hon toh read sabse nayi khatm hui likhai dekhta hai. Yeh sloppy quorums, bina order wale ek-saath writes, aur skew ke neeche wall-clock last-writer-wins se toot-ta hai. Overlap zaroori bookkeeping hai, akela poori linearizability nahi."
 :::
 
 :::qa
-`W = 3, R = 3, N = 5` mein kya phir bhi stale read ho sakti hai agar clock skew ya concurrent writes hon?
+Read-repair ya anti-entropy?
 ---
-Haan, agar timestamps par rely karein aur clock skew ho, ya agar two concurrent writes ke beech leaderless node par order clear na ho. True linearizability ke liye consensus (Raft/Paxos) ya version vectors + read-repair zaroori hote hain.
+Say: "Dono. Read-repair un peeche wale replicas ko theek karta hai jinse quorum read abhi suna tha, jo hot keys ko tez theek karta hai. Anti-entropy background mein data summaries compare karta hai aur sab theek karta hai, woh thandi keys bhi jinhe koi nahi padhta. Akela read-repair thandi divergence hamesha ke liye chhod deta hai."
 :::
 
 :::qa
-Asymmetric quorum (`W = 4, R = 2, N = 5`) kab use karte hain?
+Eventually consistent store par read-your-writes kaise rakhte ho?
 ---
-Jab system read-heavy ho aur reads ko kam nodes touch karne hon (`R = 2`), jabki writes thodi zyada latency aur kam availability (`W = 4`) afford kar sakein.
+Say: "Client jo version likha use token ki tarah rakhta hai, aur replica use tabhi serve karta hai jab woh version apply kar chuka ho, warna read wait karta hai ya kahin aur jaata hai. Wahi token, sabse naye dekhe version tak updated, monotonic reads deta hai. Yeh per-session vaada hai, sabke liye strong reads se kahin sasta."
 :::
 
 :::qa
-Eventual consistency kaun se real-world features ke liye sahi hai?
+Tumhare design mein kaunsa data strong consistency paata hai, aur kaunsa nahi?
 ---
-Social media like counts, product view counters, DNS propagation, aur analytics dashboards jahan kuch milliseconds ya seconds ka lag acceptable hai aur low latency + high availability zyada zaroori hai.
+Say: "Balances, inventory, aur uniqueness linearizable reads paate hain kyunki stale jawab asli nuksaan karta hai. Feeds, counters, aur likes session guarantees ke saath causal ya eventual paate hain, kyunki thoda lag dikhai nahi deta. Main har data type ke liye vaada naam se batata hoon aur coordination ki keemat sirf wahan deta hoon jahan nuksaan hai."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke official docs hain jin par yeh course khada hai.
+Is course ke peeche ke official docs:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+2. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+3. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+4. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+5. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
+6. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)

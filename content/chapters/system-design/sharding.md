@@ -2,172 +2,220 @@
 title: "Sharding"
 slug: sharding
 section: system-design
-description: "Sharding rows ko shard_key % 4 se 4 nodes par baantti hai (user 42 -> shard 2). Uneven keys se hot shard (6 mein se 3 keys shard 1 par) aur scatter-gather fan-out hota hai."
+description: "Shard key ka chunav, range vs hash vs directory sharding, hot shard aur celebrity problem, resharding ki takleef, aur cross-shard joins aur transactions."
 tags: [shard, shard-key, hot-shard]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Aakhirkar ek single database primary apni disk, IOPS, ya write-throughput ki had par pahunch jaata hai. **Sharding** (horizontal partitioning) rows ko ek **shard key** ke zariye kai independent database machines par baantti hai. Jis query mein shard key ho woh seedha `1` machine par jaati hai; jis query mein shard key na ho use har shard se poochna padta hai. Is lesson ke baseline mein—`user_id % 4` ke saath `4` shards—`user_id = 42` shard `2` par jaata hai, jabki keys `{1, 2, 3, 4, 5, 9}` mein se `6` mein se `3` keys shard `1` (`1, 5, 9`) par jama hokar **hot shard** bana deti hain.
+Ek library room saari kitaabein rakhta hai, jab tak shelves aur counter saturate na hon. Sharding kai rooms kholta hai aur reader ko sahi room bhejta hai — sirf tab, jab reader ko room pata ho.
+
+Replication copies banata hai; writes nahi baantta. Jab ek leader ki disk, IOPS, ya write rate ceiling ho, data khud machines par bantna padega. Sahi kiya toh har machine ek hissa uthata hai; laparwahi se ek hissa pighalta hai, baaki khaali, aur simple queries har machine par jaati hain. Asli job mein yeh user tables aur tenant data par dikhta hai.
 
 ## Definition
 
-Sharding data aur write load ko alag-alag database nodes par baantti hai:
+**Sharding** (horizontal partitioning) ek table ki rows ko independent database nodes par baant deta hai, jinhe **shards** kehte hain. Ek **shard key** — ek column jaise `user_id` ya `tenant_id` — tay karta hai har row kis shard ki hai. Jis query mein shard key ho woh seedha ek shard par jaati hai; jis query mein shard key na ho use har shard se poochhkar jawab jodne padte hain, jise **scatter-gather** kehte hain.
 
-- **Shard:** Ek independent database instance jo table ki rows ka ek alag hissa rakhta hai.
-- **Shard key:** Woh column (jaise `user_id` ya `tenant_id`) jo tay karta hai ki row kis shard par rahegi. Hash/modulo sharding (`user_id % 4`) mein `42 % 4 = 2` user `42` ko shard `2` par bhejta hai.
-- **Hot shard:** Woh shard jis par zaroorat se zyada traffic ya data aaye—ya to keys ke ek hi remainder par aane se (`1, 5, 9` sab modulo `4` mein shard `1` par jaate hain) ya kisi ek celebrity tenant ke `100x` writes se.
-- **Scatter-gather:** Jin queries mein shard key na ho (jaise `user_id` se sharded table mein `email` dhoondhna), unhe sabhi `4` shards par jaakar results jodne padte hain, jisse latency aur read IOPS badh jaate hain.
+Chhota example: 4 shards aur `user_id % 4` rule ke saath user 42 shard 2 par jaata hai, kyunki 42 % 4 = 2. Email se search, jab key `user_id` hai, ke paas routing ka koi clue nahi hai aur woh saare 4 shards par fail jaati hai.
+
+Is chapter ka golden rule: **shard key hi design hai.** Wahi load balance, kaunsi queries sasti rahengi, aur growth kitni takleef degi, tay karta hai. Baaki sab usi ek chunav ke aas-paas ki bookkeeping hai.
+
+### Rows rakhne ke teen tareeke
+
+| Row | Range | Hash | Directory |
+| --- | --- | --- | --- |
+| Kaise kaam karta hai | Key ranges shards se map hoti hain: users 1–1,000,000 shard 0 par, agla million shard 1 par. | Key ka hash, ya `key % N`, shard chunta hai. | Lookup table har key ko shard se map karti hai; router use dekhta hai. |
+| Kab use karein | Range scans important hon: "March ke orders" kam shards chhoote hain. | Point lookups zyada hon aur load barabar failna chahiye. | Placement flexible chahiye: ek tenant ko bina sabko rehash kiye hilao. |
+| Load balance | Risky: nayi keys upar wali range mein girti hain; naya shard zyadaatar writes leta hai. | Kai keys ke liye barabar, agar key achhi faili ho. | Jo assign karo; balance tumhari zimmedari hai. |
+| Aam galti | Time-based key lagbhag saare naye writes ek hot shard par bhej deta hai. | Range scans har shard par fail jaate hain; `N` badalna zyadaatar keys remap kar deta hai. | Directory ab critical infrastructure hai: tez, cached, aur kabhi galat nahi honi chahiye. |
+
+Kaunsa chunein? High-cardinality key par hash aam default hai. Range time-series scans ke liye fit hai, agar hot newest shard maano aur ranges pehle split karo. Directory (kai logical shards, kam physical nodes) bina rehash future movement deta hai.
+
+### Shard key chunna
+
+Achhi shard key ki teen khaasiyat hoti hain. **High cardinality:** bahut saari alag values, taaki load fail sake — `user_id` haan, `country` aam taur par nahi. **Writes ka barabar failaav:** writes values par bantein, ek par dher na lagein; timestamp ismein fail hai kyunki har naya write sabse nayi value rakhta hai. **Tumhari hot queries mein maujood:** zyadaatar queries `user_id` se filter karti hain toh `user_id` par shard karna unhe ek shard par rakhta hai; `created_at` par shard karna un sabko faila dega.
+
+Yeh khaasiyat ladti hain. `tenant_id` customer data saath rakhta hai, lekin bada tenant sab bigaad deta hai. `user_id` barabar failta hai lekin "tenant X ke orders" scatter-gather banata hai. Ek sahi key nahi hoti — woh hoti hai jo dominant query aur skew se mel khaaye.
+
+### Failure modes aur unke ilaaj
+
+**Hot shard aur celebrity problem.** Ek shard baakiyon se kahin zyada traffic leta hai: ya key values jama hon (range ka naya shard), ya ek key mashhoor ho — celebrity account ya vishal tenant. Hashing doosri kism theek nahi karta: deterministic hash us key ko har baar ek shard par bhejta hai. Ilaaj: key salt karo (`celeb_id#0`–`#9`) taaki writes bantein, maan kar ki reads tukde jodenge; ya tenant ko apne shard par alag karo. Salting read saadgi ke badle write failaav deta hai.
+
+**Resharding ki takleef.** Raw `key % N` se 4 se 5 shards jaana zyadaatar keys remap karta hai, kyunki modulus badal gaya. Surakshit raasta pehle banta hai: kai logical shards (maan lo 1,024) 4 physical nodes par mapped rakho, badhne par poore logical shards hilao. Consistent hashing alag hamla karta hai — `N` mein ek node jodne par lagbhag `1/(N+1)` keys hilti hain (yeh consistent-hashing chapter mein seekhoge). Live resharding matlab backfill, dual-write/replay, phir cut over — flag flip kabhi nahi.
+
+**Cross-shard joins aur transactions.** Alag shards ki tables ka join ek engine ke andar nahi chalta; do shards wale transaction ke paas local commit nahi hota. Ilaaj, pasand ke order mein: jude rows ek shard par rakho (user ke orders user ke shard par); kuch fields denormalize karo; chhota result application mein join karo. Cross-shard writes ko compensating actions wala pattern chahiye (yeh two-phase-and-saga chapter mein seekhoge). Foreign keys aur unique constraints bhi application mein enforce karo, ya design se hatao.
+
+**Scatter-gather tail latency.** Shard key ke bina wali query saare shards mein sabse dheeme ka wait karti hai, isliye uski latency maximum hoti hai, average nahi, aur woh har jagah read capacity kharch karti hai. Ilaaj: aam alternate key ke liye secondary lookup table (`email -> user_id`), khud email par sharded, jo search ko do single-shard hops bana deti hai. Woh lookup ek aur copy hai jise updated rakhna padta hai, isliye woh peeche reh sakti hai — pichhle chapter wali replica-delay imaandaari yahan bhi hai.
+
+**Ek shard down.** Blast radius bandha hai — 4 mein se 1 shard ke users affected, sab nahi — lekin woh poori tarah down hain, jab tak har shard ke replicas na hon. Production shards replicated hote hain; sharding aur replication judte hain, jagah nahi lete.
 
 ## Example
 
-Interview mein **brute**, **better**, aur **optimal** ke order mein samjhao:
+### Estimation: capacity aur skew
 
-- **Brute:** Saari rows ek hi bade primary database par rakhna aur read replicas jodna. Read replicas reads mein madad karti hain, par sabhi writes abhi bhi `1` primary par girte hain, aur multi-terabyte tables backups aur vacuuming ko dheema kar deti hain.
-- **Better:** `user_id % 4` se `4` shards par partition karo. `WHERE user_id = 42` jaisi point lookups sirf shard `2` (`1/4` load) par jaati hain, par modulo sharding resharding (`% 4 -> % 8` mein ~75% rows hilani padti hain) par toot jaati hai, aur bina `user_id` wali queries sabhi `4` shards par jaati hain.
-- **Optimal:** `user_id` (ya `tenant_id`) par **consistent hashing** (ya directory-based logical-to-physical shard map) use karo, alternate lookups ke liye **secondary lookup index** (`email -> user_id`) rakho taaki scatter-gather bache, aur hot keys ko **key salting** ya dedicated tenant isolation se sambhalo.
+Maan lo 800 GB user data aur har second 20,000 writes hain, 4 shards par barabar bante hue. Har shard 800 / 4 = 200 GB rakhta hai aur 20,000 / 4 = 5,000 writes per second leta hai. Yahi sharding ka vaada hai, aur woh tab tak nibhta hai jab tak failaav barabar rahe.
 
-:::diagram
-title: Shard router user 1 aur user 2 ko alag shards par bhejta hai
-caption: Routing layer shard key hash karti hai taaki user 1 shard 1 par aur user 2 shard 2 par jaaye. Shard key wali queries ek shard hit karti hain; bina key wali sabhi shards par jaati hain.
-lane: client query | shard router | shard 1 (ids 1,5,9)
-lane: shard router | shard 2 (ids 2,42)
-:::
+Ab celebrity tenant 20,000 mein se 8,000 writes per second banata hai, saare shard 1 par. Baaki 12,000 barabar bante hain, 3,000 har shard par. Shard 1 ab 11,000 leta hai, baaki 3,000-3,000. Total nahi badla; ek machine padosiyon ke chaar guna load par pighal rahi hai. Wahi gap, average nahi, shard size tay karta hai.
 
-Yahan shard routing config, shard-aware SQL query, aur JSON routing trace hai:
+### Code mein routing aur skew
 
-```yaml
-sharding:
-  strategy: consistent_hash
-  shard_key: user_id
-  logical_shards: 4
-  shards:
-    - id: shard-0
-      host: db-shard-0.internal:5432
-    - id: shard-1
-      host: db-shard-1.internal:5432
-    - id: shard-2
-      host: db-shard-2.internal:5432
-    - id: shard-3
-      host: db-shard-3.internal:5432
-```
+Yeh program aath users ko `user_id % 4` se route karta hai aur ginta hai kaun kahan gira. Guess karo: kaunsi shard sabse hot hai, aur kitne users ke saath?
 
-```sql illustrative
--- Routed single-shard query (user_id = 42 -> 42 % 4 = 2 -> shard-2)
-SELECT user_id, plan, updated_at
-FROM accounts
-WHERE user_id = 42;
-
--- 4-shard scatter-gather se bachne ke liye secondary lookup index
-SELECT user_id FROM email_to_user_lookup WHERE email = 'asha@example.com';
-```
-
-```json
-{
-  "user_id": 42,
-  "shard_count": 4,
-  "target_shard": "shard-2",
-  "routed_shards": 1,
-  "scatter_gather": false
+```java ShardRouterDemo.java run
+// Routing by user_id % 4: one shard collects more users than others.
+public class ShardRouterDemo {
+    public static void main(String[] args) {
+        int[] userIds = {1, 2, 3, 4, 5, 9, 42, 55};
+        int[] counts = new int[4];
+        for (int id : userIds) {
+            int shard = id % 4;
+            counts[shard]++;
+            System.out.println("user " + id + " -> shard " + shard);
+        }
+        for (int s = 0; s < 4; s++) {
+            System.out.println("shard " + s + " holds " + counts[s] + " users");
+        }
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Single-key routing | `user_id = 42`, `4` shards (`42 % 4`) | Shard `2` (`4` mein se `1` shard query hua) |
-| Skewed batch distribution | Keys `{1, 2, 3, 4, 5, 9}` mod `4` | Shard `1` par `3` keys (`50%` batch) |
-| Scatter-gather fan-out | Bina `user_id` ke query `4` shards par | `4` shards query hue, p99 = sabse dheema shard |
-| Resharding data movement | Modulo `% 4 -> % 8` vs. consistent hash | `~75%` keys move vs. `~50%` (1 add: `~20%`) |
-| Cross-shard transactions | `user 1` aur `user 2` ke beech transfer | Local ACID ke bajaye Saga/2PC chahiye |
+**Expected output**
+
+```output
+user 1 -> shard 1
+user 2 -> shard 2
+user 3 -> shard 3
+user 4 -> shard 0
+user 5 -> shard 1
+user 9 -> shard 1
+user 42 -> shard 2
+user 55 -> shard 3
+shard 0 holds 1 users
+shard 1 holds 3 users
+shard 2 holds 2 users
+shard 3 holds 2 users
+```
+
+Doosra program ginta hai ki raw modulo ke neeche shard count badhne par 100 keys mein se kitni shard badalti hain.
+
+```java ReshardDemo.java run
+// Raw modulo resharding: changing N remaps most keys.
+public class ReshardDemo {
+    static int moved(int from, int to) {
+        int count = 0;
+        for (int key = 0; key < 100; key++) {
+            if (key % from != key % to) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("4 -> 5 shards: " + moved(4, 5) + " of 100 keys move");
+        System.out.println("4 -> 8 shards: " + moved(4, 8) + " of 100 keys move");
+    }
+}
+```
+
+**Expected output**
+
+```output
+4 -> 5 shards: 80 of 100 keys move
+4 -> 8 shards: 50 of 100 keys move
+```
 
 ## Dry run
 
-`4` shards (`0, 1, 2, 3`) par single-key routing aur hot-shard skew dono trace karo. Pehle `user_id = 42` ke liye request aati hai. Router `42 % 4` (`4 × 10 = 40`, remainder `2`) nikaalta hai aur query sirf `shard-2` par bhejta hai—sirf `1` machine chhui gayi. Ab chhe users `{1, 2, 3, 4, 5, 9}` ka modulo `4` dekho:
-- `1 % 4 = 1` -> `shard-1`
-- `2 % 4 = 2` -> `shard-2`
-- `3 % 4 = 3` -> `shard-3`
-- `4 % 4 = 0` -> `shard-0`
-- `5 % 4 = 1` -> `shard-1`
-- `9 % 4 = 1` -> `shard-1`
+Route karo: 1, 5, 9 shard 1 par; 2, 42 shard 2 par; 3, 55 shard 3 par; 4 shard 0 par. Counts [1, 3, 2, 2] hain. Aath users mein yeh chhote sample ka jama hona hai, toota hash nahi; lakhon faili ids par counts barabar hote hain. Celebrity problem alag hai: perfect counts par bhi ek user ka traffic shard par haavi ho sakta hai.
 
-Ginti `[1, 3, 1, 1]` hai: `shard-1` ke paas `6` mein se `3` keys (`50%`) hain, jabki baaki shards par `1-1` hai. Agar koi report bina `user_id` ke `WHERE created_at > ...` chalaye, to router ko sabhi `4` shards se poochkar sabse dheeme shard (`shard-1`) ka wait karna padega.
+Resharding mein 4 → 5 jaana 80 keys hilata hai, kyunki `key % 5` kam hi `key % 4` ke barabar hota hai. Dugna 4 → 8, 50 hilata hai: remainder mod 8, 4 se kam wali rehti hain, baaki hilti hain. Modulo ke liye "ek shard jodna" takleef wala case hai — wahi jise consistent hashing ya logical shards naram karte hain: wahan 4 mein ek node jodne par lagbhag 1/5 keys hilti hain, 4/5 nahi.
 
 ## Common mistakes
 
-- Lagataar badhne wala `timestamp` ya `region` shard key chunna, jisse `100%` naye writes ek hi hot shard par girte hain.
-- Production mein logical-shard directory ya consistent hashing ke bina raw `id % N` lagana, jisse baad mein shards badhana mushkil ho jaata hai.
-- Bina shard key ke aksar queries chalana aur phir bhi `1`-node latency ki ummeed karna.
-- Shards ke paar single-database ACID `JOIN`s aur foreign keys ke apne aap chalne ki ummeed karna.
-- Yeh bhool jaana ki uniform hash function bhi ek viral celebrity `user_id` se aane wale hot shard ko nahi rok sakta (jiske liye key salting ya isolation chahiye).
+- Timestamp ya auto-increment id range par shard karna, taaki har naya write sabse nayi shard par gire.
+- Bahut jaldi shard karna: indexes, caching, read replicas, aur badi machine khatm hone se pehle tumne woh operational takleef khareed li jiski capacity tumhe chahiye hi nahi thi.
+- Maan lena ki joins, foreign keys, aur unique constraints shards ke paar ab bhi chalte hain.
+- Bina logical-shard layer ke `key % N` plan karna, phir pata chalna ki growth matlab zyadaatar data hilana hai.
+- Bhoolna ki har shard ko ab bhi replicas, backups, aur schema migrations chahiye — ab shard count se guna hokar.
+- `country` jaisi low-cardinality key chunna aur pata chalna ki teen shards lagbhag sab kuch rakhe hain.
 
 ## Summary
 
-- **Keyed routing:** `4` shards par `user_id = 42` (`42 % 4`) seedha `shard-2` par jaata hai aur sirf `1` machine chhuta hai.
-- **Hot-shard skew:** Keys `{1, 2, 3, 4, 5, 9}` mod `4` mein `shard-1` par `3` keys (`1, 5, 9`) aati hain jabki baakiyon par `1-1`.
-- **Scatter-gather cost:** Shard key ke bina koi bhi query sabhi `4` shards par jaati hai, jisse latency aur read amplification badhte hain.
-- **Resharding & hashing:** Raw `id % N` ke bajaye consistent hashing ya logical-to-physical shard maps use karo taaki shards jodne par kam rows move hon.
-- **Lost features:** Horizontal write scaling ke badle cross-shard `JOIN`s aur local ACID transactions chhodni padti hain.
+- **Shard key hi design hai.** High cardinality, writes ka barabar failaav, aur tumhari hot queries mein maujoodgi tay karti hai ki sharding madad karega ya nahi.
+- **Range, hash, directory alag trade karte hain.** Range scans serve karta hai lekin sabse nayi shard garam karta hai; hash point lookups failata hai; directory flexible placement deta hai, critical lookup infrastructure ki keemat par.
+- **Hot shards ki do wajah hain.** Jama hui key values, aur ek celebrity key jise koi hash nahi faila sakta — use salt karo ya alag karo.
+- **Growth pehle se plan honi chahiye.** Raw modulo 4 → 5 shards jaane par 100 mein se 80 keys hilata hai; logical shards ya consistent hashing kahin kam hilate hain.
+- **Cross-shard features kho jaate hain, phir dobara bante hain.** Joins aur transactions co-location, denormalization, application joins, ya saga-style coordination ban jaate hain.
+
+Agla, consistent-hashing chapter woh ring dikhata hai jo ek node jodne par sirf lagbhag `1/(N+1)` keys hilata hai.
 
 ## Practice
 
-1. `user_id % 4` wale `4` shards mein `user_id = 55` kis shard par hoga? Agar aap `5` shards (`55 % 5`) par expand karein to kya hoga?
+1. `user_id % 4` ke saath 4 shards hon toh user 71 kis shard ka hai? Raw modulo se 5 shards par badho toh user 71 kahan jaata hai?
 
 :::answer
-`4` shards par `55 % 4 = 3` (`shard-3`). Agar aap modulo use karke `5` shards par expand karein, to `55 % 5 = 0` (`shard-0`) ho jaayega—matlab user `55` ki rows `shard-3` se `shard-0` par migrate karni padengi.
+71 % 4 = 3, isliye shard 3. 5 shards ke saath 71 % 5 = 1, isliye shard 1 — user 71 ki rows hilni padengi, us growth step mein har 100 keys mein se 80 ki tarah.
 :::
 
-2. Agar ek celebrity user `100x` traffic laaye, to hash sharding (`hash(user_id) % 4`) mein bhi hot shard kyun banta hai?
+2. Kul writes har second 30,000 hain, 6 shards par, barabar bante hue, bas ek tenant shard 2 par 9,000 writes per second banata hai. Shard 2 kitna load uthata hai, aur baaki kitna?
 
 :::answer
-Deterministic hash hamesha usi `user_id` ko bilkul usi shard par bhejta hai. Bhale hi keys ki ginti barabar ho, ek hi key par `100x` traffic aane se uska akela shard overload ho jaata hai—jiske liye writes par key salting (jaise `user_id + "_" + rand(0..9)`) lagani padti hai.
+Baaki 21,000 writes barabar bante hain: 21,000 / 6 = 3,500 har shard par. Shard 2, 9,000 + 3,500 = 12,500 writes per second uthata hai; har doosri shard 3,500 uthata hai.
 :::
 
-3. Jab `users` table `user_id` se sharded ho, to `email` se user ko jaldi kaise dhoondhte hain?
+3. Tumhari table `user_id` par sharded hai, lekin support din bhar users ko email se search karta hai. Tum kya banaoge, aur woh kaunsi nayi problem laata hai?
 
 :::answer
-`email` se sharded ek halka secondary lookup table (ya Redis index) rakho jo `email -> user_id` map kare, aur phir sabhi shards par scatter karne ke bajaye `user_id` se seedha ek shard par lookup karo.
+Ek lookup table jo `email -> user_id` map kare, email par sharded, taaki search scatter-gather ki jagah ek hop lookup tak aur ek hop user ke shard tak ho. Lookup ek copy hai jise email badalne par update karna padta hai aur woh peeche reh sakti hai, isliye use replica jaisi hi dekhbhaal chahiye.
+:::
+
+4. Hashing celebrity hot shard ko kyun nahi theek karta, aur do standard ilaaj kya hain?
+
+:::answer
+Deterministic hash ek hi key ko hamesha ek hi shard par bhejta hai, isliye celebrity ka traffic wahi jama hota hai, key counts kitne bhi barabar hon. Key ko suffix wale tukdon mein salt karke writes failao (reads phir jodte hain), ya us tenant ko dedicated shard par alag kar do.
 :::
 
 ## Interview Q&A
 
 :::qa
-Ek achhi shard key mein kya gun hone chahiye?
+Achhi shard key kya banati hai?
 ---
-Achhi shard key mein high cardinality hoti hai, woh writes ko shards par barabar baantti hai (monotonic timestamps se bachkar), aur aapki sabse zyada chalne wali queries ke `WHERE` clause mein aati hai taaki requests fan-out ke bajaye `1` shard par jaayein.
+Say: "High cardinality taaki load fail sake, writes uski values par barabar aayein, aur woh meri sabse hot queries mein aaye taaki woh ek shard par route hon. Timestamp failaav test mein fail hai aur country cardinality mein. Main key ko dominant query se milata hoon aur woh queries maan leta hoon jinhe woh mehengi banati hai."
 :::
 
 :::qa
-4 shards se 8 shards badhate waqt raw `id % N` risky kyun hota hai?
+Range, hash, ya directory sharding?
 ---
-`N` ko `4` se `8` karne par lagbhag `75%` keys ka `id % N` badal jaata hai, jisse bhaari background data copy karna padta hai. Consistent hashing ya pehle se kai logical shards (jaise `4` physical hosts par `1,024` virtual shards) banane se poore logical shards aasani se move ho jaate hain.
+Say: "Achhi faili key par hash point lookups ke liye mera default hai. Range range scans serve karta hai lekin sabse nayi range hot shard ban jaati hai. Directory ya logical-shard map lookup infrastructure ki keemat leta hai aur flexible placement aur naram growth deta hai. Query pattern tay karta hai, aadat nahi."
 :::
 
 :::qa
-Ek viral key ya celebrity tenant se banne wale hot shard ko kaise sambhalte hain?
+Zyadaatar data hilaye bina 4 shards se 5 par kaise badhte ho?
 ---
-Hot key ko chhote random suffix (`salting`, jaise `celeb_id#0` se `celeb_id#9`) se tod do taaki writes `10` shards par fail jaayein, ya high-volume enterprise tenants ko alag dedicated physical shards par rakh do.
+Say: "Raw key modulo N se nahi — woh lagbhag 80 percent keys hilata hai. Main pehle kai logical shards mein baantta hoon jo physical nodes par mapped hon, phir poore logical shards hilata hoon, ya consistent hashing use karta hoon jahan ek node jodne par lagbhag ek-panchwaai keys hilti hain. Move khud backfill, changes replay, phir cut over hai."
 :::
 
 :::qa
-Sharding ke baad SQL `JOIN`s aur ACID transactions ka kya hota hai?
+Sharding ke baad joins aur transactions ka kya hota hai?
 ---
-Cross-shard `JOIN`s aur foreign keys ab ek database engine ke andar nahi chal sakte; aap ya to data ko usi shard par denormalize karte hain (user ke orders ko user ke shard par rakhna) ya application code mein join karte hain. Cross-shard writes ke liye Sagas ya 2PC chahiye.
+Say: "Cross-shard joins database engine se bahar nikal jaate hain, isliye main jude rows saath rakhta hoon, chhote fields denormalize karta hoon, ya chhote results ke liye application mein join karta hoon. Cross-shard writes ek local commit kho dete hain aur unhe compensating actions ke saath saga-style coordination chahiye. Sharding un features ko write scale ke badle deta hai."
 :::
 
 :::qa
-Sharding se kab poori tarah bachna chahiye?
+Shard karne se kab mana karte ho?
 ---
-Jab tak aap vertical scaling, query/index tuning, caching, aur read replicas poori tarah istemal na kar lein tab tak sharding mat karo. Sharding backups, schema migrations, resharding, aur cross-shard queries ki operational complexity badha deti hai.
+Say: "Jab tak indexes, query fixes, caching, read replicas, aur badi machine sach mein khatm na ho jaayein. Sharding backups, migrations, aur failure modes ko shard count se guna kar deta hai. Main tab shard karta hoon jab ek leader ki write ya storage ceiling naapi hui ho, dari hui nahi."
 :::
 
 ## Problems
 
-Partitioning, sharding, aur distributed data design par yeh official docs padho:
+Is course ke peeche ke official docs:
 
-1. [PostgreSQL Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html)
-2. [PostgreSQL Foreign Data Wrappers & Sharding](https://www.postgresql.org/docs/current/postgres-fdw.html)
-3. [DynamoDB Partitions and Data Distribution](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-4. [DynamoDB Write Sharding for Hot Keys](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html)
-5. [Redis Cluster Specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
-6. [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+1. [PostgreSQL table partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html)
+2. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+3. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+4. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+5. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
+6. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)

@@ -1,120 +1,235 @@
 ---
-title: ACID, BASE, PACELC
+title: "ACID, BASE, and PACELC"
 slug: acid-base-pacelc
 section: system-design
-description: Partition na ho tab bhi aap latency aur consistency ka sauda karte ho. Yahi PACELC ka naya hissa hai.
-tags: [pacelc, acid, base]
-template: concept
-code: none
+description: "Ek database ke andar ACID, replicas ke beech BASE, aur PACELC ki else branch: partition na ho tab bhi latency versus consistency."
+tags: ["acid", "base", "pacelc"]
+code: java
 ---
 
 ## Why it matters
 
-Network split hone par jo choice hoti hai, woh aap pehle hi dekh chuke ho. Lekin normal traffic wale shaant time mein bhi aapko decide karna padta hai ki aap doosri copy ka wait karoge ya local copy se hi jawab de doge. Yeh wait caller ko directly mehsoos hota hai, jabki local copy se aaya jawab purana ho sakta hai. Interviews mein log aksar in saare terms ko ek hi word mein mila dete hain, isliye inhe alag rakhna zaroori hai. Real jobs mein ek database ke andar paise move karne ke liye strict rules chahiye hote hain, jabki kai replicas wale store mein shaant ghante mein bhi ek extra wait lag sakta hai. Is lesson mein hum assume karte hain ki consistent path 1 extra copy ka wait karta hai aur fast path 0 extra copies ka—yeh 1 aur 0 wait counts hain, milliseconds ya kisi company ka chart nahi.
+Ek ledger book vaada kar sakti hai ki transfer poora hoga ya hoga hi nahi, kyunki dono lines ek haath likhta hai. Teen branches ke notice board ki copies yeh vaada saste mein nahi kar sakti: saari copies update karke jawab dena slow hai, local copy se kal ka notice dikh sakta hai. ACID pehle vaade ka naam hai, BASE dheele stance ka, PACELC shaant dinon wali choice ka bhi. Inhe milana interview trap hai. Asli job mein: ek database mein money transfer, replica se profile read.
 
 ## Definition
 
-PACELC kehta hai ki agar network partition ho to availability aur consistency mein se ek chuno, aur agar partition na ho (else) to latency aur consistency mein se ek chuno. Partition woh split hai jab dono sides aapas mein baat nahi kar paatin, aur latency woh delay hai jo caller ko feel hota hai. Yahan naya hissa "else" branch hai: network bilkul theek ho, tab bhi yeh trade-off baaki rehta hai.
+ACID ek database ke andar ek transaction ki guarantees ka set hai. BASE replicated data ke liye ek design stance hai: available raho, copies ko kuch der alag rehne do, aur baad mein converge kar lo. PACELC, CAP ko aage badhata hai: Partition ho toh Availability ya Consistency chuno; Else, partition na ho toh Latency ya Consistency chuno.
 
-ACID ek database ke andar ek single transaction ka promise hai, jabki BASE ek aisa approach hai jismein copies thodi der ke liye alag ho sakti hain aur baad mein converge karti hain. CAP sirf partition wala hissa cover karta hai, isliye uska poora flow is chapter mein dobara nahi chalega.
+Chhota example: ek transfer ek account se debit aur doosre mein credit karta hai, ek hi database ke andar; ACID dono lines ko saath lagata hai ya ek ko bhi nahi. Wahi balance replica par copy ho toh woh PACELC ka sawaal hai: jawab dene se pehle replica ka wait karo, ya abhi jawab do aur replica ko peeche se catch up karne do?
 
-Yahan consistency ke do alag matlab hain. ACID mein yeh data rules ko enforce karna hai, jaise account balance negative na ho. PACELC mein iska matlab hai ki saari copies ek hi value dikhayein. Ek chhota example: consistent path 1 extra copy ka wait karta hai, jabki fast path 0 extra copies ka wait karta hai.
+### ACID, akshar dar akshar
 
-## How it works
+Atomicity: saare steps lagenge ya ek bhi nahi; beech mein crash par aadha transfer nahi bachega. ACID consistency: transaction database ko ek valid state se doosri mein le jaata hai, ghoshit rules maante hue; database wahi rules enforce karta hai jo declare kiye, soche hue nahi. Isolation: concurrent transactions aadha kaam nahi dekhte, level ke vaade tak (neeche). Durability: "committed" ke baad result crash ke baad bhi bachta hai, basharte storage aur log use persist karein.
 
-### Do alag consistency
+Scope yaad rakho: ek transaction, ek database. Do ACID databases milkar ACID system nahi bante, kyunki koi lock ya log dono par faila nahi hai. Paar coordinate karna alag problem hai (two-phase-and-saga chapter).
 
-ACID ki consistency constraints ke baare mein hai—jaise balance negative nahi ho sakta ya foreign key toot nahi sakti. Yeh ek single database ke andar ke rules hain. CAP aur PACELC ki consistency ka matlab hai ki alag-alag copies ek hi value dikhayein. Dono ke liye word ek hi hai, lekin kaam bilkul alag hai. Agar aap sirf "consistent" bolkar yeh clear nahi karte ki aap database rule ki baat kar rahe ho ya copies ke agreement ki, to sunne wala galat direction mein chala jaata hai.
+Isolation levels, har ek ek line mein: Read Committed dirty reads rokta hai, par row dobara padhne par nayi value mil sakti hai. Repeatable Read aapki padhi rows ko transaction ke dauran stable rakhta hai, aur phantom rows ka behaviour database par nirbhar karta hai. Serializable sabse mazboot hai: result transactions ke kisi ek-ke-baad-ek order jaisa hota hai, aur takraane wale transactions abort hokar retry ho sakte hain. Mazboot muft nahi milta; uski keemat wait, aborts, ya dono hain.
 
-Isko aise samjho: ek database aur ek transaction matlab ACID; kai copies aur ek network matlab PACELC. Ek local ACID database poore distributed system ko ACID nahi bana deta, kyunki ek database ka lock apne aap doosre database tak nahi jaata. Local word ko poore network par mat apply karo.
+### BASE, imaandaari se
 
-### ACID, BASE, aur CAP, chhote mein
+BASE ka matlab hai Basically Available, Soft state, aur Eventually consistent. Basically available matlab system jawab deta rehta hai, ho sakta hai purane data ke saath. Soft state matlab stored value bina nayi write ke bhi badal sakti hai, jaise-jaise replicas catch up karte hain. Eventually consistent matlab writes ruk jaayein toh saari copies kisi point par ek hi value par converge kar jaati hain.
 
-ACID ka matlab hai ki transaction atomic hai, rules hold karte hain, saath chalne wali transactions ek doosre ka aadha-adhoora kaam nahi dekhtin, aur commit crash ke baad bhi safe rehta hai—yeh sab ek database ka scope hai. BASE ka matlab basically available, soft state, aur eventual consistency hai: reads chalti rehti hain, bina naye write ke bhi value badal sakti hai kyunki copy catch up kar rahi hoti hai, aur end mein saari copies mil jaati hain. "Eventual" ka matlab baad mein hota hai, kabhi nahi nahi. BASE is chapter ka naya idea nahi hai; woh table mein isliye hai taaki saare terms alag rahein.
+Imaandaar raho: BASE theorem nahi, ACID jaisi pakki guarantee bhi nahi. "Eventually" par time bound nahi aata jab tak system alag se vaada na kare: matlab "baad mein", na "kabhi nahi", na "jald hi". Do second aur do ghante peeche wali copies dono "eventual" hain jab tak lag measure karke bound na karo.
 
-CAP partition ke time ki choice hai, aur PACELC ka P wahi branch hai. Yahan CAP wala refuse-writes loop dohrane ki zaroorat nahi hai, kyunki hamara focus healthy network par hai.
+Aur is page par consistency shabd ke do alag matlab hain. ACID mein uska matlab hai ek database ke andar rules tootein nahi. CAP aur PACELC mein uska matlab hai copies ek hi value par raazi hon. Hamesha bolo ki aapka matlab kaunsi wali hai.
 
-### Else branch
+### PACELC ki else branch
 
-Maan lo koi partition nahi hai aur network link bilkul up hai, phir bhi aapko choose karna padta hai. Is lesson mein consistent path 1 extra copy ka wait karta hai—jab us extra copy ke paas bhi write pahunch jaata hai, tab caller ko success milti hai, aur caller ko utna wait feel hota hai. Fast path 0 extra copies ka wait karta hai aur local write ke baad turant return kar deta hai, jisse doosri copy par tab tak purani value reh sakti hai jab tak woh catch up na kare. Koi split nahi hua, phir bhi yeh delay aaya—yahi PACELC ka else branch hai, CAP ka poster nahi.
+CAP sirf partition mein bolta hai; PACELC normal case jodta hai. Links healthy hon tab bhi replication choice majboor karta hai. Consistency path replica acknowledgement wait karke jawab deta hai: fresh data, zyada wait. Latency path local write par jawab dekar background mein replicate karta hai: fast caller, par doosri copy kuch der purani.
 
-Yaad rakho ki 1 aur 0 is lesson ke wait counts hain, inhe milliseconds ya kisi company ka replication mode mat samajhna. Agar aap 2 extra copies ka wait maangoge to wait count 2 ho jayega. Theorem nahi badla, sirf input badla hai, isliye naye input par purana 1 yaad rakhna galat hoga.
+Classifications dono branches ko jodti hain: PA/EL matlab partition mein availability aur baaki time latency; PC/EC matlab dono haalaton mein consistency. Baaki do mix, PA/EC aur PC/EL, bhi hote hain. CAP ki tarah, label ko per operation aur per setting samjho, product par laga tattoo nahi.
 
-| | ACID | BASE | CAP | PACELC |
-| --- | --- | --- | --- | --- |
-| Kya hai | Ek database ke andar transaction | Abhi up, copies baad mein milti hain | Partition ke dauran ek choice | Partition ki choice, aur bina partition latency ki choice |
-| Syntax | Atomic, niyam, isolated, durable | Basically available, soft state, eventual | Split pe consistency ya availability | P ho to A ya C, warna L ya C |
-| Kab use karo | Paise ek database ke andar | Feed jo thodi der purani chale | Jab network kata ho | Har distributed store, shaant ghante bhi |
-| Speed ya memory | Locks aur log ek database mein | Read up rehti hai, copies alag ho sakti hain | Likhai rokna ya purani side dena | Sync pe 1 extra wait, tez path pe 0 |
-| Common pitfall | Poori system ko ACID keh dena | Eventual ko kabhi nahi samajhna | Bina partition CAP ka slogan | Else branch bhool kar sirf split bolna |
+### ACID versus BASE versus PACELC, ek table
 
-Kaun sa chunein? Paise ek database ke andar hon to ACID. Feed thodi der purani chale to BASE. Network kata ho to CAP wala choice. Har distributed store pe, shaant ghante mein bhi, PACELC ka else bolo: 1 extra wait ya 0.
+| Row | ACID | BASE | PACELC |
+| --- | --- | --- | --- |
+| Yeh hai kya | Ek database mein ek transaction ki guarantees | Replicated data ka stance jo baad mein converge karta hai | Ek choice map: partition branch aur else branch |
+| Scope | Ek database ke andar | Kai nodes par rakhi copies ke beech | Copies ke beech, failure mein bhi aur health mein bhi |
+| Consistency ka matlab | Ghoshit rules kabhi nahi tootte | Copies eventually raazi hoti hain, bina built-in time bound ke | Copies raazi hoti hain, latency ya refusal dekar khareedi hui |
+| Kab use karein | Paisa move karna, stock ghataana, kuch bhi all-or-nothing | Feeds, counters, profiles jo thodi der peeche chal sakte hain | Har replicated store, shaant ghanton mein bhi |
+| Keemat | Locks, logging, mazboot isolation par mumkin aborts | Stale reads aur conflict merging | Replicas ka wait, ya stale reads accept karna |
+| Aam galti | Poore distributed system ko ACID bol dena | "Eventual" ko "kabhi nahi" ya "jald hi" sun lena | Sirf partition branch bolna aur else bhool jaana |
+
+Kaunsi chunni chahiye? Yeh pratidwandi nahi hain: jahan ek database transaction ka malik hai wahan ACID use karo, jahan copies ko available rehna hai wahan BASE jaisi lag ki ummeed rakho, aur PACELC se per operation batao ki partition mein aur shaant din mein aap kya trade karte ho.
+
+### Failure modes aur unke ilaaj
+
+Stale replica read safal write ke turant baad purana balance dikha deta hai, kyunki latency path ne background mein replicate kiya tha. Ilaaj: writer ke liye read-your-writes routing ya version token, aur jin operations mein stale chal hi nahi sakta unke liye consistency path.
+
+Acknowledged write kho jaati hai jab primary background replication kisi doosri copy tak pahunchne se pehle crash ho jaaye. Ilaaj: jo data kho nahi sakte, uske liye jawab dene se pehle kam se kam ek replica ka acknowledgement wait karo; yahi wait else branch ki keemat hai.
+
+BASE mein concurrent writes takraate hain jab do copies ek hi key ki alag values accept kar lein. Ilaaj: har data type ke liye merge rule, ya last-write-wins sirf wahan jahan ek write chupchaap girna chal sakta hai (CRDTs aap crdts chapter mein seekhoge).
+
+Lamba ACID transaction locks pakde rehta hai, doosron ko rokta hai, aur serializable level par asal kaam karne ke baad abort bhi ho sakta hai. Ilaaj: transactions chhote rakho, rows ko ek consistent order mein chhuo, aur aborted transactions ko backoff ke saath retry karo.
+
+Har node locally ACID hai isliye system ko ACID bolna cross-database gap ko chhupa deta hai, isliye do databases ke beech crash aadha business operation karke chhod deta hai. Ilaaj: boundary ka naam imaandaari se lo aur boundary ke paar wala step alag se design karo (two-phase-and-saga chapter).
 
 ## Example
 
-Ek lesson balance likhna hai. Network theek hai. Tez path local copy pe likh kar caller ko return kar deta hai. Extra wait 0 hai. Doosri copy pe purana balance tab tak pada rehta hai jab tak woh pakad nahi leti. Koi partition nahi tha. Caller ne jaldi jawab paya, aur ek reader purana dekh sakta hai. Yeh latency ki choice hai. Yeh split ki choice nahi hai.
+### Estimation: wait karne ki keemat
 
-Consistent path success tab bolta hai jab ek extra copy ke paas bhi wahi likhai ho. Extra wait 1 hai. Caller us copy ka wait karta hai. Phir bhi koi split nahi hai. Dheemapan isliye hai kyunki aapne agreement maanga, network tootne ki wajah se nahi. 1 ko milliseconds mat kaho. 0 ko bhi mat kaho.
+Maan lo local commit 2 ms, cross-zone replica round trip 8 ms; yeh assumptions hain, universal numbers nahi. Latency path lagbhag 2 ms, consistency path 2 + 8 = 10 ms, paanch guna slow. Ek-ke-baad-ek writes bhejne wale client ke liye rates 1,000 / 2 = 500 aur 1,000 / 10 = 100 writes per second hain. Parallel clients kuch wait chhupa lete hain, par har write ka wait gayab nahi hota.
 
-Khud try karo. Lesson ka consistent path 2 extra copies ka wait kare to kya badla?
-
-:::answer
-Else branch wahi hai, latency aur consistency ka sauda. Wait 2 ho gayi kyunki do extra copies jud gayin. 1 is page ka consistent path tha, koi niyam nahi. Partition ab bhi nahi hai, isliye yeh CAP ka program nahi bana. Yeh waits ki ginti hai, time nahi.
+:::diagram
+title: Else branch, healthy network
+caption: Partition na ho toh locally jawab dena fast hai par doosri copy kuch der purani rehti hai; replica ka wait karna fresh hai par slow hai.
+lane: Write aayi | Latency path: abhi jawab | Replica baad mein catch up
+lane: Write aayi | Consistency path: replica ka wait | Dono copies raazi, phir jawab
 :::
+
+### Code mein atomicity
+
+Yeh plain Java program sirf atomicity model karta hai; asal database use log aur locks se enforce karta hai. Pehle guess karo: 2,000 ke failed transfer aur 300 ke successful transfer ke baad balances kya honge?
+
+```java AcidTransferDemo.java run
+// Atomic transfer model: both balances move, or neither does.
+public class AcidTransferDemo {
+    static int from = 1000, to = 500;
+
+    static void transfer(int amount) {
+        if (from < amount) {
+            System.out.println("transfer " + amount + " rolled back");
+            return; // no balance changes at all
+        }
+        from -= amount;
+        to += amount;
+        System.out.println("transfer " + amount + " committed");
+    }
+
+    public static void main(String[] args) {
+        transfer(2000);
+        System.out.println("balances " + from + " " + to);
+        transfer(300);
+        System.out.println("balances " + from + " " + to);
+        System.out.println("total " + (from + to));
+    }
+}
+```
+
+**Expected output**
+
+```output
+transfer 2000 rolled back
+balances 1000 500
+transfer 300 committed
+balances 700 800
+total 1500
+```
+
+Doosra program upar wale maane hue numbers se else branch model karta hai: 2 ms local, 8 ms replica round trip. Balance 100 se 90 hota hai.
+
+```java PacelcElseDemo.java run
+// Else branch: answer fast and stale, or wait and agree.
+public class PacelcElseDemo {
+    public static void main(String[] args) {
+        int primary = 90, replica = 100;
+        System.out.println("EL: ack in 2 ms, replica still " + replica);
+        replica = primary; // background replication catches up
+        System.out.println("EL: later replica=" + replica);
+        System.out.println("EC: ack in " + (2 + 8) + " ms, both copies 90");
+        System.out.println("one-at-a-time writes/s: EL " + (1000 / 2)
+                + " EC " + (1000 / 10));
+    }
+}
+```
+
+**Expected output**
+
+```output
+EL: ack in 2 ms, replica still 100
+EL: later replica=90
+EC: ack in 10 ms, both copies 90
+one-at-a-time writes/s: EL 500 EC 100
+```
+
+## Dry run
+
+Pehle program mein `transfer(2000)` dekhta hai ki `from` 1000 hai, 2000 se kam, isliye woh rollback wali line print karke kisi balance ko chhue bina wapas aa jaata hai; agli line 1000 aur 500 print karti hai. Phir `transfer(300)` check pass karta hai, 300 move karta hai, aur 700 aur 800 print karta hai. Total 1500 hi rehta hai, yahi woh invariant hai jise transaction bachaata hai. Doosre program mein latency path 2 ms mein acknowledge kar deta hai jabki replica abhi bhi purana 100 dikha raha hai; background replication ke baad hi woh 90 print karta hai, yahi bina nayi write ke badalne wali soft state hai. Consistency path 2 + 8 = 10 ms deta hai taaki jawab se pehle dono copies raazi ho jaayein, aur ek-ke-baad-ek rates 500 versus 100 writes per second print hoti hain.
 
 ## Common mistakes
 
-- Ek database ACID hai isliye poori system, ya do databases, ko ACID keh dena.
-- Consistency ka lafz niyam ke liye aur copies ke liye bina bole use karna.
-- Shaant dopahar ko CAP ka slogan bolna, jab koi partition hai hi nahi.
-- Else branch bhool jaana aur sirf split ki kahani dohraana.
-- 1 aur 0 ko milliseconds ya kisi company ka database mode keh dena.
-- CAP wala program yahan chala kar use PACELC ka proof kehna.
+- "Consistency" bolna bina yeh bataye ki matlab ACID rules hai ya copies ka raazi hona.
+- Multi-database system ko ACID bolna kyunki har database apne aap mein ACID hai.
+- "Eventually consistent" ko "kabhi consistent nahi" sunna, ya "ek second ke andar" wala woh vaada samajhna jo kisi ne kiya hi nahi.
+- Healthy network par CAP bolna aur PACELC ki else branch bhool jaana, jahan roz ka trade-off asal mein rehta hai.
+- Paise ke liye latency path chunna, phir primary ke replicate karne se pehle crash hone par acknowledged write kho dena.
+- Har jagah serializable isolation chunna bina aborts aur retries ka budget rakhe.
 
 ## Summary
 
-- **Else.** Partition na ho tab bhi latency aur consistency ka sauda rehta hai. Yahi naya hissa hai.
-- **Do lafz.** ACID ki consistency niyam hai. PACELC ki consistency copies ka milna hai.
-- **Lesson waits.** Consistent path 1 extra copy ka wait karta hai. Tez path 0 extra wait karta hai.
-- **Table.** ACID, BASE, aur CAP table mein hain, taaki unka alag poora lesson yahan na khule.
-- **Input badlo.** Do extra copies pe wait 2 hai. Page ka 1 us input pe galat hai.
+- **ACID local hai.** Ek transaction, ek database: atomic, rules maanne wala, bole gaye level tak isolated, commit ke baad durable.
+- **BASE ek stance hai.** Basically available, soft state, eventually consistent, aur "eventually" par koi built-in time bound nahi.
+- **Do consistencies.** ACID consistency matlab rules tootein nahi; PACELC consistency matlab copies raazi hon.
+- **Else branch.** Partition na ho tab bhi har replicated write par aap latency aur consistency trade karte ho.
+- **Labels per operation hain.** PA/EL ya PC/EC settings ke saath ek operation ko describe karta hai, poore product ko hamesha ke liye nahi.
+
+Agla chapter, consensus-quorum, dikhata hai ki majorities nodes ko ek leader aur ek log order par raazi kaise karti hain.
 
 ## Practice
 
-1. Partition nahi hai aur aap 0 extra wait ke baad ack dete ho. Yeh PACELC ki kaun si choice hai?
+1. Local commit 2 ms leta hai aur replica round trip 18 ms. Latency-path aur consistency-path acknowledgement times kya hain, aur ek-ke-baad-ek write rates kya hain?
 
 :::answer
-Else branch pe latency, consistency se pehle. Doosri copy peeche ho sakti hai. Is lesson ka consistent path 1 extra copy ka wait karta hai. 0 zyada sahi nahi hai. Woh tez choice hai. Koi split is jawab mein nahi hai, aur 0 milliseconds nahi hai.
+Latency path: lagbhag 2 ms, isliye 1,000 / 2 = 500 writes per second. Consistency path: 2 + 18 = 20 ms, isliye 1,000 / 20 = 50 writes per second. In assumptions mein wait das guna lamba hai.
 :::
 
-2. ACID ki consistency aur PACELC ki consistency ek wada kyun nahi hain?
+2. Ek transaction ek row ko do baar padhta hai aur dono baar wahi value paata hai, par doosre scan mein ek nayi matching row dikh jaati hai. Kaunsi isolation promise nibhi, aur kaunsi anomaly aayi?
 
 :::answer
-ACID ki consistency ek database ke niyam hai, jaise balance negative na ho. PACELC ki consistency ka matlab hai ki copies ek value dikhayein. Ek local ACID database badi system ke tez path ki ek copy ho sakta hai. Local lafz ko network pe mat kheenchon, aur do databases pe ek lock maan kar mat chalo.
+Maujooda rows ki repeatable read nibhi, isliye un rows ke liye yeh kam se kam Repeatable Read wala behaviour hai. Nayi matching row ek phantom hai; Repeatable Read par phantoms rukte hain ya nahi, yeh database par nirbhar karta hai, jabki Serializable is anomaly ko rokta ya ek transaction abort karta.
+:::
+
+3. PA/EL aur PC/EC ko poore sentences mein kholo.
+
+:::answer
+PA/EL: partition mein availability chuno; else, partition na ho toh consistency ke upar latency chuno. PC/EC: partition mein consistency chuno; else, tab bhi consistency chuno aur latency do.
+:::
+
+4. Ek primary sirf local commit ke baad write acknowledge karta hai, phir replicate karne se pehle crash ho jaata hai. Write gayab hai. Yeh kis choice ne kiya, aur jo data kho nahi sakte uske liye ilaaj kya hai?
+
+:::answer
+Else-branch latency choice ne yeh kiya: kisi replica ke paas write pahunchne se pehle jawab de diya. Jawab dene se pehle kam se kam ek replica ka acknowledgement wait karna (consistency path) ise theek karta hai, har aisi write par replica round trip ki keemat dekar.
 :::
 
 ## Interview Q&A
 
 :::qa
-PACELC, CAP ke baad kya jodta hai?
+PACELC, CAP mein kya jodta hai?
 ---
-CAP partition ke dauran availability aur consistency ka sauda hai. Partition woh katna hai jab do taraf baat nahi kar sakte. PACELC wahi P branch rakhta hai, aur else jodta hai: partition na ho to latency aur consistency ka sauda. Latency woh wait hai jo caller mehsoos karta hai. Is lesson mein tez path 0 extra wait hai aur consistent path 1 extra wait hai. Yeh naya sawal hai. Purana CAP program yahan dobara nahi chalta.
+Bolo: "CAP partition wala case sambhalta hai: messages paar na jaayein toh availability ya consistency. PACELC else branch jodta hai: partition na ho toh bhi replicated writes par main latency aur consistency trade karta hoon. Wahi else branch hai jahan zyadaatar systems zyadaatar time rehte hain."
 :::
 
 :::qa
-Shaant network pe E, L, aur C ka matlab kya hai?
+ACID aur BASE mein farq kya hai?
 ---
-E else hai, yani partition nahi hai. L latency hai, caller ko jaldi jawab. C consistency hai, copies pehle milen phir jawab. Yahan consistency ka matlab copies ka ek value dikhana hai, database ka niyam nahi. Is lesson mein L wala jawab 0 extra wait ke baad milta hai. C wala jawab 1 extra copy ke baad milta hai. Dono wait counts hain, milliseconds nahi. Input badlo to wait badlega.
+Bolo: "ACID ek database ke andar ek transaction ki pakki guarantees ka set hai. BASE replicas ke beech dheela stance hai: available raho, copies ko alag rehne do, aur bina built-in time bound ke eventually converge karo. Dono alag scope sambhalte hain, isliye ek seedha doosre ki jagah nahi leta."
 :::
 
 :::qa
-Consistency ek hi lafz hone se galatfehmi kaise hoti hai?
+Isolation levels ek-ek line mein kya hain?
 ---
-ACID mein consistency constraints ka naam hai, jaise balance negative na ho. CAP aur PACELC mein consistency copies ke agreement ka naam hai. Aap sirf consistent bolo to sunne wala soch sakta hai ki ek database ka niyam poori fleet pe lag gaya. Pehle scope bolo. Ek transaction, ek database: niyam. Kai copies: agreement. BASE eventual ko is doosre matlab ke paas rakho. Do databases pe ACID maan lena yahi galti hai, kyunki lock ek store se bahar apne aap nahi jaata.
+Bolo: "Read Committed dirty reads rokta hai par dobara padhne par naya data dikh sakta hai. Repeatable Read meri padhi rows ko stable rakhta hai, phantom behaviour database par nirbhar karta hai. Serializable kisi ek-ke-baad-ek order ke barabar hota hai, aur takraane wale transactions abort hokar retry maang sakte hain."
 :::
 
 :::qa
-1 aur 0 ko interview mein kaise bolo ge, bina company ka number banaye?
+Yahan "consistency" trap wala shabd kyun hai?
 ---
-Bolo ki yeh lesson assumption hai. Tez path caller ko 0 extra wait ke baad chhodta hai. Consistent path 1 extra copy tak wait karta hai. Koi partition nahi hai, isliye yeh else branch hai. Yeh milliseconds nahi hain. Agar sunne wala 2 extra copies maange, 1 mat dohrao. Wait 2 ho jaata hai. CAP wale refuse-writes program ko is sawal ka jawaab mat banao. Woh doosra model hai.
+Bolo: "ACID mein consistency ka matlab hai ek database ke andar ghoshit rules kabhi nahi tootte. CAP aur PACELC mein uska matlab hai copies ek hi value par raazi hon. Main hamesha pehle scope bolta hoon, kyunki dono vaade bilkul alag mechanisms se nibhte hain."
 :::
+
+:::qa
+Synchronous replication ki keemat kab dete ho?
+---
+Bolo: "Jab acknowledged write kho nahi sakti ya stale nahi padhi ja sakti, jaise balance update, toh main replica acknowledgement ka wait karke round trip deta hoon. Feeds ya counters jo thodi der peeche chal sakte hain, unke liye main locally jawab dekar background mein replicate karta hoon. Choice per operation hai, per product nahi."
+:::
+
+## Problems
+
+Is chapter ke peeche ke official docs:
+
+1. [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+2. [PostgreSQL MVCC introduction](https://www.postgresql.org/docs/current/mvcc-intro.html)
+3. [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
+4. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+5. [DynamoDB transaction APIs](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html)
+6. [DynamoDB global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)

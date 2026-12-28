@@ -1,162 +1,269 @@
 ---
-title: Indexing
+title: "Indexing"
 slug: indexing
 section: system-design
-description: Poori scan 10,000 fee rows chhuati hai, jabki index span ko 13 halving steps mein 1 row tak laata hai, aur har extra index insert pe ek write jodta hai.
-tags: [index, scan]
-code: none
+description: "B-tree versus LSM, composite aur covering aur partial indexes, selectivity, write cost aur UUID locality, 40 million rows ke depth aur size hisaab ke saath."
+tags: ["index","b-tree","lsm","uuid"]
+code: java
 ---
 
 ## Why it matters
 
-Lookup tab dheemi lagti hai jab database ek row dhoondhne ke liye poori table chhuaye. Interviewer yeh sunna chahta hai ki scan kitni rows chhuati hai, aur index kitna chhota raasta deta hai. Asli job mein screen badi table ke andar ek row maangti hai. Is lesson mein table `10,000` rows hai: poori scan `10,000` rows chhuati hai, jabki span ko `1` row tak aadha karte jaane mein `13` steps lagte hain.
+Bina thumb tabs wali dictionary ek shabd ke liye har page palatwati hai; tabs ke saath aap paas kood kar kuch entries scan karte ho. Database index wahi tabs hain: sorted side structure jo rows ki taraf ishaara karta hai, taaki lookup kuch pages chhue, poori table nahi.
+
+Tabs muft nahi hain. Har insert ko har index mein bhi likhna padta hai, aur index khud disk aur memory leta hai. Interviewer dono numbers chahta hai: read kitna tez hua, aur har write kya deta hai. Asli job mein yeh slow queries, `EXPLAIN` output aur migration reviews mein dikhta hai.
 
 ## Definition
 
-Index ek extra lookup structure hai jo reads tez karta hai aur disk space plus write time maangta hai. Full scan har row padhti hai, isliye table `500` rows ho to `500` aur `10,000` rows ho to `10,000` touches hoti hain. Primary key pehle se indexed hoti hai, isliye `id` se lookup ko alag index nahi chahiye.
+Index chune hue columns ki sorted copy aur har row ka pointer hai, jo database rakhta hai taaki matching rows bina table scan kiye mil jaayein. Primary key ke paas pehle se ek hai. Secondary index woh hai jo aap doosre column ya column combination ke liye jodte ho.
 
-Aap extra index tab jodte ho jab query doosre column (jaise `month`) pe filter kare. Har extra index insert aur update pe maintain hota hai: is lesson ki assumption mein 1 extra index matlab `2` writes per insert (row + index), aur 2 extra indexes matlab `3` writes. Agar `month` lookup rare hai aur inserts bahut zyada hain, to extra index bachata kam hai aur lagta zyada hai. Composite index `(month, student_id)` tab kaam aata hai jab queries dono columns pe saath filter karein, kyunki leftmost column prefix se hi range scan tez hoti hai.
+Chhota example: million-row users table par `WHERE email = 'a@x.com'` bina `email` index ke million rows scan karta hai, aur index ke saath kuch index pages chalta hai.
 
-| | Full scan | Index lookup |
+### B-tree versus LSM, ek table
+
+Zyadaatar relational indexes B-trees hain. Bahut se write-heavy stores uski jagah LSM tree (log-structured merge tree) use karte hain. Dono ulte saude karte hain.
+
+| Row | B-tree | LSM tree |
 | --- | --- | --- |
-| Kya hai | Har row ki sequential walk | Bachi span ko aadha karna (ya B-tree traverse) |
-| Lesson touches | Saari `10,000` rows | `13` halving steps (`10,000 -> 1`) |
-| Write cost | Koi extra index write nahi | Har extra index pe +1 write per insert |
-| Kab use karo | Saari rows chahiye ya table chhoti hai | Ek `id` ya `month` dhoondhna ho |
+| Write path | Sorted page wahi update; page split ho sakta hai | Memory mein append (memtable), sorted files flush, baad mein merge (compaction) |
+| Read path | Root se leaf tak chalo, kuch pages, current data | Memtable aur kai files check karo; sabse nayi version jeet-ti hai |
+| Write amplification | Beech ka: page splits aur random page writes | Samay ke saath zyada: compaction data baar-baar likhta hai |
+| Read amplification | Kam: row tak ek raasta | Zyada: kai files check ho sakti hain, bloom filters madad karte hain (yeh bloom-filters chapter mein seekhoge) |
+| Range scan | Natural: leaves sorted aur jude hain | Mumkin, lekin files ke paar merge mehenga hai |
+| Kab use karein | Read-heavy, mili-juli queries, relational default | Write-heavy ingestion jahan reads zyadaatar key se hon |
+| Aam galti | Random keys writes ko pages par bikhra deti hain | Compaction ka karz: merges peeche padein toh writes rukti hain |
+
+Kaunsa chunein? Aam taur par store aapke liye chunta hai: Postgres aur MySQL indexes B-trees hain; Cassandra aur RocksDB LSM-based hain. Aapka kaam jaanna hai ki aap kaunsa bill de rahe ho — read amplification, write amplification, ya dono.
+
+### Depth, fanout, aur lookup chhota kyun rehta hai
+
+B-tree page mein bahut si keys hoti hain, do nahi. Woh ginti fanout hai. Fanout 200 par har level pahunchaav ko 200 guna karta hai, isliye depth dheere badhti hai: karodon rows ko bhi mutthi bhar page reads chahiye, aur upar wale levels aam taur par memory mein baithe hote hain.
+
+Isliye "O(log n)" kam kehta hai: log ka base fanout hai, 2 nahi. Mehenga hissa chaal ke baad bikhri matching rows laana hai.
+
+### Composite indexes: equality pehle, range baad mein
+
+Composite index apne columns ke order mein sort karta hai: `(tenant_id, created_at)` pehle tenant se, phir har tenant ke andar time se sort karta hai. Queries leftmost prefix use kar sakti hain: `tenant_id = 7` chalta hai, `tenant_id = 7 AND created_at > X` aur behtar chalta hai, lekin akela `created_at > X` is index ko achhe se use nahi kar sakta, kyunki times sirf har tenant ke andar sorted hain.
+
+Column order ka rule: equality columns pehle, phir zyada se zyada ek range column, phir sort columns. `(tenant_id, status, created_at)` "tenant 7, status open, nayi pehle" ko order mein ek contiguous range ki tarah serve karta hai. Order ulta karo toh wahi query kahin zyada scan karti hai. Ek achha composite index aksar kai single-column indexes ki jagah le leta hai.
+
+### Covering aur partial indexes
+
+Covering index mein woh har column hota hai jo query ko chahiye, isliye database sirf index se jawab deta hai aur table row kabhi nahi laata. `INCLUDE` se payload columns jodna (Postgres) index ko chauda aur writes ko mehenga karta hai, isliye hot query ko cover karo, har query ko nahi.
+
+Partial index sirf condition se milti rows ko index karta hai, jaise `WHERE deleted_at IS NULL` ya `WHERE status = 'pending'`. Pending rows table ka 1% hain toh index lagbhag 1% size ka hai aur maintain karna tez rehta hai. Planner ke use karne ke liye query ko wahi condition kehni padti hai.
+
+### Selectivity aur cardinality
+
+Cardinality hai column ki kitni alag values hain; selectivity hai ek value rows ke kitne hisse se milti hai. Email ki cardinality zyada hai aur har value lagbhag ek row chunti hai: perfect index candidate. Boolean `is_active` jahan 90% rows true hain, 1,000,000 mein se 900,000 rows chunta hai; unhe index se laana scan se dheema hai, aur achha planner us index ko nazarandaaz kar dega.
+
+Index tab madad karta hai jab jawab chhota tukda ho; zyadaatar table ho toh scan sahi plan tha.
+
+### Write cost aur UUID locality
+
+Har index har insert aur indexed-column update par maintain hota hai. Paanch indexes ek insert ko row plus paanch index writes banate hain; har entry disk-cache bhi leti hai. Bina use ke indexes shudh tax hain; usage statistics dekho, jo kuch nahi padhta use gira do.
+
+Key ki shape tay karti hai inserts B-tree mein kahan girenge. Sequential ids dahine sire par append hote hain: ek garam page, behtareen cache locality. Random UUIDv4 keys kahin bhi girti hain, isliye inserts bikhre pages chhute hain, unhe split karte hain, aur cached pages bahar karte hain. UUIDv7 timestamp pehle rakhta hai, isliye nayi keys sequential ids ki tarah dahine sire ke paas sort hoti hain aur globally unique bhi rehti hain (yeh id-generation chapter mein seekhoge). Sauda: v7 lagbhag creation time bata deta hai, aur koi UUID 8-byte integer key jitna chhota nahi hai.
+
+### Failure modes aur unke ilaaj
+
+**Bahut zyada indexes.** Har ek har insert aur update par tax lagata hai; write throughput girta hai, reads mushkil se sudharte hain. Ilaaj: naam wali queries ke liye index karo, `EXPLAIN` se naapo, bina use ke indexes gira do.
+
+**Kam-selectivity index.** 90%-true boolean par index planner nazarandaaz karta hai lekin writes par phir bhi maintain hota hai. Ilaaj: chhota tukda chunta composite ya partial index, ya koi index nahi.
+
+**Galat composite order.** `(created_at, tenant_id)` "tenant 7, pichhla hafta" ko ek range ki tarah serve nahi kar sakta. Ilaaj: equality columns pehle, range column aakhir mein.
+
+**Index use nahi hua.** Column par function (`WHERE lower(email) = ...` bina matching expression index ke), type mismatch, ya aage wildcard `LIKE '%x'` sorted order ko hara deta hai. Ilaaj: jis expression ko query karte ho use index karo, types milao, aur substring search ke liye doosri structure use karo.
+
+**UUIDv4 fragmentation.** Random keys inserts bikhraati hain, pages split karti hain, index phulaati hain. Ilaaj: insert locality matter kare toh primary key ke liye UUIDv7 ya sequential ids.
+
+**Purane statistics.** Planner statistics se row counts ka andaaza lagata hai; purane stats wahan scan chunte hain jahan index jeet-ta, ya ulta. Ilaaj: auto-analyze chalu rakho aur sirf query nahi, plan dekho.
 
 ## Example
 
-Brute tarika hai bina secondary index ke har `month` query pe full table scan chalana. Screen sirf 1 row dikhati hai, par database ne pichhe `10,000` rows kholi hoti hain.
+### Estimation: depth, size, write cost
 
-Better tarika hai har column pe (yahan tak ki `id` pe dubara) index bana dena. Read fast ho jaati hai, par har insert pe duplicate `id` index aur unused indexes write amplification badha dete hain.
+40,000,000 rows aur fanout 200 lo. Leaf pages: 40,000,000 / 200 = 200,000. Unke parents: 200,000 / 200 = 1,000. Agla level: 1,000 / 200 = 5. Phir ek root. Isliye lookup lagbhag 4 pages chalta hai, root se leaf, aur root aur upar wale levels lagbhag hamesha cached hote hain.
 
-Optimal tarika hai primary key index ke saath sirf frequent query column (`month`) pe targeted B-tree index rakhna, jisse read `13` halving steps (aur real B-tree mein 2–3 page reads) mein ruk jaati hai aur write cost sirf `2` writes/insert tak seemit rehti hai.
+Index size: lagbhag 32 bytes per entry maano (key, pointer, overhead). 40,000,000 × 32 bytes ek index ke liye lagbhag 1.28 GB hai. Aise paanch indexes table se pehle lagbhag 6.4 GB hain.
 
-:::diagram
-title: Fee shelf ko aadha karna
-caption: Poori scan das hazaar fee rows mein se har row ko chhuati hai, jabki index span ko terah halving steps mein ek row tak laata hai.
-lane: fee clerk | poori shelf | index box
-:::
+Write cost: 5 secondary indexes ke saath 10,000 inserts per second par simple model 10,000 row writes plus 50,000 index-entry writes per second gin-ta hai. Read ki tez raftaar ko yahi bill haraana hai.
 
-Targeted secondary index aur query plan ka SQL contract aisa dikhta hai:
+Composite, covering aur partial cases ke liye asli SQL aisa dikhta hai. Yeh page database server nahi chalata, isliye fence ko copy-ready code samjho, live result nahi.
 
 ```sql illustrative
-CREATE TABLE fee_ledger (
-  fee_id     BIGINT PRIMARY KEY,
-  student_id BIGINT NOT NULL,
-  month      TEXT NOT NULL,
-  amount     INT NOT NULL
-);
+-- Equality first, range last; INCLUDE makes it covering.
+CREATE INDEX idx_orders_tenant_time
+  ON orders (tenant_id, created_at) INCLUDE (amount);
 
-CREATE INDEX idx_fee_month ON fee_ledger (month);
+EXPLAIN SELECT amount FROM orders
+WHERE tenant_id = 7 AND created_at > '2026-12-01';
 
-EXPLAIN SELECT fee_id, amount FROM fee_ledger WHERE month = '2026-04';
+-- Partial: only active rows, so re-registering email works.
+CREATE UNIQUE INDEX users_email_active
+  ON users (email) WHERE deleted_at IS NULL;
 ```
 
-Scan aur index lookup ka comparison JSON summary mein:
+### Code mein composite index
 
-```json
-{
-  "table_rows": 10000,
-  "full_scan_touches": 10000,
-  "binary_halving_steps": 13,
-  "writes_per_insert_with_1_extra_index": 2
+Yeh program `(tenant, day)` se sorted 12 entries rakhta hai, index leaves ki tarah, aur examined leaf entries gin-ta hai. Guess karo har query kitni examine karegi.
+
+```java CompositeIndexDemo.java run
+// Sorted by (tenant, day): a tenant range is contiguous.
+public class CompositeIndexDemo {
+    public static void main(String[] args) {
+        int[][] index = new int[12][2]; // {tenant, day}
+        int n = 0;
+        for (int tenant = 1; tenant <= 3; tenant++) {
+            for (int day = 1; day <= 4; day++) {
+                index[n][0] = tenant;
+                index[n][1] = day;
+                n++;
+            }
+        }
+        int examined = 0, matched = 0;
+        for (int[] e : index) { // tenant = 2 AND day >= 3
+            if (e[0] == 2 && e[1] >= 3) {
+                examined++; matched++;
+            }
+        }
+        System.out.println("tenant=2, day>=3: examined=" + examined + " matched=" + matched);
+        examined = 0; matched = 0;
+        for (int[] e : index) { // day = 4 alone: no leftmost prefix
+            examined++;
+            if (e[1] == 4) matched++;
+        }
+        System.out.println("day=4 alone: examined=" + examined + " matched=" + matched);
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Full table scan | 10,000 rows, no index on `month` | 10,000 row touches |
-| Binary halving model | Integer halving `10,000 -> 1` | 13 steps (`5000..1`) |
-| Real B-tree height | Fanout = 100 keys/page, 10,000 rows | ~2 to 3 page reads |
-| Write amplification | Row + `idx_fee_month` | 2 writes per insert |
-| Index memory footprint | ~32 B/entry × 10,000 rows | ~320 KB |
+**Expected output**
+
+```output
+tenant=2, day>=3: examined=2 matched=2
+day=4 alone: examined=12 matched=3
+```
+
+Doosra program insert locality model karta hai. Random-jaisi keys 100 pages ke beech koodti hain; time-ordered keys 10 inserts ek page par rehti hain, phir aage badhti hain.
+
+```java PageLocalityDemo.java run
+// Random keys scatter inserts; time-ordered keys append.
+public class PageLocalityDemo {
+    static int switches(boolean randomKeys) {
+        int prev = -1, count = 0;
+        for (int i = 0; i < 1000; i++) {
+            int page = randomKeys ? (i * 37) % 100 : i / 10;
+            if (prev != -1 && page != prev) count++;
+            prev = page;
+        }
+        return count;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("uuidv4-like inserts: page switches=" + switches(true));
+        System.out.println("uuidv7-like inserts: page switches=" + switches(false));
+    }
+}
+```
+
+**Expected output**
+
+```output
+uuidv4-like inserts: page switches=999
+uuidv7-like inserts: page switches=99
+```
 
 ## Dry run
 
-Maan lo `fee_ledger` mein `10,000` rows hain aur user `month = '2026-04'` maangta hai. Bina index ke full scan row 1 se 10,000 tak har row check karti hai. Index model mein span `10,000` se shuru hokar integer division se aadha hota hai: `5000, 2500, 1250, 625, 312, 156, 78, 39, 19, 9, 4, 2, 1` — kul `13` steps. Jab nayi fee row insert hoti hai, to database pehle table row aur primary key likhta hai, phir `idx_fee_month` update karta hai, yani total `2` writes.
+Pehla program: entries tenant-dar-tenant rakhi hain, har ek ke andar days 1 se 4, bilkul `(tenant, day)` sort. Tenant 2 aur day kam se kam 3 wali query contiguous jodi (2,3) aur (2,4) se milti hai, isliye 2 entries examine karti hai aur 2 match karti hai. Akeli day 4 wali query ke paas shuru karne ko leftmost prefix nahi hai, isliye model 3 matches dhoondhne ke liye saari 12 entries examine karta hai, har tenant se ek. Wahi index, wahi data; sirf query ki shape badli.
+
+Doosra program: 1,000 inserts. Random-jaisa page `(i * 37) % 100` pichhla page kabhi dohraata nahi (37 aur 100 ka saajha factor nahi), switches 999. Time-ordered `i / 10` har 10 inserts par badalta hai, switches 99. Model saral hai, disha asli: bikhre inserts thande pages chhute hain, ordered garam page dobara use karte hain.
 
 ## Common mistakes
 
-- Yeh maan lena ki screen pe 1 row dikhi to scan ne sirf 1 row chhui; scan ne saari `10,000` rows kholi.
-- `13` steps ko naapi hui millisecond latency kehna; yeh `10,000` ki halving ginti hai.
-- Primary key `id` pe ek aur redundant index jod dena.
-- Yeh bhoolna ki har extra index insert pe write cost badhata hai (`1` extra index = `2` writes).
-- Integer halving model ko real B-tree engine ka exact fanout samajh lena.
+- Har column ko "bas in case" index karna, phir sochna inserts dheeme kyun hue.
+- Range column ko composite index mein pehle rakhna, taaki equality range ko tang hi na kar sake.
+- Kam-cardinality flag ko akela index karke ummeed karna ki planner use 90% rows ke liye use karega.
+- `WHERE` mein column ko function mein lapetna aur ummeed karna ki plain index milega.
+- Write-heavy table par random UUIDv4 primary keys use karke page scatter ko nazarandaaz karna.
+- Primary key par duplicate index jodna, jo pehle se indexed hai.
 
 ## Summary
 
-- **Full scan.** `10,000` rows ki table mein bina index lookup saari `10,000` rows chhuati hai.
-- **13 halving steps.** `10,000` ko integer division se `1` tak aadha karne mein `13` cuts lagte hain.
-- **Primary key.** `id` pehle se indexed hai, isliye us par duplicate index nahi lagate.
-- **Write trade-off.** Ek extra index insert ko `2` writes banata hai, do extra indexes `3` writes.
-- **Workload fit.** Index tabhi jodo jab read queries us column pe frequent hon.
+- **Index writes dekar reads leta hai.** Sorted entries aur row pointers table scan ko kuch page reads bana dete hain, aur har insert har index maintain karta hai.
+- **B-tree versus LSM amplification ka chunaav hai.** B-trees ek raaste se padhte hain aur pages wahi update karte hain; LSM trees writes append karte hain aur compaction aur multi-file reads dete hain.
+- **Composite order matter karta hai.** Equality columns pehle, ek range column aakhir mein, leftmost prefix usable; `(tenant_id, created_at)` tenant-plus-time ko ek contiguous range ki tarah serve karta hai.
+- **Selectivity upyogita tay karti hai.** Ek-row email lookups ko indexes pasand hain; 90%-true flag ko nahi, aur covering ya partial indexes garam tukde ko aur chhota karte hain.
+- **Key ki shape locality hai.** 40,000,000 rows aur fanout 200 par lookup lagbhag 4 pages chalta hai aur ek index lagbhag 1.28 GB hai; UUIDv7 inserts ko dahine sire ke paas rakhta hai jahan UUIDv4 unhe bikhra deta hai.
+
+Aage databases-replication chapter is data ko doosri machines par copy karega, aur poochega ki copies ke pakadne ke dauraan readers kya dekhte hain.
 
 ## Practice
 
-1. `10,000` rows ki table pe full scan aur binary halving model mein kitni touches/steps lagti hain?
+1. Table mein 8,000,000 rows hain aur index fanout 200 hai. Kitne leaf pages, aur lookup lagbhag kitne levels chalta hai?
 
 :::answer
-Full scan saari `10,000` rows chhuati hai. Binary halving model `10,000` ko integer division se `1` tak aadha karne mein `13` steps (`5000, 2500, ..., 1`) leta hai.
+Leaf pages: 8,000,000 / 200 = 40,000. Parents: 40,000 / 200 = 200, phir 200 / 200 = 1 root. Isliye lagbhag 3 levels, root se leaf, upar wale levels aam taur par cached.
 :::
 
-2. Agar span `16` rows se shuru ho, to integer halving loop kitne steps lega?
+2. Index entry lagbhag 40 bytes ki hai aur table mein 25,000,000 rows hain. Ek index kitna bada hai, aur aise 4 indexes storage mein kitna lete hain?
 
 :::answer
-4 steps. Span `16 -> 8 -> 4 -> 2 -> 1` chalta hai, jo `4` cuts hain. Table size badalne par scan touches aur step count dono badalte hain.
+25,000,000 × 40 bytes = 1,000,000,000 bytes, ek index ke liye lagbhag 1 GB. Chaar lagbhag 4 GB lete hain, table se pehle, aur har ek har insert par maintain bhi hota hai.
 :::
 
-3. Jab `fee_id` pehle se primary key hai aur aap `month` pe ek index jodte ho, to har insert kitni writes karta hai?
+3. Queries ek `tenant_id` ke liye `status = 'open'` (rows ka 2%) filter karti hain, `created_at` se sorted. Ek index design karo aur column order samjhao.
 
 :::answer
-2 writes: ek table row (primary key ke saath) aur ek `month` index entry. Primary key ke liye alag teesri write nahi jodi jaati.
+`(tenant_id, status, created_at)`: dono equality columns pehle, phir sort column, taaki query time order mein ek contiguous range padhe. Open rows 2% ke paas rahein toh `WHERE status = 'open'` partial index doosra raasta hai.
+:::
+
+4. Inserts 6,000 per second chalte hain aur table mein 3 secondary indexes hain. Simple model mein kitni index-entry writes per second, aur kaunsa sawaal tay karta hai ki woh keemat ke layak hain?
+
+:::answer
+6,000 × 3 = 18,000 index-entry writes per second, plus 6,000 row writes. Woh tabhi layak hain jab naam wali queries har index ko itna use karein ki read ki bachat is write aur storage keemat ko hara de; usage statistics dekho.
 :::
 
 ## Interview Q&A
 
 :::qa
-Full table scan yahan itna mehnga kyun hai?
+B-tree index lookup ko tez kaise karta hai?
 ---
-Kyunki bina index ke database ko pata nahi hota ki target row kahan hai, isliye woh saari `10,000` rows padhta hai. Screen chahe sirf 1 row dikhaye, I/O aur CPU baaki `9,999` rows pe bhi kharch hota hai.
+Bolo: "Entries zyada fanout wale pages mein sorted hain, isliye har level pahunchaav ko guna karta hai. Fanout 200 par 40 million rows ko lagbhag 4 page reads chahiye, aur upar wale levels cached rehte hain. Keemat har write par sorted structure maintain karna hai."
 :::
 
 :::qa
-13 halving steps aur real B-tree index mein kya farq hai?
+B-tree ya LSM tree: asli farq kya hai?
 ---
-13 steps binary halving (`fanout = 2`) ka mental model hai. Real B-tree index ek page mein 100+ keys rakhta hai, isliye `10,000` rows ke liye sirf 2 se 3 page reads hi lagti hain.
+Bolo: "B-tree sorted pages wahi update karta hai, isliye reads ek raasta chalte hain aur writes bikhar sakti hain. LSM tree writes ko memory aur sorted files mein append karta hai, isliye writes tez hain lekin compaction data dobara likhta hai aur reads kai files check kar sakte hain. Yeh read amplification versus write amplification hai."
 :::
 
 :::qa
-Primary key pe doosra index kyun nahi jodte?
+Composite index mein columns ka order kaise rakhte ho?
 ---
-Primary key pehle se ek unique index ke saath aati hai. Usi column pe doosra index lookup speed nahi badhata, balki sirf disk space aur har insert/update pe extra write cost jodta hai.
+Bolo: "Equality columns pehle, phir zyada se zyada ek range column, phir sort columns. Index baayein se daayein sort karta hai, isliye sirf leftmost prefix search ko tang karta hai. Tenant equals, status equals, created_at range ek contiguous, ordered tukda hai."
 :::
 
 :::qa
-Extra secondary index kab skip karna chahiye?
+Index kab madad nahi karta?
 ---
-Jab us column pe queries bahut rare hon aur table write-heavy ho. Har extra index insert pe ek aur write maangta hai (2 extra indexes = 3 writes), jo write throughput ko slow kar sakta hai.
+Bolo: "Jab selectivity kharaab ho: value 90% rows se mile toh scan index se laane ko hara deta hai aur planner use nazarandaaz kar deta hai. Query column ko function mein lapete ya wildcard se shuru ho tab bhi fail hota hai. Aur har bina-use ka index phir bhi writes par tax lagata hai."
 :::
 
 :::qa
-Covering index read performance ko aur kaise tez karta hai?
+Primary key ke liye UUIDv4 ya UUIDv7?
 ---
-Agar query ke saare requested columns index mein hi maujood hon (index-only scan), to database ko main table heap page padhne ki zaroorat hi nahi padti, jisse random disk I/O aur kam ho jaati hai.
-:::
-
-:::qa
-Composite index mein column order kyun matter karta hai?
----
-B-tree index leftmost prefix rule follow karta hai. Agar index `(month, student_id)` par hai, to `WHERE month = '2026-04'` aur `WHERE month = '2026-04' AND student_id = 42` dono fast hain, par sirf `WHERE student_id = 42` index use nahi kar paata aur full scan pe gir sakta hai.
+Bolo: "UUIDv4 random hai, isliye inserts B-tree pages par bikharte hain, unhe split karte hain aur cache locality bigaadte hain. UUIDv7 timestamp se shuru hota hai, isliye inserts sequential ids ki tarah dahine sire ke paas girte hain aur unique bhi rehte hain. Main qubool karta hoon ki v7 lagbhag creation time bata deta hai."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke pages hain jin pe yeh course khada hai.
+Is course ke peeche ke official docs:
 
 1. [PostgreSQL indexes introduction](https://www.postgresql.org/docs/current/indexes-intro.html)
-2. [PostgreSQL B-Tree indexes](https://www.postgresql.org/docs/current/btree.html)
-3. [PostgreSQL EXPLAIN query plans](https://www.postgresql.org/docs/current/using-explain.html)
-4. [Amazon DynamoDB secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html)
-5. [Amazon RDS indexing best practices](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_BestPractices.html)
-6. [Redis indexing and sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/)
+2. [PostgreSQL B-tree indexes](https://www.postgresql.org/docs/current/btree.html)
+3. [PostgreSQL multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html)
+4. [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
+5. [PostgreSQL UUID type](https://www.postgresql.org/docs/current/datatype-uuid.html)
+6. [DynamoDB secondary indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html)

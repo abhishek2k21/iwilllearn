@@ -1,131 +1,247 @@
 ---
-title: Leader election
+title: "Leader election"
 slug: leader-election
 section: system-design
-description: Ek machine leader banti hai aur likhti hai, baaki padhte hain, aur lease ek baar khatam ho to ek election hota hai.
-tags: [lease, election, split-brain]
-template: concept
-code: none
+description: "Majority vote aur lease se ek writer chuna jaata hai, aur monotonic fencing token purane leader ko likhne se rokta hai."
+tags: ["lease", "election", "split-brain", "fencing"]
+code: java
 ---
 
 ## Why it matters
 
-Jab teen replicas ek hi register maintain karti hain aur do nodes ek saath write kar dein, to agla read kisi bhi ek value ko wapas de sakta hai — aap nahi bata sakte ki kaunsa write jeeta. Real systems mein conflicting history rokne ke liye ek waqt pe ek hi writer hona zaroori hai, isliye interviewer poochta hai ki write authority kaise enforce hoti hai. Is lesson mein ek leader likhta hai, baaki padhte hain, aur 10 second ki lease ek baar expire hone par sirf ek election hota hai.
+Ek microphone aur teen speakers samjho. Bolna sirf usi ko chahiye jiske haath mein mic hai; do log mic utha lein toh do speech ek saath sunegi. Tasveer sahi hai: kai machines reads de sakti hain, par ek kaam — primary copy likhna, raat ki billing — sirf ek ko karna chahiye.
+
+Election na ho toh primary crash par writer nahi bachega; cron job do jagah chale toh do writer banenge. Interviewer poochta hai leader kaise chunte ho *aur* purane ko likhne se kaise rokte ho. Asli job: database primary, job scheduler, etcd/ZooKeeper metadata service.
 
 ## Definition
 
-**Leader election** woh process hai jisme cluster ek machine ko writes coordinate karne ke liye chunta hai aur baaki machines readers ki tarah follow karti hain.
+**Leader election** matlab ek node, **leader**, ko woh kaam dena jo baaki ek saath nahi kar sakte. Baaki nodes **followers** hain. **Lease** matlab expiry ke saath leadership: renew karo, warna leadership kisi aur ko ja sakti hai. **Fencing token** har naye leader ke saath badhta hai; storage sabse bada accept kiya token yaad rakh kar chhote reject karta hai.
 
-**Lease** us write authority pe ek time-bound timer hai: agar timer bina renew hue khatam ho jaaye, to leader likhne ka haq kho deta hai aur naya election hota hai. Agar kabhi do nodes ek saath write kar dein, to usse **split brain** kehte hain.
+Is chapter ka golden rule yaad rakho: **timeout sirf shak kar sakta hai ki leader mar gaya, par purane leader ko likhne se sirf storage par laga fencing rokta hai.**
 
-Concrete numbers se dekho: 10-second ki lease mein normal renewal par election count `0` rehta hai, ek baar lease expire hone par `1` election hota hai, aur do concurrent writers hone par split-brain writer count `2` ho jaata hai.
+Chhota example: A token 41 se leader hai, freeze ho jaata hai, lease expire hoti hai, B token 42 se elect hokar likhta hai. A jaag kar 41 se likhta hai; storage 42 dekh chuka hai, write reject.
 
-## How it works
+### How it works
 
-### Lease aur renewal
+### Election ko majority chahiye
 
-Cluster leader ko ek fixed expiry wali lease deta hai (is lesson mein 10 seconds). Jab tak lease valid hai, sirf wahi node likh sakti hai; baaki nodes lease check karti hain, apna naam na dekh kar writes rok deti hain, aur chahein to apni copy se thodi stale reads serve karti rehti hain.
+`consensus-quorum` chapter ki voting math yahan tay karti hai ki leader kaun ban sakta hai. 3-node cluster mein majority `3/2 + 1 = 2` hai (integer division); 5-node mein 3. Candidate ko majority ke vote chahiye, isliye ek term mein do candidate nahi jeet sakte: do majority kam se kam ek node par overlap karti hain, aur woh node ek term mein ek hi vote deta hai.
 
-10 seconds khatam hone se pehle active leader lease renew kar leta hai taaki write authority bani rahe. Renewal koi election nahi hai — har renewal ko election ginne se count badhta rahega jabki leader kabhi badla hi nahi. Hamare baseline mein kaam chalte rehne par renewals election count ko `0` pe rakhte hain.
+Partition mein sirf majority side elect kar sakta hai; minority ko leadership chhodni padegi — ek hi leader ki keemat, `cap` wala CP choice. Even size bekaar hai: 4 nodes ko 3 vote chahiye, fault tolerance 3 nodes jitni (ek failure), isliye cluster odd size ke hote hain.
 
-### Ek expiry, ek election
+### Heartbeat, timeout, lease — teen alag cheezein
 
-Agar leader crash ho jaaye ya renew karna band kar de, to lease 10 seconds pe expire ho jaati hai aur cluster ek election chalata hai. Ek node jeetti hai, nayi lease leti hai, aur election count `1` ho jaata hai — yaani ek expiry pe ek election. Chalti lease ke beech koi heartbeat late aaye to uspe kabhi election mat chalao.
+**Heartbeat** sirf ping hai: "maine jawab diya." **Timeout** andaaza hai: "X second se jawab nahi, shayad mar gaya." Khamoshi se crash aur slow mein farak nahi pata — garbage-collection (GC) pause, atki disk, delayed network, sab crash jaise dikhte hain. Isliye timeout akela safety ke liye kaafi nahi.
 
-Yaad rakho ki **heartbeat** sirf ek liveness ping hai jo batata hai ki node ne jawab diya, jabki **lease** ek specific waqt tak likhne ka haq hai. Ek miss hua ping slow network ki wajah se bhi ho sakta hai; har missed ping pe elect karne se purani lease ke zinda rehte hi do nodes khud ko leader maan sakti hain.
+**Lease** is andaaze ko deadline wala contract bana deta hai: expiry se pehle renew karo, warna lease khatam hone par followers naya leader elect kar sakte hain. Chhoti lease tez failover deti hai par chhota GC pause bhi bekaar election kara deta hai; lambi stable hai par crash par leader der se milta hai. 10-second lease har 3 second mein renew ho toh crash lagbhag 3 se 10 second mein pakda jaata hai, election ka time uske upar.
 
-### Split brain
+### GC-pause wala jaal aur fencing token
 
-**Split brain** tab hota hai jab do leaders ek saath write karne lagte hain — jaise node A ki lease second 10 tak valid hai, par node B bina intezar kiye pehle hi write shuru kar de. Dono updates accept ho jaati hain, baad ke reads alag values dikha sakte hain, aur system ek single history kho deta hai (writer count = `2`). Iska seedha ilaj hai: purani lease poori tarah expire hone tak koi nahi likhega, aur us ek election ka winner hi agli lease lega. Agar do leases time pe overlap kar gayin, to protocol pehle hi fail ho chuka hai, chahe dono nodes healthy dikh rahi hon.
+Yahi failure seedhi lease ko todta hai. A ke paas second 10 tak lease hai. Second 8 par A GC pause mein freeze hota hai. Lease expire hoti hai, B bade token se elect hokar likhta hai. Second 14 par A jaagta hai, use lagta hai time guzra hi nahi, aur khud ko leader samajh kar likh deta hai. Do leaders ne likh diya: **split brain**.
 
-:::diagram
-title: One lease and one writer
-caption: Writer lease pakde hue hai aur sirf wahi likhta hai. Lease khatam hote hi readers ek election chalate hain, usse pehle koi naya writer nahi banta.
-lane: writer | lease | readers
-:::
+Likhne se pehle "kya main ab bhi leader hoon?" check bhi nahi bachaata, kyunki pause check aur write ke beech aa sakta hai. Ilaj fencing token hai, jo har write par storage khud check karta hai:
 
-Jab ek writer aur kai readers chahiye hon to lease chuno: heartbeats khamoshi pakadte hain, aur election hamesha lease expiry ka intezar karti hai taaki do writers kabhi overlap na hon. Yahan `10` seconds, `1` expiry, aur `1` election lesson assumptions hain, kisi specific product ka timer nahi — lease duration badlo to failover window bhi badal jaayegi.
+```text
+A leader, token 41 ---- GC pause ---- lease expire
+B elect, token 42 -> write(42) accepted, storage 42 yaad rakhta hai
+A jaaga, khud ko leader samjha -> write(41) REJECTED (41 < 42)
+```
 
-Dobara yaad rakho: ek leader likhta hai, followers padhte hain, renewal election nahi hai, ek expiry pe ek election hota hai, aur overlapping leases split brain banati hain jahan dono writes pe bharosa karna khatarnak hai.
+Token **monotonic** hona chahiye: har naye leader ko sabse bada token mile. Raft term, etcd revision, ya ZooKeeper sequential suffix — teeno chalenge, consensus inhe order karta hai. Ek leader ek token se kai baar likhta hai, isliye storage barabar token accept aur chhota reject karta hai.
 
-| | lease | heartbeat | split brain |
+Ek limit: fencing purana write tabhi rokta hai jab storage naya token dekh chuka ho; A ka write B ke pehle write se pehle pahunche toh storage ko pata hi nahi ki A purana hai. Jahan itna bhi nahi chalega, wahan write ko consensus se guzarna padega, jaise Raft log replication mein.
+
+### etcd aur ZooKeeper kaise karte hain
+
+Dono consensus par hain, isliye "leader kaun hai?" ka jawab bhi majority se tay hota hai.
+
+**ZooKeeper** mein har candidate **ephemeral sequential node** banata hai — ephemeral matlab session khatam hote hi ZooKeeper use delete kar deta hai, sequential matlab naam ke peeche badhta number judta hai. Sabse chhota number leader hai. Har follower sirf apne se pehle wale node ko watch karta hai, isliye leader ka node gayab ho toh poori bheed nahi, ek follower jaagta hai. Node session *timeout* par gayab hota hai, crash hote hi nahi.
+
+**etcd** mein leader key TTL (time to live) wali **lease** se judi hoti hai aur keepalive se renew hoti hai. Renewals rukein toh expiry key delete kar deti hai, watchers race karte hain. Key ki creation revision badhti rehti hai, isliye woh fencing token bhi ban sakti hai.
+
+| Sawaal | Sirf timeout | Sirf lease | Lease + fencing token |
 | --- | --- | --- | --- |
-| Kya hai | Likhne ka haq, ek waqt tak | Ping, node ne jawab diya | Do nodes dono likh rahe hain |
-| Lesson ginti | Ek expiry, phir ek election | Chhuta ping abhi election nahi | Do writer, do kahani |
-| Kab use karo | Jab ek writer chahiye | Jab khamoshi dekhni ho | Kabhi jaan kar nahi |
-| Kya intezar | Expiry ka waqt | Election se pehle lease khatam ho | Do lease ka overlap |
-| Common pitfall | Renew karna bhoolna | Lease zinda ho tab elect karna | Dono likhai maan lena |
+| Kya hai | Ping ruke toh elect karo | Renew na ho toh leadership expire | Lease, aur storage badhta token check karta hai |
+| Purana leader likhega? | Haan, agar woh sirf slow tha | Haan, lambe pause ke baad | Nahi, jab storage naya token dekh chuka ho |
+| Failover speed | Tez, aksar zyada jaldi | Lease ki lambai tak bandha | Lease ki lambai tak bandha |
+| Common pitfall | Slow bilkul dead jaisa dikhta hai | GC pause lease se lamba nikal jaata hai | Token diya, par storage check hi nahi karta |
 
-Hamesha write authority ke liye lease aur liveness monitoring ke liye heartbeat saath rakho, aur single election se pehle lease expiry ka intezar karo — overlapping leases ko kabhi successful failover mat samajhna.
+Correctness ke liye — paisa, primary write — lease + fencing, ya poora consensus chuno. Seedha timeout sirf bekaar duplicates ke liye theek hai, jaise do nodes ka ek reminder email bhejna.
+
+### Failure modes
+
+- **Split brain.** Partition ya pause se do nodes khud ko leader samajh lete hain. Majority voting ek term mein do *elected* leader rokta hai; fencing purane ke write ko storage tak pahunchne se rokta hai.
+- **Lease expiry se lamba GC pause.** Upar wala purana-leader write. Ilaj: storage par fencing token check, aur leader ka monotonic clock se expiry se pehle khud ruk jaana — madad karta hai, par akela kabhi kaafi nahi.
+- **Clock skew.** Wall clocks par expiry alag dikhegi. Expiry coordination service ke paas rakho; duration monotonic clock se naapo.
+- **Flapping.** Chhoti lease har hiccup par naya leader elect karati hai. Lease ke andar renew karo (10-second par har 3 second), asal pause dekh kar margin rakho.
+- **Minority partition mein leader nahi.** Yeh design hai, bug nahi: doosra raasta do leader hai. Kaam dono side chalna hi chahiye toh aage wala `crdts` chapter dekho.
+- **Downstream par fencing check hi nahi.** Jo token koi check na kare, woh kuch nahi bachaata. Wahan idempotency key use karo (`idempotency` chapter), taaki duplicate action be-nuksaan ho.
 
 ## Example
 
-Ghadi dekho. Second 0 pe node A ke paas lease hai. Expiry second 10 hai. Second 6 pe A renew karta hai. Aap elect nahi karte. Is window ki election ginti 0 hai.
+Pehle fencing check. Andaaza lagao kaun se write lagenge: A token 41 se, B 42 se, phir purana A 41 se, phir B 42 se.
 
-Phir A ruk jata hai. Lease ek baar expire hoti hai, second 10 pe. Aap ek election chalate ho. Node B jeetta hai aur akela writer banta hai. Baaki nodes padhte hain. Us expiry ki election ginti 1 hai.
+```java FencingStore.java run
+public class FencingStore {
+    static long highestToken = 0;
+    static String value = "(empty)";
 
-Agar A second 10 ke baad bhi likhe aur B bhi likhe, writer 2 hain. Yahi split brain hai. Bug dekhna ho to writers gino. Expiry dekhni ho to elections gino. Dono ginti alag hain.
+    // Storage accepts a write only if its token is not older than the newest seen.
+    static void write(String node, long token, String newValue) {
+        if (token < highestToken) {
+            System.out.println(node + " token " + token
+                    + " REJECTED, store already saw " + highestToken);
+            return;
+        }
+        highestToken = token;
+        value = newValue;
+        System.out.println(node + " token " + token + " accepted, value=" + value);
+    }
 
-Galat design teen chhute heartbeat pe elect karta hai, second 10 se pehle. Woh design 3 election bata sakta hai jab lease ab bhi valid hai. Lesson ki ginti use mana karti hai. Ek expiry, ek election.
+    public static void main(String[] args) {
+        write("A", 41, "balance=900");          // A is leader
+        write("B", 42, "balance=850");          // B elected after A's lease expired
+        write("A", 41, "balance=900 (stale)");  // A wakes from its pause
+        write("B", 42, "balance=800");          // same leader, same token: fine
+        System.out.println("final value=" + value);
+    }
+}
+```
 
-Khud try karo. Lease do baar expire hoti hai aur koi renew nahi karta. Kitni elections hain?
+**Expected output**
 
-:::answer
-2. Har expiry ek election hai. Do expiry, do election. Beech mein renewal hoti to teesri election nahi judti, kyunki wahi writer lease pakde rehta. Renewal us window ko 0 pe chodti hai.
-:::
+```output
+A token 41 accepted, value=balance=900
+B token 42 accepted, value=balance=850
+A token 41 REJECTED, store already saw 42
+B token 42 accepted, value=balance=800
+final value=balance=800
+```
+
+Line by line: `highestToken` storage ki yaad hai ki sabse naya leader kaun sa dekha. `if` hi poora fence hai — chhota token, write reject. Barabar token chal jaata hai, kyunki ek leader ek term mein kai baar likhta hai. (Output haath se trace kiye gaye hain; logic chhota hai.)
+
+Doosra, partition mein elect kaun kar sakta hai. 3-node cluster `[A]` aur `[B, C]` mein bant jaata hai.
+
+```java QuorumElection.java run
+public class QuorumElection {
+    static boolean canElect(int reachable, int total) {
+        return reachable >= total / 2 + 1; // a majority must be reachable
+    }
+
+    public static void main(String[] args) {
+        System.out.println("3 nodes, majority=" + (3 / 2 + 1));
+        System.out.println("partition [A] can elect: " + canElect(1, 3));
+        System.out.println("partition [B,C] can elect: " + canElect(2, 3));
+        System.out.println("5 nodes, majority=" + (5 / 2 + 1));
+        System.out.println("partition of 2 can elect: " + canElect(2, 5));
+        System.out.println("partition of 3 can elect: " + canElect(3, 5));
+    }
+}
+```
+
+**Expected output**
+
+```output
+3 nodes, majority=2
+partition [A] can elect: false
+partition [B,C] can elect: true
+5 nodes, majority=3
+partition of 2 can elect: false
+partition of 3 can elect: true
+```
+
+## Dry run
+
+`FencingStore` mein A ka pehla write `highestToken` ko 41 kar deta hai. B ka write use 42 kar deta hai. A ka purana write ab `41 < 42` check par fail hota hai aur kuch nahi badalta — split brain A ke dimaag mein hua, data tak kabhi pahuncha hi nahi. B ka doosra write 42 ke saath phir pass hota hai, aur final value B ki `balance=800` hai.
+
+`QuorumElection` mein `3 / 2 + 1 = 2` aur `5 / 2 + 1 = 3` hai. Akela A khud ko elect nahi kar sakta, isliye healthy minority leader bhi hatega. Agla leader sirf `[B, C]` bana sakta hai, A se bade token ke saath — yahi fence ko kaam karata hai.
 
 ## Common mistakes
 
-- Heartbeat chhootne pe elect karna jab lease ab bhi valid ho. Teen chhute ping second 10 se pehle election nahi hain.
-- Purane leader ko likhne dena jab lease khatam ho chuki ho.
-- Renewal ko nayi election ginna. Second 6 wali renewal ginti 0 hai.
-- Lesson ke 10 second ko kisi product ka naapa hua timeout kehna.
-- Do overlap karti lease ki dono likhai maan lena. Writer 2 split brain hai.
+- **Sirf missed heartbeat par elect karna.** Slow aur dead ek jaise dikhte hain; do leader ban jaayenge. Majority voting aur lease use karo.
+- **Lease ko hi safety samajh lena.** Lease se lamba pause purane leader ko zinda kar deta hai. Fencing token lagao, storage se check karao.
+- **Token dena par check koi na kare.** Check usi resource ke andar hona chahiye jiski hifazat hai, write ke saath atomically.
+- **Even-size cluster.** 4 nodes bhi ek hi failure jhelte hain jaise 3, par vote 2 ki jagah 3 chahiye. 3 ya 5 rakho.
+- **Lease zyada chhoti.** Har GC pause election ban jaata hai. Lease asal pause aur network delay dekh kar margin ke saath rakho.
+- **Minority ki unavailability ko bug samajh kar theek karna.** Dono side ko lead karne dena split brain hi hai, bas extra steps ke saath.
 
 ## Summary
 
-- **Ek writer.** Lease jis node ke paas hai wahi likhta hai, baaki nodes sirf padhte hain.
-- **Renewal.** Second 6 ki renewal wahi leader rakhti hai aur election ki ginti 0 rehti hai.
-- **Ek expiry.** Second 10 pe lease ek baar khatam ho to aap ek election chalate ho, ginti 1.
-- **Split brain.** Do leader jo dono likhen, writer 2, aapke paas do kahani chhod dete hain.
-- **Heartbeat.** Ping lease nahi hai. Teen chhute ping pe elect mat karo jab 10 second ab bhi bache hon.
+- Leader election ek node ko woh kaam deta hai jo sirf ek kar sakta hai; followers intezaar karte hain, aur lease bina renewal ke leadership ki hadd bandhti hai.
+- Candidate ko majority (`floor(N/2) + 1`) chahiye, isliye partition mein sirf majority side elect kar sakta hai, aur even-size cluster ek node bekaar karta hai.
+- Timeout sirf maut ka shak karta hai — slow aur dead mein farak pata nahi chalta — isliye timeout akela ek writer ki guarantee kabhi nahi de sakta.
+- Lease se lamba GC pause purana leader bana deta hai; monotonic fencing token, jo storage har write par check karta hai, uske write reject kar deta hai.
+- ZooKeeper ephemeral sequential node use karta hai (sabse chhota leader, apne se pehle wale ko watch karo); etcd leader key ko lease se jodta hai jo expiry par use delete kar deti hai.
+
+Agla `bloom-filters`: "likh kaun sakta hai?" se "kya yeh item set mein pakka nahi hai?"
 
 ## Practice
 
-1. Lease ek baar expire hoti hai aur koi renew nahi karta. Kitni elections chalti hain, aur renewal kya badalti?
+1. 5-node cluster 2 aur 3 ke side mein bant jaata hai, aur purana leader 2 wale side par hai. Leader kaun elect kar sakta hai, aur purane leader ko kya karna hoga?
 
 :::answer
-1 election. Is lesson mein ek expiry ka matlab ek election hai. Expiry se pehle, jaise second 6 pe, renewal hoti to nayi election ki ginti 0 rehti, kyunki wahi writer lease pakde rehta. Renewal ko election ki ginti mein mat jodo. Do expiry hon to elections 2 hoti hain.
+5 ki majority `5 / 2 + 1 = 3` hai, isliye sirf 3 wala side elect kar sakta hai. Purana leader majority se renew nahi kar sakta; lease expire hote hi use hatna hoga, chahe healthy ho. Uska token naye leader se purana hai, isliye storage uske write reject karega.
 :::
 
-2. Do nodes ke paas ab bhi lease hai aur dono likhai maan lete hain. Failure kya hai, writers kitne hain?
+2. Lease 15 second ki hai aur leader har 5 second mein renew karta hai. Leader crash ho jaata hai. Followers lagbhag kitni der mein elect kar sakenge, best aur worst case mein?
 
 :::answer
-Failure split brain hai, aur writer 2 hain. Baad ka read koi bhi likhai de sakta hai, isliye ek kahani nahi banti. Aapko ek lease khatam hone ka intezar karna chahiye tha, second 10 tak, phir ek election. Jo lease time pe overlap karein, wahi bug hai.
+Worst case: renew ke turant baad crash hua, toh poore 15 second bache hain. Best case: renew due hone se just pehle crash hua, aakhri renew ke lagbhag 10 second baad, toh lagbhag 5 second bache hain. Election ka time is intezaar ke upar alag lagega.
+:::
+
+3. Storage token 17 aur phir 19 wale write accept kar chuka hai. Ab token 18, 19, aur 20 wale write isi order mein aate hain. Kaun se accept honge?
+
+:::answer
+Token 18 reject hoga, kyunki storage 19 dekh chuka hai aur `18 < 19` hai. Token 19 accept hoga — wahi leader dobara likh raha hai. Token 20 accept hokar naya sabse bada ban jaayega, isliye uske baad 19 ya usse chhota token wala har write reject hoga.
+:::
+
+4. Leader ki lease 10 second ki hai. Woh GC pause mein 25 second freeze hota hai, phir jaag kar likhne se pehle coordination service se check karta hai: "kya main ab bhi leader hoon?" Kya yeh check kaafi hai? Kyun, ya kyun nahi?
+
+:::answer
+Yahan check madad karega — use pata chal jaayega ki lease gayi — par aam taur par yeh kaafi nahi hai. Pause check aur write ke beech mein bhi aa sakta hai, toh jawab istemal hote-hote purana ho jaata hai. Safety ke liye write ke time storage se fencing token check hona chahiye.
 :::
 
 ## Interview Q&A
 
 :::qa
-Lease aur heartbeat mein farq kya hai?
+Leader ko dead kehne ke liye timeout kaafi kyun nahi hai?
 ---
-Heartbeat ek ping hai. Node ne jawab diya, itna pata chalta hai. Lease likhne ka haq hai jo ek waqt tak chalta hai. Is lesson mein woh waqt 10 second hai, second 0 se second 10 tak. Chhuta ping election shuru nahi karta jab tak lease valid hai. Teen chhute ping second 10 se pehle teen election nahi hain. Aap pehle expiry ka intezar karte ho, phir ek election chalate ho. Dono ko ek hi cheez kehna galat design hai.
+Say: "Khamoshi se crash aur slow mein farak nahi pata chalta — GC pause ya delayed network bilkul crash jaisa dikhta hai. Timeout sirf shak paida karta hai, isliye sirf missed heartbeat par elect karne se do leader ban sakte hain. Main election ke liye majority voting aur lease, aur safety ke liye fencing token jodta hoon."
 :::
 
 :::qa
-Is lesson mein split brain kya hai?
+Split brain kya hai, aur use rokte kaise ho?
 ---
-Do leader ek saath likhte hain. Node A ki lease second 10 tak chal rahi ho aur node B bhi update maan le, to baad ka read koi bhi value dikha sakta hai. Aap ek kahani nahi chun sakte. Writers ki ginti 2 ho jati hai. Marammat yeh hai ki purani lease bite, aur us ek election ka winner hi agla writer bane. Overlap ko theek mat samajhna.
+Say: "Split brain matlab do nodes dono khud ko leader samajh kar dono likh dein, aam taur par partition ya lambe pause ke baad. Majority voting se ek term mein sirf ek side leader elect kar sakta hai. Phir fencing token purane leader ke write ko storage par lagne se rok deta hai."
 :::
 
 :::qa
-Renewal election kyun nahi hai?
+Fencing token kya hai aur woh check kahan hota hai?
 ---
-Renewal wahi leader ko aur waqt deti hai. Writer nahi badla, isliye election ki ginti nahi badalti. Is lesson mein second 6 ki renewal us window ko 0 nayi election pe chodti hai. Har renew pe elect karoge to ginti badhegi jabki haq wahi machine ke paas hai. Election tab hoti hai jab lease expire ho, ek expiry pe ek baar, second 10 pe ginti 1.
+Say: "Yeh har naye leader ko diya jaane wala strictly badhta number hai, jaise Raft term ya etcd revision. Har write use saath le jaata hai, aur storage sabse bada accept kiya token yaad rakh kar usse chhote reject kar deta hai. Check storage ke andar hi, write ke saath atomically hona chahiye — jo token koi check hi na kare, woh kuch nahi bachaata."
 :::
 
 :::qa
-Do lease overlap karen to aap kya karte ho?
+ZooKeeper aur etcd leader kaise elect karte hain?
 ---
-Aap dono likhai band karte ho. Overlap ka matlab split brain hai, writer 2, chahe dono nodes theek lagen. Koi naya write tab tak nahi chalta jab tak ek hi lease bache. Phir ek election hoti hai aur jeetne wala akela likhta hai. 10 second wala number is overlap ko prove nahi karta. Woh sirf is lesson ka timer hai. Do expiry, bina renewal, do election hoti hain.
+Say: "ZooKeeper mein candidate ephemeral sequential node banate hain, sabse chhota number leader hota hai, har follower sirf apne se pehle wale ko watch karta hai; session timeout par leader ka node gayab hota hai aur ek follower jaagta hai. etcd mein leader key lease se judi hoti hai; expiry use delete kar deti hai taaki watchers race karein. Dono consensus par hain, natija majority se tay hota hai."
 :::
+
+:::qa
+Lease ki duration kaise chunte ho?
+---
+Say: "Yeh failover speed aur stability ka trade-off hai: chhoti lease tez failover deti hai par har GC pause par naya leader elect kara deti hai. 10-second lease har 3 second mein renew ho toh crash 3 se 10 second mein pakda jaata hai. Main use asal pause dekh kar margin se rakhta hoon, safety ke liye fencing par bharosa karke."
+:::
+
+## Problems
+
+Official docs, aur primary etcd/ZooKeeper docs:
+
+1. [Redis distributed locks](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/)
+2. [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
+3. [Redis cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+4. [Redis EXPIRE](https://redis.io/docs/latest/commands/expire/)
+5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+6. [PostgreSQL warm standby](https://www.postgresql.org/docs/current/warm-standby.html)
+7. [etcd API: lease aur keepalive](https://etcd.io/docs/v3.5/learning/api/)
+8. [ZooKeeper recipes: lock aur leader election](https://github.com/apache/zookeeper/blob/master/zookeeper-website/app/pages/_docs/docs/_mdx/developer/recipes.mdx)

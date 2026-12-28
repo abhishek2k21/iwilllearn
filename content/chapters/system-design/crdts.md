@@ -2,168 +2,274 @@
 title: "CRDTs"
 slug: crdts
 section: system-design
-description: "Conflict-free Replicated Data Types: G-Counter, PN-Counter, OR-Set, aur lock-free multi-region convergence."
-tags: ["crdt","merge","replica"]
-code: none
+description: "Conflict-free Replicated Data Types: replicas bina lock ke local likhte hain aur merge pakka ek hi state deta hai — G-Counter, PN-Counter, OR-Set, aur LWW ki hadd."
+tags: ["crdt", "merge", "replica"]
+code: java
 ---
 
 ## Why it matters
 
-Multi-region apps aur offline-first mobile clients (jaise collaborative notes, shopping carts, ya global like counters) har write ke liye cross-region lock ya Raft consensus ka wait nahi kar sakte—kyunki 150 ms cross-ocean RTT aur network partitions UX tod dete hain. Lekin agar do regions bina lock ke ek hi scalar counter update karein, toh Last-Write-Wins (LWW) ek update ko silent tarike se overwrite kar deta hai. CRDTs (Conflict-free Replicated Data Types) aise data structures hain jo locally bina lock ke update hote hain aur kisi bhi order mein merge karne par mathematically exact same state par converge karte hain.
+Do dukaan-daar samjho, ek hi stock register, aur beech ki phone line band. Har ek sirf apne column mein likhta hai. Line wapas aaye toh har column ka bada number le lete hain — koi entry nahi khoyi, kisi ko intezaar nahi karna pada. Counter CRDT ke liye tasveer sahi hai.
+
+Yeh na ho toh multi-region write par har click par cross-region lock ya consensus chahiye, ya concurrent updates ek-doosre ko overwrite karte hain. Interviewer poochta hai partition mein replicas write kaise lein aur baad mein agree kaise karein. Asli job: offline-first app, collaborative editor, cart, like counter.
 
 ## Definition
 
-CRDT (Conflict-free Replicated Data Type) ek replicated data structure hai jise multiple replicas independently modify kar sakti hain aur bina central coordination ke deterministically merge kar sakti hain.
+**CRDT** (Conflict-free Replicated Data Type) ek aisi data structure hai jiske replicas bina coordination ke alag-alag update ho sakte hain, aur baad mein merge hokar pakka ek hi state dete hain. Yeh `cap` chapter ka AP side hai, merge rule aise design kiya gaya ki conflict bane hi na.
 
-State-based CRDT (CvRDT) ka `merge(A, B)` function teen mathematical properties satisfy karta hai: **Commutative** (`merge(A, B) = merge(B, A)`), **Associative** (`merge(merge(A, B), C) = merge(A, merge(B, C))`), aur **Idempotent** (`merge(A, A) = A`). Is wajah se agar gossip messages duplicate hon ya out-of-order aayein, toh bhi saari replicas identical final state par pahunchti hain.
+Is chapter ka golden rule yaad rakho: **merge commutative, associative, aur idempotent hona chahiye** — `merge(A, B) = merge(B, A)`, grouping se farak na pade, aur `merge(A, A) = A`. Tab ek jaise updates dekhne wale replicas ki state ek hogi, message order aur duplicate jo bhi hon: strong eventual consistency.
 
-Common CRDTs mein **G-Counter** (har replica ka alag slot, merge mein `max(A[i], B[i])`), **PN-Counter** (do G-Counters: increments `P` aur decrements `N`, value = `sum(P) - sum(N)`), aur **OR-Set** (Observed-Remove Set, jahan har add ko unique tag milta hai aur remove sirf observed tags ko tombstone karta hai) shamil hain.
+Chhota example: replica A likes sirf slot A mein ginta hai, replica B sirf slot B mein. A dikhata hai `[4, 0]`, B dikhata hai `[0, 3]`. Merge har slot ka bada number leta hai: `[4, 3]`, total 7. Koi increment nahi khoya.
 
-Requirement yeh hai: multi-region ya offline writes ko local speed (~1 ms) par accept karo, aur concurrent updates ko bina data loss ke converge karo.
+### How it works
+
+### G-Counter aur PN-Counter
+
+**G-Counter** (grow-only counter) mein har replica ka ek slot hota hai; replica sirf apna badhata hai, value slots ka sum hai, merge har slot ka maximum leta hai — commutative, associative, idempotent. Seedha scalar dono tarah fail hota hai: max se concurrent increment khota hai, sum se dobara aayi state double-count hoti hai.
+
+**PN-Counter** decrement ke liye do G-Counter rakhta hai: `P` increments ke liye, `N` decrements ke liye, value `= sum(P) - sum(N)`. Slots sirf badhte hain, isliye merge har slot par max hi rehta hai; value phir bhi ghat sakti hai kyunki `N` badhta hai.
+
+Keemat: har replica ka ek slot, state `O(R)`. 5 regions, 8-byte slots par PN-Counter ke raw numbers `2 × 5 × 8 = 80` bytes hain, encoding se pehle. Slots laakhon devices se key karna tabahi hai — slot region ke naam rakho, user ke nahi.
+
+### OR-Set: add-wins banam remove-wins
+
+Set zyada mushkil hai: ek replica `sku-9` add kare, doosra usi time remove kare toh? **OR-Set** (Observed-Remove Set) har add ko unique tag deta hai. Remove sirf *dekhe hue* tags ko tombstone karta hai. Concurrent add ka naya tag remover ne dekha hi nahi, isliye woh merge mein bach jaata hai: item rehta hai. Yeh **add-wins** semantics hai, standard OR-Set behaviour — cart woh item rakhta hai jo kisi ne offline dobara add kiya.
+
+Doosra raasta **remove-wins** hai, jahan concurrent remove concurrent add ko hara deta hai. Dono mein se koi "sahi" nahi hai; yeh alag product faisle hain. Galti yeh hai ki faisla saaf-saaf na liya jaaye. Jo bhi chuno, tombstone jama hote hain taaki purana replica item zinda na kar de: din ke 10,000 cart edits matlab hafte ke lagbhag 70,000 tag. Collect tabhi karo jab har replica ne remove dekh liya ho (causal stability) — andha 7-din TTL unsafe hai agar replica zyada din offline reh sakta hai, kyunki uska purana add item zinda kar dega.
+
+### LWW: lubhaavna shortcut aur uske jaal
+
+**Last-Write-Wins (LWW) register** ek value aur ek timestamp rakhta hai; merge bada timestamp rakhta hai, barabari par replica id se faisla hota hai taaki sab replicas ek hi winner chunein. Yeh sahi CRDT hai, par nuksaan wala. Do concurrent writes mein ek chup-chaap gir jaata hai — scalar mein rakhe counter ke liye yahi khoya hua increment hai (dono replicas 2 padhte hain, dono 3 likhte hain, merged value 4 ki jagah 3).
+
+Usse bura, LWW wall clock par bharosa karta hai. A ki clock 500 ms aage ho toh uske purane write ka timestamp bada hoga aur woh B ke asal naye write ko hara dega. Clock skew "last" ko "jiski clock tez" bana deta hai. LWW wahi theek hai jahan concurrent update khona chalega, jaise display name; counter, cart, balance ke liye nahi.
+
+### State-based banam operation-based
+
+| Sawaal | State-based (CvRDT) | Operation-based (CmRDT) |
+| --- | --- | --- |
+| Kya travel karta hai | Poori state (ya uska delta) | Har operation, jaise "+1" ya "add sku-9 tag t7" |
+| Merge rule | Commutative, associative, idempotent merge | Concurrent operations ko commute karna hoga |
+| Delivery chahiye | Koi bhi order, duplicate be-nuksaan | Reliable causal delivery: operation unke baad aaye jin par woh nirbhar hai |
+| Common pitfall | State replicas aur tombstones ke saath badhti hai | Transport ko causal order dena hoga; khoya operation matlab khoya update |
+
+State-based chuno jab gossip par maaf karne wala sync chahiye; operation-based jab bandwidth matter kare aur transport causal delivery de. Delta-state sirf badli state bhejta hai, beech mein.
+
+### Failure modes
+
+- **Hard invariant toot jaata hai.** PN-Counter `balance >= 0` enforce nahi kar sakta: do partitioned regions dono 100 dekhte hain, dono 80 ka withdrawal le lete hain, aur merged balance -60 ho jaata hai. Seat oversell bhi wahi shape hai. Hard limit ko coordination chahiye — consensus ya leader (`leader-election` chapter), CRDT nahi.
+- **Tombstone growth.** OR-Set ke remove tag hamesha ke liye chhod jaate hain jab tak collect na hon, aur jaldi collect karo toh deleted item zinda ho jaata hai. Causal stability pakki hone ke baad hi collect karo.
+- **Replica-id explosion.** Slots device ya user se key hon toh har counter laakhon entries le ghumega. Pehle region ya server replica par aggregate karo.
+- **LWW clock skew.** Tez clock har conflict jeet-ti hai, woh bhi jo use haarna chahiye tha. Jahan concurrent write khona dukhta hai, wahan LWW kabhi mat use karo.
+- **Partition mein stale reads.** Convergence eventual hai: jab tak replicas state exchange na karein, har ek apna local view dikhata hai. Yeh `cap` chapter wala AP sauda hai, bug nahi — par product ko use jhelna padega.
+- **Merge idempotent na ho.** Wahi state dobara milne se value badal jaaye toh duplicate gossip double-count karega. `merge(A, A) = A` ko alag se test karo, jaise neeche wala example karta hai.
 
 ## Example
 
-Brute ka matlab pehla seedha tarika hai. Brute design mein saare regions har counter increment ya cart edit ke liye ek single primary region (`us-east-1`) se distributed lock lete hain. Europe aur Asia ke users ko har click par 120–180 ms RTT lagta hai aur partition par writes fail ho jaati hain.
+Pehle PN-Counter merge, teen tarah check: seedha, ulta (commutative), purani state se dobara (idempotent). Pehle value ka andaaza lagao.
 
-Better ka matlab ek step aage hai, lekin ek kharabi ke saath. Better design mein har region locally ek scalar value (`likes = 5`) likhta hai aur Last-Write-Wins (timestamp) se sync karta hai. Agar US aur India ek hi pal mein `likes` ko `2` se `+1` aur `+1` karein, toh dono `3` likhte hain aur merge ke baad `3` bachta hai—ek increment hamesha ke liye kho jaata hai.
+```java PnCounterMerge.java run
+import java.util.Arrays;
 
-Optimal ka matlab CRDT state vectors hai: PN-Counter per-replica counts rakhta hai aur OR-Set unique element tags rakhta hai, jisse concurrent updates `merge()` mein 100% preserve hoti hain. Neeche diya gaya diagram multi-region local write aur deterministic merge dikhata hai.
+public class PnCounterMerge {
+    // P = increments per replica, N = decrements per replica.
+    static long[] merge(long[] a, long[] b) {
+        long[] out = new long[a.length];
+        for (int i = 0; i < a.length; i++) {
+            out[i] = Math.max(a[i], b[i]); // per-slot max: the whole merge rule
+        }
+        return out;
+    }
 
-:::diagram
-title: Replicas write locally and merge deterministically
-caption: Replica A and Replica B accept local updates without locks, then exchange state via gossip and merge with element-wise max or set union.
-lane: Replica A (Local Write) | Gossip Sync | Replica B (Local Write) | Converged State (Max / Union)
-:::
+    static long value(long[] p, long[] n) {
+        long total = 0;
+        for (int i = 0; i < p.length; i++) {
+            total += p[i] - n[i];
+        }
+        return total;
+    }
 
-Neeche ek realistic PN-Counter aur OR-Set CRDT state payload contract hai jo 3 regions (`us`, `eu`, `ap`) ke beech sync hota hai:
+    public static void main(String[] args) {
+        long[] pA = {4, 0, 2}, nA = {1, 0, 0}; // replica A's view
+        long[] pB = {2, 3, 2}, nB = {0, 1, 0}; // replica B's view
+        System.out.println("value A=" + value(pA, nA));
+        System.out.println("value B=" + value(pB, nB));
 
-```json
-{
-  "key": "cart:usr_42",
-  "pnCounter": {
-    "P": { "us": 3, "eu": 2, "ap": 0 },
-    "N": { "us": 1, "eu": 0, "ap": 0 },
-    "computedValue": 4
-  },
-  "orSet": {
-    "adds": { "sku-9": ["tag_us_101", "tag_eu_204"] },
-    "tombstones": ["tag_us_101"]
-  }
+        long[] pAB = merge(pA, pB), nAB = merge(nA, nB);
+        long[] pBA = merge(pB, pA), nBA = merge(nB, nA);
+        System.out.println("merged P=" + Arrays.toString(pAB)
+                + " N=" + Arrays.toString(nAB) + " value=" + value(pAB, nAB));
+        System.out.println("merge(B,A) same value=" + value(pBA, nBA));
+
+        long[] pAgain = merge(pAB, pA), nAgain = merge(nAB, nA);
+        System.out.println("merged again with A, value=" + value(pAgain, nAgain));
+    }
 }
 ```
 
-Aur CRDT gossip/replication engine policy config aise dikhti hai:
+**Expected output**
 
-```yaml
-crdt_sync:
-  gossip_interval_ms: 500
-  merge_semantics: "state_based_aci"
-  tombstone_gc_ttl_days: 7
-  max_replicas_in_vector: 16
+```output
+value A=5
+value B=6
+merged P=[4, 3, 2] N=[1, 1, 0] value=7
+merge(B,A) same value=7
+merge again with A, value=7
 ```
 
-Ab latency, lost updates, aur payload overhead ka math dekho 5-region deployment par:
+Line by line: `merge` har slot par `Math.max` hai, aur kuch nahi. `value` `P` ka sum minus `N` ka sum hai. Dono order mein merge 7 deta hai (commutative), aur result ko A ki purani state se dobara merge karne par bhi 7 rehta hai (idempotent) — duplicate gossip double-count nahi kar sakta. (Yahan output haath se trace kiye gaye hain; har number upar wale arrays se banta hai.)
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Cross-region lock write | 120 ms cross-ocean RTT to primary | 120 ms write p99; 0 writes during partition |
-| Scalar LWW write | Local write (1 ms), timestamp overwrite | 1 ms write p99; concurrent increments lost! |
-| PN-Counter CRDT write | Local write (1 ms), per-region map (`5 * 8` B) | 1 ms write p99; 0 lost increments; ~80 B payload |
-| Duplicate gossip packet | Same state received twice (`idempotent`) | `merge(A, A) = A` -> 0 double counting |
-| OR-Set metadata growth | 10,000 cart edits/day with tombstones | Needs 7-day tombstone GC to bound memory |
+Doosra, OR-Set jahan remove aur concurrent re-add takraate hain. Andaaza lagao `sku-9` bachega ya nahi.
 
-Trade-off yeh hai: CRDTs local-first availability aur lock-free convergence dete hain, lekin metadata overhead (`O(R)` per counter jahan `R` replica count hai, aur OR-Set tombstones) badhta hai. Saath hi CRDTs strict invariants jaise "account balance >= 0" enforce nahi kar sakte—kyunki do offline regions ek saath last 500 INR spend kar sakti hain.
+```java OrSetMerge.java run
+import java.util.TreeMap;
+import java.util.TreeSet;
+
+public class OrSetMerge {
+    // adds: element -> tags of its adds; tombstones: tags a remove has killed.
+    TreeMap<String, TreeSet<String>> adds = new TreeMap<>();
+    TreeSet<String> tombstones = new TreeSet<>();
+
+    void add(String element, String tag) {
+        adds.computeIfAbsent(element, k -> new TreeSet<>()).add(tag);
+    }
+
+    void remove(String element) {
+        // A remove kills only the tags this replica has observed.
+        tombstones.addAll(adds.getOrDefault(element, new TreeSet<>()));
+    }
+
+    boolean contains(String element) {
+        for (String tag : adds.getOrDefault(element, new TreeSet<>())) {
+            if (!tombstones.contains(tag)) return true; // one live tag is enough
+        }
+        return false;
+    }
+
+    static OrSetMerge merge(OrSetMerge a, OrSetMerge b) {
+        OrSetMerge out = new OrSetMerge();
+        for (OrSetMerge s : new OrSetMerge[]{a, b}) {
+            s.adds.forEach((e, tags) -> tags.forEach(t -> out.add(e, t)));
+            out.tombstones.addAll(s.tombstones);
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        OrSetMerge phone = new OrSetMerge();
+        phone.add("sku-9", "tag-1");
+
+        OrSetMerge laptop = merge(phone, new OrSetMerge()); // laptop syncs, sees tag-1
+        laptop.remove("sku-9");                              // kills tag-1 only
+        phone.add("sku-9", "tag-2");                        // concurrent re-add, offline
+
+        OrSetMerge merged = merge(phone, laptop);
+        System.out.println("after merge, sku-9 present=" + merged.contains("sku-9"));
+
+        merged.remove("sku-9"); // now the remover has observed tag-2 as well
+        System.out.println("after observed remove, sku-9 present=" + merged.contains("sku-9"));
+    }
+}
+```
+
+**Expected output**
+
+```output
+after merge, sku-9 present=true
+after observed remove, sku-9 present=false
+```
 
 ## Dry run
 
-Maan lo `us` aur `ap` replicas ek PN-Counter ke liye `P: {us: 2, ap: 0}, N: {us: 0, ap: 0}` par synced hain (total = `2`). Network partition ke dauran `us` par 2 increments hote hain (`P.us` becomes `4`), aur `ap` par 3 increments aur 1 decrement hota hai (`P.ap = 3, N.ap = 1`). Dono writes local memory mein `1 ms` mein succeed hoti hain.
+`PnCounterMerge` mein A ko increments `[4, 0, 2]` aur decrements `[1, 0, 0]` dikhte hain, value `6 - 1 = 5`. B ko `[2, 3, 2]` aur `[0, 1, 0]` dikhte hain, value `7 - 1 = 6`. Merge har slot ka max leta hai: `P = [4, 3, 2]`, `N = [1, 1, 0]`, value `9 - 2 = 7`. Kisi replica ki local value 7 nahi thi; merge ne woh increments wapas la diye jo har ek se choot gaye the. Ulta merge aur dobara merge dono 7 par rehte hain, yahi golden rule ka kaam hai.
 
-Partition heal hone par dono replicas apna state exchange karti hain. `merge()` har replica slot ka `max` leta hai: `P = {us: max(4,2)=4, ap: max(0,3)=3}` aur `N = {us: max(0,0)=0, ap: max(0,1)=1}`. Dono replicas par net value `(4 + 3) - (0 + 1) = 6` banti hai. Agar wahi gossip packet network glitch se dubara aa jaaye, toh `max(4, 4) = 4` ki wajah se value `6` hi rehti hai.
+`OrSetMerge` mein laptop ka remove sirf dekha hua `tag-1` tombstone karta hai. Phone ke concurrent add ka `tag-2` koi tombstone nahi dhakta, isliye merge ke baad `sku-9` present hai — add-wins. Remove `tag-2` dekhne ke *baad* ho toh dono tag tombstone aur item gaya. Wahi operations, observation ka alag order, alag natija.
 
 ## Common mistakes
 
-- Financial balance ya seat inventory par CRDT use karna jahan `balance >= 0` ya "no oversell" invariant zaroori ho; CRDTs mergeable hain par global hard limits check nahi kar sakte.
-- Plain scalar value par Last-Write-Wins (LWW) ko CRDT samajhna; LWW concurrent updates drop kar deta hai aur clock skew par dependent hota hai.
-- OR-Set tombstones ko kabhi garbage-collect na karna, jisse deleted items ki metadata memory hamesha badhti rehti hai.
-- Replica IDs ko unbounded client/device IDs par rakhna (millions of mobile devices) jabki server-side region/shard IDs (`5–16` replicas) se vector size chhota reh sakta hai.
+- **Jahan hard invariant hai wahan CRDT use karna.** Balance aur seat inventory ko coordination chahiye; merged -60 balance convergent hai aur galat bhi.
+- **Scalar LWW ko counter kehna.** Concurrent increments ek-doosre ko overwrite karte hain, aur clock skew winner chunta hai. PN-Counter use karo.
+- **Add-wins ya remove-wins na chunna.** OR-Set ka default add-wins hai; product ko remove-wins chahiye toh saaf kaho aur usi hisaab se design karo.
+- **Tombstone timer par garbage-collect karna.** TTL se zyada offline raha replica deleted item zinda kar dega. Umar par nahi, causal stability par collect karo.
+- **Slots user ya device se key karna.** State laakhon slots ki ho jaati hai. Region ya server replica par aggregate karo.
+- **Convergence ko fresh reads samajhna.** Sync tak replicas disagree karte hain; UI ko local view jhelna padega.
 
 ## Summary
 
-- **Lock-free convergence.** CRDTs replicas ko bina coordination `1 ms` mein local writes lene dete hain aur baad mein identical state par converge karte hain.
-- **ACI merge rules.** Commutative, Associative, aur Idempotent `merge()` duplicate ya out-of-order gossip messages par bhi double-counting nahi hone deta.
-- **G-Counter & PN-Counter.** Per-replica slots par `max()` lene se concurrent increments/decrements kabhi lost nahi hote (unlike scalar LWW).
-- **OR-Set & tombstones.** Unique add-tags aur tombstones concurrent add/remove conflicts solve karte hain; memory bound rakhne ke liye tombstone GC zaroori hai.
-- **Invariant limit.** CRDTs AP workloads (carts, counters, collaborative text) ke liye best hain; hard constraints (bank balances, ticket seats) ke liye CP consensus chahiye.
+- CRDT replicas ko bina lock ke local likhne deta hai aur baad mein merge karta hai; merge commutative, associative, aur idempotent hona chahiye, taaki order aur duplicate se farak na pade.
+- G-Counter har replica ka ek slot max se merge karta hai; PN-Counter decrements ke liye doosra G-Counter jodta hai, value `sum(P) - sum(N)`, keemat `O(R)` metadata.
+- OR-Set har add ko tag deta hai aur sirf dekhe hue tags tombstone karta hai, isliye concurrent add remove se bach jaata hai — add-wins, jab tak jaan-boojh kar remove-wins design na karo.
+- LWW seedha hai par nuksaan wala: concurrent writes mein ek gir jaata hai, aur clock skew winner tay karta hai; use wahi rakho jahan nuksaan chalega.
+- CRDT hard invariant jaise `balance >= 0` enforce nahi kar sakta; unhe consensus ya leader chahiye, jabki cart, counter, aur collaborative editing CRDT par achhe baithte hain.
 
-Agla chapter multi-region active-active architecture mein CRDTs aur replication topologies ko ek saath dekhta hai.
+Agla `interview-framework` section ko jod kar poora design jawab structure karna batata hai.
 
 ## Practice
 
-1. Agar `us` replica ke paas `P: {us: 4, eu: 1}` aur `eu` replica ke paas `P: {us: 2, eu: 5}` hai, toh G-Counter `merge()` ke baad final `P` aur total count kya hoga?
+1. Replica `us` ke paas G-Counter slots `P = {us: 6, eu: 2, ap: 0}` hain aur replica `eu` ke paas `P = {us: 4, eu: 5, ap: 3}`. Merged state aur value kya hai?
 
 :::answer
-`merge()` har replica slot ka `max` leta hai: `P = {us: max(4,2)=4, eu: max(1,5)=5}`. Total count `4 + 5 = 9` hoga.
+Har slot ka max: `P = {us: max(6,4)=6, eu: max(2,5)=5, ap: max(0,3)=3}`. Value `6 + 5 + 3 = 14` hai. Ulte order mein merge karne se bhi wahi slots milte hain, kyunki max ko order se farak nahi padta.
 :::
 
-2. Duplicate gossip message milne par G-Counter mein double-counting kyun nahi hoti?
+2. Cart OR-Set mein `sku-4` dono replicas par tag `t1` ke saath add hai. Replica X `sku-4` remove karta hai. Usi time offline replica Y `sku-4` ko tag `t2` ke saath dobara add karta hai aur `sku-7` ko tag `t3` ke saath bhi add karta hai. Merge ke baad kaun se items present hain, aur kyun?
 
 :::answer
-Kyunki `merge()` idempotent hai (`max(x, x) = x`). Wahi state map dubara merge karne se koi slot value nahi badhti, jabki `+1` delta messages replay karne par double-counting ho jaati hai.
+Dono present hain. X ka remove sirf `t1` ko tombstone karta hai, woh tag jo usne dekha tha; Y ka concurrent add `t2` bach jaata hai, isliye `sku-4` rehta hai — add-wins. `sku-7` kabhi remove hi nahi hua, isliye woh bhi present hai.
 :::
 
-3. Bank account balance (`balance >= 0`) ke liye PN-Counter CRDT kyun galat choice hai?
+3. Node A ki clock node B se 2 second aage hai. A real time 99 par `name = "Asha"` likhta hai, aur B real time 100 par, ek second baad, `name = "Bina"` likhta hai. LWW mein kaun si value bachegi, aur galat kya hua?
 
 :::answer
-Do partitioned regions offline hokar dono `balance = 100` dekh kar `-80` aur `-80` accept kar sakti hain. Merge karne par balance `-60` ho jaayega kyunki CRDTs cross-replica hard invariants enforce nahi kar sakte.
+A ke write ka timestamp `99 + 2 = 101` hai, B ka 100, isliye LWW `"Asha"` rakhta hai chahe B ne real time mein baad mein likha tha. Tez clock jeeti, last writer nahi. Isiliye jahan winner matter karta hai, wahan LWW ko bounded clock skew chahiye, ya doosra design.
 :::
 
-4. OR-Set mein tombstones ko periodically garbage-collect karna kyun zaroori hai?
+4. Ticket site par 1 seat bachi hai, 2 regions mein seats-sold ke PN-Counter ke roop mein replicated. Partition ke time dono regions seat bech dete hain. Merged counter kya kehta hai, aur design kya hona chahiye tha?
 
 :::answer
-Har delete operation removed tag ko tombstone set mein rakhta hai taaki stale replica se purana add wapas na aa jaaye. Agar tombstones kabhi clean na hon, toh set ki memory size sirf badhti rahegi bhale hi active items kam hon.
+Har region apna slot badhata hai, isliye merged counter kehta hai 1 seat ke liye 2 seats biki — convergent, par oversold. "Capacity se zyada kabhi mat becho" jaisi hard limit ko coordination chahiye: sale ke liye leader ya consensus, ya pehle se baante gaye per-region quota jinka sum capacity ho.
 :::
 
 ## Interview Q&A
 
 :::qa
-State-based CRDT (CvRDT) aur Operation-based CRDT (CmRDT) mein kya farq hai?
+Koi data type CRDT kab kehlata hai?
 ---
-State-based CRDT poora state object (jaise vector map) bhejta hai aur `merge()` ACI (commutative, associative, idempotent) hota hai, isliye unreliable network par duplicate/out-of-order packets safe hain. Operation-based CRDT sirf chhote operations (`+1`) bhejta hai, jo kam bandwidth leta hai par network se exactly-once causal delivery maangta hai.
+Say: "Replicas use bina coordination ke alag-alag update kar sakte hain, aur merge commutative, associative, aur idempotent hota hai, isliye jin replicas ne ek jaise updates dekhe hain woh message order ya duplicate ki parwah kiye bina ek hi state par pahunchte hain. Yahi property strong eventual consistency hai. Design ka kaam aisi state aur merge rule chunna hai jo ise nibhayein, jaise per-replica slots ko max se merge karna."
 :::
 
 :::qa
-Last-Write-Wins (LWW) Register mein kya risk hota hai?
+G-Counter aur PN-Counter kaise kaam karte hain, aur unki keemat kya hai?
 ---
-LWW physical wall-clock timestamps par depend karta hai. Agar Node A ki clock 500 ms aage ho (NTP drift), toh Node A ki purani write Node B ki nayi write ko silently overwrite kar degi. Concurrent increments bhi lost ho jaate hain.
+Say: "Har replica sirf apna slot badhata hai, merge har slot ka maximum leta hai, aur value slots ka sum hai, isliye concurrent increments kabhi nahi khote aur duplicate state kabhi double-count nahi karti. PN-Counter do aise counter use karta hai, ek increments ke liye aur ek decrements ke liye. Keemat har replica ka ek slot hai, isliye main slots ko user ya device se nahi, region se key karta hoon."
 :::
 
 :::qa
-Shopping cart ke liye OR-Set (Observed-Remove Set) kaise kaam karta hai?
+OR-Set concurrent add aur remove ko kaise suljhata hai?
 ---
-Jab user item `sku-9` add karta hai, client ek unique tag (`tag_1`) ke saath `(sku-9, tag_1)` add karta hai. Remove karne par sirf woh tags tombstone hote hain jo us replica ne observe kiye hon. Agar kisi offline device ne `sku-9` ko naye `tag_2` ke saath add kiya tha, toh merge ke baad `sku-9` preserved rehta hai.
+Say: "Har add ke saath ek unique tag aata hai, aur remove sirf un tags ko tombstone karta hai jo remover ne dekhe the. Concurrent add ke paas naya tag hota hai, isliye woh merge mein bach jaata hai — yahi add-wins semantics hai, jo shopping cart ko suit karti hai. Product ko remove jeetna chahiye toh woh jaan-boojh kar liya gaya design faisla hai, aur dono haal mein sab replicas ke remove dekh lene ke baad tombstones ki garbage collection chahiye."
 :::
 
 :::qa
-PN-Counter ka memory size kaise control mein rakhte hain?
+Last-Write-Wins mein galat kya hai?
 ---
-Counter vector ko har client device ki jagah server/region replicas (`N = 5` ya `10` data centers) par key karo. Isse vector sirf `5–10` integers (~40–80 bytes) ka rehta hai, chahe millions of users hon.
+Say: "LWW ek value aur ek timestamp rakhta hai, isliye do concurrent writes mein ek chup-chaap gir jaata hai — counter ke liye woh khoya hua increment hai. Yeh wall clock par bhi bharosa karta hai, isliye jis node ki clock aage hai woh woh conflict bhi jeet jaata hai jo use haarna chahiye tha. Main ise sirf wahan use karta hoon jahan concurrent update khona chalega, jaise display name."
 :::
 
 :::qa
-Real-world production systems mein CRDTs kahan use hote hain?
+CRDT kahan fit nahi hota?
 ---
-Redis Enterprise active-active geo-replication (CRDT counters/sets), Riak distributed data types, SoundCloud/TomTom state sync, aur collaborative text editors (Figma/Automerge/Yjs) mein jahan offline/multi-region edits bina lock ke merge karne hon.
+Say: "Yeh hard global invariant enforce nahi kar sakta, kyunki partitioned replicas har ek apne local view par amal karte hain — do regions dono aakhri 100 rupaye kharch karke negative balance par merge ho sakte hain. Balance aur seat inventory ko consensus ya leader chahiye. Cart, counter, presence, aur collaborative editing woh jagah hain jahan CRDT chamakta hai."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke official docs hain jin par yeh course khada hai.
+Official docs, aur CRDT define karne wala paper:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [DynamoDB global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+2. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+3. [Redis active-active](https://redis.io/docs/latest/operate/rs/databases/active-active/)
+4. [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
+5. [Redis cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+6. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+7. [Shapiro et al.: Conflict-free Replicated Data Types (SSS 2011)](https://doi.org/10.1007/978-3-642-24550-3_29)
+8. [CRDTs: Shapiro et al. 2011, annotated](https://semicolony.dev/papers/crdts)

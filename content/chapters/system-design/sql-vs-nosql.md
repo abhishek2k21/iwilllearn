@@ -1,123 +1,268 @@
 ---
-title: SQL aur NoSQL
+title: "SQL aur NoSQL"
 slug: sql-vs-nosql
 section: system-design
-description: Teen fee rows, har ek 400 bytes, milkar 1200 bytes hain, aur ek student key ka document usi slip ko ek read mein deta hai.
-tags: [sql, nosql]
-template: concept
-code: none
+description: "Relational, document, key-value, wide-column aur graph stores ka access pattern, joins, transactions aur scaling par muqabla, join-versus-embed hisaab ke saath."
+tags: ["sql","nosql","postgres","jsonb"]
+code: java
 ---
 
 ## Why it matters
 
-Fee screen tab gadbad karti hai jab data galat shape mein store ho. Interview mein agar aap SQL chunte ho to interviewer join aur transaction sunna chahta hai, aur agar document ya wide row chunte ho to single-key access. Asli application mein fee screen ek student, uska fee head, aur receipt ek saath dikhati hai. Is lesson ke model mein ek SQL row 400 bytes ki hai, to teen rows milkar 1,200 bytes banti hain, jabki `student_id` key wala document wahi slip ek hi read mein de deta hai. Yeh sizes access patterns compare karne ke liye assumptions hain, kisi production database ka measured traffic nahi.
+Ek school office har fact ka alag register rakhta hai: student, fee, receipt, roll number se mila kar. Doosra har student ki ek folder rakhta hai, saari slips usi mein. Pehla har naya sawaal registers mila kar jawab deta hai; doosra ek folder kholta hai, lekin naam badle toh har copy wali folder theek karni padti hai.
+
+SQL versus NoSQL ka faisla bilkul yahi tasveer hai. Galat chunaav har screen par keemat leta hai: ya woh joins jo chahiye nahi the, ya woh copies jinhe haath se sync rakhna padta hai. Interviewer "NoSQL scale karta hai, SQL nahi" nahi sunna chahta; woh line jhoothi hai aur use pata hai. Woh aapke access patterns, transaction ki zaroorat aur har shape ki keemat sunna chahta hai. Asli job mein yeh orders, profiles, sessions aur feeds ke liye store chunte waqt dikhta hai.
 
 ## Definition
 
-**SQL** facts ko tables mein rakhta hai aur ek hi atomic transaction ke andar unhe join kar sakta hai. **Document store** ek key ke neeche poora nested record rakhta hai, jabki **wide-row store** ek row key ke neeche kai columns (cells) rakhta hai. SQL tab chuno jab screen ko join chahiye ya ek se zyada rows ek saath commit karni hon; document ya wide row tab chuno jab har read aur write usi ek key ke through aata ho.
+Relational (SQL) database facts ko tables ki rows aur columns mein rakhta hai, ek fact ek jagah, aur query ke time tables ko join karta hai. NoSQL ek database nahi hai; woh stores ka parivaar hai — document, key-value, wide-column aur graph — jo aam taur par general joins chhod kar ek jaane hue access path ko tez aur partition karne layak banata hai. Chunaav isse hota hai ki data kaise padha aur likha jaata hai, fashion se nahi.
 
-Chhota sa example dekhein: is lesson mein ek SQL row 400 bytes ki hai, isliye teen joined rows 1,200 bytes ki hoti hain. Usi slip ka document bhi 1,200 bytes ka maana gaya hai taaki barabar size hone par comparison sirf join aur single-key read ke farq par rahe.
+Chhota example: buyer ka naam dikhane wali order screen SQL mein `orders` ko `users` se join kar sakti hai, ya ek order document padh sakti hai jismein naam pehle se embedded hai. Join current data padhta hai; embed ek copy padhta hai.
 
-## How it works
+### Paanch families, ek table
 
-### Join aur transaction
+Table ko column se padho. Har family ek alag shape hai, doosri ka behtar ya badtar version nahi.
 
-Fee screen ko teen cheezein chahiye: student kaun hai, kaun sa fee head due hai, aur kaun si receipt issue hui hai. SQL mein yeh teen alag rows hoti hain jinhe aap `student_id` par join karte ho. 400 bytes per row ke hisaab se kul size `400 + 400 + 400 = 1200` bytes hota hai. Aap is join ki cost isliye dete ho kyunki receipt tabhi dikhni chahiye jab fee balance bhi uske saath update ho—ek hi transaction fee update aur receipt insert ko saath commit karta hai, aur agar commit fail ho jaaye to dono roll back ho jaate hain. SQL se shuru karne ki yahi sabse badi wajah hai.
+| Row | Relational (SQL) | Document | Key-value | Wide-column | Graph |
+| --- | --- | --- | --- | --- | --- |
+| Shape | Tables, rows, foreign keys | Id ke neeche nested documents | Ek key par ek opaque value | Partition-keyed rows, sparse columns | Properties wale nodes aur edges |
+| Query ki taakat | Joins, aggregates, ad-hoc sawaal | Documents fetch ya filter; limited joins | Sirf exact key se get ya put | Ek partition, uske andar sorted | Traversals: doston ke dost |
+| Transactions | Multi-row ACID iska ghar hai | Per document atomic; kuch stores mein multi-document, limits ke saath | Aam taur par per key atomic | Aam taur par per row ya partition atomic | Store par depend karta hai |
+| Scaling ki kahani | Badi machine, replicas, phir sharding (yeh sharding chapter mein seekhoge) | Document key se partition | Key se partition; failaana sabse aasan | Row key se partition; bahut zyada writes | Partition sabse mushkil; edges machines paar karte hain |
+| Schema | Declared; database enforce karta hai | Flexible; app shape enforce karta hai | Value ke andar koi nahi | Flexible columns; key hi schema hai | Flexible properties |
+| Aam galti | Ek primary saari writes le le | Copies bhatak jaayein; bina plan ke queries | Woh query jo key se nahi hai | Bure key se hot partition | Simple lookups jo table saste mein karta hai |
 
-Agar row size 200 bytes hoti, to teen rows 600 bytes ki banti; 400 bytes par yeh 1,200 bytes hain. Hamesha 1,200 bolne se pehle 400 byte wala assumption batao taaki input badalne par hisaab saaf rahe. Dhyan rahe ki 1,200 bytes sirf teen lesson rows ka jod hai, kisi database vendor ke internal page size se iska koi lena-dena nahi.
+Kaunsa chunein? Relational se shuru karo, jab tak koi naam wala pattern use tode na: single-key traffic jo ek primary na sambhale, sach mein badalti shape, ya traversal. "Kabhi scale karna pad sakta hai" woh pattern nahi hai.
 
-### Ek key
+### Scaling, imaandaari se
 
-Document store mein student, fee head, aur receipt sab kuch `student_id` key ke neeche ek hi document mein rehta hai, isliye slip nikalna bina join ke ek single-key read hai. Is lesson mein document bhi 1,200 bytes ka hai, to farq sirf data ki shape ka hai—aap bina nayi table banaye document mein ek concession note bhi jod sakte ho. Lekin agar payment ke saath ek alag ledger record bhi update karna ho, to woh do keys ho jaati hain, aur is lesson ke document model mein un dono keys ke paar ek atomic commit nahi milta. Jahan aisa multi-key commit zaroori ho, wahan SQL hi sahi rehta hai.
+Dono scale karte hain, alag tareeke se. Relational reads replicas se scale hote hain (yeh databases-replication chapter mein seekhoge); writes badi machine se, phir sharding se, jiski keemat cross-shard joins aur transactions hain. Partitioned NoSQL pehle din se writes faila deta hai, lekin sirf apni partition key ke saath: doosri queries scan karti hain, har partition par jaati hain, ya aapke maintain kiye index par nirbhar hain.
 
-Wide-row store `student_id` ko row key banata hai aur har mahine ko ek cell ke roop mein rakhta hai—is lesson mein 12 month cells hain. Ek key kholte hi aapko us student ka poora saal dikh jaata hai. Par agar sawaal student ke bajaye mahine se shuru ho (jaise "May mein fee bharne wale saare students dikhao"), to database ko saari row keys scan karni padengi. Aise sawaal ke liye SQL behtar hai, jahan month par index ya join lag sakta hai. Asli test bas itna hai ki kya aapka har access path usi ek primary key se shuru hota hai.
+Imaandaar line: NoSQL query ki aazaadi dekar partition-first scaling leta hai; SQL aazaadi rakhta hai aur extreme writes par zyada mehnat karata hai. Bahut se systems dono chalate hain: orders-paise ke liye SQL, sessions ke liye key-value, traversal ke liye graph.
 
-:::diagram
-title: Teen cards ya ek slip
-caption: Fee screen student card, fee card, aur receipt card ko join karti hai. Student key ka ek document usi slip ko ek read mein pakadta hai.
-lane: fee desk | teen cards | ek slip
-:::
+### Joins, embedding aur duplication
 
-| | SQL tables | document | wide row |
-| --- | --- | --- | --- |
-| Kya hai | Rows jinhe ek transaction mein join karte ho | Ek key ke neeche ek document | Ek row key ke neeche kai cells |
-| Syntax | student, fee, aur receipt ka join | student key lo | us key ki month cells padho |
-| Kab use karo | Screen ko join aur ek commit chahiye | Screen ek key hai aur shape badalti hai | Access path ek key aur kai columns hai |
-| Performance ya memory | Teen rows, 1200 bytes, aur join | 1200 bytes ki ek read | Ek key aur 12 month cells |
-| Common pitfall | Har screen pe join jab ek key kaafi tha | Commit ko do keys chahiye | Student key pe month-first sawal |
+Join read ke time current facts jodta hai, isliye naam badla user ek row update ke baad har jagah sahi dikhta hai. Embedding fact ko har document mein copy kar deta hai: read ek fetch hai, lekin copy ek snapshot hai jo baad ke updates nahi dekhti, jab tak aap har copy dobara na likho.
 
-Kaun sa store chunein? SQL jab fee update aur receipt saath commit hone chahiye, ya sawal join kare. Document jab slip hamesha student id se khule. Wide row jab saal usi id pe cells ho. 12 cells "is student ka saal" bolti hain. Woh "May ke sab" tab bolti hain jab aap har row key chalao. 1200 se pehle 400 bolo. 600 se pehle 200 bolo. Document teen rows jitne bytes pe rehta hai, taaki comparison join pe rahe.
+Dono muft nahi hain. Naive app-side join sabse bura hai: 100 orders lao, har ek ke liye user query karo, aur 1 query 101 ho gayi. SQL join database ke andar 1 query mein mila deta hai; embedded document 1 read mein jawab deta hai lekin writes aur storage par keemat leta hai (hisaab Example mein hai).
+
+Ek baat embedding ko aksar bachaati hai: kuch copies snapshot honi hi chahiye. Order woh price aur naam rakhe jo khareed ke time tha, product badalne ke baad bhi. Woh copy purana data nahi, history hai.
+
+### Transactions aur consistency
+
+Multi-row transaction saare changes commit karta hai ya ek bhi nahi: debit, credit, aur beech mein crash dono ko rollback kar deta hai. Relational databases yeh tables ke paar default mein dete hain. Zyadaatar NoSQL stores mein mazboot guarantee tang hai — ek document, key ya row — aur cross-key atomicity limited, dheemi ya gayab hai, isliye app ko partial writes khud theek karne padte hain (yeh two-phase-and-saga chapter mein seekhoge).
+
+Reads bhi alag hain: ek primary writer ko uska apna write turant dikhata hai; replicated store thodi der purani copy de sakta hai, jab tak aap mazboot read ki keemat na do (yeh consistency chapter mein seekhoge). Paise mazboot guarantee khareedte hain; like counter aam taur par nahi.
+
+### Postgres JSONB kab kaafi hai
+
+Postgres ek column mein JSONB document rakhta hai, uske andar index karta hai, aur table ke saath join aur transact bhi karta hai. Yeh aam beech wale case ko sambhalta hai: zyadaatar relational data, ek flexible hissa, jaise per-category product attributes.
+
+JSONB tab kaafi hai jab flexible hissa apni row ke saath padha-likha jaaye, queries relational columns se shuru hon, aur ek primary plus replicas writes sambhal lein. Partition-first, bahut zyada write volume par yeh kaafi nahi rehta. JSONB ke fail hone se pehle doosra database jodna ek sync problem khada kar deta hai jo pehle tha hi nahi.
+
+### Failure modes aur unke ilaaj
+
+**Bina plan ki query.** Aapne order screen ke liye embed kiya; baad mein support poochta hai "is mahine Pune ke orders", aur store scan karta hai ya app haath se join karta hai. Ilaaj: pehle asli queries ki list banao, admin aur reporting samet; reporting SQL ya synced copy par rakho.
+
+**Copy drift.** 50,000 documents mein naam kuch jagah badla, kuch jagah reh gaya; screens alag baat karti hain. Ilaaj: sirf woh snapshot embed karo jo purana chal sakta hai, jo fact current rehna chahiye use reference karo, aur copies tracked background job se update karo.
+
+**Partial cross-key write.** Debit safal, credit crash, paisa gayab (doosra program). Ilaaj: paise ke liye ek transaction, ya compensation idempotent retries ke saath (idempotency chapter).
+
+**Hot partition.** Aaj ki date ya ek celebrity id key ban jaaye toh saara load ek partition par jaata hai. Ilaaj: high-cardinality key, ya hot key ko suffix se shard karo (schema-design chapter).
+
+**Schema-less kachra.** Field aaj string, kal number; readers purani shapes par crash hote hain. Ilaaj: app mein validate karo, documents version karo.
+
+**Single-primary saturation.** Writes ek primary par queue hote hain; latency badhti hai. Ilaaj: pehle barbaadi hatao (indexes, lambe transactions), reads ke liye replicas, hot reads cache karo (caching chapter), measurements kahein tab shard karo.
 
 ## Example
 
-Fee desk ek student kholta hai. Lesson row size 400 bytes hai.
+### Estimation: join versus embed
 
-SQL student, fee head, aur receipt padhta hai. 400 times 3 se 1200 bytes bante hain, aur read student id pe join hoti hai. Write fee balance aur nayi receipt ko saath commit karta hai. Fail pe purana balance rehta hai aur nayi receipt nahi aati. Join aur commit dono bolo. Bytes sirf yog check karte hain.
+Buyer ke naam ke saath 100 orders ki list: SQL join 1 query hai; embedded document list 1 read hai; naive app-side join 1 + 100 = 101 queries hai. Naive version hi ekmatra saaf galat hai.
 
-Document student id ko key banata hai aur wahi 1200 bytes rakhta hai. Barabar size isliye assumption hai taaki aap ek read ko join se compare karo. Concession note nayi table ke bina jud sakta hai. Alag ledger doosri key hai aur is commit ke bahar hai.
+Write side: 50,000 documents mein embedded naam badalna 50,000 updates hai, SQL ke 1 row update ke muqable. 20-byte naam 10,000,000 orders mein lagbhag 200 MB copies jodta hai. Embedding tab jeet-ta hai jab reads baar-baar hon, copied fact kam badle, ya copy snapshot honi ho. Woh tab haarta hai jab fact aksar badle aur har jagah current chahiye ho.
 
-Wide row usi id pe 12 month cells rakhti hai. Is student ka May ek cell hai. Har student jisne May mein pay kiya, row keys chalta hai. Twelve is lesson mein ek saal ke mahine hain. Yeh lesson width hai, aur yeh live database ki naapi hui column ginti se alag hai.
+Join ke liye, aur JSONB beech wale raaste ke liye, asli SQL aisa dikhta hai. Yeh page database server nahi chalata, isliye fence ko copy-ready code samjho, live result nahi.
 
-Khud try karo. Lesson row size 250 bytes ho aur screen phir bhi teen rows join kare, to bytes ka yog kya hoga?
+```sql illustrative
+SELECT o.id, o.amount, u.name
+FROM orders o
+JOIN users u ON u.id = o.user_id
+WHERE o.id = 101;
 
-:::answer
-750. 250 times 3 se 750 banta hai. Is lesson ka document bhi 750 set hoga, taaki aap ek read ko join se compare karo. 12 month cells 12 hi rehti hain, kyunki width saal hai, row size nahi. 200 bytes pe teen rows 600 hain. 400 pe 1200 hain.
-:::
+-- Flexible attributes, still inside a relational row:
+SELECT id, attrs ->> 'color' AS color
+FROM products
+WHERE attrs @> '{"color": "red"}';
+```
+
+### Code mein join versus embed
+
+Yeh program dono shapes ko maps se model karta hai. Guess karo: Asha ke naam badalne ke baad har shape ko kitne updates chahiye?
+
+```java JoinVsEmbedDemo.java run
+import java.util.List;
+import java.util.Map;
+
+// Relational join reads current data; embedding reads a copy.
+public class JoinVsEmbedDemo {
+    public static void main(String[] args) {
+        Map<Integer, String> users = Map.of(1, "Asha", 2, "Ravi");
+        // Orders hold only user_id; the name lives once, in users.
+        List<int[]> orders = List.of(
+            new int[]{101, 1}, new int[]{102, 1},
+            new int[]{103, 2}, new int[]{104, 1});
+        int lookups = 0;
+        for (int[] order : orders) {
+            lookups++; // one user lookup per order: the app-side join
+            System.out.println("order " + order[0] + " -> " + users.get(order[1]));
+        }
+        System.out.println("app-side join lookups: " + lookups);
+        // Embedded documents copy the name into every order.
+        List<String> embedded = List.of("Asha", "Asha", "Ravi", "Asha");
+        long copies = embedded.stream().filter("Asha"::equals).count();
+        System.out.println("rename in SQL: 1 row update");
+        System.out.println("rename embedded: " + copies + " document updates");
+    }
+}
+```
+
+**Expected output**
+
+```output
+order 101 -> Asha
+order 102 -> Asha
+order 103 -> Ravi
+order 104 -> Asha
+app-side join lookups: 4
+rename in SQL: 1 row update
+rename embedded: 3 document updates
+```
+
+Doosra program dikhata hai ki cross-key writes mushkil hissa kyun hain. Transfer ek document debit karta hai, phir credit se pehle crash ho jaata hai. SQL version poora transaction rollback kar deta hai.
+
+```java PartialWriteDemo.java run
+// Two-key write without a transaction can lose money mid-way.
+public class PartialWriteDemo {
+    public static void main(String[] args) {
+        int a = 1000, b = 500;
+        System.out.println("start: A=" + a + " B=" + b + " total=" + (a + b));
+        // Document store: debit and credit are two separate writes.
+        a -= 100; // debit committed
+        boolean crashed = true; // crash before the credit write
+        if (!crashed) {
+            b += 100;
+        }
+        System.out.println("two-key after crash: A=" + a + " B=" + b + " total=" + (a + b));
+        // SQL transaction: both changes commit together or not at all.
+        a = 1000; b = 500;
+        int newA = a - 100, newB = b + 100; // staged, not committed
+        if (!crashed) {
+            a = newA; b = newB;
+        } // crash means rollback: staged values are discarded
+        System.out.println("sql txn after crash: A=" + a + " B=" + b + " total=" + (a + b));
+    }
+}
+```
+
+**Expected output**
+
+```output
+start: A=1000 B=500 total=1500
+two-key after crash: A=900 B=500 total=1400
+sql txn after crash: A=1000 B=500 total=1500
+```
+
+## Dry run
+
+Pehla program: orders 101, 102, 104 Asha ke; 103 Ravi ka. Har order par ek lookup 4 gin-ta hai — 101-query join ka chhota version. Embedded list mein "Asha" 3 baar hai, isliye rename SQL mein 1 row update, embedded mein 3 document updates: 50,000-copy hisaab chhote scale par.
+
+Doosra program: A=1000, B=500, total 1500. Two-key debit commit karta hai (A=900), credit se pehle crash hota hai, B 500 rehta hai, total 1400: 100 gayab. Transaction dono values stage karta hai, ek bhi commit nahi karta, isliye 1000 aur 500 bane rehte hain aur total 1500 rehta hai.
 
 ## Common mistakes
 
-- Document isliye chunna kyunki naam flexible lage, jabki write ko do keys ke paar ek commit chahiye.
-- 1200 ko live database ki naapi hui size kehna. Yeh 400 times 3 hai, aur 400 assumption hai.
-- Teen rows ka naam lena aur student id wala join bhool jaana.
-- Wide row us sawal pe use karna jo student se nahi, month se shuru hota hai.
-- Ek note ke liye nayi SQL table kholna jab document ka ek field kaafi hota.
+- "NoSQL scale karta hai, SQL nahi" kehna: dono scale karte hain, alag dishaon mein aur alag keemat par.
+- Flexibility ke liye document store chunna, phir woh joins aur reports maangna jo bina scan ke nahi hote.
+- Woh fact embed karna jo har jagah current rehna chahiye, phir har rename ke baad copy drift ke peeche bhaagna.
+- Join app code mein ek-ek row karke karna: 100 orders chupchaap 101 queries ban jaate hain.
+- Flexible schema ko no schema samajhna: shape phir bhi hai, ab har reader use enforce karta hai.
+- Paise do alag writes se keys ke paar bhejna, beech ke crash ka koi compensation plan bina.
 
 ## Summary
 
-- **SQL.** Fee screen rows join kare aur ek transaction fee aur receipt ko cover kare, tab SQL.
-- **1200 bytes.** 400 bytes ki teen rows ka yog 1200 hota hai. 200 bytes pe wahi teen rows 600 hoti hain.
-- **Document.** Ek student key slip ko wahi 1200 bytes pe rakhti hai, aur naya field nayi table nahi maangta.
-- **Wide row.** Barah month cells usi student key pe hain, aur path wahin se shuru hota hai.
-- **Assumption.** 400 badlo to yog badlega. 250 bytes ki row 750 banati hai. Document ka milta size join ko saamne rakhta hai.
+- **Access pattern se chuno.** Joins, ad-hoc queries aur multi-row transactions ke liye relational; ek jaane hue key path ke liye document, key-value ya wide-column; traversals ke liye graph.
+- **Scaling ek sauda hai, slogan nahi.** NoSQL shuru se key se partition karta hai aur query ki aazaadi deta hai; SQL aazaadi rakhta hai aur extreme write volume par replicas, phir sharding maangta hai.
+- **Embedding keemat writes par daalta hai.** Join ki jagah ek read, lekin rename ke liye 50,000 copies aur 10,000,000 orders par lagbhag 200 MB dohre naam; purchase price jaise snapshots achha case hain.
+- **Atomicity ki ek seema hai.** SQL rows ke paar transact karta hai; zyadaatar NoSQL stores ek document, key ya row ki guarantee dete hain, isliye cross-key writes ko compensation design chahiye.
+- **JSONB beech ka raasta hai.** Postgres ke andar flexible attributes joins aur transactions bachaate hain; doosra store tabhi jodo jab naapa hua access pattern maange.
 
-Agla chapter index hai: ek extra structure jo in rows mein se ek ko tez dhundhta hai, aur jo space aur write time leta hai.
+Aage indexing chapter dikhayega ki ek extra structure lookup ko tez kaise karta hai, aur har insert uske liye kya deta hai.
 
 ## Practice
 
-1. Is lesson mein fee screen SQL ke liye kyun fit hai?
+1. Ek screen buyer ke naam ke saath 250 orders dikhati hai. Naive app-side join kitni queries chalata hai, aur SQL join kitni?
 
 :::answer
-Yeh student, fee head, aur receipt ko saath padhti hai, isliye read join hai, aur fee update aur receipt insert saath commit hote hain. 400 bytes ki teen rows 1200 bytes hain. Wajah join aur commit hai. Byte count sirf yog ko imandaar rakhta hai. 200 bytes pe wahi teen rows 600 hain.
+Naive: 1 + 250 = 251 queries. SQL join database ke andar milata hai: 1 query. Embedded documents bhi 1 read mein jawab dete hain, copies ki keemat par.
 :::
 
-2. Fee ke sawal pe wide row kab galat shape hai?
+2. Seller ka naam 12,000 product documents mein embedded hai aur seller naam badalta hai. Har shape ko kitne updates chahiye, aur zero updates kab theek hai?
 
 :::answer
-Jab sawal student key se shuru nahi hota. Barah month cells "is student ka saal dikhao" bolti hain. Woh "har student jisne May mein pay kiya" tabhi bolti hain jab aap row keys chalao. Doosra sawal SQL chahta hai, jahan month join ya baad ka index ho sake. Row size 250 ya 400 ho, 12 phir bhi 12 rehta hai.
+Embedded: 12,000 updates; relational: 1 row update, joins naya naam padhte hain. Zero sirf jaanboojh kar rakhe snapshot ke liye theek hai, jaise purani invoice par naam.
+:::
+
+3. Aapka app relational hai, lekin har product category ke attributes alag hain. Saathi products ke liye alag document database chahta hai. Aap pehle kya sujhaoge, aur kyun?
+
+:::answer
+Postgres mein JSONB attributes column, un filters par indexed jo aap sach mein chalate ho. Orders ke saath joins aur transactions bane rehte hain, do stores ka sync nahi. Bahar tabhi jaao jab naapa hua pattern ek primary tode.
+:::
+
+4. Kaunsi family kis zaroorat ke liye hai: token se session lookup, "doston ke dost jinhone yeh like kiya", aur sheher ke hisaab se monthly sales report?
+
+:::answer
+Session: key-value, ek exact-key get. Doston ke dost: graph traversal. Grouped report: relational filters aur aggregates.
 :::
 
 ## Interview Q&A
 
 :::qa
-Fee desk ke liye SQL kab chunte ho?
+Naye product ke liye SQL ya NoSQL: faisla kaise karte ho?
 ---
-Jab read join ho aur write rows ke paar ek transaction ho. Is lesson mein fee screen student, fee head, aur receipt ko join karti hai. 400 bytes ki row pe yeh 1200 bytes aur join hai. Fee update aur receipt insert saath commit hote hain. Commit fail ho to purana balance rehta hai aur nayi receipt nahi aati. Agar aap join aur commit ka naam nahi le sakte, yeh wajah abhi bani nahi hai.
+Bolo: "Main pehle access patterns ki list banata hoon: queries, writes, aur kya saath commit hona chahiye. Joins, ad-hoc reporting ya multi-row transactions chahiye toh relational se shuru karta hoon. NoSQL family tab chunta hoon jab ek key path us volume ya shape par haavi ho jise SQL buri tarah sambhalta hai."
 :::
 
 :::qa
-Is lesson mein 1200 bytes ka matlab kya hai?
+Kya NoSQL SQL se behtar scale karta hai?
 ---
-Yeh 400 times 3 hai. 400 lesson row size hai, ek assumption jise aap badal sakte ho. Yeh lesson size hai, vendor ke page size se alag, aur naapi hui table se alag. 200 bytes pe wahi teen rows 600 hoti hain. 250 bytes pe 750 hoti hain. Product se pehle inputs bolo. Document bhi 1200 bytes pe set hai taaki comparison join pe rahe.
+Bolo: "Slogan ke roop mein nahi. Partitioned NoSQL writes ko key se shuru se failata hai lekin general joins chhod deta hai. SQL reads ko replicas se aur writes ko bade primary se scale karta hai, phir asli keemat par sharding. Sawaal yeh hai ki mera access pattern kaunsi keemat de sakta hai."
 :::
 
 :::qa
-Document ya wide row kab chunte ho?
+Data document mein kab embed karte ho, reference kab?
 ---
-Jab access path ek key ho. Document slip ko student id ke neeche rakhta hai, isliye read join nahi karti, aur concession note nayi table ke bina aa sakta hai. Wide row usi id pe 12 month cells rakhti hai, aur saal student se khulta hai. Dono shapes haar jaati hain jab doosri key pehli ke saath commit honi chahiye. Wide row tab bhi haarti hai jab sawal month se shuru ho, jaise har student jisne May mein pay kiya.
+Bolo: "Main tab embed karta hoon jab data saath padha jaaye, kam badle, ya snapshot rehna ho, jaise placed order par price. Jab fact har jagah current chahiye toh reference karta hoon, kyunki rename tab har copy dobara likhne ki jagah ek row update hai."
 :::
 
 :::qa
-Document bhi 1200 bytes kyun hai?
+NoSQL store mein write do keys par jaaye toh kya tootta hai?
 ---
-Taaki lesson size ki jeet na bana de. Document un teen SQL rows ke barabar 1200 bytes pe set hai, aur har row 400 bytes hai. Jo farq aap claim kar sakte ho woh ek read aur join ka farq hai, aur flexible field aur nayi table ka farq hai. Agar asli slip har fee pe student ka naam dohraye, document bada ho sakta hai. Woh case is assumption ke bahar hai. 250 bytes pe milta document 750 hoga, aur 200 bytes pe 600 hoga.
+Bolo: "Atomicity aam taur par ek document ya key par rukti hai, isliye debit aur credit ke beech crash partial write chhod deta hai. Main ya toh woh data ek transaction mein rakhta hoon, ya idempotent retries ke saath compensation design karta hoon. Paise ki harkat par main mazboot guarantee khareedta hoon."
 :::
+
+:::qa
+Document database ki jagah Postgres JSONB kab kaafi hai?
+---
+Bolo: "Jab data zyadaatar relational ho aur sirf ek hissa flexible ho, jaise per-category product attributes. JSONB joins aur transactions bachaata hai aur index ho sakta hai. Doosra store tabhi jodta hoon jab naapa hua pattern, jaise bahut zyada partition-first writes, ek primary tode."
+:::
+
+## Problems
+
+Is course ke peeche ke official docs:
+
+1. [PostgreSQL transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+2. [PostgreSQL JSONB and GIN indexes](https://www.postgresql.org/docs/current/gin.html)
+3. [DynamoDB NoSQL design](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html)
+4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+5. [DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html)
+6. [Redis sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/)

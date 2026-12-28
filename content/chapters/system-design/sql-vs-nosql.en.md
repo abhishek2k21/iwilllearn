@@ -1,123 +1,268 @@
 ---
-title: SQL and NoSQL
+title: "SQL and NoSQL"
 slug: sql-vs-nosql
 section: system-design
-description: Three fee rows at a lesson size of 400 bytes add up to 1200, and a document under one student key is one read of that slip.
-tags: [sql, nosql]
-template: concept
-code: none
+description: "Relational, document, key-value, wide-column, and graph stores compared by access pattern, joins, transactions, and scaling, with join-versus-embed math."
+tags: ["sql","nosql","postgres","jsonb"]
+code: java
 ---
 
 ## Why it matters
 
-A fee screen breaks down when the underlying facts are stored in the wrong shape. In an interview, if you choose SQL, the interviewer wants to hear about joins and transactions; if you choose a document or wide-row store, they want to hear about single-key access. In a real application, a fee screen typically displays a student, a fee head, and a receipt together. Under this lesson's model, each SQL row is 400 bytes, so reading three rows totals 1,200 bytes, whereas a document keyed by student ID reads that same slip in a single lookup. Those sizes are lesson assumptions used to compare access patterns, not measurements from any production database.
+A school office keeps one register per fact: a student register, a fee register, a receipt book, and it cross-checks them by roll number. Another office keeps one folder per student, with every slip already inside. The first office can answer any new question by matching registers; the second opens one folder and is done, but a name change must be fixed in every folder that copied it.
+
+That is the SQL versus NoSQL choice in one picture. Pick wrong and every screen pays: either joins you did not need, or copies you must keep in sync by hand. The interviewer does not want "NoSQL scales, SQL does not"; that sentence is false, and they know it. They want your access patterns, your transaction needs, and the price of each shape. Where you'll see this in a real job: choosing the store for orders, profiles, sessions, and feeds.
 
 ## Definition
 
-**SQL** stores structured facts in relational tables and can join them inside a single atomic transaction. A **document store** keeps an entire nested record under one key, while a **wide-row store** organizes many columns (cells) under a single row key. Choose SQL when a screen requires joining multiple entities or committing updates across more than one row together; choose a document or wide-row store when every read and write enters through that single key.
+A relational (SQL) database stores facts in tables of rows and columns, one fact in one place, and joins tables at query time. NoSQL is not one database; it is a family of stores — document, key-value, wide-column, and graph — that mostly give up general joins to make one known access path fast and easy to partition. You choose by how the data is read and written, not by fashion.
 
-In this lesson's example, one SQL row is 400 bytes, so three joined rows total 1,200 bytes. The matching document for the same slip is also set to 1,200 bytes so that equal payload sizes keep the comparison focused squarely on the join versus single-key read.
+Tiny example: an order screen showing the buyer name can join `orders` to `users` in SQL, or read one order document that already embeds the name. The join reads current data; the embed reads a copy.
 
-## How it works
+### Five families, one table
 
-### Joins and a transaction
+Read the table by column. Each family is a different shape, not a better or worse version of the others.
 
-The fee screen needs three pieces of data: who the student is, which fee head is due, and which receipt was issued. In SQL, those live in three separate rows joined on `student_id`. At 400 bytes per row, the total payload is `400 + 400 + 400 = 1200` bytes. You accept the cost of that join because the receipt must only appear when the fee balance updates alongside it—one transaction commits both the fee update and the receipt insert together, and if the commit fails, both roll back cleanly. That transactional guarantee is the main reason to start with SQL.
+| Row | Relational (SQL) | Document | Key-value | Wide-column | Graph |
+| --- | --- | --- | --- | --- | --- |
+| Shape | Tables, rows, foreign keys | Nested documents under an id | One opaque value per key | Partition-keyed rows, sparse columns | Nodes and edges with properties |
+| Query strength | Joins, aggregates, ad-hoc questions | Fetch or filter documents; limited joins | Get or put by exact key | One partition, sorted inside it | Traversals: friends of friends |
+| Transactions | Multi-row ACID is the home ground | Atomic per document; multi-document in some stores, with limits | Atomic per key, usually | Atomic per row or partition, usually | Varies by store |
+| Scaling story | Bigger machine, replicas, then sharding (you will learn this in the sharding chapter) | Partition by document key | Partition by key; simplest to spread | Partition by row key; huge writes | Hardest to partition; edges cross machines |
+| Schema | Declared; database enforces it | Flexible; app enforces shape | None inside the value | Flexible columns; key is the schema | Flexible properties |
+| Common pitfall | One primary taking all writes | Copies drifting; unplanned queries | A query not by key | Hot partition from a bad key | Simple lookups a table does cheaper |
 
-If the assumed row size were 200 bytes, those three rows would total 600 bytes instead of 1,200. Always state the per-row assumption (400 bytes) before stating the 1,200-byte total so the math stays clear when the inputs change. Note that 1,200 bytes is simply the sum of the three lesson rows, separate from any database vendor's internal page size.
+Which one should you pick? Start relational unless a named pattern breaks it: single-key traffic one primary cannot hold, a truly varying shape, or a traversal. "We might scale someday" is not that pattern.
 
-### One key
+### Scaling, honestly
 
-A document store packs the student, fee head, and receipt into a single document keyed by `student_id`, so fetching the slip is a single-key read with no join. Because this lesson sets the document size to the same 1,200 bytes, the difference is purely the data shape: you can even add a concession note to the document without creating a new table. However, if a payment must also update a separate ledger record, that spans two keys—and this lesson's document model does not give you a single atomic commit across both keys. Whenever that multi-key commit is required, stay with SQL.
+Both sides scale, differently. Relational reads scale with replicas (you will learn this in the databases-replication chapter); writes scale with a bigger machine, then sharding, which costs cross-shard joins and transactions. Partitioned NoSQL spreads writes from day one, but only along its partition key: other queries scan, scatter to every partition, or need an index you maintain.
 
-A wide-row store uses `student_id` as the row key and stores each month as an individual cell—12 month cells in this lesson. Opening one key immediately gives you the entire year for that student. However, a query that starts from a month rather than a student (such as "every student who paid in May") has to scan across all row keys. That kind of query belongs in SQL, where the month column can be indexed or joined. The deciding test is whether every access path enters through that one primary key.
+The honest sentence: NoSQL trades query freedom for partition-first scaling; SQL keeps freedom and makes you work harder at extreme write volume. Many systems run both: SQL for orders and money, key-value for sessions, graph for the one traversal question.
 
-:::diagram
-title: Three cards or one slip
-caption: The fee screen joins the student card, the fee card, and the receipt card. One document under the student key holds that same slip in a single read.
-lane: fee desk | three cards | one slip
-:::
+### Joins, embedding, and duplication
 
-| | SQL tables | document | wide row |
-| --- | --- | --- | --- |
-| What it is | Rows you join inside one transaction | One document under one key | Many cells under one row key |
-| Syntax | join student, fee, and receipt | get the student key | read the month cells on that key |
-| When to use | The screen needs a join and one commit | The screen is one key and the shape changes | The access path is one key and many columns |
-| Performance or memory | Three rows, 1200 bytes, plus the join | One read of 1200 bytes | One key and 12 month cells |
-| Common pitfall | Joining on every screen when one key was enough | A commit that needs two keys | A month-first question on a student key |
+A join assembles current facts at read time, so a renamed user is correct everywhere after one row update. Embedding copies the fact into each document: reads are one fetch, but the copy is a snapshot that ignores later updates unless you rewrite every copy.
 
-Which store should you pick? SQL when the fee update and the receipt must commit together, or when the question joins. A document when the slip is always opened by student id. A wide row when the year is a set of cells on that same id. The 12 cells answer "this student's year". They do not answer "everyone in May" unless you walk every row key. Say 400 before 1200. Say 200 before 600. The document stays at the same byte count as the three rows so the comparison stays on the join.
+Neither is free. A naive app-side join is worst: fetch 100 orders, query the user for each, and 1 query became 101. A SQL join matches inside the database in 1 query; an embedded document answers in 1 read but pays on writes and storage (math in the Example).
+
+One nuance saves embedding: some copies should be snapshots. An order keeps the price and name as at purchase, even after the product changes. That copy is history, not stale data.
+
+### Transactions and consistency
+
+A multi-row transaction commits all changes or none: debit, credit, and a crash between rolls both back. Relational databases give this across tables by default. In most NoSQL stores the strong guarantee is narrower — one document, key, or row — and cross-key atomicity is limited, slower, or absent, so the app repairs partial writes itself (you will learn this in the two-phase-and-saga chapter).
+
+Reads differ too: a single primary shows a writer its own write at once; a replicated store may serve a slightly old copy briefly unless you pay for a stronger read (you will learn this in the consistency chapter). Money pays for the strong guarantee; a like counter usually does not.
+
+### When Postgres JSONB is enough
+
+Postgres stores a JSONB document in a column, indexes inside it, and still joins and transacts with the table. That covers a common middle case: mostly relational data with one flexible part, such as per-category product attributes.
+
+JSONB is enough when the flexible part is read and written with its row, queries start from relational columns, and one primary plus replicas holds the writes. It stops being enough at partition-first, very high write volume. Adding a second database before JSONB fails adds a sync problem you did not have.
+
+### Failure modes and their mitigations
+
+**The unplanned query.** You embedded for the order screen; later support asks "orders from Pune this month", and the store scans or the app joins by hand. Mitigation: list real queries first, including admin and reporting; keep reporting on SQL or a synced copy.
+
+**Copy drift.** A name in 50,000 documents is renamed in some, missed in others; screens disagree. Mitigation: embed only snapshots that may stay old, reference facts that must stay current, and update copies with a tracked background job.
+
+**Partial cross-key write.** Debit succeeds, credit crashes, money vanishes (second program). Mitigation: one transaction for money, or compensation with idempotent retries (idempotency chapter).
+
+**Hot partition.** Today's date or one celebrity id as key sends all load to one partition. Mitigation: a high-cardinality key, or suffix-shard the hot key (schema-design chapter).
+
+**Schema-less garbage.** A field is a string today, a number tomorrow; readers crash on old shapes. Mitigation: validate in the app, version documents, tolerate old versions on read.
+
+**Single-primary saturation.** Writes queue on one primary; latency climbs. Mitigation: remove waste first (indexes, long transactions), replicas for reads, cache hot reads (caching chapter), shard when measurements say so.
 
 ## Example
 
-The fee desk opens one student. The lesson row size is 400 bytes.
+### Estimation: join versus embed
 
-SQL reads the student, the fee head, and the receipt. 400 times 3 is 1200 bytes, and the read joins on the student id. The write commits the fee balance and the new receipt together. A failed commit leaves the old balance and writes no new receipt. Say the join and the commit. The bytes only check the sum.
+Listing 100 orders with buyer names: a SQL join is 1 query; an embedded document list is 1 read; a naive app-side join is 1 + 100 = 101 queries. The naive version is the only clearly wrong one.
 
-The document uses the student id as the key and holds the same 1200 bytes. The equal size is an assumption so you compare one read with a join. A concession note can be added without a new table. The separate ledger is a second key and sits outside this commit.
+Now the write side. A product name embedded in 50,000 order documents needs 50,000 updates to rename everywhere, versus 1 row update in SQL. Storage also grows: embedding a 20-byte name in 10,000,000 orders adds about 200 MB of copies. Embedding wins when reads are frequent, the copied fact changes rarely, or the copy is meant to be a snapshot. It loses when the fact changes often and must be current everywhere.
 
-The wide row keeps 12 month cells on that id. May for this student is one cell. Every student who paid in May walks the row keys. Twelve is the months of one year in this lesson. It is a lesson width, and it is separate from a measured column count in a live database.
+Real SQL for the join, and for the JSONB middle path, looks like this. This page does not run a database server, so treat the fence as copy-ready code, not a live result.
 
-Try it yourself. If the lesson row size is 250 bytes and the screen still joins three rows, how many bytes do the rows add up to?
+```sql illustrative
+SELECT o.id, o.amount, u.name
+FROM orders o
+JOIN users u ON u.id = o.user_id
+WHERE o.id = 101;
 
-:::answer
-750. 250 times 3 is 750. The document in this lesson would be set to the same 750 so you still compare one read with a join. The 12 month cells stay 12, because the width is the year, not the row size. At 200 bytes the three rows are 600. At 400 they are 1200.
-:::
+-- Flexible attributes, still inside a relational row:
+SELECT id, attrs ->> 'color' AS color
+FROM products
+WHERE attrs @> '{"color": "red"}';
+```
+
+### Join versus embed in code
+
+This program models both shapes with maps. Guess first: after Asha renames, how many updates does each shape need?
+
+```java JoinVsEmbedDemo.java run
+import java.util.List;
+import java.util.Map;
+
+// Relational join reads current data; embedding reads a copy.
+public class JoinVsEmbedDemo {
+    public static void main(String[] args) {
+        Map<Integer, String> users = Map.of(1, "Asha", 2, "Ravi");
+        // Orders hold only user_id; the name lives once, in users.
+        List<int[]> orders = List.of(
+            new int[]{101, 1}, new int[]{102, 1},
+            new int[]{103, 2}, new int[]{104, 1});
+        int lookups = 0;
+        for (int[] order : orders) {
+            lookups++; // one user lookup per order: the app-side join
+            System.out.println("order " + order[0] + " -> " + users.get(order[1]));
+        }
+        System.out.println("app-side join lookups: " + lookups);
+        // Embedded documents copy the name into every order.
+        List<String> embedded = List.of("Asha", "Asha", "Ravi", "Asha");
+        long copies = embedded.stream().filter("Asha"::equals).count();
+        System.out.println("rename in SQL: 1 row update");
+        System.out.println("rename embedded: " + copies + " document updates");
+    }
+}
+```
+
+**Expected output**
+
+```output
+order 101 -> Asha
+order 102 -> Asha
+order 103 -> Ravi
+order 104 -> Asha
+app-side join lookups: 4
+rename in SQL: 1 row update
+rename embedded: 3 document updates
+```
+
+The second program shows why cross-key writes are the hard part. A transfer debits one document, then crashes before the credit. The SQL version rolls the whole transaction back.
+
+```java PartialWriteDemo.java run
+// Two-key write without a transaction can lose money mid-way.
+public class PartialWriteDemo {
+    public static void main(String[] args) {
+        int a = 1000, b = 500;
+        System.out.println("start: A=" + a + " B=" + b + " total=" + (a + b));
+        // Document store: debit and credit are two separate writes.
+        a -= 100; // debit committed
+        boolean crashed = true; // crash before the credit write
+        if (!crashed) {
+            b += 100;
+        }
+        System.out.println("two-key after crash: A=" + a + " B=" + b + " total=" + (a + b));
+        // SQL transaction: both changes commit together or not at all.
+        a = 1000; b = 500;
+        int newA = a - 100, newB = b + 100; // staged, not committed
+        if (!crashed) {
+            a = newA; b = newB;
+        } // crash means rollback: staged values are discarded
+        System.out.println("sql txn after crash: A=" + a + " B=" + b + " total=" + (a + b));
+    }
+}
+```
+
+**Expected output**
+
+```output
+start: A=1000 B=500 total=1500
+two-key after crash: A=900 B=500 total=1400
+sql txn after crash: A=1000 B=500 total=1500
+```
+
+## Dry run
+
+First program: orders 101, 102, 104 belong to Asha; 103 to Ravi. One lookup per order prints four lines and counts 4 — the small 101-query join. The embedded list copies the name per order; counting "Asha" gives 3, so a rename is 1 row update in SQL, 3 document updates embedded: the 50,000-copy math at small scale.
+
+Second program: A=1000, B=500, total 1500. Two-key commits the debit (A=900), crashes before the credit, B stays 500, total 1400: 100 vanished. The transaction stages both values, commits neither, so 1000 and 500 stand and the total stays 1500.
 
 ## Common mistakes
 
-- Picking a document because the name sounds flexible, while the write needs one commit across two keys.
-- Calling 1200 a measured size from a live database. It is 400 times 3, and 400 is an assumption.
-- Naming three rows and forgetting the join that ties them to one student id.
-- Using a wide row for a question that starts from the month instead of the student.
-- Opening a new SQL table for a note that one field on the document would hold.
+- Saying "NoSQL scales, SQL does not": both scale, along different axes and at different prices.
+- Choosing a document store for flexibility, then needing joins and reports it cannot do without scans.
+- Embedding a fact that must stay current everywhere, then chasing copy drift after every rename.
+- Doing the join in app code one row at a time: 100 orders quietly become 101 queries.
+- Assuming flexible schema means no schema: the shape still exists, now enforced by every reader.
+- Moving money across keys with two separate writes and no compensation plan for a crash in between.
 
 ## Summary
 
-- **SQL.** You use it when the fee screen joins rows and one transaction must cover the fee and the receipt.
-- **1200 bytes.** Three rows at a lesson size of 400 bytes each add up to 1200. At 200 bytes the same three rows are 600.
-- **Document.** One student key holds the slip at the same 1200 bytes, and a new field does not need a new table.
-- **Wide row.** Twelve month cells sit on that same student key, and the path starts there.
-- **Assumption.** Replace 400 and the sum changes. A row size of 250 bytes makes 750. The matching document size keeps the join visible.
+- **Choose by access pattern.** Relational for joins, ad-hoc queries, and multi-row transactions; document, key-value, or wide-column for one known key path; graph for traversals.
+- **Scaling is a trade, not a slogan.** NoSQL partitions by key from the start and gives up query freedom; SQL keeps freedom and needs replicas, then sharding, at extreme write volume.
+- **Embedding moves cost to writes.** One read instead of a join, but 50,000 copies to rename and about 200 MB of duplicated names at 10,000,000 orders; snapshots like purchase price are the good case.
+- **Atomicity has a boundary.** SQL transacts across rows; most NoSQL stores guarantee one document, key, or row, so cross-key writes need compensation design.
+- **JSONB is the middle path.** Flexible attributes inside Postgres keep joins and transactions; add a second store only when a measured access pattern demands it.
 
-The next chapter is the index: an extra structure that finds one of these rows faster, and the space and write time it costs.
+Next, the indexing chapter shows how one extra structure makes a lookup fast, and what every insert pays for it.
 
 ## Practice
 
-1. Why is the fee screen a SQL fit in this lesson?
+1. A screen lists 250 orders with buyer names. How many queries does a naive app-side join run, and how many does a SQL join run?
 
 :::answer
-It reads the student, the fee head, and the receipt together, so the read is a join, and the fee update and the receipt insert commit together. Three rows at 400 bytes are 1200 bytes. The join and the commit are the reason. The byte count only keeps the sum honest. At 200 bytes the same three rows are 600.
+Naive: 1 + 250 = 251 queries. A SQL join matches inside the database: 1 query. Embedded documents also answer in 1 read, paid for with copies.
 :::
 
-2. When is the wide row the wrong shape for a fee question?
+2. A seller name is embedded in 12,000 product documents and the seller renames. How many updates does each shape need, and when is zero updates acceptable?
 
 :::answer
-When the question does not start at the student key. Twelve month cells answer "show this student's year". They do not answer "every student who paid in May" unless you walk the row keys. That second question wants SQL, where the month can be a join or a later index. The 12 stays 12 when the row size changes to 250 or to 400.
+Embedded: 12,000 updates; relational: 1 row update, joins read the new name. Zero is fine only for a deliberate snapshot, like the name on a past invoice.
+:::
+
+3. Your app is relational, but each product category has different attributes. A teammate wants a separate document database for products. What do you propose first, and why?
+
+:::answer
+Postgres with a JSONB attributes column, indexed for filters you actually run. Joins and transactions with orders stay, no two-store sync. Move out only if a measured pattern breaks one primary.
+:::
+
+4. Which family fits each need: session lookup by token, "friends of friends who liked this", and monthly sales report grouped by city?
+
+:::answer
+Session: key-value, one exact-key get. Friends-of-friends: graph traversal. Grouped report: relational filters and aggregates.
 :::
 
 ## Interview Q&A
 
 :::qa
-When do you choose SQL for the fee desk?
+SQL or NoSQL for a new product: how do you decide?
 ---
-You choose SQL when the read is a join and the write is one transaction across rows. The fee screen joins the student, the fee head, and the receipt. At 400 bytes a row, that is 1200 bytes plus the join. The fee update and the receipt insert commit together. If the commit fails, the old balance stays and no new receipt appears. If you cannot name the join and the commit, you do not yet have this reason.
+Say: "I list the access patterns first: the queries, the writes, and what must commit together. If I need joins, ad-hoc reporting, or multi-row transactions, I start relational. I pick a NoSQL family when one key path dominates at a volume or shape SQL handles badly."
 :::
 
 :::qa
-What does 1200 bytes mean in this lesson?
+Does NoSQL scale better than SQL?
 ---
-It is 400 times 3. The 400 is a lesson row size, an assumption you can replace. It is a lesson size, separate from a vendor page size and separate from a measured table. At 200 bytes the same three rows are 600. At 250 bytes they are 750. Say the inputs before the product. The document is set to the same 1200 bytes so the comparison stays on the join.
+Say: "Not as a slogan. Partitioned NoSQL spreads writes by key from the start but gives up general joins. SQL scales reads with replicas and writes with a bigger primary, then sharding at a real cost. The question is which price my access pattern can pay."
 :::
 
 :::qa
-When do you choose a document or a wide row?
+When do you embed data in a document instead of referencing it?
 ---
-You choose them when the access path is one key. The document holds the slip under the student id, so the read does not join, and a concession note can appear without a new table. The wide row holds 12 month cells on that same id, and the year opens from the student. Both lose when a second key must commit with the first. The wide row also loses when the question starts from the month, such as every student who paid in May.
+Say: "I embed when the data is read together, changes rarely, or must stay as a snapshot, like the price on a placed order. I reference when the fact must be current everywhere, because a rename then costs one row update instead of rewriting every copy."
 :::
 
 :::qa
-Why is the document also 1200 bytes?
+What breaks when a write spans two keys in a NoSQL store?
 ---
-So the lesson does not invent a size victory. The document is set to the same 1200 bytes as the three SQL rows of 400 bytes each. The difference you can claim is one read against a join, and a flexible field against a new table. If a real slip repeated the student name on every fee, the document could be larger. That case sits outside this assumption. At 250 bytes the matching document would be 750, and at 200 bytes it would be 600.
+Say: "Atomicity usually stops at one document or key, so a crash between debit and credit leaves a partial write. I either keep that data in one transaction, or design compensation with idempotent retries. Money movement is where I pay for the strong guarantee."
 :::
+
+:::qa
+When is Postgres JSONB enough instead of a document database?
+---
+Say: "When the data is mostly relational and only one part is flexible, like per-category product attributes. JSONB keeps joins and transactions and can be indexed. I add a second store only when a measured pattern, such as very high partition-first writes, breaks the single primary."
+:::
+
+## Problems
+
+Official docs behind this course:
+
+1. [PostgreSQL transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+2. [PostgreSQL JSONB and GIN indexes](https://www.postgresql.org/docs/current/gin.html)
+3. [DynamoDB NoSQL design](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html)
+4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+5. [DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html)
+6. [Redis sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/)

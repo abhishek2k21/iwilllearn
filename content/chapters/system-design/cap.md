@@ -2,167 +2,240 @@
 title: "CAP"
 slug: cap
 section: system-design
-description: "Network partition ke dauran CP (consistency + refuse) aur AP (availability + divergence) ke beech trade-off aur quorum math."
-tags: ["cap","partition","availability"]
-code: none
+description: "CAP partition ke time consistency aur availability ke beech ka choice hai, pick-two-always nahi: CP ka refuse, AP ka divergence, per-operation choice aur healing."
+tags: ["cap", "partition", "availability"]
+code: java
 ---
 
 ## Why it matters
 
-Jab do data centers ya availability zones ke beech network link kat jaaye, dono sides ek doosre se baat nahi kar saktin. Aise split mein system ko ek faisla lena padta hai: ya toh sirf latest confirmed data ke saath jawab do aur minority side ko mana karo (CP), ya dono sides par jawab dete raho aur copies ko temporarily diverge hone do (AP). Isi choice ko CAP theorem kehte hain. Interviewer healthy network ka poster nahi maangta; woh split ke dauran ka concrete behavior aur recovery plan chahta hai. Production mein yeh faisla payment ledger (CP) aur shopping cart / session counter (AP) ke beech farq banata hai.
+Do counters ek stock register ki copies rakhte hain, aur beech ki phone line kat jaati hai. Ya ek counter bechna band kare taaki register ek sach rahe, ya dono bechte rahein aur registers alag baat karein. Line kati hone par yahi majboori wala choice CAP hai. Yeh na samjho toh outage mein "hamesha jawab" aur "kabhi purana data nahi" dono ka vaada kar doge, jo koi distributed store nahi de sakta. Asli job mein: zones baat na karein toh payment refuse hoga ya cart accept, yahi decide karna hai.
 
 ## Definition
 
-CAP ka matlab hai: distributed data store mein network partition (`P`) ke dauran aap linearizable consistency (`C`) aur total availability (`A`) mein se ek hi guarantee kar sakte hain.
+CAP kehta hai: jab network partition ek distributed store ko baant de, toh us time par aapko consistency aur availability mein se ek chunna padega. Dono ki guarantee ek saath nahi mil sakti.
 
-Partition (`P`) ka matlab cluster ke nodes do isolated groups mein bat gaye hain aur packets drop ho rahe hain. Consistency (`C`, specifically linearizability) ka matlab har read ko sabse latest committed write dikhe, chahe kisi bhi node se padho. Availability (`A`) ka matlab har non-failing node har request ko non-error response de, bhale hi woh latest write na dekh paaya ho.
+Partition ka matlab hai nodes ke groups ke beech messages drop ho rahe hain, ya itne late ho rahe hain ki groups aapas mein coordinate nahi kar pa rahe. CAP mein consistency ka matlab hai linearizability: read ko sabse latest completed write dikhe, jaise ek hi copy ho. CAP mein availability ka matlab hai har non-failing node har request ko non-error response de; yeh 99.99% uptime wala number nahi hai, aur CAP yeh bhi nahi kehta ki response kitni jaldi aayega.
 
-Healthy network mein jab partition nahi hota, CAP force nahi karta, lekin **PACELC** yaad dilata hai ki tab bhi aap **L**atency aur **C**onsistency ke beech trade-off karte ho: synchronous replication latency badhata hai, asynchronous replication fast hai par stale reads de sakta hai.
+Chhota example: paanch nodes 3 aur 2 mein bat jaate hain. Do nodes wali side ya toh writes refuse kar degi (CP: consistency bachi, wahan availability gayi), ya writes accept karke teen nodes wali side se alag ho jaayegi (AP: availability bachi, consistency kuch der ke liye gayi).
 
-Requirement yeh hai: network split ke dauran clear define karo ki minority ya partitioned side writes accept karegi ya `503` return karegi, aur partition heal hone par conflict kaise resolve hoga.
+### "Koi se do chun lo" galat picture hai
+
+"C, A, P mein se do chun lo" wala slogan gumraah karta hai, kyunki distributed system mein partition tolerance koi aisi cheez nahi hai jise aap mana kar sako. Network packets drop karta hai, switch fail hota hai, aur lamba pause bhi kati line jaisa hi dikhta hai, isliye partition hoga hi; asal choice sirf yeh hai ki us time aap karoge kya. Jise log CA system kehte hain, woh asal mein ek single node hota hai, ya aisa design jo maan kar chalta hai ki partition kabhi hoga hi nahi aur hone par uska behaviour defined hi nahi hai.
+
+Jab partition nahi hai, CAP kuch force nahi karta: healthy system consistent bhi ho sakta hai aur available bhi, bas copies ko saath rakhne mein latency lag sakti hai. Healthy time wala woh trade-off PACELC hai, jo aap acid-base-pacelc chapter mein seekhoge. CAP durability, latency ya throughput par bhi kuch nahi kehta, isliye akele CAP se poora design decide nahi hota.
+
+Yeh choice per operation hoti hai, poore product par laga tattoo nahi hai. Ek hi system minority side par payment write refuse kar sakta hai (us operation ke liye CP) aur wahin cart mein item add accept kar sakta hai (us operation ke liye AP). Tunable-consistency stores bilkul yahi per-request choice dete hain. Isliye "yeh database AP hai" tab tak mat bolo jab tak yeh na pooch lo: kis operation ke liye, kin settings par, aur kis failure ke time?
+
+### CP versus AP, ek table
+
+| Row | Partition mein CP | Partition mein AP |
+| --- | --- | --- |
+| Minority side | Writes refuse karti hai, aur woh reads bhi jo linearizable honi chahiye; saaf error milta hai, jaise `503` | Reads aur writes locally accept karti rehti hai |
+| Majority side | Latest data ke saath serve karti rehti hai | Serve karti rehti hai, par uska data bhi diverge ho sakta hai |
+| User ko kya dikhta hai | Kuch users ko error milta hai; kisi ko chupchaap galat jawab nahi milta | Har user ko jawab milta hai; kuch jawab purane hote hain ya baad mein merge hote hain |
+| Data ka risk | Reconcile karne ke liye divergent writes bante hi nahi | Ek hi key par concurrent writes takra sakte hain |
+| Heal hone ke baad ka kaam | Minority catch up karti hai; refuse hue clients retry karte hain | Copies ek merge rule se reconcile hoti hain, jo pehle se define karna padta hai |
+| Kis ke liye sahi | Balances, inventory locks, unique-name claims | Carts, counters, feeds, saaf merge hone wala session data |
+| Aam galti | Woh reads bhi refuse kar dena jo purani chal sakti thi, isliye outage zaroorat se bada ho jaata hai | Bina conflict rule ke writes accept karna, isliye healing par data kho jaata hai |
+
+Kaunsi chunni chahiye? Har operation ke liye poochho ki galat jawab ki keemat kya hai: agar paisa do baar kat sakta hai toh refuse karo (CP); agar baad mein merge ho sakta hai toh accept karo (AP).
+
+CP ka ek aam mechanism majority quorum hai: sirf woh side commit kar sakti hai jiske paas aadhe se zyada nodes hon, isliye ek se zyada side commit kar hi nahi sakti. Quorum ki math aap consensus-quorum chapter mein seekhoge; yahan bas itna yaad rakho ki minority ka refuse karna jaanboojh kar hota hai, woh crash nahi hai.
+
+### Failure modes aur unke ilaaj
+
+Split-brain mein dono sides khud ko in-charge maan leti hain aur takraane wali writes accept kar leti hain. Ilaaj: majority quorum aur fencing, taaki minority commit hi na kar paaye, bhale woh khud ko leader samjhe (consensus-quorum chapter).
+
+False partition mein ek slow ya paused node ko kata hua ghoshit kar diya jaata hai, jabki woh zinda hota hai. Ek side se dekho toh crashed, slow aur partitioned teeno ek jaise dikhte hain. Ilaaj: timeouts dhyaan se rakho, aur "mare hue" node ki purani authority ko bina fresh check ke dobara likhne mat do.
+
+Heal hone par conflict AP ka bill hai: dono sides ne ek hi key badal di. Wall clock se last-write-wins chuna toh clock skew ke karan asal baad wali write chupchaap kho sakti hai. Ilaaj: har data type ke liye pehle se merge rule rakho, jaise cart ke liye set union, counter ke liye deltas jodna, ya application-level merge ke liye version tracking (CRDTs aap crdts chapter mein seekhoge).
+
+CP ke refusals ke baad retry storm aata hai: line heal hote hi har refuse hua client ek saath retry karta hai. Ilaaj: delay hint ke saath retryable error do, aur backoff aur jitter ke saath retry karo (yeh aap retries-and-backoff chapter mein seekhoge).
+
+Stale minority reads tab hote hain jab CP write path ke saath reads laparwahi se rakhi jaayein: minority writes refuse karti hai par purana data fresh bolkar de deti hai. Ilaaj: aisi reads ko possibly stale bolkar label karo, ya minority par linearizable reads bhi refuse karo.
 
 ## Example
 
-Brute ka matlab pehla seedha tarika hai. Brute design mein team assume karti hai ki network kabhi nahi tootega, aur split ke dauran bhi 100% availability aur strong consistency dono ka vaada karti hai. Asal outage mein yeh silent data corruption ya split-brain double writes kar deta hai.
+### Estimation: 15 second ke split ki keemat
 
-Better ka matlab ek step aage hai, lekin ek kharabi ke saath. Better design mein cluster CP ya AP choose kar leta hai, par minority side par fencing ya quorum rule nahi lagata, ya AP mode mein conflict resolution strategy (last-write-wins vs CRDT) define nahi karta.
+Maan lo 5 nodes 3 aur 2 mein bante hain, minority ko 15 second tak 400 writes per second milti hain. AP mein yeh 400 × 15 = 6,000 locally accept writes hain jo majority ne nahi dekhi; heal par sab reconcile hongi. CP mein wahi 6,000 retryable error se refuse hongi, ek bhi diverge nahi. Minority aam taur par 1,000 mein se 400 writes sambhale toh CP split mein 40% write traffic refuse karta hai: consistency ki imaandaar keemat.
 
-Optimal ka matlab explicit quorum aur partition behavior hai: CP system mein majority quorum (`N/2 + 1`) zaroori hota hai taaki minority side writes reject kare; AP system mein local writes accept hote hain aur reconciliation metadata (vector clocks ya HLC timestamps) ke saath merge hote hain. Neeche diya gaya diagram partition ke dono raaste dikhata hai.
+Iske ulta, healthy time ke numbers assumptions hain, CAP nahi: agar aapke setup mein synchronous quorum acknowledgement 12 ms leta hai aur local acknowledgement 2 ms, toh woh 10 ms ka farq latency-versus-consistency choice hai, partition choice nahi.
 
 :::diagram
-title: One choice during a partition
-caption: During a partition, serving both sides lets the copies diverge. Refusing one side keeps the copies that still answer equal.
-lane: Network Partition | Serve Both Sides (AP) | Copies Diverge
-lane: Network Partition | Stop Minority Side (CP) | Quorum Stays Consistent
+title: Partition mein ek choice
+caption: Partition ke dauran dono sides serve karne se copies diverge hoti hain. Minority ko refuse karne se jawab dene wali copies barabar rehti hain.
+lane: Partition 3 vs 2 | AP: dono sides accept | Copies diverge, baad mein merge
+lane: Partition 3 vs 2 | CP: minority refuse | Ek sach copy, wahan errors
 :::
 
-Neeche ek CP database cluster configuration contract hai jahan writes ko majority quorum chahiye aur minority side `503` return karti hai:
+### Code mein partition
 
-```yaml
-cluster_policy:
-  nodes: 5
-  mode: CP
-  write_quorum: 3
-  read_concern: linearizable
-  minority_partition_behavior: reject_with_503
-  heartbeat_timeout_ms: 1500
+Yeh program ek balance model karta hai, jo dono sides par 100 se shuru hota hai, split 3 versus 2 hai aur quorum 3 hai. Side A 20 kharch karti hai; side B 30 kharch karne ki koshish karti hai. Pehle guess karo: heal hone ke baad har policy kis balance par khatm hogi?
+
+```java CapPartitionDemo.java run
+// One partition, two policies: CP refuses the minority, AP diverges.
+public class CapPartitionDemo {
+    static void cp() {
+        int quorum = 3, sideA = 3, sideB = 2;
+        int balanceA = 100, balanceB = 100;
+        if (sideB >= quorum) {
+            balanceB -= 30;
+        } else {
+            System.out.println("CP: B write -30 rejected 503");
+        }
+        if (sideA >= quorum) {
+            balanceA -= 20;
+            System.out.println("CP: A write -20 accepted, balance=" + balanceA);
+        }
+        balanceB = balanceA; // after healing, B catches up
+        System.out.println("CP: after heal A=" + balanceA + " B=" + balanceB);
+    }
+
+    static void ap() {
+        int balanceA = 100, balanceB = 100;
+        balanceA -= 20;
+        balanceB -= 30;
+        System.out.println("AP: A accepted -20, balance=" + balanceA);
+        System.out.println("AP: B accepted -30, balance=" + balanceB);
+        System.out.println("AP: heal conflict A=" + balanceA + " B=" + balanceB
+                + ", picking either loses one debit");
+    }
+
+    public static void main(String[] args) {
+        cp();
+        ap();
+    }
+}
 ```
 
-Aur jab minority side par koi client write bhejta hai, toh API contract clear retryable error lautata hai:
+**Expected output**
 
-```http
-POST /ledger/transfer HTTP/1.1
-Host: payments.internal
-
-HTTP/1.1 503 Service Unavailable
-Retry-After: 2
-Content-Type: application/json
-
-{"error": "QUORUM_UNAVAILABLE", "reachableNodes": 2, "requiredQuorum": 3}
+```output
+CP: B write -30 rejected 503
+CP: A write -20 accepted, balance=80
+CP: after heal A=80 B=80
+AP: A accepted -20, balance=80
+AP: B accepted -30, balance=70
+AP: heal conflict A=80 B=70, picking either loses one debit
 ```
 
-Ab capacity, latency, aur partition math dekho ek 5-node cluster ke liye (3 AZ-A mein, 2 AZ-B mein):
+Doosra program ek hi system mein minority side par per-operation choice dikhata hai: payment refuse hota hai, jabki cart aur counter accept hokar saaf merge ho jaate hain.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Cluster quorum | 5 nodes total (`floor(5/2) + 1`) | 3 nodes required for majority |
-| Healthy CP write latency | 1 ms local + 11 ms cross-AZ quorum ACK | 12 ms p99 write latency |
-| Healthy AP write latency | 1 ms local ACK, async replication | 1–2 ms p99 write latency |
-| Split (3 vs 2): CP minority | 2 nodes in AZ-B receive 400 RPS writes | 400 RPS rejected (`503`), 0 divergence |
-| Split (3 vs 2): AP minority | 2 nodes in AZ-B accept 400 RPS writes | 0 rejected, up to 400 writes/s diverge |
+```java OperationChoiceDemo.java run
+// Same partition, different operations: payment is CP, cart is AP.
+public class OperationChoiceDemo {
+    public static void main(String[] args) {
+        int reachable = 2, quorum = 3;
+        if (reachable >= quorum) {
+            System.out.println("payment: accepted");
+        } else {
+            System.out.println("payment: rejected 503, retry later");
+        }
+        System.out.println("cart: accepted locally, merge by union");
+        int viewsA = 5, viewsB = 3;
+        System.out.println("counter: merged views=" + (viewsA + viewsB));
+    }
+}
+```
 
-Trade-off yeh hai: CP (`reject_with_503`) data integrity aur single-balance invariant bachata hai, lekin minority zone ke users ko outage dikhta hai. AP (`accept_both_sides`) har user ko service deta rehta hai, par partition heal hone par concurrent writes merge karne padte hain. Dono sides interview mein bolna zaroori hai.
+**Expected output**
+
+```output
+payment: rejected 503, retry later
+cart: accepted locally, merge by union
+counter: merged views=8
+```
 
 ## Dry run
 
-Maan lo 5-node cluster mein 3 nodes AZ-A mein hain aur 2 nodes AZ-B mein. Ek fiber cut ke karan AZ-A aur AZ-B ke beech packets drop hone lagte hain. Ek client AZ-B ke node par `POST /ledger/transfer` bhejta hai.
-
-CP mode mein AZ-B node quorum check karta hai: sirf 2 nodes reachable hain, jo required quorum `3` se kam hai. Node write ko DB mein commit kiye bina `503 Service Unavailable` lautata hai (`0` divergence). Wahin AZ-A ke 3 nodes quorum `3` poora karte hain aur writes accept karte rehte hain. Agar yahi cluster AP mode mein hota, toh AZ-B dono writes accept karke local disk par likh leta, aur link wapas aane par timestamps ya CRDT merge se dono sides reconcile karne padte.
+`cp()` mein side B ke paas 2 nodes hain, quorum 3 se kam, isliye uska 30 ka debit refuse ho jaata hai aur `balanceB` 100 hi rehta hai. Side A ke paas 3 nodes hain, quorum poora hota hai, aur uska 20 ka debit lag jaata hai, isliye `balanceA` 80 ho jaata hai. Heal hone ke baad B, A ki value copy kar leta hai, isliye dono 80 print karte hain aur koi debit do baar kata hi nahi. `ap()` mein dono debits locally lag jaate hain: A 80 print karta hai aur B 70. Agar dono debits asal the toh inmein se koi bhi sach nahi hai (sach 50 hota), isliye healing ko ek rule se merge karna padega, aur badi ya baad wali value chun lene se ek debit chupchaap kho jaayega. Doosre program mein `reachable` 2 hai, `quorum` 3 se kam, isliye sirf payment refuse hota hai; cart accept hota hai, aur counter 5 aur 3 jodkar 8 merge ho jaata hai.
 
 ## Common mistakes
 
-- Healthy network par CAP apply karna; CAP sirf network partition (`P`) ke dauran force hota hai, normal operation mein latency vs consistency (PACELC) chalta hai.
-- Availability ko "99.99% uptime dashboard" samajhna; CAP mein `A` ka matlab hai har non-failing node har request ka valid non-error response de.
-- Network partition ke dauran strong consistency aur 100% availability dono ka vaada karna, jo mathematically impossible hai.
-- AP system choose karne ke baad conflict resolution (LWW, vector clocks, ya CRDTs) specify na karna.
+- "Koi se do chun lo" bolna: distributed system mein partition tolerance optional nahi hai; choice partition ke dauran consistency versus availability ki hai.
+- CAP ko healthy network par lagana, jahan consistency aur availability dono mumkin hain aur asal trade-off latency ka hai.
+- Availability ko uptime percentage samajhna, jabki uska matlab hai har non-failing node har request ka jawab de.
+- Poore product ko CP ya AP label karna, jabki choice per operation aur per setting hoti hai.
+- Bina conflict rule ke AP chunna, phir healing ke time writes kho dena.
+- Minority par sab kuch refuse kar dena, woh reads bhi jo purani chal sakti thi, isliye outage theorem ki zaroorat se bada ho jaata hai.
 
 ## Summary
 
-- **CAP choice.** Network partition (`P`) ke dauran aap linearizable consistency (`C`) aur full availability (`A`) mein se ek hi chun sakte hain.
-- **CP behavior.** 5-node cluster mein majority quorum `3` chahiye; 2-node minority side writes par `503` deti hai aur divergence `0` rehta hai.
-- **AP behavior.** Dono partitioned sides writes accept karti hain (`0` rejections), lekin heal hone par concurrent writes reconcile karne padte hain.
-- **PACELC.** Jab partition na ho (`E` = Else), tab bhi synchronous replication latency (`L`) aur consistency (`C`) ke beech trade-off hota hai.
-- **Workload fit.** Financial ledgers aur inventory locks CP mangte hain; user carts, analytics counters, aur caches AP chal sakte hain.
+- **Partition-time choice.** CAP consistency versus availability tabhi force karta hai jab messages paar nahi ja sakte; yeh pick-two-always nahi hai.
+- **P optional nahi hai.** Kisi bhi distributed system mein partition hota hai, isliye CA ka daawa matlab ek node ya bina soche ki gayi assumption.
+- **CP refuse karta hai, AP diverge karta hai.** Minority ya toh error deti hai, ya woh writes accept karti hai jinhe baad mein reconcile karna padega.
+- **Per operation.** Ek hi system ek hi partition mein payments ke liye CP aur carts ke liye AP ho sakta hai.
+- **Healing design ka hissa hai.** Merge rules, retry behaviour aur catch-up split se pehle decide hone chahiye, split ke dauran nahi.
 
-Agla chapter dikhata hai ki alag-alag consistency levels (strong, causal, eventual) reads aur writes par kaise behave karte hain.
+Agla chapter, consistency, strong aur eventual ke beech ke levels ke naam deta hai, aur batata hai ki har level par readers kya dekh sakte hain.
 
 ## Practice
 
-1. 5-node CP cluster mein agar 3 nodes ek taraf aur 2 nodes doosri taraf split ho jaayein, toh kaun si side writes accept karegi?
+1. Ek 7-node CP cluster 4 versus 3 mein bat jaata hai. Kaunsi side writes accept karegi, aur quorum kitna hai?
 
 :::answer
-3-node wali side writes accept karegi kyunki majority quorum `floor(5/2) + 1 = 3` sirf wahin poora hota hai. 2-node minority side writes par `503 Service Unavailable` return karegi.
+Quorum floor(7/2) + 1 = 4 hai, isliye 4 nodes wali side writes accept karegi. Teen nodes wali minority refuse karegi, kyunki dono sides 7 ki majority ek saath rakh hi nahi sakti.
 :::
 
-2. Healthy (non-partitioned) network mein PACELC kya trade-off dikhata hai?
+2. Ek AP minority side partition ke dauran 20 second tak har second 300 writes accept karti hai. Heal hone ke baad kitni writes reconcile karni padengi, aur CP unmein se kitni refuse karta?
 
 :::answer
-Healthy network mein (`Else`), system ko Latency (`L`) aur Consistency (`C`) ke beech chunna padta hai: replicas se synchronous ACK lene par consistency strong rehti hai par write latency badhti hai; local ACK karke async replicate karne par latency kam hoti hai par stale reads ho sakte hain.
+300 × 20 = 6,000 writes locally accept hui hain aur unhe reconcile karna padega. CP hota toh wahi 6,000 writes retryable error ke saath refuse ho jaati aur ek bhi diverge nahi hoti.
 :::
 
-3. Agar 2-node minority partition AP mode mein 400 RPS writes 10 seconds tak accept kare, toh kitni writes diverge ho sakti hain?
+3. Ek teammate kehta hai: "Hamara teen-node store CA hai, kyunki humne consistency aur availability chuni hai." Galti kya hai?
 
 :::answer
-`400 * 10 = 4,000` writes minority side par locally accept hongi jinhe majority side ne dekha nahi hai; partition heal hone par in sab ko reconcile karna padega.
+Teen nodes ke saath partition unhe baant sakta hai, isliye partition tolerance ko mana nahi kiya ja sakta. Us split ke dauran store ko ya toh ek side par refuse karna padega (CP behaviour) ya diverge hona padega (AP behaviour). CA sirf ek single node ko describe karega, ya is assumption ko ki partition kabhi hoga hi nahi.
 :::
 
-4. Payment balance update ke liye CP aur shopping cart items ke liye AP kyun prefer kiya jaata hai?
+4. Partition ke dauran minority side payment writes refuse karti hai, par profile reads de deti hai jo ek minute purani ho sakti hain. Yeh system CP hai ya AP?
 
 :::answer
-Payment balance par double-spend rokne ke liye stale read ya split-brain unacceptable hai, isliye CP chahiye. Shopping cart mein thoda delay ke baad items merge karna (jaise set union CRDT) acceptable hai, aur checkout block na ho isliye AP prefer hota hai.
+Dono hai, per operation: payment write ke liye CP, profile read ke liye AP. Label ka matlab tabhi banta hai jab woh ek operation, uski settings aur soche ja rahe failure ke saath juda ho.
 :::
 
 ## Interview Q&A
 
 :::qa
-CAP theorem mein "Availability" ka exact matlab kya hai?
+CAP asal mein aapse kya chunne ko kehta hai?
 ---
-CAP mein Availability ka matlab 99.9% uptime SLA nahi hai. Iska formal matlab hai ki har non-failing node par aane wali har request ko ek non-error response milna chahiye, bina is guarantee ke ki usmein sabse latest write shamil hai.
+Bolo: "CAP partition-time choice hai, pick-two-always nahi. Jab groups ke beech messages paar nahi ja sakte, mujhe consistency chunni padegi, matlab minority par refuse, ya availability, matlab accept karke diverge hona. Partition na ho toh dono mumkin hain aur trade-off latency ka ho jaata hai."
 :::
 
 :::qa
-Kya koi system CA (Consistent and Available, without Partition tolerance) ho sakta hai?
+Kya distributed system CA ho sakta hai?
 ---
-Single-node database technically CA hai kyunki usmein network partition nahi hota, par distributed system mein network partitions unavoidable hain (switches, fiber, GC pauses). Isliye distributed systems practical taur par sirf CP ya AP mein se chunte hain.
+Bolo: "Imaandaari se nahi, kyunki partition network ki sachhai hai, koi feature nahi jise main mana kar doon. CA ka daawa aam taur par ek single node hota hai, ya aisa design jo maanta hai ki split kabhi hoga hi nahi. Main poochhunga ki split phir bhi ho jaaye toh woh karega kya."
 :::
 
 :::qa
-PACELC theorem CAP se kaise aage badhta hai?
+CAP mein consistency aur availability ka matlab kya hai?
 ---
-CAP sirf partition (`P`) ke waqt ki baat karta hai, jo rare hota hai. PACELC kehta hai: Partition ho toh Availability aur Consistency mein chuno; Else (normal operation mein) Latency aur Consistency mein chuno. DynamoDB aur Cassandra default taur par PA/EL hain, jabki Spanner PC/EC hai.
+Bolo: "Consistency ka matlab hai linearizability: read ko sabse latest completed write dikhe, jaise ek hi copy ho. Availability ka matlab hai har non-failing node ko har request ka non-error response mile, 99.99% uptime wala number nahi. CAP yeh nahi kehta ki woh response kitni jaldi aayega."
 :::
 
 :::qa
-Split-brain kya hota hai aur CP cluster ise kaise rokta hai?
+Kya koi database CP hai ya AP?
 ---
-Jab partition ke dauran dono sides khud ko leader maan kar writes accept karne lagein, use split-brain kehte hain. CP cluster ise majority quorum (`N/2 + 1`) aur fencing tokens se rokta hai, kyunki ek hi partition mein majority nodes ho sakte hain.
+Bolo: "Woh label bahut mota hai, kyunki choice per operation aur per setting hoti hai. Wahi system minority side par payment write refuse kar sakta hai aur wahin cart update accept kar sakta hai. Koi bhi label use karne se pehle main operation, settings aur failure ka naam loonga."
 :::
 
 :::qa
-AP system mein partition heal hone ke baad conflicts kaise resolve hote hain?
+AP systems partition ke baad heal kaise hote hain?
 ---
-Common tarike hain: Last-Write-Wins (LWW, jo clock skew mein data kho sakta hai), Vector Clocks / version vectors (conflicts detect karke client ya app ko merge karne dena), aur CRDTs (Conflict-free Replicated Data Types) jo mathematically automatically merge ho jaate hain.
+Bolo: "Woh har data type ke liye pehle se chune gaye merge rule se reconcile hote hain, jaise carts ke liye union ya counter deltas ko jodna. Wall clock se last-write-wins risky hai kyunki clock skew asal baad wali write ko gira sakta hai. Rule hi na ho toh healing wahi jagah hai jahan data khota hai."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke official docs hain jin par yeh course khada hai.
+Is chapter ke peeche ke official docs:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [DynamoDB global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+2. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+3. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+4. [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
+5. [Redis cluster specification](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+6. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
