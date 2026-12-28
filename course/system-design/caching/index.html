@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="hi-Latn" data-title-hi="Caching — System Design" data-title-en="Caching — System Design" data-desc-hi="Cache-aside aur baaki cache patterns, TTL aur eviction, stampede, penetration aur avalanche se bachaav, hit-ratio aur memory ka hisaab." data-desc-en="Cache-aside and the other cache patterns, TTL and eviction, stampede, penetration and avalanche protection, with hit-ratio and memory math." data-chapter="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("learn-theme"); } catch (error) { saved = null; }
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      var lang = null;
+      try { lang = localStorage.getItem("learn-lang"); } catch (error) { lang = null; }
+      var english = lang === "en";
+      if (english) document.documentElement.setAttribute("data-lang", "en");
+      document.documentElement.lang = english ? "en" : "hi-Latn";
+      if (document.documentElement.getAttribute("data-chapter") === "true") {
+        var side = null;
+        try { side = localStorage.getItem("learn-sidebar"); } catch (error) { side = null; }
+        if (side === "hidden") document.documentElement.classList.add("sidebar-hidden");
+      }
+    })();
+  </script>
+  <title>Caching — System Design</title>
+  <meta name="description" content="Cache-aside aur baaki cache patterns, TTL aur eviction, stampede, penetration aur avalanche se bachaav, hit-ratio aur memory ka hisaab.">
+  <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/system-design/caching/">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Caching — System Design">
+  <meta property="og:description" content="Cache-aside aur baaki cache patterns, TTL aur eviction, stampede, penetration aur avalanche se bachaav, hit-ratio aur memory ka hisaab.">
+  <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/system-design/caching/">
+  <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <meta property="og:site_name" content="Learn · Abhishek Kumar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Caching — System Design">
+  <meta name="twitter:description" content="Cache-aside aur baaki cache patterns, TTL aur eviction, stampede, penetration aur avalanche se bachaav, hit-ratio aur memory ka hisaab.">
+  <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Caching — System Design","description":"Cache-aside aur baaki cache patterns, TTL aur eviction, stampede, penetration aur avalanche se bachaav, hit-ratio aur memory ka hisaab.","url":"https://abhishek2k21.github.io/iwilllearn/course/system-design/caching/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script>
+    (function () {
+      var english = document.documentElement.getAttribute("data-lang") === "en";
+      var title = document.documentElement.getAttribute(english ? "data-title-en" : "data-title-hi");
+      if (title) document.title = title;
+      var desc = document.querySelector('meta[name="description"]');
+      var descText = document.documentElement.getAttribute(english ? "data-desc-en" : "data-desc-hi");
+      if (desc && descText) desc.setAttribute("content", descText);
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node && value) node.setAttribute("content", value);
+      }
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', descText);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', descText);
+    })();
+  </script>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/site.css?v=470f1084">
+  
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-hi">Seedha content pe</span><span class="lang-en">Skip to content</span></a>
+  <div class="backdrop" data-backdrop hidden></div>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="../../../">
+        <span class="brand__mark">AK</span>
+        <span>
+          <span class="brand__name">Learn</span>
+          <span class="brand__sub">Abhishek Kumar</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a></nav>
+      <div class="top__tools">
+        <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <span class="header-search__field">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
+          </span>
+          <div class="header-results" data-header-results hidden></div>
+        </form>
+        <a class="tool portfolio-link" href="../../../../">Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="hi">Hinglish</button>
+          <button type="button" data-lang-set="en">English</button>
+        </div>
+        <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <p class="side-label">Site</p>
+      <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li></ul>
+      <p class="side-label">SDE</p><ol class="chapter-nav"><li><a href="../../../course/java-core/">Java Core</a></li><li><a href="../../../course/dsa/">DSA in Java</a></li><li><a href="../../../course/sql/">SQL &amp; Databases</a></li><li><a href="../../../course/spring/">Spring Boot</a></li><li><a href="../../../course/system-design/">System Design</a><ol class="chapter-nav"><li><a href="../../../course/system-design/scalability/" data-chapter-link="system-design/scalability"><span class="num">01</span><span class="nav-title"><span class="lang-hi">Scalability</span><span class="lang-en">Scalability</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/latency-throughput/" data-chapter-link="system-design/latency-throughput"><span class="num">02</span><span class="nav-title"><span class="lang-hi">Latency aur throughput</span><span class="lang-en">Latency and throughput</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/networking-http-tls/" data-chapter-link="system-design/networking-http-tls"><span class="num">03</span><span class="nav-title"><span class="lang-hi">DNS, TCP/UDP, HTTP and TLS</span><span class="lang-en">DNS, TCP/UDP, HTTP and TLS</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/estimation/" data-chapter-link="system-design/estimation"><span class="num">04</span><span class="nav-title"><span class="lang-hi">Back-of-the-envelope estimation</span><span class="lang-en">Back-of-the-envelope estimation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/trade-offs/" data-chapter-link="system-design/trade-offs"><span class="num">05</span><span class="nav-title"><span class="lang-hi">Trade-offs</span><span class="lang-en">Trade-offs</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/api-design/" data-chapter-link="system-design/api-design"><span class="num">06</span><span class="nav-title"><span class="lang-hi">API design</span><span class="lang-en">API design</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/api-styles/" data-chapter-link="system-design/api-styles"><span class="num">07</span><span class="nav-title"><span class="lang-hi">gRPC aur GraphQL</span><span class="lang-en">gRPC and GraphQL</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/pagination/" data-chapter-link="system-design/pagination"><span class="num">08</span><span class="nav-title"><span class="lang-hi">Pagination</span><span class="lang-en">Pagination</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/realtime-transports/" data-chapter-link="system-design/realtime-transports"><span class="num">09</span><span class="nav-title"><span class="lang-hi">WebSockets, SSE and long polling</span><span class="lang-en">WebSockets, SSE and long polling</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/idempotency/" data-chapter-link="system-design/idempotency"><span class="num">10</span><span class="nav-title"><span class="lang-hi">Idempotency</span><span class="lang-en">Idempotency</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/schema-design/" data-chapter-link="system-design/schema-design"><span class="num">11</span><span class="nav-title"><span class="lang-hi">Schema design</span><span class="lang-en">Schema design</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/url-shortener/" data-chapter-link="system-design/url-shortener"><span class="num">12</span><span class="nav-title"><span class="lang-hi">URL shortener</span><span class="lang-en">URL shortener</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/caching/" aria-current="page" data-chapter-link="system-design/caching"><span class="num">13</span><span class="nav-title"><span class="lang-hi">Caching</span><span class="lang-en">Caching</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cdn/" data-chapter-link="system-design/cdn"><span class="num">14</span><span class="nav-title"><span class="lang-hi">Content delivery network</span><span class="lang-en">Content delivery network</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cache-patterns/" data-chapter-link="system-design/cache-patterns"><span class="num">15</span><span class="nav-title"><span class="lang-hi">Cache patterns</span><span class="lang-en">Cache patterns</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/object-storage/" data-chapter-link="system-design/object-storage"><span class="num">16</span><span class="nav-title"><span class="lang-hi">Object and blob storage</span><span class="lang-en">Object and blob storage</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/sql-vs-nosql/" data-chapter-link="system-design/sql-vs-nosql"><span class="num">17</span><span class="nav-title"><span class="lang-hi">SQL aur NoSQL</span><span class="lang-en">SQL and NoSQL</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/indexing/" data-chapter-link="system-design/indexing"><span class="num">18</span><span class="nav-title"><span class="lang-hi">Indexing</span><span class="lang-en">Indexing</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/databases-replication/" data-chapter-link="system-design/databases-replication"><span class="num">19</span><span class="nav-title"><span class="lang-hi">Database replication</span><span class="lang-en">Database replication</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/sharding/" data-chapter-link="system-design/sharding"><span class="num">20</span><span class="nav-title"><span class="lang-hi">Sharding</span><span class="lang-en">Sharding</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/consistent-hashing/" data-chapter-link="system-design/consistent-hashing"><span class="num">21</span><span class="nav-title"><span class="lang-hi">Consistent hashing</span><span class="lang-en">Consistent hashing</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/load-balancers/" data-chapter-link="system-design/load-balancers"><span class="num">22</span><span class="nav-title"><span class="lang-hi">Load balancers</span><span class="lang-en">Load balancers</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/edge-and-gateway/" data-chapter-link="system-design/edge-and-gateway"><span class="num">23</span><span class="nav-title"><span class="lang-hi">Proxy aur gateway</span><span class="lang-en">Proxy and gateway</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/rate-limiting/" data-chapter-link="system-design/rate-limiting"><span class="num">24</span><span class="nav-title"><span class="lang-hi">Rate limiting</span><span class="lang-en">Rate limiting</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/rate-limiter-design/" data-chapter-link="system-design/rate-limiter-design"><span class="num">25</span><span class="nav-title"><span class="lang-hi">Rate limiter design</span><span class="lang-en">Rate limiter design</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/authn-authz/" data-chapter-link="system-design/authn-authz"><span class="num">26</span><span class="nav-title"><span class="lang-hi">AuthN and AuthZ</span><span class="lang-en">AuthN and AuthZ</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/monolith-and-services/" data-chapter-link="system-design/monolith-and-services"><span class="num">27</span><span class="nav-title"><span class="lang-hi">Monolith aur services</span><span class="lang-en">Monolith and services</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/service-discovery/" data-chapter-link="system-design/service-discovery"><span class="num">28</span><span class="nav-title"><span class="lang-hi">Service discovery</span><span class="lang-en">Service discovery</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cap/" data-chapter-link="system-design/cap"><span class="num">29</span><span class="nav-title"><span class="lang-hi">CAP</span><span class="lang-en">CAP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/consistency/" data-chapter-link="system-design/consistency"><span class="num">30</span><span class="nav-title"><span class="lang-hi">Consistency models</span><span class="lang-en">Consistency models</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/acid-base-pacelc/" data-chapter-link="system-design/acid-base-pacelc"><span class="num">31</span><span class="nav-title"><span class="lang-hi">ACID, BASE, PACELC</span><span class="lang-en">ACID, BASE, and PACELC</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/consensus-quorum/" data-chapter-link="system-design/consensus-quorum"><span class="num">32</span><span class="nav-title"><span class="lang-hi">Consensus and quorum</span><span class="lang-en">Consensus and quorum</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/queues/" data-chapter-link="system-design/queues"><span class="num">33</span><span class="nav-title"><span class="lang-hi">Queues</span><span class="lang-en">Queues</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/delivery-guarantees/" data-chapter-link="system-design/delivery-guarantees"><span class="num">34</span><span class="nav-title"><span class="lang-hi">Delivery guarantees</span><span class="lang-en">Delivery guarantees</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/kafka-streams/" data-chapter-link="system-design/kafka-streams"><span class="num">35</span><span class="nav-title"><span class="lang-hi">Kafka and event streams</span><span class="lang-en">Kafka and event streams</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/backpressure-dlq/" data-chapter-link="system-design/backpressure-dlq"><span class="num">36</span><span class="nav-title"><span class="lang-hi">Backpressure and dead-letter queues</span><span class="lang-en">Backpressure and dead-letter queues</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/event-driven/" data-chapter-link="system-design/event-driven"><span class="num">37</span><span class="nav-title"><span class="lang-hi">Event-driven architecture</span><span class="lang-en">Event-driven architecture</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cqrs-event-sourcing/" data-chapter-link="system-design/cqrs-event-sourcing"><span class="num">38</span><span class="nav-title"><span class="lang-hi">CQRS and event sourcing</span><span class="lang-en">CQRS and event sourcing</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/chat/" data-chapter-link="system-design/chat"><span class="num">39</span><span class="nav-title"><span class="lang-hi">Chat</span><span class="lang-en">Chat</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/stateless-and-autoscale/" data-chapter-link="system-design/stateless-and-autoscale"><span class="num">40</span><span class="nav-title"><span class="lang-hi">Stateless services and autoscaling</span><span class="lang-en">Stateless services and autoscaling</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/multi-region/" data-chapter-link="system-design/multi-region"><span class="num">41</span><span class="nav-title"><span class="lang-hi">Multi-region and active-active</span><span class="lang-en">Multi-region and active-active</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/retries-and-backoff/" data-chapter-link="system-design/retries-and-backoff"><span class="num">42</span><span class="nav-title"><span class="lang-hi">Retries and backoff</span><span class="lang-en">Retries and backoff</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/circuit-breaker/" data-chapter-link="system-design/circuit-breaker"><span class="num">43</span><span class="nav-title"><span class="lang-hi">Circuit breaker</span><span class="lang-en">Circuit breaker</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/bulkheads/" data-chapter-link="system-design/bulkheads"><span class="num">44</span><span class="nav-title"><span class="lang-hi">Bulkheads</span><span class="lang-en">Bulkheads</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/observability/" data-chapter-link="system-design/observability"><span class="num">45</span><span class="nav-title"><span class="lang-hi">Observability</span><span class="lang-en">Observability</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cicd-rollouts/" data-chapter-link="system-design/cicd-rollouts"><span class="num">46</span><span class="nav-title"><span class="lang-hi">CI/CD rollouts and production security</span><span class="lang-en">CI/CD rollouts and production security</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/news-feed/" data-chapter-link="system-design/news-feed"><span class="num">47</span><span class="nav-title"><span class="lang-hi">News feed</span><span class="lang-en">News feed</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/two-phase-and-saga/" data-chapter-link="system-design/two-phase-and-saga"><span class="num">48</span><span class="nav-title"><span class="lang-hi">2PC aur saga</span><span class="lang-en">2PC and saga</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/id-generation/" data-chapter-link="system-design/id-generation"><span class="num">49</span><span class="nav-title"><span class="lang-hi">ID generation</span><span class="lang-en">ID generation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/leader-election/" data-chapter-link="system-design/leader-election"><span class="num">50</span><span class="nav-title"><span class="lang-hi">Leader election</span><span class="lang-en">Leader election</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/bloom-filters/" data-chapter-link="system-design/bloom-filters"><span class="num">51</span><span class="nav-title"><span class="lang-hi">Bloom filters</span><span class="lang-en">Bloom filters</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/crdts/" data-chapter-link="system-design/crdts"><span class="num">52</span><span class="nav-title"><span class="lang-hi">CRDTs</span><span class="lang-en">CRDTs</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/interview-framework/" data-chapter-link="system-design/interview-framework"><span class="num">53</span><span class="nav-title"><span class="lang-hi">Interview framework</span><span class="lang-en">Interview framework</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/ride-hailing/" data-chapter-link="system-design/ride-hailing"><span class="num">54</span><span class="nav-title"><span class="lang-hi">Ride dispatch</span><span class="lang-en">Ride dispatch</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/ticket-booking/" data-chapter-link="system-design/ticket-booking"><span class="num">55</span><span class="nav-title"><span class="lang-hi">Ticket booking</span><span class="lang-en">Ticket booking</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/notification-system/" data-chapter-link="system-design/notification-system"><span class="num">56</span><span class="nav-title"><span class="lang-hi">Notification system</span><span class="lang-en">Notification system</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/file-storage/" data-chapter-link="system-design/file-storage"><span class="num">57</span><span class="nav-title"><span class="lang-hi">File storage</span><span class="lang-en">File storage</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/video-streaming/" data-chapter-link="system-design/video-streaming"><span class="num">58</span><span class="nav-title"><span class="lang-hi">Video streaming</span><span class="lang-en">Video streaming</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/search-crawler/" data-chapter-link="system-design/search-crawler"><span class="num">59</span><span class="nav-title"><span class="lang-hi">Search and web crawler</span><span class="lang-en">Search and web crawler</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/payment-system/" data-chapter-link="system-design/payment-system"><span class="num">60</span><span class="nav-title"><span class="lang-hi">Payment system</span><span class="lang-en">Payment system</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><span class="soon"><span class="nav-title">System Design Case Studies</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/lld/">Low Level Design &amp; Design Patterns</a></li><li><a href="../../../course/java-concurrency/">Java Concurrency &amp; Multithreading</a></li><li><a href="../../../course/nosql-kafka/">NoSQL, Redis &amp; Kafka</a></li><li><a href="../../../course/cs-fundamentals/">CS Fundamentals for Interviews</a></li><li><a href="../../../course/sde-projects/">SDE Projects</a></li></ol>
+    </aside>
+    <main id="main">
+      <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
+      <article class="doc">
+      <div class="read-tools" role="toolbar" aria-label="Reading tools">
+      <p class="done-status" data-done-status data-chapter="system-design/caching">
+      <span class="done-off"><span class="lang-hi">Abhi baaki</span><span class="lang-en">Not done yet</span></span>
+      <span class="done-on"><span class="lang-hi">Ho gaya ✓</span><span class="lang-en">Done ✓</span></span>
+      <button type="button" class="done-link done-mark" data-done-mark><span class="lang-hi">Ho gaya mark karo</span><span class="lang-en">Mark as done</span></button>
+      <button type="button" class="done-link done-undo" data-done-undo><span class="lang-hi">Wapas: ho gaya hatao</span><span class="lang-en">Undo / mark as not done</span></button>
+    </p>
+      <button type="button" class="tool" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true" data-hi-hide="Sidebar chhupao" data-en-hide="Hide sidebar" data-hi-show="Sidebar dikhao" data-en-show="Show sidebar" aria-label="Hide chapter sidebar"><span class="lang-hi">Sidebar chhupao</span><span class="lang-en">Hide sidebar</span></button>
+      <button type="button" class="tool" data-focus-toggle aria-pressed="false" data-hi-enter="Focus mein padho" data-en-enter="Focus reading" data-hi-exit="Focus band karo" data-en-exit="Exit focus reading" aria-label="Enter focus reading"><span class="lang-hi">Focus mein padho</span><span class="lang-en">Focus reading</span></button>
+    </div>
+      <h1><span class="lang-hi">Caching</span><span class="lang-en">Caching</span></h1>
+      <div class="lang-hi">
+      <p class="kicker"><a href="../">System Design</a> · Chapter 13 of 60</p>
+      <p class="lede">Cache-aside aur baaki cache patterns, TTL aur eviction, stampede, penetration aur avalanche se bachaav, hit-ratio aur memory ka hisaab.</p>
+      <ul class="meta">
+        <li>12 min read</li>
+        <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a> <a class="tag" href="../../../search/?tag=invalidation">invalidation</a></li>
+      </ul>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-paanch-patterns-ek-table">Paanch patterns, ek table</a></li><li><a href="#hi-ttl-eviction-aur-invalidation">TTL, eviction aur invalidation</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-hit-ratio-aur-memory">Estimation: hit ratio aur memory</a></li><li><a href="#hi-code-mein-cache-aside">Code mein cache-aside</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
+      <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Desk ki notebook tez padhi jaati hai lekin purani ho sakti hai; door ka store room dheema hai lekin wahan asli, current cheez milti hai. Cache wahi notebook hai, aur database source of truth rehta hai.</p>
+<p>Cache na ho toh har read database par jaata hai, isliye traffic ke saath load aur latency badhte hain. Cache laparwahi se lagao toh database badalne ke baad bhi user purani price dekhta hai. Interviewer dono baatein chahta hai: cache load kaise kam karta hai, aur stale data kaise rokte ho. Asli job mein yeh product page, menu aur profile reads par dikhta hai.</p>
+<h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Cache ek chhoti, tez, in-memory copy hai un results ki jo aap pehle fetch kar chuke ho, taaki agla read database ko chhue hi na.</p>
+<p>Hit matlab key memory mein fresh mili; koi database query nahi chali. Miss matlab key missing ya expired thi, isliye app database padhkar copy cache mein store karta hai. TTL (time-to-live) batata hai copy kitni der valid rahegi. Invalidation matlab copy ko pehle delete kar dena, aam taur par write ke turant baad, taaki koi purani value na padhe.</p>
+<p>Chhota example: <code>menu</code> ka pehla read miss, query chalti hai; agle sau reads hit, koi query nahi.</p>
+<h3 id="hi-paanch-patterns-ek-table"><a href="#hi-paanch-patterns-ek-table" tabindex="-1">Paanch patterns, ek table</a></h3>
+<p>Patterns mein farq hai: cache se kaun baat karta hai, database kab likha jaata hai.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Cache-aside</th><th scope="col">Read-through</th><th scope="col">Write-through</th><th scope="col">Write-behind (write-back)</th><th scope="col">Write-around</th></tr></thead><tbody><tr><th scope="row">Kaise kaam karta hai</th><td>App cache check karta hai; miss par database padhkar cache bharta hai. Write par database update karke key delete karta hai.</td><td>App sirf cache se maangta hai; miss par cache library khud load karke store karti hai.</td><td>App cache mein likhta hai; cache jawab se pehle database ko synchronously likhta hai.</td><td>App cache likhkar turant jawab deta hai; cache database ko background mein baad mein likhta hai.</td><td>App sirf database likhta hai; agla read miss hokar cache bharta hai.</td></tr><tr><th scope="row">Kab use karein</th><td>Read-heavy data jo kabhi-kabhi badalta hai. Aam default.</td><td>Wahi reads, jab loading logic har app ki jagah ek library mein ho.</td><td>Data jo agle read par fresh chahiye aur likhte hi padha jaata hai.</td><td>Bahut write-heavy data, jahan write latency durability se zyada important hai.</td><td>Write-heavy, kam padha jaane wala data.</td></tr><tr><th scope="row">Consistency ka risk</th><td>Chhoti stale window: race delete ke baad purani value bhar sakti hai (neeche). TTL bandh deta hai.</td><td>Wahi stale window; loader chhupata hai, khatm nahi karta.</td><td>Kam, lekin dono writes ke beech crash cache-database alag kar sakta hai.</td><td>Sabse zyada: database peeche rehta hai, uske readers ko purana data dikhta hai.</td><td>Pehle se cached copy TTL tak stale rehti hai, jab tak delete na ho; uncached key ka pehla read dheema miss hai.</td></tr><tr><th scope="row">Failure par kya hota hai</th><td>Cache down: reads database par girte hain; sahi, bas dheeme.</td><td>Loader ya cache down: reads fail ya database par, library par depend.</td><td>Ek write fail ho toh cache-database alag baat karte hain, jab tak TTL ya delete theek na kare.</td><td>Background write se pehle crash confirm writes kho deta hai: speed ki keemat.</td><td>Cache down se writes par khaas farq nahi; reads zyada miss hote hain.</td></tr></tbody></table></div>
+<p>Kaunsa pattern chunein? Cache-aside se shuru karo: app tay karta hai kya cache hoga aur kitni der, cache fail hone par reads sirf dheeme hote hain, aur confirm write cache se kho nahi sakta.</p>
+<h3 id="hi-ttl-eviction-aur-invalidation"><a href="#hi-ttl-eviction-aur-invalidation" tabindex="-1">TTL, eviction aur invalidation</a></h3>
+<p>TTL clock wali expiry hai: 60 second TTL wali entry 60 second baad missing maani jaati hai. Lamba TTL hit ratio badhata aur database load kam karta hai, lekin stale window bhi badhata hai. Chhota TTL ulta karta hai. Koi ek sahi TTL nahi hota; data kitna purana chal sakta hai, yahi tay karta hai.</p>
+<p>Memory bounded hai; cache bharne par kya bahar jaayega, yahi eviction policy hai. LRU (least recently used) sabse lambe samay se untouched entry bahar karta hai, popularity badalti ho toh kaam aata hai. LFU (least frequently used) sabse kam padhi entry bahar karta hai, stable hot set ke liye achha hai lekin kal ki hot key zyada der rok sakta hai. FIFO sabse purani daali entry bahar karta hai, simple hai, popularity nahi dekhta. Random koi bhi entry girata hai; sasta hai, entries ek jaisi hon toh kabhi kaafi hai.</p>
+<p>Invalidation (write ke turant baad key delete) agla read lagbhag turant fresh karta hai, lekin har writer ko delete yaad rakhna padta hai aur delete fail bhi ho sakta hai. TTL ko sahyog nahi chahiye aur woh aakhir mein hamesha fire hota hai, lekin tab tak purani value serve ho sakti hai. Production mein aam taur par dono chalte hain: freshness ke liye delete, safety net ke liye TTL.</p>
+<h3 id="hi-failure-modes-aur-unke-ilaaj"><a href="#hi-failure-modes-aur-unke-ilaaj" tabindex="-1">Failure modes aur unke ilaaj</a></h3>
+<p>Stampede (thundering herd) matlab ek hot key expire ho aur bahut saari concurrent requests ek saath miss karke database par toot padein. Ilaaj: single-flight, jismein ek leader load karta hai aur baaki result wait karke share karte hain; ya probabilistic early refresh, jismein koi request expiry se thoda pehle kabhi-kabhi refresh kar deti hai taaki entry load ke beech expire na ho.</p>
+<p>Cache penetration matlab requests un keys ko maangein jo exist hi nahi karti, isliye har request miss hokar database jaati hai; attacker ya bug aisi keys bina ruke bana sakta hai. Ilaaj: null result chhote TTL ke liye cache karo taaki repeat maang hit ho (chhota, kyunki key baad mein ban bhi sakti hai); aur pehle bloom filter check karo (yeh bloom-filters chapter mein seekhoge).</p>
+<p>Cache avalanche matlab bahut saari keys ek saath expire hon, ya cache node mar jaaye, aur misses ki baadh database par gire. Ilaaj: TTL mein jitter jodo (60 second + random 0 se 10) taaki saath load hui keys saath expire na hon; node marne ke liye replica rakho, aur restart ke baad warm-up stagger karo.</p>
+<p>Hot key par traffic ka bahut bada hissa aata hai, isliye uska akela cache node bottleneck banta hai, baaki cluster khaali baitha hai. Ilaaj: key ko suffix wali copies (<code>menu:1</code> se <code>menu:8</code>) mein split karke kai nodes par rakho, taaki routing reads ko faila de; ya chhote TTL wala local in-process cache rakho, taaki staleness bandhi rahe.</p>
+<p>Stale reads caching ki keemat hain: TTL ke andar purani value mil sakti hai. Ilaaj chunav hai, fix nahi: TTL chhota karo, write par delete karo, ya woh data cache mat karo jo kabhi stale nahi hona chahiye, jaise payment se pehle balance check.</p>
+<p>Cache-database inconsistency staleness ka gehra roop hai. Delete-after-write (pehle database update, phir key delete) standard order hai, lekin chhoti race window imaandaari se bachti hai: reader miss karke purani value padhe, aur writer ke update-delete ke baad use cache mein wapas store kar de. Woh stale copy TTL tak zinda rehti hai. Chhota TTL ya der se doosra delete window chhota karta hai, zero nahi.</p>
+<h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
+<h3 id="hi-estimation-hit-ratio-aur-memory"><a href="#hi-estimation-hit-ratio-aur-memory" tabindex="-1">Estimation: hit ratio aur memory</a></h3>
+<p>Maan lo service har second 10,000 baar padhti hai, hit ratio 95% hai. Hits: 10,000 × 0.95 = 9,500 per second memory se. Misses: 10,000 × 0.05 = 500 per second database tak, matlab 20 guna kam load. 90% par misses dugne, 1,000 QPS: upar ke paas chhoti girawat bahut chot deti hai.</p>
+<p>Memory sizing bhi wahi guna hai: 200,000 entries, har entry key, value aur overhead milakar lagbhag 1 KB, toh 200,000 × 1 KB = 200 MB. 5 KB entry par lagbhag 1 GB lagega; fit hona value size tay karta hai, sirf count nahi.</p>
+<h3 id="hi-code-mein-cache-aside"><a href="#hi-code-mein-cache-aside" tabindex="-1">Code mein cache-aside</a></h3>
+<p>Yeh program plain Java mein cache-aside hai: database ek map, clock simulated counter, jitter seeded random taaki output na badle. Paanch requests ki bheed sequence mein hai; asli system mein per-key lock ya future yahi karta hai. Guess karo: kul kitni database queries chalengi?</p>
+<figure class="code"><figcaption><span>CacheAsideDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.Map;
+<span class="tok-k">import</span> java.util.Random;
+
+<span class="tok-c">// Cache-aside with single-flight: many misses, one database query.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> CacheAsideDemo {
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; db = <span class="tok-k">new</span> HashMap&lt;&gt;(Map.of(<span class="tok-s">&quot;menu&quot;</span>, <span class="tok-n">40</span>));
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; cache = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; expiresAt = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> <span class="tok-k">int</span> now = <span class="tok-n">0</span>; <span class="tok-c">// simulated clock, in seconds</span>
+    <span class="tok-k">static</span> <span class="tok-k">int</span> dbQueries = <span class="tok-n">0</span>;
+    <span class="tok-k">static</span> Random jitter = <span class="tok-k">new</span> Random(<span class="tok-n">42</span>); <span class="tok-c">// seeded: fixed output</span>
+
+    <span class="tok-k">static</span> Integer load(String key) {
+        dbQueries++;
+        Integer value = db.get(key);
+        <span class="tok-k">int</span> ttl = value == <span class="tok-l">null</span> ? <span class="tok-n">10</span> : <span class="tok-n">60</span> + jitter.nextInt(<span class="tok-n">11</span>);
+        cache.put(key, value); <span class="tok-c">// a null marker stops repeat misses</span>
+        expiresAt.put(key, now + ttl);
+        System.out.println(<span class="tok-s">&quot;MISS &quot;</span> + key + <span class="tok-s">&quot; -&gt; db query &quot;</span> + dbQueries + <span class="tok-s">&quot;, ttl &quot;</span> + ttl + <span class="tok-s">&quot;s&quot;</span>);
+        <span class="tok-k">return</span> value;
+    }
+
+    <span class="tok-k">static</span> Integer get(String key) {
+        <span class="tok-k">if</span> (expiresAt.getOrDefault(key, -<span class="tok-n">1</span>) &gt; now) {
+            System.out.println(<span class="tok-s">&quot;HIT &quot;</span> + key + <span class="tok-s">&quot; -&gt; &quot;</span> + cache.get(key));
+            <span class="tok-k">return</span> cache.get(key);
+        }
+        <span class="tok-k">return</span> load(key);
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        get(<span class="tok-s">&quot;menu&quot;</span>);
+        get(<span class="tok-s">&quot;menu&quot;</span>);
+        db.put(<span class="tok-s">&quot;menu&quot;</span>, <span class="tok-n">50</span>);
+        cache.remove(<span class="tok-s">&quot;menu&quot;</span>); <span class="tok-c">// delete-after-write invalidation</span>
+        expiresAt.remove(<span class="tok-s">&quot;menu&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;WRITE menu=50, key deleted&quot;</span>);
+        get(<span class="tok-s">&quot;menu&quot;</span>);
+        now += <span class="tok-n">100</span>; <span class="tok-c">// the entry has expired</span>
+        Integer shared = load(<span class="tok-s">&quot;menu&quot;</span>); <span class="tok-c">// leader of the burst</span>
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">4</span>; i++) {
+            System.out.println(<span class="tok-s">&quot;WAIT menu -&gt; shared &quot;</span> + shared);
+        }
+        get(<span class="tok-s">&quot;pizza&quot;</span>);
+        get(<span class="tok-s">&quot;pizza&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;db queries: &quot;</span> + dbQueries);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>MISS menu -&gt; db query 1, ttl 67s
+HIT menu -&gt; 40
+WRITE menu=50, key deleted
+MISS menu -&gt; db query 2, ttl 64s
+MISS menu -&gt; db query 3, ttl 68s
+WAIT menu -&gt; shared 50
+WAIT menu -&gt; shared 50
+WAIT menu -&gt; shared 50
+WAIT menu -&gt; shared 50
+MISS pizza -&gt; db query 4, ttl 10s
+HIT pizza -&gt; null
+db queries: 4</code></pre></figure>
+<p>Doosra program LRU eviction dikhata hai, teen entries ki jagah ke saath. Guess karo: har baar kaunsi key bahar jaayegi?</p>
+<figure class="code"><figcaption><span>LruDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<span class="tok-k">import</span> java.util.Map;
+
+<span class="tok-c">// LRU eviction: the least recently used entry leaves first.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> LruDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        Map&lt;String, Integer&gt; cache = <span class="tok-k">new</span> LinkedHashMap&lt;&gt;(<span class="tok-n">16</span>, <span class="tok-n">0.75f</span>, <span class="tok-l">true</span>) {
+            <span class="tok-k">protected</span> <span class="tok-k">boolean</span> removeEldestEntry(Map.Entry&lt;String, Integer&gt; eldest) {
+                <span class="tok-k">return</span> size() &gt; <span class="tok-n">3</span>; <span class="tok-c">// capacity is three entries</span>
+            }
+        };
+        cache.put(<span class="tok-s">&quot;a&quot;</span>, <span class="tok-n">1</span>);
+        cache.put(<span class="tok-s">&quot;b&quot;</span>, <span class="tok-n">2</span>);
+        cache.put(<span class="tok-s">&quot;c&quot;</span>, <span class="tok-n">3</span>);
+        System.out.println(<span class="tok-s">&quot;put a,b,c -&gt; &quot;</span> + cache.keySet());
+        System.out.println(<span class="tok-s">&quot;get a -&gt; &quot;</span> + cache.get(<span class="tok-s">&quot;a&quot;</span>));
+        cache.put(<span class="tok-s">&quot;d&quot;</span>, <span class="tok-n">4</span>);
+        System.out.println(<span class="tok-s">&quot;put d -&gt; &quot;</span> + cache.keySet());
+        System.out.println(<span class="tok-s">&quot;get c -&gt; &quot;</span> + cache.get(<span class="tok-s">&quot;c&quot;</span>));
+        cache.put(<span class="tok-s">&quot;e&quot;</span>, <span class="tok-n">5</span>);
+        System.out.println(<span class="tok-s">&quot;put e -&gt; &quot;</span> + cache.keySet());
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>put a,b,c -&gt; [a, b, c]
+get a -&gt; 1
+put d -&gt; [c, a, d]
+get c -&gt; 3
+put e -&gt; [d, c, e]</code></pre></figure>
+<h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
+<p>Clock 0 hai, cache khaali hai, isliye pehla <code>get(&quot;menu&quot;)</code> miss hota hai: query 1, aur 40 store hota hai 60 + 7 = 67 second TTL ke saath. Doosra <code>get(&quot;menu&quot;)</code> entry fresh paata hai (expiry 67, now 0), hit hokar bina query 40 print karta hai. Write database 50 karke key delete karta hai, isliye agla get phir miss hoga: query 2 se 50, TTL 64 second. Clock 100 second kudta hai, expiry 64 ke paar, entry stale hai. Paanch requests saath aati hain: leader query 3 se 50 laata hai (TTL 68), chaar waiters shared 50 print karte hain. <code>pizza</code> database mein hai hi nahi: pehli maang miss (query 4), 10 second ka null marker; doosri usi par hit, null print. Kul: 10 requests, 4 queries, delete ke baad purani price kisi ko nahi mili.</p>
+<p>LRU program mein <code>a</code>, <code>b</code>, <code>c</code> cache bharte hain. <code>a</code> padhna use most recently used banata hai, isliye <code>d</code> daalne par <code>b</code> bahar jaata hai: <code>[c, a, d]</code>. <code>c</code> padhna use refresh karta hai, isliye <code>e</code> daalne par <code>a</code> bahar jaata hai: <code>[d, c, e]</code>. Read bhi tay karta hai kaun bachega.</p>
+<h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Lamba TTL, invalidation bhool gaye: users ghanton kal ki price dekhte hain.</li><li>Har key ko ek jaisa TTL: saath load hui keys saath expire hokar avalanche banati hain.</li><li>Per-user data shared key <code>menu</code> par, <code>user:12:menu</code> ki jagah: ek ka data doosre ko leak hota hai.</li><li>Database commit se pehle cache update, ya delete ki jagah update: fail ya ulta-pulta write woh value chhod sakta hai jo database ne commit hi nahi ki.</li><li>Cache ko storage samajhna: cache khone se data khoye toh design galat hai; eviction aur restart entries kabhi bhi girate hain.</li><li>Sab kuch cache karna: hot entries bekaar data ke liye bahar hoti hain.</li></ul>
+<h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
+<ul><li><strong>Cache-aside hi default hai.</strong> Cache check karo, miss par bharo, write ke baad key delete karo; baaki patterns freshness, write speed ya durability ka sauda karte hain.</li><li><strong>Hit ratio database load tay karta hai.</strong> 10,000 reads per second aur 95% hit ratio par sirf 500 QPS database tak jaate hain; 90% par misses dugne hokar 1,000 QPS ho jaate hain.</li><li><strong>TTL aur invalidation saath chalte hain.</strong> Delete freshness deta hai, jitter wala TTL safety net hai, eviction (LRU, LFU, FIFO, random) tay karta hai memory bharne par kya bahar jaayega.</li><li><strong>Naam wale failures, naam wale ilaaj.</strong> Single-flight ya early refresh (stampede), null caching ya bloom filter (penetration), TTL jitter aur replica (avalanche), key splitting ya local cache (hot key).</li><li><strong>Consistency bandhi hai, perfect nahi.</strong> Delete-after-write ke baad bhi chhoti race window bachti hai; TTL bandh deta hai stale copy kitni der zinda rahegi.</li></ul>
+<p>Agla chapter, cdn, isi soch ko user ke paas, network edge par, le jaata hai.</p>
+<h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Ek service har second 8,000 baar padhti hai aur cache hit ratio 90% hai. Har second kitni queries database tak jaayengi, aur hit ratio 95% ho jaaye toh kya hoga?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Misses 8,000 ka 10% hain, isliye 800 QPS database tak jaate hain. 95% hit ratio par misses 8,000 ka 5% hain, isliye 400 QPS database tak jaate hain. Hit ratio ke paanch point ne database load aadha kar diya.</p></div></details>
+<ol start="2"><li>Aap 50,000 entries cache karte ho aur har entry key, value aur overhead milakar lagbhag 2 KB ki padti hai. Cache ko kitni memory lagegi? Entry count dugna ho jaaye toh?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>50,000 × 2 KB = 100 MB. Entries dugni hokar 100,000 ho jaayein toh lagbhag 200 MB lagega, basharte entry size wahi rahe.</p></div></details>
+<ol start="3"><li>Dopahar ko <code>product:123</code> key expire hoti hai, aur usi second uske liye 2,000 requests aati hain. Failure ka naam batao. Single-flight ke saath kitni database queries chalengi, aur uske bina kitni chal sakti hain?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Yeh stampede hai: ek hot key load ke beech expire ho gayi. Single-flight ke saath 1 leader database query chalata hai aur 1,999 requests uska result share karti hain. Uske bina, refill se pehle miss karne wali har request query chalati hai — 2,000 queries tak.</p></div></details>
+<ol start="4"><li>Capacity-3 LRU cache mein <code>x</code>, <code>y</code>, <code>z</code> hain, aur <code>x</code> sabse kam recently used hai. Aap <code>x</code> padhte ho, phir <code>w</code> daalte ho, phir <code>v</code> daalte ho. Kaunsi keys bacheingi, kis order mein?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>x</code> padhne se order <code>y</code>, <code>z</code>, <code>x</code> ho jaata hai. <code>w</code> daalne par <code>y</code> bahar jaata hai, bachta hai <code>z</code>, <code>x</code>, <code>w</code>. <code>v</code> daalne par <code>z</code> bahar jaata hai, isliye <code>x</code>, <code>w</code>, <code>v</code> bachte hain.</p></div></details>
+<h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="hi-q1"><summary>Write ke baad cache key update karne ki jagah delete kyun karte hain?</summary><div class="qa__a prose"><p>Bolo: &quot;Update race kar sakta hai: do writes cache mein database ke ulte order mein land kar sakte hain, aur purani value cache mein reh jaayegi. Delete zyada safe hai kyunki agla read latest committed value dobara load karta hai. Ek chhoti race window phir bhi bachti hai, aur TTL bandh deta hai ki stale copy kitni der zinda reh sakti hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Cache stampede kya hota hai aur use kaise rokte hain?</summary><div class="qa__a prose"><p>Bolo: &quot;Stampede tab hota hai jab ek hot key expire ho jaaye aur bahut saari requests ek saath miss karke database par toot padein. Main single-flight use karta hoon taaki ek leader load kare aur baaki uska result share karein. Probabilistic early refresh ya refresh ke dauraan stale serve karna bhi kaam karta hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q3"><summary>LRU ya LFU: kaunsi eviction policy chuneinge?</summary><div class="qa__a prose"><p>Bolo: &quot;LRU use bahar karta hai jise sabse lambe samay se chhua nahi gaya, isliye popularity badle toh woh dhal jaata hai. LFU use bahar karta hai jo sabse kam padha gaya, jo stable hot set ko bachaata hai lekin kal ki hot key ko zyada der rok sakta hai. Main LRU se shuru karta hoon, jab tak hot set pakka aur stable na ho.&quot;</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Cache ka size aur database load ka andaaza kaise lagate hain?</summary><div class="qa__a prose"><p>Bolo: &quot;Database QPS barabar hai kul reads guna miss ratio, isliye 95% hits par 10,000 reads per second ka matlab hai 500 database QPS. Memory barabar hai entry count guna entry size, overhead ke saath, isliye 1 KB ki 200,000 entries lagbhag 200 MB hain. TTL chunne se pehle main dono numbers check karta hoon.&quot;</p></div></details>
+<details class="note qa" id="hi-q5"><summary>Kya cache database ki jagah le sakta hai?</summary><div class="qa__a prose"><p>Bolo: &quot;Nahi. Cache ek volatile copy hai jo evict ho sakti hai ya restart par kabhi bhi kho sakti hai. Database hi durable source of truth rehta hai. Cache khone se reads sirf dheeme hone chahiye, data kabhi nahi khona chahiye.&quot;</p></div></details>
+<h2 id="hi-problems"><a href="#hi-problems" tabindex="-1">Problems</a></h2>
+<p>Is course ke peeche ke official docs:</p>
+<ol><li><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html" rel="noopener noreferrer" target="_blank">Elastic Load Balancing</a></li><li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html" rel="noopener noreferrer" target="_blank">CloudFront</a></li><li><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html" rel="noopener noreferrer" target="_blank">SQS</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html" rel="noopener noreferrer" target="_blank">DynamoDB partitions</a></li><li><a href="https://www.postgresql.org/docs/current/high-availability.html" rel="noopener noreferrer" target="_blank">PostgreSQL high availability</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP semantics</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" rel="noopener noreferrer" target="_blank">HTTP status codes</a></li><li><a href="https://redis.io/docs/latest/develop/use/client-side-caching/" rel="noopener noreferrer" target="_blank">Redis client-side caching</a></li></ol></div>
+      <div class="read-end" data-read-end aria-hidden="true"></div>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../url-shortener/"><span>Pichla</span><strong>URL shortener</strong></a><a class="pager__next" href="../cdn/"><span>Agla</span><strong>Content delivery network</strong></a></nav>
+    </div>
+      <div class="lang-en">
+      <p class="kicker"><a href="../">System Design</a> · Chapter 13 of 60</p>
+      <p class="lede">Cache-aside and the other cache patterns, TTL and eviction, stampede, penetration and avalanche protection, with hit-ratio and memory math.</p>
+      <ul class="meta">
+        <li>11 min read</li>
+        <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a> <a class="tag" href="../../../search/?tag=invalidation">invalidation</a></li>
+      </ul>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-five-patterns-one-table">Five patterns, one table</a></li><li><a href="#en-ttl-eviction-and-invalidation">TTL, eviction, and invalidation</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-hit-ratio-and-memory">Estimation: hit ratio and memory</a></li><li><a href="#en-cache-aside-in-code">Cache-aside in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
+      <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>A desk notebook is fast to read but can be old; the far store room is slow but holds the real, current thing. A cache is that notebook, and the database stays the source of truth.</p>
+<p>Without a cache, every read hits the database, so load and latency grow with traffic. With a careless cache, users keep seeing an old price after the database changed. The interviewer wants both sides: how a cache cuts load, and how you stop stale data. Where you'll see this in a real job: product pages, menus, and profiles.</p>
+<h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>A cache is a small, fast, in-memory copy of results you already fetched or computed, kept so the next read does not touch the database.</p>
+<p>A hit means the key was found fresh in memory; no database query runs. A miss means it was missing or expired, so the app reads the database and stores a copy. TTL (time-to-live) is how long that copy stays valid before it expires. Invalidation means deleting the copy early, usually right after a write, so nobody reads the old value.</p>
+<p>Tiny example: the first read of <code>menu</code> misses and queries the database; the next hundred reads hit and query nothing.</p>
+<h3 id="en-five-patterns-one-table"><a href="#en-five-patterns-one-table" tabindex="-1">Five patterns, one table</a></h3>
+<p>Patterns differ in who talks to the cache and when the database is written. Read the table by column.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Cache-aside</th><th scope="col">Read-through</th><th scope="col">Write-through</th><th scope="col">Write-behind (write-back)</th><th scope="col">Write-around</th></tr></thead><tbody><tr><th scope="row">How it works</th><td>App checks cache; on a miss it reads the database and fills the cache. On write it updates the database, then deletes the key.</td><td>App asks only the cache; on a miss the cache library loads from the database and stores it.</td><td>App writes to the cache; the cache writes the database synchronously, before replying.</td><td>App writes cache and replies at once; the cache writes the database later, in the background.</td><td>App writes only the database; the next read misses and fills the cache.</td></tr><tr><th scope="row">When to use</th><td>Read-heavy data that changes sometimes. The common default.</td><td>Same reads, when loading logic should live in one library, not every app.</td><td>Data that must be fresh on the next read and is read soon after writing.</td><td>Very write-heavy data where write latency beats instant durability.</td><td>Write-heavy data rarely read back.</td></tr><tr><th scope="row">Consistency risk</th><td>Small stale window: a race can refill an old value after a delete (below). TTL bounds it.</td><td>Same stale window; the loader hides it, not removes it.</td><td>Low, but a crash between the two writes can split cache and database.</td><td>Highest: the database lags, so its other readers see old data.</td><td>An already-cached copy stays stale until TTL unless deleted; an uncached key's first read is a slow miss.</td></tr><tr><th scope="row">Failure behaviour</th><td>Cache down: reads fall through to the database; correct, but slow.</td><td>Loader or cache down: reads fail or fall through, per library.</td><td>One write failing leaves cache and database disagreeing until TTL or a delete fixes it.</td><td>Cache crash before the background write loses acknowledged writes: the price of the speed.</td><td>Cache down barely affects writes; reads miss more.</td></tr></tbody></table></div>
+<p>Which one should you pick? Start with cache-aside: the app controls what is cached and for how long, cache failure only slows reads, and no acknowledged write can be lost by the cache.</p>
+<h3 id="en-ttl-eviction-and-invalidation"><a href="#en-ttl-eviction-and-invalidation" tabindex="-1">TTL, eviction, and invalidation</a></h3>
+<p>TTL is a clock-based expiry: an entry stored with a 60-second TTL is treated as missing after 60 seconds. A longer TTL raises the hit ratio and cuts database load, but widens the window in which stale data can be served. A shorter TTL does the opposite. There is no universally right TTL; it depends on how old the data may be.</p>
+<p>Memory is bounded, so when the cache is full something must leave; that choice is the eviction policy. LRU (least recently used) evicts the entry untouched for longest, suiting data whose popularity shifts. LFU (least frequently used) evicts the least-read entry, suiting a stable hot set but possibly keeping yesterday's hot key too long. FIFO evicts the oldest inserted entry, simple but blind to popularity. Random drops any entry; cheap, and sometimes enough when entries are similar.</p>
+<p>Invalidation (deleting the key right after a write) makes the next read fresh almost immediately, but every writer must remember to delete, and the delete can fail. TTL needs no writer cooperation and always fires eventually, but until it fires the old value can be served. Production usually uses both: delete on write for freshness, TTL as the safety net.</p>
+<h3 id="en-failure-modes-and-their-mitigations"><a href="#en-failure-modes-and-their-mitigations" tabindex="-1">Failure modes and their mitigations</a></h3>
+<p>A stampede (thundering herd) is one hot key expiring while many concurrent requests miss together and all query the database. Mitigation: single-flight, where one leader loads and the others wait and share its result; or probabilistic early refresh, where a request sometimes refreshes slightly before expiry so the entry rarely expires under load.</p>
+<p>Cache penetration is requests asking for keys that do not exist, so every request misses and reaches the database; an attacker or bug can generate endless such keys. Mitigation: cache the null result for a short TTL so repeat asks hit instead of querying (short, because the key may be created later); and check a bloom filter first (you will learn this in the bloom-filters chapter).</p>
+<p>A cache avalanche is many keys expiring at once, or a cache node dying, so a flood of misses lands on the database. Mitigation: jitter TTLs (60 seconds plus a random 0 to 10) so keys loaded together do not expire together; keep a replica for node death, and stagger warm-up after a restart.</p>
+<p>A hot key receives a huge share of traffic, so its single cache node bottlenecks while the rest of the cluster idles. Mitigation: split it into suffixed copies (<code>menu:1</code> to <code>menu:8</code>) replicated across nodes so routing spreads reads, or keep it in a local in-process cache with a short TTL so staleness stays bounded.</p>
+<p>Stale reads are caching's price: within the TTL, readers can get the pre-write value. Mitigation is a choice, not a fix: shorten the TTL, delete on write, or do not cache data that must never be stale, such as a balance check before payment.</p>
+<p>Cache and database inconsistency is staleness's deeper version. Delete-after-write (update the database, then delete the key) is the standard order, but a small race window honestly remains: a reader can miss, read the old value, and store it back after the writer updated the database and deleted the key. That stale copy lives until its TTL expires. Short TTLs or a delayed second delete shrink the window; they do not make it zero.</p>
+<h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
+<h3 id="en-estimation-hit-ratio-and-memory"><a href="#en-estimation-hit-ratio-and-memory" tabindex="-1">Estimation: hit ratio and memory</a></h3>
+<p>Suppose a service reads 10,000 times per second at a 95% hit ratio. Hits: 10,000 × 0.95 = 9,500 per second from memory. Misses: 10,000 × 0.05 = 500 per second reaching the database, a 20-times reduction. At 90%, misses double to 1,000 QPS: small drops near the top hurt a lot.</p>
+<p>Memory sizing is the same multiplication: 200,000 entries at about 1 KB each (key, value, and overhead) need 200,000 × 1 KB = 200 MB. At 5 KB per entry it needs about 1 GB: value size, not count alone, decides fit.</p>
+<h3 id="en-cache-aside-in-code"><a href="#en-cache-aside-in-code" tabindex="-1">Cache-aside in code</a></h3>
+<p>This program is cache-aside in plain Java: the database is a map, the clock a simulated counter, and jitter uses a seeded random so output never changes. The five-request burst runs in sequence; a real system uses a per-key lock or future. Guess first: how many database queries in total?</p>
+<figure class="code"><figcaption><span>CacheAsideDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.Map;
+<span class="tok-k">import</span> java.util.Random;
+
+<span class="tok-c">// Cache-aside with single-flight: many misses, one database query.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> CacheAsideDemo {
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; db = <span class="tok-k">new</span> HashMap&lt;&gt;(Map.of(<span class="tok-s">&quot;menu&quot;</span>, <span class="tok-n">40</span>));
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; cache = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> Map&lt;String, Integer&gt; expiresAt = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">static</span> <span class="tok-k">int</span> now = <span class="tok-n">0</span>; <span class="tok-c">// simulated clock, in seconds</span>
+    <span class="tok-k">static</span> <span class="tok-k">int</span> dbQueries = <span class="tok-n">0</span>;
+    <span class="tok-k">static</span> Random jitter = <span class="tok-k">new</span> Random(<span class="tok-n">42</span>); <span class="tok-c">// seeded: fixed output</span>
+
+    <span class="tok-k">static</span> Integer load(String key) {
+        dbQueries++;
+        Integer value = db.get(key);
+        <span class="tok-k">int</span> ttl = value == <span class="tok-l">null</span> ? <span class="tok-n">10</span> : <span class="tok-n">60</span> + jitter.nextInt(<span class="tok-n">11</span>);
+        cache.put(key, value); <span class="tok-c">// a null marker stops repeat misses</span>
+        expiresAt.put(key, now + ttl);
+        System.out.println(<span class="tok-s">&quot;MISS &quot;</span> + key + <span class="tok-s">&quot; -&gt; db query &quot;</span> + dbQueries + <span class="tok-s">&quot;, ttl &quot;</span> + ttl + <span class="tok-s">&quot;s&quot;</span>);
+        <span class="tok-k">return</span> value;
+    }
+
+    <span class="tok-k">static</span> Integer get(String key) {
+        <span class="tok-k">if</span> (expiresAt.getOrDefault(key, -<span class="tok-n">1</span>) &gt; now) {
+            System.out.println(<span class="tok-s">&quot;HIT &quot;</span> + key + <span class="tok-s">&quot; -&gt; &quot;</span> + cache.get(key));
+            <span class="tok-k">return</span> cache.get(key);
+        }
+        <span class="tok-k">return</span> load(key);
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        get(<span class="tok-s">&quot;menu&quot;</span>);
+        get(<span class="tok-s">&quot;menu&quot;</span>);
+        db.put(<span class="tok-s">&quot;menu&quot;</span>, <span class="tok-n">50</span>);
+        cache.remove(<span class="tok-s">&quot;menu&quot;</span>); <span class="tok-c">// delete-after-write invalidation</span>
+        expiresAt.remove(<span class="tok-s">&quot;menu&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;WRITE menu=50, key deleted&quot;</span>);
+        get(<span class="tok-s">&quot;menu&quot;</span>);
+        now += <span class="tok-n">100</span>; <span class="tok-c">// the entry has expired</span>
+        Integer shared = load(<span class="tok-s">&quot;menu&quot;</span>); <span class="tok-c">// leader of the burst</span>
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">4</span>; i++) {
+            System.out.println(<span class="tok-s">&quot;WAIT menu -&gt; shared &quot;</span> + shared);
+        }
+        get(<span class="tok-s">&quot;pizza&quot;</span>);
+        get(<span class="tok-s">&quot;pizza&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;db queries: &quot;</span> + dbQueries);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>MISS menu -&gt; db query 1, ttl 67s
+HIT menu -&gt; 40
+WRITE menu=50, key deleted
+MISS menu -&gt; db query 2, ttl 64s
+MISS menu -&gt; db query 3, ttl 68s
+WAIT menu -&gt; shared 50
+WAIT menu -&gt; shared 50
+WAIT menu -&gt; shared 50
+WAIT menu -&gt; shared 50
+MISS pizza -&gt; db query 4, ttl 10s
+HIT pizza -&gt; null
+db queries: 4</code></pre></figure>
+<p>The second program shows LRU eviction with room for three entries. Guess which key leaves each time.</p>
+<figure class="code"><figcaption><span>LruDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<span class="tok-k">import</span> java.util.Map;
+
+<span class="tok-c">// LRU eviction: the least recently used entry leaves first.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> LruDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        Map&lt;String, Integer&gt; cache = <span class="tok-k">new</span> LinkedHashMap&lt;&gt;(<span class="tok-n">16</span>, <span class="tok-n">0.75f</span>, <span class="tok-l">true</span>) {
+            <span class="tok-k">protected</span> <span class="tok-k">boolean</span> removeEldestEntry(Map.Entry&lt;String, Integer&gt; eldest) {
+                <span class="tok-k">return</span> size() &gt; <span class="tok-n">3</span>; <span class="tok-c">// capacity is three entries</span>
+            }
+        };
+        cache.put(<span class="tok-s">&quot;a&quot;</span>, <span class="tok-n">1</span>);
+        cache.put(<span class="tok-s">&quot;b&quot;</span>, <span class="tok-n">2</span>);
+        cache.put(<span class="tok-s">&quot;c&quot;</span>, <span class="tok-n">3</span>);
+        System.out.println(<span class="tok-s">&quot;put a,b,c -&gt; &quot;</span> + cache.keySet());
+        System.out.println(<span class="tok-s">&quot;get a -&gt; &quot;</span> + cache.get(<span class="tok-s">&quot;a&quot;</span>));
+        cache.put(<span class="tok-s">&quot;d&quot;</span>, <span class="tok-n">4</span>);
+        System.out.println(<span class="tok-s">&quot;put d -&gt; &quot;</span> + cache.keySet());
+        System.out.println(<span class="tok-s">&quot;get c -&gt; &quot;</span> + cache.get(<span class="tok-s">&quot;c&quot;</span>));
+        cache.put(<span class="tok-s">&quot;e&quot;</span>, <span class="tok-n">5</span>);
+        System.out.println(<span class="tok-s">&quot;put e -&gt; &quot;</span> + cache.keySet());
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>put a,b,c -&gt; [a, b, c]
+get a -&gt; 1
+put d -&gt; [c, a, d]
+get c -&gt; 3
+put e -&gt; [d, c, e]</code></pre></figure>
+<h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
+<p>The clock starts at 0 and the cache is empty, so the first <code>get(&quot;menu&quot;)</code> misses, runs database query 1, and stores 40 with a TTL of 60 + 7 = 67 seconds. The second <code>get(&quot;menu&quot;)</code> finds the entry fresh (expiry 67 is after now 0), so it hits and prints 40 with no query. The write then updates the database to 50 and deletes the key, so the next <code>get(&quot;menu&quot;)</code> must miss again: query 2 returns 50 and stores it with a TTL of 64 seconds. The clock then jumps 100 seconds, past the expiry at second 64, so the entry is stale. Five requests arrive together: the leader runs query 3 (50, TTL 68), and four waiters print the shared 50. Finally <code>pizza</code> does not exist in the database, so the first ask misses (query 4) and stores a null marker for 10 seconds; the second ask hits that marker and prints null. Total: 4 database queries for 10 requests, and no request ever saw the old price after the delete.</p>
+<p>In the LRU program, <code>a</code>, <code>b</code>, and <code>c</code> fill the cache in that order. Reading <code>a</code> makes it the most recently used, so when <code>d</code> is added the evicted entry is <code>b</code>, the least recently used, leaving <code>[c, a, d]</code>. Reading <code>c</code> refreshes it, so adding <code>e</code> evicts <code>a</code> and leaves <code>[d, c, e]</code>. A read, not only a write, changes who survives.</p>
+<h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Long TTL with no invalidation: users see yesterday's price for hours.</li><li>The exact same TTL on every key: keys loaded together expire together and avalanche.</li><li>Per-user data under a shared key like <code>menu</code> instead of <code>user:12:menu</code>: one user's data leaks to another.</li><li>Updating the cache before the database commits, or updating instead of deleting: a failed or reordered write can leave a value the database never committed.</li><li>Treating the cache as storage: if losing it loses data, the design is wrong; eviction and restarts drop entries anytime.</li><li>Caching everything, so hot entries are evicted for useless data.</li></ul>
+<h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
+<ul><li><strong>Cache-aside is the default.</strong> Check the cache, fill on a miss, delete after a write; other patterns trade freshness, write speed, or durability against it.</li><li><strong>Hit ratio decides database load.</strong> At 10,000 reads per second and a 95% hit ratio, only 500 QPS reach the database; at 90%, misses double to 1,000 QPS.</li><li><strong>TTL plus invalidation.</strong> Deleting on write gives freshness, TTL with jitter is the safety net, and eviction (LRU, LFU, FIFO, random) decides what leaves when memory fills.</li><li><strong>Named failures, named fixes.</strong> Single-flight or early refresh (stampede), null caching or bloom filter (penetration), TTL jitter and replicas (avalanche), key splitting or local cache (hot key).</li><li><strong>Consistency is bounded, not perfect.</strong> Delete-after-write still leaves a small race window, and the TTL is what limits how long a stale copy can live.</li></ul>
+<p>Next, the cdn chapter moves this same idea to the network edge, close to the user.</p>
+<h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
+<ol><li>A service reads 8,000 times per second with a 90% cache hit ratio. How many queries per second reach the database, and what happens if the hit ratio improves to 95%?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Misses are 10% of 8,000, so 800 QPS reach the database. At a 95% hit ratio, misses are 5% of 8,000, so 400 QPS reach the database. Five points of hit ratio halved the database load.</p></div></details>
+<ol start="2"><li>You cache 50,000 entries and each entry costs about 2 KB with key, value, and overhead. How much memory does the cache need? What if the entry count doubles?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>50,000 × 2 KB = 100 MB. Doubling to 100,000 entries needs about 200 MB, assuming the entry size stays the same.</p></div></details>
+<ol start="3"><li>At noon, the key <code>product:123</code> expires while 2,000 requests for it arrive in the same second. Name the failure. How many database queries run with single-flight, and how many can run without it?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>This is a stampede: one hot key expired under load. With single-flight, 1 leader queries the database and 1,999 requests share its result. Without it, every request that misses before the refill lands queries too — up to 2,000 queries.</p></div></details>
+<ol start="4"><li>A capacity-3 LRU cache holds <code>x</code>, <code>y</code>, <code>z</code>, with <code>x</code> least recently used. You read <code>x</code>, then add <code>w</code>, then add <code>v</code>. Which keys remain, in order?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Reading <code>x</code> makes the order <code>y</code>, <code>z</code>, <code>x</code>. Adding <code>w</code> evicts <code>y</code>, leaving <code>z</code>, <code>x</code>, <code>w</code>. Adding <code>v</code> evicts <code>z</code>, so <code>x</code>, <code>w</code>, <code>v</code> remain.</p></div></details>
+<h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="en-q1"><summary>Why delete the cache key after a write instead of updating it?</summary><div class="qa__a prose"><p>Say: &quot;Updating can race: two writes can land in the cache in the opposite order to the database, leaving the old value cached. Deleting is safer because the next read reloads the latest committed value. A small race window remains, and the TTL bounds how long a stale copy can survive.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>What is a cache stampede and how do you stop it?</summary><div class="qa__a prose"><p>Say: &quot;A stampede is when a hot key expires and many requests miss together and all query the database. I use single-flight so one leader loads and the rest share its result. Probabilistic early refresh or serving stale during refresh also works.&quot;</p></div></details>
+<details class="note qa" id="en-q3"><summary>LRU or LFU: which eviction policy do you pick?</summary><div class="qa__a prose"><p>Say: &quot;LRU evicts what was touched longest ago, so it adapts when popularity shifts. LFU evicts what is read least often, which protects a stable hot set but can keep yesterday's hot key too long. I start with LRU unless the hot set is known and stable.&quot;</p></div></details>
+<details class="note qa" id="en-q4"><summary>How do you size a cache and estimate database load?</summary><div class="qa__a prose"><p>Say: &quot;Database QPS equals total reads times the miss ratio, so 10,000 reads per second at 95% hits means 500 database QPS. Memory is entry count times entry size including overhead, so 200,000 entries at 1 KB is about 200 MB. I check both numbers before choosing a TTL.&quot;</p></div></details>
+<details class="note qa" id="en-q5"><summary>Can the cache replace the database?</summary><div class="qa__a prose"><p>Say: &quot;No. The cache is a volatile copy that can be evicted or lost on restart at any time. The database stays the durable source of truth. Losing the cache should only make reads slower, never lose data.&quot;</p></div></details>
+<h2 id="en-problems"><a href="#en-problems" tabindex="-1">Problems</a></h2>
+<p>Official docs behind this course:</p>
+<ol><li><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html" rel="noopener noreferrer" target="_blank">Elastic Load Balancing</a></li><li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html" rel="noopener noreferrer" target="_blank">CloudFront</a></li><li><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html" rel="noopener noreferrer" target="_blank">SQS</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html" rel="noopener noreferrer" target="_blank">DynamoDB partitions</a></li><li><a href="https://www.postgresql.org/docs/current/high-availability.html" rel="noopener noreferrer" target="_blank">PostgreSQL high availability</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP semantics</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" rel="noopener noreferrer" target="_blank">HTTP status codes</a></li><li><a href="https://redis.io/docs/latest/develop/use/client-side-caching/" rel="noopener noreferrer" target="_blank">Redis client-side caching</a></li></ol></div>
+      <div class="read-end" data-read-end aria-hidden="true"></div>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../url-shortener/"><span>Previous</span><strong>URL shortener</strong></a><a class="pager__next" href="../cdn/"><span>Next</span><strong>Content delivery network</strong></a></nav>
+    </div>
+      <section class="quiz-box" data-chapter-quiz data-chapter-id="system-design/caching" aria-label="Chapter quick quiz" hidden></section>
+      <aside class="capture-box capture-box--compact" data-capture-box>
+      <div class="capture-box__copy">
+        <p class="kicker"><span class="lang-hi">Free Study Group & Cheat Sheets</span><span class="lang-en">Free Study Group & Cheat Sheets</span></p>
+        <h3><span class="lang-hi">Roz ke Java, System Design, aur Interview notes ek jagah</span><span class="lang-en">Daily Java, System Design, and Interview notes in one place</span></h3>
+        <p class="muted"><span class="lang-hi">Doubts poochho, weekly cheat sheets pao, aur peer group ke saath streak banao.</span><span class="lang-en">Ask doubts, grab weekly cheat sheets, and keep your study streak going with peers.</span></p>
+      </div>
+      <div class="capture-box__actions">
+        <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/discussions" target="_blank" rel="noopener"><span class="lang-hi">Study group join karo</span><span class="lang-en">Join study group</span></a>
+      </div>
+    </aside>
+      
+    </article>
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot__inner">
+      <div>
+        <p>Abhishek Kumar · Learn</p>
+        <p><span class="lang-hi">Roz ka blog aur Java backend notes simple Hinglish mein.</span><span class="lang-en">Daily blog and Java backend notes in plain English.</span></p>
+      </div>
+      <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="hi-Latn" data-title-hi="Consistent hashing — System Design" data-title-en="Consistent hashing — System Design" data-desc-hi="Hash ring aur virtual nodes (vnodes) se naya node judne par lagbhag 1/(N+1) keys hi hilana, poori reshuffle nahi." data-desc-en="Using a hash ring and virtual nodes (vnodes) so adding a node moves only about 1/(N+1) of keys." data-chapter="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("learn-theme"); } catch (error) { saved = null; }
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      var lang = null;
+      try { lang = localStorage.getItem("learn-lang"); } catch (error) { lang = null; }
+      var english = lang === "en";
+      if (english) document.documentElement.setAttribute("data-lang", "en");
+      document.documentElement.lang = english ? "en" : "hi-Latn";
+      if (document.documentElement.getAttribute("data-chapter") === "true") {
+        var side = null;
+        try { side = localStorage.getItem("learn-sidebar"); } catch (error) { side = null; }
+        if (side === "hidden") document.documentElement.classList.add("sidebar-hidden");
+      }
+    })();
+  </script>
+  <title>Consistent hashing — System Design</title>
+  <meta name="description" content="Hash ring aur virtual nodes (vnodes) se naya node judne par lagbhag 1/(N+1) keys hi hilana, poori reshuffle nahi.">
+  <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/system-design/consistent-hashing/">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Consistent hashing — System Design">
+  <meta property="og:description" content="Hash ring aur virtual nodes (vnodes) se naya node judne par lagbhag 1/(N+1) keys hi hilana, poori reshuffle nahi.">
+  <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/system-design/consistent-hashing/">
+  <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <meta property="og:site_name" content="Learn · Abhishek Kumar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Consistent hashing — System Design">
+  <meta name="twitter:description" content="Hash ring aur virtual nodes (vnodes) se naya node judne par lagbhag 1/(N+1) keys hi hilana, poori reshuffle nahi.">
+  <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Consistent hashing — System Design","description":"Hash ring aur virtual nodes (vnodes) se naya node judne par lagbhag 1/(N+1) keys hi hilana, poori reshuffle nahi.","url":"https://abhishek2k21.github.io/iwilllearn/course/system-design/consistent-hashing/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script>
+    (function () {
+      var english = document.documentElement.getAttribute("data-lang") === "en";
+      var title = document.documentElement.getAttribute(english ? "data-title-en" : "data-title-hi");
+      if (title) document.title = title;
+      var desc = document.querySelector('meta[name="description"]');
+      var descText = document.documentElement.getAttribute(english ? "data-desc-en" : "data-desc-hi");
+      if (desc && descText) desc.setAttribute("content", descText);
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node && value) node.setAttribute("content", value);
+      }
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', descText);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', descText);
+    })();
+  </script>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/site.css?v=470f1084">
+  
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-hi">Seedha content pe</span><span class="lang-en">Skip to content</span></a>
+  <div class="backdrop" data-backdrop hidden></div>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="../../../">
+        <span class="brand__mark">AK</span>
+        <span>
+          <span class="brand__name">Learn</span>
+          <span class="brand__sub">Abhishek Kumar</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a></nav>
+      <div class="top__tools">
+        <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <span class="header-search__field">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
+          </span>
+          <div class="header-results" data-header-results hidden></div>
+        </form>
+        <a class="tool portfolio-link" href="../../../../">Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="hi">Hinglish</button>
+          <button type="button" data-lang-set="en">English</button>
+        </div>
+        <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <p class="side-label">Site</p>
+      <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li></ul>
+      <p class="side-label">SDE</p><ol class="chapter-nav"><li><a href="../../../course/java-core/">Java Core</a></li><li><a href="../../../course/dsa/">DSA in Java</a></li><li><a href="../../../course/sql/">SQL &amp; Databases</a></li><li><a href="../../../course/spring/">Spring Boot</a></li><li><a href="../../../course/system-design/">System Design</a><ol class="chapter-nav"><li><a href="../../../course/system-design/scalability/" data-chapter-link="system-design/scalability"><span class="num">01</span><span class="nav-title"><span class="lang-hi">Scalability</span><span class="lang-en">Scalability</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/latency-throughput/" data-chapter-link="system-design/latency-throughput"><span class="num">02</span><span class="nav-title"><span class="lang-hi">Latency aur throughput</span><span class="lang-en">Latency and throughput</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/networking-http-tls/" data-chapter-link="system-design/networking-http-tls"><span class="num">03</span><span class="nav-title"><span class="lang-hi">DNS, TCP/UDP, HTTP and TLS</span><span class="lang-en">DNS, TCP/UDP, HTTP and TLS</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/estimation/" data-chapter-link="system-design/estimation"><span class="num">04</span><span class="nav-title"><span class="lang-hi">Back-of-the-envelope estimation</span><span class="lang-en">Back-of-the-envelope estimation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/trade-offs/" data-chapter-link="system-design/trade-offs"><span class="num">05</span><span class="nav-title"><span class="lang-hi">Trade-offs</span><span class="lang-en">Trade-offs</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/api-design/" data-chapter-link="system-design/api-design"><span class="num">06</span><span class="nav-title"><span class="lang-hi">API design</span><span class="lang-en">API design</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/api-styles/" data-chapter-link="system-design/api-styles"><span class="num">07</span><span class="nav-title"><span class="lang-hi">gRPC aur GraphQL</span><span class="lang-en">gRPC and GraphQL</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/pagination/" data-chapter-link="system-design/pagination"><span class="num">08</span><span class="nav-title"><span class="lang-hi">Pagination</span><span class="lang-en">Pagination</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/realtime-transports/" data-chapter-link="system-design/realtime-transports"><span class="num">09</span><span class="nav-title"><span class="lang-hi">WebSockets, SSE and long polling</span><span class="lang-en">WebSockets, SSE and long polling</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/idempotency/" data-chapter-link="system-design/idempotency"><span class="num">10</span><span class="nav-title"><span class="lang-hi">Idempotency</span><span class="lang-en">Idempotency</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/schema-design/" data-chapter-link="system-design/schema-design"><span class="num">11</span><span class="nav-title"><span class="lang-hi">Schema design</span><span class="lang-en">Schema design</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/url-shortener/" data-chapter-link="system-design/url-shortener"><span class="num">12</span><span class="nav-title"><span class="lang-hi">URL shortener</span><span class="lang-en">URL shortener</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/caching/" data-chapter-link="system-design/caching"><span class="num">13</span><span class="nav-title"><span class="lang-hi">Caching</span><span class="lang-en">Caching</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cdn/" data-chapter-link="system-design/cdn"><span class="num">14</span><span class="nav-title"><span class="lang-hi">Content delivery network</span><span class="lang-en">Content delivery network</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cache-patterns/" data-chapter-link="system-design/cache-patterns"><span class="num">15</span><span class="nav-title"><span class="lang-hi">Cache patterns</span><span class="lang-en">Cache patterns</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/object-storage/" data-chapter-link="system-design/object-storage"><span class="num">16</span><span class="nav-title"><span class="lang-hi">Object and blob storage</span><span class="lang-en">Object and blob storage</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/sql-vs-nosql/" data-chapter-link="system-design/sql-vs-nosql"><span class="num">17</span><span class="nav-title"><span class="lang-hi">SQL aur NoSQL</span><span class="lang-en">SQL and NoSQL</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/indexing/" data-chapter-link="system-design/indexing"><span class="num">18</span><span class="nav-title"><span class="lang-hi">Indexing</span><span class="lang-en">Indexing</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/databases-replication/" data-chapter-link="system-design/databases-replication"><span class="num">19</span><span class="nav-title"><span class="lang-hi">Database replication</span><span class="lang-en">Database replication</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/sharding/" data-chapter-link="system-design/sharding"><span class="num">20</span><span class="nav-title"><span class="lang-hi">Sharding</span><span class="lang-en">Sharding</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/consistent-hashing/" aria-current="page" data-chapter-link="system-design/consistent-hashing"><span class="num">21</span><span class="nav-title"><span class="lang-hi">Consistent hashing</span><span class="lang-en">Consistent hashing</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/load-balancers/" data-chapter-link="system-design/load-balancers"><span class="num">22</span><span class="nav-title"><span class="lang-hi">Load balancers</span><span class="lang-en">Load balancers</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/edge-and-gateway/" data-chapter-link="system-design/edge-and-gateway"><span class="num">23</span><span class="nav-title"><span class="lang-hi">Proxy aur gateway</span><span class="lang-en">Proxy and gateway</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/rate-limiting/" data-chapter-link="system-design/rate-limiting"><span class="num">24</span><span class="nav-title"><span class="lang-hi">Rate limiting</span><span class="lang-en">Rate limiting</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/rate-limiter-design/" data-chapter-link="system-design/rate-limiter-design"><span class="num">25</span><span class="nav-title"><span class="lang-hi">Rate limiter design</span><span class="lang-en">Rate limiter design</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/authn-authz/" data-chapter-link="system-design/authn-authz"><span class="num">26</span><span class="nav-title"><span class="lang-hi">AuthN and AuthZ</span><span class="lang-en">AuthN and AuthZ</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/monolith-and-services/" data-chapter-link="system-design/monolith-and-services"><span class="num">27</span><span class="nav-title"><span class="lang-hi">Monolith aur services</span><span class="lang-en">Monolith and services</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/service-discovery/" data-chapter-link="system-design/service-discovery"><span class="num">28</span><span class="nav-title"><span class="lang-hi">Service discovery</span><span class="lang-en">Service discovery</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cap/" data-chapter-link="system-design/cap"><span class="num">29</span><span class="nav-title"><span class="lang-hi">CAP</span><span class="lang-en">CAP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/consistency/" data-chapter-link="system-design/consistency"><span class="num">30</span><span class="nav-title"><span class="lang-hi">Consistency models</span><span class="lang-en">Consistency models</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/acid-base-pacelc/" data-chapter-link="system-design/acid-base-pacelc"><span class="num">31</span><span class="nav-title"><span class="lang-hi">ACID, BASE, PACELC</span><span class="lang-en">ACID, BASE, and PACELC</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/consensus-quorum/" data-chapter-link="system-design/consensus-quorum"><span class="num">32</span><span class="nav-title"><span class="lang-hi">Consensus and quorum</span><span class="lang-en">Consensus and quorum</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/queues/" data-chapter-link="system-design/queues"><span class="num">33</span><span class="nav-title"><span class="lang-hi">Queues</span><span class="lang-en">Queues</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/delivery-guarantees/" data-chapter-link="system-design/delivery-guarantees"><span class="num">34</span><span class="nav-title"><span class="lang-hi">Delivery guarantees</span><span class="lang-en">Delivery guarantees</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/kafka-streams/" data-chapter-link="system-design/kafka-streams"><span class="num">35</span><span class="nav-title"><span class="lang-hi">Kafka and event streams</span><span class="lang-en">Kafka and event streams</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/backpressure-dlq/" data-chapter-link="system-design/backpressure-dlq"><span class="num">36</span><span class="nav-title"><span class="lang-hi">Backpressure and dead-letter queues</span><span class="lang-en">Backpressure and dead-letter queues</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/event-driven/" data-chapter-link="system-design/event-driven"><span class="num">37</span><span class="nav-title"><span class="lang-hi">Event-driven architecture</span><span class="lang-en">Event-driven architecture</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cqrs-event-sourcing/" data-chapter-link="system-design/cqrs-event-sourcing"><span class="num">38</span><span class="nav-title"><span class="lang-hi">CQRS and event sourcing</span><span class="lang-en">CQRS and event sourcing</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/chat/" data-chapter-link="system-design/chat"><span class="num">39</span><span class="nav-title"><span class="lang-hi">Chat</span><span class="lang-en">Chat</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/stateless-and-autoscale/" data-chapter-link="system-design/stateless-and-autoscale"><span class="num">40</span><span class="nav-title"><span class="lang-hi">Stateless services and autoscaling</span><span class="lang-en">Stateless services and autoscaling</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/multi-region/" data-chapter-link="system-design/multi-region"><span class="num">41</span><span class="nav-title"><span class="lang-hi">Multi-region and active-active</span><span class="lang-en">Multi-region and active-active</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/retries-and-backoff/" data-chapter-link="system-design/retries-and-backoff"><span class="num">42</span><span class="nav-title"><span class="lang-hi">Retries and backoff</span><span class="lang-en">Retries and backoff</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/circuit-breaker/" data-chapter-link="system-design/circuit-breaker"><span class="num">43</span><span class="nav-title"><span class="lang-hi">Circuit breaker</span><span class="lang-en">Circuit breaker</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/bulkheads/" data-chapter-link="system-design/bulkheads"><span class="num">44</span><span class="nav-title"><span class="lang-hi">Bulkheads</span><span class="lang-en">Bulkheads</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/observability/" data-chapter-link="system-design/observability"><span class="num">45</span><span class="nav-title"><span class="lang-hi">Observability</span><span class="lang-en">Observability</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cicd-rollouts/" data-chapter-link="system-design/cicd-rollouts"><span class="num">46</span><span class="nav-title"><span class="lang-hi">CI/CD rollouts and production security</span><span class="lang-en">CI/CD rollouts and production security</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/news-feed/" data-chapter-link="system-design/news-feed"><span class="num">47</span><span class="nav-title"><span class="lang-hi">News feed</span><span class="lang-en">News feed</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/two-phase-and-saga/" data-chapter-link="system-design/two-phase-and-saga"><span class="num">48</span><span class="nav-title"><span class="lang-hi">2PC aur saga</span><span class="lang-en">2PC and saga</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/id-generation/" data-chapter-link="system-design/id-generation"><span class="num">49</span><span class="nav-title"><span class="lang-hi">ID generation</span><span class="lang-en">ID generation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/leader-election/" data-chapter-link="system-design/leader-election"><span class="num">50</span><span class="nav-title"><span class="lang-hi">Leader election</span><span class="lang-en">Leader election</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/bloom-filters/" data-chapter-link="system-design/bloom-filters"><span class="num">51</span><span class="nav-title"><span class="lang-hi">Bloom filters</span><span class="lang-en">Bloom filters</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/crdts/" data-chapter-link="system-design/crdts"><span class="num">52</span><span class="nav-title"><span class="lang-hi">CRDTs</span><span class="lang-en">CRDTs</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/interview-framework/" data-chapter-link="system-design/interview-framework"><span class="num">53</span><span class="nav-title"><span class="lang-hi">Interview framework</span><span class="lang-en">Interview framework</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/ride-hailing/" data-chapter-link="system-design/ride-hailing"><span class="num">54</span><span class="nav-title"><span class="lang-hi">Ride dispatch</span><span class="lang-en">Ride dispatch</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/ticket-booking/" data-chapter-link="system-design/ticket-booking"><span class="num">55</span><span class="nav-title"><span class="lang-hi">Ticket booking</span><span class="lang-en">Ticket booking</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/notification-system/" data-chapter-link="system-design/notification-system"><span class="num">56</span><span class="nav-title"><span class="lang-hi">Notification system</span><span class="lang-en">Notification system</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/file-storage/" data-chapter-link="system-design/file-storage"><span class="num">57</span><span class="nav-title"><span class="lang-hi">File storage</span><span class="lang-en">File storage</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/video-streaming/" data-chapter-link="system-design/video-streaming"><span class="num">58</span><span class="nav-title"><span class="lang-hi">Video streaming</span><span class="lang-en">Video streaming</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/search-crawler/" data-chapter-link="system-design/search-crawler"><span class="num">59</span><span class="nav-title"><span class="lang-hi">Search and web crawler</span><span class="lang-en">Search and web crawler</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/payment-system/" data-chapter-link="system-design/payment-system"><span class="num">60</span><span class="nav-title"><span class="lang-hi">Payment system</span><span class="lang-en">Payment system</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><span class="soon"><span class="nav-title">System Design Case Studies</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/lld/">Low Level Design &amp; Design Patterns</a></li><li><a href="../../../course/java-concurrency/">Java Concurrency &amp; Multithreading</a></li><li><a href="../../../course/nosql-kafka/">NoSQL, Redis &amp; Kafka</a></li><li><a href="../../../course/cs-fundamentals/">CS Fundamentals for Interviews</a></li><li><a href="../../../course/sde-projects/">SDE Projects</a></li></ol>
+    </aside>
+    <main id="main">
+      <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
+      <article class="doc">
+      <div class="read-tools" role="toolbar" aria-label="Reading tools">
+      <p class="done-status" data-done-status data-chapter="system-design/consistent-hashing">
+      <span class="done-off"><span class="lang-hi">Abhi baaki</span><span class="lang-en">Not done yet</span></span>
+      <span class="done-on"><span class="lang-hi">Ho gaya ✓</span><span class="lang-en">Done ✓</span></span>
+      <button type="button" class="done-link done-mark" data-done-mark><span class="lang-hi">Ho gaya mark karo</span><span class="lang-en">Mark as done</span></button>
+      <button type="button" class="done-link done-undo" data-done-undo><span class="lang-hi">Wapas: ho gaya hatao</span><span class="lang-en">Undo / mark as not done</span></button>
+    </p>
+      <button type="button" class="tool" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true" data-hi-hide="Sidebar chhupao" data-en-hide="Hide sidebar" data-hi-show="Sidebar dikhao" data-en-show="Show sidebar" aria-label="Hide chapter sidebar"><span class="lang-hi">Sidebar chhupao</span><span class="lang-en">Hide sidebar</span></button>
+      <button type="button" class="tool" data-focus-toggle aria-pressed="false" data-hi-enter="Focus mein padho" data-en-enter="Focus reading" data-hi-exit="Focus band karo" data-en-exit="Exit focus reading" aria-label="Enter focus reading"><span class="lang-hi">Focus mein padho</span><span class="lang-en">Focus reading</span></button>
+    </div>
+      <h1><span class="lang-hi">Consistent hashing</span><span class="lang-en">Consistent hashing</span></h1>
+      <div class="lang-hi">
+      <p class="kicker"><a href="../">System Design</a> · Chapter 21 of 60</p>
+      <p class="lede">Hash ring aur virtual nodes (vnodes) se naya node judne par lagbhag 1/(N+1) keys hi hilana, poori reshuffle nahi.</p>
+      <ul class="meta">
+        <li>12 min read</li>
+        <li><a class="tag" href="../../../search/?tag=hash">hash</a> <a class="tag" href="../../../search/?tag=ring">ring</a></li>
+      </ul>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-hashkey-n-kyun-fail-hota-hai"><code>hash(key) % N</code> kyun fail hota hai</a></li><li><a href="#hi-ring">Ring</a></li><li><a href="#hi-virtual-nodes">Virtual nodes</a></li><li><a href="#hi-ring-par-replication">Ring par replication</a></li><li><a href="#hi-asli-systems-kahan-khade-hain">Asli systems kahan khade hain</a></li><li><a href="#hi-failure-modes">Failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
+      <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Ek gol sadak par bane ghar samjho, har ghar ka ek number hai. Number 40 ki chitthi 40 par ya usse clockwise agle pehle ghar ko jaati hai. Ek ghar gir jaaye toh sirf uske hisse ki chitthiyan agle ghar ko jaati hain. Tasveer sahi hai: keys aur servers ek hi gole par hain, key clockwise pehle server ki hai.</p>
+<p>Iske bina ek cache server add karne se zyadaatar keys hil sakti hain; woh saath cache miss karke database par girti hain. Interviewer ise &quot;shard add karo bina reshuffle kiye&quot; ke standard jawab ke roop mein poochta hai. Asli job mein yeh distributed cache aur sharded database mein dikhta hai.</p>
+<h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p><strong>Consistent hashing</strong> mein <code>N</code> servers mein ek add karne par lagbhag <code>1/(N+1)</code> keys aur <code>N</code> mein se ek hatane par lagbhag <code>1/N</code> keys ka owner badalta hai. Keys aur servers ek hi gol number-space, <strong>ring</strong>, par hash hote hain — is chapter mein <code>0</code> se <code>2^32 - 1</code> tak. Key apne hash se clockwise pehle server ki hoti hai.</p>
+<p>Is chapter ka golden rule yaad rakho: <strong>key tabhi hilti hai jab uska clockwise agla server badal jaaye.</strong> Baaki sab — virtual nodes, replication, math — isi ek rule ke aas-paas ki bookkeeping hai.</p>
+<p>Chhota example: servers 10, 40, 70 par hain. Key 55, 70 wale server ki hai; key 85 lapet kar 10 wale ki.</p>
+<h3 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h3>
+<h3 id="hi-hashkey-n-kyun-fail-hota-hai"><a href="#hi-hashkey-n-kyun-fail-hota-hai" tabindex="-1"><code>hash(key) % N</code> kyun fail hota hai</a></h3>
+<p>Seedha tarika hai <code>server = hash(key) % N</code>. <code>N</code> badlo (4 se 5 servers) toh divisor badal jaata hai, isliye lagbhag har key ka remainder naya ho jaata hai. Math dekho: key purane server par tabhi rehti hai jab <code>hash % 4</code> aur <code>hash % 5</code> barabar hon, jo lagbhag <code>1/5</code> keys ke saath hota hai. Matlab lagbhag <code>4/5 = 80%</code> keys hilti hain. Aam taur par <code>N</code> se <code>N + 1</code> par jaane se lagbhag <code>N/(N+1)</code> keys hilti hain; 100 servers par bhi lagbhag 99%. Consistent hashing isi reshuffle ko rokta hai.</p>
+<h3 id="hi-ring"><a href="#hi-ring" tabindex="-1">Ring</a></h3>
+<p>Har server aur key ko hash karke ring par position do. Key ka owner usse clockwise pehla server hai; pichle server se us tak ka hissa uska slice hai.</p>
+<figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ring positions 0 ------------------------------------------&gt; 2^32-1, phir lapet kar 0
+
+   [key 55] ----clockwise----&gt; [server C at 70]
+   [key 85] ----clockwise----&gt; lapet kar ----&gt; [server A at 10]
+
+   C ka slice = (40, 70] mein hash hone wali keys
+   A ka slice = (70, 10] mein hash hone wali keys   &lt;- ant se lapetta hai</code></pre></figure>
+<p>Ab server add karo (abhi ke liye ek position). Woh ek slice ka woh hissa le leta hai jiske liye ab woh pehla clockwise server hai. Golden rule se sirf us hisse ki keys hilti hain. Server hatao toh sirf uska slice agle clockwise server par jaata hai. Isliye <code>N</code> mein ek add karne se lagbhag <code>1/(N+1)</code> keys aur <code>N</code> mein se ek hatane se lagbhag <code>1/N</code> keys hilti hain. 4 se 5 hone par lagbhag <code>1/5 = 20%</code> keys hilti hain, <code>hash % N</code> ke lagbhag 80% ke badle. 1,000,000 keys par yeh lagbhag 200,000 hai, 800,000 ke badle.</p>
+<p>Lookup sorted positions mein search hai: <code>M</code> positions par <code>O(log M)</code> time.</p>
+<h3 id="hi-virtual-nodes"><a href="#hi-virtual-nodes" tabindex="-1">Virtual nodes</a></h3>
+<p>Har server ko ek position dena kaafi nahi: 4 servers par random positions ek ko ring ka 50% aur doosre ko 10% de sakti hain. Ilaaj <strong>virtual nodes (vnodes)</strong> hai: har physical server ko bahut si positions milti hain — neeche wale example mein 150 — <code>node-A#0</code>, <code>node-A#1</code> jaise naam hash karke. Chhote slices ka average nikal aata hai, isliye har hissa <code>1/N</code> ke paas rehta hai — paas, barabar nahi.</p>
+<p>Vnodes balance dete hain bina haath se baithaye, mare server ka load bahut se servers par phailaate hain, aur mili-juli hardware sambhaalte hain: dugni memory wale ko dugne vnodes, toh lagbhag dugni keys.</p>
+<p>Keemat metadata aur rebalance hai: ring mein <code>N × vnodes</code> entries (5 × 150 = 750), aur har membership change bahut se chhote ranges chhoota hai, isliye streaming ulajh jaati hai. Vnodes zyada hamesha behtar nahi.</p>
+<h3 id="hi-ring-par-replication"><a href="#hi-ring-par-replication" tabindex="-1">Ring par replication</a></h3>
+<p>Key ki <code>RF</code> copies rakhni hon (3 aam hai) toh clockwise chalo aur pehle <code>RF</code> <strong>alag-alag physical servers</strong> jama karo; pehle se jama server ke vnodes chhod do. Yeh list <strong>preference list</strong> hai: pehli entry is design mein primary, baaki replicas. Chhodna zaroori hai, warna do copies ek machine par saath mar sakti hain. Ring sirf jagah tay karta hai; baaki <code>databases-replication</code> chapter mein hai.</p>
+<h3 id="hi-asli-systems-kahan-khade-hain"><a href="#hi-asli-systems-kahan-khade-hain" tabindex="-1">Asli systems kahan khade hain</a></h3>
+<p>Amazon ka Dynamo design (paper wala design; DynamoDB ke andar ki baat nahi) aur Apache Cassandra token ring aur vnodes use karte hain, apne-apne variations ke saath. Ketama kuch memcached clients ka purana server-chunne ka tarika hai. Redis Cluster aam jaal hai: woh consistent hashing use <strong>nahi</strong> karta. Woh keys ko 16,384 fixed hash slots mein baantta hai (<code>CRC16(key) % 16384</code>; key mein khaali na ho aisa <code>{...}</code> hash tag ho toh sirf tag hash hota hai) aur slots nodes ko deta hai; scale karne par poore slots hilte hain. Interview mein use consistent hashing kehna seedha galat hai.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Sawaal</th><th scope="col"><code>hash % N</code></th><th scope="col">Consistent hashing ring</th><th scope="col">Redis Cluster slots</th></tr></thead><tbody><tr><th scope="row">4 → 5 nodes par hili keys</th><td>lagbhag 80%</td><td>lagbhag 20%</td><td>sirf hile hue slots ki keys</td></tr><tr><th scope="row">Balance ka control</th><td>koi nahi</td><td>har server ke vnode count se</td><td>har node ke slot count se</td></tr><tr><th scope="row">Lookup</th><td>ek modulo</td><td>sorted search, <code>O(log M)</code></td><td>ek modulo, phir slot table</td></tr><tr><th scope="row">Badi galti</th><td>har change par reshuffle</td><td>vnodes kam hon toh imbalance</td><td>garam slot phir bhi ek node par</td></tr></tbody></table></div>
+<p>Kaun sa chunein? Apna cache ya store ho toh ring; Redis Cluster par slots pehle se hain, unhe slots hi kaho.</p>
+<h3 id="hi-failure-modes"><a href="#hi-failure-modes" tabindex="-1">Failure modes</a></h3>
+<ul><li><strong>Hot partition.</strong> Ring keys ki <em>sankhya</em> baantta hai, traffic nahi. Ek viral key ek hi server ko peet ti hai; saamne cache, read traffic ke liye read replicas, ya key todna padega.</li><li><strong>Vnode imbalance.</strong> Vnodes kam hon ya hash jama kar de, toh ek server <code>1/N</code> se kahin zyada le leta hai. Balance statistical hai, guarantee nahi.</li><li><strong>Failure par load shift.</strong> Mare server ka hissa vnodes se phail jaata hai, lekin har bacha server badhta hai — traffic key hisse ke hisaab se ho toh 4 mein se 1 mar jaaye toh har bacha lagbhag 25% se lagbhag 33% traffic par jaata hai. Headroom rakho, warna ek failure doosre ko girayega.</li><li><strong>Hash quality.</strong> Hash har node par ek jaisa ho, keys ko achhe se phailaye aur restart par wahi rahe. Kamzor hash (key ka sirf pehla akshar) sab ek slice mein jama kar deta hai. Production mein aksar MurmurHash ya xxHash chalta hai; example MD5 use karta hai kyunki woh JDK mein hai aur deterministic hai.</li></ul>
+<h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
+<p>Yeh program 4 servers (har ke 150 vnodes) ki ring banata hai, paanchva add karta hai, aur 10,000 keys mein hilin keys gin ta hai. Pehle andaaza lagao: theory kehti hai lagbhag 20% banam lagbhag 80%.</p>
+<figure class="code"><figcaption><span>ConsistentHashRing.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<span class="tok-k">import</span> java.security.MessageDigest;
+<span class="tok-k">import</span> java.util.ArrayList;
+<span class="tok-k">import</span> java.util.List;
+<span class="tok-k">import</span> java.util.Locale;
+<span class="tok-k">import</span> java.util.TreeMap;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> ConsistentHashRing {
+    <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">int</span> VNODES = <span class="tok-n">150</span>;
+
+    <span class="tok-c">// Deterministic hash: first 4 bytes of MD5 as an unsigned 32-bit ring position.</span>
+    <span class="tok-k">static</span> <span class="tok-k">long</span> hash(String s) {
+        <span class="tok-k">try</span> {
+            <span class="tok-k">byte</span>[] d = MessageDigest.getInstance(<span class="tok-s">&quot;MD5&quot;</span>)
+                    .digest(s.getBytes(StandardCharsets.UTF_8));
+            <span class="tok-k">long</span> v = <span class="tok-n">0</span>;
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">4</span>; i++) {
+                v = (v &lt;&lt; <span class="tok-n">8</span>) | (d[i] &amp; <span class="tok-n">0xff</span>L);
+            }
+            <span class="tok-k">return</span> v;
+        } <span class="tok-k">catch</span> (Exception e) {
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> RuntimeException(e);
+        }
+    }
+
+    <span class="tok-k">static</span> TreeMap&lt;Long, String&gt; buildRing(List&lt;String&gt; nodes) {
+        TreeMap&lt;Long, String&gt; ring = <span class="tok-k">new</span> TreeMap&lt;&gt;();
+        <span class="tok-k">for</span> (String node : nodes) {
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; VNODES; i++) {
+                ring.put(hash(node + <span class="tok-s">&quot;#&quot;</span> + i), node);
+            }
+        }
+        <span class="tok-k">return</span> ring;
+    }
+
+    <span class="tok-k">static</span> String owner(TreeMap&lt;Long, String&gt; ring, <span class="tok-k">long</span> position) {
+        <span class="tok-k">var</span> entry = ring.ceilingEntry(position); <span class="tok-c">// first vnode clockwise</span>
+        <span class="tok-k">if</span> (entry == <span class="tok-l">null</span>) {
+            entry = ring.firstEntry(); <span class="tok-c">// wrap past the end of the ring</span>
+        }
+        <span class="tok-k">return</span> entry.getValue();
+    }
+
+    <span class="tok-k">static</span> List&lt;String&gt; replicas(TreeMap&lt;Long, String&gt; ring, String key, <span class="tok-k">int</span> rf) {
+        <span class="tok-k">long</span> position = hash(key);
+        List&lt;String&gt; out = <span class="tok-k">new</span> ArrayList&lt;&gt;();
+        <span class="tok-c">// Walk clockwise from the key, wrapping once, keeping distinct servers.</span>
+        <span class="tok-k">for</span> (String node : ring.tailMap(position).values()) {
+            <span class="tok-k">if</span> (!out.contains(node)) out.add(node);
+            <span class="tok-k">if</span> (out.size() == rf) <span class="tok-k">return</span> out;
+        }
+        <span class="tok-k">for</span> (String node : ring.headMap(position).values()) {
+            <span class="tok-k">if</span> (!out.contains(node)) out.add(node);
+            <span class="tok-k">if</span> (out.size() == rf) <span class="tok-k">return</span> out;
+        }
+        <span class="tok-k">return</span> out;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        List&lt;String&gt; four = List.of(<span class="tok-s">&quot;node-A&quot;</span>, <span class="tok-s">&quot;node-B&quot;</span>, <span class="tok-s">&quot;node-C&quot;</span>, <span class="tok-s">&quot;node-D&quot;</span>);
+        List&lt;String&gt; five = List.of(<span class="tok-s">&quot;node-A&quot;</span>, <span class="tok-s">&quot;node-B&quot;</span>, <span class="tok-s">&quot;node-C&quot;</span>, <span class="tok-s">&quot;node-D&quot;</span>, <span class="tok-s">&quot;node-E&quot;</span>);
+        TreeMap&lt;Long, String&gt; ring4 = buildRing(four);
+        TreeMap&lt;Long, String&gt; ring5 = buildRing(five);
+
+        <span class="tok-k">int</span> keys = <span class="tok-n">10_000</span>;
+        <span class="tok-k">int</span> movedRing = <span class="tok-n">0</span>;
+        <span class="tok-k">int</span> movedMod = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; keys; i++) {
+            String key = <span class="tok-s">&quot;key-&quot;</span> + i;
+            <span class="tok-k">long</span> position = hash(key);
+            <span class="tok-k">if</span> (!owner(ring4, position).equals(owner(ring5, position))) movedRing++;
+            <span class="tok-k">if</span> (position % <span class="tok-n">4</span> != position % <span class="tok-n">5</span>) movedMod++;
+        }
+        System.out.println(<span class="tok-s">&quot;keys=&quot;</span> + keys);
+        System.out.printf(Locale.ROOT, <span class="tok-s">&quot;mod-N moved: %d (%.2f%%)%n&quot;</span>,
+                movedMod, movedMod * <span class="tok-n">100.0</span> / keys);
+        System.out.printf(Locale.ROOT, <span class="tok-s">&quot;ring moved: %d (%.2f%%)%n&quot;</span>,
+                movedRing, movedRing * <span class="tok-n">100.0</span> / keys);
+        System.out.println(<span class="tok-s">&quot;replicas for user:101: &quot;</span> + replicas(ring4, <span class="tok-s">&quot;user:101&quot;</span>, <span class="tok-n">3</span>));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>keys=10000
+mod-N moved: 8018 (80.18%)
+ring moved: 2074 (20.74%)
+replicas for user:101: [node-A, node-D, node-C]</code></pre></figure>
+<p>Line by line: <code>hash</code> har string ko <code>0</code> se <code>2^32 - 1</code> tak ki position banata hai, har run mein wahi, kyunki MD5 deterministic hai. <code>buildRing</code> har server ki 150 positions sorted <code>TreeMap</code> mein rakhta hai. <code>owner</code> key par ya uske baad ki pehli position leta hai, ant ke baad lapet kar. <code>replicas</code> clockwise chal kar 3 alag servers rakhta hai. <code>main</code> dono rings ke owner aur <code>hash % 4</code> banam <code>hash % 5</code> ki tulna karta hai.</p>
+<p>Doosra program bina hashing ke hai: servers 10, 40, 70 par, chaar keys, phir D 60 par judta hai. Output padhne se pehle andaaza lagao ki kaun si keys hilengi.</p>
+<figure class="code"><figcaption><span>RingWalk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> RingWalk {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// Fixed positions, so every owner below can be traced by hand.</span>
+        TreeMap&lt;Integer, String&gt; ring = <span class="tok-k">new</span> TreeMap&lt;&gt;();
+        ring.put(<span class="tok-n">10</span>, <span class="tok-s">&quot;A&quot;</span>);
+        ring.put(<span class="tok-n">40</span>, <span class="tok-s">&quot;B&quot;</span>);
+        ring.put(<span class="tok-n">70</span>, <span class="tok-s">&quot;C&quot;</span>);
+        <span class="tok-k">int</span>[] keys = {<span class="tok-n">5</span>, <span class="tok-n">25</span>, <span class="tok-n">55</span>, <span class="tok-n">85</span>};
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> key : keys) {
+            System.out.println(key + <span class="tok-s">&quot; -&gt; &quot;</span> + owner(ring, key));
+        }
+        ring.put(<span class="tok-n">60</span>, <span class="tok-s">&quot;D&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;after adding D at 60:&quot;</span>);
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> key : keys) {
+            System.out.println(key + <span class="tok-s">&quot; -&gt; &quot;</span> + owner(ring, key));
+        }
+    }
+
+    <span class="tok-k">static</span> String owner(TreeMap&lt;Integer, String&gt; ring, <span class="tok-k">int</span> key) {
+        <span class="tok-k">var</span> entry = ring.ceilingEntry(key); <span class="tok-c">// first server clockwise</span>
+        <span class="tok-k">if</span> (entry == <span class="tok-l">null</span>) {
+            entry = ring.firstEntry(); <span class="tok-c">// wrap past the end</span>
+        }
+        <span class="tok-k">return</span> entry.getValue();
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5 -&gt; A
+25 -&gt; B
+55 -&gt; C
+85 -&gt; A
+after adding D at 60:
+5 -&gt; A
+25 -&gt; B
+55 -&gt; D
+85 -&gt; A</code></pre></figure>
+<p>Sirf key 55 hilti hai, C se D par, kyunki ab D uska clockwise agla server hai — golden rule chhote roop mein.</p>
+<h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
+<p>4-server ring mein <code>4 × 150 = 600</code> positions hain; 5-server ring mein 750, extra 150 <code>node-E</code> ki. Key ka owner tabhi badalta hai jab <code>node-E</code> ka vnode usse clockwise pehla ho — golden rule. <code>node-E</code> ring ka lagbhag <code>1/5</code> hissa leta hai, isliye takreeban 2,000 keys hilni chahiyein; program 2,074 gin ta hai (20.74%), theory ke paas, barabar nahi. <code>hash % N</code> mein count 8,018 hai (80.18%), theory ke 80% ke paas. MD5 deterministic hai, isliye counts har machine par dohraate hain.</p>
+<p><code>RingWalk</code> mein key 85, C (70) se lapet kar A (10) par jaati hai, aur D (60) judne se sirf key 55 ka clockwise agla server badalta hai, isliye sirf wahi hilti hai. <code>user:101</code> ki chaal <code>node-A</code>, phir <code>node-D</code>, phir <code>node-C</code> se milti hai, repeats chhod kar, isliye preference list <code>[node-A, node-D, node-C]</code> hai. <code>node-A</code> mar jaaye toh us key ke liye <code>node-D</code> agla hai.</p>
+<h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li><strong>Shards ke liye <code>hash(key) % N</code>.</strong> Har membership change lagbhag <code>N/(N+1)</code> keys reshuffle karta hai. Ring ya fixed slots use karo.</li><li><strong>Har server ko ek vnode.</strong> Slices uneven honge aur failure sab ek padosi par girayega. Example ki tarah bahut se vnodes (150) rakho aur balance naapo.</li><li><strong>Vnodes ko replicas ginna.</strong> Agle 3 vnodes 1 ya 2 physical servers ke ho sakte hain. Hamesha alag physical servers jama karo.</li><li><strong>Kehna ki Redis Cluster consistent hashing use karta hai.</strong> Woh 16,384 hash slots use karta hai. Maksad milta-julta hai, mechanism alag hai.</li><li><strong>Ring se garam key theek hone ki ummeed.</strong> Ek key, ek position, ek owner. Key todo ya saamne cache rakho.</li><li><strong>Bilkul barabar balance ka vaada.</strong> Hisse lagbhag <code>1/N</code> hote hain (upar 20.74% dekho). Barabari ka vaada karne wale ne naapa nahi hai.</li></ul>
+<h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
+<ul><li><code>hash % N</code> server add hone par lagbhag <code>N/(N+1)</code> keys hilata hai — 4 se 5 par lagbhag 80%.</li><li>Keys aur servers ek ring par hash hote hain; key pehle clockwise server ki hai, aur tabhi hilti hai jab woh badal jaaye.</li><li>Server add karne se lagbhag <code>1/(N+1)</code> keys hilti hain aur hatane se lagbhag <code>1/N</code> — 4-se-5 wale case mein 80% ke badle lagbhag 20%.</li><li>Virtual nodes (example mein har server par 150) balance smooth karte hain, failure load phailaate hain, bade server ko bada hissa dete hain; keemat zyada metadata aur rebalance ranges hai.</li><li>Replicas clockwise chal kar alag physical servers jama karne se banti hain (preference list); Dynamo/Cassandra ring variants use karte hain, Redis Cluster 16,384 slots, consistent hashing nahi.</li></ul>
+<p>Agla chapter <code>load-balancers</code> poochta hai: bahut se servers hon toh har request ek server kaise chunti hai?</p>
+<h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Ek cache mein 9 servers aur 500,000 keys hain. Aap dasva server add karte ho. <code>hash % N</code> se lagbhag kitni keys hilengi, aur consistent hashing ring se lagbhag kitni?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>hash % N</code> se lagbhag <code>9/10 = 90%</code> keys hilengi, takreeban 450,000. Ring par naya server ring ka lagbhag <code>1/10</code> hissa leta hai, isliye takreeban 50,000 keys hilengi aur 450,000 apni jagah rahengi.</p></div></details>
+<ol start="2"><li>Vnodes wali 8-server ring mein 800,000 keys hain aur ek server mar jaata hai. Lagbhag kitni keys ka owner badlega, aur har bache server ke traffic hisse ka kya hoga?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Lagbhag <code>1/8</code> keys, takreeban 100,000, ka owner badlega, saato bache servers par phail kar. Traffic keys ke hisse ke hisaab se ho toh har bacha server lagbhag <code>1/8 = 12.5%</code> se lagbhag <code>1/7 ≈ 14.3%</code> traffic par jaayega.</p></div></details>
+<ol start="3"><li>Server X ki memory 32 GB hai aur server Y ki 64 GB. X 120 vnodes chalata hai. Y ko kitne vnodes chalane chahiyein, aur phir X ke muqable Y ke paas lagbhag kitni keys hongi?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Y ko lagbhag 240 vnodes chalane chahiyein, X se dugne. Phir uske paas lagbhag dugni keys hongi, kyunki uska kul slice dugna bada hai.</p></div></details>
+<ol start="4"><li>Ek saathi kehta hai: &quot;Redis Cluster apni consistent hashing ki wajah se theek scale karta hai.&quot; Is line ko ek-do lines mein sahi karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Redis Cluster consistent hashing use nahi karta. Woh key ko <code>CRC16(key) % 16384</code> se 16,384 fixed slots mein rakhta hai (hash tag ho toh sirf tag hash hota hai); scale karne par poore slots hilte hain — alag mechanism hai.</p></div></details>
+<h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="hi-q1"><summary>Server add karne par <code>hash(key) % N</code> kyun toot jaata hai, aur consistent hashing uski jagah kya karta hai?</summary><div class="qa__a prose"><p>Say: &quot;Modulo hashing mein N badalne se divisor badal jaata hai, isliye 4 se 5 servers par jaane se lagbhag 80% keys hil jaati hain. Consistent hashing keys aur servers ko ek ring par rakhta hai, aur key pehle clockwise server ki hoti hai. Phir server add karne se sirf lagbhag 1/(N+1) keys hilti hain — usi 4-se-5 case mein lagbhag 20%.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Virtual nodes kya hain, aur unki keemat kya hai?</summary><div class="qa__a prose"><p>Say: &quot;Virtual node ek hi physical server ki ring par bahut si positions mein se ek hai, example mein har server par 150; asli systems mein count alag-alag hota hai. Yeh balance smooth karte hain, mare server ka load saare bache servers par phailaate hain, aur bade server ko zyada vnodes dekar bada hissa dete hain. Keemat zyada ring metadata aur rebalance mein stream karne ko zyada chhote ranges hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Ring par replicas kaise rakhte ho?</summary><div class="qa__a prose"><p>Say: &quot;Main key ki position se clockwise chalta hoon aur pehle RF alag-alag physical servers jama karta hoon, pehle se jama servers ke vnodes chhod kar. Yeh kram wali list preference list hai: pehli entry is design mein primary hai aur baaki replicas rakhte hain. Duplicates chhodna zaroori hai, warna do copies ek machine par baith kar ek saath mar sakti hain.&quot;</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Kya Redis Cluster consistent hashing use karta hai?</summary><div class="qa__a prose"><p>Say: &quot;Nahi — Redis Cluster keys ko CRC16 modulo 16384 se 16,384 fixed hash slots mein baantta hai (hash tag wali key mein sirf tag) aur slots nodes ko deta hai. Scale karne par poore slots ek node se doosre par jaate hain, jo movement simit rakhta hai, lekin woh hash ring nahi hai. Dynamo aur Cassandra ring-aur-vnode design use karte hain.&quot;</p></div></details>
+<details class="note qa" id="hi-q5"><summary>Consistent hashing kya solve nahi karta?</summary><div class="qa__a prose"><p>Say: &quot;Yeh keys ki sankhya baantta hai, traffic nahi, isliye ek garam key phir bhi ek server par jaati hai. Balance bhi sirf lagbhag barabar hota hai, aur server marne par bache servers par load badhta hai, isliye headroom phir bhi chahiye. Garam keys ke liye saamne cache, reads ke liye read replicas, ya key todna padta hai.&quot;</p></div></details>
+<h2 id="hi-problems"><a href="#hi-problems" tabindex="-1">Problems</a></h2>
+<p>Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, aur Redis ke official docs hain jin par yeh course khada hai.</p>
+<ol><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html" rel="noopener noreferrer" target="_blank">DynamoDB partitions</a></li><li><a href="https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/" rel="noopener noreferrer" target="_blank">Redis Cluster specification: hash slots</a></li><li><a href="https://redis.io/docs/latest/develop/use/client-side-caching/" rel="noopener noreferrer" target="_blank">Redis client-side caching</a></li><li><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html" rel="noopener noreferrer" target="_blank">Elastic Load Balancing</a></li><li><a href="https://www.postgresql.org/docs/current/high-availability.html" rel="noopener noreferrer" target="_blank">PostgreSQL high availability</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP semantics</a></li></ol></div>
+      <div class="read-end" data-read-end aria-hidden="true"></div>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../sharding/"><span>Pichla</span><strong>Sharding</strong></a><a class="pager__next" href="../load-balancers/"><span>Agla</span><strong>Load balancers</strong></a></nav>
+    </div>
+      <div class="lang-en">
+      <p class="kicker"><a href="../">System Design</a> · Chapter 21 of 60</p>
+      <p class="lede">Using a hash ring and virtual nodes (vnodes) so adding a node moves only about 1/(N+1) of keys.</p>
+      <ul class="meta">
+        <li>11 min read</li>
+        <li><a class="tag" href="../../../search/?tag=hash">hash</a> <a class="tag" href="../../../search/?tag=ring">ring</a></li>
+      </ul>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-why-hashkey-n-fails">Why <code>hash(key) % N</code> fails</a></li><li><a href="#en-the-ring">The ring</a></li><li><a href="#en-virtual-nodes">Virtual nodes</a></li><li><a href="#en-replication-on-the-ring">Replication on the ring</a></li><li><a href="#en-where-real-systems-stand">Where real systems stand</a></li><li><a href="#en-failure-modes">Failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
+      <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Picture houses on a circular road, each with a number. A letter for number 40 goes to the first house at 40 or clockwise after it. If a house is demolished, only its stretch's letters go to the next house. That picture is exact: keys and servers share one circle, and a key belongs to the first server clockwise from it.</p>
+<p>Without this, adding one cache server can move most keys at once; they miss together and hit the database together. Interviewers ask it as the standard answer to adding a shard without reshuffling everything. Where you'll see this in a real job: distributed caches and sharded databases.</p>
+<h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p><strong>Consistent hashing</strong> assigns keys to servers so adding a server to <code>N</code> servers moves about <code>1/(N+1)</code> of keys, and removing one of <code>N</code> moves about <code>1/N</code>. Both keys and servers are hashed onto the same circular space of numbers, the <strong>ring</strong> — <code>0</code> to <code>2^32 - 1</code> in this chapter. A key belongs to the first server you meet walking clockwise from the key's hash.</p>
+<p>The golden rule of this chapter: <strong>a key moves only if its clockwise next server changes.</strong> Everything else — virtual nodes, replication, the math — is bookkeeping around that one rule.</p>
+<p>Tiny example: servers sit at ring positions 10, 40, and 70. A key hashing to 55 belongs to the server at 70. A key hashing to 85 wraps past the end of the ring and belongs to the server at 10.</p>
+<h3 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h3>
+<h3 id="en-why-hashkey-n-fails"><a href="#en-why-hashkey-n-fails" tabindex="-1">Why <code>hash(key) % N</code> fails</a></h3>
+<p>The simple scheme is <code>server = hash(key) % N</code>. Change <code>N</code> (4 servers to 5) and the divisor changes, so almost every key gets a new remainder. A key stays only when <code>hash % 4</code> equals <code>hash % 5</code>, about <code>1/5</code> of keys, so about <code>4/5 = 80%</code> move. In general <code>N</code> to <code>N + 1</code> moves about <code>N/(N+1)</code> of keys — even at 100 servers, about 99%. A routine scale-out becomes a near-total cache flush.</p>
+<h3 id="en-the-ring"><a href="#en-the-ring" tabindex="-1">The ring</a></h3>
+<p>Hash each server and each key onto the ring. A key's owner is the first server clockwise from it; the stretch between a server and the previous server is its slice, and it owns every key hashing there.</p>
+<figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ring positions 0 ------------------------------------------&gt; 2^32-1, then wraps to 0
+
+   [key 55] ----clockwise----&gt; [server C at 70]
+   [key 85] ----clockwise----&gt; wraps ----&gt; [server A at 10]
+
+   slice of C = keys hashing into (40, 70]
+   slice of A = keys hashing into (70, 10]   &lt;- wraps past the end</code></pre></figure>
+<p>Now add a server (one position for now). It lands at some position and claims the part of one slice that is now clockwise-closest to it. By the golden rule, only keys in that part move. Remove a server and only its slice moves, to the next server clockwise. So adding a server to <code>N</code> servers moves about <code>1/(N+1)</code> of keys — the new server's fair share — and removing one of <code>N</code> moves about <code>1/N</code>. With 4 servers growing to 5, about <code>1/5 = 20%</code> of keys move, against about 80% for <code>hash % N</code>. With 1,000,000 keys that is roughly 200,000 keys moving instead of roughly 800,000.</p>
+<p>Lookup searches the sorted server positions: <code>O(log M)</code> for <code>M</code> positions on the ring.</p>
+<h3 id="en-virtual-nodes"><a href="#en-virtual-nodes" tabindex="-1">Virtual nodes</a></h3>
+<p>One position per server is not enough: with 4 servers, random positions can give one 50% of the ring and another 10%. The fix is <strong>virtual nodes (vnodes)</strong>: each physical server gets many positions — 150 each in the example below — hashing names like <code>node-A#0</code>, <code>node-A#1</code>. Small slices average out, so each share lands close to <code>1/N</code> — close, not exact.</p>
+<p>Vnodes buy balance without hand-placing servers, gentler failure (a dead server's slices pass to many servers), and mixed hardware: twice the memory gets twice the vnodes and about twice the keys.</p>
+<p>The cost is metadata and rebalance work: <code>N × vnodes</code> ring entries (5 × 150 = 750), and each membership change touches many small ranges, so streaming gets more complex. More vnodes is not always better.</p>
+<h3 id="en-replication-on-the-ring"><a href="#en-replication-on-the-ring" tabindex="-1">Replication on the ring</a></h3>
+<p>To keep <code>RF</code> copies of a key (3 is common), walk clockwise and collect the first <code>RF</code> <strong>distinct physical servers</strong>, skipping vnodes of servers already collected. That ordered list is the <strong>preference list</strong>: first entry primary in this design, the rest replicas. Without skipping, two copies could die together on one machine. Placement is the ring's only job; <code>databases-replication</code> covers the rest.</p>
+<h3 id="en-where-real-systems-stand"><a href="#en-where-real-systems-stand" tabindex="-1">Where real systems stand</a></h3>
+<p>Amazon's Dynamo design (the paper design, not a claim about DynamoDB internals) and Apache Cassandra both use a token ring with vnodes, with their own variations. Ketama is a classic scheme some memcached clients use to pick a server. Redis Cluster is the common trap: it does <strong>not</strong> use consistent hashing. It splits keys into 16,384 fixed hash slots (<code>CRC16(key) % 16384</code>; a non-empty <code>{...}</code> hash tag hashes only the tag) and assigns slots to nodes; scaling means moving whole slots between nodes. Slots also bound movement, but calling that consistent hashing in an interview is simply wrong.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col"><code>hash % N</code></th><th scope="col">Consistent hashing ring</th><th scope="col">Redis Cluster slots</th></tr></thead><tbody><tr><th scope="row">Keys moved, 4 → 5 nodes</th><td>about 80%</td><td>about 20%</td><td>only moved slots' keys</td></tr><tr><th scope="row">Balance control</th><td>none</td><td>vnode count per server</td><td>slot count per node</td></tr><tr><th scope="row">Lookup</th><td>one modulo</td><td>sorted search, <code>O(log M)</code></td><td>one modulo, then slot table</td></tr><tr><th scope="row">Main pitfall</th><td>reshuffle on any change</td><td>imbalance if vnodes too few</td><td>hot slot still lands on one node</td></tr></tbody></table></div>
+<p>Which to pick? For your own cache or store, the ring; on Redis Cluster you already have slots — call them slots.</p>
+<h3 id="en-failure-modes"><a href="#en-failure-modes" tabindex="-1">Failure modes</a></h3>
+<ul><li><strong>Hot partition.</strong> The ring balances key <em>count</em>, not traffic. One viral key hammers one server; no ring fixes that. You need caching in front, read replicas for read traffic, or splitting the key.</li><li><strong>Vnode imbalance.</strong> Too few vnodes, or a clustering hash, leaves one server far above <code>1/N</code>. Balance is statistical, never guaranteed.</li><li><strong>Failure load shift.</strong> A dead server's share spreads via vnodes, but each survivor still grows — if traffic follows key share, 4 losing 1 takes each from about 25% to about 33% of traffic. Keep headroom, or one failure cascades.</li><li><strong>Hash quality.</strong> Every node must use the same hash; it must spread keys evenly and be stable across restarts. A weak hash (only the key's first character) clusters everything into one slice. Production systems often use MurmurHash or xxHash; the example uses MD5 because it is in the JDK and deterministic.</li></ul>
+<h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
+<p>This program builds a 4-server ring (150 vnodes each), adds a fifth, and counts moved keys among 10,000, under the ring and <code>hash % N</code>. Guess first: theory says about 20% against about 80%.</p>
+<figure class="code"><figcaption><span>ConsistentHashRing.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<span class="tok-k">import</span> java.security.MessageDigest;
+<span class="tok-k">import</span> java.util.ArrayList;
+<span class="tok-k">import</span> java.util.List;
+<span class="tok-k">import</span> java.util.Locale;
+<span class="tok-k">import</span> java.util.TreeMap;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> ConsistentHashRing {
+    <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">int</span> VNODES = <span class="tok-n">150</span>;
+
+    <span class="tok-c">// Deterministic hash: first 4 bytes of MD5 as an unsigned 32-bit ring position.</span>
+    <span class="tok-k">static</span> <span class="tok-k">long</span> hash(String s) {
+        <span class="tok-k">try</span> {
+            <span class="tok-k">byte</span>[] d = MessageDigest.getInstance(<span class="tok-s">&quot;MD5&quot;</span>)
+                    .digest(s.getBytes(StandardCharsets.UTF_8));
+            <span class="tok-k">long</span> v = <span class="tok-n">0</span>;
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">4</span>; i++) {
+                v = (v &lt;&lt; <span class="tok-n">8</span>) | (d[i] &amp; <span class="tok-n">0xff</span>L);
+            }
+            <span class="tok-k">return</span> v;
+        } <span class="tok-k">catch</span> (Exception e) {
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> RuntimeException(e);
+        }
+    }
+
+    <span class="tok-k">static</span> TreeMap&lt;Long, String&gt; buildRing(List&lt;String&gt; nodes) {
+        TreeMap&lt;Long, String&gt; ring = <span class="tok-k">new</span> TreeMap&lt;&gt;();
+        <span class="tok-k">for</span> (String node : nodes) {
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; VNODES; i++) {
+                ring.put(hash(node + <span class="tok-s">&quot;#&quot;</span> + i), node);
+            }
+        }
+        <span class="tok-k">return</span> ring;
+    }
+
+    <span class="tok-k">static</span> String owner(TreeMap&lt;Long, String&gt; ring, <span class="tok-k">long</span> position) {
+        <span class="tok-k">var</span> entry = ring.ceilingEntry(position); <span class="tok-c">// first vnode clockwise</span>
+        <span class="tok-k">if</span> (entry == <span class="tok-l">null</span>) {
+            entry = ring.firstEntry(); <span class="tok-c">// wrap past the end of the ring</span>
+        }
+        <span class="tok-k">return</span> entry.getValue();
+    }
+
+    <span class="tok-k">static</span> List&lt;String&gt; replicas(TreeMap&lt;Long, String&gt; ring, String key, <span class="tok-k">int</span> rf) {
+        <span class="tok-k">long</span> position = hash(key);
+        List&lt;String&gt; out = <span class="tok-k">new</span> ArrayList&lt;&gt;();
+        <span class="tok-c">// Walk clockwise from the key, wrapping once, keeping distinct servers.</span>
+        <span class="tok-k">for</span> (String node : ring.tailMap(position).values()) {
+            <span class="tok-k">if</span> (!out.contains(node)) out.add(node);
+            <span class="tok-k">if</span> (out.size() == rf) <span class="tok-k">return</span> out;
+        }
+        <span class="tok-k">for</span> (String node : ring.headMap(position).values()) {
+            <span class="tok-k">if</span> (!out.contains(node)) out.add(node);
+            <span class="tok-k">if</span> (out.size() == rf) <span class="tok-k">return</span> out;
+        }
+        <span class="tok-k">return</span> out;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        List&lt;String&gt; four = List.of(<span class="tok-s">&quot;node-A&quot;</span>, <span class="tok-s">&quot;node-B&quot;</span>, <span class="tok-s">&quot;node-C&quot;</span>, <span class="tok-s">&quot;node-D&quot;</span>);
+        List&lt;String&gt; five = List.of(<span class="tok-s">&quot;node-A&quot;</span>, <span class="tok-s">&quot;node-B&quot;</span>, <span class="tok-s">&quot;node-C&quot;</span>, <span class="tok-s">&quot;node-D&quot;</span>, <span class="tok-s">&quot;node-E&quot;</span>);
+        TreeMap&lt;Long, String&gt; ring4 = buildRing(four);
+        TreeMap&lt;Long, String&gt; ring5 = buildRing(five);
+
+        <span class="tok-k">int</span> keys = <span class="tok-n">10_000</span>;
+        <span class="tok-k">int</span> movedRing = <span class="tok-n">0</span>;
+        <span class="tok-k">int</span> movedMod = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; keys; i++) {
+            String key = <span class="tok-s">&quot;key-&quot;</span> + i;
+            <span class="tok-k">long</span> position = hash(key);
+            <span class="tok-k">if</span> (!owner(ring4, position).equals(owner(ring5, position))) movedRing++;
+            <span class="tok-k">if</span> (position % <span class="tok-n">4</span> != position % <span class="tok-n">5</span>) movedMod++;
+        }
+        System.out.println(<span class="tok-s">&quot;keys=&quot;</span> + keys);
+        System.out.printf(Locale.ROOT, <span class="tok-s">&quot;mod-N moved: %d (%.2f%%)%n&quot;</span>,
+                movedMod, movedMod * <span class="tok-n">100.0</span> / keys);
+        System.out.printf(Locale.ROOT, <span class="tok-s">&quot;ring moved: %d (%.2f%%)%n&quot;</span>,
+                movedRing, movedRing * <span class="tok-n">100.0</span> / keys);
+        System.out.println(<span class="tok-s">&quot;replicas for user:101: &quot;</span> + replicas(ring4, <span class="tok-s">&quot;user:101&quot;</span>, <span class="tok-n">3</span>));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>keys=10000
+mod-N moved: 8018 (80.18%)
+ring moved: 2074 (20.74%)
+replicas for user:101: [node-A, node-D, node-C]</code></pre></figure>
+<p>Line by line: <code>hash</code> maps any string to a position in <code>0</code> to <code>2^32 - 1</code>, identical every run because MD5 is deterministic. <code>buildRing</code> stores 150 positions per server in a sorted <code>TreeMap</code>. <code>owner</code> takes the first position at or after the key, wrapping past the end. <code>replicas</code> walks clockwise, keeping 3 distinct servers. <code>main</code> compares owners on both rings and <code>hash % 4</code> against <code>hash % 5</code>.</p>
+<p>Second, without hashing: servers at 10, 40, 70, four keys, then D joins at 60. Guess which keys move before reading the output.</p>
+<figure class="code"><figcaption><span>RingWalk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> RingWalk {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// Fixed positions, so every owner below can be traced by hand.</span>
+        TreeMap&lt;Integer, String&gt; ring = <span class="tok-k">new</span> TreeMap&lt;&gt;();
+        ring.put(<span class="tok-n">10</span>, <span class="tok-s">&quot;A&quot;</span>);
+        ring.put(<span class="tok-n">40</span>, <span class="tok-s">&quot;B&quot;</span>);
+        ring.put(<span class="tok-n">70</span>, <span class="tok-s">&quot;C&quot;</span>);
+        <span class="tok-k">int</span>[] keys = {<span class="tok-n">5</span>, <span class="tok-n">25</span>, <span class="tok-n">55</span>, <span class="tok-n">85</span>};
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> key : keys) {
+            System.out.println(key + <span class="tok-s">&quot; -&gt; &quot;</span> + owner(ring, key));
+        }
+        ring.put(<span class="tok-n">60</span>, <span class="tok-s">&quot;D&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;after adding D at 60:&quot;</span>);
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> key : keys) {
+            System.out.println(key + <span class="tok-s">&quot; -&gt; &quot;</span> + owner(ring, key));
+        }
+    }
+
+    <span class="tok-k">static</span> String owner(TreeMap&lt;Integer, String&gt; ring, <span class="tok-k">int</span> key) {
+        <span class="tok-k">var</span> entry = ring.ceilingEntry(key); <span class="tok-c">// first server clockwise</span>
+        <span class="tok-k">if</span> (entry == <span class="tok-l">null</span>) {
+            entry = ring.firstEntry(); <span class="tok-c">// wrap past the end</span>
+        }
+        <span class="tok-k">return</span> entry.getValue();
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5 -&gt; A
+25 -&gt; B
+55 -&gt; C
+85 -&gt; A
+after adding D at 60:
+5 -&gt; A
+25 -&gt; B
+55 -&gt; D
+85 -&gt; A</code></pre></figure>
+<p>Only key 55 moves, from C to D, because D is now its clockwise next server — the golden rule in miniature.</p>
+<h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
+<p>The 4-server ring has <code>4 × 150 = 600</code> vnode positions; the 5-server ring has 750, the extra 150 all belonging to <code>node-E</code>. A key's owner changes only if a <code>node-E</code> vnode is now first clockwise from it — the golden rule. <code>node-E</code> claims about <code>1/5</code> of the ring in small slices, so roughly 2,000 of 10,000 keys should move; the program counts 2,074 (20.74%), close to theory, not equal, because shares are only approximately equal. Under <code>hash % N</code> the count is 8,018 (80.18%), near the theoretical 80%. MD5 is deterministic, so these counts repeat on any machine.</p>
+<p>In <code>RingWalk</code>, key 85 wraps past C at 70 back to A at 10, and adding D at 60 changes only key 55's clockwise next server, so only it moves. For <code>user:101</code> the walk meets <code>node-A</code>, then <code>node-D</code>, then <code>node-C</code>, skipping repeats, so the preference list is <code>[node-A, node-D, node-C]</code>. If <code>node-A</code> dies, <code>node-D</code> is next for that key.</p>
+<h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li><strong>Using <code>hash(key) % N</code> for shards.</strong> Any membership change reshuffles about <code>N/(N+1)</code> of keys. Use a ring, or fixed slots, so movement is bounded.</li><li><strong>One vnode per server.</strong> Slices are wildly uneven; failure dumps everything on one neighbour. Use many vnodes (150 in the example) and measure the balance.</li><li><strong>Counting vnodes as replicas.</strong> The next 3 vnodes clockwise may belong to 1 or 2 physical servers. Always collect distinct physical servers for the preference list.</li><li><strong>Claiming Redis Cluster uses consistent hashing.</strong> It uses 16,384 hash slots. Similar goal, different mechanism.</li><li><strong>Expecting the ring to fix a hot key.</strong> One key, one position, one owner. Split the key or cache in front of it.</li><li><strong>Promising exact balance.</strong> Shares are approximately <code>1/N</code>, as the 20.74% above shows. Anyone promising exact equality has not measured.</li></ul>
+<h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
+<ul><li><code>hash % N</code> moves about <code>N/(N+1)</code> of keys when a server is added — about 80% going from 4 to 5.</li><li>Keys and servers hash onto one ring; a key belongs to the first server clockwise and moves only if that server changes.</li><li>Adding a server moves about <code>1/(N+1)</code> of keys and removing one moves about <code>1/N</code> — about 20% instead of 80% in the 4-to-5 case.</li><li>Virtual nodes (150 per server in the example) smooth balance, spread failure load, and let bigger servers take a bigger share, at the cost of more ring metadata and more ranges to rebalance.</li><li>Replicas come from walking clockwise and collecting distinct physical servers into a preference list; Dynamo and Cassandra use ring variants, while Redis Cluster uses 16,384 slots, not consistent hashing.</li></ul>
+<p>Next, the <code>load-balancers</code> chapter asks a related question: once many servers exist, how does each new request pick one?</p>
+<h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
+<ol><li>A cache has 9 servers and 500,000 keys. You add a tenth server. Roughly how many keys move under <code>hash % N</code>, and roughly how many under a consistent hashing ring?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Under <code>hash % N</code>, about <code>9/10 = 90%</code> move, roughly 450,000 keys. On the ring, the new server claims about <code>1/10</code> of the ring, so roughly 50,000 keys move and 450,000 stay put.</p></div></details>
+<ol start="2"><li>One server dies in an 8-server ring holding 800,000 keys, with vnodes. About how many keys change owner, and what happens to each survivor's share of traffic?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>About <code>1/8</code> of keys, roughly 100,000, change owner, spread across all 7 survivors via the dead server's vnode slices. If traffic follows key share, each survivor rises from about <code>1/8 = 12.5%</code> to about <code>1/7 ≈ 14.3%</code> of traffic.</p></div></details>
+<ol start="3"><li>Server X has 32 GB of memory and server Y has 64 GB. X runs 120 vnodes. How many vnodes should Y run, and roughly what share of keys does Y then hold compared with X?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Y should run about 240 vnodes, double X's count, matching its double capacity. It then holds roughly twice as many keys as X, because its total slice of the ring is about twice as large.</p></div></details>
+<ol start="4"><li>A teammate says: &quot;Redis Cluster scales fine because of its consistent hashing.&quot; Correct the sentence in one or two lines.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Redis Cluster does not use consistent hashing. It maps each key to one of 16,384 fixed hash slots with <code>CRC16(key) % 16384</code> (only the tag, if the key has a non-empty <code>{...}</code> hash tag) and assigns slots to nodes; scaling moves whole slots, which also bounds key movement, but by a different mechanism.</p></div></details>
+<h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="en-q1"><summary>Why does <code>hash(key) % N</code> break when you add a server, and what does consistent hashing do instead?</summary><div class="qa__a prose"><p>Say: &quot;With modulo hashing, changing N changes the divisor, so going from 4 to 5 servers moves about 80% of keys. Consistent hashing puts keys and servers on one ring, and a key belongs to the first server clockwise. Adding a server then moves only about 1/(N+1) of keys — about 20% in that same 4-to-5 case.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>What are virtual nodes, and what do they cost?</summary><div class="qa__a prose"><p>Say: &quot;A virtual node is one of many ring positions for the same physical server, 150 per server in the example; real counts vary by system. They smooth out balance, spread a dead server's load across all survivors, and let a bigger server take a bigger share by running more vnodes. The cost is more ring metadata and more small ranges to stream during rebalancing.&quot;</p></div></details>
+<details class="note qa" id="en-q3"><summary>How do you place replicas on the ring?</summary><div class="qa__a prose"><p>Say: &quot;I walk clockwise from the key's position and collect the first RF distinct physical servers, skipping vnodes of servers already collected. That ordered list is the preference list: the first entry is the primary in this design and the rest hold replicas. Skipping duplicates matters, otherwise two copies can land on one machine and die together.&quot;</p></div></details>
+<details class="note qa" id="en-q4"><summary>Does Redis Cluster use consistent hashing?</summary><div class="qa__a prose"><p>Say: &quot;No — Redis Cluster splits keys into 16,384 fixed hash slots using CRC16 modulo 16384 (only the tag, for a hash-tagged key), and assigns slots to nodes. Scaling moves whole slots between nodes, which also bounds movement, but it is not a hash ring. Dynamo and Cassandra are the systems that use ring-and-vnode designs.&quot;</p></div></details>
+<details class="note qa" id="en-q5"><summary>What does consistent hashing not solve?</summary><div class="qa__a prose"><p>Say: &quot;It balances key count, not traffic, so one hot key still lands on one server. Balance is also only approximate, and when a server dies the survivors each absorb more load, so I still need headroom. Hot keys need caching in front, read replicas for reads, or key splitting.&quot;</p></div></details>
+<h2 id="en-problems"><a href="#en-problems" tabindex="-1">Problems</a></h2>
+<p>Read these next. They are the AWS, PostgreSQL, HTTP, and Redis docs behind this course.</p>
+<ol><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html" rel="noopener noreferrer" target="_blank">DynamoDB partitions</a></li><li><a href="https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/" rel="noopener noreferrer" target="_blank">Redis Cluster specification: hash slots</a></li><li><a href="https://redis.io/docs/latest/develop/use/client-side-caching/" rel="noopener noreferrer" target="_blank">Redis client-side caching</a></li><li><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html" rel="noopener noreferrer" target="_blank">Elastic Load Balancing</a></li><li><a href="https://www.postgresql.org/docs/current/high-availability.html" rel="noopener noreferrer" target="_blank">PostgreSQL high availability</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener noreferrer" target="_blank">HTTP semantics</a></li></ol></div>
+      <div class="read-end" data-read-end aria-hidden="true"></div>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../sharding/"><span>Previous</span><strong>Sharding</strong></a><a class="pager__next" href="../load-balancers/"><span>Next</span><strong>Load balancers</strong></a></nav>
+    </div>
+      <section class="quiz-box" data-chapter-quiz data-chapter-id="system-design/consistent-hashing" aria-label="Chapter quick quiz" hidden></section>
+      <aside class="capture-box capture-box--compact" data-capture-box>
+      <div class="capture-box__copy">
+        <p class="kicker"><span class="lang-hi">Free Study Group & Cheat Sheets</span><span class="lang-en">Free Study Group & Cheat Sheets</span></p>
+        <h3><span class="lang-hi">Roz ke Java, System Design, aur Interview notes ek jagah</span><span class="lang-en">Daily Java, System Design, and Interview notes in one place</span></h3>
+        <p class="muted"><span class="lang-hi">Doubts poochho, weekly cheat sheets pao, aur peer group ke saath streak banao.</span><span class="lang-en">Ask doubts, grab weekly cheat sheets, and keep your study streak going with peers.</span></p>
+      </div>
+      <div class="capture-box__actions">
+        <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/discussions" target="_blank" rel="noopener"><span class="lang-hi">Study group join karo</span><span class="lang-en">Join study group</span></a>
+      </div>
+    </aside>
+      
+    </article>
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot__inner">
+      <div>
+        <p>Abhishek Kumar · Learn</p>
+        <p><span class="lang-hi">Roz ka blog aur Java backend notes simple Hinglish mein.</span><span class="lang-en">Daily blog and Java backend notes in plain English.</span></p>
+      </div>
+      <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+</body>
+</html>
