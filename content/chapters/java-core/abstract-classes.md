@@ -5,6 +5,10 @@ section: java-core
 description: Abstract class par seedha new nahi hota. Ismein shared state aur logic hota hai aur concrete subclasses ko abstract methods implement karne padte hain.
 tags: [abstract, class, fare]
 template: concept
+interview:
+  prompt: "A Vehicle base class has shared name and distance state, but each subclass calculates fare differently and one subclass silently charges 0. In 90 seconds: how do you design it with an abstract class, and why not an interface or a dummy method?"
+  junior: "Abstract class means we cannot create its object, so we make subclasses for each vehicle. Parent fare method can return 0 and child will override it. Interface also cannot create object, so both are almost same, abstract is used when inheritance is needed."
+  senior: "I put shared fields, a constructor and the common template flow in abstract Vehicle, and declare fare() abstract so every concrete subclass must implement it; a dummy return 0 compiles but silently charges 0 when someone forgets an override. The subclass constructor must call super(name) first if the parent has no no-arg constructor. Trade-off: Java allows only one superclass, so I use an abstract class for shared state and identity, and interfaces for extra capabilities a class may combine, such as Payable plus Trackable."
 ---
 
 ## Why it matters

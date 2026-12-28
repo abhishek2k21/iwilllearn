@@ -4,6 +4,10 @@ slug: backtracking
 section: dsa
 description: Subsets by take-or-skip, permutations with a used flag, duplicate skipping, and N-Queens pruning.
 tags: [backtracking, subsets, permutations]
+interview:
+  prompt: "Generate all subsets and all permutations of n elements, then place N queens. In 90 seconds: your choose-explore-undo pattern, pruning, and time and space complexity."
+  junior: "I will use recursion and try all possibilities with loops. For subsets each element take or skip. It will be fast enough because recursion explores everything."
+  senior: "Backtracking is DFS over choices with undo: choose, recurse, then remove the choice and clear the used flag, or later branches see a dirty path. Subsets branch take-or-skip for 2^n leaves, permutations give n! leaves, each copy at a leaf costing O(n), so time is inherently exponential and space is O(n) recursion depth plus output. Pruning is the real skill: N-Queens checks column and both diagonals before recursing and skips duplicate values at the same level after sorting. Guard by mutating one shared list or StringBuilder instead of copying strings at every node."
 ---
 
 ## Why it matters

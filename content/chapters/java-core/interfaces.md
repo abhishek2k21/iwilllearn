@@ -5,6 +5,10 @@ section: java-core
 description: Interface ek method contract hai jise classes implement karti hain. Ek class kai interfaces implement kar sakti hai aur default methods inherit kar sakti hai.
 tags: [interface, implements, default]
 template: concept
+interview:
+  prompt: "A class must be both Payable and Trackable, two interfaces give conflicting default methods, an implemented method without public fails, and an interface constant is shared by all objects. In 90 seconds: explain the interface rules at play."
+  junior: "Class can extend only one class, so it cannot be both Payable and Trackable, we need to merge interfaces. Default method conflict Java will pick first interface. Constant in interface is per object like normal field."
+  senior: "A class extends one superclass but implements many interfaces, so Payable plus Trackable is fine: multiple inheritance of type without state. Interface methods are implicitly public abstract, so implementations must be public or compilation fails. When two default methods clash, the class overrides and can delegate via Payable.super.pay(). Interface fields are implicitly public static final, one shared constant, not per-object state. Trade-off: defaults let an interface evolve without breaking implementers, but with no instance fields, shared state still needs an abstract class."
 ---
 
 ## Why it matters

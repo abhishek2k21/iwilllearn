@@ -5,6 +5,10 @@ section: java-core
 description: A class is the blueprint defining fields and methods, while each object created with new holds its own independent field values.
 tags: [class, object, fields]
 template: concept
+interview:
+  prompt: "Student b = a; then changing b.name also changes a.name, an unset String field prints null, and static main cannot call an instance method. In 90 seconds: explain what is really happening in memory."
+  junior: "b = a copies the object, so maybe Java shares memory for saving space. String field should print empty because no value means blank. Main is static so we can make all methods static to call them directly without object."
+  senior: "A class is the blueprint; each new creates a heap object with its own fields, defaulting to null, 0 or false. Student b = a copies only the reference, so both alias one object and a write through b is visible through a; a real copy needs a new Student. this.name = name separates field from parameter, and static main must create an object before calling instance methods. Trade-off: aliasing is cheap and often intended, but shared mutable objects surprise callers, so I copy or use immutable types at boundaries."
 ---
 
 ## Why it matters

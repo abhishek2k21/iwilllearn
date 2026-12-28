@@ -4,6 +4,10 @@ slug: shortest-path
 section: dsa
 description: BFS distance on unweighted graphs, Dijkstra on non-negative weights, and Bellman-Ford with path reconstruction.
 tags: [shortest-path, bfs, dijkstra]
+interview:
+  prompt: "Find shortest routes in three graphs: unweighted, non-negative weights, and one with negative edges. In 90 seconds: algorithm for each, why, and time complexity."
+  junior: "I will use Dijkstra for all shortest path problems because it is the standard algorithm. BFS also works if I visit level by level."
+  senior: "Unweighted means BFS: first arrival is fewest hops, O(n+e) time. Non-negative weights mean Dijkstra with a priority queue, O(e log n), because settling the smallest tentative distance is final only when no edge can later reduce it. A negative edge breaks that guarantee, so use Bellman-Ford at O(n*e), relaxing all edges n-1 times and one extra pass to detect a negative cycle. Guard unreachable nodes: keep infinity internally, never add to Integer.MAX_VALUE, and report -1 at output; also push the new distance into the queue on every relaxation."
 ---
 
 ## Why it matters

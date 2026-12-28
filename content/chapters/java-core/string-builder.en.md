@@ -5,6 +5,10 @@ section: java-core
 description: StringBuilder provides a mutable character buffer so loops can assemble text in place without allocating a new String every pass.
 tags: [stringbuilder, stringbuffer, append]
 template: concept
+interview:
+  prompt: "Building a report with += in a loop over 100k rows is slow, and someone suggests StringBuffer everywhere. In 90 seconds: explain the buffer, capacity and thread-safety trade-off."
+  junior: "String is immutable so plus in loop makes many objects; StringBuilder appends in same buffer. StringBuffer is synchronized version, use it to be safe in all code."
+  senior: "Each += creates a new String copying prior text, so 100k rows trend quadratic; StringBuilder appends into one mutable char buffer, growing capacity roughly by doubling, making length versus capacity distinct. Presize when size is known to avoid copies. StringBuffer adds synchronized methods most code does not need since builders are usually thread-confined; guard by never sharing one builder across threads without locking."
 ---
 
 ## Why it matters

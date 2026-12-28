@@ -4,6 +4,10 @@ slug: heap-priority-queue
 section: dsa
 description: Java PriorityQueue min-heap and max-heap, array heapify, and top K largest.
 tags: [heap, priority-queue, top-k]
+interview:
+  prompt: "Find the top K largest of n numbers where n is huge and K is small, and repeatedly get the minimum. In 90 seconds: heap choice, and time and space complexity versus sorting."
+  junior: "I will sort all numbers descending and take first K. Or put everything in a PriorityQueue and poll K times. Sorting is O(n log n)."
+  senior: "Keep a min-heap capped at K: offer each value, poll the smallest whenever size exceeds K, so the heap always holds the current top K and its top is the Kth largest. That is O(n log K) time and O(K) space versus O(n log n) and O(n) for a full sort, a big win when K is much smaller than n. Java PriorityQueue polls the smallest by default, so reverse the comparator for a max-heap. Guard K equals 0 or K greater than n, and remember only the top is ordered; the heap interior is not a sorted list."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Seat states AVAILABLE, HELD, BOOKED: TTL wala hold, expiry se seat
 tags: ["booking", "seat", "hold", "ttl", "oversell"]
 code: java
 template: concept
+interview:
+  prompt: "Thousands tap the same seat in one minute, payment takes a few minutes, and a family needs several seats together. Design hold and confirm so no seat is sold twice and none stays blocked forever."
+  junior: "Each seat has a booked boolean. I check it is free, take payment, then set booked to true. If payment fails I set it back, and for a family I book the seats one by one."
+  senior: "Model each seat as AVAILABLE, HELD, or BOOKED, with holder and expiry on a hold. Hold checks every requested seat first, then claims all of them in one atomic step, synchronized in one process or a conditional update across servers verifying rows changed equals seats requested, so a group hold is all-or-nothing. A TTL with lazy expiry plus a sweeper frees abandoned holds; the trade-off is seats look blocked during that window. Confirm rechecks holder and expiry, refunding a late payment, and the lock covers only check-and-claim, never the payment call."
 ---
 
 ## Why it matters

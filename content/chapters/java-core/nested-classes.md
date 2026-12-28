@@ -5,6 +5,10 @@ section: java-core
 description: Class ke andar class static nested class, non-static inner class, method ke andar local class, ya anonymous class ho sakti hai.
 tags: [nested, inner, anonymous]
 template: concept
+interview:
+  prompt: "new Desk.Counter() fails for an inner class, a long-lived inner object keeps a big outer object in memory, and a Builder is written as a static nested class. In 90 seconds: choose between static nested, inner, local and anonymous classes."
+  junior: "Nested class is inside class so we create it with outer class name always. Inner class holding outer object is good because it can access fields. Static nested cannot access anything, so it is less useful than inner."
+  senior: "A non-static inner class holds a hidden reference to its outer instance, so it is created with new Desk().new Counter() and can read private outer fields; that reference also keeps the whole Desk alive while the Counter is reachable, a leak when a small listener outlives a big screen. A static nested class has no outer reference, which is why Builder-style helpers use it, and it is my default. Local and anonymous classes suit one-off behaviour and follow effectively final capture. Trade-off: inner classes buy easy outer-state access at the cost of coupling and retention."
 ---
 
 ## Why it matters

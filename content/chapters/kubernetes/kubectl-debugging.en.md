@@ -6,6 +6,10 @@ description: "Start with context and status, then events, logs, previous logs, a
 tags: ["kubernetes", "kubectl", "debug"]
 code: none
 template: concept
+interview:
+  prompt: "A pod is in CrashLoopBackOff in prod and a teammate suggests deleting it and checking logs after. In 90 seconds: what is your debug order, and why does that suggestion lose evidence?"
+  junior: "I will run kubectl logs on the pod, and if it shows nothing, delete the pod so a fresh one starts. Mostly restart fixes CrashLoop problems."
+  senior: "First confirm current-context and namespace, because debugging the wrong cluster wastes the incident, then read the status word from get pods and the first Warning event in describe. In CrashLoop, plain logs is the new container and often empty; logs --previous holds the dead instance where the crash line lives, and deleting the pod destroys that. I use exec only on a Running container, port-forward to test the app directly, and auth can-i when Forbidden appears, never printing a Secret value into the terminal or ticket."
 ---
 
 ## Why it matters

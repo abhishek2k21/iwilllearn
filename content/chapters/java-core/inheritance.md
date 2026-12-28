@@ -5,6 +5,10 @@ section: java-core
 description: Child class parent class ko extend karke methods reuse karti hai aur apna behaviour jodti hai. Constructors inherit nahi hote, isliye child super(...) call karti hai.
 tags: [inheritance, extends, super]
 template: concept
+interview:
+  prompt: "StaffCard extends MessCard but new StaffCard('Meera') fails to compile, a print statement before super(name) also fails, and a Car extends Engine just to reuse code. In 90 seconds: explain the constructor rules and when inheritance is the wrong tool."
+  junior: "Child inherits everything from parent including constructor, so it should compile. Print before super is small thing, Java should allow. Extending Engine reuses code, that is main benefit of inheritance, so Car extends Engine is fine."
+  senior: "Constructors are never inherited: MessCard(String) does not become a StaffCard constructor, and the implicit super() fails because the parent has no no-arg constructor, so the child calls super(name) explicitly as its first statement; even a print before it is illegal. Inheritance must pass the is-a test: a StaffCard is a MessCard, but a Car has an Engine, so composition with a field fits there. Trade-off: inheritance gives free reuse but couples the child to parent internals, the fragile base class problem, so I favour composition unless substitutability is real."
 ---
 
 ## Why it matters

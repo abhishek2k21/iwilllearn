@@ -5,6 +5,10 @@ section: java-core
 description: Every class is an Object, and toString, equals, and hashCode fix printing and the same-value check.
 tags: [object, equals, tostring]
 template: concept
+interview:
+  prompt: "Two Card objects with the same id both enter a HashSet, printing a card shows Card@6d06d69c, and a card vanishes from a HashMap after its id changes. In 90 seconds: explain the Object contract behind all three."
+  junior: "HashSet allows duplicates if objects are different memory locations, that is correct. Printing shows address because toString is not called automatically. Changing id after putting in map is fine, map will search again with new id."
+  senior: "Every class extends Object, whose default equals and hashCode are identity-based, so two Cards with id 7 are unequal until I override both together: equal objects need equal hash codes, or HashSet buckets them apart and never compares. toString must be overridden to print fields instead of Card@6d06d69c. Mutating a hashCode field after insertion strands the entry in the wrong bucket, so keys stay effectively immutable. I compare String fields with equals, handle null and type, and consider a record, which generates all three consistently."
 ---
 
 ## Why it matters

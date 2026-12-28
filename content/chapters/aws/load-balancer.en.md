@@ -6,6 +6,10 @@ description: "A load balancer sends traffic to healthy targets. /health must ret
 tags: ["elb", "aws", "health-check"]
 code: none
 template: concept
+interview:
+  prompt: "Users get 503s from your ALB even though instances look running. In 90 seconds: where do you look first, and how do you design the health check so one outage does not empty the target group?"
+  junior: "503 means the server is down, so I will restart the instances and check the load balancer listener. Health check should test the database also, so only fully healthy servers get traffic."
+  senior: "503 usually means no healthy targets, so I read each target state and reason first, then verify app port, security groups, and that /health returns 200 on the instance itself. The health check stays shallow, process up and responding, because checking a shared database means one DB outage marks every target unhealthy and the ALB fails open anyway. ALB is layer 7 with host and path routing and TLS termination; NLB is layer 4 for raw TCP, static IPs, and lowest latency, so I pick ALB for web apps by default."
 ---
 
 ## Why it matters

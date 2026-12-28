@@ -5,6 +5,10 @@ section: dsa
 description: Edges 0 se 1, 0 se 2, 1 se 3, 2 se 3. Kahn ka order 0 1 2 3 hai.
 tags: [graph, topo, kahn]
 code: java
+interview:
+  prompt: "Order courses with prerequisites 0 before 1, 0 before 2, 1 before 3, 2 before 3. In 90 seconds: Kahn algorithm steps, cycle detection, and time complexity."
+  junior: "I will do DFS and print nodes in visited order, or sort by number of prerequisites. Order should be 0 1 2 3."
+  senior: "Kahn algorithm: compute indegree per node, queue all zero-indegree nodes, repeatedly pop one, append it, and decrement neighbours, enqueuing any that hit zero. Each node and edge is processed once, so O(n+e) time and O(n+e) space for the adjacency list. The order is not unique: 0 2 1 3 is equally valid. Guard cycles by counting placed nodes; if placed is less than n, the remaining nodes form a cycle and no valid order exists. Edge direction is prerequisite to dependent, and reversing it silently produces the reverse schedule."
 ---
 
 ## Why it matters

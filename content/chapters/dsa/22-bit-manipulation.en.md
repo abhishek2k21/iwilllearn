@@ -4,6 +4,10 @@ slug: bit-manipulation
 section: dsa
 description: AND, OR, XOR, shifts, counting set bits, and the power-of-two test.
 tags: [bits, xor, shift]
+interview:
+  prompt: "Find the single non-repeated number when all others appear twice, count set bits, and test power of two. In 90 seconds: bit tricks used and their time and space complexity."
+  junior: "I will use a HashMap to count frequencies and find count one. For set bits I convert to binary string and count ones. Power of two I divide by two repeatedly."
+  senior: "XOR cancels pairs because x xor x equals 0 and x xor 0 equals x, so one pass leaves the single number in O(n) time and O(1) space versus O(n) map space. Count set bits with n and (n-1) clearing the lowest set bit each step, so iterations equal set bits, at most 32. Power of two is n greater than 0 and (n and (n-1)) equals 0; guard zero and negatives, which the bare bit test would wrongly accept. Use unsigned shift >>> when scanning bits, since >> on a negative int never reaches zero."
 ---
 
 ## Why it matters

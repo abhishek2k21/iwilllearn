@@ -6,6 +6,10 @@ description: "250 paise rupees 2 bante hain, aur 99 paise rupees 0. Wrap shirt 8
 tags: ["adapter", "decorator", "structural"]
 code: java
 template: concept
+interview:
+  prompt: "A legacy till accepts rupees while new callers send paise, and a shirt price needs optional wrap and express extras in any combination. Which wrapper fits each problem, and where can money silently disappear?"
+  junior: "I will edit the till to accept paise and divide by 100 at call sites that still send rupees, and make ShirtWithWrap and ShirtWithExpress subclasses. Ninety-nine paise will round up to one rupee."
+  senior: "The till needs an adapter: it implements the paise interface, wraps the legacy till, and converts in one place, keeping old rupee callers correct. Conversion must not silently drop money, since 99 paise integer-divides to zero rupees, so keep paise as the stored unit or apply a written rounding rule and record the difference. Extras need a decorator: each wrapper implements the same PricedItem interface, delegates inward, and adds its fee and label, so wrap and express stack without subclass combinations. Keep layers few and labelled, since order matters with a percentage layer."
 ---
 
 ## Why it matters

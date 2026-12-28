@@ -6,6 +6,10 @@ description: "Requirements se classes: best-fit spot allocation, entry time wala
 tags: ["parking", "allocation", "ticket", "concurrency"]
 code: java
 template: concept
+interview:
+  prompt: "Design a parking lot with bike, car, and truck spots across floors, two entry gates working at once, and a ticket used to charge on exit. How do you allocate spots and never sell one twice?"
+  junior: "I will keep a list of spots with an occupied flag and give each vehicle the first free spot in the list. Each gate checks the flag, then sets it, and exit calculates the fee from the entry time."
+  senior: "Turn nouns into classes: Spot holds size and the one vehicle in it, Ticket carries spot code, plate, and entry hour. Allocate best fit, the smallest free spot that fits, so a bike does not waste the only truck bay; that costs a full scan versus first fit. Make check-and-claim one atomic step, synchronized park in one process or a conditional update across servers, so two gates cannot both claim the same bay. On exit verify the ticket plate matches before freeing and never emit a negative fee; full is a valid answer, and per-spot locks wait until one lot lock is a measured bottleneck."
 ---
 
 ## Why it matters

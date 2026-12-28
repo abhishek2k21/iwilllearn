@@ -5,6 +5,10 @@ section: dsa
 description: Slips 40, 20, 40, 10. Count 2, best adjacent 60, sorted pair found.
 tags: [capstone, hashing, window, two-pointers]
 code: java
+interview:
+  prompt: "Mess slips 40, 20, 40, 10: count of 40, best adjacent pair sum, and does any pair sum to a target? In 90 seconds: tool per question and overall complexity."
+  junior: "I will use nested loops for everything: count with loop, adjacent pairs with loop, and all pairs for target sum. One O(n^2) program solves all three."
+  senior: "Match tool to shape. Frequency count is one hashing pass, O(n) time and O(n) space, giving count 2 for 40. Best adjacent sum is a sliding window of width 2, O(n) time and O(1) space, giving 60 from 40 plus 20, not the count. Pair-to-target on a sorted copy is two pointers in O(n) after O(n log n) sort, or hashing in O(n) if order must stay. Guard the trap of running two pointers on the unsorted slips, and never merge three linear tools back into one O(n^2) loop."
 ---
 
 ## Why it matters

@@ -4,6 +4,10 @@ slug: interview-patterns
 section: dsa
 description: Pick the right tool from the shape of the problem with a 15-pattern clue-to-chapter decision table and PatternMap.
 tags: [patterns, interviews]
+interview:
+  prompt: "You get an unseen problem: sorted array pair sum, longest substring without repeats, top K, grid shortest path. In 90 seconds: how do you pick the pattern from clues, and state complexity before coding?"
+  junior: "I will try brute force first with nested loops, then think if some known pattern fits. If array is sorted maybe two pointers. Then I code and test."
+  senior: "I read clues, not the title: sorted plus pair means two pointers O(n); contiguous subarray means sliding window or prefix sums; repeated lookup means hashing O(n) space; top K means a size-K heap O(n log K); fewest hops means BFS O(n+e); overlapping subproblems means DP; all combinations means backtracking. I state brute-force cost first, then pattern mechanism, time and space, then edge cases: empty, one element, duplicates, overflow. Guard lookalikes: opposite-end pointers are not a fixed-width window, and a correct pattern hiding O(n^2) is still wrong."
 ---
 
 ## Why it matters

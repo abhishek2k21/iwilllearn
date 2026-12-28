@@ -6,6 +6,10 @@ description: "JUnit verifies return values and exceptions with @Test assertions;
 tags: ["junit", "mockito", "test"]
 code: none
 template: concept
+interview:
+  prompt: "A fee service depends on a payment gateway; tests must prove a declined payment throws, charge is called once, and no receipt is sent. In 90 seconds: how do JUnit and Mockito divide this work?"
+  junior: "We mock everything including fee service itself and check methods are called. assertThrows we pass fee(0) directly. If mock is null we create it with new. Verify is same as assert, both check result."
+  senior: "JUnit runs tests and asserts outcomes; Mockito replaces the gateway so no real charge happens. @ExtendWith(MockitoExtension.class) initializes @Mock fields instead of leaving them null, and strict stubs flag unused stubbings. I stub charge to throw, then assertThrows(() -> service.pay()), because calling pay() directly would throw before assertThrows sees it. assertEquals(expected, actual) order keeps failure messages readable. verify times(1) for charge and never() for the receipt check interactions, assertions check state, and I mock the dependency, never the class under test."
 ---
 
 ## Why it matters

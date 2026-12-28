@@ -4,6 +4,10 @@ slug: recursion
 section: dsa
 description: Base case pe rukna, call stack pe wait, factorial, aur digit sum.
 tags: [recursion, base-case, stack]
+interview:
+  prompt: "Compute factorial and digit sum recursively. In 90 seconds: your base case, how the call stack grows and unwinds, and the time and space complexity including overflow risk."
+  junior: "I will call the same function with n-1 until n is 0 or 1, then multiply. Recursion is like a loop so space is O(1) and time is O(n)."
+  senior: "Each call must shrink toward a reachable base case: fact(0) equals 1, then fact(n) equals n times fact(n-1), multiplying on the way back as frames pop. That is O(n) time and O(n) stack space, not O(1), because n frames wait at once; digit sum is O(d) time and O(d) space for d digits. Guard huge n twice over: int factorial overflows by 13! long before the stack does, and deep recursion risks StackOverflowError, so use long or BigInteger and convert to a loop when depth is unbounded."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: java-core
 description: A method reference (::) is shorthand for a lambda that does nothing except call one existing method.
 tags: [method-reference, lambda]
 template: concept
+interview:
+  prompt: "A team replaces every lambda with ::, including ones with a null check, and is surprised that String::length compiles where a Consumer is expected. In 90 seconds: name the four forms and when a lambda is still clearer."
+  junior: "Method reference is always shorter so always better than lambda. Four forms are static, instance, constructor and array. String::length returning int for Consumer should not compile, it is a Java bug."
+  senior: "A method reference forwards to an existing method in four forms: static Integer::parseInt, bound instance System.out::println, unbound instance String::length where the first argument is the receiver, and constructor Student::new. Extra logic like a null check or + 1 cannot be expressed, so a lambda is clearer there. String::length compiles as a Consumer because value-returning references are void-compatible and the result is discarded: legal, but a readability trap. Trade-off: :: reads best when the method name says the intent; otherwise the lambda shows parameter flow."
 ---
 
 ## Why it matters

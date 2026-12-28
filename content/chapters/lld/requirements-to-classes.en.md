@@ -6,6 +6,10 @@ description: "customer and order become classes, place becomes a method, and qui
 tags: ["requirements", "classes", "nouns"]
 code: java
 template: concept
+interview:
+  prompt: "The requirement says a customer places an order for a dish quickly, and payment arrives in a later requirement. Which words become classes, methods, or fields, which do you skip, and where does the cancel rule live?"
+  junior: "Every noun becomes a class, so Customer, Order, Dish, Price, Quickly, and an OrderManager to run everything. The classes hold fields and getters, and the manager contains place, cancel, and payment logic."
+  senior: "Use noun-verb analysis with a filter: a noun becomes a class only if it has identity, its own lifecycle, or rules, so the order ticket holds an id and a plate item with name and price, while price stays a field until tax or discount rules earn it a class. Place and cancel are methods on the data they guard, quickly is an adverb and is skipped, and a vague noun like account gets clarified before it becomes a box. This avoids both the god Manager and anemic data bags, and YAGNI keeps unrequested loyalty fields out until a requirement asks."
 ---
 
 ## Why it matters

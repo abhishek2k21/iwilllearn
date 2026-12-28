@@ -6,6 +6,10 @@ description: "Live JVM processes se CPU flame graphs aur heap dumps lene ke liye
 tags: ["profiler", "jfr", "jcmd"]
 code: none
 template: concept
+interview:
+  prompt: "Production CPU is pegged and heap keeps growing. In 90 seconds: which tools do you reach for first, and how do you tell a CPU hotspot from a memory leak?"
+  junior: "Restart with more heap and add logs to find slow method. Use jps to see process and maybe take heap dump. Flame graph shows memory and heap dump shows CPU, so check both."
+  senior: "First jps/jcmd to get the real pid and Thread.print to see what threads are doing, then JFR or async-profiler for a CPU flame graph: wide frames are where samples burn, e.g. one method taking 60% width. For growth, a heap dump shows retained objects and dominators, not CPU. Trade-off: heap dumps pause and are huge, so capture one deliberately, and never guess or just raise heap, which only delays an OutOfMemoryError."
 ---
 
 ## Why it matters

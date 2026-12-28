@@ -6,6 +6,10 @@ description: "merge adds 50 and 50 on one key. putIfAbsent keeps the first value
 tags: ["concurrent-hash-map", "merge", "put-if-absent"]
 code: java
 template: concept
+interview:
+  prompt: "Two requests update the same subject score in a HashMap and entries vanish, containsKey then put overwrites, and someone stores a null value. In 90 seconds: which collection and which methods fix this?"
+  junior: "HashMap is fine if we synchronize the put method, and containsKey check before put prevents overwrite. ConcurrentHashMap is same as HashMap but faster, and its iterator gives snapshot of map at that time."
+  senior: "HashMap makes no promise under concurrent put; entries can vanish without a clean exception. ConcurrentHashMap makes one key atomic: merge combines two 50s into 100 and putIfAbsent keeps check and store in one step, while containsKey then put is still a race. Null keys and values are rejected so null means absent. The iterator is weakly consistent, not a snapshot, and size can be transient. I keep compute functions short because the bin stays locked while they run, and use CopyOnWriteArrayList only for read-heavy lists, since every write copies the whole array."
 ---
 
 ## Why it matters

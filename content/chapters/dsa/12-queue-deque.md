@@ -4,6 +4,10 @@ slug: queue-deque
 section: dsa
 description: FIFO queue, modulo wrap-around circular queue, aur deque of indexes se sliding window maximum.
 tags: [queue, deque, window]
+interview:
+  prompt: "Serve requests first-come-first-served, then find the maximum of every window of size k. In 90 seconds: queue versus deque choice, and time and space complexity of each."
+  junior: "I will use a queue for requests. For window maximum I will scan each window of k elements and take max, it is O(n*k) but correct."
+  senior: "A FIFO queue gives O(1) enqueue and dequeue; a circular array with modulo wrap-around avoids shifting, guarding full versus empty with a size count. For window maximum keep a deque of indexes in decreasing value order: drop smaller values from the back, expire the front index when it leaves the window, and the front is always the max. Each index enters and leaves once, so O(n) time and O(k) space instead of O(nk) rescanning. Store indexes, not values, or expiry cannot be detected."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: dsa
 description: Weights 1, 2, 3, 4 teen din mein. Sabse chhoti capacity 4 hai.
 tags: [binary-search, answer, capacity]
 code: java
+interview:
+  prompt: "Ship packages of weights 1, 2, 3, 4 in order within 3 days with the smallest ship capacity. In 90 seconds: search bounds, feasibility check, and time complexity."
+  junior: "I will try capacity from 1 upwards and simulate days each time until it fits in 3 days. Smallest capacity that works is answer."
+  senior: "Feasibility is monotonic: if capacity C ships in 3 days, any larger capacity also does, so binary search the answer space instead of the array. Low is the max single weight, 4, because that package must fit; high is the total sum, 10, shipping everything in one day. Each check greedily packs in order in O(n), and about log(sum) checks give O(n log sum) time and O(1) space. On a feasible mid, record it and search lower with high equals mid; on infeasible, raise low. Guard long for the sum when weights are large."
 ---
 
 ## Why it matters

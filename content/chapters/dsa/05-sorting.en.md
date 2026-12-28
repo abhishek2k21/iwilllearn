@@ -4,6 +4,10 @@ slug: sorting
 section: dsa
 description: Bubble sort swaps neighbours, merge sort splits and joins, and Arrays.sort is the everyday sort.
 tags: [sorting, bubble, merge]
+interview:
+  prompt: "Sort n numbers and defend your choice. In 90 seconds: compare bubble, merge and quick sort on time, extra space and stability, and say when you just call Arrays.sort."
+  junior: "I will use bubble sort, swapping neighbours until sorted. Or Arrays.sort because Java already gives it. All sorts are O(n log n) mostly."
+  senior: "Bubble sort is O(n^2) time, O(1) space, fine only for tiny or nearly sorted input with an early-exit flag. Merge sort guarantees O(n log n) time but needs O(n) buffer, and stays stable only if the merge takes the left element on ties with <=. Quick sort averages O(n log n) with O(log n) stack but degrades to O(n^2) on bad pivots, e.g. sorted input with first-element pivot. In production I call Arrays.sort, dual-pivot quicksort for primitives and TimSort for objects, and guard stability needs before choosing."
 ---
 
 ## Why it matters

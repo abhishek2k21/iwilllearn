@@ -6,6 +6,10 @@ description: "Lambda runs a function on an event. Timeout 10 and memory 256 are 
 tags: ["lambda", "aws", "serverless"]
 code: none
 template: concept
+interview:
+  prompt: "An image-processing Lambda times out on big files, cold starts hurt p99, and one noisy function starves the others. In 90 seconds: what limits and settings do you use?"
+  junior: "Lambda scales automatically and we pay per request, so I will increase memory and timeout. For cold starts we can ping the function every few minutes to keep it warm."
+  senior: "Timeout caps at 15 minutes, so long jobs move to a queue plus workers, with SQS visibility timeout above the function timeout or messages reappear mid-work. Memory 128 MB to 10 GB also scales CPU, so raising memory can cut duration and sometimes total cost. Provisioned concurrency pre-warms environments for p99 but bills around the clock, while reserved concurrency caps one function and guarantees its share of the shared regional quota, protecting neighbours. Events can arrive twice, so the handler must be idempotent, Secrets come from the execution role, never hardcoded."
 ---
 
 ## Why it matters

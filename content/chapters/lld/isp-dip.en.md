@@ -6,6 +6,10 @@ description: "PayPort has only pay. Checkout depends on that port. main passes C
 tags: ["isp", "dip", "payport"]
 code: java
 template: concept
+interview:
+  prompt: "Checkout pays by card today, wallet and UPI come later, and some lanes cannot refund. Design the interface and the wiring so checkout stays unchanged and can be tested without a real lane."
+  junior: "I will make one Payment interface with pay, refund, invoice, and email, and Checkout will create a CardLane inside itself. Wallet can return unsupported for refund, and I will edit Checkout when wallet arrives."
+  senior: "Split by caller need: PayPort carries only pay, while refund lives on a separate port implemented only by lanes that support it, so no lane writes a fake unsupported body that fails at runtime. Checkout depends on the PayPort abstraction injected through its constructor, and main as composition root wires CardLane or WalletLane, which also lets tests pass a fake. The trade-off is more interfaces and wiring, so I would not split for one lane that will never change; the gain is new lanes arrive without opening checkout."
 ---
 
 ## Why it matters

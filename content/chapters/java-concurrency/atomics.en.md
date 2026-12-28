@@ -6,6 +6,10 @@ description: "addAndGet turns 50 and 50 into 100. A compareAndSet that still exp
 tags: ["atomic", "compare-and-set", "volatile"]
 code: java
 template: concept
+interview:
+  prompt: "Two threads increment a volatile counter 50 times each and the total keeps landing below 100, and a compareAndSet that returns false is being ignored. In 90 seconds: what do you use and why does volatile not save you?"
+  junior: "Volatile means latest value is visible to all threads, so increment on volatile counter is thread safe. AtomicInteger is just faster version, and if compareAndSet returns false we can ignore because value will update next time."
+  senior: "Volatile gives visibility, but increment is load, add, store, so two threads read the same old value and one update is lost. AtomicInteger addAndGet runs a compare-and-set loop: read, add, swap only if unchanged, retry if another thread won, so 50 plus 50 ends at 100 without a monitor. A false compareAndSet means the expected value was stale and nothing stored, so I re-read and retry. Two atomics are not one atomic pair; I swap one immutable object, and add a stamp for the ABA case. Heavy contention can spin the retry loop, the trade-off against a lock."
 ---
 
 ## Why it matters

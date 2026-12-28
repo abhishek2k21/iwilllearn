@@ -6,6 +6,10 @@ description: "Amount check ek class hai aur receipt line doosri. Nayi lane nayi 
 tags: ["srp", "ocp", "class"]
 code: java
 template: concept
+interview:
+  prompt: "A billing flow validates the amount, formats the receipt, and charges by card today with UPI coming next quarter. Where does each rule live, and how does UPI arrive without editing tested code?"
+  junior: "One Bill class can check the amount, build the receipt line, and switch on payment type with a card case. When UPI comes I will add a upi case in the same method and retest the class."
+  senior: "Separate change reasons: AmountGate owns the amount rule, including the zero boundary, and ReceiptLine owns formatting, so a receipt redesign cannot break validation. For lanes, run depends on a FareLane interface and delegates quote(amount), so UPI is a new UpiLane class passed in, with no new switch case in old code. The trade-off is more small classes, so a stable closed set of two behaviours can stay a switch; the pattern earns its keep when rules and lanes change on different schedules, which is exactly the scenario given."
 ---
 
 ## Why it matters

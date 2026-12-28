@@ -6,6 +6,10 @@ description: "Runnable task hai. start use schedule karta hai. run caller pe cha
 tags: ["thread", "runnable", "start", "join"]
 code: java
 template: concept
+interview:
+  prompt: "Your worker code runs on the main thread, a second start throws, the result is read before the worker writes it, and an empty catch swallows interrupts. In 90 seconds: explain Runnable, start, join, and interrupt handling."
+  junior: "Runnable and Thread are same, calling run starts new thread with that code. If start throws we can call start again after some time, and catching InterruptedException with empty block is fine because thread continues work."
+  senior: "Runnable is the task; Thread is the worker, and separating them lets the task move to a pool later. Calling run is an ordinary call on the caller, state stays NEW; only start schedules a thread, and a second start throws IllegalThreadStateException. Of the 6 states, only NEW and TERMINATED after join are safe to assert. Join waits and makes worker writes visible, so dependent reads go after it. Interrupt sets a flag; blocked sleep or join throws and clears it, so I restore the flag and stop, and setDaemon goes before start."
 ---
 
 ## Why it matters

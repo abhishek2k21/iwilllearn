@@ -5,6 +5,10 @@ section: java-core
 description: The var keyword infers a local variable's static type from its initializer at compile time while keeping Java strongly typed.
 tags: [var, local, inference]
 template: concept
+interview:
+  prompt: "A reviewer says var makes Java dynamically typed like Python, and var x = null fails. In 90 seconds: what does var actually do and where do you avoid it?"
+  junior: "var infers type from value, so Java becomes flexible. Use var everywhere to reduce typing, including fields and method parameters. var x = null should work as Object."
+  senior: "var is compile-time inference for local variables only: var list = new ArrayList<String>() is statically ArrayList<String> in bytecode, still strongly typed, and reassignment to another type fails. It needs an initializer, so var x = null cannot infer. Trade-off is readability: use it when the type is obvious from the right side, avoid it when var result = service.process() hides an important type; never for fields, parameters or returns."
 ---
 
 ## Why it matters

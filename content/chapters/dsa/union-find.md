@@ -5,6 +5,10 @@ section: dsa
 description: Chaar desks, teen unions ke baad ek component, aur path compression + union by rank ke saath UnionOptimized O(α(n)) amortized time mein.
 tags: [union-find, components, parent]
 code: java
+interview:
+  prompt: "Four desks, unions join them into groups; answer how many components remain and whether two desks are already connected. In 90 seconds: union-find operations and their complexity."
+  junior: "I will run DFS or BFS on the graph every time to find components and check connection. It gives correct answer each time."
+  senior: "Union-find keeps a parent array; find walks to the root, union attaches one root under the other, and a component counter drops only when roots differ, so re-uniting the same group changes nothing. With path compression in find and union by rank, each operation is amortized O(alpha(n)), effectively constant, with O(n) space, versus O(n+e) per DFS query. Guard the naive version: without compression a chain of unions degrades find to O(n). Initialise parent[i] equals i and components equals n before any union."
 ---
 
 ## Why it matters

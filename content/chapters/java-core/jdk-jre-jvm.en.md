@@ -5,6 +5,10 @@ section: java-core
 description: javac compiles .java source into portable bytecode, and the JVM executes that bytecode inside a Java runtime (a JDK or a runtime image).
 tags: [jdk, jre, jvm, bytecode]
 template: concept
+interview:
+  prompt: "A server gets .java files but no build, a jar compiled on Java 21 fails on a Java 17 runtime, and the same jar runs on Windows and Linux. In 90 seconds: separate javac, bytecode, JVM, JDK and JRE."
+  junior: "javac is JVM which runs Java program. Jar fails because Java version is different, we should install same JDK everywhere. Java runs on all OS because bytecode is like exe file for all systems."
+  senior: "javac, in the JDK, compiles .java to portable .class bytecode; the JVM in a runtime loads, verifies and executes it, interpreting first and JIT-compiling hot methods to native code, so Java is both compiled and interpreted. JDK means compiler, tools and runtime; JRE is the older name for runtime only. One jar runs on Windows and Linux because each OS has its own JVM for the same bytecode. But class files from Java 21 throw UnsupportedClassVersionError on 17, so I set the release target to production. A runtime-only server needs the built jar."
 ---
 
 ## Why it matters

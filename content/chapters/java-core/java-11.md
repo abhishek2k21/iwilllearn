@@ -6,6 +6,10 @@ description: "Java 11 ne whitespace-only input, Unicode trimming, aur line strea
 tags: ["java-11", "isBlank", "strip"]
 code: java
 template: concept
+interview:
+  prompt: "Validation with !s.isEmpty() lets a string of spaces through, trim() leaves a Unicode space behind, and lines() counting surprises the team. In 90 seconds: what did Java 11 add here and which method belongs where?"
+  junior: "isEmpty and isBlank are same, both check string has nothing. trim removes all spaces from both ends, Unicode space is also space so it will remove. lines() splits and count includes last empty line always."
+  senior: "isEmpty checks length zero, so two spaces pass it; isBlank checks that every character is whitespace, which is what form validation actually wants, though a null check is still needed first. trim only removes characters up to U+0020, so a Unicode space like U+2003 survives; strip is Unicode-aware and removes it. lines() returns a stream split on line terminators, handling CRLF as one break and not inventing a trailing empty line. Trade-off: these are small methods, but choosing the Unicode-correct one matters the moment input comes from real users pasting text instead of ASCII test data."
 ---
 
 ## Why it matters

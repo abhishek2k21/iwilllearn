@@ -6,6 +6,10 @@ description: "instanceof String name ek hi step mein type test aur variable bind
 tags: ["instanceof", "pattern", "java-16"]
 code: java
 template: concept
+interview:
+  prompt: "Code does instanceof, then a cast, then uses the variable, and someone later changes the checked type but not the cast. In 90 seconds: how does pattern instanceof remove that bug class?"
+  junior: "Pattern instanceof checks type and creates variable in one line, like if obj instanceof String s. It is shorter than casting. The variable can be used after the if also, like normal variable."
+  senior: "if (obj instanceof String s) tests and binds s in one step, so there is no separate cast to drift out of sync and no ClassCastException path. Flow scoping means s exists only where the test provably passed, including the right side of &&, but not in else or after the if. Trade-off is minimal; the guard is remembering null fails instanceof, so s is never bound for null and no null check is needed first."
 ---
 
 ## Why it matters

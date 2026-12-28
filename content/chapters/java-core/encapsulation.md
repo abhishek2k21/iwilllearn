@@ -5,6 +5,10 @@ section: java-core
 description: Fields private rakho aur controlled methods expose karo jo har write par validation rules enforce karein.
 tags: [encapsulation, private, invariant]
 template: concept
+interview:
+  prompt: "Fields are private, yet balance goes to -500 through a setter and a caller clears the internal list returned by a getter. In 90 seconds: why is private alone not encapsulation, and what do you change?"
+  junior: "Private fields with getter and setter is encapsulation, so it is already done. Negative balance is caller's mistake, they should validate before calling setter. Returning list is fine because getter is only for reading."
+  senior: "Private only hides the field name; a blind setter still lets anyone write -500, so the guard is the validation rule inside the class. I replace setBalance with deposit and withdraw methods that enforce the invariant on every write, and validate in the constructor too, not just in main or a controller that other callers can bypass. A getter returning the internal List hands out a live handle, so I return an unmodifiable view or a defensive copy. Trade-off: a tighter API is slightly less convenient, but it makes invalid states unrepresentable instead of debugging them later."
 ---
 
 ## Why it matters

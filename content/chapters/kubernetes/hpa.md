@@ -6,6 +6,10 @@ description: "HPA replica count metric se badalta hai. CPU percent request ke ag
 tags: ["kubernetes", "hpa", "autoscaling"]
 code: none
 template: concept
+interview:
+  prompt: "Traffic spikes 5x at lunch and your pods saturate, then the replica count keeps flapping up and down. In 90 seconds: how do you configure the HPA and stop the flapping?"
+  junior: "I will set HPA target CPU to 70 percent of the limit and min 1 max 10. Kubernetes will add pods when CPU is high and remove them when traffic falls."
+  senior: "The percent is of the CPU request, not the limit: request 100m at target 70 means scaling around 70m average use, and with no request set the HPA cannot compute at all and shows unknown. I set requests from measured use, max replicas from node capacity and cost, and rely on the 300 second scale-down stabilization window, which takes the highest recommendation of the last 5 minutes, while scale-up has window 0 so it reacts fast. If TARGETS shows unknown, I check metrics-server first, not the app."
 ---
 
 ## Why it matters

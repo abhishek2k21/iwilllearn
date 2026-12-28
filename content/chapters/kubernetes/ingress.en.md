@@ -6,6 +6,10 @@ description: "An Ingress sends an HTTP host and path to a Service. Without a con
 tags: ["kubernetes", "ingress", "http"]
 code: none
 template: concept
+interview:
+  prompt: "You applied an Ingress for api.example.com but requests never reach your Service and ADDRESS stays empty. In 90 seconds: what is missing, and how do host and path routing work?"
+  junior: "Ingress is like a load balancer, so after applying the YAML traffic should come. I will check the pod labels and restart the Ingress if the address is empty."
+  senior: "An Ingress object is only a desired rule; without a controller pod reading it and building proxy config, nothing carries traffic and ADDRESS stays empty, and with several controllers ingressClassName picks which one owns it. The controller matches host and path with pathType, then forwards to the Service port, for example 80, not the container targetPort 8080, and the Service selector still finds ready pods. Writing 8080 in the Ingress is the classic silent failure, so I verify endpoints and the Service port first."
 ---
 
 ## Why it matters

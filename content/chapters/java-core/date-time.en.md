@@ -5,6 +5,10 @@ section: java-core
 description: java.time provides immutable value types such as LocalDate, LocalTime, and Period. Use of(...) for deterministic values and never rely on now() in tests.
 tags: [localdate, localtime, period]
 template: concept
+interview:
+  prompt: "A test using LocalDate.now() fails at month end, January passed as 0 throws, Period.getMonths() is not the total months, and a New Year date prints the wrong year. In 90 seconds: untangle these java.time traps."
+  junior: "now() gives current date so test should pass always, maybe machine date is wrong. Month starts from 0 in Java like array index. Period months gives total months, and YYYY and yyyy both print year same."
+  senior: "java.time types are immutable and months run 1 to 12, so 0 throws DateTimeException, unlike old Calendar. now() reads system clock and zone, making tests flaky, so I use LocalDate.of or inject a fixed Clock. Period stores years, months and days separately, so getMonths is only the months component; total months needs ChronoUnit.MONTHS.between. yyyy is calendar year, YYYY week-based year, flipping around 29 December. I pick LocalDate for a birthday, Instant for a timestamp, and assign the new value plusDays returns."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Board jump map ke roop mein, testable game ke liye interface ke pe
 tags: ["snake", "ladder", "board", "dice"]
 code: java
 template: concept
+interview:
+  prompt: "Design Snake and Ladder on a 100-square board with a custom board layout, several players, and an exact roll needed to win. How do you model jumps, test a random game, and stop a bad board hanging it?"
+  junior: "I will make Snake and Ladder classes and check instanceof on landing, roll with Random inside the game loop, and let a roll past 100 count as a win. Following jumps in a while loop handles chains."
+  senior: "Both are one idea, a jump, so the board is a start-to-end map and direction lives in the numbers; Board.resolve follows chains while Game only rolls, moves, and checks the win. Dice sits behind an interface, RandomDice for play and a fixed sequence for tests, so rules get exact expected positions. Exact roll means overshoot is no move. Validate the board at build time, direction, range, duplicate starts, no jump from 100, and cycles via a visited set, because a 10 to 20 to 10 loop would hang resolve mid-game; separate Snake classes wait until their behaviour truly differs."
 ---
 
 ## Why it matters

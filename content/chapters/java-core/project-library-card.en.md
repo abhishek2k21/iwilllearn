@@ -5,6 +5,10 @@ section: java-core
 description: One card holds a name, an id, and up to three titles. The slip is built in one buffer. The id matches with equals.
 tags: [project, strings, classes]
 template: concept
+interview:
+  prompt: "A library card holds name, id and three titles; two cards with same id must match and a slip must be built efficiently. In 90 seconds: design the state and comparisons."
+  junior: "Make a class with fields and borrow method adding title to list. Compare ids with == if they look same, and build slip by joining strings with plus in loop."
+  senior: "Encapsulate name, id and a bounded title list, e.g. reject the 4th borrow instead of silently growing. Compare ids with equals, never ==, because equal text from different sources is different objects. Build the slip with one StringBuilder append loop instead of + creating a new String per title. Guard: return a copy or unmodifiable view of titles so callers cannot mutate card state behind borrow()."
 ---
 
 ## Why it matters

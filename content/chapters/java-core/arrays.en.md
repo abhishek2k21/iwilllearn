@@ -5,6 +5,10 @@ section: java-core
 description: An array stores a fixed-size, 0-indexed row of same-type values under one variable name, with utilities in java.util.Arrays.
 tags: [arrays, index, length]
 template: concept
+interview:
+  prompt: "A marks array of 5 crashes in a loop, printing it shows [I@1a2b3c, and == says two identical arrays are different. In 90 seconds: explain each bug and when you would abandon the array for a List."
+  junior: "Array index starts from 1, so loop should go till length. Printing array gives address because Java does not print values. == compares values but maybe types are different. List is always better than array, so we should never use array."
+  senior: "Arrays are fixed-size and 0-indexed, so 5 marks live at indexes 0 to 4 and length is a field, not a method; i <= marks.length reads one slot past the end and throws ArrayIndexOutOfBoundsException, so the loop is i < marks.length. Printing the array shows its identity, so I use Arrays.toString, and == compares references, so content comparison needs Arrays.equals. New slots default to 0 or null. Trade-off: arrays are compact and fast for a known count like 5 subjects, but once the count is unknown or items are inserted and removed, ArrayList wins despite boxing overhead for objects."
 ---
 
 ## Why it matters

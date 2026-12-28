@@ -5,6 +5,10 @@ section: java-core
 description: Predicate, Function, Consumer, and Supplier are Java's standard single-abstract-method interfaces in java.util.function.
 tags: [predicate, function, consumer, supplier]
 template: concept
+interview:
+  prompt: "You need to filter orders, transform each to a label, print them, and lazily supply a default. In 90 seconds: match Predicate, Function, Consumer and Supplier to the jobs, and say where autoboxing bites."
+  junior: "All four are functional interfaces with one method, we can use any of them with lambda. Predicate transforms value, Function checks condition. Boxing is automatic so performance is not a problem in Java."
+  senior: "Each shape is fixed by its single abstract method: Predicate.test returns boolean for filtering, Function.apply transforms a value, Consumer.accept returns void for printing, and Supplier.get takes nothing and returns a value, making defaults lazy. Predicates compose with and, or and negate; functions with andThen. In hot numeric loops I use IntPredicate or IntFunction, because Predicate of Integer boxes every int; over a million values that is a million allocations. Picking Consumer when a result is needed is a dead end, since accept returns void."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: java-core
 description: JDK 21 install karo, PATH set karo, aur terminal se apna pehla Java program compile aur run karo.
 tags: [jdk, hello-world, setup]
 template: concept
+interview:
+  prompt: "javac is not recognized, the file is hello.java but class is Hello, and a teammate confuses javac with java. In 90 seconds: fix the setup and the two-step run."
+  junior: "Install JDK and restart terminal; PATH maybe. Rename file or class so they match. javac runs program and java compiles it, order is not very important if both work."
+  senior: "Install JDK 21 and put its bin on PATH, then verify java -version and javac -version in a fresh terminal; JRE alone has no compiler. A public class Hello must live in Hello.java exactly, case included. javac compiles source to Hello.class bytecode, java launches the JVM on that class. Guard: running java Hello.java single-file mode hides the compile step, so know both when build errors appear."
 ---
 
 ## Why it matters

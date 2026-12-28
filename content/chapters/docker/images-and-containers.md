@@ -6,6 +6,10 @@ description: "Image read-only template hai. Container us image ka running ya sto
 tags: ["docker", "image", "container"]
 code: none
 template: concept
+interview:
+  prompt: "Explain image vs container vs VM to a new hire whose app works in one container but not another from the same tag. In 90 seconds: what differs?"
+  junior: "Image is running container and container is its copy. Docker is like lightweight VM with its own kernel, tag always means same version."
+  senior: "Image is a read-only template of layers plus start config; container is an instance with its own writable layer and main process, so 1 image makes many containers that diverge once they write. Containers share the host kernel - namespaces isolate views, cgroups limit CPU and memory - unlike a VM with its own kernel. Tags move; digest is the content hash. Trade-off: isolation is weaker than VM for untrusted code. Guard: pin by digest in production and compare inspect output when two containers differ."
 ---
 
 ## Why it matters

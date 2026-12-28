@@ -6,6 +6,10 @@ description: "RDS managed database hai. Password JSON mein nahi hai, aur Publicl
 tags: ["rds", "aws", "postgres"]
 code: none
 template: concept
+interview:
+  prompt: "Your RDS database must survive an AZ failure, serve heavy reads, and never be reachable from the internet. In 90 seconds: Multi-AZ or read replica, and what network settings?"
+  junior: "I will enable Multi-AZ so reads go to the standby and reduce load, and open the database port to my IP for debugging. Automated backups will restore it if something fails."
+  senior: "Multi-AZ is a synchronous standby in another AZ that is not readable and fails over automatically; it buys availability. A read replica is asynchronous, readable, and can lag; it buys read scale, and production often runs both. PubliclyAccessible stays false in private subnets, with a security group allowing the DB port only from the app tier group, and humans use a bastion or tunnel. A restore creates a new instance with a new endpoint, so I test restores and keep the endpoint in config, not code."
 ---
 
 ## Why it matters

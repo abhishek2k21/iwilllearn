@@ -6,6 +6,10 @@ description: "An Auto Scaling group keeps a desired count. Min 1, max 2, and des
 tags: ["autoscaling", "aws", "asg"]
 code: none
 template: concept
+interview:
+  prompt: "Your EC2 fleet must survive an AZ failure and a traffic spike without the bill exploding. In 90 seconds: how do min, desired, and max plus a scaling policy achieve that?"
+  junior: "I will set min 1, max 10, desired 2 and enable autoscaling on CPU. AWS will add instances when traffic comes and remove them later, so cost stays low."
+  senior: "Min is the floor, desired is the count the group defends by launching or terminating, and max is a hard ceiling I set from cost math, because max is the worst-case bill. I spread subnets across at least 2 AZs so one AZ loss still leaves capacity, use target tracking, say average CPU 50 percent like a thermostat, with warmup so fresh instances do not distort the metric, and health checks replace sick instances. A new AMI rolls via launch template update plus instance refresh keeping a minimum healthy percentage, so a broken template is caught before the whole fleet turns over."
 ---
 
 ## Why it matters

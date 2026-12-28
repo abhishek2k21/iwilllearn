@@ -6,6 +6,10 @@ description: "ReentrantLock asks for lock and unlock. finally keeps the unlock f
 tags: ["reentrant-lock", "unlock", "hold-count"]
 code: java
 template: concept
+interview:
+  prompt: "A method locks a ReentrantLock, throws, and every later request hangs; a nested call locks twice and unlocks once. In 90 seconds: how do you use this lock safely and when is it better than synchronized?"
+  junior: "ReentrantLock is advanced synchronized, we call lock at start and unlock at end of method. Fair lock means first thread always gets it, and tryLock also follows fair queue, so starvation cannot happen."
+  senior: "Synchronized releases automatically, even on exception; ReentrantLock releases only on unlock, so lock goes before the try and unlock in finally, or one exception leaks it and all waiters hang. Reentrancy is counted: locking twice needs 2 unlocks, freeing only at hold count 0, and unlocking without holding throws IllegalMonitorStateException. In return: tryLock, timed and interruptible waiting, fairness, multiple conditions. A fair lock serves the longest waiter at throughput cost; plain tryLock barges even then, timed tryLock respects the queue, and two locks still need one global order."
 ---
 
 ## Why it matters

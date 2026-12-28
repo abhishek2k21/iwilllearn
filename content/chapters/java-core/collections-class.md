@@ -5,6 +5,10 @@ section: java-core
 description: Collections utility class List instances ko sort, reverse, search, aur protect karne ke liye static methods deti hai.
 tags: [collections, sort, binarysearch]
 template: concept
+interview:
+  prompt: "binarySearch on a reversed list returns a strange negative number, min on an empty list crashes, and a read-only view still changes. In 90 seconds: explain the Collections helpers involved and their preconditions."
+  junior: "binarySearch returns negative when item is not found, we can pass it to get to check. Min crashes because list is empty, Java should return 0. Unmodifiable list means nobody can change it, so our code has some other bug."
+  senior: "binarySearch requires the list sorted in the ordering it searches; on a reversed list the result is undefined, not an exception. A negative result encodes the insertion point as -(insertion) - 1, so -3 means insert at index 2, and passing it to get throws IndexOutOfBoundsException. min and max scan the list and throw NoSuchElementException when empty, so I check isEmpty first. unmodifiableList is a read-only view: add throws, but backing-list changes still show through. Trade-off: binary search is O(log n) versus O(n) contains, but only if I keep the list sorted."
 ---
 
 ## Why it matters

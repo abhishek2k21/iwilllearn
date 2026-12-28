@@ -4,6 +4,10 @@ slug: stack
 section: dsa
 description: Valid parentheses, next greater element, and monotonic stack variants.
 tags: [stack, parentheses, next-greater]
+interview:
+  prompt: "Validate brackets like ([{}]) and find the next greater element for every array value. In 90 seconds: why a stack fits both, and the time and space complexity."
+  junior: "I will push opening brackets and pop on closing. For next greater I will scan right from each element until I find a bigger one, that is simple."
+  senior: "Last-in-first-out matches nesting: push openers, on a closer pop and check it is the matching pair, so ([)] fails; at the end the stack must be empty or an opener is unclosed. Guard pop on empty, which means a closer came first. For next greater, keep a monotonic decreasing stack of indexes: each index is pushed and popped at most once, so O(n) time and O(n) space instead of O(n^2) rescanning. Store indexes, not values, when distances like daily temperatures are asked."
 ---
 
 ## Why it matters

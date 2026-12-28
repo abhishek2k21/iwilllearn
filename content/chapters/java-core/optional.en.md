@@ -5,6 +5,10 @@ section: java-core
 description: Optional explicitly models a value that may be present or empty, replacing silent null returns with safe unwrapping.
 tags: [optional, null, orelse]
 template: concept
+interview:
+  prompt: "A repository returns null for missing users and callers keep crashing; a fallback database call also runs even when the user exists. In 90 seconds: fix both with Optional."
+  junior: "Return Optional<User> and call get() after isPresent check. Use orElse with the database fallback so empty case is handled. Optional can also be used for fields and parameters to be safe everywhere."
+  senior: "Return Optional<User> so absence is in the type, then map/flatMap and finish with orElseGet(supplier), which runs lazily only when empty; orElse(dbCall()) evaluates eagerly even on a hit, wasting one query per call. Never blind get(), which throws NoSuchElementException on empty; use orElseThrow with a domain exception. Keep Optional for return values only, not fields or parameters, and use ofNullable when the value may be null."
 ---
 
 ## Why it matters

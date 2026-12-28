@@ -5,6 +5,10 @@ section: java-core
 description: Abstraction exposes what an object can do while hiding how it does it internally. Encapsulation protects data; abstraction hides implementation steps.
 tags: [abstraction, encapsulation, oop]
 template: concept
+interview:
+  prompt: "Callers of an ATM class must validate the PIN, check balance, debit and dispense in the right order, and an instanceof check breaks when a new machine type arrives. In 90 seconds: how do you fix the design, and how is this different from encapsulation?"
+  junior: "We make methods private and give getter and setter, that is abstraction. Caller can check instanceof to know which machine it is and call correct steps. Encapsulation and abstraction are same thing, both hide data from outside class."
+  senior: "I expose one action, withdraw(amount), and hide the validate, debit, dispense and log steps behind it, so callers depend on a general Machine type and never on instanceof branches that break with each new subtype. That is abstraction: hiding how it works. Encapsulation is different: private balance plus validation protects the data itself. I also avoid leaking internals through getNotes or setNotes, which would force every caller to redo the ATM math. Trade-off: too coarse an action limits flexibility, so I expose a few meaningful actions, not one giant method."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Har Dockerfile instruction layer bana sakti hai. Cache tab reuse h
 tags: ["docker", "layers", "cache"]
 code: none
 template: concept
+interview:
+  prompt: "Every one-line Java change rebuilds all Maven dependencies and image takes 10 minutes. In 90 seconds: how do layers and cache fix the Dockerfile order?"
+  junior: "Use --no-cache to get clean build every time, or put COPY . . first so source is available for all steps."
+  senior: "Each instruction can make a read-only layer; cache reuses it only if instruction and inputs are unchanged, and 1 changed byte in a COPY input invalidates that layer and every layer after it. So copy pom.xml and download dependencies first, then copy source - stable inputs before volatile ones - turning a 10 minute rebuild into seconds. Trade-off: more COPY steps to maintain. Guard: use --no-cache only when you suspect stale cache, and remember cache is local, so a fresh CI machine is slow once, not broken."
 ---
 
 ## Why it matters

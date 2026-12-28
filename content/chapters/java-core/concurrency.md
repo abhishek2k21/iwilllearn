@@ -5,6 +5,10 @@ section: java-core
 description: Tasks ke liye ExecutorService pools, deadlocks rokne ke liye fixed lock order, lock-free CAS counters ke liye AtomicInteger, thread-safe map ke liye ConcurrentHashMap, aur explicit locking ke liye ReentrantLock use karein.
 tags: [executor, lock, atomic, concurrenthashmap]
 template: concept
+interview:
+  prompt: "Four threads increment a shared counter and the total is short, a plain HashMap loses entries, two locks deadlock, and the program never exits. In 90 seconds: what do you reach for in each case?"
+  junior: "Making counter volatile will fix increment because all threads see latest value. HashMap is fine if we synchronize sometimes. Deadlock happens due to slow threads, and program not exiting is because main thread is waiting."
+  senior: "counter++ is read-modify-write, so threads overwrite each other; volatile gives visibility only, so I use AtomicInteger.incrementAndGet with compare-and-swap retry, and 4 threads times 250,000 must reach exactly 1,000,000. Concurrent writes go in ConcurrentHashMap via atomic putIfAbsent or compute, not check-then-act. Deadlock needs circular waiting, so all threads lock in one global order, A before B. Tasks run on a bounded ExecutorService, and shutdown plus awaitTermination stops non-daemon workers keeping the JVM alive. Trade-off: finer locking raises throughput but adds ordering rules."
 ---
 
 ## Why it matters

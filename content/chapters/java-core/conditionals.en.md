@@ -5,6 +5,10 @@ section: java-core
 description: Conditionals branch execution—if/else tests boolean expressions, while switch jumps to discrete case labels.
 tags: [if, else, switch]
 template: concept
+interview:
+  prompt: "A student with 95 marks gets grade D, a classic switch runs two cases, and if (flag = true) always executes. In 90 seconds: explain all three and how you write conditionals defensively."
+  junior: "Grade D comes because conditions are checked in order and 95 is greater than 40, so maybe we should use separate if statements. Switch runs all matching cases. flag = true sets value, that is normal assignment in condition."
+  senior: "An else-if chain takes the first true branch, so the narrow check marks >= 75 must come before the broad marks >= 40, otherwise 95 stops at D and the merit branch is dead code. Java requires a boolean inside if, which saves us from if (age = 18), but if (flag = true) compiles because assignment yields a boolean; writing if (flag) removes the trap. Classic switch falls through without break, so I prefer arrow cases, case 1 -> ..., which never fall through. For validation I use early-return guard clauses, which keep the happy path flat instead of nesting five levels deep."
 ---
 
 ## Why it matters

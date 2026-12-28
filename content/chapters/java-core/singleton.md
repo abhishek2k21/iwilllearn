@@ -6,6 +6,10 @@ description: "Eager singleton class initialization par ek shared object banata h
 tags: ["singleton", "static", "volatile", "test"]
 code: java
 template: concept
+interview:
+  prompt: "A config object must exist exactly once across threads, and tests keep leaking state between cases. In 90 seconds: eager vs lazy singleton, and where does volatile fit?"
+  junior: "Make constructor private and static getInstance with double-checked locking. Volatile is for visibility, add it to be safe. Singleton is good for shared config and tests can reuse same object."
+  senior: "Eager static final instance is simplest: class initialization is thread-safe by JVM guarantee, no locking. Lazy double-checked locking needs volatile, otherwise a thread can see a partially constructed object due to reordering. Trade-off is global mutable state: tests pollute each other and dependencies hide, so prefer dependency injection with one scoped instance; reserve singleton for truly stateless or immutable config."
 ---
 
 ## Why it matters

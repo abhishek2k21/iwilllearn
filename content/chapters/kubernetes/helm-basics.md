@@ -6,6 +6,10 @@ description: "Helm chart templates aur default values ka package hai. Release us
 tags: ["kubernetes", "helm", "values"]
 code: none
 template: concept
+interview:
+  prompt: "The same app must run in dev, staging, and prod with different image tags and replica counts. In 90 seconds: how does Helm help, and how do you avoid deploying a broken render?"
+  junior: "I will copy the YAML files for each environment and change the values. Helm is like a package installer, so helm install will deploy it and rollback if something goes wrong."
+  senior: "One chart holds templates plus default values.yaml; each environment is a separate release with its own values file overriding image tag and replicas, so the template changes once instead of in 3 copies. Before touching the cluster I run helm template and read the rendered YAML, because a bad indent or quoting trap renders fine-looking but wrong manifests. Upgrade uses upgrade --install, and if the new revision fails I helm rollback to the previous revision, noting chart version and appVersion are different numbers."
 ---
 
 ## Why it matters

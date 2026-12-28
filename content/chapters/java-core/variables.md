@@ -5,6 +5,10 @@ section: java-core
 description: Variable ek named memory slot hai jiska declared type decide karta hai ki usmein kaun si value store hogi.
 tags: [variables, types, int, string]
 template: concept
+interview:
+  prompt: "An int counter overflows, a byte assignment fails, and a String variable is confused with the object. In 90 seconds: types, ranges and primitive vs reference."
+  junior: "Variable is named memory slot with type. Int is big enough for counters. String variable holds text directly like int holds number, and assignment copies the text."
+  senior: "Declared type fixes size and range: int tops at 2,147,483,647, so a counter past that wraps negative; use long for ids and money paise. Primitives hold the value in the slot, references hold an address to a heap object, so assigning a String copies the reference, not the text. Guard narrowing: byte b = 200 fails without cast, and double money accumulates rounding, so choose types by range and exactness."
 ---
 
 ## Why it matters

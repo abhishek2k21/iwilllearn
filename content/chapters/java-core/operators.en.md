@@ -5,6 +5,10 @@ section: java-core
 description: Operators compute new values from existing ones—covering integer division, remainder, precedence, short-circuiting, and increments.
 tags: [operators, arithmetic, remainder]
 template: concept
+interview:
+  prompt: "A bill split prints 33 instead of 33.33, a null check crashes, and i++ surprises the team. In 90 seconds: explain the operator rules behind all three."
+  junior: "Integer division gives whole number, so 100/3 is 33. We can use double somewhere. For null check use && and it should be safe. i++ and ++i both increase i by one, so they are same."
+  senior: "100/3 truncates toward zero to 33 because both operands are int; cast one to double for 33.33, and keep money in paise as long instead of comparing doubles with ==. && and || short-circuit, so x != null && x.isEmpty() never dereferences null, but swapping the order crashes. i++ returns the old value then increments, ++i increments first; I use parentheses over relying on precedence when mixing *, % and +."
 ---
 
 ## Why it matters

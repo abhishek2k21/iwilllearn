@@ -6,6 +6,10 @@ description: "A process has its own memory. Threads in that JVM share the heap a
 tags: ["process", "thread", "heap", "stack"]
 code: java
 template: concept
+interview:
+  prompt: "A static counter is shared by request threads but a second JVM shows a different value, a local variable is invisible to a worker, and someone wants 10000 raw threads. In 90 seconds: explain the memory boundaries and the limit."
+  junior: "Each thread is like small process with its own memory, so static field is separate per thread. Starting many threads is cheap because they share everything, and local variable can be read by worker thread if it is final."
+  senior: "A process has its own address space, so each JVM has its own static field; threads share the heap, where statics and objects live, but each has its own stack, so locals are private. A lambda captures a copy of an effectively final local, though a captured reference points at the same heap object both threads can mutate. Join makes worker writes visible to the caller; reading before join can see the old value. Threads trade isolation for cheap sharing and race risk, and 10000 raw threads each reserve stack memory, so I bound them with a pool."
 ---
 
 ## Why it matters

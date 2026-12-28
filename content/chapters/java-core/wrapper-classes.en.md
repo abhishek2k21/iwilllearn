@@ -5,6 +5,10 @@ section: java-core
 description: Integer wraps a primitive int in an object. Autoboxing hides the conversion, and Integer.valueOf caches -128 through 127—so always compare with equals.
 tags: [integer, autoboxing, cache]
 template: concept
+interview:
+  prompt: "Integer ids 127 compare equal with == but 1000 do not, and unboxing a missing map value crashes. In 90 seconds: autoboxing, cache range and parseInt vs valueOf."
+  junior: "Integer is object version of int and autoboxing converts automatically. == works for small numbers due to cache, equals for big. parseInt and valueOf both convert string to Integer."
+  senior: "Autoboxing hides int to Integer conversion; valueOf caches -128 to 127, so == accidentally passes at 127 and fails at 1000 on default settings, hence always equals or Objects.equals. Unboxing null, e.g. int x = map.get(missing), throws NullPointerException. parseInt returns primitive int, valueOf returns Integer. Trade-off: wrappers enable generics and nulls but cost allocation, so loops and math stay primitive."
 ---
 
 ## Why it matters

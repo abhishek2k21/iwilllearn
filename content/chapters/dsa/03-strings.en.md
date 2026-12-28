@@ -4,6 +4,10 @@ slug: strings
 section: dsa
 description: Count each letter, then check an anagram with 26 slots.
 tags: [strings, anagram, frequency]
+interview:
+  prompt: "Check whether two lowercase strings are anagrams, like listen and silent, without sorting. In 90 seconds: your counting approach, its time and space complexity, and what input breaks it."
+  junior: "I will sort both strings and compare them, or count letters using a map. Sorting is simple and if equal after sort then anagram."
+  senior: "First reject different lengths in O(1). Then one pass increments a 26-slot count for the first string and decrements for the second using char minus 'a'; all zeros means anagram. That is O(n) time and O(1) space since 26 slots never grow, versus O(n log n) sorting. Guard the alphabet assumption: uppercase, spaces or digits index outside 0 to 25, so normalise case or switch to a HashMap, and never compare strings with == which checks the object, not the letters."
 ---
 
 ## Why it matters

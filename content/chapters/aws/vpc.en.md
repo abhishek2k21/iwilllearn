@@ -6,6 +6,10 @@ description: "A VPC is your private network inside AWS. 10.0.0.0/16 is an exampl
 tags: ["vpc", "aws", "cidr"]
 code: none
 template: concept
+interview:
+  prompt: "Design the network for a web app: public load balancer, private app and database, outbound patching. In 90 seconds: subnets, routes, security groups, and the NAT cost trap?"
+  junior: "I will make one public subnet for everything and use security groups to block unwanted ports. A NAT gateway in one AZ is enough for the private servers to reach internet."
+  senior: "Public or private is decided by the route table, not the name: public routes 0.0.0.0/0 to an Internet Gateway, private has no IGW route, so ALB sits public while app and DB sit private across 2 AZs. Security groups are stateful and instance-level with allow rules only; NACLs are stateless subnet guards needing both directions including ephemeral ports. NAT bills per hour plus per GB, about 32.85 dollars a month idle at 0.045 an hour, and one per AZ multiplies it, so I use gateway endpoints for S3 and DynamoDB to skip NAT where possible."
 ---
 
 ## Why it matters

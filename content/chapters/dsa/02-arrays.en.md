@@ -4,6 +4,10 @@ slug: arrays
 section: dsa
 description: A prefix turns a range into one subtraction, right rotate shifts by 1 or k steps, and Kadane keeps the best contiguous sum.
 tags: [arrays, prefix-sum, rotation]
+interview:
+  prompt: "Answer many range-sum queries on a fixed array, rotate it right by k, and find the best contiguous subarray sum. In 90 seconds: your approach for each and the time and space complexity."
+  junior: "I will sum each range with a loop every time, rotate by shifting one by one k times, and check all subarrays for max sum. It will work for small input."
+  senior: "Prefix sums precompute once in O(n) time and O(n) space, then each range is prefix[R] minus prefix[L-1] in O(1), guarding L equals 0 where the answer is just prefix[R]. Rotate with three reversals in O(n) time and O(1) space, taking k modulo n first. Kadane keeps running best-ending-here and global best in one O(n) pass, O(1) space; initialise from a[0], not 0, so an all-negative array returns its largest element instead of a fake empty sum."
 ---
 
 ## Why it matters

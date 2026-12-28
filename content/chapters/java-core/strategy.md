@@ -6,6 +6,10 @@ description: "Strategy pattern interchangeable rules ko ek interface ke peeche r
 tags: ["strategy", "interface", "discount"]
 code: java
 template: concept
+interview:
+  prompt: "Discount rules keep growing as if-else chains in checkout, and each new rule edits the same method. In 90 seconds: how does Strategy help, and when is it overkill?"
+  junior: "Create DiscountStrategy interface with classes for each discount and pass one to checkout. Then new rule is new class. Use strategy for every if-else to keep code clean."
+  senior: "Checkout depends on a DiscountStrategy interface; Festival, Student and NoDiscount implement it, and swapping behavior is swapping the reference, so checkout never edits. That pays when rules grow beyond 2-3 or vary per customer, e.g. 5 pricing rules tested independently. Trade-off: more classes and indirection, so a stable two-branch if-else stays plain; guard by keeping strategies stateless so one instance is safely shared."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "The Builder pattern uses named fluent setters returning this and a
 tags: ["builder", "constructor", "chain"]
 code: java
 template: concept
+interview:
+  prompt: "A Label constructor takes 6 positional arguments, cheese and size keep getting swapped, and invalid combinations slip through. In 90 seconds: how does a Builder fix this, and when is it overkill?"
+  junior: "Builder is used to create object step by step with setters. We call setters in any order and object is ready. It is always better than constructor because code looks clean, even for 2 fields we should use builder pattern."
+  senior: "Named fluent setters like size('medium').cheese(true) remove positional swaps, each setter returns this so calls chain, and build() is the single gate that checks required fields and invalid combinations before creating an immutable Label. Forgetting build() leaves you holding the builder, which the compiler catches by type. Defaults live in the builder, so callers set only what differs, say 2 of 6 fields. Trade-off: it is extra boilerplate, so for 1 or 2 required fields a plain constructor or record is clearer; Builder earns its keep with many optional parameters."
 ---
 
 ## Why it matters

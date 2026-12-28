@@ -6,6 +6,10 @@ description: "Liveness container restart karti hai. Readiness pod ko Service se 
 tags: ["kubernetes", "probe", "readiness"]
 code: none
 template: concept
+interview:
+  prompt: "Every deploy, your slow-booting app gets restarted by liveness, and when the database blips all pods restart together. In 90 seconds: how do you fix the three probes?"
+  junior: "I will increase initialDelaySeconds on the liveness probe and point it at /health which checks the database, so Kubernetes restarts the pod whenever anything is unhealthy."
+  senior: "Liveness only asks if this process is stuck; pointing it at the database means one DB outage restarts every pod and makes recovery worse. I keep liveness shallow, put dependency state in readiness so failing pods leave Service endpoints but keep running, and add a startup probe whose budget, failureThreshold times periodSeconds like 30 times 2 equals 60 seconds, covers slow boot while liveness and readiness wait. The tell is READY 0/1 with RESTARTS 0 for readiness, versus rising restarts for liveness."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Equal, exact, aur percent split paise mein remainder ke saath, bal
 tags: ["splitwise", "expense", "balance", "graph"]
 code: java
 template: concept
+interview:
+  prompt: "Friends split expenses equally, by exact amounts, or by percent, then want few settlement payments and no paisa lost to rounding. Design the splits and balances, and say whether your settlement is truly minimal."
+  junior: "I will store amounts as double rupees, divide by the number of people, and record who owes whom for each expense so everyone pays each other back. Matching biggest debtor to biggest creditor gives the minimum payments."
+  senior: "Keep money in integer paise and make split type a strategy: equal, exact, and percent each return shares that must sum exactly to the total, with the remainder paisa assigned explicitly and percents checked to total 100 before saving. Balances derive from expenses and always sum to zero, with the payer included in one loop. Greedy settlement repeatedly matches the largest creditor and debtor, zeroing at least one person per payment for at most n minus 1 payments, but the true minimum is NP-hard, so I claim near-minimal, not optimal. A client expense id makes retries idempotent."
 ---
 
 ## Why it matters

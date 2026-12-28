@@ -6,6 +6,10 @@ description: "Parent type pakadne wala caller child se surprise nahi paata. Bike
 tags: ["lsp", "subclass", "fare"]
 code: java
 template: concept
+interview:
+  prompt: "A caller holds a Ride reference and sums fare(km) over bike, cab, and a future ride type. What may a subclass change, what silently breaks that caller, and why is Square extends Rectangle the classic trap?"
+  junior: "A subclass can override fare however it likes, including throwing if that ride is unavailable, because polymorphism means the child decides. Square should extend Rectangle since a square is a rectangle in maths."
+  senior: "The subclass must keep the parent contract: fare returns a usable number for inputs the parent accepts, so bike at 20 and cab at 60 are fine but throwing, returning null, or tightening preconditions breaks a caller that only knows Ride. Square breaks it without any exception, because setting width then height must leave area 20 under the Rectangle promise, while Square forces both sides equal and returns 16. Model them as separate immutable shapes behind a common area contract, and test every subtype through the parent type; inheritance buys reuse only when substitution holds."
 ---
 
 ## Why it matters

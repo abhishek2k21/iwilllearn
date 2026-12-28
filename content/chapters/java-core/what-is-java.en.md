@@ -6,6 +6,10 @@ description: James Gosling's Java is a strict, compiled-to-bytecode programming 
 tags: [java, history, programming, gosling]
 template: concept
 code: none
+interview:
+  prompt: "A teammate says Java launched in 1991 and write-once-run-anywhere means zero setup on any server. In 90 seconds: correct both and place Java against C++ and Python."
+  junior: "Java came in 1991 from Oak and runs anywhere because bytecode. It is slower than C++ and faster than Python generally. Any server can run jar directly without installing anything."
+  senior: "Oak began in 1991, Java released in 1995, Oracle acquired Sun in 2010; teams standardize on LTS releases like 21. Source compiles to bytecode and a JVM per platform runs it, so portability needs a compatible JRE installed, not zero setup. Trade-off: managed memory and strong typing suit long-running backend services, versus C++ manual control and Python faster scripting; guard version mismatch, since Java 21 bytecode will not run on a Java 17 JVM."
 ---
 
 ## Why it matters

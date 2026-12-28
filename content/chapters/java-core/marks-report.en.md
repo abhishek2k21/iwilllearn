@@ -5,6 +5,10 @@ section: java-core
 description: Read five marks, then print the total, average, highest, lowest, grade, and pass or fail for each subject.
 tags: [project, arrays, loops, input]
 template: concept
+interview:
+  prompt: "A marks report for 5 subjects shows lowest as 0, average loses its fraction, and 95 marks gets grade D. In 90 seconds: walk through how you structure this small program and fix each bug."
+  junior: "Lowest starting from 0 is correct because marks cannot be negative. Average of integers is integer, fraction is not important. Grade D for 95 because first condition matched, we can add more conditions to fix."
+  senior: "I split read, compute and print so logic is testable without typing input. Highest and lowest start from marks[0], not 0, because lowest initialized to 0 sticks there when all marks are positive. Average casts before dividing, (double) total / marks.length, so 437 over 5 gives 87.4, not 87; casting after integer division is too late. Grade checks run narrow to broad, >= 90 before >= 40, so 95 cannot land in D. I validate marks are 0 to 100 and print pass or fail per subject. Trade-off: an array fits exactly 5 subjects; a List handles a changing count."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: java-core
 description: Parent variable child object ko point kar sakta hai, aur overridden method runtime par child ka chalta hai. Fields variable type ko follow karte hain, object ko nahi.
 tags: [polymorphism, overriding, overloading]
 template: concept
+interview:
+  prompt: "A Shape variable holds a Circle, a field prints the parent value, and a static method ignores the child. In 90 seconds: explain which type decides what."
+  junior: "Polymorphism means parent reference calls child method at runtime. Fields also come from child object because object is Circle. Static methods are overridden too, so child version should run."
+  senior: "Method dispatch is runtime: Shape s = new Circle() calls Circle.area() because the object decides, after compile-time checks against Shape. Fields and static methods are bound by the declared variable type, so s.label and s.staticCall() use Shape versions; that mismatch is the classic trap. I avoid field hiding and calling statics through instances, and I downcast only after instanceof, since a blind cast to Circle throws ClassCastException for a Square."
 ---
 
 ## Why it matters

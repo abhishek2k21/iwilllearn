@@ -6,6 +6,10 @@ description: "A virtual thread is a cheap worker for blocking work. CompletableF
 tags: ["virtual-thread", "completable-future", "carrier"]
 code: java
 template: concept
+interview:
+  prompt: "Ten thousand requests block on database calls, a CPU loop got no faster on virtual threads, and a long call inside synchronized stalls everything on Java 21. In 90 seconds: where do virtual threads help, where do they not, and how does CompletableFuture fit?"
+  junior: "Virtual threads are lightweight so they speed up every workload including CPU loops. We can create unlimited virtual threads for database calls, and synchronized block works same as before without any problem."
+  senior: "A virtual thread mounts on a carrier only while running; on blocking IO it unmounts, so few carriers serve thousands of waiting requests. A CPU loop never blocks, so nothing unmounts and there is no speedup. In Java 21 a long call inside synchronized pins the carrier, so I move it outside or use ReentrantLock. Cheap threads do not make the database infinite: I bound downstream work, say 50 permits for 50 connections. CompletableFuture chains stages: exceptionally supplies a fallback, handle runs either way, whenComplete observes, join throws CompletionException, get ExecutionException."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Request set pe SCAN direction algorithm, cabin state machine, aur 
 tags: ["elevator", "scan", "queue", "dispatch"]
 code: java
 template: concept
+interview:
+  prompt: "A cabin at floor 2 moving up has requests for 5, 1, 4, and 9 in a 0 to 9 building, and later several cabins can answer one hall call. In what order do you stop, and which cabin do you dispatch?"
+  junior: "I will keep requests in a queue and serve them in the order they were pressed, so 5, 1, 4, 9. With several cabins, the one with the smallest distance to the call floor should go."
+  senior: "Keep pending floors in a sorted set, which also dedupes five presses of floor 4 into one stop, and run a LOOK sweep: serve the nearest requested floor ahead in the current direction and reverse only when nothing is ahead, giving 4, 5, 9, 1 and bounding every wait to one up plus one down pass instead of zigzag or nearest-first starvation. Dispatch by distance plus a penalty for travelling away, since a nearby cabin moving away arrives late, and assign each hall call to exactly one cabin. Validate floors at entry and let the state machine forbid moving with doors open."
 ---
 
 ## Why it matters

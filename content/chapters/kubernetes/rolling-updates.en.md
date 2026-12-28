@@ -6,6 +6,10 @@ description: "A rolling update removes old pods only after the new ones are Read
 tags: ["kubernetes", "rollout", "readiness"]
 code: none
 template: concept
+interview:
+  prompt: "You ship a bad image to a 4-replica service and must guarantee capacity never drops during the rollout. In 90 seconds: which settings, and what saves you when readiness fails?"
+  junior: "Rolling update replaces pods one by one, so users see no downtime. If the new version is bad, I will deploy the old image again quickly."
+  senior: "I set maxUnavailable 0 and maxSurge 1, so a new pod must be Ready before an old one leaves and capacity stays at 4, at the cost of 1 extra pod during rollout; as percents surge rounds up and unavailable rounds down, and both at 0 freezes the rollout. If readiness fails, the controller stops advancing and old pods keep serving, so a bad image cannot take the app down. Recovery is rollout undo, which is itself a bounded rollout back to the previous ReplicaSet, not an instant paste of old pods."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: java-core
 description: An order book sorts a list of orders by id, prints a total, and answers one id from a map.
 tags: [project, orders, comparable]
 template: concept
+interview:
+  prompt: "Orders must print sorted by id, show a total, and answer amount-by-id fast. In 90 seconds: where do Comparable, list and map each earn their place?"
+  junior: "Put orders in ArrayList and sort them; compareTo can compare rupees so big orders first. Total by adding amounts in int. For lookup loop the list or use map get."
+  senior: "Order implements Comparable on id, not rupees, because the book's natural order is id order; amount sorting belongs in a separate Comparator. Sort the ArrayList once, total in long so 100k orders cannot overflow int, and index a HashMap<String,Integer> for O(1) lookup instead of scanning. Guard getOrDefault: returning 0 for a missing id hides typos, so distinguish absent from a real zero-amount order."
 ---
 
 ## Why it matters

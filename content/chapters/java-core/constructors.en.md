@@ -5,6 +5,10 @@ section: java-core
 description: A constructor runs automatically on new to initialize fields—it has the class name, no return type, and removes the empty default once written.
 tags: [constructor, new, overloading]
 template: concept
+interview:
+  prompt: "A class with void Student() leaves fields at 0 and null, new Student() stops compiling after a parameterized constructor is added, and name = name does nothing. In 90 seconds: explain each one."
+  junior: "void constructor is also constructor, Java calls it automatically. Default constructor is always given by Java, so new Student() should work. name = name assigns value, maybe field is private so it is not updating."
+  senior: "A constructor has the class name and no return type; void makes it an ordinary method new never calls, leaving fields 0 and null. The compiler supplies a no-arg constructor only when I declare none, so adding Student(String) removes the free default and new Student() fails until I write it. name = name assigns the parameter to itself; this.name = name targets the field. I validate invariants in the constructor and chain overloads with this(...). Trade-off: many overloads get unreadable, where a factory or builder takes over."
 ---
 
 ## Why it matters

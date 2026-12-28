@@ -4,6 +4,10 @@ slug: greedy
 section: dsa
 description: Activity selection by earliest finish, coin change with 10, 5, and 1, fractional knapsack, and interval variants.
 tags: [greedy, activity, coins]
+interview:
+  prompt: "Pick the maximum number of non-overlapping activities, and make change with coins 10, 5 and 1. In 90 seconds: your greedy rule for each, why it is safe, and time complexity."
+  junior: "I will pick the shortest activity first, or the one starting earliest. For coins I take biggest coin first. Greedy means take best option now."
+  senior: "Sort activities by earliest finish time, not start or length, then take each that starts at or after the last finish; earliest finish leaves maximum room, which is the exchange-argument proof. Sorting dominates at O(n log n) time and O(1) extra space beyond the sort. Coin greedy works for canonical 10, 5, 1 but fails on 4, 3, 1 for amount 6, where two 3s beat 4 plus 1 plus 1, so I state the safety condition or fall back to DP. Guard the boundary rule: start equal to previous end counts as free only if the problem says so."
 ---
 
 ## Why it matters

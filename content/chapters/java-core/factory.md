@@ -6,6 +6,10 @@ description: "Simple Factory object creation ko ek shared interface ke peeche ce
 tags: ["factory", "thali", "object"]
 code: java
 template: concept
+interview:
+  prompt: "Callers scatter new VegThali() and new EggThali() everywhere, a typo like 'vegg' silently returns a default thali, and one caller casts the result back to EggThali. In 90 seconds: what does a factory buy you here?"
+  junior: "Factory creates objects so caller does not use new keyword. If key is wrong, returning default thali is good because program does not crash. Casting is needed when we want specific methods of EggThali class."
+  senior: "A simple factory centralizes creation behind the Thali interface: callers ask create('veg') and never name a concrete class, so a new thali changes one place, not 20 call sites. An unknown key like 'vegg' must throw IllegalArgumentException; silently serving a default hides the bug. Casting back to EggThali re-couples the caller; needed behaviour belongs on the interface. This differs from a static factory method like List.of and from GoF Factory Method, where subclasses decide. Trade-off: a big switch factory becomes a bottleneck, so many types call for a registry of suppliers."
 ---
 
 ## Why it matters

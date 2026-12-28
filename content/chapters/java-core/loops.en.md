@@ -5,6 +5,10 @@ section: java-core
 description: Loops repeat a block while a condition holds—for manages a counter, while checks an event condition, and break/continue control flow.
 tags: [for, while, loops]
 template: concept
+interview:
+  prompt: "Printing 1 to 3 misses the 3, a while loop spins forever at 100 percent CPU, a sum resets every pass, and incrementing the index inside the body skips elements. In 90 seconds: trace the loop mechanics behind each bug."
+  junior: "Loop missing 3 is because condition is less than, we should always use less than equal. While loop infinite means condition is wrong type. Sum inside loop is fine because it adds each time. Index increment in body makes loop faster."
+  senior: "A for loop inits once, checks before each pass, then updates: i < 3 from 0 gives 0, 1, 2, right for 3 elements, while i <= length crashes. The while loop spins because the body never updates its variable, so the condition never turns false. Declaring sum inside the body recreates it at 0 each pass; accumulators live before the loop, and updating i in body and header skips elements. I use for for a known count, while for an event, do-while for one guaranteed pass, enhanced for when no index is needed, and break or continue sparingly."
 ---
 
 ## Why it matters

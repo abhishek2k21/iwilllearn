@@ -5,6 +5,10 @@ section: java-core
 description: A record is written to a file and read back. Two threads add to one locked counter. The print waits until both have finished.
 tags: [project, records, files, threads]
 template: concept
+interview:
+  prompt: "A record is saved to file and read back, two threads add to one counter, and print must wait for both. In 90 seconds: what makes the total correct every run?"
+  junior: "Write record to file and read it. Start two threads incrementing counter; synchronized maybe needed. Print after start calls, threads are fast so total should be complete."
+  senior: "Persist the record with try-with-resources and read it back to prove round-trip, using a relative path consciously. The counter increment is read-modify-write, so guard it with synchronized or AtomicInteger; unsynchronized, 2 threads x 10000 can lose updates and print under 20000. join() both threads before printing, otherwise main races ahead. Trade-off: a lock is simple and fine here; atomics scale better under contention."
 ---
 
 ## Why it matters

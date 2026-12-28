@@ -5,6 +5,10 @@ section: java-core
 description: static field class par ek shared slot hota hai. static method ka koi instance nahi hota, isliye woh this use nahi kar sakta.
 tags: [static, class, fields]
 template: concept
+interview:
+  prompt: "A counter shared by all objects keeps resetting expectations, and a static method tries to use this. In 90 seconds: explain static fields, static methods and why main is static."
+  junior: "Static means belongs to class, shared by objects. Static method cannot use instance variables directly. Main is static so JVM can call it; we can make counter static for counting objects."
+  senior: "A static field is one slot on the class, so 100 objects share one counter, while instance fields are per-object on the heap. A static method has no this, so it cannot touch instance state without an object reference; main is static so the launcher calls it before any object exists. Guard: mutable static state leaks across tests and threads, so prefer instance state and use static mainly for constants and pure helpers."
 ---
 
 ## Why it matters

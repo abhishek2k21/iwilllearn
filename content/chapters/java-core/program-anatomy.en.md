@@ -5,6 +5,10 @@ section: java-core
 description: Every runnable Java program starts in main inside a class, and System.out writes lines to standard output.
 tags: [class, main, println]
 template: concept
+interview:
+  prompt: "A beginner asks why everything sits inside a class and what each word of public static void main(String[] args) means. In 90 seconds: walk through it and print vs println."
+  junior: "Main is entry point and public static void is standard syntax we must write. String[] args takes input. Println prints with new line and print does not. Class is needed because Java is object oriented."
+  senior: "The JVM launcher needs a public entry it can call without constructing an object, hence public static; void because it returns nothing to the OS except exit code, and String[] args carries command-line tokens. Everything lives in a class because Java organizes code as types. println adds a newline, print does not, printf formats. Guard: main with wrong signature compiles fine as an overload but the launcher reports main method not found."
 ---
 
 ## Why it matters

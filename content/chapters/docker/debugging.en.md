@@ -6,6 +6,10 @@ description: "Logs, the exit code, and inspect show why a container stopped. OOM
 tags: ["docker", "logs", "debug"]
 code: none
 template: concept
+interview:
+  prompt: "Your container exits immediately and docker ps shows nothing. In 90 seconds: your debugging sequence, and what does exit 137 really mean?"
+  junior: "Container crashed due to OOM, exit 137 means memory full. I will increase memory limit and run docker exec to check inside."
+  senior: "Container lives only while its main process lives; start with docker ps -a for status and exit code, then docker logs --tail, then inspect ExitCode and OOMKilled before removing anything. Exit 137 is 128 plus 9, SIGKILL; only OOMKilled true proves cgroup memory kill, false means kill -9 or stop timeout. Exec works only when Up. Trade-off: raising limits hides leaks. Guard: instant exit is usually missing jar or wrong command, so read logs before touching memory."
 ---
 
 ## Why it matters

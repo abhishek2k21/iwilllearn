@@ -5,6 +5,10 @@ section: java-core
 description: Path file location reference karta hai, Files chhoti text files read/write karta hai, aur BufferedReader badi files line-by-line stream karta hai.
 tags: [path, files, bufferedreader]
 template: concept
+interview:
+  prompt: "Reading a 500 MB log with Files.readString fills the heap, file handles leak when an exception is thrown, and Path.of on a missing file does not error. In 90 seconds: explain the right tool for each job."
+  junior: "readString is simplest API so use it for all files, heap can be increased. Path.of should check file exists, maybe we need to call it two times. Closing file manually in finally is enough, leak is operating system problem."
+  senior: "Path.of only builds a location and never touches disk, so a missing file errors when Files actually reads it. Files.readString loads the whole file, fine for a small config, but a 500 MB log needs BufferedReader streaming line by line so memory tracks one line, not the file. try-with-resources closes the handle on exception or early return, and I pass UTF-8 explicitly instead of the platform charset. Trade-off: streaming is more code than one readString call, but it is O(line) instead of O(file) memory. New code uses Path and Files, not legacy File and its silent boolean failures."
 ---
 
 ## Why it matters

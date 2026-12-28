@@ -5,6 +5,10 @@ section: java-core
 description: String is an immutable object for text—literals and interned strings live in the String pool, and text is compared with equals(), never ==.
 tags: [string, equals, immutability]
 template: concept
+interview:
+  prompt: "Two equal-looking strings fail ==, a password check uses ==, and text keeps changing in a loop. In 90 seconds: explain immutability, the pool and correct comparison."
+  junior: "String is immutable and literals go to pool, so == works for literals. For user input use equals. Changing string in loop creates new strings, but compiler optimizes it fully."
+  senior: "Strings are immutable, so every modification creates a new object; that enables safe sharing and pool reuse of literals, which is why == sometimes appears to work. == compares references, equals compares content, so input, database or new String values must use equals, e.g. a login token. Trade-off: immutability costs copies in loops, so use StringBuilder there; guard intern() abuse, which can bloat the pool."
 ---
 
 ## Why it matters

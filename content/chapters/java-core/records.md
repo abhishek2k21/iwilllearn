@@ -5,6 +5,10 @@ section: java-core
 description: Java record ek shallowly immutable data carrier hai jo ek single header se apna constructor, accessors, equals, hashCode, aur toString generate karta hai.
 tags: [record, equals, tostring]
 template: concept
+interview:
+  prompt: "A DTO class needs constructor, getters, equals, hashCode and toString, and someone mutates a list inside it. In 90 seconds: what does a record give you and what does it not?"
+  junior: "Record is short class for data; compiler makes getters and equals. It is fully immutable, so list inside also cannot change. Use records instead of all classes and beans."
+  senior: "record Point(int x, int y) generates canonical constructor, accessors x(), equals, hashCode and toString from the header, and fields are final. It is shallowly immutable: a List component can still be mutated unless the compact constructor copies it with List.copyOf. Trade-off versus a bean: no setters or no-arg constructor, so frameworks needing those may not fit; validation belongs in the compact constructor, e.g. rejecting negative age."
 ---
 
 ## Why it matters

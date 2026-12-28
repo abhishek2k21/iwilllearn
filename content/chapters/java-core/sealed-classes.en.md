@@ -5,6 +5,10 @@ section: java-core
 description: Sealed classes and interfaces restrict which subtypes may extend or implement them, enabling exhaustive pattern-matching switches.
 tags: [sealed, permits, pattern]
 template: concept
+interview:
+  prompt: "A Shape hierarchy must allow only Circle, Square and Triangle, and a switch must handle every case. In 90 seconds: how do sealed types make the compiler enforce both?"
+  junior: "Make Shape sealed and list permitted classes. Switch over shapes with cases; add default for safety. New shape can be added in another package later if needed."
+  senior: "sealed interface Shape permits Circle, Square, Triangle locks subtypes to that list, each final, sealed or non-sealed, in the same module or package. A pattern switch then proves exhaustiveness with no default, so adding a fourth permitted type breaks compilation at every switch until handled, which is the point. Trade-off: less extensibility for library users, so seal domain hierarchies you own, not plugin points."
 ---
 
 ## Why it matters

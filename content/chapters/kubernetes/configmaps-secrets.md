@@ -6,6 +6,10 @@ description: "ConfigMap plain config hai. Secret sensitive bytes hai. Base64 enc
 tags: ["kubernetes", "configmap", "secret"]
 code: none
 template: concept
+interview:
+  prompt: "You rotated a database token in a Secret and changed LOG_LEVEL in a ConfigMap, but running pods still use the old values. In 90 seconds: why, and how do you protect the token for real?"
+  junior: "I will edit the Secret and ConfigMap and Kubernetes will update the pods. The token is safe because Secret data is base64 encoded, so nobody can read it directly."
+  senior: "Env vars are frozen at container start, so a ConfigMap or Secret edit never reaches a running process; I roll the Deployment, or mount as a volume file which kubelet syncs within about a minute, avoiding subPath which never updates. Base64 is only encoding, anyone with get on secrets decodes it in one command, so real protection is RBAC denying get/list, etcd encryption at rest, and keeping the plain value out of git. A missing key fails fast with CreateContainerConfigError, so I avoid optional true hiding a blank token."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "The Observer pattern lets an event source notify a dynamic list of
 tags: ["observer", "subscriber", "notify"]
 code: java
 template: concept
+interview:
+  prompt: "A price-drop desk must notify mail and SMS today, push tomorrow, without editing the desk each time. In 90 seconds: how do you structure it, and what happens if one channel throws?"
+  junior: "We keep a list of subscribers and loop calling onDrop on each. Adding push means adding one class. If mail throws, we can add try-catch later; order probably does not matter much."
+  senior: "Desk holds a List<Subscriber> and drop() iterates it in join() registration order, knowing only the interface, so a third push channel is a new class plus join(), zero edits to drop(). Trade-off is a tiny list-iteration cost versus hardcoding mail and SMS calls. I wrap each onDrop() in try-catch so MailBox throwing cannot skip SmsBox, and I never assume a created subscriber was actually joined."
 ---
 
 ## Why it matters

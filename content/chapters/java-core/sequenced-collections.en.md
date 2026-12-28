@@ -6,6 +6,10 @@ description: "Java 21 gives sequenced collections getFirst, getLast, and reverse
 tags: ["sequenced", "list", "java-21"]
 code: java
 template: concept
+interview:
+  prompt: "Code uses list.get(0), list.get(size-1) and manual reverse loops on lists and sets. In 90 seconds: what do Java 21 sequenced collections change, and is reversed() a copy?"
+  junior: "Sequenced collections add getFirst and getLast so index math is less. reversed() returns a new reversed list copy, so changing original after that does not affect it."
+  senior: "SequencedCollection standardizes getFirst, getLast, addFirst, addLast across List, Deque and LinkedHashSet, replacing get(size-1) index math that breaks on empty. reversed() is a live view, not a copy: adding to the original appears in the reversed view, which is zero-copy but surprises people expecting a snapshot. Guard empty collections, since getFirst throws NoSuchElementException, and copy explicitly when you need isolation."
 ---
 
 ## Why it matters

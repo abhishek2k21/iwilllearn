@@ -4,6 +4,10 @@ slug: tries
 section: dsa
 description: Insert words, tell a full word from a prefix, count words under a prefix, delete, wildcard search, and autocomplete.
 tags: [trie, prefix]
+interview:
+  prompt: "Build autocomplete: insert words, check a full word, list words under a prefix. In 90 seconds: trie structure, operation complexity versus a hash set, and memory cost."
+  junior: "I will store words in a HashSet and for prefix search scan all words checking startsWith. Lookup in set is O(1) so it is fast."
+  senior: "Each node holds child links per character plus an end-of-word flag, so insert and search cost O(L) for word length L regardless of how many words are stored, and prefix listing is O(L + matches). A hash set answers exact words but must scan all n words for a prefix. The end flag separates a stored word from a mere prefix path, so cat stored does not make ca a word. Guard the alphabet: a 26-slot child array assumes lowercase a to z and wastes memory, so use a map for wider alphabets, and count words under a prefix if autocomplete ranking needs it."
 ---
 
 ## Why it matters

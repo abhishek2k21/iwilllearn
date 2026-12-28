@@ -4,6 +4,10 @@ slug: linked-list
 section: dsa
 description: Reverse, insert/delete with dummy node, middle and cycle with slow/fast, aur merge two sorted lists.
 tags: [linked-list, reverse, two-pointers]
+interview:
+  prompt: "Reverse a singly linked list, find its middle, detect a cycle and merge two sorted lists. In 90 seconds: pointer moves for each, and time and space complexity."
+  junior: "I will store nodes in an array and reverse from there. For cycle I can keep visited nodes in a set. Merge by comparing heads one by one."
+  senior: "Reverse in place with prev, curr and a saved nxt before rewiring curr.next, else the rest of the chain is lost; return prev, not the old head. That is O(n) time, O(1) space. Slow/fast pointers find the middle and detect cycles in O(n) time and O(1) space versus O(n) for a visited set, guarding fast and fast.next for null before the double step. Merge two sorted lists with a dummy head in O(n+m) time and O(1) extra space, attaching the leftover tail whole."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: java-core
 description: A method is a named reusable block with parameters and an optional return value, and Java is strictly pass-by-value.
 tags: [methods, overloading, pass-by-value]
 template: concept
+interview:
+  prompt: "A swap method does not swap the caller's variables, mutating a StringBuilder inside a method is visible outside but reassigning it is not, and overloading by return type fails. In 90 seconds: explain pass-by-value precisely."
+  junior: "Java is pass by reference for objects and pass by value for primitives. Swap fails because integers are primitive. Overloading by return type should work because compiler knows which variable we assign to."
+  senior: "Java is strictly pass-by-value: a primitive value is copied, and for objects the reference value is copied, so the parameter points at the same heap object. Appending to a StringBuilder parameter is therefore visible to the caller, but reassigning it to a new StringBuilder changes only the local copy, and swapping two ints changes nothing outside. A signature is name plus parameter types, not return type, so int f() and String f() clash; overloads resolve at compile time from argument types. Returning a result object is the honest way to hand back several changed values."
 ---
 
 ## Why it matters

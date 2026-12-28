@@ -5,6 +5,10 @@ section: java-core
 description: Enum named constants ka ek fixed set define karta hai, jahan har constant ek singleton instance hota hai jo fields aur methods rakh sakta hai.
 tags: [enum, constants]
 template: concept
+interview:
+  prompt: "Order status is stored as a String and typos pass silently, ordinal() values are saved in the database, and == is used to compare statuses. In 90 seconds: how do enums fix this, and is == safe here?"
+  junior: "String status is flexible, we can add new status anytime without code change. Ordinal is number of constant, saving it saves space in database. == compares reference so for enum we must use equals always."
+  senior: "An enum fixes values at compile time, so Status.PAID cannot be mistyped like the string 'piad', and each constant is a singleton that can carry fields via a private constructor. With one instance per constant, == is safe and null-safe. Persisting ordinal() is the trap: inserting a constant shifts later ordinals and silently corrupts stored rows, so I save name() or an explicit code. valueOf needs the exact name or throws IllegalArgumentException. Trade-off: adding a status is a code change, but unknown values then fail loudly instead of flowing through."
 ---
 
 ## Why it matters

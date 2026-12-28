@@ -4,6 +4,10 @@ slug: bst
 section: dsa
 description: Insert, search, inorder, minimum, delete, validate, kth smallest, and LCA in a BST.
 tags: [bst, insert, search]
+interview:
+  prompt: "Search, insert, delete and validate a binary search tree, and find the kth smallest. In 90 seconds: the ordering rule, expected versus worst-case complexity, and your validation method."
+  junior: "I will go left if smaller and right if bigger. BST search is O(log n). For validate I check each node is bigger than left child and smaller than right child."
+  senior: "The invariant is global: everything in the left subtree is smaller, everything in the right is larger, so search and insert cost O(h) time and O(h) recursion space, O(log n) only when balanced and O(n) on a skewed tree built from sorted inserts. Validate by passing (min, max) bounds down, not just comparing parent and child, which misses violations deeper in a subtree. Inorder traversal gives sorted order for kth smallest in O(n) time; delete with two children copies the inorder successor, and guard null before minimum or LCA when a node may be absent."
 ---
 
 ## Why it matters

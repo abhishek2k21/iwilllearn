@@ -6,6 +6,10 @@ description: "User-defined bridge pe containers ek doosre ko naam se dhoondhte h
 tags: ["docker", "network", "dns"]
 code: none
 template: concept
+interview:
+  prompt: "API container cannot reach postgres by name, and browser cannot reach the web container on 8080. In 90 seconds: Docker networking fix for both?"
+  junior: "Use container IP address in config and publish all ports. Default bridge should resolve names if containers start together."
+  senior: "Put both on a user-defined bridge where container name is DNS name - api calls postgres:5432 - because default bridge has no name resolution and IPs change on recreate; --link is legacy. Publishing is separate: -p 127.0.0.1:8080:80 maps host loopback to container port 80, while other containers still use web:80, not 8080. Trade-off: binding loopback is safer but not reachable from LAN. Guard: app must listen on 0.0.0.0 inside container, not 127.0.0.1, or published port stays blind."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Build tools committed config files (pom.xml ya build.gradle) padh 
 tags: ["maven", "gradle", "build"]
 code: none
 template: concept
+interview:
+  prompt: "A fresh machine cannot resolve dependencies, mvn test produces no jar, and Gradle silently skips JUnit 5 tests. In 90 seconds: explain coordinates, scopes, wrappers and each tool's build model."
+  junior: "Dependencies download from internet automatically, fresh machine just needs internet. mvn test should make jar because tests passed. Gradle skips tests because test code has no main method."
+  senior: "Both tools read committed config, pom.xml or build.gradle, and resolve dependencies by groupId, artifactId and version, with scope separating compile from test-only libraries. The wrapper, mvnw or gradlew, pins the tool version so a fresh machine builds identically. Maven runs a fixed lifecycle: mvn test stops before packaging, mvn package makes the jar. Gradle runs a task graph, more flexible but easier to misconfigure: it needs mavenCentral declared, having no default repository, and useJUnitPlatform, or JUnit 5 tests silently skip while the build stays green."
 ---
 
 ## Why it matters

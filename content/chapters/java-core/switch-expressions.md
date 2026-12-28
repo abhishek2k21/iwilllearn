@@ -5,6 +5,10 @@ section: java-core
 description: Switch expressions bina classic fall-through bugs ke ek single value return karne ke liye arrow syntax (->) aur yield use karte hain.
 tags: [switch, yield, enum]
 template: concept
+interview:
+  prompt: "A classic switch falls through and sets the wrong status, and a value must be returned from each branch. In 90 seconds: arrow switch, yield and exhaustiveness."
+  junior: "Use arrow switch so no break needed and no fall-through. Yield returns value from block. Add default always, compiler cannot check enum cases by itself."
+  senior: "Arrow arms do not fall through, so each case is isolated and break bugs vanish; switch as an expression must produce a value on every path, with yield for block arms. Over an enum or sealed type the compiler checks exhaustiveness, so a new enum constant breaks compilation until handled, better than a silent default. Guard mixing colon and arrow styles in one switch, which does not compile."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "A container's writable layer does not keep data. A named volume an
 tags: ["docker", "volume", "bind-mount"]
 code: none
 template: concept
+interview:
+  prompt: "After docker rm, your Postgres container restarts empty and changing POSTGRES_PASSWORD does nothing. In 90 seconds: volumes, bind mounts and the password mystery?"
+  junior: "Data was in container so it deleted. Set new password env and restart, Postgres should update password on startup."
+  senior: "Writable layer dies with docker rm; mount a named volume like pgdata at /var/lib/postgresql/data so data outlives the container, while bind mounts expose a host folder, good for dev source but path-dependent and ownership-risky for databases. Postgres image runs init only on an empty data directory, so new POSTGRES_PASSWORD is ignored on existing volume. Trade-off: volume reset re-inits but wipes rows. Guard: check inspect Mounts is non-empty, change password with SQL ALTER, and back up before any volume removal."
 ---
 
 ## Why it matters

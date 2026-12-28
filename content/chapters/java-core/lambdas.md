@@ -5,6 +5,10 @@ section: java-core
 description: Lambda ek concise anonymous function hai jo single-abstract-method interface ko implement karta hai.
 tags: [lambda, effectively-final]
 template: concept
+interview:
+  prompt: "A sort comparator is written as a lambda, capturing and reassigning a local counter fails to compile, and this inside a lambda is not what a teammate expects. In 90 seconds: explain target typing, effectively final, and this."
+  junior: "Lambda is short method, it can be used anywhere method is expected. Counter reassign should work because lambda captures variable itself. This inside lambda refers to lambda object like anonymous class."
+  senior: "A lambda has no type of its own; it takes the target type from context and works only where that type has exactly one abstract method, annotation or not. Captured locals must be effectively final because the lambda captures a copy of the value, so reassigning counter later would stale the copy; AtomicInteger is the fix when mutation is real. this inside a lambda is the enclosing instance, unlike an anonymous class with its own this. Trade-off: lambdas keep small behaviour inline, like (a, b) -> Integer.compare(a.marks, b.marks), but long ones hurt debugging and should be named methods."
 ---
 
 ## Why it matters

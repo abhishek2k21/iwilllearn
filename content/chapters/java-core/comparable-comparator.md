@@ -5,6 +5,10 @@ section: java-core
 description: Comparable class ka natural sort order define karta hai, jabki Comparator class ko badle bina alternate sort rules deta hai.
 tags: [comparable, comparator, sort]
 template: concept
+interview:
+  prompt: "Students must sort by marks, then name; a TreeSet silently drops a student, and compare using a - b flips order for large values. In 90 seconds: where do Comparable and Comparator each belong, and what went wrong?"
+  junior: "Comparable and Comparator both sort, Comparable is inside class and Comparator outside. a - b is fine for sorting numbers. TreeSet drops duplicate because students have same marks, that is expected behaviour of set."
+  senior: "Comparable defines the one natural order inside the class, such as by id, while Comparator is an external rule: Comparator.comparingInt(Student::marks).thenComparing(Student::name) sorts by marks then name without touching the class, and reversed() flips it. I never write a - b: near 2 billion it overflows and flips the sign, so Integer.compare is the safe form. TreeSet judges duplicates by compareTo, not equals, so compareTo on marks alone collapses two students with 80 marks into one; keeping it consistent with equals avoids silent loss."
 ---
 
 ## Why it matters

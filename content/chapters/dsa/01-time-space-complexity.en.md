@@ -4,6 +4,10 @@ slug: time-space-complexity
 section: dsa
 description: How the work grows when the input grows, and the family name Big O gives that growth. Extra memory is separate from the input.
 tags: [big-o, time, space]
+interview:
+  prompt: "Your code has a loop inside a loop over n items and also builds a copy of the array. In 90 seconds: what is the time and extra space complexity, and how do you count it instead of guessing?"
+  junior: "I will count total lines of code. Nested loop means maybe O(n) only because inner loop is small, and copy array is input so space is O(1)."
+  senior: "Count executions, not lines: outer runs n times and inner runs n times per outer pass, so n times n equals O(n^2) time; doubling n roughly quadruples work, 10 gives 100 inner steps. Extra space excludes the input itself but includes the copy, map or recursion stack, so the copy makes O(n) extra space. Drop constants and lower terms, but guard the bound first: a loop to n/2 is still O(n), while a halving loop is O(log n)."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: java-core
 description: Titles file mein ek line pe likhe jaate hain aur list mein wapas padhe jaate hain. Title mile to yes, na mile to no.
 tags: [project, files, list]
 template: concept
+interview:
+  prompt: "Titles are written one per line to a file, read back, and searched for yes or no without leaking handles. In 90 seconds: describe the write, read and search flow."
+  junior: "Use FileWriter to write titles and BufferedReader to read lines into list. Search with contains. Close files at end of main; if exception comes, program will show error anyway."
+  senior: "Write with try-with-resources BufferedWriter, one title per line, then read back the same way into a List<String> so handles close even on IOException. Search with equals-based contains, deciding case sensitivity up front. Trade-off: line-per-title is simple but breaks if a title contains a newline, so real formats need escaping or CSV. Guard relative paths: they resolve against the working directory, not the source folder."
 ---
 
 ## Why it matters

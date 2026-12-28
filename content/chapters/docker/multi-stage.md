@@ -6,6 +6,10 @@ description: "Build stage mein JDK rehta hai. Final stage sirf jar aur JRE copy 
 tags: ["docker", "multi-stage", "dockerfile"]
 code: none
 template: concept
+interview:
+  prompt: "Your Spring Boot image is 800 MB with JDK, Maven and source inside. In 90 seconds: how does a multi-stage build shrink it and what must not leak?"
+  junior: "Delete Maven files at end of Dockerfile in a RUN rm step. Final image will not contain them then."
+  senior: "Two FROM lines are two images: build stage holds JDK and Maven, final stage starts from JRE and COPY --from=build takes only the jar, so compiler, source and .m2 never enter final history; deleting in a later layer would still ship them below. Size drops from about 800 MB toward JRE plus jar, and attack surface shrinks. Trade-off: build complexity and exact jar path must match finalName. Guard: verify with --target build, run final as non-root, and tag only the last stage for production."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "The desk returns a veg thali or an egg thali, and it refuses soup.
 tags: ["factory", "builder", "creational"]
 code: java
 template: concept
+interview:
+  prompt: "Many screens create veg, egg, and later fish meals by name, while a burger has many optional parts. Who should call new, what happens for an unknown meal, and how do missing optional parts behave?"
+  junior: "Each screen can use if-else and new for the meal it wants, and the burger constructor can take bun, patty, sauce, and extras with null for anything missing. Unknown meals can return null and callers should check."
+  senior: "A factory owns the name-to-class mapping, so a fish meal is one new class plus one factory branch and no screen changes; it should refuse an unknown name itself rather than leak null for a caller to dereference. A builder fits the burger: chained setters, explicit defaults for optional parts like sauce none, and build() validating required parts and returning a copy so later setter calls cannot mutate a built burger. The trade-off is boilerplate, so one stable type or two required fields is better served by a plain constructor."
 ---
 
 ## Why it matters

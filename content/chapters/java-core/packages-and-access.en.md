@@ -5,6 +5,10 @@ section: java-core
 description: A package maps a namespace to folders. public, protected, package-private, and private control who can access a class or member.
 tags: [package, access, private]
 template: concept
+interview:
+  prompt: "Two libraries both have a User class, and a helper meant for one package is being called from everywhere. In 90 seconds: how do packages and access modifiers fix this?"
+  junior: "Put classes in different packages so names do not clash. Make things private or public as needed; protected means subclasses can access. Package name should match folder so Java finds files."
+  senior: "Package is the namespace, so com.a.User and com.b.User coexist, and the folder path must match the package or compilation and class loading fail. Default to private, widen only as needed: package-private for same-package helpers, protected adds subclasses in other packages, public is API forever. Trade-off: every public member is a maintenance promise, so I keep the helper package-private instead of public just to silence one compile error."
 ---
 
 ## Why it matters

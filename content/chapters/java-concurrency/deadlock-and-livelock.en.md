@@ -6,6 +6,10 @@ description: "Deadlock is a circle of waits. One lock order breaks it. In livelo
 tags: ["deadlock", "livelock", "lock-order"]
 code: java
 template: concept
+interview:
+  prompt: "Two transfer threads lock account A then B and B then A, and the service hangs forever; a tryLock retry version keeps both threads busy but no transfer completes. In 90 seconds: name both failures and fix them."
+  junior: "This is deadlock because threads are stuck, and adding tryLock with immediate retry will solve it. If threads keep retrying they will eventually get both locks, and JDK will detect cycle and release one lock automatically."
+  senior: "The hang is deadlock, a circle of waits needing mutual exclusion, hold-and-wait, no preemption, and circular wait; the JDK does not order locks for you. I impose one global order by account id, so every thread takes first then second, and never call a listener I do not control while holding a lock. tryLock breaks hold-and-wait by releasing the first lock, but immediate retry in step creates livelock, running without progress, so retries need timeout, random backoff, and a bound. I find a live one via jstack or ThreadMXBean.findDeadlockedThreads, checking the 2 lock owners."
 ---
 
 ## Why it matters

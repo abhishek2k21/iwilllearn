@@ -6,6 +6,10 @@ description: "Do reads ek hi purana number rakh sakte hain. Ek hi monitor dono u
 tags: ["race", "synchronized", "happens-before"]
 code: java
 template: concept
+interview:
+  prompt: "Two requests read the same balance and both write back, one payment disappears, marking the counter volatile did not help, and synchronizing on two different objects changed nothing. In 90 seconds: diagnose and fix the lost update."
+  junior: "Balance update is single write so it is atomic, and volatile makes sure both threads see latest balance. Synchronized on any object in method should stop other threads, because synchronized keyword itself is the lock."
+  senior: "A single int write never tears, but read-modify-write is load, add, store: two threads read the same balance and one store overwrites the other. Volatile gives visibility, not atomicity. Synchronized locks one object monitor by identity; two different lock objects give no exclusion, and this does not exclude the Class object. I put the whole read and write in one block on a private final lock, or use an atomic for a single counter, accepting contention as the price. One run printing 100 proves nothing; I stress it many times."
 ---
 
 ## Why it matters

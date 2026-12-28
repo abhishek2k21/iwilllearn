@@ -5,6 +5,10 @@ section: java-core
 description: Scanner reads lines and numbers from standard input, with care around the leftover newline after nextInt().
 tags: [scanner, input]
 template: concept
+interview:
+  prompt: "After nextInt, the next nextLine returns empty and the name is skipped. In 90 seconds: explain the newline trap and how many Scanners you keep."
+  junior: "Scanner reads input; nextInt reads number and nextLine reads name. Empty name is a Scanner bug, create new Scanner for name. Close scanner after each read to be clean."
+  senior: "nextInt consumes digits but leaves the Enter newline buffered, so the following nextLine returns that empty remainder; consume it with one extra nextLine or read lines and parse. Keep exactly one Scanner on System.in for the program and do not close it, since closing closes System.in for everyone. Guard bad input: nextInt on text throws InputMismatchException and leaves the token, so handle or validate with hasNextInt."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "One trip returns bike 30, then auto 52. One drop tells both the in
 tags: ["strategy", "observer", "behavioral"]
 code: java
 template: concept
+interview:
+  prompt: "Design fare quoting where bike, auto, and later surge rules can swap at runtime, and a show drop must notify inbox, banner, and later push. How do you separate the one-answer case from notify-everyone?"
+  junior: "I will put if-else on vehicle type inside one Trip class, and drop() will directly call inbox and banner. For surge or push I will add another branch and another direct call in the same methods."
+  senior: "Use Strategy for the fare: TripQuote holds one FarePlan and delegates quote(km) to plan.cost(km), so a surge rule is a new class and quote() stays closed. Use Observer for the drop: the catalog holds a list of listeners, subscribe adds one, and drop loops calling onDrop with no concrete names. The trade-off is extra classes, wasted if rules never change. Guard the observer loop so one throwing listener does not silently starve the rest, and provide unsubscribe to avoid leaks and duplicate delivery."
 ---
 
 ## Why it matters

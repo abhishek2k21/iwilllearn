@@ -6,6 +6,10 @@ description: "A wallet keeps its balance private. spend(40) prints paid 60, and 
 tags: ["class", "encapsulation", "polymorphism"]
 code: java
 template: concept
+interview:
+  prompt: "A wallet balance must never go negative, bike and cab fares differ, and a car needs an engine. Who may change the balance, how does a new ride type arrive without caller if-else, and is a car an engine?"
+  junior: "I will make balance public and let callers check it before subtracting, use if-else on ride type wherever a fare is needed, and make Car extend Engine so it can reuse the start method."
+  senior: "Encapsulate the rule: the balance field is private and spend(cost) is the only path, refusing with the balance unchanged when cost exceeds it and allowing an exact spend to zero; callers must handle that refusal, not assume payment. Bike and cab implement one RideKind fare contract, so runtime dispatch picks the body and a new ride is a new class with caller code untouched. A car has an engine, so composition holds an Engine field that can be swapped and tested alone, reserving inheritance for true is-a contracts; the cost is a little indirection."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: java-core
 description: this us current object ko point karta hai jis par method ya constructor chal raha hai. this() constructor ki pehli line honi chahiye.
 tags: [this, constructor, shadowing]
 template: concept
+interview:
+  prompt: "A constructor does name = name and the field stays null; three constructors duplicate setup. In 90 seconds: explain this, shadowing and this() chaining."
+  junior: "this refers to current object, so this.name is field and name is parameter. this() calls another constructor and can be placed anywhere in constructor body."
+  senior: "Without this, name = name assigns the parameter to itself and the field stays null; this.name breaks shadowing by naming the current object's field. this(...) delegates to another constructor, must be the first statement, and lets one canonical constructor hold validation for all 3 overloads. Guard: you cannot call both this(...) and super(...) explicitly, and this is unavailable in static methods since no instance exists."
 ---
 
 ## Why it matters

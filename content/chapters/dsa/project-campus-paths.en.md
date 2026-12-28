@@ -5,6 +5,10 @@ section: dsa
 description: Four buildings. On the same graph (0-1, 1-3), 2 parts remain and 0 to 3 is 2 hops.
 tags: [capstone, union-find, bfs]
 code: java
+interview:
+  prompt: "Four buildings with paths 0-1 and 1-3: how many connected parts, and how many hops from 0 to 3? In 90 seconds: tool for each question and time complexity."
+  junior: "I will run BFS from every building to find groups and also distance. Building 2 alone means maybe it is 0 hops from itself. Answer parts 2 and hops 2."
+  senior: "Two different questions, two tools. Connected parts is union-find or component DFS: union 0-1 and 1-3 leaves components {0,1,3} and {2}, so 2 parts, near O(n+e) with path compression. Hops is BFS from 0 on the undirected graph: dist[3] equals 2 via 1, and BFS layers guarantee fewest hops in O(n+e) time and O(n) space. Guard unreachable: dist[2] stays -1, not 0, and do not take a topological order here because undirected paths have no before-and-after direction."
 ---
 
 ## Why it matters

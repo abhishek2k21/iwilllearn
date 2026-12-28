@@ -5,6 +5,10 @@ section: java-core
 description: Gate register swipes ki list, unique naam, aur fee map se sorted receipt aur total banata hai.
 tags: [project, list, map, set]
 template: concept
+interview:
+  prompt: "Gate swipes repeat names, a fee lookup returns null, and the receipt must be sorted with a total. In 90 seconds: which collections hold what, and where is the trap?"
+  junior: "Store swipes in a list, use a set for unique names, and map for fees. Sort names and add fees with get. If name missing, get returns null and maybe total becomes zero."
+  senior: "Keep the raw swipe list for audit, a HashSet or TreeSet for unique names (TreeSet gives sorted receipt directly), and a HashMap<String,Integer> for fees. Sum with getOrDefault(name, 0) because unboxing a null from get() throws NullPointerException on a missing fee. Trade-off: set loses duplicate counts, so if billing is per swipe, count occurrences in the map instead of deduplicating first and undercharging."
 ---
 
 ## Why it matters

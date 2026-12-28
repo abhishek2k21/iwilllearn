@@ -5,6 +5,10 @@ section: java-core
 description: Text blocks (""") hold multi-line strings cleanly in source code while automatically stripping shared incidental indentation.
 tags: [text-block, string, sql]
 template: concept
+interview:
+  prompt: "A SQL query is unreadable with escapes and plus signs, and indentation changes the string content. In 90 seconds: how do text blocks handle incidental indentation?"
+  junior: "Text block with triple quotes keeps multiline text clean for SQL or JSON. All indentation in code becomes part of string, so keep it at left margin to avoid spaces."
+  senior: "Text blocks keep SQL or JSON readable; the compiler strips incidental indentation based on the least-indented line or closing delimiter, so code indentation does not pollute content, while extra indentation beyond that is preserved. Trade-off versus files: embedded text is fine for small fixed queries, external files suit large templates. Guard trailing spaces, which are stripped, and use formatted placeholders carefully to avoid injection-style string building for SQL."
 ---
 
 ## Why it matters
