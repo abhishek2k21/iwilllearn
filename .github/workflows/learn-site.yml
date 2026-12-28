@@ -1,0 +1,69 @@
+name: iwilllearn CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    # ubuntu-latest is 26.04, and Playwright 1.57 has no Chromium build for it.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Download H2 and SLF4J for the Java checks
+        run: |
+          mkdir -p tools
+          fetch() {
+            dest="$1"
+            shift
+            delay=8
+            for attempt in 1 2 3 4 5 6 7 8; do
+              for url in "$@"; do
+                if curl --retry 3 --retry-all-errors --retry-delay 2 -fsSL -o "$dest" "$url"; then
+                  return 0
+                fi
+              done
+              echo "download of $dest failed on attempt $attempt, sleeping ${delay}s"
+              sleep "$delay"
+              if [ "$delay" -lt 40 ]; then delay=$((delay * 2)); fi
+            done
+            echo "could not download $dest" >&2
+            return 1
+          }
+          fetch tools/h2-2.3.232.jar \
+            https://maven-central.storage-download.googleapis.com/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar \
+            https://repo1.maven.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar \
+            https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar
+          fetch tools/slf4j-api-2.0.16.jar \
+            https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar \
+            https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar \
+            https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar
+          fetch tools/slf4j-simple-2.0.16.jar \
+            https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-simple/2.0.16/slf4j-simple-2.0.16.jar \
+            https://repo1.maven.org/maven2/org/slf4j/slf4j-simple/2.0.16/slf4j-simple-2.0.16.jar \
+            https://repo.maven.apache.org/maven2/org/slf4j/slf4j-simple/2.0.16/slf4j-simple-2.0.16.jar
+      - name: Install browser checks
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Rebuild pages, enforce diagram, card, speak, language, and course template, fail if stale
+        run: |
+          node build.mjs
+          git diff --exit-code
+      - name: Build the Spring library image
+        working-directory: projects/spring-library-jpa
+        run: |
+          ./mvnw -s .mvn/settings.xml -q -DskipTests package
+          docker build -t learn-library:chapter .
+      - name: Browser smoke
+        run: node smoke.mjs
+      - name: External links
+        run: node check-external.mjs
