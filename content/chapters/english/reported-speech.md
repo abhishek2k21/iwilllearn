@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Priya ne kaha logs khaali the. Said that. Said me nahi. Standup mein doosre ki baat laani ho to said that ya told me that. Direct quote tab jab exact words matter karein."
 tags: [intermediate, career, english]
+interview:
+  prompt: "In standup, relay what Priya told you about the empty logs yesterday. Report her words without quoting the whole conversation or saying said me."
+  junior: "Priya said me that logs are empty yesterday and she told to me that nobody can check anything, so she was very worried about that thing."
+  senior: "Priya said that the logs were empty yesterday, and she told me that nobody could trace the error without them. She asked us to check the log rotation first."
 ---
 
 ## Introduction

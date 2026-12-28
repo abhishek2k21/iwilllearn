@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Chaar baje tak khatam hua to pull request uthaunga. Real future. Char patterns. Fact: If the payment fails, the user sees an error. Real future: If I finish by four, I will raise it. Hypothetical ab: If I were the on-call, I would roll it back. Past: If we had caught it on Tuesday, we would have held the release."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Your manager asks if the pull request will be ready today. Answer in 60 seconds using a real future conditional and one hypothetical about a failed payment."
+  junior: "If I will finish by four, then I will raise pull request, and if payment will fail user will see error."
+  senior: "If I finish by four, I will raise the pull request today. If the payment fails, the user sees a clear error and can retry. If I had more time, I would add one more test for the refund case."
 ---
 
 ## Introduction

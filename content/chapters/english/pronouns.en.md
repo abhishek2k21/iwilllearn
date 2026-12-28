@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Please send it to me Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, he, she, we, they. Object forms: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot."
 tags: [grammar, career, english]
+interview:
+  prompt: "The interviewer asks who reviewed your last project and who you reported to. Answer clearly, using I, me, he, or she in the right places."
+  junior: "My manager and me reviewed it together, and I reported to he every week, and he gave the feedback to myself directly."
+  senior: "My manager and I reviewed it together, and I reported to him every week. He gave the feedback to me directly, and we agreed on the next steps between the two of us."
 ---
 
 ## Introduction

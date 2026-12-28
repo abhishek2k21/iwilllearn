@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Release roko, kyunki refund test red hai. Opinion plus ek reason. I think, I believe, in my view. Phir ek reason. Doosra reason mat jodo jab pehla kaafi ho."
 tags: [daily, career, english]
+interview:
+  prompt: "In a planning meeting, give your opinion on holding the release in 60 seconds: one clear opinion and exactly one strong reason."
+  junior: "I think maybe release, actually many things are there, refund, login, UI, performance, all are important only."
+  senior: "In my view, we should hold the release. My one reason is simple: the refund test is still red, and shipping now could charge users twice. Everything else can wait a day; that one cannot."
 ---
 
 ## Introduction

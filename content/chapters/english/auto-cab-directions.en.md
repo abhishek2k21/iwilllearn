@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Please drop me at the society gate, not on the main road The drop is the society gate, not the main road. An auto, Ola, or Uber. Destination, landmark, and payment. Say left, right, and straight plainly."
 tags: [daily, career, english]
+interview:
+  prompt: "Your cab driver is taking the main road past your society. In 45 seconds, redirect him to the gate using a landmark, a turn, and where to stop."
+  junior: "Brother, not here, go there side only, my home is near that place."
+  senior: "Please take the next left, not the main road. Go straight past the blue board, then stop at the society gate on your right — I will get down there, not on the main road."
 ---
 
 ## Introduction

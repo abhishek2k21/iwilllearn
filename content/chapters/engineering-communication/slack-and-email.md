@@ -5,6 +5,10 @@ section: engineering-communication
 code: none
 description: "Refunds slow hain, down nahi. Queue dekh raha hoon. Update 5 baje. Chat chhota. Email jab decision ya record chahiye. Dono mein pehli line kaam."
 tags: [communication, career, english]
+interview:
+  prompt: "Say this in 90 seconds: refunds are slow but not down, you are checking the queue, and you will update by 5 pm. Give the Slack message, then say when you would switch to email instead."
+  junior: "Hi team, refunds are having some issue and are slow right now. I am looking into it and will update once it is resolved. Please wait for some time, sorry for the inconvenience."
+  senior: "On Slack I lead with the fact: refunds are slow, not down; I am checking the queue and will update by 5 pm. Short, no apology essay. I switch to email when a decision or a permanent record is needed, because chat scrolls away and nobody can find the decision later."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I will say both sides, then swap tomorrow Say both sides, then swap tomorrow. Practice alone: one side today, the other tomorrow. Write the scene: place, who, what you need. Four lines each side."
 tags: [practice, career, english]
+interview:
+  prompt: "HR asks how you practise difficult conversations alone. Explain how you set up a scene, play both sides, and swap sides the next day."
+  junior: "I just speak English alone in room and imagine some conversation. Sometimes I speak both person lines and it becomes confusing, so I stop practice."
+  senior: "I write a small scene first: the place, who is speaking, and what each person wants. I play one side today with four lines each, and tomorrow I swap sides, so I practise both asking and answering."
 ---
 
 ## Introduction

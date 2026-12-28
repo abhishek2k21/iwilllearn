@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Order chaalees minute late hai. Refund chahiye. Fact, phir ask. Kuch toota, maafi, complaint, tech, ghar. Har baat mein do lines: kya hua, ab kya chahiye. Needful mat bolo."
 tags: [phrases, career, english]
+interview:
+  prompt: "Using repair phrases, handle a late order in 60 seconds: two lines only — what happened, and what you need now, without saying do the needful."
+  junior: "Order is late, please do the needful at the earliest and revert back to me on priority basis."
+  senior: "My order is forty minutes late, and my lunch break is over. I need either a refund or a clear delivery time in the next five minutes, please."
 ---
 
 ## Introduction

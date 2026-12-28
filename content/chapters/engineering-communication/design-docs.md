@@ -5,6 +5,10 @@ section: engineering-communication
 code: none
 description: "Problem, do options, decision, aur kya nahi karenge. Design doc tab jab do hafte se zyada kaam ho ya rollback mehnga ho. Chhoti bug ke liye ticket kaafi hai."
 tags: [communication, career, english]
+interview:
+  prompt: "In 90 seconds, pitch when you would write a design doc instead of just starting to code, using a change that will take three weeks and is hard to roll back. Say what sections the doc must have."
+  junior: "For big features we should make a design document first so everyone understands. It will have the design and the implementation details, and then we can start coding after approval."
+  senior: "I write a doc when the work runs past about two weeks or rollback is expensive, not for a small bug fix. It states the problem, two real options with trade-offs, the decision, and explicitly what we will not build, so reviewers argue about the choice before three weeks of code depends on it."
 ---
 
 ## Introduction

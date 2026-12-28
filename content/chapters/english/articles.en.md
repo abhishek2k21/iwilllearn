@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I raised a bug This is a first mention of a bug, so a is enough. When both people know which bug, use the. A and an are for a first mention or for one of a type. The is for the one both people can point to. Some nouns take no article: I work on payments. Do not say I work on the payments unless you mean one specific program."
 tags: [grammar, career, english]
+interview:
+  prompt: "In an interview, describe in 60 seconds a bug you found yesterday and the fix you shipped, choosing a, an, the, or no article correctly each time."
+  junior: "I found bug in payment page and I fixed bug, now payment is working fine."
+  senior: "I found a bug on the payment page yesterday — a user could pay twice. I fixed the bug this morning, and payments are working normally again, so the release can go out today."
 ---
 
 ## Introduction

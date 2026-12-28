@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Kabir, Pune, tester. Blocker refund test. Do scripts, ek intro ek standup. Teen scripts yaad rakho: intro, standup, bug report. Har ek char lines se chhota. Apne facts se bharo."
 tags: [practice, career, english]
+interview:
+  prompt: "Give your thirty-second intro, then one standup update with a blocker, then report a refund bug in two lines. Keep each script short and in order."
+  junior: "Myself Kabir, I am from Pune side and working as tester. Yesterday I did some testing, today also testing, one blocker is there. Refund is not working properly, please check it."
+  senior: "I am Kabir, a tester based in Pune. Yesterday I finished the payment tests; today I am on refunds, and my blocker is the refund test data. The bug: refunds above 1,000 rupees fail with a timeout, every time."
 ---
 
 ## Introduction

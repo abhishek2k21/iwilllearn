@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I subject hai, sent verb hai, release noun hai. Kaam pe yahi teen kaafi hain shuruat ke liye. Part of speech shabd ka job hai, uski spelling nahi. Release noun bhi hai, The release went out, aur verb bhi, We release on Friday. Sentence mein job dekho."
 tags: [grammar, career, english]
+interview:
+  prompt: "Explain in 60 seconds, with one work sentence, how release can be both a noun and a verb, and name the subject and verb in your sentence."
+  junior: "Release means release only, in sentence words are just words, grammar is not important for speaking."
+  senior: "In 'I sent the release note', I is the subject and sent is the verb, and release describes the note. But in 'we release on Friday', release is the verb itself. The job of the word decides what it is."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Last March checkout failed for an hour. I rolled it back Last March, checkout failed for an hour. You rolled it back. Past tense. Forty-five to sixty seconds. Situation, problem, action, result. One number. You can be the actor without hiding the team. This is your story, not a private incident report from a company."
 tags: [expert, career, english]
+interview:
+  prompt: "Tell a 45-second story about a checkout failure last March: situation, problem, your action, and the result with one number. Credit the team too."
+  junior: "One time checkout was failing for long time and everyone was tensed. Then somehow we fixed it and after that it became okay and users were happy also."
+  senior: "Last March, checkout failed for almost an hour during peak traffic. I rolled back the release while a teammate watched the error rate. Errors fell to zero in ten minutes, and we later found the bad config that caused it."
 ---
 
 ## Introduction

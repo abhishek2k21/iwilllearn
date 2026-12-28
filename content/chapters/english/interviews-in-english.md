@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Abhi nahi pata. Kaise dhoondhunga, woh bolta hoon. Khamoshi nahi. Yeh chapter language ka hai. Content interview-prep course mein hai. Yahan 4 line intro, ek minute ki story, aur na-jaane ki line."
 tags: [expert, career, english]
+interview:
+  prompt: "An interviewer asks something you do not know. Respond in 60 seconds without silence: say what you do not know yet and how you would find out."
+  junior: "Sorry sir, I don't know this topic. Next question please, I have not studied this one."
+  senior: "I do not know that yet, and I would rather say so than guess. Here is how I would find out: I would check the logs first, then the documentation, and test my fix on staging before touching production."
 ---
 
 ## Introduction

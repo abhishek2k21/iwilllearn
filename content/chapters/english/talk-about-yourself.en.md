@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I am Kabir. I work in Pune as a software tester Name, city, and work. Stop at four lines unless they ask for more. A recruiter, a neighbour, or a new teammate. Not a life story. One line on the current project."
 tags: [daily, career, english]
+interview:
+  prompt: "A recruiter says, tell me about yourself. Give name, city, current work, and one line on your project, then stop and let them ask the next question."
+  junior: "Myself Abhishek, I am from Bihar side originally, then I studied, then many things happened, and currently I am doing job and also learning many technologies in free time also."
+  senior: "I am Abhishek, based in Bengaluru, and I work as a Java backend developer. Right now I am building a Spring Boot service with JWT security. Happy to go deeper on any part of that."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "How is your week going? Ask about the week. Pick one line from the bank. Do not read the whole list aloud. This bank is for people: hello, names, work, energy, a boundary, and goodbye. Look at the listener, then pick one line."
 tags: [phrases, career, english]
+interview:
+  prompt: "Using people phrases, greet a new teammate in 60 seconds: hello, your name, your work, one honest line about being tired, and a warm goodbye."
+  junior: "Hello, myself new here, I do coding work, I am very tired today, okay bye then."
+  senior: "Hi, I am Abhishek — I work on the payments team. Honestly, I am a bit tired today after the release, but it is good to meet you. Let us catch up properly tomorrow."
 ---
 
 ## Introduction

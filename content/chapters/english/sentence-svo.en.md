@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I sent the build Who, then what they did, then the thing. That is the usual order of an English statement. Hindi can move pieces around. An English statement puts the doer first. I the build sent is a translation, and the listener is left waiting for the verb."
 tags: [grammar, career, english]
+interview:
+  prompt: "Describe what you did yesterday in three clear statements. Keep the doer first, then the action, then the thing, so the listener never waits for the verb."
+  junior: "Yesterday the build I sent, and the report also I finished, and to my manager the update I gave in the evening time."
+  senior: "Yesterday I sent the build, finished the report, and gave my manager the update in the evening. Each line starts with who did it, so there is no confusion."
 ---
 
 ## Introduction

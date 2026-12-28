@@ -5,6 +5,10 @@ section: english
 code: none
 description: "What we need is a rollback, not a new feature The need is a rollback. The emphasis lands once. At this level you should be able to change tone, move stress to change meaning, and paraphrase when a word does not come."
 tags: [check, career, english]
+interview:
+  prompt: "In 90 seconds, argue that the team needs a rollback, not a new feature: shift your tone, stress the key word, and paraphrase one word you forget."
+  junior: "We need rollback only, feature not now, that thing for going back to old version, please understand my point."
+  senior: "What we need is a rollback, not a new feature. By rollback I mean going back to the previous working version — the one users were happy with yesterday. Features can wait until payments are stable again."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Cache ko cash ki tarah bolo, queue ko letter Q ki tarah. Yeh shabd meetings mein roz aate hain. Galat sound pe log doosra shabd sunte hain. IPA yahan nahi hai. Sound ko ordinary words se describe kiya hai."
 tags: [advanced, career, english]
+interview:
+  prompt: "Explain a caching issue on a call using cache, queue, and schema. Pronounce each word the way the team expects, so nobody hears a different word."
+  junior: "The catch is full and the kue is growing, and the shema also changed yesterday, so requests are becoming very slow from morning itself."
+  senior: "The cache is full and the queue is growing, and the schema changed yesterday, so requests have been slow since morning. I will clear the cache and watch the queue for an hour."
 ---
 
 ## Introduction

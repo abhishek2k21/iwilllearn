@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Project ne nightly run chaalees se atharah kiya. Ek result. Teen scripts: project, HR, client. Project mein problem action result. HR mein notice aur city. Client mein status aur ask."
 tags: [practice, career, english]
+interview:
+  prompt: "Walk through your project in problem, action, result order, then answer HR on notice period and city, then give a client status with one clear ask."
+  junior: "My project is very good project, we did many things in it and it became fast. My notice period is there, and city is Pune. Client side everything is going fine, please approve."
+  senior: "Our nightly run took forty minutes, so I parallelised the test suites and brought it down to eighteen. My notice period is thirty days, and I am based in Pune. For the client: testing is on track, and I need sign-off on the scope by Friday."
 ---
 
 ## Introduction

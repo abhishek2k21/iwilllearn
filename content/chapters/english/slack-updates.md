@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Impact, ab kya kar rahe ho, agli update kab. Teen lines. WhatsApp ya team chat pe yahi shape. Lambi kahani nahi. Link agar ho. Sawal alag line mein."
 tags: [expert, career, english]
+interview:
+  prompt: "Post a Slack update during an incident: impact first, what you are doing now, and when the next update comes. Three short lines, no long story."
+  junior: "Hi all, actually there is some issue happening from morning and we are checking many things and logs also and team is working very hard, will update soon please wait."
+  senior: "Impact: checkout is failing for about 5 percent of users. Now: we are rolling back the last deploy. Next update: in 30 minutes, or sooner if errors drop."
 ---
 
 ## Introduction

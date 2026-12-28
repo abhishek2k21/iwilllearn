@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Please drop me at the gate, not on the main road The drop is the gate, not the main road. Change the place name for your own city. Cab, bus, shop, food, address. Put in your own landmark. Change the blue board to the colour of your own gate."
 tags: [phrases, career, english]
+interview:
+  prompt: "Using city phrases, tell a cab driver in 45 seconds where to stop, ask a shopkeeper the price, and give your address with a landmark."
+  junior: "Stop here only, how much for this thing, my house is near that big building side only."
+  senior: "Please stop at the gate, not on the main road. Excuse me, how much is this one? My address is near the blue board, opposite the pharmacy — the gate with the green board."
 ---
 
 ## Introduction

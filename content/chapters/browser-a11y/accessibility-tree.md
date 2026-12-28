@@ -5,6 +5,10 @@ section: browser-a11y
 code: js
 description: "Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Node ka role, name, aur state hota hai. Hidden node absent hai. Bina role ke generic hai. Div button nahi banta. Render tree pixels ke liye hai, yeh tree naam ke liye."
 tags: [a11y, tree, role, name]
+interview:
+  prompt: "A screen reader announces a clickable div as just text. In 90 seconds: explain the accessibility tree, role, name and state, and the fix."
+  junior: "Browser builds accessibility tree from DOM for screen readers. Each node has role, name and state. Div has no button role, so screen reader does not announce it as button. Use real button element."
+  senior: "Alongside the render tree for pixels, the browser builds an accessibility tree where each node exposes role, accessible name and state; a plain div is generic, so assistive tech cannot announce or operate it as a button. The fix is a native button element, which brings role, focus and keyboard behaviour for free."
 ---
 
 ## Introduction

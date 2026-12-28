@@ -5,6 +5,10 @@ section: elk
 code: none
 description: "Filebeat file padh kar bhejta hai. Logstash beech mein filter laga sakta hai. localhost example hai."
 tags: [filebeat, logstash, beats, logging]
+interview:
+  prompt: "Logs sit on 30 servers and grep over SSH is your only search. In 90 seconds: explain Filebeat and Logstash roles, and what you would not ship."
+  junior: "Filebeat runs on each server, reads log files and ships them to Elasticsearch or Logstash. Logstash filters and parses in middle. We should not ship secrets or very huge debug logs."
+  senior: "Filebeat is a lightweight shipper tailing files with backpressure and at-least-once delivery; Logstash optionally parses and enriches in the middle before indexing. I ship structured JSON directly when possible to skip parsing cost, and drop health-check noise and secrets at source, because every shipped gigabyte is indexed, stored and paid for."
 ---
 
 ## Introduction

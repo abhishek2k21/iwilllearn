@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Release pe wapas jaana hai. 4 baje baat karte hain. Band karo, door mat patko. Reason, next time, goodbye. I have to go abhi ke liye. Let us talk at 4 agla point."
 tags: [daily, career, english]
+interview:
+  prompt: "A colleague keeps chatting while your release is waiting. Close the conversation in 30 seconds with a reason, a next time, and a clean goodbye."
+  junior: "Okay okay, I have to go now, bye bye, we will see later sometime maybe."
+  senior: "I would love to continue, but I have to get back to the release now. Let us talk properly at four — I will come to your desk. Thanks for understanding, bye for now."
 ---
 
 ## Introduction

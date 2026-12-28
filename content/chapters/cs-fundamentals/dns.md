@@ -6,6 +6,10 @@ description: "DNS human-readable domain names ko IP addresses mein badalta hai. 
 tags: [dns, a-record, nxdomain, ttl]
 template: concept
 code: none
+interview:
+  prompt: "You changed a server IP and some users still reach the old one hours later. In 90 seconds: explain resolver, root, TLD, authoritative, and TTL."
+  junior: "DNS converts domain name to IP address. Resolver asks root, then TLD, then authoritative server. Answer is cached for TTL time, so old IP stays until TTL expires. Lower TTL before migration."
+  senior: "A recursive resolver walks root, TLD and authoritative nameservers, then caches the answer for its TTL, which is why users keep the old IP until expiry. Before a migration I lower TTL to 60 seconds a day ahead, accepting more query load, then raise it back; some resolvers ignore TTL, so overlap both servers."
 ---
 
 ## Why it matters

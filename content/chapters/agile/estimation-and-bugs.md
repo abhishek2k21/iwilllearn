@@ -6,6 +6,10 @@ description: "Points size ko purane kaam se compare karte hain. Severity batati 
 tags: ["points", "severity", "priority"]
 code: none
 template: concept
+interview:
+  prompt: "A manager converts story points into hours and demands every bug fixed first. In 90 seconds: explain points, and severity versus priority."
+  junior: "Story points compare relative size with past work, not exact hours. Severity means how bad bug impact is, priority means when we fix it. A severe bug in unused feature can be low priority."
+  senior: "Points are relative size against reference stories, capturing effort, complexity and uncertainty; converting them to hours destroys the honesty that makes them useful. Severity is impact, a crash is severe, while priority is fix order, so a severe bug in a dead feature waits behind a minor bug blocking checkout revenue."
 ---
 
 ## Why it matters

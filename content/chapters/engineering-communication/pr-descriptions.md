@@ -5,6 +5,10 @@ section: engineering-communication
 code: none
 description: "Kya, kyun, kaise test. Tax bug ne do baar charge kiya. Tests PR mein hain. Title mein problem. Body mein why aur test steps. Screenshot tab jab UI ho."
 tags: [communication, career, english]
+interview:
+  prompt: "In 90 seconds, walk an interviewer through the PR description you would write for a fix where a tax bug charged some customers twice. Cover the title, the why, and how you tested it."
+  junior: "Title is fix tax bug. In description I will write that I fixed the tax calculation issue and all test cases are passing, please review and merge it when you get time."
+  senior: "My title names the problem, not the file: stop double tax charge on retried checkout. The body gives the why in two lines, then how I tested it: a regression test reproducing the double charge, the full checkout suite green, and a screenshot only if UI changed. A reviewer should verify it in five minutes."
 ---
 
 ## Introduction

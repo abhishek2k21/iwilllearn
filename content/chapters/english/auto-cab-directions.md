@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Society ke gate pe utaro, main road pe nahi. Auto, Ola, ya Uber. Destination, landmark, aur payment. Left, right, straight seedhe bolo."
 tags: [daily, career, english]
+interview:
+  prompt: "Your cab driver is taking the main road past your society. In 45 seconds, redirect him to the gate using a landmark, a turn, and where to stop."
+  junior: "Brother, not here, go there side only, my home is near that place."
+  senior: "Please take the next left, not the main road. Go straight past the blue board, then stop at the society gate on your right — I will get down there, not on the main road."
 ---
 
 ## Introduction

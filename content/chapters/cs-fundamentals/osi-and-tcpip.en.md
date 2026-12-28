@@ -6,6 +6,10 @@ description: "OSI is a seven-layer reference map while the real internet runs on
 tags: [osi, tcpip, layers, network]
 template: concept
 code: none
+interview:
+  prompt: "A junior memorised seven OSI layers but cannot debug a failed request. In 90 seconds: map OSI to the real TCP/IP stack and debug by layer."
+  junior: "OSI has seven layers, TCP/IP has four layers and is what internet actually uses. Headers are added at each layer when sending and removed when receiving. We debug from physical up to application layer."
+  senior: "OSI is a seven-layer reference map; the internet runs four-layer TCP/IP, link, internet, transport, application, encapsulating headers at each hop. For debugging I walk the stack: link and IP reachability first, then port and TLS, then HTTP, because an application error message is useless if packets never arrive."
 ---
 
 ## Why it matters

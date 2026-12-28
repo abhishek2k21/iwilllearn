@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Sorry I am late. I will send the note by three Sorry you are late. The note goes by three. Sorry plus the next step. Make the apology specific. Make the thanks specific. Thanks for reviewing the pull request. Do not stack sorry sorry."
 tags: [daily, career, english]
+interview:
+  prompt: "You joined standup ten minutes late and a teammate reviewed your pull request. In 60 seconds, apologise with a next step and thank them specifically."
+  junior: "Sorry sorry, I am late only. And thanks for everything you did for me."
+  senior: "Sorry I am late — I will send my update note by three so nobody has to wait on me. And thank you for reviewing the pull request so carefully; your comment on the retry logic saved me a bug."
 ---
 
 ## Introduction

@@ -6,6 +6,10 @@ description: "A workflow YAML file has a trigger, a job, and steps. The runner i
 tags: ["github-actions", "workflow", "runner"]
 code: none
 template: concept
+interview:
+  prompt: "Your team wants CI on every pull request with no server to maintain. In 90 seconds: explain trigger, job, steps and runner in GitHub Actions, and one cost or security trap."
+  junior: "We create a workflow YAML file, it triggers on pull request, jobs run on GitHub runner and steps checkout code and run tests. It is easy because no server maintenance from our side."
+  senior: "A workflow YAML declares the trigger, jobs and steps; GitHub-hosted runners execute them on fresh VMs, so nothing to patch. I pin third-party actions to commit SHAs, give the token least-privilege permissions, and cache dependencies, because an unpinned action is unreviewed code with repo access and uncached builds burn paid minutes."
 ---
 
 ## Why it matters

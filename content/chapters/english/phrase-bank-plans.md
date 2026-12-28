@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Thursday 7 baje chalega? Din aur time badal dena. Ek option do, ruko, phir confirm. Teen din ek saans mein mat ginao. Backup ek rakho."
 tags: [phrases, career, english]
+interview:
+  prompt: "Using plan phrases, fix a plan with a friend in 45 seconds: one option, a pause, one backup, and a final confirmation."
+  junior: "Let us meet Monday or Tuesday or Wednesday, morning or evening, anywhere you say, confirm fast please."
+  senior: "Shall we meet on Thursday at seven near the metro station? If that is difficult, Saturday morning also works for me. Thursday at seven, then — confirmed?"
 ---
 
 ## Introduction

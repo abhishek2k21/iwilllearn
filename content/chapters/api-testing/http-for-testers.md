@@ -6,6 +6,10 @@ description: "HTTP response mein status code aur body hote hain. 2xx accept hai,
 tags: ["http", "status"]
 code: java
 template: concept
+interview:
+  prompt: "Your API suite passes on 200s but production clients still fail. In 90 seconds: how do status families guide your test design, and what do you assert beyond the code?"
+  junior: "2xx means success, 4xx means client mistake and 5xx means server problem. I will check status code is 200 for positive cases and 400 for negative cases."
+  senior: "I design by family: 2xx for accepted work, 4xx for client rejects the caller can fix, 5xx for server faults that should page someone. Each case asserts status plus body, because a 200 with an error payload or a 400 with the wrong field name still breaks clients. I add one case per family boundary, e.g. 201 on create versus 200 on read, so a refactor returning the wrong success code fails loudly."
 ---
 
 ## Why it matters

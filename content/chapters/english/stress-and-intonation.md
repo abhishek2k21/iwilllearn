@@ -5,6 +5,10 @@ section: english
 code: none
 description: "BUILD pe zor. Matlab notes nahi, build bheji. Word stress: de-VEL-op, zor vel pe. Record noun RE-cord, verb re-CORD. Sentence stress meaning badalta hai. I SENT the build matlab kisi aur ne nahi. I sent the BUILD matlab notes nahi."
 tags: [advanced, career, english]
+interview:
+  prompt: "Your manager mishears whether you sent the build or the notes. Repeat the line with stress on the right word so the meaning is unmistakable."
+  junior: "I sent the build only, I am telling same thing from that time. Build, notes, both are different, please understand my point properly."
+  senior: "I sent the BUILD, not the notes. The build is with the testing team now, and I will send the notes separately after lunch."
 ---
 
 ## Introduction

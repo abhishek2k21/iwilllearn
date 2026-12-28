@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Good morning. Barah minute, phir sawal. Time bolo, phir rakho. Ek insaan ko dekh kar bolo, poora room nahi. Comma pe ruko. Aakhri line wahi ask dobara. Nervous sorry se mat kholo."
 tags: [expert, career, english]
+interview:
+  prompt: "You are opening a twelve-minute talk to a new team. Say how long you will speak, when questions come, and your first point, without starting with an apology."
+  junior: "Sorry, I am not very good at speaking, so please adjust. I will talk for some time about our process and you can ask anything in between only."
+  senior: "Good morning. I will speak for twelve minutes, and then I will take your questions. My first point is simple: our review process is slow because approvals wait too long, and I will show you the numbers."
 ---
 
 ## Introduction

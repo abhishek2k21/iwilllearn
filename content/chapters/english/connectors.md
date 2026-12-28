@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However naya sentence shuru karta hai. Then order. For example example."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Explain in 90 seconds why the release was held, using so for the result, because for the reason, although for contrast, and however to start a new sentence."
+  junior: "Tests failed, release stopped, team worked, build passed, we shipped, everything finished."
+  senior: "The refund tests failed, so we held the release. We held it because users could be charged twice. Although the fix was small, it touched payments. However, the build is green now, so we can ship this evening."
 ---
 
 ## Introduction

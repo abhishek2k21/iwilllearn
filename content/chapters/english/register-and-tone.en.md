@@ -5,6 +5,10 @@ section: english
 code: none
 description: "We have paused the release while we fix checkout The release is paused while checkout is fixed. A calm line for a client. The fact stays. The tone changes. Teammate: The build is red. Manager: The tests are failing, so I have held the release. Client: We found a problem in checkout, and we have paused the release while we fix it."
 tags: [advanced, career, english]
+interview:
+  prompt: "A release is held because checkout tests are failing. Say it three ways in your head and give the client version: calm, factual, with what happens next."
+  junior: "The build is red and tests are failing, so release is stopped. We are fixing it, do not worry, it will be done soon only."
+  senior: "We found a problem in checkout during testing, so we have paused the release while we fix it. I will confirm the new time by 4 p.m. today, and nothing changes on your side until then."
 ---
 
 ## Introduction

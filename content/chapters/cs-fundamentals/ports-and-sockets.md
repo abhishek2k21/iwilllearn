@@ -6,6 +6,10 @@ description: "IP machine ko pehchaanta hai aur port us machine par chal rahi ser
 tags: [port, socket, listen, ephemeral]
 template: concept
 code: none
+interview:
+  prompt: "Thousands of users connect to your server on port 443 at once. In 90 seconds: how does the OS tell connections apart, and when do ports run out?"
+  junior: "IP address identifies machine, port identifies service on machine. Each connection is identified by source IP, source port, destination IP and destination port together. So many users can share server port 443."
+  senior: "A socket pair, source IP and port plus destination IP and port, uniquely identifies each TCP connection, so one listening port 443 serves thousands of clients. Ports run out on the client side making many outbound connections, roughly 64k per destination, which is why connection pooling matters between services."
 ---
 
 ## Why it matters

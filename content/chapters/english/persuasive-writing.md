@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Release roko kyunki refund test red hai. Claim, reason. Claim, reason, example, ask. Char lines. Feeling aakhri mein nahi, fact beech mein."
 tags: [expert, career, english]
+interview:
+  prompt: "Persuade your manager in 90 seconds to hold the release: claim, one reason, one example, and a clear ask, with feeling kept last."
+  junior: "Sir please hold release, I am feeling very tensed, if something happens then what will we do, please sir."
+  senior: "We should hold the release. The refund test is still red, and in staging two users were charged twice. My ask is one day: let us fix it tonight and ship tomorrow with a green build."
 ---
 
 ## Introduction

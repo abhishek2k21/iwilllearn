@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Token reset: Settings, Security, Reset. Reader kya kare, woh likho. Steps order mein. Known words. Reader ke action se shuru. This can be done by the user if required mat likho."
 tags: [expert, career, english]
+interview:
+  prompt: "Write two spoken lines for a help page: how a user resets their token, step by step, starting with what the reader should do. No passive filler."
+  junior: "Token reset can be done by the user if required by going to settings page and there one option is available for doing the reset process."
+  senior: "To reset your token, open Settings, choose Security, then select Reset token. Copy the new token immediately, because the old one stops working at once."
 ---
 
 ## Introduction

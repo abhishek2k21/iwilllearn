@@ -6,6 +6,10 @@ description: "Collection requests ki named list hai. Folder ek job ko group kart
 tags: ["postman", "collection"]
 code: java
 template: concept
+interview:
+  prompt: "A teammate cannot run your Postman requests in the right order. In 90 seconds: how do you structure a collection so login, create, and verify run repeatably for anyone?"
+  junior: "I will save all requests in one collection and share it. They can run requests one by one in the order I tell them on call."
+  senior: "I group by job into folders, because folder order is run order: auth first, then create, then read-back, with ids passed through collection or environment variables instead of copy-paste. Each request carries its own tests so a green run means assertions passed, not just calls sent. Secrets stay in the environment, never exported in the collection JSON, so sharing the file cannot leak a token."
 ---
 
 ## Why it matters

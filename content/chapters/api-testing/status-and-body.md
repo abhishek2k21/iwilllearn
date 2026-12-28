@@ -6,6 +6,10 @@ description: "Status aur body ek response ke do checks hain. Status 200 ho aur s
 tags: ["status", "body"]
 code: none
 template: concept
+interview:
+  prompt: "An order endpoint returns 200 with state draft when the test expected paid. In 90 seconds: why is asserting status alone dangerous, and how do you structure the two checks?"
+  junior: "Status 200 means API is working fine. If state is draft, that is backend logic issue, we will check manually and raise bug if needed."
+  senior: "Status answers whether the call was accepted; body answers whether the business result is right, so I assert both on every response with a matcher per path. A 200 carrying draft fails the paid assertion, which is exactly the silent-corruption case status-only suites miss. I keep expected values from the test's own setup data, not copied from a previous response, otherwise the test just agrees with whatever the server said."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "The tests failed, so I held the release The tests failed, and that is why the release was held. So shows the result. So shows the result. Because shows the reason. Although shows contrast, without a following but. However starts a new sentence. Then shows order. For example marks an example."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Explain in 90 seconds why the release was held, using so for the result, because for the reason, although for contrast, and however to start a new sentence."
+  junior: "Tests failed, release stopped, team worked, build passed, we shipped, everything finished."
+  senior: "The refund tests failed, so we held the release. We held it because users could be charged twice. Although the fix was small, it touched payments. However, the build is green now, so we can ship this evening."
 ---
 
 ## Introduction

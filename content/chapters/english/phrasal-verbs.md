@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Lunch ke baad bug dekhunga. Look into matlab investigate. Phrasal verb verb plus chhota shabd hai, milke naya matlab. Look into, call back, roll back, figure out, pick up, follow up. Har ek ko ek kaam ki line mein rakho."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Update your manager in 60 seconds using look into, call back, roll back, figure out, and follow up, each tied to a real task."
+  junior: "I will see the bug after lunch and I will do phone to client and old version will come again."
+  senior: "I will look into the bug after lunch and figure out why the refund failed. If needed, we will roll back the build. I will call the client back by five and follow up on email after that."
 ---
 
 ## Introduction

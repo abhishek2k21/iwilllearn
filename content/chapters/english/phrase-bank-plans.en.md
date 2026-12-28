@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Does Thursday at 7 work? Thursday at 7. Change the day and the time for your own plan. Offer one option, wait, then confirm. Do not list three days in one breath. Keep one backup."
 tags: [phrases, career, english]
+interview:
+  prompt: "Using plan phrases, fix a plan with a friend in 45 seconds: one option, a pause, one backup, and a final confirmation."
+  junior: "Let us meet Monday or Tuesday or Wednesday, morning or evening, anywhere you say, confirm fast please."
+  senior: "Shall we meet on Thursday at seven near the metro station? If that is difficult, Saturday morning also works for me. Thursday at seven, then — confirmed?"
 ---
 
 ## Introduction

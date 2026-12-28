@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Sent ka t aur results ka s clearly. Accent mitane ki zaroorat nahi. Indian accent theek hai. Goal yeh hai ki doosra sheher wala teammate pehli baar mein shabd pakde. Ending, consonant cluster, aur stress. Film accent copy mat karo."
 tags: [advanced, career, english]
+interview:
+  prompt: "On a call with a teammate in another city, say in 30 seconds that you sent the test results and the build passed, keeping every word ending clear."
+  junior: "I send test result and build is pass, please check it once."
+  senior: "I sent the test results, and the build passed. Please check the last two lines — the refund test is still red, so I have not merged it yet."
 ---
 
 ## Introduction

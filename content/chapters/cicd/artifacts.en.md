@@ -6,6 +6,10 @@ description: "An artifact is the saved file. You build once, and deploy uses tho
 tags: ["artifact", "jenkins", "archive"]
 code: none
 template: concept
+interview:
+  prompt: "Production is running a jar nobody can reproduce because each environment rebuilds from source. In 90 seconds: how do build artifacts fix this, and what do you store with them?"
+  junior: "We will save the jar file after build and use same jar for deploy. Then staging and production both get same file. We should keep old artifacts also for rollback if needed."
+  senior: "Build once, promote the same immutable bytes: the pipeline stores the jar with its commit SHA and checksum, and every environment deploys that exact artifact. Rebuilding per environment can pull a different dependency and silently change behaviour; retention of the last 10 artifacts makes rollback a redeploy, not a rebuild under pressure."
 ---
 
 ## Why it matters

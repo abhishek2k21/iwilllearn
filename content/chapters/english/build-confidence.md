@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Aaj ek asli baat, phir ruk jao. Das record nahi. Confidence bolne se aati hai, sochne se nahi. Ek chhoti baat: chai, cab, standup ki ek line. Uske baad ek note: kya clear tha."
 tags: [fluency, career, english]
+interview:
+  prompt: "HR asks how you are improving your spoken English. Answer in 60 seconds with one small real action you took today, not a big promise."
+  junior: "I am daily thinking to speak English but I feel shy, so from tomorrow I will speak full day."
+  senior: "Confidence comes from speaking, not from thinking about it, so today I gave my standup update in English — just one clear line about my blocker. It was not perfect, but it was understood, and tomorrow I will do the same again."
 ---
 
 ## Introduction

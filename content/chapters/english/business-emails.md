@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Friday 4 baje ka demo confirm kar raha hoon. Pehli line kaam hai. Subject mein kaam. Pehli line mein ask ya confirm. Ek context sentence. Deadline. Thank you. Dear Sir aur hope this finds you well ki zaroorat nahi."
 tags: [expert, career, english]
+interview:
+  prompt: "Write aloud, in 60 seconds, an email confirming Friday's four o'clock demo: subject with the task, first line with the ask, one context line, and a deadline."
+  junior: "Dear Sir, hope this finds you well. Actually regarding demo and all, please kindly do the needful at your end."
+  senior: "Subject: Confirming Friday demo at four. Hi team, I am confirming our demo this Friday at four p.m. I will show the refund flow we fixed this week. Please share any points you want covered by Thursday evening. Thank you."
 ---
 
 ## Introduction

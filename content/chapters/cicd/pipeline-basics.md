@@ -6,6 +6,10 @@ description: "Pipeline ek fixed order hai. Fail hua step agla step rok deta hai,
 tags: ["pipeline", "ci", "cd"]
 code: none
 template: concept
+interview:
+  prompt: "Your team merges to main and deploys by hand, so releases break often. In 90 seconds: design the pipeline order, and explain why a failed step must stop everything after it."
+  junior: "We will make a pipeline that builds, tests and deploys automatically. If a test fails we can check the logs and fix it, then run again. This saves manual work and releases become faster."
+  senior: "Fixed order: compile, unit tests, package, then deploy, each stage gated on the previous exit code, so a red step never ships. I keep the pipeline under 10 minutes by parallelising tests, because a slow pipeline gets bypassed; delivery means a releasable artifact, deployment is a separate, deliberate step."
 ---
 
 ## Why it matters

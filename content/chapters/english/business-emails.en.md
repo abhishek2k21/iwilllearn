@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I am writing to confirm Friday's demo at 4 The first line confirms Friday's demo at 4. The job is in the first line. The subject names the work. The first line is the ask or the confirmation. One context sentence. A deadline. Thank you. You do not need Dear Sir or hope this finds you well."
 tags: [expert, career, english]
+interview:
+  prompt: "Write aloud, in 60 seconds, an email confirming Friday's four o'clock demo: subject with the task, first line with the ask, one context line, and a deadline."
+  junior: "Dear Sir, hope this finds you well. Actually regarding demo and all, please kindly do the needful at your end."
+  senior: "Subject: Confirming Friday demo at four. Hi team, I am confirming our demo this Friday at four p.m. I will show the refund flow we fixed this week. Please share any points you want covered by Thursday evening. Thank you."
 ---
 
 ## Introduction

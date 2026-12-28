@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Failed payment ke baare mein call kar raha hoon. Pehli line kaam hai. Hold, reference number, aur jo chahiye. Phone pe dheere bolo. Spell karo jab naam ho."
 tags: [daily, career, english]
+interview:
+  prompt: "Call your bank about a failed payment. In 90 seconds, state your purpose first, give the reference, and say exactly what you need from them."
+  junior: "Hello sir, actually my money is gone from account and payment also not done, please do something."
+  senior: "Hello, I am calling about a failed payment. The amount was debited, but the order did not go through. My reference number is on the message I received — could you check the status and tell me when the refund will reach my account?"
 ---
 
 ## Introduction

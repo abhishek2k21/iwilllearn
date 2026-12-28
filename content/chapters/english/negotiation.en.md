@@ -5,6 +5,10 @@ section: english
 code: none
 description: "If we can move the date to Thursday, I can keep the same scope Move the date, keep the scope. A trade, not a plea. Give one thing, take one thing. Date, scope, quality. Do not move all three. After you speak, stop. Hear their line."
 tags: [expert, career, english]
+interview:
+  prompt: "Your manager wants the same scope by Wednesday. Negotiate in 90 seconds: trade date against scope, change only one thing, then stop and listen."
+  junior: "Sir please, Wednesday is very difficult, team is tired, please understand, somehow we will try our best."
+  senior: "I can keep the full scope if we move the date to Thursday. Or we keep Wednesday and drop the report screen for now. I cannot do both safely — which matters more to the client?"
 ---
 
 ## Introduction

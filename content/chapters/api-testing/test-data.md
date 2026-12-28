@@ -6,6 +6,10 @@ description: "Test data woh row hai jo REST Assured khud laati hai. Doosra test 
 tags: ["test-data", "csvsource"]
 code: none
 template: concept
+interview:
+  prompt: "API tests pass alone but fail when run together because they share one card id. In 90 seconds: how do you give each test its own data and clean up safely?"
+  junior: "I will use one test card for all tests and run them in sequence. If data changes, I will update the id in the test code."
+  senior: "Each test creates its own row through the API or a fixture and passes the id as an argument, so no test reads another test's leftovers and order stops mattering. Unique names or amounts per run avoid collisions when CI runs in parallel. Cleanup deletes what the test created, but assertions never depend on cleanup succeeding; the trade-off is more setup calls, bought back by tests that can run in any order, twice in a row."
 ---
 
 ## Why it matters

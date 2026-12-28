@@ -5,6 +5,10 @@ section: elk
 code: none
 description: "KQL is the Kibana Query Language. The example is a filter, not a hit count."
 tags: [kibana, kql, search, logs]
+interview:
+  prompt: "During an incident you need only payment errors from the last hour. In 90 seconds: write the KQL thinking, field and value, and one common slip."
+  junior: "In Kibana we write KQL like service is payment and level is ERROR, and set time range to last one hour. Common slip is searching text field when exact keyword field should be used."
+  senior: "KQL filters field colon value, so service: payment and level: ERROR with a one-hour time picker narrows millions of lines to the incident slice. The common slip is querying an analysed text field for an exact id; I use the keyword sub-field, and save the working query so the next on-call starts from it."
 ---
 
 ## Introduction

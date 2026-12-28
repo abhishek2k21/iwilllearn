@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Aaj deploy karna hai. Need ke baad to plus verb. Kuch verbs ke baad ing: enjoy testing, finish writing, avoid deploying on Friday. Kuch ke baad to: want to test, need to deploy, decide to wait. Stop do meaning rakhta hai."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Tell your manager in 60 seconds what you enjoy doing, what you need to do today, and what you avoid doing on Fridays, with correct verb forms."
+  junior: "I enjoy to test and I need deploy today, and I avoid to deploy on Friday also."
+  senior: "I enjoy testing payment flows, and today I need to deploy the refund fix before four. I avoid deploying on Fridays, and I have finished writing the release note, so only the review is left."
 ---
 
 ## Introduction

@@ -6,6 +6,10 @@ description: "Controller schedule karta hai, agent steps chalata hai, aur label 
 tags: ["jenkins", "agent", "label"]
 code: none
 template: concept
+interview:
+  prompt: "Builds queue for 40 minutes because everything runs on the Jenkins controller. In 90 seconds: how do agents and labels fix this, and what must never run on the controller?"
+  junior: "We will add agent machines and controller will send jobs to them using labels. Then builds run in parallel and queue reduces. Controller only schedules work, agents run the actual steps."
+  senior: "The controller only schedules; labelled agents execute, so a linux-java17 label routes work to machines with that toolchain and builds parallelise across agents. Running jobs on the controller risks one build reading credentials or exhausting its disk, so I set its executor count to zero and treat agents as disposable, rebuilt from images."
 ---
 
 ## Why it matters

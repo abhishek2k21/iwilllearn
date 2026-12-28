@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Dobara, dheere. Poori meeting nahi, woh hissa jo miss hua. Repeat, spell, last part, confirm. Char tools. Haan mein sir hila ke pretend mat karo."
 tags: [fluency, career, english]
+interview:
+  prompt: "On a noisy client call you miss the deadline and a name. Ask in 30 seconds for only the missed part to be repeated, spelled, and confirmed."
+  junior: "Sorry, I did not understand anything. Please tell full meeting again slowly."
+  senior: "Sorry, I missed the last part. Could you repeat just the deadline, please? And could you spell that name for me? So that is Friday, four p.m. — did I get that right?"
 ---
 
 ## Introduction

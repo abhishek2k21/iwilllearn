@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Call pe spelling maangte waqt letter ka naam aur ek clear word bolo. Indian languages mein kai sounds ek jaise padhte hain, jaise v aur w, ya th aur t. Call pe naam, ticket id, aur time isi wajah se galat type ho jaata hai. Yahan accent mitane ki baat nahi hai. Clear sound ki baat hai."
 tags: [pronunciation, career, english]
+interview:
+  prompt: "On a call, the interviewer mishears your name and ticket number. Spell the name letter by letter with a clear word for each tricky letter, calmly."
+  junior: "My name is Vivek, V-I-V-E-K, and ticket number is W-452. I already told two times, please listen properly this time, it is very simple only."
+  senior: "Let me spell it slowly: V as in Victor, I, V as in Victor, E, K. The ticket is W as in Water, 452. Shall I repeat the number once more to be sure?"
 ---
 
 ## Introduction

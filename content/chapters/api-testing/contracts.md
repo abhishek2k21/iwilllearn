@@ -6,6 +6,10 @@ description: "Contract woh required keys aur allowed states hain jinpe client ti
 tags: ["contract", "enum"]
 code: none
 template: concept
+interview:
+  prompt: "The frontend breaks after a backend deploy even though every API test is green. In 90 seconds: what contract would you pin down, and how do you catch a renamed field or a new enum value before release?"
+  junior: "I will check the response has all the fields and the values are correct. If backend changes something, our tests will fail and we will inform the team."
+  senior: "I pin the consumer contract: required keys, types, and the closed set of allowed states like draft and paid, asserted with exact matchers, not contains, so a mystery state fails. Field order is not part of the contract, so I never assert it. Running the contract suite against the provider in CI catches a rename at merge time; the trade-off is updating the contract deliberately when the API legitimately evolves."
 ---
 
 ## Why it matters

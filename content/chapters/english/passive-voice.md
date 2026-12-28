@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Build noon pe deploy hui. Kaun kiya, is line mein zaroori nahi. Passive tab jab result zaroori ho aur doer unknown ho ya kam important ho. Active tab jab kaun kiya woh baat ho: Priya fixed the bug."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Report an incident in 60 seconds: use passive where the result matters and the doer is unknown, and active where who fixed it matters."
+  junior: "Build was deployed by me at noon and bug was fixed by Priya and error was seen by users also."
+  senior: "The build was deployed at noon, and an error was seen by some users soon after. Priya fixed the bug within an hour, so payments are normal again. Who deployed it matters less than the result."
 ---
 
 ## Introduction

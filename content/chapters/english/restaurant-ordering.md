@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Veg thali, kam teekha. Please ke saath. Restaurant ya Zomato pickup counter. Order, ek preference, bill. I will take one water mat bolo."
 tags: [daily, career, english]
+interview:
+  prompt: "You are at a restaurant counter with a client visiting from abroad. Order a veg thali, less spicy, ask for water, and ask for the bill politely."
+  junior: "Give one veg thali, less spicy, and I will take one water also. After that give bill fast, we have to go office also."
+  senior: "Could we have one veg thali, less spicy, please, and a bottle of water? When we finish, could you bring the bill, please? We need to leave by two."
 ---
 
 ## Introduction

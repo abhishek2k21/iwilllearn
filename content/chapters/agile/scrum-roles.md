@@ -6,6 +6,10 @@ description: "Product owner kaam ko order karta hai, team banati hai, aur scrum 
 tags: ["scrum", "product-owner", "scrum-master"]
 code: none
 template: concept
+interview:
+  prompt: "Your scrum master assigns tasks and approves leave like a manager. In 90 seconds: correct the three roles and who decides what."
+  junior: "Product owner decides priority of work, development team builds it, scrum master removes blockers and helps process. Scrum master is not boss, team self-organises and picks tasks themselves."
+  senior: "The product owner orders the backlog by value and owns the what; the developers own the how and pull work themselves; the scrum master coaches the process and clears blockers, with no authority over people or assignments. When one person plays manager, self-organisation dies and estimates become orders, which quietly kills honesty."
 ---
 
 ## Why it matters

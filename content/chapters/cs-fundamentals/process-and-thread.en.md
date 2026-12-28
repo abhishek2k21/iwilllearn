@@ -6,6 +6,10 @@ description: "A process owns an isolated virtual address space, while a thread k
 tags: [process, thread, os, stack]
 template: concept
 code: none
+interview:
+  prompt: "Your service needs 200 concurrent requests handled. In 90 seconds: compare process versus thread, what is shared, and the failure trade-off."
+  junior: "Process has separate memory space, thread shares heap with other threads of same process but has own stack. Threads are lighter and faster to create, but one crash can kill whole process."
+  senior: "A process owns an isolated virtual address space; threads inside it share the heap and file descriptors but keep private stacks and registers, so they are cheaper to create and communicate through memory. The trade-off is blast radius: a segfault in one thread kills the process, while processes isolate faults at higher memory cost."
 ---
 
 ## Why it matters

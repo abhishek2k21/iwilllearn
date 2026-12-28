@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Ek idea: refund test fail, release roki, chaar baje dubara. Teen lines, ek paragraph. Paragraph ek idea hai. Pehli line point. Beech mein fact ya example. Aakhri line next step. Naya topic aaya to naya paragraph."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Speak one paragraph in 60 seconds about the held release: first line the point, middle a fact, last line the next step, one idea only."
+  junior: "Release held, refund test, team lunch, login page, manager called, tomorrow maybe, many things happened today."
+  senior: "We held the release because the refund test is failing. Two users were charged twice in staging, so shipping now is risky. We will fix the test tonight and retry the release tomorrow at four."
 ---
 
 ## Introduction

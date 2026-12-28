@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I sent the BUILD The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means nobody else did. I sent the BUILD means not the notes."
 tags: [advanced, career, english]
+interview:
+  prompt: "Your manager mishears whether you sent the build or the notes. Repeat the line with stress on the right word so the meaning is unmistakable."
+  junior: "I sent the build only, I am telling same thing from that time. Build, notes, both are different, please understand my point properly."
+  senior: "I sent the BUILD, not the notes. The build is with the testing team now, and I will send the notes separately after lunch."
 ---
 
 ## Introduction

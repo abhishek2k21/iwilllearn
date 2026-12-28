@@ -5,6 +5,10 @@ section: english
 code: none
 description: "What is your best price for this? Ask for the best price. Polite and firm. A market or a shop. Ask the price, name your budget, decide. You do not need to shout. An online order is different. The price there is fixed."
 tags: [daily, career, english]
+interview:
+  prompt: "You are buying a bag in a market with a visiting colleague. Ask the price, state your budget politely, and decide without sounding rude or desperate."
+  junior: "What is price of this bag? Too much costly. Give in 500 only, otherwise I will go to other shop, they are giving very cheap there."
+  senior: "What is your best price for this bag? My budget is around 600 rupees. If you can meet me there, I will take it now; if not, I understand, and I will think about it."
 ---
 
 ## Introduction

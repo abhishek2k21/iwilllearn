@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I left at seven, the cab was late, and I still made the standup Left at seven, the cab was late, and you still made the standup. Past, three facts. At home or with a friend. Five sentences. One problem, one result. Not a live commentary."
 tags: [daily, career, english]
+interview:
+  prompt: "Tell the interviewer about your day yesterday in five past-tense sentences: one problem, what you did, and how it ended. No present-tense commentary."
+  junior: "Yesterday I am leaving at seven, cab is late, so I am running for standup, then I am working whole day and in evening I am reaching home tired."
+  senior: "I left at seven, but the cab was late, so I joined standup from the car. I finished the payment tests by lunch and helped a teammate with a failing build. I reached home by eight, and the release went out on time."
 ---
 
 ## Introduction

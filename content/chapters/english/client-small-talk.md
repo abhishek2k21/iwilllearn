@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Hafte kaise chal rahe hain. Phir kaam pe aao. 90 second. Client call ki shuruaat mein ek insaani line, phir agenda. Politics, salary, aur religion mat chhedo. Mazaak tabhi jab aap use explain kar sako."
 tags: [expert, career, english]
+interview:
+  prompt: "A client call starts and everyone is silent. Open with 90 seconds of small talk, then move smoothly to the agenda without touching salary or politics."
+  junior: "Hello sir, what is your salary there? Weather is also very hot here, anyway let us start meeting."
+  senior: "Hi, good to see you again. How has your week been so far? It has been raining here in Bengaluru every evening. Shall we start with the release update, then? I have three points and one decision for you."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Uske baad kya hua? Ek sawal, unki baat pe. Baat zinda rakhne ke liye unke aakhri fact pe ek sawal. Naya topic mat le aao jab tak woh khatam na karein."
 tags: [fluency, career, english]
+interview:
+  prompt: "A new teammate says they moved from Pune last month. Keep the conversation alive for 60 seconds with follow-up questions on their last fact, not new topics."
+  junior: "Oh, Pune. I like cricket. Do you watch movies? My favourite food is biryani, what about you?"
+  senior: "Oh, you moved from Pune last month — what brought you to Bengaluru? And how are you finding the commute so far? Have you settled into a place yet, or are you still house-hunting?"
 ---
 
 ## Introduction

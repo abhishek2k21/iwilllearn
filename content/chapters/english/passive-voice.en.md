@@ -5,6 +5,10 @@ section: english
 code: none
 description: "The build was deployed at noon The build went out at noon. The doer is not the point of this line. Use the passive when the result matters and the doer is unknown or less important. Use the active when who did it is the point: Priya fixed the bug."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Report an incident in 60 seconds: use passive where the result matters and the doer is unknown, and active where who fixed it matters."
+  junior: "Build was deployed by me at noon and bug was fixed by Priya and error was seen by users also."
+  senior: "The build was deployed at noon, and an error was seen by some users soon after. Priya fixed the bug within an hour, so payments are normal again. Who deployed it matters less than the result."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I will look into the bug after lunch After lunch you will investigate the bug. Look into means investigate. A phrasal verb is a verb plus a small word, with a meaning of its own. Look into, call back, roll back, figure out, pick up, follow up. Keep each one inside a work line."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Update your manager in 60 seconds using look into, call back, roll back, figure out, and follow up, each tied to a real task."
+  junior: "I will see the bug after lunch and I will do phone to client and old version will come again."
+  senior: "I will look into the bug after lunch and figure out why the refund failed. If needed, we will roll back the build. I will call the client back by five and follow up on email after that."
 ---
 
 ## Introduction

@@ -6,6 +6,10 @@ description: "REST Assured is a Java library that sends a request and checks the
 tags: ["rest-assured", "given-when-then"]
 code: none
 template: concept
+interview:
+  prompt: "You must move API checks from Postman into the Java CI build. In 90 seconds: how does a REST Assured test read, and where do its assertions give separate blame?"
+  junior: "REST Assured is a Java library for API testing. We write given when then and check status code. It is better than Postman because it runs in CI."
+  senior: "The chain reads given for setup like auth header and body, when for the call, then for assertions, so one method shows request and expectation together. Status and body get separate matchers, meaning a 200 with state draft fails only the state assert and blame stays precise. It sits on the test classpath and runs under Maven, so the trade-off versus Postman is slower authoring but a suite that gates every merge."
 ---
 
 ## Why it matters

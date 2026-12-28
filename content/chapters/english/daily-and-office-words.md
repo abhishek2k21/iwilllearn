@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Blocker ek line mein bolo. Lambi kahani nahi, rukawat ka naam. Yeh shabd roz kaam aate hain: standup, blocker, pull request, deadline, commute, receipt, appointment, refund, queue, shift. Har shabd ko ek line mein baandh ke rakho, list mein nahi."
 tags: [vocabulary, career, english]
+interview:
+  prompt: "In standup, give your update in 45 seconds using blocker, pull request, deadline, and queue naturally, one line each, no long story."
+  junior: "Yesterday I did work, today also work, some problem is there, somebody please see my code also."
+  senior: "Yesterday I finished the refund fix and raised the pull request. My blocker is the review queue — two requests are ahead of mine. If mine is reviewed by noon, I will meet the deadline."
 ---
 
 ## Introduction

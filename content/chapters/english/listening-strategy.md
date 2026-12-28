@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Aakhri hissa dheere dobara. Poori baat nahi, last part. Call pe shor hota hai. Pehle andaza lagao topic ka, phir verb pakdo, phir jo miss hua woh maango. Haan mein sir hila ke pretend mat karo."
 tags: [advanced, career, english]
+interview:
+  prompt: "On a noisy call you catch the topic but miss the verb and the date. Show in 45 seconds how you guess, catch the key word, and ask only for what you missed."
+  junior: "Yes yes, understood, okay sir, done sir, I will do it, no problem at all."
+  senior: "I caught that this is about the release date, but I missed the exact day. Could you repeat just the last part, slowly? So we ship on Thursday, not Friday — thank you, that is clear now."
 ---
 
 ## Introduction

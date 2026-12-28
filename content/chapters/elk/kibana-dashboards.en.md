@@ -5,6 +5,10 @@ section: elk
 code: none
 description: "A dashboard is a page of panels. The sample shows columns only, not hit numbers."
 tags: [kibana, dashboard, saved-search, logs]
+interview:
+  prompt: "Management wants one screen showing service health from logs. In 90 seconds: what panels do you build, and why is a dashboard alone not alerting?"
+  junior: "We make dashboard with panels for error count, request volume and top error messages. It shows health at a glance. But dashboard only shows when someone looks, alert is needed to notify automatically."
+  senior: "Panels answer questions: error rate over time, volume by service, top exception types, each a saved search or aggregation with a shared time range. A dashboard is passive, nobody watches it at 3 AM, so the same queries feed alert rules; I keep panels few and labelled with units so the screen reads in ten seconds."
 ---
 
 ## Introduction

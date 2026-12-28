@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Today I will show why checkout failed, what we changed, and what I need from you Three parts: why checkout failed, what changed, and what you need from them. Do not read the slide. The slide holds a number. Your mouth holds the line. One number is enough. Finish on time."
 tags: [expert, career, english]
+interview:
+  prompt: "You have two minutes in a review to present a release that failed last week. Open with why it failed, what you changed, and what you need from the room."
+  junior: "So this slide is about the release, and here you can see many points, and basically the release was failed because of some issues which are written here only."
+  senior: "The release failed because checkout timed out under load. We added a timeout and a retry limit, and errors dropped from 8 percent to under 1. What I need from this room is approval to roll out again on Thursday."
 ---
 
 ## Introduction

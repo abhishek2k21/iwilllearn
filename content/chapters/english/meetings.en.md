@@ -5,6 +5,10 @@ section: english
 code: none
 description: "The decision we need today is whether we ship on Friday Today's decision is whether to ship on Friday. A meeting is for a decision or for alignment. An update can be an email. The agenda has a time, a decision, and who decides."
 tags: [expert, career, english]
+interview:
+  prompt: "Open a meeting in 60 seconds: state the one decision needed, the time you will take, and who decides, instead of reading status updates."
+  junior: "Hello everyone, today meeting is there, everyone please give your updates one by one slowly."
+  senior: "Thanks, everyone. We have thirty minutes and one decision: do we ship on Friday or hold? Updates can go on email. I will summarise the facts, and our lead will take the final call at the end."
 ---
 
 ## Introduction

@@ -4,6 +4,10 @@ slug: slf4j-logback
 section: elk
 description: "SLF4J API hai, Logback implementation. Yahan runnable code JDK logger se hai, jar ke bina."
 tags: [slf4j, logback, logging, java]
+interview:
+  prompt: "Your service logs with System.out and you cannot change verbosity in production. In 90 seconds: explain SLF4J versus Logback, and what must never be logged."
+  junior: "SLF4J is the logging API we code against, Logback is the implementation that writes logs. We can change level in config without code change. Passwords and tokens we should never log."
+  senior: "Code logs through the SLF4J API and Logback implements appenders, layout and levels, so swapping implementation or tuning verbosity is config, not a rewrite. I use parameterised messages to avoid string cost when disabled, and never log passwords, tokens or full card numbers, because logs get copied to systems with wider access."
 ---
 
 ## Introduction

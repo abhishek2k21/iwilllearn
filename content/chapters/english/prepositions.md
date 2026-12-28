@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Sheher pe in, clock pe at, din pe on. Teen prepositions, teen jagah. In Pune, in July, in the morning. On Monday, on the table, on the team. At 10, at the gate, at night. Yeh teen yaad rakh lo to aadhi galti khatam."
 tags: [grammar, career, english]
+interview:
+  prompt: "HR asks where you are based and when you can join a call this week. Answer with your city, the day, and the exact time, without mixing up in, on, and at."
+  junior: "I am at Pune and I can join in Monday at morning time, maybe 10 o'clock, if that time is okay for your side also."
+  senior: "I am based in Pune, and I can join on Monday at 10 in the morning. If that slot does not work, I am also free on Tuesday at the same time, or later in the afternoon."
 ---
 
 ## Introduction

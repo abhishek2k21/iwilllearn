@@ -6,6 +6,10 @@ description: "HTTP ek stateless request-response protocol hai, aur HTTPS usi HTT
 tags: [http, https, tls, status]
 template: concept
 code: none
+interview:
+  prompt: "A user asks if HTTPS makes a slow API fast and a buggy API safe. In 90 seconds: explain stateless HTTP, the TLS tunnel, and what HTTPS does not fix."
+  junior: "HTTP is stateless request response protocol, each request independent. HTTPS is HTTP inside TLS encrypted tunnel with certificate verification. It protects data in transit, but does not fix slow or buggy backend code."
+  senior: "HTTP is stateless request-response, state rides in headers and cookies; HTTPS wraps that same HTTP in TLS, encrypting traffic and verifying the server certificate so nobody reads or alters it in transit. It does not fix slow queries, broken authorisation or a compromised server; it secures the pipe, not the application."
 ---
 
 ## Why it matters

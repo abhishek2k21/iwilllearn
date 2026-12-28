@@ -5,6 +5,10 @@ section: english
 code: none
 description: "The refund test failed on two banks. I held the release. I will rerun it at four One idea: the refund test failed, the release is held, the rerun is at four. Three lines, one paragraph. A paragraph is one idea. The first line is the point. The middle is a fact or an example. The last line is the next step. A new topic starts a new paragraph."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Speak one paragraph in 60 seconds about the held release: first line the point, middle a fact, last line the next step, one idea only."
+  junior: "Release held, refund test, team lunch, login page, manager called, tomorrow maybe, many things happened today."
+  senior: "We held the release because the refund test is failing. Two users were charged twice in staging, so shipping now is risky. We will fix the test tonight and retry the release tomorrow at four."
 ---
 
 ## Introduction

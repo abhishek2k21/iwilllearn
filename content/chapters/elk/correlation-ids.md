@@ -5,6 +5,10 @@ section: elk
 code: none
 description: "Correlation id ek request ka naam hai jo har service ki line pe jaata hai."
 tags: [correlation-id, logging, json, tracing]
+interview:
+  prompt: "One checkout request touches five services and the logs are impossible to follow. In 90 seconds: how does a correlation id fix this end to end?"
+  junior: "We generate one unique id for each request and put it in every log line of all services. Then in Kibana we search that id and see full journey of the request in order."
+  senior: "The edge generates a correlation id, stores it in MDC so every log line carries it, and propagates it in a header on each downstream call. One Kibana query then reconstructs the request across services; I also return it in the error response, so a user report maps to exact logs in seconds."
 ---
 
 ## Introduction

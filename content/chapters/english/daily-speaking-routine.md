@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Das minute. Shadow, kahani, ek asli line, ruk jao. 10 se 15 minute. 2 minute shadow, 3 minute ek kahani, 3 minute ek role line, 2 minute record ya asli insaan. Usse zyada mat badhao."
 tags: [practice, career, english]
+interview:
+  prompt: "HR asks how you practise English every day. Describe your ten-minute routine in 60 seconds: shadowing, a short story, one real line, then stop."
+  junior: "I watch English movies full day and I try to learn all words, but after some days I stop only."
+  senior: "I keep it to ten minutes so I actually do it daily: two minutes shadowing a short clip, three minutes telling one small story aloud, three minutes on one work line, and two minutes recording myself. Then I stop."
 ---
 
 ## Introduction

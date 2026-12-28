@@ -6,6 +6,10 @@ description: "A negative case sends a bad body on purpose and expects 400. A 200
 tags: ["negative", "validation"]
 code: none
 template: concept
+interview:
+  prompt: "A payment API accepts a negative amount and returns 200. In 90 seconds: which negative cases do you write for a create-card endpoint, and what exactly do you assert?"
+  junior: "I will send wrong data like negative amount and empty name and check it gives error. If it gives 200, I will raise a bug to the developer."
+  senior: "Missing, empty, negative, and wrong-type are separate rows, each expecting 400 and an error body naming the field, because one generic bad request hides which validation fired. I also verify no record was created, since a 400 after a partial write is still a bug. Boundary rows like amount 0 and 1 sit beside the negatives; the guard is that a 200 on any reject row fails the suite, never gets asserted as acceptable."
 ---
 
 ## Why it matters

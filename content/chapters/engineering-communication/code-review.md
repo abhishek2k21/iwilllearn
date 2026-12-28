@@ -5,6 +5,10 @@ section: engineering-communication
 code: none
 description: "Retry pe double charge hoga. Kya key pehle store kar sakte hain? Sawal, attack nahi. Review code ka hai, insaan ka nahi. Bug, risk, aur sawal. Style tab jab team ki list mein ho."
 tags: [communication, career, english]
+interview:
+  prompt: "Say this out loud in 90 seconds: a teammate's PR retries a payment call with no idempotency key, so a retry can double-charge a customer. Give the review comment you would leave, without sounding like you are attacking the person."
+  junior: "This code is wrong, retry will charge twice. Please fix it properly and add the key before merging, otherwise it will create a big issue in production for customers."
+  senior: "One risk here: if this retry fires after the first charge actually succeeded, the customer gets charged twice. Could we store an idempotency key before the call and check it on retry? That keeps the retry safe, and a test with two identical calls would prove only one charge happens."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "The cache is stale and the queue is long Say cache like the money word cash. Say queue like the letter Q. These words come up in meetings every week. The wrong sound makes people hear a different word. There is no phonetic alphabet here. The sound is described with ordinary words."
 tags: [advanced, career, english]
+interview:
+  prompt: "Explain a caching issue on a call using cache, queue, and schema. Pronounce each word the way the team expects, so nobody hears a different word."
+  junior: "The catch is full and the kue is growing, and the shema also changed yesterday, so requests are becoming very slow from morning itself."
+  senior: "The cache is full and the queue is growing, and the schema changed yesterday, so requests have been slow since morning. I will clear the cache and watch the queue for an hour."
 ---
 
 ## Introduction

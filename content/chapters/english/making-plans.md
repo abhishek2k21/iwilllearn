@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Thursday 7 baje chalega? Ek option, phir ruko. Dost, colleague, ya family. Time, jagah, aur confirm. Teen options ek saath mat do."
 tags: [daily, career, english]
+interview:
+  prompt: "Invite a colleague for coffee this week in 45 seconds: one day, one time, one place, then stop and let them answer."
+  junior: "We should meet sometime, Monday Tuesday Wednesday, morning evening anytime, you only tell me everything."
+  senior: "Shall we get coffee on Thursday at seven? There is a small place near the office gate. If Thursday does not work, Friday at the same time is fine for me."
 ---
 
 ## Introduction

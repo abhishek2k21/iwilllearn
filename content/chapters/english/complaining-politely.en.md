@@ -5,6 +5,10 @@ section: english
 code: none
 description: "The order is late. I would like a refund The order is late. You want a refund. No shouting. A delivery, a shop, or the office. Fact, impact, ask. Do not attack the person."
 tags: [daily, career, english]
+interview:
+  prompt: "Your food order is forty minutes late and the restaurant is dismissive. Complain in 60 seconds with fact, impact, and a clear ask — no shouting."
+  junior: "You people are always late only, this is worst service, I will never order from you again."
+  senior: "My order was promised in thirty minutes and it is now forty minutes late, so my lunch break is almost over. Could you please check where it is and refund the delivery charge? I would like a clear time, not another estimate."
 ---
 
 ## Introduction

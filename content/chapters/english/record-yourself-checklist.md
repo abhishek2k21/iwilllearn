@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Ek take. Pace, pause, stress, filler, ek sound. Phone voice memo. Ek minute. Suno aur paanch cheezein: pace race to nahi, comma pe pause, important word pe stress, lamba umm, aur woh sound jo aap badal dete ho jaise v aur w."
 tags: [practice, career, english]
+interview:
+  prompt: "HR asks how you practise spoken English on your own. Describe one recording routine and exactly what you listen for when you play it back."
+  junior: "I record my voice sometimes and listen it. If it sounds okay then I stop, and if not okay then I record again many times till it becomes perfect."
+  senior: "I record one minute on my phone and listen once for five things: pace, pauses at commas, stress on the important word, long fillers, and one sound I usually swap, like v and w. Then I fix one thing and stop."
 ---
 
 ## Introduction

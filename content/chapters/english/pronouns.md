@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, he, she, we, they. Object: me, him, her, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao."
 tags: [grammar, career, english]
+interview:
+  prompt: "The interviewer asks who reviewed your last project and who you reported to. Answer clearly, using I, me, he, or she in the right places."
+  junior: "My manager and me reviewed it together, and I reported to he every week, and he gave the feedback to myself directly."
+  senior: "My manager and I reviewed it together, and I reported to him every week. He gave the feedback to me directly, and we agreed on the next steps between the two of us."
 ---
 
 ## Introduction

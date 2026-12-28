@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Jo engineer service own karta hai, woh leave pe hai. Who insaan ke liye. Who logon ke liye. That ya which cheezon ke liye. The bug that we saw yesterday is back. Defining clause bina comma ke, kyunki wahi batata hai kaun sa."
 tags: [intermediate, career, english]
+interview:
+  prompt: "The interviewer asks which engineer owns the payment service and which bug came back. Answer with who for the person and that for the bug, in full sentences."
+  junior: "The engineer which owns payment service is on leave. And the bug who we saw yesterday, that bug is coming again today also."
+  senior: "The engineer who owns the payment service is on leave this week. The bug that we saw yesterday is back, so I am checking the fix with the engineer who reviewed it."
 ---
 
 ## Introduction

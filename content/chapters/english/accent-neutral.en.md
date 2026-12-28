@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I sent the test results The t in sent and the s in results stay audible. You do not need to erase your accent. An Indian accent is fine. The goal is that a teammate in another city catches the word the first time. Endings, clusters, and stress. Do not copy a film accent."
 tags: [advanced, career, english]
+interview:
+  prompt: "On a call with a teammate in another city, say in 30 seconds that you sent the test results and the build passed, keeping every word ending clear."
+  junior: "I send test result and build is pass, please check it once."
+  senior: "I sent the test results, and the build passed. Please check the last two lines — the refund test is still red, so I have not merged it yet."
 ---
 
 ## Introduction

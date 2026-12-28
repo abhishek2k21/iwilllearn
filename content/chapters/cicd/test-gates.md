@@ -6,6 +6,10 @@ description: "Test command ka exit code red gate hai. junit report publish karta
 tags: ["jenkins", "junit", "test"]
 code: none
 template: concept
+interview:
+  prompt: "Tests pass locally but the pipeline ships broken code because failures are ignored. In 90 seconds: how do exit codes and JUnit reporting make the gate real?"
+  junior: "We will run tests in pipeline and publish the report. If some tests fail, build becomes unstable and team can see report. Mostly we should not deploy if tests are failing."
+  senior: "The gate is the test command exit code: non-zero fails the stage and blocks packaging, full stop. JUnit XML publishing only visualises results and can mark unstable, so I never let report publishing swallow the exit code; flaky tests get quarantined with an owner and a fix deadline, not silently retried forever."
 ---
 
 ## Why it matters

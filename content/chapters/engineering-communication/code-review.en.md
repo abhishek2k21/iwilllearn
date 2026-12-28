@@ -5,6 +5,10 @@ section: engineering-communication
 code: none
 description: "This will double charge on retry. Can we store the key first? This will double charge on retry. Can we store the key first? A question, not an attack. Review the code, not the person. A bug, a risk, and a question. Style only when it is on the team list."
 tags: [communication, career, english]
+interview:
+  prompt: "Say this out loud in 90 seconds: a teammate's PR retries a payment call with no idempotency key, so a retry can double-charge a customer. Give the review comment you would leave, without sounding like you are attacking the person."
+  junior: "This code is wrong, retry will charge twice. Please fix it properly and add the key before merging, otherwise it will create a big issue in production for customers."
+  senior: "One risk here: if this retry fires after the first charge actually succeeded, the customer gets charged twice. Could we store an idempotency key before the call and check it on retry? That keeps the retry safe, and a test with two identical calls would prove only one charge happens."
 ---
 
 ## Introduction

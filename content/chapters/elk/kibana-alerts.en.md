@@ -5,6 +5,10 @@ section: elk
 code: none
 description: "An alert rule is a filter plus a threshold. 20 is a lesson choice, not a measured spike."
 tags: [kibana, alerts, threshold, logs]
+interview:
+  prompt: "The team got 200 log alerts last night and ignored all of them. In 90 seconds: design one actionable Kibana alert rule and how you tune it."
+  junior: "Alert rule is a filter plus threshold, like errors more than 20 in five minutes. Too many alerts means threshold is too low. We tune threshold based on normal traffic so only real problems alert."
+  senior: "A rule is a KQL filter plus a threshold over a window, for example payment errors above 20 in 5 minutes, routed to the owning team with a link to the exact query. I tune against two weeks of baseline and require the condition to hold across consecutive checks, because an alert nobody trusts is worse than none."
 ---
 
 ## Introduction

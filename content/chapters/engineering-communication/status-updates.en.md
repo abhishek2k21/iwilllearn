@@ -5,6 +5,10 @@ section: engineering-communication
 code: none
 description: "Green: refunds are healthy. Yellow: the queue is slow. Red: charges are failing Green: refunds are healthy. Yellow: the queue is slow. Red: charges are failing. Write the colour in words. A reader who cannot see the colour should still understand. Impact, cause, next."
 tags: [communication, career, english]
+interview:
+  prompt: "In 90 seconds, give a status update for a refunds project that is slipping because the queue is slow, using a red/yellow/green style. Say how you make sure the meaning survives without colour."
+  junior: "Status is yellow because refunds are slow. Team is working on it and we are trying our best to fix it soon. Will keep everyone updated about the progress in coming days."
+  senior: "I write the colour as a word, not just a dot: Yellow, refunds queue is slow, impact is delayed payouts, cause is a backed-up consumer, next update at 5 pm. Writing the word means the update still reads correctly for someone who cannot see colour or gets it in plain text."
 ---
 
 ## Introduction

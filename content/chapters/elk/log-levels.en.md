@@ -5,6 +5,10 @@ section: elk
 code: none
 description: "The order is ERROR, WARN, INFO, DEBUG, TRACE. Production often stays at INFO."
 tags: [logging, levels, info, debug]
+interview:
+  prompt: "Production logs cost more than the servers and real errors hide in noise. In 90 seconds: order the levels, say what runs in production, and how you debug one incident."
+  junior: "Levels are ERROR, WARN, INFO, DEBUG, TRACE. Production we keep INFO, DEBUG only for local. For one incident we can temporarily enable DEBUG for that package, then turn it off again."
+  senior: "ERROR, WARN, INFO, DEBUG, TRACE in decreasing severity; production stays at INFO so volume and cost stay bounded while business events remain visible. For an incident I raise one package to DEBUG briefly, ideally per-request, because global DEBUG can multiply volume tenfold and slow the very service I am debugging."
 ---
 
 ## Introduction

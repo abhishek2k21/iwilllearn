@@ -5,6 +5,10 @@ section: english
 code: none
 description: "The point of this note is that the rollout is paused The point of the note: the rollout is paused. Do not read the whole note aloud. For a work note: question first, then the headings, then the first line of each paragraph. Then say the point in one line. Do not open a dictionary on every word."
 tags: [advanced, career, english]
+interview:
+  prompt: "The interviewer shares a long email about a paused rollout and asks for the main point in one line. Do not read the note back; give the point and the next step."
+  junior: "In this email it is written that the rollout is paused and many people have replied and there are some dates and also the testing is pending and all that."
+  senior: "The point is that the rollout is paused until the payment tests pass. The next step is ours: we finish those tests by Wednesday and confirm in the same thread."
 ---
 
 ## Introduction

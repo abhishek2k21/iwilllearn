@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Where you sit nahi. Do beech mein aata hai. Present mein do ya does. Past mein did. She work here? nahi. Does she work here? Negative: I do not have access. I have not access nahi."
 tags: [grammar, career, english]
+interview:
+  prompt: "HR asks whether you have access to a laptop and whether your current manager knows you are interviewing. Ask one clarifying question back and answer both parts clearly."
+  junior: "You are asking about laptop? I have not access of company laptop at home. And my manager know about interview? No, he does not knows."
+  senior: "Do you mean a company laptop or my personal one? I do not have access to the company laptop at home, but I have my own. And no, my manager does not know yet that I am interviewing."
 ---
 
 ## Introduction

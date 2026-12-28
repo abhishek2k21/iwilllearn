@@ -6,6 +6,10 @@ description: "Story batati hai kaun kya chahta hai aur kyun. Acceptance woh chec
 tags: ["backlog", "story", "acceptance"]
 code: none
 template: concept
+interview:
+  prompt: "Your backlog is a list of tasks like add a column, and nobody knows why. In 90 seconds: turn one into a proper story with acceptance criteria."
+  junior: "Story format is as a user, I want something, so that benefit. Acceptance criteria are checks to verify done. Task only says what to code, story says who and why, that is better."
+  senior: "A story names who wants what and why, for example a seller wants export so month-end accounting takes minutes, with acceptance criteria as testable checks, file format, row limit, empty case. Tasks like add a column hide the purpose, so any implementation passes; criteria let the team negotiate scope while keeping the outcome fixed."
 ---
 
 ## Why it matters

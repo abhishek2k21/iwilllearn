@@ -5,6 +5,10 @@ section: english
 code: none
 description: "How is your week going? Ask about the week, which gives the other person something to answer. In a lobby, a lift, or over tea. Use their name, one question, one short line of your own, then give them the turn."
 tags: [daily, career, english]
+interview:
+  prompt: "You meet a colleague in the lift on Monday morning. Greet them by name, ask one question beyond how are you, share one small line, then give them the turn."
+  junior: "Hello. How are you. I am fine. Weather is good. Okay, my floor came, bye."
+  senior: "Morning, Priya! How was your weekend — did you finally visit your parents? Mine was quiet, mostly rest and one long walk. What about you, anything fun?"
 ---
 
 ## Introduction

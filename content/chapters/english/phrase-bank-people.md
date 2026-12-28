@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Hafta kaisa chal raha hai. Bank se ek line chuno, poori list mat padho. Yeh bank logon ke liye hai: hello, naam, kaam, thakaan, boundary, alvida. Sunne wale ko dekho, phir ek line."
 tags: [phrases, career, english]
+interview:
+  prompt: "Using people phrases, greet a new teammate in 60 seconds: hello, your name, your work, one honest line about being tired, and a warm goodbye."
+  junior: "Hello, myself new here, I do coding work, I am very tired today, okay bye then."
+  senior: "Hi, I am Abhishek — I work on the payments team. Honestly, I am a bit tired today after the release, but it is good to meet you. Let us catch up properly tomorrow."
 ---
 
 ## Introduction

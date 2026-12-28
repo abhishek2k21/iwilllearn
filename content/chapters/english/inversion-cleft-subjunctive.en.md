@@ -5,6 +5,10 @@ section: english
 code: none
 description: "What we need is a rollback A cleft puts the emphasis on the rollback. It is not the shape of every sentence. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Join stays in the base form, not joins."
 tags: [advanced, career, english]
+interview:
+  prompt: "In a post-incident review, use emphasis once in 60 seconds: what the team really needed, and what would have happened had you seen the alert earlier."
+  junior: "Only rollback we needed and if I would have seen alert then I would have called, suggestion is team checks logs."
+  senior: "What we needed was a rollback, not a new feature. Had I seen the alert earlier, I would have called the on-call engineer at once. I suggest that the team check the logs before every release."
 ---
 
 ## Introduction

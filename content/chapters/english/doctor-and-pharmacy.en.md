@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I have had a fever since yesterday The fever started yesterday and is still there. Tell the doctor the symptom, since when, and any allergy. At the pharmacy, the prescription or the name. Repeat the dose."
 tags: [daily, career, english]
+interview:
+  prompt: "At a clinic, tell the doctor in 60 seconds your symptoms, since when, and your allergy; then confirm the medicine dose at the pharmacy."
+  junior: "Doctor, fever is there from yesterday, body pain also, give some strong medicine please."
+  senior: "Doctor, I have had a fever since yesterday, with body pain and a sore throat. I am allergic to penicillin. At the pharmacy I would confirm: one tablet after food, twice a day, for three days — is that correct?"
 ---
 
 ## Introduction

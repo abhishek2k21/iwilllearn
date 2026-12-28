@@ -5,6 +5,10 @@ section: english
 code: none
 description: "The thing you click to pay. The button The thing you click to pay. Then the word button, if it arrives. If the word is gone, say the category: the person, the place, the paper, the screen. Then the job it does. Do not open a dictionary in the middle."
 tags: [fluency, career, english]
+interview:
+  prompt: "Mid-interview you forget the word for the thing users click to pay. Describe it by category and function in 45 seconds instead of freezing."
+  junior: "That... that thing... sorry, word is not coming, one minute, I will search and tell you."
+  senior: "I mean the button on the screen — the one users click to pay. Sorry, the exact word slipped my mind, but that is the part I redesigned so users do not pay twice."
 ---
 
 ## Introduction

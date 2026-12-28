@@ -6,6 +6,10 @@ description: "Authorization header token ko request ke saath le jaata hai. Heade
 tags: ["auth", "header"]
 code: none
 template: concept
+interview:
+  prompt: "A protected cards endpoint returns 401 for some clients but works in Postman. In 90 seconds: how do you test the Authorization header, and how do you separate a missing header from an expired token?"
+  junior: "I will send the token in the header and check it works. If it gives 401, the token is wrong, so I will generate a new token and try again."
+  senior: "I test three rows: no header, malformed or expired Bearer token, and a valid token, expecting 401, 401, and 200 with the body asserted, because status alone cannot prove auth passed. I also check a valid token with the wrong role gives 403, not 401. Tokens come from a setup call or env variable, never hard-coded, so expiry does not flake the suite in CI."
 ---
 
 ## Why it matters

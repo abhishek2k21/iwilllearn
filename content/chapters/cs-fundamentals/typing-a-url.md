@@ -6,6 +6,10 @@ description: "Browser mein URL type karne se page render hone tak ka poora safar
 tags: [url, dns, tcp, tls, http]
 template: concept
 code: none
+interview:
+  prompt: "Interview classic: you type a URL and press Enter. In 90 seconds: walk cache, DNS, TCP, TLS, HTTP and rendering in order."
+  junior: "Browser checks cache, does DNS lookup for IP, opens TCP connection, does TLS handshake for HTTPS, sends HTTP request, server responds, browser parses HTML and paints page on screen."
+  senior: "The browser checks its cache, resolves DNS, opens TCP, negotiates TLS, sends the HTTP request and streams the response; parsing builds the DOM, CSS and scripts may block, then layout and paint show pixels. Each step can dominate: cold DNS plus two handshakes is why connection reuse and HTTP/2 multiplexing cut real load time."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Note ka point: rollout ruka hai. Poora note mat padh ke sunao. Kaam ka note: pehle sawal, phir headings, phir pehli line har paragraph ki. Phir ek line mein point bolo. Dictionary har shabd pe mat kholo."
 tags: [advanced, career, english]
+interview:
+  prompt: "The interviewer shares a long email about a paused rollout and asks for the main point in one line. Do not read the note back; give the point and the next step."
+  junior: "In this email it is written that the rollout is paused and many people have replied and there are some dates and also the testing is pending and all that."
+  senior: "The point is that the rollout is paused until the payment tests pass. The next step is ours: we finish those tests by Wednesday and confirm in the same thread."
 ---
 
 ## Introduction

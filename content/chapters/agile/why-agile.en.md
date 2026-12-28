@@ -6,6 +6,10 @@ description: "Ship a small slice this week, learn from it, then ship the next sl
 tags: ["agile", "slice", "release"]
 code: none
 template: concept
+interview:
+  prompt: "A client wants a fixed plan for a full year of features. In 90 seconds: explain why small slices beat a year-long drop, without saying agile means no plan."
+  junior: "Agile means we ship small working slice every sprint and take feedback. If we build full year then show, mistakes are found very late and costly. Plan is there, but plan changes with learning."
+  senior: "A year-long drop hides wrong assumptions until fixing them is most expensive; shipping a small working slice each sprint tests value with real users while change is still cheap. Agile keeps a plan, a roadmap and sprint goals, but re-plans from evidence; the trade-off is less predictability on distant scope, more on delivered value."
 ---
 
 ## Why it matters

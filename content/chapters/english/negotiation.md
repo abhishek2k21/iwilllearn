@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Date Thursday kar do to scope wahi rahega. Trade, bheekh nahi. Ek cheez do, ek cheez lo. Date, scope, quality. Teenon ek saath mat badlo. Bolne ke baad ruko. Unki line suno."
 tags: [expert, career, english]
+interview:
+  prompt: "Your manager wants the same scope by Wednesday. Negotiate in 90 seconds: trade date against scope, change only one thing, then stop and listen."
+  junior: "Sir please, Wednesday is very difficult, team is tired, please understand, somehow we will try our best."
+  senior: "I can keep the full scope if we move the date to Thursday. Or we keep Wednesday and drop the report screen for now. I cannot do both safely — which matters more to the client?"
 ---
 
 ## Introduction

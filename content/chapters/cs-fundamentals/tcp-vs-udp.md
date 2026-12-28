@@ -6,6 +6,10 @@ description: "TCP 3-way handshake, sequence numbers, aur flow/congestion control
 tags: [tcp, udp, handshake, datagram]
 template: concept
 code: none
+interview:
+  prompt: "You are building live video chat and a payment API. In 90 seconds: pick TCP or UDP for each and justify with mechanisms."
+  junior: "TCP is reliable and ordered with handshake, acknowledgements and retransmission, good for payment API. UDP is fast without guarantee, good for video where late packet is useless. We choose based on need."
+  senior: "TCP gives a reliable ordered byte stream via handshake, sequence numbers, retransmission and congestion control, right for payments where a lost byte corrupts the request. UDP sends bare datagrams with lower latency; for video a retransmitted frame arrives too late to show, so the app tolerates loss and adds its own jitter buffer."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Virtual memory har process ko ek contiguous address space deti hai
 tags: [virtual-memory, page-fault, fifo, os]
 template: concept
 code: none
+interview:
+  prompt: "A process uses 4 GB of addresses on a machine with 8 GB RAM shared by many apps. In 90 seconds: explain virtual memory, page tables and what a page fault costs."
+  junior: "Each process gets its own virtual address space, MMU maps virtual pages to physical RAM frames using page table. If page is not in RAM, page fault happens and OS loads it from disk, which is slow."
+  senior: "Virtual memory gives each process a private contiguous address space; the MMU translates virtual pages to physical frames through page tables, with a TLB caching translations. A minor fault is cheap, but a major fault reads from disk, thousands of times slower, and thrashing, when working sets exceed RAM, collapses throughput entirely."
 ---
 
 ## Why it matters

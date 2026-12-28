@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I made a mistake in the size chart The error is in the size chart. The verb is make, not do. A collocation is a pair that lives together. Make a decision, meet a deadline, raise a bug, run a test, miss a train, pay attention. Do a mistake is common in Indian speech. English uses make."
 tags: [intermediate, career, english]
+interview:
+  prompt: "In a standup, report in 60 seconds that you made a mistake in the size chart, raised a bug, and will meet the deadline, using natural word pairs."
+  junior: "I did a mistake in size chart and I did a bug also, but I will do the deadline somehow."
+  senior: "I made a mistake in the size chart, so I raised a bug and ran the tests again. The fix is ready, and I will still meet the deadline if the review comes in by four."
 ---
 
 ## Introduction

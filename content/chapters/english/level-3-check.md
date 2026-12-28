@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Humein rollback chahiye, naya feature nahi. Emphasis ek baar. Is level pe tone badalna, stress se meaning badalna, aur ek shabd bhoolne pe paraphrase karna aana chahiye."
 tags: [check, career, english]
+interview:
+  prompt: "In 90 seconds, argue that the team needs a rollback, not a new feature: shift your tone, stress the key word, and paraphrase one word you forget."
+  junior: "We need rollback only, feature not now, that thing for going back to old version, please understand my point."
+  senior: "What we need is a rollback, not a new feature. By rollback I mean going back to the previous working version — the one users were happy with yesterday. Features can wait until payments are stable again."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I am a tester in Pune. Last quarter I cut a flaky suite from forty minutes to eighteen A tester in Pune, with one concrete result from last quarter. Expert does not mean you never pause. It means you can pause and still produce a straight line."
 tags: [check, career, english]
+interview:
+  prompt: "Give a two-minute expert update: who you are, one measurable result from last quarter, and how you recover when you get stuck mid-sentence."
+  junior: "I am tester from Pune, suite was slow before, now it is fast, I never get stuck in English also."
+  senior: "I am a tester based in Pune. Last quarter I brought our flaky suite down from forty minutes to eighteen by removing duplicate waits. I still pause sometimes, but I recover with a shorter, clearer line instead of going silent."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "My blocker is access to the logs Name the blocker in one line. It is the thing stopping you, not a long story. These words show up every week: standup, blocker, pull request, deadline, commute, receipt, appointment, refund, queue, shift. Keep each word inside a line you can say, not inside a list you only read."
 tags: [vocabulary, career, english]
+interview:
+  prompt: "In standup, give your update in 45 seconds using blocker, pull request, deadline, and queue naturally, one line each, no long story."
+  junior: "Yesterday I did work, today also work, some problem is there, somebody please see my code also."
+  senior: "Yesterday I finished the refund fix and raised the pull request. My blocker is the review queue — two requests are ahead of mine. If mine is reviewed by noon, I will meet the deadline."
 ---
 
 ## Introduction

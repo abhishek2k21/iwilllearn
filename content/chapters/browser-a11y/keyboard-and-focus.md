@@ -5,6 +5,10 @@ section: browser-a11y
 code: js
 description: "Tab agla control hai, Enter activate karta hai, Escape band karta hai. Click keyboard action nahi hai. Dialog band hone pe focus opener pe laut ta hai. Ring dikhti rehti hai. Positive tabIndex order todta hai."
 tags: [keyboard, focus, dialog, tabindex]
+interview:
+  prompt: "A modal opens and keyboard users are lost behind it. In 90 seconds: explain Tab order, focus trapping and returning focus on close."
+  junior: "Tab moves to next control, Enter activates, Escape closes dialog. When dialog opens focus should go inside it, and on close focus returns to button that opened it. Focus ring must stay visible."
+  senior: "Tab follows DOM order, Enter and Space activate, Escape closes; a modal must move focus inside on open, trap Tab within while open, and return focus to the opener on close, or keyboard users land at the page top. I never remove the focus outline without a visible replacement, and positive tabindex values break natural order."
 ---
 
 ## Introduction

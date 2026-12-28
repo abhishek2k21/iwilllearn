@@ -5,6 +5,10 @@ section: engineering-communication
 code: none
 description: "Kal tax case. Aaj refunds. Blocker: log access. Teen lines. Pandrah minute poori team ke liye. Aapki teen lines. Detail baad mein, jin logon ko chahiye unke saath."
 tags: [communication, career, english]
+interview:
+  prompt: "Give your standup update in 90 seconds or less: yesterday you worked on a tax case, today you are on refunds, and you are blocked on log access. Then say what you deliberately leave out."
+  junior: "Yesterday I was working on the tax issue and had some discussions with the team. Today I will continue with refund work. I am facing some access issues, so it may take some more time."
+  senior: "Three lines: yesterday the tax case, today refunds, blocker is log access and I need it from the platform team. That is it; standup is fifteen minutes for the whole team, so debugging detail goes to a separate thread with only the people who need it."
 ---
 
 ## Introduction

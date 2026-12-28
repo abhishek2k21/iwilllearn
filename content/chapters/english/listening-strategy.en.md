@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Could you repeat the last part, slowly? Ask for the last part again, slowly. Not the whole speech. Calls are noisy. Predict the topic, catch the verb, then ask for the piece you missed. Do not nod and pretend."
 tags: [advanced, career, english]
+interview:
+  prompt: "On a noisy call you catch the topic but miss the verb and the date. Show in 45 seconds how you guess, catch the key word, and ask only for what you missed."
+  junior: "Yes yes, understood, okay sir, done sir, I will do it, no problem at all."
+  senior: "I caught that this is about the release date, but I missed the exact day. Could you repeat just the last part, slowly? So we ship on Thursday, not Friday — thank you, that is clear now."
 ---
 
 ## Introduction

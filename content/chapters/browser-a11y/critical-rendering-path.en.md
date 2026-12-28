@@ -5,6 +5,10 @@ section: browser-a11y
 code: js
 description: "The critical rendering path is the work before the first paint. Without the DOM and CSS, paint stays blocked or rejected. display-none is outside the render tree. Layout finds size, and paint fills pixels. Critical CSS should stay small."
 tags: [crp, render-tree, layout, paint]
+interview:
+  prompt: "Marketing wants a huge CSS file and hero image above the fold. In 90 seconds: explain the critical rendering path and what you trim first."
+  junior: "Critical rendering path is work before first paint, DOM plus CSSOM makes render tree, then layout and paint. Big CSS delays paint, so critical CSS should be small and rest loaded later."
+  senior: "First paint needs the DOM, CSSOM, render tree, layout and paint, so every render-blocking byte delays it; display none elements skip the render tree entirely. I inline only above-the-fold critical CSS, defer the rest, and compress the hero, because 200 KB of blocking CSS costs more perceived speed than any later optimisation."
 ---
 
 ## Introduction

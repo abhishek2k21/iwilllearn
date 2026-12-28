@@ -6,6 +6,10 @@ description: "A Postman test is JavaScript that runs on the request response. It
 tags: ["postman", "test-script"]
 code: none
 template: concept
+interview:
+  prompt: "Your Postman request returns 200 but the name in the body is wrong and nobody notices. In 90 seconds: what tests do you attach, and how do you make failures readable?"
+  junior: "I will add a test script to check status is 200. If response is coming fine in Postman, mostly data will also be correct."
+  senior: "The test script lives on the request and asserts status plus exact body values with eql, so name Meera is checked as a whole value, not a substring that also matches Meerabai. Each assertion names the field, so a failure message points at the broken field instead of a generic mismatch. I keep one behaviour per test block; the cost is more lines, but a red run tells the next engineer exactly what regressed."
 ---
 
 ## Why it matters

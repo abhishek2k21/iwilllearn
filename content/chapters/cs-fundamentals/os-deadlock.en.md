@@ -6,6 +6,10 @@ description: "When two or more threads wait forever for resources held by each o
 tags: [deadlock, locks, coffman, os]
 template: concept
 code: none
+interview:
+  prompt: "Two services hang forever, each holding a lock the other needs. In 90 seconds: name the Coffman conditions and break one in code."
+  junior: "Deadlock happens when threads wait in a circle for resources. Four conditions are mutual exclusion, hold and wait, no preemption and circular wait. Fix is take locks in same fixed order everywhere."
+  senior: "Deadlock needs four Coffman conditions together: mutual exclusion, hold and wait, no preemption and circular wait. In code I break circular wait with a global lock ordering, and add lock timeouts with retry as a guard so a missed ordering degrades to an error instead of a permanent hang needing a restart."
 ---
 
 ## Why it matters

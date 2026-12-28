@@ -6,6 +6,10 @@ description: "Deploy sends a tested artifact only from main, after input. The to
 tags: ["jenkins", "deploy", "credentials"]
 code: none
 template: concept
+interview:
+  prompt: "A deploy must go out Friday evening with a one-click way back. In 90 seconds: how do you deploy only a tested artifact from main, gate it, and roll back safely?"
+  junior: "Deploy should happen from main branch after tests pass, with manual approval. If something breaks, we deploy previous version again. Secrets we keep in secret store, not in code file."
+  senior: "Only the tested artifact built from main deploys, behind a manual approval for production, with secrets injected from the store at runtime, never committed. Rollback redeploys the previous artifact version, and I check error rate for 15 minutes post-deploy; if the schema migrated incompatibly, rollback needs the expand-contract pattern, not just old code."
 ---
 
 ## Why it matters

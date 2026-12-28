@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Teen hisse: kyun fail hua, kya badla, aapse kya chahiye. Slide padho mat. Slide pe number, muh se line. Ek number kaafi hai. Time pe khatam karo."
 tags: [expert, career, english]
+interview:
+  prompt: "You have two minutes in a review to present a release that failed last week. Open with why it failed, what you changed, and what you need from the room."
+  junior: "So this slide is about the release, and here you can see many points, and basically the release was failed because of some issues which are written here only."
+  senior: "The release failed because checkout timed out under load. We added a timeout and a retry limit, and errors dropped from 8 percent to under 1. What I need from this room is approval to roll out again on Thursday."
 ---
 
 ## Introduction

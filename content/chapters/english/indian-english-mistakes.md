@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Do saal ka anubhav hai. I am having nahi. Yeh lines office mein roz sunai deti hain. Sunne wala meaning nikaal leta hai, phir bhi global team pe atak jaata hai. Chhe lines: I am having, do the needful, revert back, prepone, discuss about, return back."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Introduce yourself in an interview in 60 seconds: your experience, your current role, and one request, avoiding common Indian-English errors."
+  junior: "Myself Abhishek, I am having two years experience, please do the needful and revert back to me."
+  senior: "I am Abhishek, and I have two years of experience in Java and Spring Boot. I currently work on payment services. Please let me know if you would like me to walk through a recent project."
 ---
 
 ## Introduction

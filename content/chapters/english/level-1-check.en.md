@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I am Kabir. I live in Pune. I work as a software tester Name, city, and work. Three facts, in three short lines, not one breathless sentence. Speak this check before you study the other foundation chapters. Open the model only after you have spoken. If you read the model first, you are copying."
 tags: [check, career, english]
+interview:
+  prompt: "Introduce yourself in 45 seconds with three short lines: your name, your city, and your work — no memorised paragraph, just three clear facts."
+  junior: "Myself Abhishek and I am basically from Bengaluru side and I am doing job in software field only."
+  senior: "I am Abhishek. I live in Bengaluru. I work as a Java backend developer, mostly on Spring Boot services."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: elk
 code: none
 description: "An index is a collection of documents. The mapping says cid is a keyword and msg is text."
 tags: [elasticsearch, index, mapping, keyword]
+interview:
+  prompt: "Searches on your log index are slow and a field will not filter exactly. In 90 seconds: explain index, document and mapping, and keyword versus text."
+  junior: "Elasticsearch stores documents inside an index. Mapping defines field types. Keyword field is for exact filter like correlation id, text field is for full-text search on message. Wrong mapping makes queries slow or wrong."
+  senior: "An index holds JSON documents across shards; the mapping fixes each field type at index time. Correlation ids must be keyword for exact term filters and aggregations, while messages are analysed text for full-text search; a wrong mapping cannot be changed in place, so fixing it means reindexing, which is why templates matter."
 ---
 
 ## Introduction

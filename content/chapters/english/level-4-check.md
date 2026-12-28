@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Pune mein tester hoon. Pichhli quarter mein flaky suite chaalees minute se atharah pe laayi. Expert ka matlab yeh nahi ki aap kabhi nahi rukte. Matlab yeh hai ki aap ruk kar seedhi line nikal lete ho."
 tags: [check, career, english]
+interview:
+  prompt: "Give a two-minute expert update: who you are, one measurable result from last quarter, and how you recover when you get stuck mid-sentence."
+  junior: "I am tester from Pune, suite was slow before, now it is fast, I never get stuck in English also."
+  senior: "I am a tester based in Pune. Last quarter I brought our flaky suite down from forty minutes to eighteen by removing duplicate waits. I still pause sometimes, but I recover with a shorter, clearer line instead of going silent."
 ---
 
 ## Introduction

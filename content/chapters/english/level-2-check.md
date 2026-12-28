@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Paanch baje se pehle review maangna, polite modal se. Is check mein modal, conditional, passive, aur reported speech ek ek line mein aane chahiye. Model baad mein kholo."
 tags: [check, career, english]
+interview:
+  prompt: "In 90 seconds, do four things: politely ask for a review before five, state one conditional, use one passive line, and report what your manager said."
+  junior: "Review my code before five, if test will pass I merge, build was deployed by someone, manager told ship it."
+  senior: "Could you review my pull request before five, please? If the tests pass, I will merge it today. The build was deployed at noon. My manager said that we should ship only after the refund test turns green."
 ---
 
 ## Introduction

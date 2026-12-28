@@ -6,6 +6,10 @@ description: "A card moves through to do, in progress, in review, and done. One 
 tags: ["board", "jira", "wip"]
 code: none
 template: concept
+interview:
+  prompt: "Everyone has five cards in progress and nothing finishes. In 90 seconds: explain board columns, WIP limits, and why Jira is not the methodology."
+  junior: "Board columns are to do, in progress, in review and done. We should limit work in progress, like one or two cards per person, so work finishes faster. Jira is just a tool to track."
+  senior: "Cards flow to do, in progress, in review, done, and a WIP limit, say three in progress for the team, forces finishing over starting, which cuts cycle time because context switching is the real delay. Jira is only the board tool; the method is the flow rules, and a board nobody updates is decoration."
 ---
 
 ## Why it matters

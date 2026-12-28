@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Ek second do. Phir chhota version. Speed nahi, flow. Char beats wali kahani bolo, phir wahi teen beats mein, phir do mein. Tez mat bolo. Beech ke umm ko chunk se badlo: on the other hand, the short version, the next step."
 tags: [advanced, career, english]
+interview:
+  prompt: "Tell the story of a failed build in four beats, then retell it in two beats, keeping the flow smooth instead of speaking faster."
+  junior: "Build failed and then umm logs and then umm we checked and then umm finally it became okay somehow."
+  senior: "Four beats: the build failed, the logs were empty, we found a bad config, and the rerun passed. Two beats: a bad config broke the build, and fixing it made the rerun pass. Same story, no rush."
 ---
 
 ## Introduction

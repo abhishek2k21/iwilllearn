@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Pehli baar kisi bug ki baat hai, isliye a. Dono ko pata ho to the. A aur an pehli baar ya koi ek cheez. The jab dono ko pata ho kaun si. Kuch nouns bina article ke: I work on payments. I work on the payments mat bolo jab tak koi khaas program na ho."
 tags: [grammar, career, english]
+interview:
+  prompt: "In an interview, describe in 60 seconds a bug you found yesterday and the fix you shipped, choosing a, an, the, or no article correctly each time."
+  junior: "I found bug in payment page and I fixed bug, now payment is working fine."
+  senior: "I found a bug on the payment page yesterday — a user could pay twice. I fixed the bug this morning, and payments are working normally again, so the release can go out today."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Sorry, let me say that again. I sent the build Sorry, you will say it again. You sent the build. Not a long apology. A wrong tense or a wrong word. One sorry, the right line, move on. Do not explain the mistake."
 tags: [fluency, career, english]
+interview:
+  prompt: "Mid-answer you use the wrong tense and notice it. Recover in one short line and continue your answer about the build you sent yesterday."
+  junior: "Sorry sorry, actually what I wanted to say was, I mean, yesterday I am sending, no, I was sent, please excuse me, my English is not that good actually."
+  senior: "Sorry, let me say that again: I sent the build yesterday evening. The tests passed, so the team can start testing it this morning."
 ---
 
 ## Introduction

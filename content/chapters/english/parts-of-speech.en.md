@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I sent the release I is the pronoun, sent is the verb, and release is the noun. At work, those three jobs cover most lines you need. A part of speech is the job a word is doing, not its spelling. Release is a noun in The release went out, and a verb in We release on Friday. Look at the job inside the sentence."
 tags: [grammar, career, english]
+interview:
+  prompt: "Explain in 60 seconds, with one work sentence, how release can be both a noun and a verb, and name the subject and verb in your sentence."
+  junior: "Release means release only, in sentence words are just words, grammar is not important for speaking."
+  senior: "In 'I sent the release note', I is the subject and sent is the verb, and release describes the note. But in 'we release on Friday', release is the verb itself. The job of the word decides what it is."
 ---
 
 ## Introduction

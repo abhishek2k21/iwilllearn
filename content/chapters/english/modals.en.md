@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Could you review this today? A polite request for a review today. Softer than can, far from must. Can is ability or an informal request. Could is a polite request or a past ability. Should is advice. Must is a strong need. Might is possible. Will is a promise. Same fact, different power."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Ask a teammate for a review today in 45 seconds, softening the request with could, giving advice with should, and stating one strong need with must."
+  junior: "You must review my code today itself, and you can also check tests, it is very urgent for me only."
+  senior: "Could you review my pull request today, please? You should look at the refund test first — that is where the risk is. We must merge before four, or the release moves to Monday."
 ---
 
 ## Introduction

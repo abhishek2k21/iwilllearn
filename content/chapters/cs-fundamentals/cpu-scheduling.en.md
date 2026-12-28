@@ -6,6 +6,10 @@ description: "The OS scheduler picks runnable threads from the ready queue for C
 tags: [scheduler, fcfs, round-robin, os]
 template: concept
 code: none
+interview:
+  prompt: "One batch job makes the API feel sluggish on the same machine. In 90 seconds: explain the ready queue, Round Robin versus FCFS, and starvation."
+  junior: "Scheduler picks runnable threads from ready queue for CPU cores. FCFS runs first come first, long job blocks others. Round Robin gives small time slice to each, so response feels fair. Priority can starve low jobs."
+  senior: "Runnable threads wait in the ready queue and the scheduler assigns cores; FCFS lets one long batch job block interactive threads, while Round Robin rotates fixed quanta, trading a little throughput for responsiveness. MLFQ demotes CPU hogs and boosts interactive work, and aging prevents low-priority starvation; I would also cap the batch job with CPU limits."
 ---
 
 ## Why it matters

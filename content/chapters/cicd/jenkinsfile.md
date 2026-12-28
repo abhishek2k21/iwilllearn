@@ -6,6 +6,10 @@ description: "Declarative Jenkinsfile repo mein pipeline rakhti hai: agent, stag
 tags: ["jenkins", "jenkinsfile", "pipeline"]
 code: none
 template: concept
+interview:
+  prompt: "Pipeline settings live only in the Jenkins UI and nobody knows who changed them. In 90 seconds: what goes in a declarative Jenkinsfile, and why in the repo?"
+  junior: "Jenkinsfile we keep in repo with agent, stages and steps. Then pipeline changes are reviewed in pull request like code. Post section we use for cleanup and notifications after build."
+  senior: "A declarative Jenkinsfile in the repo declares agent, stages, steps and post actions, so pipeline changes get review, history and rollback like code. I keep secrets in the credential store, never in the file, pin shared-library versions, and use post-always to publish reports and clean the workspace even when a stage fails."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Jispe click karke pay karte ho. Button. Pehle describe, phir shabd aa jaye to use karo. Shabd bhool jao to category bolo: the person, the place, the paper, the screen. Phir kaam. Ruk ke dictionary mat kholo beech mein."
 tags: [fluency, career, english]
+interview:
+  prompt: "Mid-interview you forget the word for the thing users click to pay. Describe it by category and function in 45 seconds instead of freezing."
+  junior: "That... that thing... sorry, word is not coming, one minute, I will search and tell you."
+  senior: "I mean the button on the screen — the one users click to pay. Sorry, the exact word slipped my mind, but that is the part I redesigned so users do not pay twice."
 ---
 
 ## Introduction

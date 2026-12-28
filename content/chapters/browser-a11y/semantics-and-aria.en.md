@@ -5,6 +5,10 @@ section: browser-a11y
 code: js
 description: "Use a native button first, then ARIA. A role does not bring the keyboard. An error is assertive, a status is polite, and decoration is off. Landmarks and headings are the outline. A label is not a placeholder. A wrong role can be worse than a real control."
 tags: [aria, semantics, live-region, landmark]
+interview:
+  prompt: "A developer adds ARIA roles to every div instead of using HTML elements. In 90 seconds: explain native-first, live regions, and why a wrong role is worse than none."
+  junior: "First rule is use native HTML like button and nav, ARIA only when needed. Role alone does not give keyboard support. Live region polite for status, assertive for errors. Wrong role misleads screen reader users."
+  senior: "Native elements carry semantics, focus and keyboard handling; ARIA only changes what assistive tech announces, so role button on a div still needs tabindex and key handlers hand-built. Live regions are polite for status updates and assertive for errors, and a wrong role promises behaviour that does not exist, which is worse than plain text."
 ---
 
 ## Introduction

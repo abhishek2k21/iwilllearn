@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Naam, sheher, kaam. Char line se zyada nahi jab tak woh poochhe nahi. Recruiter, neighbour, ya naya teammate. Life story nahi. Abhi ka project ek line."
 tags: [daily, career, english]
+interview:
+  prompt: "A recruiter says, tell me about yourself. Give name, city, current work, and one line on your project, then stop and let them ask the next question."
+  junior: "Myself Abhishek, I am from Bihar side originally, then I studied, then many things happened, and currently I am doing job and also learning many technologies in free time also."
+  senior: "I am Abhishek, based in Bengaluru, and I work as a Java backend developer. Right now I am building a Spring Boot service with JWT security. Happy to go deeper on any part of that."
 ---
 
 ## Introduction

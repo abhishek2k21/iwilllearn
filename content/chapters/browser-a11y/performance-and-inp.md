@@ -5,6 +5,10 @@ section: browser-a11y
 code: js
 description: "INP, Interaction to Next Paint, tap se us paint tak ka time hai jo result dikhaye. Public guidance 200ms ya kam ko good kehti hai, 500 tak needs-work, uske upar poor. Delay input, handler, ya paint ho sakta hai. Lesson numbers kisi app ka score nahi hain."
 tags: [inp, main-thread, input, paint]
+interview:
+  prompt: "Taps on your checkout button feel frozen for a second. In 90 seconds: explain INP, its three delay parts, and how you find the guilty one."
+  junior: "INP measures time from tap to next paint showing result. Under 200 milliseconds is good. Delay can be input waiting, handler running long, or paint being slow. We profile to find which part is heavy."
+  senior: "INP, Interaction to Next Paint, spans input delay waiting for the main thread, handler processing time, and presentation delay until the next frame paints; 200 ms or less is good, above 500 is poor. I profile the long task blocking the tap, then yield or split the handler and paint feedback first, so the user sees response immediately."
 ---
 
 ## Introduction

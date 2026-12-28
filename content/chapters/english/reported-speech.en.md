@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Priya said that the logs were empty You are reporting Priya's words. Said that. Not said me. In a standup, bring someone else's point with said that or told me that. Use a direct quote when the exact words matter."
 tags: [intermediate, career, english]
+interview:
+  prompt: "In standup, relay what Priya told you about the empty logs yesterday. Report her words without quoting the whole conversation or saying said me."
+  junior: "Priya said me that logs are empty yesterday and she told to me that nobody can check anything, so she was very worried about that thing."
+  senior: "Priya said that the logs were empty yesterday, and she told me that nobody could trace the error without them. She asked us to check the log rotation first."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Pehle kaun, phir kya kiya, phir kis cheez ko. English statement ka yahi order hai. Hindi mein order lachakdar hota hai. English statement mein doer pehle aata hai. I the build sent bolna translate hai, English nahi. Sunne wala verb ka intezar karta hai."
 tags: [grammar, career, english]
+interview:
+  prompt: "Describe what you did yesterday in three clear statements. Keep the doer first, then the action, then the thing, so the listener never waits for the verb."
+  junior: "Yesterday the build I sent, and the report also I finished, and to my manager the update I gave in the evening time."
+  senior: "Yesterday I sent the build, finished the report, and gave my manager the update in the evening. Each line starts with who did it, so there is no confusion."
 ---
 
 ## Introduction

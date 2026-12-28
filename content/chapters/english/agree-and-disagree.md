@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Mera alag nazariya hai. Refund test abhi red hai. You are wrong nahi. Meeting ya ghar. Pehle unki baat pakdo, phir apna fact. I agree, aur I see it differently."
 tags: [daily, career, english]
+interview:
+  prompt: "Your manager wants to ship on Friday, but the refund test is still red. Disagree in 90 seconds: first acknowledge their point, then give your fact."
+  junior: "You are wrong, sir. Refund test is failing, so we cannot ship this release."
+  senior: "I see why Friday matters for the client, and I agree the date is tight. I see it differently on shipping, though: the refund test is still red, so users could be charged twice. Can we ship the rest and hold only that flow?"
 ---
 
 ## Introduction

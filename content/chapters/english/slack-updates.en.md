@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3 Impact, what you are doing, when the next update comes. Three lines. The same shape works in a team chat. Not a long story. A link if you have one. The question in its own line."
 tags: [expert, career, english]
+interview:
+  prompt: "Post a Slack update during an incident: impact first, what you are doing now, and when the next update comes. Three short lines, no long story."
+  junior: "Hi all, actually there is some issue happening from morning and we are checking many things and logs also and team is working very hard, will update soon please wait."
+  senior: "Impact: checkout is failing for about 5 percent of users. Now: we are rolling back the last deploy. Next update: in 30 minutes, or sooner if errors drop."
 ---
 
 ## Introduction

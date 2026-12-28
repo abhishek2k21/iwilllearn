@@ -5,6 +5,10 @@ section: english
 code: none
 description: "One take. Pace, pause, stress, filler, one sound One take. Pace, pause, stress, filler, one sound. Phone voice memo. One minute. Listen for five things: pace is not a race, a pause at the comma, stress on the important word, a long umm, and the sound you swap, such as v and w."
 tags: [practice, career, english]
+interview:
+  prompt: "HR asks how you practise spoken English on your own. Describe one recording routine and exactly what you listen for when you play it back."
+  junior: "I record my voice sometimes and listen it. If it sounds okay then I stop, and if not okay then I record again many times till it becomes perfect."
+  senior: "I record one minute on my phone and listen once for five things: pace, pauses at commas, stress on the important word, long fillers, and one sound I usually swap, like v and w. Then I fix one thing and stop."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request ya past ability. Should advice. Must strong need. Might possible. Will promise. Ek hi fact, alag modal, alag power."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Ask a teammate for a review today in 45 seconds, softening the request with could, giving advice with should, and stating one strong need with must."
+  junior: "You must review my code today itself, and you can also check tests, it is very urgent for me only."
+  senior: "Could you review my pull request today, please? You should look at the refund test first — that is where the risk is. We must merge before four, or the release moves to Monday."
 ---
 
 ## Introduction

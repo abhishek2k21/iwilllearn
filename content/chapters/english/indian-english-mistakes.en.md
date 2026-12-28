@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I have two years of experience Two years of experience. Have, not am having. These lines are heard every day in Indian offices. A listener can often guess the meaning, and a global team still stumbles. Six lines: I am having, do the needful, revert back, prepone, discuss about, return back."
 tags: [intermediate, career, english]
+interview:
+  prompt: "Introduce yourself in an interview in 60 seconds: your experience, your current role, and one request, avoiding common Indian-English errors."
+  junior: "Myself Abhishek, I am having two years experience, please do the needful and revert back to me."
+  senior: "I am Abhishek, and I have two years of experience in Java and Spring Boot. I currently work on payment services. Please let me know if you would like me to walk through a recent project."
 ---
 
 ## Introduction

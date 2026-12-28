@@ -5,6 +5,10 @@ section: browser-a11y
 code: js
 description: "Browser DNS, connection, request, phir HTML ke order mein chalta hai. CSS paint rok sakta hai. Bina defer script parse rok sakta hai. Defer baad mein chalta hai. DOM aur CSSOM ke baad render tree, layout, aur paint aate hain."
 tags: [browser, dns, css, defer]
+interview:
+  prompt: "A page shows blank for three seconds on a fast network. In 90 seconds: walk DNS to first paint and name what blocks rendering."
+  junior: "Browser first does DNS lookup, then connection, then requests HTML. CSS blocks rendering, and script without defer blocks parsing. Defer scripts run after parsing, so page paints faster."
+  senior: "The browser resolves DNS, opens TCP and TLS, requests HTML and parses it into the DOM; CSS blocks first paint because rendering unstyled content causes a flash and reflow, and a classic script blocks parsing while it downloads and runs. Deferring scripts and inlining critical CSS move first paint earlier without changing features."
 ---
 
 ## Introduction

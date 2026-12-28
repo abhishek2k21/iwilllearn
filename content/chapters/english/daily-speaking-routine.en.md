@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Ten minutes. Shadow, story, one real line, stop Ten minutes. Shadow, a story, one real line, then stop. Ten to fifteen minutes. Two minutes of shadowing, three minutes of one story, three minutes of one role line, two minutes to record or to say it to a person. Do not add more."
 tags: [practice, career, english]
+interview:
+  prompt: "HR asks how you practise English every day. Describe your ten-minute routine in 60 seconds: shadowing, a short story, one real line, then stop."
+  junior: "I watch English movies full day and I try to learn all words, but after some days I stop only."
+  senior: "I keep it to ten minutes so I actually do it daily: two minutes shadowing a short clip, three minutes telling one small story aloud, three minutes on one work line, and two minutes recording myself. Then I stop."
 ---
 
 ## Introduction

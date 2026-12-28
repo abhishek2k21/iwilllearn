@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I am calling about a failed payment The call is about a failed payment. The first line names the job. Hold, a reference number, and what you need. Speak slowly on the phone. Spell when there is a name."
 tags: [daily, career, english]
+interview:
+  prompt: "Call your bank about a failed payment. In 90 seconds, state your purpose first, give the reference, and say exactly what you need from them."
+  junior: "Hello sir, actually my money is gone from account and payment also not done, please do something."
+  senior: "Hello, I am calling about a failed payment. The amount was debited, but the order did not go through. My reference number is on the message I received — could you check the status and tell me when the refund will reach my account?"
 ---
 
 ## Introduction

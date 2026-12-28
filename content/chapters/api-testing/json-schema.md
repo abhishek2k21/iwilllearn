@@ -6,6 +6,10 @@ description: "JSON schema required fields aur unke types ka naam hai. Name ho au
 tags: ["schema", "json"]
 code: none
 template: concept
+interview:
+  prompt: "A response gains a null fee and a string where a number belonged, yet status tests stay green. In 90 seconds: how does JSON Schema help, and what does it not prove?"
+  junior: "I will write a schema with all fields and validate the response against it. If schema passes, the API response is correct and we can release."
+  senior: "I keep a versioned schema on the classpath listing required fields and types, and validate the body against it, so a missing fee or a string amount fails even with status 200. Schema proves shape, not values: paid state and correct totals still need value assertions. The trade-off is maintenance, so I schema only fields consumers depend on, and a deliberate API change updates schema and contract in the same pull request."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Naam, sheher, aur kaam. Teen facts, ek saans mein nahi, teen chhoti lines mein. Yeh check padhne se pehle bolo. Model baad mein kholo. Agar aap model pehle padh loge to yeh copy ban jayega, check nahi."
 tags: [check, career, english]
+interview:
+  prompt: "Introduce yourself in 45 seconds with three short lines: your name, your city, and your work — no memorised paragraph, just three clear facts."
+  junior: "Myself Abhishek and I am basically from Bengaluru side and I am doing job in software field only."
+  senior: "I am Abhishek. I live in Bengaluru. I work as a Java backend developer, mostly on Spring Boot services."
 ---
 
 ## Introduction

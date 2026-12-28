@@ -5,6 +5,10 @@ section: english
 code: none
 description: "What happened next? What happened next? One question, on their point. To keep a talk alive, ask one question on their last fact. Do not bring a new topic until they finish."
 tags: [fluency, career, english]
+interview:
+  prompt: "A new teammate says they moved from Pune last month. Keep the conversation alive for 60 seconds with follow-up questions on their last fact, not new topics."
+  junior: "Oh, Pune. I like cricket. Do you watch movies? My favourite food is biryani, what about you?"
+  senior: "Oh, you moved from Pune last month — what brought you to Bengaluru? And how are you finding the commute so far? Have you settled into a place yet, or are you still house-hunting?"
 ---
 
 ## Introduction

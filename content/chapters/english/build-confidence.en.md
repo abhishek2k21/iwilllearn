@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I will have one real conversation today, then stop One real conversation today, then stop. Not ten recordings. Confidence comes from speaking, not from thinking about speaking. One small talk: tea, a cab, one standup line. Then one note: what was clear."
 tags: [fluency, career, english]
+interview:
+  prompt: "HR asks how you are improving your spoken English. Answer in 60 seconds with one small real action you took today, not a big promise."
+  junior: "I am daily thinking to speak English but I feel shy, so from tomorrow I will speak full day."
+  senior: "Confidence comes from speaking, not from thinking about it, so today I gave my standup update in English — just one clear line about my blocker. It was not perfect, but it was understood, and tomorrow I will do the same again."
 ---
 
 ## Introduction

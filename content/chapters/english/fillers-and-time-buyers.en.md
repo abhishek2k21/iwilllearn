@@ -5,6 +5,10 @@ section: english
 code: none
 description: "Let me think. How do I put this? Let me think. How do I put this? Two lines that buy time. Not umm. A long umm makes the listener think you are finished. A time-buyer tells them you are still in the turn."
 tags: [fluency, career, english]
+interview:
+  prompt: "An interviewer asks a question you need time to think about. Buy time naturally in your first line, then answer why you held the release."
+  junior: "Umm... actually... that is... umm... release was... umm... some test problem was there."
+  senior: "Let me think about how to put this. The short version is: we held the release because the refund test was red, and shipping could have charged users twice. The fix took one evening."
 ---
 
 ## Introduction

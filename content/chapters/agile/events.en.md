@@ -6,6 +6,10 @@ description: "Planning sets the sprint. The standup is the blocker, not a status
 tags: ["scrum", "standup", "retro"]
 code: none
 template: concept
+interview:
+  prompt: "Standups run 45 minutes as status reporting to a manager. In 90 seconds: walk the scrum events and fix the standup."
+  junior: "Events are sprint planning, daily standup, sprint review and retrospective. Standup is 15 minutes, team shares progress and blockers. It is for team coordination, not status report to manager."
+  senior: "Planning sets the sprint goal, the daily standup is a 15-minute team sync on progress toward that goal and blockers, the review inspects the working slice with stakeholders, and the retro changes one habit. A 45-minute status novel means people report upward instead of helping each other, so blockers surface a day late."
 ---
 
 ## Why it matters

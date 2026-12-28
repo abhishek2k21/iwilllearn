@@ -5,6 +5,10 @@ section: english
 code: none
 description: "I see it differently. The refund test is still red You see it differently, and you give one fact. You do not say you are wrong. A meeting or at home. Catch their point first, then your fact. I agree, and I see it differently."
 tags: [daily, career, english]
+interview:
+  prompt: "Your manager wants to ship on Friday, but the refund test is still red. Disagree in 90 seconds: first acknowledge their point, then give your fact."
+  junior: "You are wrong, sir. Refund test is failing, so we cannot ship this release."
+  senior: "I see why Friday matters for the client, and I agree the date is tight. I see it differently on shipping, though: the refund test is still red, so users could be charged twice. Can we ship the rest and hold only that flow?"
 ---
 
 ## Introduction

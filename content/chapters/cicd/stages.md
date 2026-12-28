@@ -6,6 +6,10 @@ description: "Stage named phase hai. when batata hai ki Deploy sirf main branch 
 tags: ["jenkins", "stage", "when"]
 code: none
 template: concept
+interview:
+  prompt: "A feature branch accidentally deployed to production last week. In 90 seconds: how do stages and when conditions stop that, without blocking normal pull request builds?"
+  junior: "We can add a condition that deploy stage runs only on main branch. Other branches will only build and test. Then production deploy will not happen from feature branch by mistake."
+  senior: "I split Build, Test and Deploy into named stages and guard Deploy with when branch is main, so PR branches still get full feedback in minutes but cannot reach production. The guard lives in versioned pipeline code, reviewed like any change, and I also protect main so merging itself needs green checks plus one approval."
 ---
 
 ## Why it matters
