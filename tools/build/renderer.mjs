@@ -314,7 +314,7 @@ export function renderSpeak(block) {
   const items = block.lines
     .map((row) => {
       const gloss = row.gloss ? `<span class="speak__gloss">${esc(row.gloss)}</span>` : "";
-      return `<li><button type="button" class="speak__btn" data-speak data-voice="${esc(voice)}" data-text="${esc(row.say)}" aria-label="Play: ${esc(row.say)}">🔊</button><span class="speak__say">${esc(row.say)}</span>${gloss}</li>`;
+      return `<li><button type="button" class="speak__btn" data-speak data-voice="${esc(voice)}" data-text="${esc(row.say)}" aria-label="Play: ${esc(row.say)}"><span aria-hidden="true">🔊</span></button><span class="speak__say">${esc(row.say)}</span>${gloss}</li>`;
     })
     .join("");
   return `<div class="note speak" data-speak-box>
@@ -848,17 +848,17 @@ export function layout({ title, description, titleEn, descriptionEn, depth, acti
       <nav class="topnav" aria-label="Learn">${topLinks}</nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="${esc(rel(depth, "search-index.json"))}" data-root="${esc(rel(depth, ""))}" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="${esc(portfolio)}">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -866,12 +866,12 @@ export function layout({ title, description, titleEn, descriptionEn, depth, acti
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links">${sideLinks}</ul>
       @@SIDEBAR@@
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       ${main}
     </main>
@@ -1544,11 +1544,11 @@ export function interviewPanel(chapter, lang) {
       <p class="interview-mode__prompt" lang="en">${esc(block.prompt)}</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>${juniorLabel}</h3>
+          <h2>${juniorLabel}</h2>
           <p lang="en">${esc(block.junior)}</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>${seniorLabel}</h3>
+          <h2>${seniorLabel}</h2>
           <p lang="en">${esc(block.senior)}</p>
         </div>
       </div>
