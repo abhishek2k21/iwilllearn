@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=page-object">page-object</a> <a class="tag" href="../../../search/?tag=locator">locator</a> <a class="tag" href="../../../search/?tag=selenium">selenium</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-fields-locators-hain-methods-kaam-hain">Fields locators hain, methods kaam hain</a></li><li><a href="#hi-constructor-driver-leta-hai-banata-nahi">Constructor driver leta hai, banata nahi</a></li><li><a href="#hi-test-sirf-signin-call-karta-hai">Test sirf signIn call karta hai</a></li><li><a href="#hi-expected-page-class-mein-nahi-jaata">Expected page class mein nahi jaata</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Locator agar test method ke andar pada ho to button ka id badalte hi har test edit maangta hai. Do screens ek hi class mein hon to login ka change cart ke total ko bhi chhed deta hai. Interviewer poochta hai ki test <code>By</code> kyun nahi dekhta. Asli job mein <code>LoginPage</code> locators rakhti hai, aur test sirf <code>page.signIn(&quot;Meera&quot;)</code> call karta hai. Id ek file mein badalti hai, expected doosri file mein rehta hai.</p>
@@ -205,8 +207,10 @@ click login-button</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=page-object">page-object</a> <a class="tag" href="../../../search/?tag=locator">locator</a> <a class="tag" href="../../../search/?tag=selenium">selenium</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-fields-are-locators-methods-are-the-job">Fields are locators, methods are the job</a></li><li><a href="#en-the-constructor-takes-the-driver-it-does-not-build-one">The constructor takes the driver, it does not build one</a></li><li><a href="#en-the-test-only-calls-signin">The test only calls signIn</a></li><li><a href="#en-the-expected-value-does-not-go-in-the-page-class">The expected value does not go in the page class</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If the locator sits inside the test method, every test asks for an edit when the button id changes. If two screens share one class, a login change also disturbs the cart total. An interviewer asks why the test does not see a <code>By</code>. Where you'll see this in a real job, <code>LoginPage</code> keeps the locators, and the test only calls <code>page.signIn(&quot;Meera&quot;)</code>. The id changes in one file, and the expected value stays in the other file.</p>
@@ -309,6 +313,6 @@ click login-button</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

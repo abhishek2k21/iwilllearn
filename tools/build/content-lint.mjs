@@ -505,7 +505,28 @@ export function validateGuideTemplate(file, blocks, lang) {
   return errors;
 }
 
-export function validateChapter(file, blocks, codeKind, lang = "hi", template = "") {
+export function validateInterviewBlock(interview) {
+  if (interview === undefined) return [];
+  const errors = [];
+  if (!interview || typeof interview !== "object" || Array.isArray(interview)) {
+    return ["interview front matter must be a nested block with prompt, junior, senior"];
+  }
+  const bounds = { prompt: [40, 400], junior: [20, 400], senior: [40, 600] };
+  for (const key of Object.keys(interview)) {
+    if (!(key in bounds)) errors.push(`interview front matter has unknown field "${key}" (want prompt, junior, senior)`);
+  }
+  for (const [key, [min, max]] of Object.entries(bounds)) {
+    const value = interview[key];
+    if (typeof value !== "string" || !value.trim()) {
+      errors.push(`interview.${key} is required (non-empty string)`);
+    } else if (value.trim().length < min || value.trim().length > max) {
+      errors.push(`interview.${key} must be ${min}-${max} characters, found ${value.trim().length}`);
+    }
+  }
+  return errors;
+}
+
+export function validateChapter(file, blocks, codeKind, lang = "hi", template = "", frontmatter = {}) {
   const errors = [];
   const courseKey = chapterKeyFromFile(file);
   const usesConcept = template === "concept";
@@ -615,6 +636,7 @@ export function validateChapter(file, blocks, codeKind, lang = "hi", template = 
       if (job.run && job.expected == null) errors.push(`${job.filename} is marked run but has no output fence after it`);
     }
   }
+  errors.push(...validateInterviewBlock(frontmatter ? frontmatter.interview : undefined));
   errors.push(...tableShapeErrors(blocks));
   errors.push(...validateCodeRefs(blocks));
   for (const block of blocks) {

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=flaky">flaky</a> <a class="tag" href="../../../search/?tag=sleep">sleep</a> <a class="tag" href="../../../search/?tag=wait">wait</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-product-nahi-badla-result-badla">Product nahi badla, result badla</a></li><li><a href="#hi-sleep-galat-tool-kyun-hai">Sleep galat tool kyun hai</a></li><li><a href="#hi-webdriverwait-flake-ko-condition-se-baandhta-hai">WebDriverWait flake ko condition se baandhta hai</a></li><li><a href="#hi-rerun-se-pehle-line-padho">Rerun se pehle line padho</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek hi build kabhi pass ho aur kabhi fail ho to product nahi badla, check hil gayi. <code>Thread.sleep(2000)</code> kabhi fee se pehle khatam ho jaata hai aur kabhi bekaar lamba rukta hai. Interviewer poochta hai ki green rerun product ko theek kyun nahi sabit karta. Asli job mein pehle fail ki line padhi jaati hai, phir sleep ki jagah <code>WebDriverWait</code> aata hai. Rerun se pehle wajah likho, warna agla din wahi hilna wapas aata hai.</p>
@@ -209,8 +211,10 @@ WaitFee.feeShowsUp PASSED</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=flaky">flaky</a> <a class="tag" href="../../../search/?tag=sleep">sleep</a> <a class="tag" href="../../../search/?tag=wait">wait</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-product-did-not-change-the-result-did">The product did not change, the result did</a></li><li><a href="#en-why-sleep-is-the-wrong-tool">Why sleep is the wrong tool</a></li><li><a href="#en-webdriverwait-ties-the-flake-to-a-condition">WebDriverWait ties the flake to a condition</a></li><li><a href="#en-read-the-line-before-the-rerun">Read the line before the rerun</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If the same build passes once and fails once, the product did not change, and the check moved. <code>Thread.sleep(2000)</code> sometimes ends before the fee and sometimes waits for nothing. An interviewer asks why a green rerun does not prove the product is fine. Where you'll see this in a real job, the failure line is read first, and then <code>WebDriverWait</code> replaces the sleep. Write the reason before the rerun, or the same movement comes back the next day.</p>
@@ -317,6 +321,6 @@ WaitFee.feeShowsUp PASSED</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

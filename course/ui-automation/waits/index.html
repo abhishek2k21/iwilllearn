@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=wait">wait</a> <a class="tag" href="../../../search/?tag=timeout">timeout</a> <a class="tag" href="../../../search/?tag=selenium">selenium</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-sleep-fixed-gap-hai-condition-nahi">Sleep fixed gap hai, condition nahi</a></li><li><a href="#hi-webdriverwait-poll-karta-hai">WebDriverWait poll karta hai</a></li><li><a href="#hi-visible-sirf-present-nahi">Visible, sirf present nahi</a></li><li><a href="#hi-timeout-ko-lamba-mat-banao">Timeout ko lamba mat banao</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Fee ka number click ke turant baad DOM mein nahi hota, isliye seedha <code>findElement</code> aksar <code>NoSuchElementException</code> de deta hai. <code>Thread.sleep</code> ek fixed gap rokta hai: element jaldi aa jaaye to test bekaar sota hai, aur element der se aaye to test pehle hi padh leta hai. Interviewer poochta hai ki sleep result ko product ke bagair kyun hilaata hai. Asli job mein fee wali row <code>WebDriverWait</code> se dikhti hai, aur timeout ka message <code>By.id(&quot;fee&quot;)</code> ka naam likh kar aata hai. Sahi rukna wahi hai jo condition true hote hi aage badhe.</p>
@@ -190,8 +192,10 @@ driver.findElement(By.id(<span class="tok-s">&quot;fee&quot;</span>)).getText();
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=wait">wait</a> <a class="tag" href="../../../search/?tag=timeout">timeout</a> <a class="tag" href="../../../search/?tag=selenium">selenium</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-sleep-is-a-fixed-gap-not-a-condition">Sleep is a fixed gap, not a condition</a></li><li><a href="#en-webdriverwait-polls">WebDriverWait polls</a></li><li><a href="#en-visible-not-merely-present">Visible, not merely present</a></li><li><a href="#en-do-not-stretch-the-timeout">Do not stretch the timeout</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>The fee number is not in the DOM in the instant after the click, so a direct <code>findElement</code> often throws <code>NoSuchElementException</code>. <code>Thread.sleep</code> pauses for a fixed gap: when the element arrives early the test sleeps for nothing, and when the element arrives late the test has already read. An interviewer asks why sleep moves the result while the product stays the same. Where you'll see this in a real job, the fee row shows up through <code>WebDriverWait</code>, and the timeout message names <code>By.id(&quot;fee&quot;)</code>. A sound wait is the one that moves on as soon as the condition is true.</p>
@@ -279,6 +283,6 @@ driver.findElement(By.id(<span class="tok-s">&quot;fee&quot;</span>)).getText();
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

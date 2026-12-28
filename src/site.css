@@ -1684,3 +1684,60 @@ html:fullscreen .focus-exit-fab { display: inline-flex; align-items: center; }
   .table-wrap { overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
   body { background: white; color: black; }
 }
+
+/* Interview Mode: panel + hint hiding. Meaning is in text, not color alone. */
+.interview-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.interview-mode {
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg-raise);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+}
+.interview-mode__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
+  align-items: center;
+}
+.interview-mode__timer {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  min-width: 3.2rem;
+}
+.interview-mode__status { color: var(--muted); font-size: 0.9rem; }
+.interview-mode__intro { color: var(--muted); margin: 0.6rem 0 0; }
+.interview-mode__prompt { font-size: 1.05rem; font-weight: 600; margin: 0.5rem 0 0; }
+.interview-mode__answer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+@media (max-width: 640px) {
+  .interview-mode__answer { grid-template-columns: 1fr; }
+}
+.interview-mode__card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+}
+.interview-mode__card h3 { margin: 0 0 0.4rem; font-size: 0.9rem; }
+.interview-mode__card p { margin: 0; }
+.interview-mode__card--senior { border-color: var(--accent); }
+/* While Interview Mode is on, hints/answers/quiz/say-lines stay hidden. */
+.interview-on details.answer,
+.interview-on details.qa,
+.interview-on .quiz-box,
+.interview-on .speak {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .interview-mode, .interview-toggle { transition: none !important; animation: none !important; }
+}

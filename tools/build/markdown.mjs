@@ -35,11 +35,24 @@ export function parseFrontMatter(raw) {
   const end = text.indexOf("\n---\n", 4);
   if (end === -1) throw new Error("front matter is not closed with ---");
   const data = {};
+  let nestedKey = null;
   for (const line of text.slice(4, end).split("\n")) {
     if (!line.trim() || line.trim().startsWith("#")) continue;
+    const nested = line.match(/^\s{2,}([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (nested && nestedKey) {
+      data[nestedKey][nested[1]] = parseScalar(nested[2]);
+      continue;
+    }
     const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
     if (!match) throw new Error(`bad front matter line: ${line}`);
-    data[match[1]] = parseScalar(match[2]);
+    if (match[2].trim() === "") {
+      // Nested block, e.g. interview: followed by indented prompt/junior/senior.
+      data[match[1]] = {};
+      nestedKey = match[1];
+    } else {
+      data[match[1]] = parseScalar(match[2]);
+      nestedKey = null;
+    }
   }
   if (!Array.isArray(data.tags)) data.tags = data.tags ? [String(data.tags)] : [];
   return { data, body: text.slice(end + 5).replace(/^\n/, "") };

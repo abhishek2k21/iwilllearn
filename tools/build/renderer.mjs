@@ -1479,6 +1479,53 @@ export function verifiedBadge(chapter, lang) {
   return `<li><a class="verified-badge" href="${CI_WORKFLOW_URL}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(`${label}. ${title}`)}">${esc(label)}</a></li>`;
 }
 
+
+/**
+ * Interview Mode: optional front-matter block (prompt/junior/senior).
+ * Panel renders hidden; src/site.js toggles it, hides hints/answers,
+ * runs the 90-second timer, and reveals junior-vs-senior phrasing.
+ */
+export function interviewPanel(chapter, lang) {
+  const block = lang === "en" ? chapter.enInterview : chapter.interview;
+  if (!block) return "";
+  const id = `interview-panel-${lang}`;
+  const intro = lang === "en"
+    ? "Answer out loud in English. Hints and answers stay hidden until you reveal."
+    : "Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.";
+  const startLabel = lang === "en" ? "Start 90 seconds" : "90 second shuru karo";
+  const revealLabel = lang === "en" ? "Reveal phrasing" : "Phrasing dikhao";
+  const juniorLabel = lang === "en" ? "Junior phrasing (weak)" : "Junior phrasing (kamzor)";
+  const seniorLabel = lang === "en" ? "Senior phrasing (strong)" : "Senior phrasing (mazboot)";
+  return `<section class="interview-mode" id="${id}" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>${startLabel}</button>
+        <button type="button" class="tool" data-interview-reveal disabled>${revealLabel}</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">${esc(intro)}</p>
+      <p class="interview-mode__prompt" lang="en">${esc(block.prompt)}</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>${juniorLabel}</h3>
+          <p lang="en">${esc(block.junior)}</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>${seniorLabel}</h3>
+          <p lang="en">${esc(block.senior)}</p>
+        </div>
+      </div>
+    </section>`;
+}
+
+export function interviewToggle(chapter, lang) {
+  const block = lang === "en" ? chapter.enInterview : chapter.interview;
+  if (!block) return "";
+  const label = lang === "en" ? "Interview Mode" : "Interview Mode";
+  return `<li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-${lang}">${label}</button></li>`;
+}
+
 export function chapterView(section, chapter, index, lang) {
   const blocks = lang === "en" ? chapter.enBlocks : chapter.blocks;
   if (!blocks) return "";
@@ -1498,8 +1545,10 @@ export function chapterView(section, chapter, index, lang) {
       <ul class="meta">
         <li>${readingTime(words)} min read</li>
         ${verifiedBadge(chapter, lang)}
+        ${interviewToggle(chapter, lang)}
         <li>${tagsHtml(chapter.tags, 3)}</li>
       </ul>
+      ${interviewPanel(chapter, lang)}
       ${renderToc(buildToc(blocks), lang)}
       <div class="prose">${renderBlocks(blocks, { lang, nextChapter: section.id === "java-core" ? next : null })}</div>
       <div class="read-end" data-read-end aria-hidden="true"></div>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=playwright">playwright</a> <a class="tag" href="../../../search/?tag=locator">locator</a> <a class="tag" href="../../../search/?tag=auto-wait">auto-wait</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-try-block-session-kholta-hai-aur-band-karta-hai">try block session kholta hai aur band karta hai</a></li><li><a href="#hi-locator-click-se-pehle-wait-karta-hai">locator click se pehle wait karta hai</a></li><li><a href="#hi-hastext-bhi-retry-karta-hai">hasText bhi retry karta hai</a></li><li><a href="#hi-ek-flow-mein-do-tools-mat-milaao">Ek flow mein do tools mat milaao</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Selenium mein fee ke liye <code>WebDriverWait</code> aap khud likhte ho. Playwright mein click us wait ko andar rakh leta hai, isliye alag <code>until</code> bhoolna mushkil ho jaata hai. Bina us wait ke button der se aaye to click galat pal par padta hai. Interviewer poochta hai ki auto-wait explicit wait se alag kaise hai. Asli job mein login ka Java flow <code>page.locator(&quot;#login-button&quot;).click()</code> aur <code>assertThat(...).hasText(&quot;Meera&quot;)</code> se likha hota hai. Text der se aaye to <code>hasText</code> retry karta hai, ek instant ka <code>getText</code> nahi.</p>
@@ -195,8 +197,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=playwright">playwright</a> <a class="tag" href="../../../search/?tag=locator">locator</a> <a class="tag" href="../../../search/?tag=auto-wait">auto-wait</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-try-block-opens-the-session-and-closes-it">The try block opens the session and closes it</a></li><li><a href="#en-the-locator-waits-before-the-click">The locator waits before the click</a></li><li><a href="#en-hastext-retries-too">hasText retries too</a></li><li><a href="#en-do-not-mix-the-two-tools-in-one-flow">Do not mix the two tools in one flow</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>In Selenium you write the <code>WebDriverWait</code> for the fee yourself. In Playwright the click keeps that wait inside, so forgetting a separate <code>until</code> is harder. Without that wait, a late button takes the click at the wrong moment. An interviewer asks how auto-wait differs from an explicit wait. Where you'll see this in a real job, a Java login flow is written with <code>page.locator(&quot;#login-button&quot;).click()</code> and <code>assertThat(...).hasText(&quot;Meera&quot;)</code>. When the text arrives late, <code>hasText</code> retries. It is not a one-instant <code>getText</code>.</p>
@@ -289,6 +293,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

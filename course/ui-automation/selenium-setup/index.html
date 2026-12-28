@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=selenium">selenium</a> <a class="tag" href="../../../search/?tag=chrome">chrome</a> <a class="tag" href="../../../search/?tag=session">session</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-options-pehle-driver-baad-mein">Options pehle, driver baad mein</a></li><li><a href="#hi-selenium-manager-path-kyun-nahi-maangta">Selenium Manager path kyun nahi maangta</a></li><li><a href="#hi--headlessnew-aaj-ka-headless-hai">--headless=new aaj ka headless hai</a></li><li><a href="#hi-quit-finally-mein-rehta-hai">quit finally mein rehta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Session ke bina check ke paas page nahi hota, isliye <code>get</code> chalti hi nahi aur button milta hi nahi. Session khol kar <code>quit</code> bhool jaoge to process khada reh jaata hai, aur agla check purani window padh leta hai. Interviewer <code>ChromeOptions</code>, <code>ChromeDriver</code>, <code>get</code>, aur <code>quit</code> ka order poochta hai. Asli job mein Selenium 4.27 matching driver Selenium Manager se laata hai, aur headless run <code>options.addArguments(&quot;--headless=new&quot;)</code> leti hai. <code>quit</code> <code>finally</code> mein isliye rehta hai taaki beech ka step fail ho to bhi process band ho.</p>
@@ -196,8 +198,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=selenium">selenium</a> <a class="tag" href="../../../search/?tag=chrome">chrome</a> <a class="tag" href="../../../search/?tag=session">session</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-options-first-then-the-driver">Options first, then the driver</a></li><li><a href="#en-why-selenium-manager-does-not-ask-for-a-path">Why Selenium Manager does not ask for a path</a></li><li><a href="#en--headlessnew-is-todays-headless">--headless=new is today's headless</a></li><li><a href="#en-quit-stays-in-finally">quit stays in finally</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Without a session the check has no page, so <code>get</code> never runs and the button is never found. Open a session and forget <code>quit</code>, and the process stays up, so the next check reads the old window. An interviewer asks for the order of <code>ChromeOptions</code>, <code>ChromeDriver</code>, <code>get</code>, and <code>quit</code>. Where you'll see this in a real job, Selenium 4.27 fetches the matching driver through Selenium Manager, and a headless run calls <code>options.addArguments(&quot;--headless=new&quot;)</code>. <code>quit</code> stays in <code>finally</code> so the process still stops when a step in the middle fails.</p>
@@ -291,6 +295,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
