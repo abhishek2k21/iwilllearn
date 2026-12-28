@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=deploy">deploy</a> <a class="tag" href="../../../search/?tag=env">env</a> <a class="tag" href="../../../search/?tag=preview">preview</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your Next.js app works locally but production shows stale pages and a leaked payment key in the browser bundle. In 90 seconds: preview versus production, env variable rules, and what you verify after deploy?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We deploy preview for testing and production for users. NEXT_PUBLIC variables go to browser, secret keys stay in server environment variables only.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Anything prefixed NEXT_PUBLIC is inlined into client JavaScript at build time, so a payment key there is public forever; secrets stay unprefixed and server-only. Preview and production get separate env values and hosts, and promotion reuses the tested build. After deploy I smoke-test key routes and check cache headers, because a green build says nothing about stale CDN pages. Guard: rotating a leaked key is mandatory, removing it from code is not enough.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-do-hosts">1. Do hosts</a><ol><li><a href="#hi-11-preview">1.1 Preview</a></li><li><a href="#hi-12-build-phir-start">1.2 Build phir start</a></li></ol></li><li><a href="#hi-2-env">2. Env</a><ol><li><a href="#hi-21-public-prefix">2.1 Public prefix</a></li><li><a href="#hi-22-git-mein-nahi">2.2 Git mein nahi</a></li></ol></li><li><a href="#hi-3-health-aur-rollback">3. Health aur rollback</a><ol><li><a href="#hi-31-health">3.1 Health</a></li><li><a href="#hi-32-rollback">3.2 Rollback</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>A deploy woh idea hai jiska naam pehle lena chahiye. Deploy built app ko host pe le jaana hai taaki log use khol sakein. Preview check host hai. Production woh host hai jo log use karte hain. Amazon shop build host:preview, host:production, aur khaali env ke liye rejected print karta hai. PAY_KEY jaisa secret server pe rehta hai. NEXT_PUBLIC_SITE browser mein padha ja sakta hai. Yeh file hosts aur names ka concept-model hai. Yeh asli site deploy nahi karti aur company ke traffic numbers invent nahi karti. Bolte waqt preview ko production se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -246,10 +266,30 @@ server:PAY_KEY</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=deploy">deploy</a> <a class="tag" href="../../../search/?tag=env">env</a> <a class="tag" href="../../../search/?tag=preview">preview</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your Next.js app works locally but production shows stale pages and a leaked payment key in the browser bundle. In 90 seconds: preview versus production, env variable rules, and what you verify after deploy?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We deploy preview for testing and production for users. NEXT_PUBLIC variables go to browser, secret keys stay in server environment variables only.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Anything prefixed NEXT_PUBLIC is inlined into client JavaScript at build time, so a payment key there is public forever; secrets stay unprefixed and server-only. Preview and production get separate env values and hosts, and promotion reuses the tested build. After deploy I smoke-test key routes and check cache headers, because a green build says nothing about stale CDN pages. Guard: rotating a leaked key is mandatory, removing it from code is not enough.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-two-hosts">1. Two hosts</a><ol><li><a href="#en-11-preview">1.1 Preview</a></li><li><a href="#en-12-build-then-start">1.2 Build then start</a></li></ol></li><li><a href="#en-2-env">2. Env</a><ol><li><a href="#en-21-the-public-prefix">2.1 The public prefix</a></li><li><a href="#en-22-not-in-git">2.2 Not in git</a></li></ol></li><li><a href="#en-3-health-and-rollback">3. Health and rollback</a><ol><li><a href="#en-31-health">3.1 Health</a></li><li><a href="#en-32-rollback">3.2 Rollback</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A deploy is the idea to name first. A deploy is taking a built app onto a host so people can open it. Preview is a check host. Production is the host people use. An Amazon shop build prints host:preview, host:production, and rejected for an empty env. A secret such as PAY_KEY stays on the server. NEXT_PUBLIC_SITE can be read in the browser. This file is a concept-model of hosts and names. It does not deploy a real site and it does not invent a company's traffic numbers. When you speak, keep preview separate from production.</p>

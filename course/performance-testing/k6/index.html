@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=k6">k6</a> <a class="tag" href="../../../search/?tag=vus">vus</a> <a class="tag" href="../../../search/?tag=check">check</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A team wants load tests as code beside the service. In 90 seconds: how does a k6 script express users, duration, and pass criteria?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">k6 is a JavaScript tool for load testing. We write script and run it, it shows response times in terminal output.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The default function is one virtual user's journey, and options declare vus and duration, e.g. 10 users for 30 seconds, so load shape is reviewed in code. Checks assert status 200 per request, and thresholds on p95 and error rate turn the run into a pass-fail gate for CI. A check is not a threshold: checks record, thresholds decide. I keep scripts small and versioned with the service they measure.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-default-function-ek-user-ka-kaam-hai">Default function ek user ka kaam hai</a></li><li><a href="#hi-options-count-aur-duration-upar-rehte-hain">Options count aur duration upar rehte hain</a></li><li><a href="#hi-check-status-padhta-hai-time-nahi">Check status padhta hai, time nahi</a></li><li><a href="#hi-end-summary-options-ko-dohraati-hai">End summary options ko dohraati hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Script ka body ek virtual user ka kaam dikhata hai, aur woh yeh nahi kehta ki kitne users hain aur kitni der. Woh do baatein options mein rehti hain. Count ko function ke andar chhupaoge to do reader do numbers padh lete hain. Interviewer function, options, aur check alag poochta hai, aur status 200 ko pass kyun kehte ho yeh bhi poochta hai. Asli job mein <code>script.js</code> repo mein rehti hai aur command <code>k6 run script.js</code> usi file ko chalati hai, aur yeh page k6 start nahi karta.</p>
@@ -188,10 +208,30 @@ duration..................: 30s</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=k6">k6</a> <a class="tag" href="../../../search/?tag=vus">vus</a> <a class="tag" href="../../../search/?tag=check">check</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A team wants load tests as code beside the service. In 90 seconds: how does a k6 script express users, duration, and pass criteria?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">k6 is a JavaScript tool for load testing. We write script and run it, it shows response times in terminal output.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The default function is one virtual user's journey, and options declare vus and duration, e.g. 10 users for 30 seconds, so load shape is reviewed in code. Checks assert status 200 per request, and thresholds on p95 and error rate turn the run into a pass-fail gate for CI. A check is not a threshold: checks record, thresholds decide. I keep scripts small and versioned with the service they measure.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-default-function-is-one-users-work">The default function is one user's work</a></li><li><a href="#en-the-options-keep-count-and-duration-at-the-top">The options keep count and duration at the top</a></li><li><a href="#en-the-check-reads-status-not-time">The check reads status, not time</a></li><li><a href="#en-the-end-summary-repeats-the-options">The end summary repeats the options</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>The body of a script shows one virtual user's work, and it does not say how many users there are or how long they run. Those two facts live in the options. Hide the count inside the function and two readers can read two numbers. An interviewer asks for the function, the options, and the check as separate parts, and also asks why status 200 is a pass. Where you'll see this in a real job: <code>script.js</code> lives in the repo and the command <code>k6 run script.js</code> runs that file, and this page does not start k6.</p>

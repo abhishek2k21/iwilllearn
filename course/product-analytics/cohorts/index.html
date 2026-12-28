@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cohort">cohort</a> <a class="tag" href="../../../search/?tag=analytics">analytics</a> <a class="tag" href="../../../search/?tag=retention">retention</a> <a class="tag" href="../../../search/?tag=product">product</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">In 90 seconds, define a cohort and explain how you would compare two signup cohorts fairly, using 100 users as a labelled assumption. Say how a cohort differs from a plain segment.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Cohort means a group of users, like users from India or premium users. We compare their retention and see which group is performing better, then focus on that group for growth.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A cohort shares the same starting event in the same time window, for example 100 users who signed up in week one, labelled as an assumption. I compare cohorts at the same age, day 7 against day 7, not calendar dates. A segment is just a property filter; a cohort has a shared start, which is what makes retention comparable.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-same-start-same-window">1. Same start, same window</a><ol><li><a href="#hi-11-definition">1.1 Definition</a></li><li><a href="#hi-12-not-a-segment-only">1.2 Not a segment only</a></li></ol></li><li><a href="#hi-2-compare-carefully">2. Compare carefully</a><ol><li><a href="#hi-21-one-is-enough">2.1 One is enough</a></li><li><a href="#hi-22-retention-of-a-cohort">2.2 Retention of a cohort</a></li></ol></li><li><a href="#hi-3-building-one">3. Building one</a><ol><li><a href="#hi-31-events">3.1 Events</a></li><li><a href="#hi-32-privacy">3.2 Privacy</a></li></ol></li><li><a href="#hi-4-read-the-note">4. Read the note</a><ol><li><a href="#hi-41-text">4.1 Text</a></li><li><a href="#hi-42-use">4.2 Use</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Cohort woh group hai jo log same starting event ek hi time window mein share karte hain, jaise ek hafte mein sign up karne wale sab log. Retention chapter ka starting group yahi hai, ab naam ke saath. 100 log us week ki lesson assumption hain. Netflix ke subscribers nahi hain. Funnel ordered steps hai. Cohort same start wala group hai. Dono ko ek mat bolo.</p>
@@ -234,10 +254,30 @@ not a live subscriber count</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cohort">cohort</a> <a class="tag" href="../../../search/?tag=analytics">analytics</a> <a class="tag" href="../../../search/?tag=retention">retention</a> <a class="tag" href="../../../search/?tag=product">product</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">In 90 seconds, define a cohort and explain how you would compare two signup cohorts fairly, using 100 users as a labelled assumption. Say how a cohort differs from a plain segment.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Cohort means a group of users, like users from India or premium users. We compare their retention and see which group is performing better, then focus on that group for growth.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A cohort shares the same starting event in the same time window, for example 100 users who signed up in week one, labelled as an assumption. I compare cohorts at the same age, day 7 against day 7, not calendar dates. A segment is just a property filter; a cohort has a shared start, which is what makes retention comparable.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-same-start-same-window">1. Same start, same window</a><ol><li><a href="#en-11-definition">1.1 Definition</a></li><li><a href="#en-12-not-a-segment-only">1.2 Not a segment only</a></li></ol></li><li><a href="#en-2-compare-carefully">2. Compare carefully</a><ol><li><a href="#en-21-one-is-enough">2.1 One is enough</a></li><li><a href="#en-22-retention-of-a-cohort">2.2 Retention of a cohort</a></li></ol></li><li><a href="#en-3-building-one">3. Building one</a><ol><li><a href="#en-31-events">3.1 Events</a></li><li><a href="#en-32-privacy">3.2 Privacy</a></li></ol></li><li><a href="#en-4-read-the-note">4. Read the note</a><ol><li><a href="#en-41-text">4.1 Text</a></li><li><a href="#en-42-use">4.2 Use</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A cohort is a group of people who share a starting event in the same time window, such as everyone who signed up in one week. That is the starting group from the retention chapter, now with a name. The 100 people that week are a lesson assumption. They are not Netflix subscribers. A funnel is ordered steps. A cohort is a group with the same start. Do not call them the same thing.</p>

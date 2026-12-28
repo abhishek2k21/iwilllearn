@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=mixpanel">mixpanel</a> <a class="tag" href="../../../search/?tag=google-analytics">google-analytics</a> <a class="tag" href="../../../search/?tag=product">product</a> <a class="tag" href="../../../search/?tag=tools">tools</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">In 90 seconds, explain how you would use an event-based tool like Mixpanel versus a page-based tool like Google Analytics on the same product, and what goes wrong if you mix the two boards.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Mixpanel and Google Analytics both show user data and graphs. We can use any one of them for funnels and retention, whichever is available, both give almost same reports for product.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I treat Mixpanel as events: named actions with properties, which suits funnels and retention on a tracking plan. Google Analytics is page and session measurement for site and app traffic. Mixing the boards breaks identity and definitions, so the same user counts differently in each and nobody trusts either number.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-mixpanel-as-events">1. Mixpanel as events</a><ol><li><a href="#hi-11-fits-the-plan">1.1 Fits the plan</a></li><li><a href="#hi-12-identity">1.2 Identity</a></li></ol></li><li><a href="#hi-2-google-analytics-as-pages">2. Google Analytics as pages</a><ol><li><a href="#hi-21-ga4">2.1 GA4</a></li><li><a href="#hi-22-do-not-mix-boards">2.2 Do not mix boards</a></li></ol></li><li><a href="#hi-3-concept-not-a-login">3. Concept, not a login</a><ol><li><a href="#hi-31-no-screenshot">3.1 No screenshot</a></li><li><a href="#hi-32-setup-later">3.2 Setup later</a></li></ol></li><li><a href="#hi-4-read-the-note">4. Read the note</a><ol><li><a href="#hi-41-lines">4.1 Lines</a></li><li><a href="#hi-42-course-close">4.2 Course close</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Mixpanel event analytics ka tool hai: funnels, retention, aur cohorts usi tracking plan ke events pe. Google Analytics, GA4, site aur app measurement hai, pages aur sessions ke saath. Dono ko concept samjho. Docs: <a href="https://docs.mixpanel.com/docs/what-is-mixpanel" rel="noopener noreferrer" target="_blank">What is Mixpanel</a> aur <a href="https://developers.google.com/analytics/devguides/collection/ga4" rel="noopener noreferrer" target="_blank">GA4</a>. Docs link isliye hai taaki tool ka naam aap khud check kar sako.</p>
@@ -233,10 +253,30 @@ no account key</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=mixpanel">mixpanel</a> <a class="tag" href="../../../search/?tag=google-analytics">google-analytics</a> <a class="tag" href="../../../search/?tag=product">product</a> <a class="tag" href="../../../search/?tag=tools">tools</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">In 90 seconds, explain how you would use an event-based tool like Mixpanel versus a page-based tool like Google Analytics on the same product, and what goes wrong if you mix the two boards.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Mixpanel and Google Analytics both show user data and graphs. We can use any one of them for funnels and retention, whichever is available, both give almost same reports for product.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I treat Mixpanel as events: named actions with properties, which suits funnels and retention on a tracking plan. Google Analytics is page and session measurement for site and app traffic. Mixing the boards breaks identity and definitions, so the same user counts differently in each and nobody trusts either number.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-mixpanel-as-events">1. Mixpanel as events</a><ol><li><a href="#en-11-fits-the-plan">1.1 Fits the plan</a></li><li><a href="#en-12-identity">1.2 Identity</a></li></ol></li><li><a href="#en-2-google-analytics-as-pages">2. Google Analytics as pages</a><ol><li><a href="#en-21-ga4">2.1 GA4</a></li><li><a href="#en-22-do-not-mix-boards">2.2 Do not mix boards</a></li></ol></li><li><a href="#en-3-concept-not-a-login">3. Concept, not a login</a><ol><li><a href="#en-31-no-screenshot">3.1 No screenshot</a></li><li><a href="#en-32-setup-later">3.2 Setup later</a></li></ol></li><li><a href="#en-4-read-the-note">4. Read the note</a><ol><li><a href="#en-41-lines">4.1 Lines</a></li><li><a href="#en-42-course-close">4.2 Course close</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Mixpanel is an event analytics tool: funnels, retention, and cohorts on the same tracking-plan events. Google Analytics, GA4, is site and app measurement, with pages and sessions. Treat both as concepts. Docs: <a href="https://docs.mixpanel.com/docs/what-is-mixpanel" rel="noopener noreferrer" target="_blank">What is Mixpanel</a> and <a href="https://developers.google.com/analytics/devguides/collection/ga4" rel="noopener noreferrer" target="_blank">GA4</a>. The docs link is there so you can check the tool name yourself. This remains only a learning example, not a number from a live system, so do not treat the copy as production.</p>

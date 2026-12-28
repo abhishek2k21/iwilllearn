@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=params">params</a> <a class="tag" href="../../../search/?tag=searchParams">searchParams</a> <a class="tag" href="../../../search/?tag=not-found">not-found</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A train page reads params.id and searchParams filters, but ids arrive empty, filters arrive as arrays, and bad ids crash. In 90 seconds: how do you parse, validate, and respond with not-found correctly?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">params.id gives train id from URL and searchParams gives filter values. We check id exists and show not-found page if train is not found.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Path params are identity and query params are view options; both arrive as strings or string arrays, never trusted types. I validate the id shape first, take the first value for single filters deliberately, and call notFound for unknown ids instead of rendering a broken page. Trade-off: passing params deep into client components forces client rendering, so I read them on the server and pass plain values down.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-path-id">1. Path id</a><ol><li><a href="#hi-11-paramsid">1.1 params.id</a></li><li><a href="#hi-12-page-ko-id">1.2 Page ko id</a></li></ol></li><li><a href="#hi-2-query">2. Query</a><ol><li><a href="#hi-21-pehli-value">2.1 Pehli value</a></li><li><a href="#hi-22-filter-vs-train">2.2 Filter vs train</a></li></ol></li><li><a href="#hi-3-build-time">3. Build time</a><ol><li><a href="#hi-31-known-ids">3.1 Known ids</a></li><li><a href="#hi-32-cache-ka-joda">3.2 Cache ka joda</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-do-objects">4.1 Do objects</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki params kya hai. params is page ke dynamic path segments ka object hai, jaise folder [id] se id. IRCTC page asli id ke liye train:12001 print karti hai, aur not-found jab id khaali ya missing ho. searchParams alag hai. Woh optional filters rakhta hai jaise q, aur pehli value wahi hai jise aap trim karte ho. Server page dono padh sakti hai aur client button ko string id de sakti hai. Yeh file us read ka concept-model hai. Bolte waqt params ko searchParams se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -250,10 +270,30 @@ q:delhi</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=params">params</a> <a class="tag" href="../../../search/?tag=searchParams">searchParams</a> <a class="tag" href="../../../search/?tag=not-found">not-found</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A train page reads params.id and searchParams filters, but ids arrive empty, filters arrive as arrays, and bad ids crash. In 90 seconds: how do you parse, validate, and respond with not-found correctly?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">params.id gives train id from URL and searchParams gives filter values. We check id exists and show not-found page if train is not found.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Path params are identity and query params are view options; both arrive as strings or string arrays, never trusted types. I validate the id shape first, take the first value for single filters deliberately, and call notFound for unknown ids instead of rendering a broken page. Trade-off: passing params deep into client components forces client rendering, so I read them on the server and pass plain values down.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-path-id">1. The path id</a><ol><li><a href="#en-11-paramsid">1.1 params.id</a></li><li><a href="#en-12-the-page-gets-the-id">1.2 The page gets the id</a></li></ol></li><li><a href="#en-2-the-query">2. The query</a><ol><li><a href="#en-21-the-first-value">2.1 The first value</a></li><li><a href="#en-22-filter-versus-train">2.2 Filter versus train</a></li></ol></li><li><a href="#en-3-build-time">3. Build time</a><ol><li><a href="#en-31-known-ids">3.1 Known ids</a></li><li><a href="#en-32-the-link-to-cache">3.2 The link to cache</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-two-objects">4.1 Two objects</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>One case you can retell is enough to show that you understand params. params is the object of dynamic path segments for this page, such as id from the folder [id]. An IRCTC page prints train:12001 for a real id, and not-found when the id is blank or missing. searchParams is separate. It holds optional filters such as q, and the first value is the one you trim. The server page can read both and pass a string id into a client button. This file is a concept-model of that read. When you speak, keep params separate from searchParams.</p>

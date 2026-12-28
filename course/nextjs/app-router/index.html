@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=app-router">app-router</a> <a class="tag" href="../../../search/?tag=page">page</a> <a class="tag" href="../../../search/?tag=routing">routing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You are structuring a Next.js app with marketing pages, a dashboard, and per-product loading and error states. In 90 seconds: how do folders, page, layout, loading, and error files map to URLs and UI?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">In app router, folder becomes route and page.js inside it is the screen. loading.js shows spinner and error.js shows error for that segment.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Folders define segments and page.js makes a segment public; a folder without page.js is just organization. loading.js wraps the segment in Suspense so the shell paints while data loads, and error.js is a client boundary that catches render errors for that segment only, with reset to retry. Dynamic segments like [id] capture params. Guard: error.js does not catch errors in the layout above it, so boundaries must sit at the right level.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-folder-se-url">1. Folder se URL</a><ol><li><a href="#hi-11-pagejs">1.1 page.js</a></li><li><a href="#hi-12-dynamic-id">1.2 Dynamic id</a></li></ol></li><li><a href="#hi-2-special-files">2. Special files</a><ol><li><a href="#hi-21-loading-aur-error">2.1 loading aur error</a></li><li><a href="#hi-22-private-files">2.2 Private files</a></li></ol></li><li><a href="#hi-3-missing-order">3. Missing order</a><ol><li><a href="#hi-31-not-found">3.1 not-found</a></li><li><a href="#hi-32-layout-baad-mein">3.2 Layout baad mein</a></li></ol></li><li><a href="#hi-4-share-aur-refresh">4. Share aur refresh</a><ol><li><a href="#hi-41-url-yaad-rakhta-hai">4.1 URL yaad rakhta hai</a></li><li><a href="#hi-42-model-ki-seema">4.2 Model ki seema</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki The app router kya hai. App router app ke neeche ke folders ko URLs banata hai. page.js file us folder ke path ki screen hai. Myntra shop app/page.js ko / banati hai, app/orders/page.js ko /orders, aur app/orders/[id]/page.js ko /orders/:id. Bina page.js ka folder apna URL nahi banta. Woh helpers rakh sakta hai. loading.js aur error.js page ke bagal ki special files hain, extra routes nahi. Yeh lesson map ko Node mein model karta hai kyunki Next.js CI mein nahi chalta. Bolte waqt folder ko URL se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -251,10 +271,30 @@ page</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=app-router">app-router</a> <a class="tag" href="../../../search/?tag=page">page</a> <a class="tag" href="../../../search/?tag=routing">routing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You are structuring a Next.js app with marketing pages, a dashboard, and per-product loading and error states. In 90 seconds: how do folders, page, layout, loading, and error files map to URLs and UI?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">In app router, folder becomes route and page.js inside it is the screen. loading.js shows spinner and error.js shows error for that segment.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Folders define segments and page.js makes a segment public; a folder without page.js is just organization. loading.js wraps the segment in Suspense so the shell paints while data loads, and error.js is a client boundary that catches render errors for that segment only, with reset to retry. Dynamic segments like [id] capture params. Guard: error.js does not catch errors in the layout above it, so boundaries must sit at the right level.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-folder-to-url">1. Folder to URL</a><ol><li><a href="#en-11-pagejs">1.1 page.js</a></li><li><a href="#en-12-a-dynamic-id">1.2 A dynamic id</a></li></ol></li><li><a href="#en-2-special-files">2. Special files</a><ol><li><a href="#en-21-loading-and-error">2.1 loading and error</a></li><li><a href="#en-22-private-files">2.2 Private files</a></li></ol></li><li><a href="#en-3-a-missing-order">3. A missing order</a><ol><li><a href="#en-31-not-found">3.1 not-found</a></li><li><a href="#en-32-layouts-come-next">3.2 Layouts come next</a></li></ol></li><li><a href="#en-4-share-and-refresh">4. Share and refresh</a><ol><li><a href="#en-41-the-url-remembers">4.1 The URL remembers</a></li><li><a href="#en-42-limit-of-the-model">4.2 Limit of the model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>One case you can retell is enough to show that you understand The app router. The app router turns folders under app into URLs. A page.js file is the screen for that folder's path. A Myntra shop maps app/page.js to /, app/orders/page.js to /orders, and app/orders/[id]/page.js to /orders/:id. A folder with no page.js does not become its own URL. It can still hold helpers. loading.js and error.js are special files beside the page, not extra routes. This lesson models the map in Node because Next.js does not run in CI. When you speak, keep a folder separate from a URL.</p>

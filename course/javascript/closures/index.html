@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=closures">closures</a> <a class="tag" href="../../../search/?tag=scope">scope</a> <a class="tag" href="../../../search/?tag=let">let</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Loop-created buttons all alert the same final index, and a counter factory needs private state without a class. In 90 seconds: explain closures, var versus let in loops, and one production use.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Closure means inner function remembers outer variables. With var in loop all buttons share same i, but let gives each iteration its own copy.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A closure captures variables by reference from its defining scope, so a counter factory keeps count private and alive between calls. var is function-scoped, so every handler shares one i that ends at the final value; let creates a fresh binding per iteration. Production uses include debounce state, memoization caches, and module privacy. Guard: closures keep captured objects alive, so retaining a huge array in a long-lived handler leaks memory.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-yaad">1. Yaad</a><ol><li><a href="#hi-11-outer-aur-inner">1.1 Outer aur inner</a></li><li><a href="#hi-12-do-alag-counters">1.2 Do alag counters</a></li></ol></li><li><a href="#hi-2-loop">2. Loop</a><ol><li><a href="#hi-21-var-ek-i">2.1 var ek i</a></li><li><a href="#hi-22-let-har-iteration">2.2 let har iteration</a></li></ol></li><li><a href="#hi-3-kya-leak-hota-hai">3. Kya leak hota hai</a><ol><li><a href="#hi-31-reference">3.1 Reference</a></li><li><a href="#hi-32-loop-ke-andar-call">3.2 Loop ke andar call</a></li></ol></li><li><a href="#hi-4-roz-ka-istemal">4. Roz ka istemal</a><ol><li><a href="#hi-41-handler-jo-id-yaad-rakhe">4.1 Handler jo id yaad rakhe</a></li><li><a href="#hi-42-galti-jo-output-se-dikhe">4.2 Galti jo output se dikhe</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Closure ek function hai jo us jagah ke variables ke saath judi hoti hai jahan woh bani thi. Woh un variables ko baad mein padh aur badal sakti hai, tab bhi jab bahar wali function return ho chuki ho. makeCounter ke andar count hai. Woh next function return karti hai. next() call pe count badhta hai. Yeh yaad function ke body mein likha number nahi hai. Yeh wahi let hai jo outer function ne banayi thi.</p>
@@ -259,10 +279,30 @@ console.log(withVar());</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=closures">closures</a> <a class="tag" href="../../../search/?tag=scope">scope</a> <a class="tag" href="../../../search/?tag=let">let</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Loop-created buttons all alert the same final index, and a counter factory needs private state without a class. In 90 seconds: explain closures, var versus let in loops, and one production use.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Closure means inner function remembers outer variables. With var in loop all buttons share same i, but let gives each iteration its own copy.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A closure captures variables by reference from its defining scope, so a counter factory keeps count private and alive between calls. var is function-scoped, so every handler shares one i that ends at the final value; let creates a fresh binding per iteration. Production uses include debounce state, memoization caches, and module privacy. Guard: closures keep captured objects alive, so retaining a huge array in a long-lived handler leaks memory.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-memory">1. The memory</a><ol><li><a href="#en-11-outer-and-inner">1.1 Outer and inner</a></li><li><a href="#en-12-two-separate-counters">1.2 Two separate counters</a></li></ol></li><li><a href="#en-2-the-loop">2. The loop</a><ol><li><a href="#en-21-var-is-one-i">2.1 var is one i</a></li><li><a href="#en-22-let-each-iteration">2.2 let each iteration</a></li></ol></li><li><a href="#en-3-what-leaks">3. What leaks</a><ol><li><a href="#en-31-the-reference">3.1 The reference</a></li><li><a href="#en-32-a-call-inside-the-loop">3.2 A call inside the loop</a></li></ol></li><li><a href="#en-4-everyday-use">4. Everyday use</a><ol><li><a href="#en-41-a-handler-that-remembers-an-id">4.1 A handler that remembers an id</a></li><li><a href="#en-42-a-mistake-the-output-shows">4.2 A mistake the output shows</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A closure is a function tied to the variables from the place where it was created. It can read and change those variables later, even after the outer function has returned. count lives inside makeCounter. That function returns next. On a next() call, count increases. The memory is not a number written inside the function body. It is the let the outer function created.</p>

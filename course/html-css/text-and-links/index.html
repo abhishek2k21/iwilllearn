@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=html">html</a> <a class="tag" href="../../../search/?tag=headings">headings</a> <a class="tag" href="../../../search/?tag=links">links</a> <a class="tag" href="../../../search/?tag=images">images</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Headings are chosen for font size, links say click here, and lists are faked with line breaks. In 90 seconds: how do heading hierarchy, descriptive links, and real lists affect users and search?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Headings go h1 to h6 in order, paragraphs hold text, and links should describe destination. Lists use ul or ol tags for grouped items.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Heading level encodes outline, not size; CSS handles size, so skipping levels breaks screen-reader navigation. Link text must make sense out of context because users scan link lists, so click here fails. Real lists announce item counts and positions. Trade-off: none of this constrains visual design; it only requires choosing elements by meaning first and styling second.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-headings-aur-paragraphs">1. Headings aur paragraphs</a><ol><li><a href="#hi-11-heading-levels">1.1 Heading levels</a></li><li><a href="#hi-12-paragraph-aur-line-break">1.2 Paragraph aur line break</a></li></ol></li><li><a href="#hi-2-lists">2. Lists</a><ol><li><a href="#hi-21-ul-aur-ol">2.1 ul aur ol</a></li><li><a href="#hi-22-description-list">2.2 Description list</a></li></ol></li><li><a href="#hi-3-links">3. Links</a><ol><li><a href="#hi-31-href">3.1 href</a></li><li><a href="#hi-32-nayi-tab-aur-rel">3.2 Nayi tab aur rel</a></li></ol></li><li><a href="#hi-4-emphasis-aur-images">4. Emphasis aur images</a><ol><li><a href="#hi-41-strong-aur-em">4.1 strong aur em</a></li><li><a href="#hi-42-img-aur-alt">4.2 img aur alt</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Ab document ka skeleton aapke paas hai. Is chapter mein us body ke andar words aate hain. Heading level batati hai ki kaun sa title bada topic hai aur kaun sa uske andar ka hissa hai. Paragraph ek vichaar ko alag rakhta hai. List kai chhoti cheezon ko ek group mein rakhti hai. Link visitor ko doosre address pe le jata hai. Image ke saath text alternative hota hai, kyunki har koi picture nahi dekh pata.</p>
@@ -253,10 +273,30 @@ img {
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=html">html</a> <a class="tag" href="../../../search/?tag=headings">headings</a> <a class="tag" href="../../../search/?tag=links">links</a> <a class="tag" href="../../../search/?tag=images">images</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Headings are chosen for font size, links say click here, and lists are faked with line breaks. In 90 seconds: how do heading hierarchy, descriptive links, and real lists affect users and search?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Headings go h1 to h6 in order, paragraphs hold text, and links should describe destination. Lists use ul or ol tags for grouped items.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Heading level encodes outline, not size; CSS handles size, so skipping levels breaks screen-reader navigation. Link text must make sense out of context because users scan link lists, so click here fails. Real lists announce item counts and positions. Trade-off: none of this constrains visual design; it only requires choosing elements by meaning first and styling second.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-headings-and-paragraphs">1. Headings and paragraphs</a><ol><li><a href="#en-11-heading-levels">1.1 Heading levels</a></li><li><a href="#en-12-paragraphs-and-line-breaks">1.2 Paragraphs and line breaks</a></li></ol></li><li><a href="#en-2-lists">2. Lists</a><ol><li><a href="#en-21-ul-and-ol">2.1 ul and ol</a></li><li><a href="#en-22-description-lists">2.2 Description lists</a></li></ol></li><li><a href="#en-3-links">3. Links</a><ol><li><a href="#en-31-the-href-attribute">3.1 The href attribute</a></li><li><a href="#en-32-new-tabs-and-rel">3.2 New tabs and rel</a></li></ol></li><li><a href="#en-4-emphasis-and-images">4. Emphasis and images</a><ol><li><a href="#en-41-strong-and-em">4.1 strong and em</a></li><li><a href="#en-42-img-and-alt">4.2 img and alt</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>You already have the skeleton of a document. This chapter puts words inside the body. A heading level says which title is the big topic and which title is a part inside it. A paragraph keeps one thought separate. A list keeps several short items in one group. A link takes a visitor to another address. An image comes with a text alternative, because not everyone can see the picture.</p>

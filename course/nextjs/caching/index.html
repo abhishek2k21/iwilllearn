@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=revalidate">revalidate</a> <a class="tag" href="../../../search/?tag=static">static</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your Next.js catalogue serves a stale price for hours, while a cart page must never be cached. In 90 seconds: which cache layers exist, what revalidate does, and how do you keep private data out?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Next.js caches fetch responses by default. We set revalidate time for catalogue, and use no-store for cart so user always sees fresh data.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">There are layered caches: request memoization, the data cache, full route cache, and the client router cache, and a stale price can hide in any of them. Catalogue fetches get a revalidate window like 60 seconds or tag-based invalidation on price change; cart and token-bearing requests use no-store and dynamic rendering. Trade-off: aggressive caching cuts origin load massively but every cached layer needs an invalidation story, or freshness bugs ship.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-hit-aur-miss">1. Hit aur miss</a><ol><li><a href="#hi-11-ttl">1.1 TTL</a></li><li><a href="#hi-12-revalidate">1.2 revalidate</a></li></ol></li><li><a href="#hi-2-kya-cache-na-karein">2. Kya cache na karein</a><ol><li><a href="#hi-21-private-data">2.1 Private data</a></li><li><a href="#hi-22-tag">2.2 Tag</a></li></ol></li><li><a href="#hi-3-router-cache">3. Router cache</a><ol><li><a href="#hi-31-browser-mein">3.1 Browser mein</a></li><li><a href="#hi-32-static-ya-dynamic">3.2 Static ya dynamic</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>A cache woh idea hai jiska naam pehle lena chahiye. Cache result ko thodi der rakhta hai taaki agla request source ko dubara padhne ki jagah use reuse kar sake. Flipkart catalogue miss:menu-v1 print karta hai, phir ttl ke andar hit:menu-v1, aur expire ke baad miss:menu-v2. Hit thoda purana ho sakta hai. Yahi speed ka sauda hai. Cart ya token cache mat karo. revalidate yeh hai ki purani copy kitni der theek hai. Yeh file clock ka concept-model hai, Next ka poora cache nahi. Bolte waqt hit ko miss se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -253,10 +273,30 @@ rejected</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=revalidate">revalidate</a> <a class="tag" href="../../../search/?tag=static">static</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your Next.js catalogue serves a stale price for hours, while a cart page must never be cached. In 90 seconds: which cache layers exist, what revalidate does, and how do you keep private data out?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Next.js caches fetch responses by default. We set revalidate time for catalogue, and use no-store for cart so user always sees fresh data.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">There are layered caches: request memoization, the data cache, full route cache, and the client router cache, and a stale price can hide in any of them. Catalogue fetches get a revalidate window like 60 seconds or tag-based invalidation on price change; cart and token-bearing requests use no-store and dynamic rendering. Trade-off: aggressive caching cuts origin load massively but every cached layer needs an invalidation story, or freshness bugs ship.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-hit-and-miss">1. Hit and miss</a><ol><li><a href="#en-11-ttl">1.1 TTL</a></li><li><a href="#en-12-revalidate">1.2 revalidate</a></li></ol></li><li><a href="#en-2-what-not-to-cache">2. What not to cache</a><ol><li><a href="#en-21-private-data">2.1 Private data</a></li><li><a href="#en-22-a-tag">2.2 A tag</a></li></ol></li><li><a href="#en-3-the-router-cache">3. The router cache</a><ol><li><a href="#en-31-in-the-browser">3.1 In the browser</a></li><li><a href="#en-32-static-or-dynamic">3.2 Static or dynamic</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A cache is the idea to name first. A cache stores a result for a time so the next request can reuse it instead of reading the source again. A Flipkart catalogue prints miss:menu-v1, then hit:menu-v1 while the ttl holds, then miss:menu-v2 after it expires. A hit can be slightly old. That is the trade for speed. Do not cache a cart or a token. revalidate is how long you accept that old copy. This file is a concept-model of the clock, not Next's full cache. When you speak, keep a hit separate from a miss.</p>

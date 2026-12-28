@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=dom">dom</a> <a class="tag" href="../../../search/?tag=tree">tree</a> <a class="tag" href="../../../search/?tag=concept-model">concept-model</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A page rebuilds innerHTML on every keystroke, losing input focus and opening an XSS hole. In 90 seconds: what is the DOM tree, and how do you update it safely and efficiently?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">DOM is tree of nodes made from HTML. We select element and change textContent, and use createElement instead of innerHTML for user data.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The browser parses HTML into a node tree; JavaScript reads and mutates that tree, and layout and paint follow. textContent inserts user data as text, while innerHTML parses it as markup, which is the XSS hole. Rebuilding nodes destroys focus and listeners, so I update the smallest node that changed and batch writes. Guard: reading layout properties right after writes forces synchronous reflow, a classic jank source.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-tree">1. Tree</a><ol><li><a href="#hi-11-html-se-nodes">1.1 HTML se nodes</a></li><li><a href="#hi-12-text-aur-attributes">1.2 Text aur attributes</a></li></ol></li><li><a href="#hi-2-dhoondhna">2. Dhoondhna</a><ol><li><a href="#hi-21-ek-node">2.1 Ek node</a></li><li><a href="#hi-22-parent-aur-children">2.2 Parent aur children</a></li></ol></li><li><a href="#hi-3-badalna-aur-banana">3. Badalna aur banana</a><ol><li><a href="#hi-31-text-badalna">3.1 text badalna</a></li><li><a href="#hi-32-naya-node">3.2 Naya node</a></li></ol></li><li><a href="#hi-4-model-aur-asli-dom">4. Model aur asli DOM</a><ol><li><a href="#hi-41-kya-same-hai">4.1 Kya same hai</a></li><li><a href="#hi-42-kya-alag-hai">4.2 Kya alag hai</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>DOM ka matlab Document Object Model hai. Yeh woh live tree hai jo browser aapki HTML file se banata hai. Yeh file ka text nahi hai. Har element ek node ban jata hai, uske attributes aur children ke saath. JavaScript us tree ko padh aur badal sakta hai, aur page update hota hai. Is chapter ki runnable files browser nahi chalti. Woh plain objects ki list hain, taaki Node mein wahi idea print ho sake.</p>
@@ -241,10 +261,30 @@ console.log(nodes.length);</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=dom">dom</a> <a class="tag" href="../../../search/?tag=tree">tree</a> <a class="tag" href="../../../search/?tag=concept-model">concept-model</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A page rebuilds innerHTML on every keystroke, losing input focus and opening an XSS hole. In 90 seconds: what is the DOM tree, and how do you update it safely and efficiently?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">DOM is tree of nodes made from HTML. We select element and change textContent, and use createElement instead of innerHTML for user data.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The browser parses HTML into a node tree; JavaScript reads and mutates that tree, and layout and paint follow. textContent inserts user data as text, while innerHTML parses it as markup, which is the XSS hole. Rebuilding nodes destroys focus and listeners, so I update the smallest node that changed and batch writes. Guard: reading layout properties right after writes forces synchronous reflow, a classic jank source.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-tree">1. The tree</a><ol><li><a href="#en-11-from-html-to-nodes">1.1 From HTML to nodes</a></li><li><a href="#en-12-text-and-attributes">1.2 Text and attributes</a></li></ol></li><li><a href="#en-2-finding">2. Finding</a><ol><li><a href="#en-21-one-node">2.1 One node</a></li><li><a href="#en-22-parent-and-children">2.2 Parent and children</a></li></ol></li><li><a href="#en-3-change-and-create">3. Change and create</a><ol><li><a href="#en-31-changing-text">3.1 Changing text</a></li><li><a href="#en-32-a-new-node">3.2 A new node</a></li></ol></li><li><a href="#en-4-the-model-and-the-real-dom">4. The model and the real DOM</a><ol><li><a href="#en-41-what-is-the-same">4.1 What is the same</a></li><li><a href="#en-42-what-is-different">4.2 What is different</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>DOM means Document Object Model. It is the live tree the browser builds from your HTML file. It is not the text of the file. Each element becomes a node, with its attributes and children. JavaScript can read and change that tree, and the page updates. The runnable files in this chapter do not run in a browser. They are a list of plain objects, so Node can print the same idea.</p>

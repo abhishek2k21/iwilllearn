@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=bottleneck">bottleneck</a> <a class="tag" href="../../../search/?tag=signal">signal</a> <a class="tag" href="../../../search/?tag=pool">pool</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">p95 latency doubles under load while CPU looks calm. In 90 seconds: how do you find the bottleneck instead of guessing a bigger server?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Latency is high so server is slow. We will increase RAM and CPU of server and run test again to see improvement.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I read signals before naming a part: p95 up with database waits rising points at queries or connection pool, errors up with pool exhaustion points at threads queueing for connections. I change one variable, rerun the same scenario, and confirm the metric moved; guessing hardware first can mask a missing index at ten times the cost. Two lines of evidence, latency plus the saturated resource, are the minimum before I call something the bottleneck.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-signal-pehle-kyun">Signal pehle kyun</a></li><li><a href="#hi-p95-up-aur-db-is-lesson-mein">p95-up aur db, is lesson mein</a></li><li><a href="#hi-errors-up-aur-pool">errors-up aur pool</a></li><li><a href="#hi-do-lines-ek-word-nahi">Do lines, ek word nahi</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Naam pehle bol doge to aap ek server ko blame kar dete ho, aur signal abhi table mein pada hai. p95 up hai ya errors up hain, yeh do alag signals hain, aur dono ka part same nahi hota. Interviewer poochta hai ki aap pehle kya padhte ho, signal ya machine ka naam. Asli job mein aap result row se signal likhte ho, phir us signal ke saath ek part ka naam rakhte ho, aur us naam ko tab tak guess kehte ho jab tak real run use confirm na kare. Is page pe woh confirm nahi hota, yahan sirf padhne ka order hai.</p>
@@ -174,10 +194,30 @@ part pool</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=bottleneck">bottleneck</a> <a class="tag" href="../../../search/?tag=signal">signal</a> <a class="tag" href="../../../search/?tag=pool">pool</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">p95 latency doubles under load while CPU looks calm. In 90 seconds: how do you find the bottleneck instead of guessing a bigger server?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Latency is high so server is slow. We will increase RAM and CPU of server and run test again to see improvement.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I read signals before naming a part: p95 up with database waits rising points at queries or connection pool, errors up with pool exhaustion points at threads queueing for connections. I change one variable, rerun the same scenario, and confirm the metric moved; guessing hardware first can mask a missing index at ten times the cost. Two lines of evidence, latency plus the saturated resource, are the minimum before I call something the bottleneck.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-the-signal-comes-first">Why the signal comes first</a></li><li><a href="#en-p95-up-and-db-in-this-lesson">p95-up and db, in this lesson</a></li><li><a href="#en-errors-up-and-the-pool">errors-up and the pool</a></li><li><a href="#en-two-lines-not-one-word">Two lines, not one word</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you say the name first, you blame a server while the signal is still sitting in the table. p95 up and errors up are two different signals, and they do not get the same part. An interviewer asks what you read first, the signal or the name of a machine. Where you'll see this in a real job: you write the signal from the result row, then you place a part name next to that signal, and you keep calling that name a guess until a real run confirms it. The lesson only teaches that reading order.</p>

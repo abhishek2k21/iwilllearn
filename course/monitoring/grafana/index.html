@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=grafana">grafana</a> <a class="tag" href="../../../search/?tag=dashboard">dashboard</a> <a class="tag" href="../../../search/?tag=metrics">metrics</a> <a class="tag" href="../../../search/?tag=prometheus">prometheus</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">On-call opens Grafana and cannot tell if the service is healthy. In 90 seconds: design the first row of panels and the role of datasource and time range.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Grafana connects to Prometheus as datasource and panels show graphs. First row we show request rate, error rate and latency. Time range we set to last one hour and compare with yesterday.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Grafana renders panels from a datasource like Prometheus; my first row is request rate, error ratio and p95 latency, the user-facing story, with saturation below. A shared time range and template variable per service keep panels comparable, and I annotate deploys on the graph so a spike next to a release explains itself.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-dashboard-and-panel">1. Dashboard and panel</a><ol><li><a href="#hi-11-page">1.1 Page</a></li><li><a href="#hi-12-empty-on-purpose">1.2 Empty on purpose</a></li></ol></li><li><a href="#hi-2-datasource">2. Datasource</a><ol><li><a href="#hi-21-prometheus-source">2.1 Prometheus source</a></li><li><a href="#hi-22-variables-later">2.2 Variables later</a></li></ol></li><li><a href="#hi-3-time-range">3. Time range</a><ol><li><a href="#hi-31-ui-choice">3.1 UI choice</a></li><li><a href="#hi-32-refresh">3.2 Refresh</a></li></ol></li><li><a href="#hi-4-read-the-json">4. Read the JSON</a><ol><li><a href="#hi-41-keys">4.1 Keys</a></li><li><a href="#hi-42-next-panel">4.2 Next panel</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Grafana aise dashboards dikhata hai jo Prometheus jaise data sources se metrics query karte hain, aur har chart ya table ko ek panel kaha jata hai. Hamare sample JSON ka title <code>Checkout starter</code> hai aur <code>panels</code> array jaan-boojhkar khali rakha gaya hai taaki koi fake series number na banana pade. Full schema details ke liye aap <a href="https://grafana.com/docs/grafana/latest/" rel="noopener noreferrer" target="_blank">Grafana</a> docs dekh sakte hain; metric labels mein secrets ya account IDs mat daalna, aur dhyaan rahe ki yeh page Prometheus start nahi karti.</p>
@@ -237,10 +257,30 @@ time now-1h is a UI choice</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=grafana">grafana</a> <a class="tag" href="../../../search/?tag=dashboard">dashboard</a> <a class="tag" href="../../../search/?tag=metrics">metrics</a> <a class="tag" href="../../../search/?tag=prometheus">prometheus</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">On-call opens Grafana and cannot tell if the service is healthy. In 90 seconds: design the first row of panels and the role of datasource and time range.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Grafana connects to Prometheus as datasource and panels show graphs. First row we show request rate, error rate and latency. Time range we set to last one hour and compare with yesterday.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Grafana renders panels from a datasource like Prometheus; my first row is request rate, error ratio and p95 latency, the user-facing story, with saturation below. A shared time range and template variable per service keep panels comparable, and I annotate deploys on the graph so a spike next to a release explains itself.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-dashboard-and-panel">1. Dashboard and panel</a><ol><li><a href="#en-11-page">1.1 Page</a></li><li><a href="#en-12-empty-on-purpose">1.2 Empty on purpose</a></li></ol></li><li><a href="#en-2-datasource">2. Datasource</a><ol><li><a href="#en-21-prometheus-source">2.1 Prometheus source</a></li><li><a href="#en-22-variables-later">2.2 Variables later</a></li></ol></li><li><a href="#en-3-time-range">3. Time range</a><ol><li><a href="#en-31-ui-choice">3.1 UI choice</a></li><li><a href="#en-32-refresh">3.2 Refresh</a></li></ol></li><li><a href="#en-4-read-the-json">4. Read the JSON</a><ol><li><a href="#en-41-keys">4.1 Keys</a></li><li><a href="#en-42-next-panel">4.2 Next panel</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Grafana renders interactive dashboards by querying time-series data sources such as Prometheus, where each individual chart or table is called a panel. In our sample JSON, the dashboard title is <code>Checkout starter</code> and the <code>panels</code> array is intentionally empty so that no fake series numbers have to be invented. You can explore the official <a href="https://grafana.com/docs/grafana/latest/" rel="noopener noreferrer" target="_blank">Grafana</a> documentation for full schema details; as always, never place secrets or account IDs in metric labels, and note that this page does not start Prometheus.</p>

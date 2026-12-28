@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=prometheus">prometheus</a> <a class="tag" href="../../../search/?tag=scrape">scrape</a> <a class="tag" href="../../../search/?tag=metrics">metrics</a> <a class="tag" href="../../../search/?tag=devops">devops</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You must collect metrics from 50 services that keep restarting. In 90 seconds: explain pull scraping, intervals, and one weakness of the model.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Prometheus scrapes metrics from each service endpoint at fixed interval, like every 15 seconds. Services expose text format. Short-lived jobs are a problem because they may finish before scrape happens.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Prometheus pulls text exposition from targets on an interval, typically 15 seconds, discovering them via service discovery as instances churn. Pull makes target health itself a signal, up equals zero when a scrape fails; the weakness is short-lived batch jobs that exit before a scrape, which need a pushgateway or direct reporting instead.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-pull-not-push">1. Pull, not push</a><ol><li><a href="#hi-11-pull">1.1 Pull</a></li><li><a href="#hi-12-job-and-target">1.2 Job and target</a></li></ol></li><li><a href="#hi-2-interval">2. Interval</a><ol><li><a href="#hi-21-15s-is-a-choice">2.1 15s is a choice</a></li><li><a href="#hi-22-timeout">2.2 Timeout</a></li></ol></li><li><a href="#hi-3-what-you-query-later">3. What you query later</a><ol><li><a href="#hi-31-promql-later">3.1 PromQL later</a></li><li><a href="#hi-32-labels-again">3.2 Labels again</a></li></ol></li><li><a href="#hi-4-read-the-yaml">4. Read the YAML</a><ol><li><a href="#hi-41-shape">4.1 Shape</a></li><li><a href="#hi-42-replace">4.2 Replace</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Prometheus ek time-series database hai jo configured targets se regular interval par text exposition pull karta hai, aur is process ko scraping kehte hain. Ek basic config mein <code>job_name</code> aur <code>targets</code> hote hain, jinke baare mein aap <a href="https://prometheus.io/docs/prometheus/latest/configuration/configuration/" rel="noopener noreferrer" target="_blank">configuration</a> docs mein padh sakte hain. Yahan diye sabhi examples sirf seekhne ke liye hain, kisi live production system ke nahi.</p>
@@ -237,10 +257,30 @@ process not started</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=prometheus">prometheus</a> <a class="tag" href="../../../search/?tag=scrape">scrape</a> <a class="tag" href="../../../search/?tag=metrics">metrics</a> <a class="tag" href="../../../search/?tag=devops">devops</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You must collect metrics from 50 services that keep restarting. In 90 seconds: explain pull scraping, intervals, and one weakness of the model.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Prometheus scrapes metrics from each service endpoint at fixed interval, like every 15 seconds. Services expose text format. Short-lived jobs are a problem because they may finish before scrape happens.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Prometheus pulls text exposition from targets on an interval, typically 15 seconds, discovering them via service discovery as instances churn. Pull makes target health itself a signal, up equals zero when a scrape fails; the weakness is short-lived batch jobs that exit before a scrape, which need a pushgateway or direct reporting instead.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-pull-not-push">1. Pull, not push</a><ol><li><a href="#en-11-pull">1.1 Pull</a></li><li><a href="#en-12-job-and-target">1.2 Job and target</a></li></ol></li><li><a href="#en-2-interval">2. Interval</a><ol><li><a href="#en-21-15s-is-a-choice">2.1 15s is a choice</a></li><li><a href="#en-22-timeout">2.2 Timeout</a></li></ol></li><li><a href="#en-3-what-you-query-later">3. What you query later</a><ol><li><a href="#en-31-promql-later">3.1 PromQL later</a></li><li><a href="#en-32-labels-again">3.2 Labels again</a></li></ol></li><li><a href="#en-4-read-the-yaml">4. Read the YAML</a><ol><li><a href="#en-41-shape">4.1 Shape</a></li><li><a href="#en-42-replace">4.2 Replace</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Prometheus is a time-series database that pulls text exposition from configured targets on a schedule, a process known as scraping. A minimal configuration defines a <code>job_name</code> and a list of <code>targets</code>, as detailed in the official <a href="https://prometheus.io/docs/prometheus/latest/configuration/configuration/" rel="noopener noreferrer" target="_blank">configuration</a> docs. Every value here is a learning example rather than a live production system.</p>

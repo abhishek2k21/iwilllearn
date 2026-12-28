@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=functions">functions</a> <a class="tag" href="../../../search/?tag=return">return</a> <a class="tag" href="../../../search/?tag=arrow">arrow</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A pricing function returns undefined for some inputs, mutates its argument, and arrow versus regular this confuses the team. In 90 seconds: what makes a function predictable to call and test?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Function takes parameters and returns value with return keyword. Arrow function is shorter and does not have its own this like normal function.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A predictable function returns a value on every path, does not mutate inputs, and depends only on its arguments, which makes it trivially testable. Missing return gives undefined, the most common silent bug. Arrow functions capture this from the surrounding scope, suiting callbacks; regular functions get this from the call site, suiting methods. Guard: default parameters only apply to undefined, not null, so null input still needs handling.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-declare-aur-call">1. Declare aur call</a><ol><li><a href="#hi-11-declaration">1.1 Declaration</a></li><li><a href="#hi-12-kitne-arguments">1.2 Kitne arguments</a></li></ol></li><li><a href="#hi-2-return">2. Return</a><ol><li><a href="#hi-21-value-wapas">2.1 Value wapas</a></li><li><a href="#hi-22-scope">2.2 Scope</a></li></ol></li><li><a href="#hi-3-arrow">3. Arrow</a><ol><li><a href="#hi-31-syntax">3.1 Syntax</a></li><li><a href="#hi-32-this-briefly">3.2 this briefly</a></li></ol></li><li><a href="#hi-4-ek-chhota-design">4. Ek chhota design</a><ol><li><a href="#hi-41-pure-rakho">4.1 Pure rakho</a></li><li><a href="#hi-42-ek-call-doosri-ka-wait-karti-hai">4.2 Ek call doosri ka wait karti hai</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Function ek naam wala kaam hai jo aap call karte ho. Aap use ek baar likhte ho aur kai numbers ke saath chala sakte ho. area(4, 5) 20 deta hai. area(2, 2) 4 deta hai. Wahi body, alag inputs. Is chapter mein declaration, parameters, return, aur arrow function hain. Return woh value hai jo call ke jagah aa jati hai. Bina return ke function undefined deti hai.</p>
@@ -239,10 +259,30 @@ Hello guest</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=functions">functions</a> <a class="tag" href="../../../search/?tag=return">return</a> <a class="tag" href="../../../search/?tag=arrow">arrow</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A pricing function returns undefined for some inputs, mutates its argument, and arrow versus regular this confuses the team. In 90 seconds: what makes a function predictable to call and test?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Function takes parameters and returns value with return keyword. Arrow function is shorter and does not have its own this like normal function.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A predictable function returns a value on every path, does not mutate inputs, and depends only on its arguments, which makes it trivially testable. Missing return gives undefined, the most common silent bug. Arrow functions capture this from the surrounding scope, suiting callbacks; regular functions get this from the call site, suiting methods. Guard: default parameters only apply to undefined, not null, so null input still needs handling.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-declare-and-call">1. Declare and call</a><ol><li><a href="#en-11-a-declaration">1.1 A declaration</a></li><li><a href="#en-12-how-many-arguments">1.2 How many arguments</a></li></ol></li><li><a href="#en-2-return">2. Return</a><ol><li><a href="#en-21-a-value-comes-back">2.1 A value comes back</a></li><li><a href="#en-22-scope">2.2 Scope</a></li></ol></li><li><a href="#en-3-an-arrow">3. An arrow</a><ol><li><a href="#en-31-syntax">3.1 Syntax</a></li><li><a href="#en-32-this-briefly">3.2 this, briefly</a></li></ol></li><li><a href="#en-4-a-small-design">4. A small design</a><ol><li><a href="#en-41-keep-it-pure">4.1 Keep it pure</a></li><li><a href="#en-42-one-call-waits-for-another">4.2 One call waits for another</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A function is a named job you call. You write it once and run it with many numbers. area(4, 5) gives 20. area(2, 2) gives 4. Same body, different inputs. This chapter covers a declaration, parameters, return, and an arrow function. Return is the value that shows up where the call was. Without return, the function gives undefined.</p>

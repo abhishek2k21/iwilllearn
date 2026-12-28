@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=micrometer">micrometer</a> <a class="tag" href="../../../search/?tag=java">java</a> <a class="tag" href="../../../search/?tag=counter">counter</a> <a class="tag" href="../../../search/?tag=metrics">metrics</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You need timers and counters in a Spring Boot app without vendor lock-in. In 90 seconds: what does Micrometer do, and how do tags help or hurt?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Micrometer is a metrics library inside app, we record timers and counters with it. Tags like endpoint and status help filter data. Too many tag values create too many series, so careful.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Micrometer is a facade: code records timers, counters and gauges once, and a registry exports them to Prometheus or another backend. Tags like endpoint and status make slices queryable, but a tag with user ids explodes cardinality into millions of series and can crash the metrics server, so tag values must be bounded.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-library-versus-model">1. Library versus model</a><ol><li><a href="#hi-11-what-the-jar-does">1.1 What the jar does</a></li><li><a href="#hi-12-name-the-same-way">1.2 Name the same way</a></li></ol></li><li><a href="#hi-2-timer-stand-in">2. Timer stand-in</a><ol><li><a href="#hi-21-count-and-time">2.1 Count and time</a></li><li><a href="#hi-22-do-not-graph-40">2.2 Do not graph 40</a></li></ol></li><li><a href="#hi-3-where-it-meets-prometheus">3. Where it meets Prometheus</a><ol><li><a href="#hi-31-registry">3.1 Registry</a></li><li><a href="#hi-32-test-the-increment">3.2 Test the increment</a></li></ol></li><li><a href="#hi-4-read-the-programs">4. Read the programs</a><ol><li><a href="#hi-41-counter-file">4.1 Counter file</a></li><li><a href="#hi-42-timer-file">4.2 Timer file</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Micrometer ek Java library hai jiske zariye aapka application counter, gauge, aur timer record karta hai, aur Prometheus jaise systems unhe scrape karte hain. Is site par Micrometer JAR maujood nahi hai, isliye do plain Java programs iska core idea model karte hain. Full API ke liye aap <a href="https://docs.micrometer.io/micrometer/reference/" rel="noopener noreferrer" target="_blank">Micrometer</a> docs dekh sakte ho, aur kisi bhi number ko padhne se pehle metric type zaroor verify karo.</p>
@@ -252,10 +272,30 @@ no scrape</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=micrometer">micrometer</a> <a class="tag" href="../../../search/?tag=java">java</a> <a class="tag" href="../../../search/?tag=counter">counter</a> <a class="tag" href="../../../search/?tag=metrics">metrics</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You need timers and counters in a Spring Boot app without vendor lock-in. In 90 seconds: what does Micrometer do, and how do tags help or hurt?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Micrometer is a metrics library inside app, we record timers and counters with it. Tags like endpoint and status help filter data. Too many tag values create too many series, so careful.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Micrometer is a facade: code records timers, counters and gauges once, and a registry exports them to Prometheus or another backend. Tags like endpoint and status make slices queryable, but a tag with user ids explodes cardinality into millions of series and can crash the metrics server, so tag values must be bounded.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-library-versus-model">1. Library versus model</a><ol><li><a href="#en-11-what-the-jar-does">1.1 What the jar does</a></li><li><a href="#en-12-name-the-same-way">1.2 Name the same way</a></li></ol></li><li><a href="#en-2-timer-stand-in">2. Timer stand-in</a><ol><li><a href="#en-21-count-and-time">2.1 Count and time</a></li><li><a href="#en-22-do-not-graph-40">2.2 Do not graph 40</a></li></ol></li><li><a href="#en-3-where-it-meets-prometheus">3. Where it meets Prometheus</a><ol><li><a href="#en-31-registry">3.1 Registry</a></li><li><a href="#en-32-test-the-increment">3.2 Test the increment</a></li></ol></li><li><a href="#en-4-read-the-programs">4. Read the programs</a><ol><li><a href="#en-41-counter-file">4.1 Counter file</a></li><li><a href="#en-42-timer-file">4.2 Timer file</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Micrometer is a Java instrumentation library that lets an application record counters, gauges, and timers so that systems like Prometheus can scrape them. Because this site does not include the Micrometer JAR, two plain Java programs model the core idea instead. You can check the official <a href="https://docs.micrometer.io/micrometer/reference/" rel="noopener noreferrer" target="_blank">Micrometer</a> documentation for the full API, and always verify the metric type before interpreting any number.</p>

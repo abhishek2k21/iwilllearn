@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=event-loop">event-loop</a> <a class="tag" href="../../../search/?tag=microtask">microtask</a> <a class="tag" href="../../../search/?tag=call-stack">call-stack</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Console logs print in a surprising order around promises and setTimeout, and a heavy loop freezes clicks. In 90 seconds: explain call stack, microtasks, and macrotasks with a concrete order.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">JavaScript runs synchronous code first, then promise callbacks, then setTimeout. Microtask queue runs before timer queue after stack is empty.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The call stack runs to completion first; then all microtasks, promise reactions and queueMicrotask, drain before the next macrotask like a timer. So sync, promise, timeout is the order even with a 0 ms timer. A long synchronous loop blocks rendering and input because nothing else gets the thread; chunking work or moving it to a worker keeps the page responsive. Guard: endless microtasks starve timers and paint entirely.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-call-stack">1. Call stack</a><ol><li><a href="#hi-11-upar-wali-function">1.1 Upar wali function</a></li><li><a href="#hi-12-ek-stack">1.2 Ek stack</a></li></ol></li><li><a href="#hi-2-microtask">2. Microtask</a><ol><li><a href="#hi-21-await-ke-baad">2.1 await ke baad</a></li><li><a href="#hi-22-timer-baad-mein">2.2 Timer baad mein</a></li></ol></li><li><a href="#hi-3-around-the-call">3. Around the call</a><ol><li><a href="#hi-31-chaar-lines">3.1 Chaar lines</a></li><li><a href="#hi-32-galat-order">3.2 Galat order</a></li></ol></li><li><a href="#hi-4-poora-picture">4. Poora picture</a><ol><li><a href="#hi-41-teen-kadam">4.1 Teen kadam</a></li><li><a href="#hi-42-kya-yaad-rakhna-hai">4.2 Kya yaad rakhna hai</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Call stack woh list hai jispe abhi chal rahi functions rakhi hoti hain. Sabse upar wali function execute ho rahi hai. Jab woh return karti hai, stack se hat jati hai. Microtask ek chhota job hai jo current stack khali hone ke baad chalta hai, timer se pehle. await ke baad ka code aur then ka callback microtask hain. Order.js pehle sync print karti hai, phir microtask. Stack pehle khatam hota hai, queue baad mein.</p>
@@ -245,10 +265,30 @@ later</code></pre></figure>
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=event-loop">event-loop</a> <a class="tag" href="../../../search/?tag=microtask">microtask</a> <a class="tag" href="../../../search/?tag=call-stack">call-stack</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Console logs print in a surprising order around promises and setTimeout, and a heavy loop freezes clicks. In 90 seconds: explain call stack, microtasks, and macrotasks with a concrete order.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">JavaScript runs synchronous code first, then promise callbacks, then setTimeout. Microtask queue runs before timer queue after stack is empty.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The call stack runs to completion first; then all microtasks, promise reactions and queueMicrotask, drain before the next macrotask like a timer. So sync, promise, timeout is the order even with a 0 ms timer. A long synchronous loop blocks rendering and input because nothing else gets the thread; chunking work or moving it to a worker keeps the page responsive. Guard: endless microtasks starve timers and paint entirely.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-call-stack">1. The call stack</a><ol><li><a href="#en-11-the-function-on-top">1.1 The function on top</a></li><li><a href="#en-12-one-stack">1.2 One stack</a></li></ol></li><li><a href="#en-2-the-microtask">2. The microtask</a><ol><li><a href="#en-21-after-await">2.1 After await</a></li><li><a href="#en-22-a-timer-is-later">2.2 A timer is later</a></li></ol></li><li><a href="#en-3-around-the-call">3. Around the call</a><ol><li><a href="#en-31-four-lines">3.1 Four lines</a></li><li><a href="#en-32-the-wrong-order">3.2 The wrong order</a></li></ol></li><li><a href="#en-4-the-whole-picture">4. The whole picture</a><ol><li><a href="#en-41-three-steps">4.1 Three steps</a></li><li><a href="#en-42-what-to-remember">4.2 What to remember</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>The call stack is the list of functions that are running right now. The function on top is the one executing. When it returns, it leaves the stack. A microtask is a small job that runs after the current stack is empty, before timers. The code after await, and a then callback, are microtasks. Order.js prints sync first, then microtask. The stack finishes first. The queue runs after.</p>

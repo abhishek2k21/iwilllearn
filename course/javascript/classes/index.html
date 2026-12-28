@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=extends">extends</a> <a class="tag" href="../../../search/?tag=super">super</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A team models users with classes but instanceof checks fail after objects cross an API boundary, and inheritance is three levels deep. In 90 seconds: what does class syntax really build, and when is composition better?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Class has constructor and methods, extends creates child class and super calls parent. Objects from API are plain, so class methods are not present.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Classes are syntax over prototypes: methods live on the prototype and are shared, while constructor sets per-instance fields. JSON from an API is plain data with no methods, so behavior must be attached deliberately. Deep inheritance couples subclasses to parent internals; composition with small collaborating objects changes more safely. Guard: arrow-function fields bind this per instance but cost memory per object, unlike prototype methods.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-constructor">1. constructor</a><ol><li><a href="#hi-11-new-kya-karta-hai">1.1 new kya karta hai</a></li><li><a href="#hi-12-method">1.2 Method</a></li></ol></li><li><a href="#hi-2-extends">2. extends</a><ol><li><a href="#hi-21-super-constructor">2.1 super constructor</a></li><li><a href="#hi-22-supermethod">2.2 super.method</a></li></ol></li><li><a href="#hi-3-kab-class">3. Kab class</a><ol><li><a href="#hi-31-kai-objects-ek-method">3.1 Kai objects, ek method</a></li><li><a href="#hi-32-hoist-nahi">3.2 Hoist nahi</a></li></ol></li><li><a href="#hi-4-chhoti-class">4. Chhoti class</a><ol><li><a href="#hi-41-do-fields-ek-method">4.1 Do fields, ek method</a></li><li><a href="#hi-42-galat-new">4.2 Galat new</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>class ek syntax hai jo prototype wale pattern ko chhota likhti hai. constructor naye object pe fields set karta hai. Method class body mein likhte ho, aur woh Cart.prototype pe ek baar rehta hai. new Cart(&quot;Asha&quot;) instance banata hai. this us instance pe hota hai. Sample owner Asha print karti hai, phir add se 2 aur 3. Yeh objects aur prototypes ka agla kadam hai, naya magic nahi.</p>
@@ -262,10 +282,30 @@ console.log(captain.label());</code></pre></figure>
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=extends">extends</a> <a class="tag" href="../../../search/?tag=super">super</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A team models users with classes but instanceof checks fail after objects cross an API boundary, and inheritance is three levels deep. In 90 seconds: what does class syntax really build, and when is composition better?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Class has constructor and methods, extends creates child class and super calls parent. Objects from API are plain, so class methods are not present.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Classes are syntax over prototypes: methods live on the prototype and are shared, while constructor sets per-instance fields. JSON from an API is plain data with no methods, so behavior must be attached deliberately. Deep inheritance couples subclasses to parent internals; composition with small collaborating objects changes more safely. Guard: arrow-function fields bind this per instance but cost memory per object, unlike prototype methods.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-constructor">1. The constructor</a><ol><li><a href="#en-11-what-new-does">1.1 What new does</a></li><li><a href="#en-12-the-method">1.2 The method</a></li></ol></li><li><a href="#en-2-extends">2. extends</a><ol><li><a href="#en-21-super-in-the-constructor">2.1 super in the constructor</a></li><li><a href="#en-22-supermethod">2.2 super.method</a></li></ol></li><li><a href="#en-3-when-to-use-a-class">3. When to use a class</a><ol><li><a href="#en-31-many-objects-one-method">3.1 Many objects, one method</a></li><li><a href="#en-32-not-hoisted">3.2 Not hoisted</a></li></ol></li><li><a href="#en-4-a-small-class">4. A small class</a><ol><li><a href="#en-41-two-fields-one-method">4.1 Two fields, one method</a></li><li><a href="#en-42-a-wrong-new">4.2 A wrong new</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>class is syntax that writes the prototype pattern in a shorter way. The constructor sets fields on the new object. You write a method in the class body, and it lives once on Cart.prototype. new Cart(&quot;Asha&quot;) builds an instance. this is that instance. The sample prints owner Asha, then 2 and 3 from add. This is the next step after objects and prototypes, not a new kind of magic.</p>

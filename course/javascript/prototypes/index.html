@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=prototype">prototype</a> <a class="tag" href="../../../search/?tag=object-create">object-create</a> <a class="tag" href="../../../search/?tag=hasOwn">hasOwn</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Objects created with Object.create share defaults that change unexpectedly, and hasOwn checks confuse the team. In 90 seconds: explain prototype lookup, shadowing, and own versus inherited properties.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Prototype is link to parent object. Property lookup goes up chain if not found, and own property on object wins over prototype value.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Lookup walks the prototype chain until found or null; assigning creates an own property that shadows the inherited one without mutating the prototype. Mutating a shared prototype object, though, changes every inheritor at once, which is the surprise. hasOwn distinguishes own from inherited, important when iterating. Guard: adding properties to Object.prototype pollutes every object in the program and breaks unrelated code.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-link">1. Link</a><ol><li><a href="#hi-11-objectcreate">1.1 Object.create</a></li><li><a href="#hi-12-hasown">1.2 hasOwn</a></li></ol></li><li><a href="#hi-2-shadow">2. Shadow</a><ol><li><a href="#hi-21-own-property-jeetti-hai">2.1 Own property jeetti hai</a></li><li><a href="#hi-22-method-share">2.2 Method share</a></li></ol></li><li><a href="#hi-3-functionprototype">3. Function.prototype</a><ol><li><a href="#hi-31-new-aur-prototype-property">3.1 new aur prototype property</a></li><li><a href="#hi-32-instanceof">3.2 instanceof</a></li></ol></li><li><a href="#hi-4-galat-expectation">4. Galat expectation</a><ol><li><a href="#hi-41-parent-badlega-to-bachche">4.1 Parent badlega to bachche</a></li><li><a href="#hi-42-read-aur-write-alag-hain">4.2 Read aur write alag hain</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Har object ke paas ek andar ka link hota hai, prototype. Jab aap koi key padhte ho aur woh object pe nahi hoti, JavaScript us link pe ja kar dhoondhti hai. Object.create(parent) naya object banata hai jiska prototype parent hai. child.name apni key hai. child.city parent se aati hai. Object.hasOwn batata hai ki key isi object pe hai ya nahi. Sample false aur true print karti hai.</p>
@@ -245,10 +265,30 @@ free</code></pre></figure>
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=prototype">prototype</a> <a class="tag" href="../../../search/?tag=object-create">object-create</a> <a class="tag" href="../../../search/?tag=hasOwn">hasOwn</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Objects created with Object.create share defaults that change unexpectedly, and hasOwn checks confuse the team. In 90 seconds: explain prototype lookup, shadowing, and own versus inherited properties.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Prototype is link to parent object. Property lookup goes up chain if not found, and own property on object wins over prototype value.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Lookup walks the prototype chain until found or null; assigning creates an own property that shadows the inherited one without mutating the prototype. Mutating a shared prototype object, though, changes every inheritor at once, which is the surprise. hasOwn distinguishes own from inherited, important when iterating. Guard: adding properties to Object.prototype pollutes every object in the program and breaks unrelated code.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-link">1. The link</a><ol><li><a href="#en-11-objectcreate">1.1 Object.create</a></li><li><a href="#en-12-hasown">1.2 hasOwn</a></li></ol></li><li><a href="#en-2-shadow">2. Shadow</a><ol><li><a href="#en-21-an-own-property-wins">2.1 An own property wins</a></li><li><a href="#en-22-sharing-a-method">2.2 Sharing a method</a></li></ol></li><li><a href="#en-3-functionprototype">3. Function.prototype</a><ol><li><a href="#en-31-new-and-the-prototype-property">3.1 new and the prototype property</a></li><li><a href="#en-32-instanceof">3.2 instanceof</a></li></ol></li><li><a href="#en-4-a-wrong-expectation">4. A wrong expectation</a><ol><li><a href="#en-41-if-the-parent-changes-the-children">4.1 If the parent changes, the children</a></li><li><a href="#en-42-read-and-write-differ">4.2 Read and write differ</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Every object has an internal link, its prototype. When you read a key and it is not on the object, JavaScript follows that link and looks there. Object.create(parent) builds a new object whose prototype is parent. child.name is its own key. child.city comes from the parent. Object.hasOwn says whether the key is on this object. The sample prints false and true.</p>

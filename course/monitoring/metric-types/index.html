@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=metrics">metrics</a> <a class="tag" href="../../../search/?tag=counter">counter</a> <a class="tag" href="../../../search/?tag=gauge">gauge</a> <a class="tag" href="../../../search/?tag=histogram">histogram</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your dashboard shows request count going down, which is impossible. In 90 seconds: explain counter, gauge and histogram, and the right query for each.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Counter only goes up, like total requests, and resets on restart, so we use rate function. Gauge goes up and down like memory. Histogram is for latency buckets and percentile calculation.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A counter only increases and resets on restart, so I query rate() over a window, never the raw value, which drops after every deploy. Gauges like queue depth are read as-is, and histograms bucket latencies so histogram_quantile gives p95; averaging latencies instead hides the slow tail users actually complain about.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-counter">1. Counter</a><ol><li><a href="#hi-11-only-up">1.1 Only up</a></li><li><a href="#hi-12-rate-later">1.2 Rate later</a></li></ol></li><li><a href="#hi-2-gauge-and-histogram">2. Gauge and histogram</a><ol><li><a href="#hi-21-gauge">2.1 Gauge</a></li><li><a href="#hi-22-histogram">2.2 Histogram</a></li></ol></li><li><a href="#hi-3-exposition-text">3. Exposition text</a><ol><li><a href="#hi-31-type-line">3.1 TYPE line</a></li><li><a href="#hi-32-lesson-numbers">3.2 Lesson numbers</a></li></ol></li><li><a href="#hi-4-read-the-text">4. Read the text</a><ol><li><a href="#hi-41-order">4.1 Order</a></li><li><a href="#hi-42-names">4.2 Names</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Metric ek aisa named number hota hai jo time ke saath badalta hai, aur Prometheus mein iske teen common types hote hain. Counter sirf upar badhta hai—jaise ab tak kitni requests aayi hain—jabki gauge upar aur neeche dono ja sakta hai, jaise queue ki current length. Histogram values ko buckets mein rakhta hai, jaise request complete hone mein kitna time laga. Zyada detail ke liye <a href="https://prometheus.io/docs/concepts/metric_types/" rel="noopener noreferrer" target="_blank">metric types</a> docs dekh sakte ho, aur dhyaan rakho ki yahan diye numbers sirf lesson lines hain, koi live server scrape nahi.</p>
@@ -233,10 +253,30 @@ no scrape</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=metrics">metrics</a> <a class="tag" href="../../../search/?tag=counter">counter</a> <a class="tag" href="../../../search/?tag=gauge">gauge</a> <a class="tag" href="../../../search/?tag=histogram">histogram</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your dashboard shows request count going down, which is impossible. In 90 seconds: explain counter, gauge and histogram, and the right query for each.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Counter only goes up, like total requests, and resets on restart, so we use rate function. Gauge goes up and down like memory. Histogram is for latency buckets and percentile calculation.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A counter only increases and resets on restart, so I query rate() over a window, never the raw value, which drops after every deploy. Gauges like queue depth are read as-is, and histograms bucket latencies so histogram_quantile gives p95; averaging latencies instead hides the slow tail users actually complain about.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-counter">1. Counter</a><ol><li><a href="#en-11-only-up">1.1 Only up</a></li><li><a href="#en-12-rate-later">1.2 Rate later</a></li></ol></li><li><a href="#en-2-gauge-and-histogram">2. Gauge and histogram</a><ol><li><a href="#en-21-gauge">2.1 Gauge</a></li><li><a href="#en-22-histogram">2.2 Histogram</a></li></ol></li><li><a href="#en-3-exposition-text">3. Exposition text</a><ol><li><a href="#en-31-type-line">3.1 TYPE line</a></li><li><a href="#en-32-lesson-numbers">3.2 Lesson numbers</a></li></ol></li><li><a href="#en-4-read-the-text">4. Read the text</a><ol><li><a href="#en-41-order">4.1 Order</a></li><li><a href="#en-42-names">4.2 Names</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A metric is a named numeric value that changes over time, and Prometheus organizes metrics into three core types. A counter only increases—tracking cumulative counts like total requests received—while a gauge can move both up and down to reflect current state, such as a queue length. A histogram groups observations into buckets, such as request durations. You can read more in the <a href="https://prometheus.io/docs/concepts/metric_types/" rel="noopener noreferrer" target="_blank">metric types</a> documentation, and remember that every number here is a static lesson line rather than a live server scrape.</p>

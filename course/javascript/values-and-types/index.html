@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=types">types</a> <a class="tag" href="../../../search/?tag=typeof">typeof</a> <a class="tag" href="../../../search/?tag=const">const</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">typeof null is object, NaN never equals itself, and const objects still mutate. In 90 seconds: which type checks do you trust in production code and how do you explain const?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">JavaScript has primitives like string, number, boolean. typeof tells type, let can change, const cannot be reassigned but object inside can change.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">typeof is reliable for primitives except null, a historical bug, so null gets an explicit === check. NaN is the only value unequal to itself; Number.isNaN is the correct test. const fixes the binding, not the contents, so object fields still mutate unless frozen. Trade-off: defensive checks everywhere add noise; I validate once at input boundaries and trust types inside.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-value-kya-hai">1. Value kya hai</a><ol><li><a href="#hi-11-naam-aur-value">1.1 Naam aur value</a></li><li><a href="#hi-12-print-karna">1.2 Print karna</a></li></ol></li><li><a href="#hi-2-primitives">2. Primitives</a><ol><li><a href="#hi-21-string-number-boolean">2.1 string number boolean</a></li><li><a href="#hi-22-null-aur-undefined">2.2 null aur undefined</a></li></ol></li><li><a href="#hi-3-typeof">3. typeof</a><ol><li><a href="#hi-31-typeof-kya-bolta-hai">3.1 typeof kya bolta hai</a></li><li><a href="#hi-32-bigint-aur-symbol">3.2 bigint aur symbol</a></li></ol></li><li><a href="#hi-4-let-aur-const">4. let aur const</a><ol><li><a href="#hi-41-const-reassign-nahi-hota">4.1 const reassign nahi hota</a></li><li><a href="#hi-42-var-purana-hai">4.2 var purana hai</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>JavaScript program values ke saath kaam karta hai. Value woh data hai jo variable ke naam pe pada ho, jaise 40 ya &quot;idli&quot;. Har value ka ek type hota hai. Type batata hai value kis tarah ki hai: text, number, ya haan/na. Aap type likhte nahi ho jaise Java mein. JavaScript type ko value se nikalta hai. Is chapter mein aap primitives, typeof, aur let aur const seekhoge. Browser ka document yahan nahi aayega. Files Node mein chalti hain.</p>
@@ -244,10 +264,30 @@ object</code></pre></figure>
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=types">types</a> <a class="tag" href="../../../search/?tag=typeof">typeof</a> <a class="tag" href="../../../search/?tag=const">const</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">typeof null is object, NaN never equals itself, and const objects still mutate. In 90 seconds: which type checks do you trust in production code and how do you explain const?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">JavaScript has primitives like string, number, boolean. typeof tells type, let can change, const cannot be reassigned but object inside can change.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">typeof is reliable for primitives except null, a historical bug, so null gets an explicit === check. NaN is the only value unequal to itself; Number.isNaN is the correct test. const fixes the binding, not the contents, so object fields still mutate unless frozen. Trade-off: defensive checks everywhere add noise; I validate once at input boundaries and trust types inside.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-what-a-value-is">1. What a value is</a><ol><li><a href="#en-11-name-and-value">1.1 Name and value</a></li><li><a href="#en-12-printing">1.2 Printing</a></li></ol></li><li><a href="#en-2-primitives">2. Primitives</a><ol><li><a href="#en-21-string-number-and-boolean">2.1 string, number, and boolean</a></li><li><a href="#en-22-null-and-undefined">2.2 null and undefined</a></li></ol></li><li><a href="#en-3-typeof">3. typeof</a><ol><li><a href="#en-31-what-typeof-says">3.1 What typeof says</a></li><li><a href="#en-32-bigint-and-symbol">3.2 bigint and symbol</a></li></ol></li><li><a href="#en-4-let-and-const">4. let and const</a><ol><li><a href="#en-41-const-is-not-reassigned">4.1 const is not reassigned</a></li><li><a href="#en-42-var-is-the-old-one">4.2 var is the old one</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A JavaScript program works with values. A value is the data sitting on a variable name, such as 40 or &quot;idli&quot;. Every value has a type. The type says what kind of value it is: text, a number, or yes and no. You do not write the type the way Java does. JavaScript reads the type from the value. In this chapter you learn primitives, typeof, and let and const. The browser document does not appear here. The files run in Node.</p>

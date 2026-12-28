@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=promise">promise</a> <a class="tag" href="../../../search/?tag=then">then</a> <a class="tag" href="../../../search/?tag=catch">catch</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Nested then chains swallow errors, and a payment promise resolving twice confuses a new hire. In 90 seconds: explain promise states, chaining, and where catch belongs.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Promise has pending, fulfilled, and rejected states. then handles success, catch handles error, and returning value from then passes to next then.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A promise settles exactly once, pending to fulfilled or rejected, and later resolve calls are ignored. Each then returns a new promise, so returning a value or another promise flattens into the chain, and one catch at the end handles failures from any earlier step. Throwing inside then rejects the chain. Guard: a catch in the middle that does not rethrow silently converts failure into success for downstream steps.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-state">1. State</a><ol><li><a href="#hi-11-teen-states">1.1 Teen states</a></li><li><a href="#hi-12-value-ek-baar">1.2 Value ek baar</a></li></ol></li><li><a href="#hi-2-then-aur-catch">2. then aur catch</a><ol><li><a href="#hi-21-then-naya-promise">2.1 then naya promise</a></li><li><a href="#hi-22-catch">2.2 catch</a></li></ol></li><li><a href="#hi-3-galtiyan">3. Galtiyan</a><ol><li><a href="#hi-31-unhandled">3.1 Unhandled</a></li><li><a href="#hi-32-order-stable-hai">3.2 Order stable hai</a></li></ol></li><li><a href="#hi-4-ek-chhota-design">4. Ek chhota design</a><ol><li><a href="#hi-41-success-aur-failure-alag">4.1 Success aur failure alag</a></li><li><a href="#hi-42-agle-chapter-ka-await">4.2 Agle chapter ka await</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Promise ek object hai jo baad ki success value ya failure reason ko represent karta hai. Woh pending se shuru hota hai, phir fulfilled ya rejected. Promise.resolve(&quot;paid&quot;) pehle se fulfilled promise deta hai. then us value pe callback lagata hai. Woh callback current synchronous lines ke khatam hone ke baad chalta hai, beech mein nahi. Isliye sample pehle placed print karti hai, phir paid. Yeh delay timer nahi hai.</p>
@@ -236,10 +256,30 @@ Promise.reject(new Error(&quot;declined&quot;)).catch((error) =&gt; {
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=promise">promise</a> <a class="tag" href="../../../search/?tag=then">then</a> <a class="tag" href="../../../search/?tag=catch">catch</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Nested then chains swallow errors, and a payment promise resolving twice confuses a new hire. In 90 seconds: explain promise states, chaining, and where catch belongs.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Promise has pending, fulfilled, and rejected states. then handles success, catch handles error, and returning value from then passes to next then.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A promise settles exactly once, pending to fulfilled or rejected, and later resolve calls are ignored. Each then returns a new promise, so returning a value or another promise flattens into the chain, and one catch at the end handles failures from any earlier step. Throwing inside then rejects the chain. Guard: a catch in the middle that does not rethrow silently converts failure into success for downstream steps.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-state">1. The state</a><ol><li><a href="#en-11-three-states">1.1 Three states</a></li><li><a href="#en-12-the-value-once">1.2 The value once</a></li></ol></li><li><a href="#en-2-then-and-catch">2. then and catch</a><ol><li><a href="#en-21-then-returns-a-new-promise">2.1 then returns a new promise</a></li><li><a href="#en-22-catch">2.2 catch</a></li></ol></li><li><a href="#en-3-mistakes">3. Mistakes</a><ol><li><a href="#en-31-unhandled">3.1 Unhandled</a></li><li><a href="#en-32-the-order-is-stable">3.2 The order is stable</a></li></ol></li><li><a href="#en-4-a-small-design">4. A small design</a><ol><li><a href="#en-41-success-and-failure-apart">4.1 Success and failure apart</a></li><li><a href="#en-42-await-in-the-next-chapter">4.2 await in the next chapter</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A promise is an object that represents a later success value or a failure reason. It starts pending, then becomes fulfilled or rejected. Promise.resolve(&quot;paid&quot;) gives a promise that is already fulfilled. then attaches a callback to that value. The callback runs after the current synchronous lines finish, not in the middle of them. That is why the sample prints placed first, then paid. This is not a timer delay.</p>

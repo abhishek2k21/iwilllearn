@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=async">async</a> <a class="tag" href="../../../search/?tag=await">await</a> <a class="tag" href="../../../search/?tag=promise">promise</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Three independent API calls are awaited one by one taking 3 seconds, and a rejected promise crashes the page silently. In 90 seconds: how do you parallelize, and where does error handling belong?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">async function returns promise and await waits for result. We wrap in try-catch for errors and use Promise.all for parallel calls to save time.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Sequential awaits serialize independent work, so I start the promises first and await Promise.all, cutting 3 seconds to roughly the slowest single call. try-catch around await handles rejection like synchronous code, and finally resets loading state. Trade-off: Promise.all fails fast on first rejection; when partial results are acceptable, allSettled is the right tool. Guard: forgetting await gives a promise object, not the value.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-async-function">1. async function</a><ol><li><a href="#hi-11-hamesha-promise">1.1 Hamesha promise</a></li><li><a href="#hi-12-await-sirf-andar">1.2 await sirf andar</a></li></ol></li><li><a href="#hi-2-do-awaits">2. Do awaits</a><ol><li><a href="#hi-21-source-order">2.1 Source order</a></li><li><a href="#hi-22-parallel-start">2.2 Parallel start</a></li></ol></li><li><a href="#hi-3-try-aur-catch">3. try aur catch</a><ol><li><a href="#hi-31-rejection-andar">3.1 Rejection andar</a></li><li><a href="#hi-32-caller-bhi-dekh-sakta-hai">3.2 Caller bhi dekh sakta hai</a></li></ol></li><li><a href="#hi-4-chhoti-file">4. Chhoti file</a><ol><li><a href="#hi-41-ek-main">4.1 Ek main</a></li><li><a href="#hi-42-agle-chapter-ka-naam">4.2 Agle chapter ka naam</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>async function hamesha promise return karti hai. await us function ke andar promise ki value padhta hai. await Promise.resolve(&quot;confirmed&quot;) string confirmed deta hai, promise object nahi. Yeh sirf us function ko us line pe rokta hai. Baaki file us wait ke beech mein sync kaam kar sakti hai, jab tak koi aur await na ho. Sample main() call karti hai aur confirmed print hota hai. Promise chapter ka then yahi value callback se padhta tha. await seedha variable mein rakhta hai.</p>
@@ -240,10 +260,30 @@ seat</code></pre></figure>
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=async">async</a> <a class="tag" href="../../../search/?tag=await">await</a> <a class="tag" href="../../../search/?tag=promise">promise</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Three independent API calls are awaited one by one taking 3 seconds, and a rejected promise crashes the page silently. In 90 seconds: how do you parallelize, and where does error handling belong?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">async function returns promise and await waits for result. We wrap in try-catch for errors and use Promise.all for parallel calls to save time.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Sequential awaits serialize independent work, so I start the promises first and await Promise.all, cutting 3 seconds to roughly the slowest single call. try-catch around await handles rejection like synchronous code, and finally resets loading state. Trade-off: Promise.all fails fast on first rejection; when partial results are acceptable, allSettled is the right tool. Guard: forgetting await gives a promise object, not the value.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-an-async-function">1. An async function</a><ol><li><a href="#en-11-always-a-promise">1.1 Always a promise</a></li><li><a href="#en-12-await-only-inside">1.2 await only inside</a></li></ol></li><li><a href="#en-2-two-awaits">2. Two awaits</a><ol><li><a href="#en-21-source-order">2.1 Source order</a></li><li><a href="#en-22-start-together">2.2 Start together</a></li></ol></li><li><a href="#en-3-try-and-catch">3. try and catch</a><ol><li><a href="#en-31-a-rejection-inside">3.1 A rejection inside</a></li><li><a href="#en-32-the-caller-can-see-it-too">3.2 The caller can see it too</a></li></ol></li><li><a href="#en-4-a-small-file">4. A small file</a><ol><li><a href="#en-41-one-main">4.1 One main</a></li><li><a href="#en-42-the-name-in-the-next-chapter">4.2 The name in the next chapter</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>An async function always returns a promise. await, inside that function, reads the promise's value. await Promise.resolve(&quot;confirmed&quot;) gives the string confirmed, not a promise object. It pauses only that function on that line. The rest of the file can still do sync work during that wait, until another await. The sample calls main() and confirmed prints. The promise chapter read this value in a then callback. await keeps it in a variable.</p>

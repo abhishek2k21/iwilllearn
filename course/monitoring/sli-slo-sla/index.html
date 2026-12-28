@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sli">sli</a> <a class="tag" href="../../../search/?tag=slo">slo</a> <a class="tag" href="../../../search/?tag=sla">sla</a> <a class="tag" href="../../../search/?tag=reliability">reliability</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Product promises 100 percent uptime in a contract. In 90 seconds: separate SLI, SLO and SLA, and explain error budget with a number.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">SLI is measured value like success ratio, SLO is our internal target like 99.9 percent, SLA is contract promise to customer with penalty. 100 percent is not realistic, some downtime budget always needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The SLI is the measurement, say successful requests over total; the SLO is the internal target, 99.9 percent monthly, leaving about 43 minutes of error budget; the SLA is the contractual promise with penalties, set looser than the SLO. When budget burns fast, feature releases pause, which turns reliability into a shared decision.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-three-words">1. Three words</a><ol><li><a href="#hi-11-sli">1.1 SLI</a></li><li><a href="#hi-12-slo-and-sla">1.2 SLO and SLA</a></li></ol></li><li><a href="#hi-2-error-budget">2. Error budget</a><ol><li><a href="#hi-21-budget">2.1 Budget</a></li><li><a href="#hi-22-window">2.2 Window</a></li></ol></li><li><a href="#hi-3-what-not-to-promise">3. What not to promise</a><ol><li><a href="#hi-31-not-a-contract">3.1 Not a contract</a></li><li><a href="#hi-32-good-events">3.2 Good events</a></li></ol></li><li><a href="#hi-4-read-the-yaml">4. Read the YAML</a><ol><li><a href="#hi-41-keys">4.1 Keys</a></li><li><a href="#hi-42-alert-later">4.2 Alert later</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>SLI (Service Level Indicator) woh measurement hai jo batata hai ki aapki service kaisi chal rahi hai—jaise kitni percent requests succeed ho rahi hain. SLO (Service Level Objective) woh internal target hai jo aap SLI par set karte ho, jaise 99.9% success, jabki SLA (Service Level Agreement) customer se kiya gaya ek formal promise hai jiske tootne par aksar credit dena padta hai. Is par Google SRE book ka <a href="https://sre.google/sre-book/service-level-objectives/" rel="noopener noreferrer" target="_blank">Service Level Objectives</a> chapter padh sakte ho, aur dhyaan rahe ki is site ne Grafana ya Prometheus start nahi kiya hai.</p>
@@ -235,10 +255,30 @@ not a measured ratio</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sli">sli</a> <a class="tag" href="../../../search/?tag=slo">slo</a> <a class="tag" href="../../../search/?tag=sla">sla</a> <a class="tag" href="../../../search/?tag=reliability">reliability</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Product promises 100 percent uptime in a contract. In 90 seconds: separate SLI, SLO and SLA, and explain error budget with a number.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">SLI is measured value like success ratio, SLO is our internal target like 99.9 percent, SLA is contract promise to customer with penalty. 100 percent is not realistic, some downtime budget always needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The SLI is the measurement, say successful requests over total; the SLO is the internal target, 99.9 percent monthly, leaving about 43 minutes of error budget; the SLA is the contractual promise with penalties, set looser than the SLO. When budget burns fast, feature releases pause, which turns reliability into a shared decision.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-three-words">1. Three words</a><ol><li><a href="#en-11-sli">1.1 SLI</a></li><li><a href="#en-12-slo-and-sla">1.2 SLO and SLA</a></li></ol></li><li><a href="#en-2-error-budget">2. Error budget</a><ol><li><a href="#en-21-budget">2.1 Budget</a></li><li><a href="#en-22-window">2.2 Window</a></li></ol></li><li><a href="#en-3-what-not-to-promise">3. What not to promise</a><ol><li><a href="#en-31-not-a-contract">3.1 Not a contract</a></li><li><a href="#en-32-good-events">3.2 Good events</a></li></ol></li><li><a href="#en-4-read-the-yaml">4. Read the YAML</a><ol><li><a href="#en-41-keys">4.1 Keys</a></li><li><a href="#en-42-alert-later">4.2 Alert later</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>An SLI (Service Level Indicator) is the measurement that tells you how a service is performing, such as the percentage of requests that succeed. An SLO (Service Level Objective) is the internal target you set for that indicator—for example, 99.9% success—while an SLA (Service Level Agreement) is a formal customer-facing promise that often carries financial credits if breached. You can read the foundational guide in <a href="https://sre.google/sre-book/service-level-objectives/" rel="noopener noreferrer" target="_blank">Service Level Objectives</a>, and remember that this site does not run Grafana or Prometheus.</p>

@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=grafana">grafana</a> <a class="tag" href="../../../search/?tag=dashboard">dashboard</a> <a class="tag" href="../../../search/?tag=promql">promql</a> <a class="tag" href="../../../search/?tag=starter">starter</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You get one hour to build a first dashboard for a new service. In 90 seconds: which four panels, which queries, and what breaks first?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We make panels for request rate, error rate, latency and saturation using PromQL queries. That covers golden signals. If metrics labels change, panels break and show no data, so naming must be stable.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Four panels matching the golden signals: rate of requests, error ratio, p95 latency from the histogram, and saturation like pool queue. Each panel is just a PromQL query, so stable metric names and labels are the contract; when a rename empties a panel I treat it as a breaking change and version dashboards in git.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-one-query">1. One query</a><ol><li><a href="#hi-11-expr">1.1 Expr</a></li><li><a href="#hi-12-no-datapoints">1.2 No datapoints</a></li></ol></li><li><a href="#hi-2-four-panels-later">2. Four panels later</a><ol><li><a href="#hi-21-one-now">2.1 One now</a></li><li><a href="#hi-22-title">2.2 Title</a></li></ol></li><li><a href="#hi-3-when-it-breaks">3. When it breaks</a><ol><li><a href="#hi-31-no-data">3.1 No data</a></li><li><a href="#hi-32-labels">3.2 Labels</a></li></ol></li><li><a href="#hi-4-read-the-panel">4. Read the panel</a><ol><li><a href="#hi-41-json">4.1 JSON</a></li><li><a href="#hi-42-next-step">4.2 Next step</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Is starter dashboard mein ek single panel hai jismein sirf ek PromQL query rakhi gayi hai: <code>sum(rate(http_requests_total[5m]))</code>, jo request rate dikhati hai. Is file mein koi datapoint ya <code>12.4</code> jaisi live value nahi hai, aur <code>5m</code> window sirf seekhne ke liye ek choice hai, Amazon ka traffic nahi. Hamesha yaad rakho ki SLI ek measurement hai aur SLO ek target.</p>
@@ -237,10 +257,30 @@ no datapoint</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=grafana">grafana</a> <a class="tag" href="../../../search/?tag=dashboard">dashboard</a> <a class="tag" href="../../../search/?tag=promql">promql</a> <a class="tag" href="../../../search/?tag=starter">starter</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You get one hour to build a first dashboard for a new service. In 90 seconds: which four panels, which queries, and what breaks first?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We make panels for request rate, error rate, latency and saturation using PromQL queries. That covers golden signals. If metrics labels change, panels break and show no data, so naming must be stable.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Four panels matching the golden signals: rate of requests, error ratio, p95 latency from the histogram, and saturation like pool queue. Each panel is just a PromQL query, so stable metric names and labels are the contract; when a rename empties a panel I treat it as a breaking change and version dashboards in git.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-one-query">1. One query</a><ol><li><a href="#en-11-expr">1.1 Expr</a></li><li><a href="#en-12-no-datapoints">1.2 No datapoints</a></li></ol></li><li><a href="#en-2-four-panels-later">2. Four panels later</a><ol><li><a href="#en-21-one-now">2.1 One now</a></li><li><a href="#en-22-title">2.2 Title</a></li></ol></li><li><a href="#en-3-when-it-breaks">3. When it breaks</a><ol><li><a href="#en-31-no-data">3.1 No data</a></li><li><a href="#en-32-labels">3.2 Labels</a></li></ol></li><li><a href="#en-4-read-the-panel">4. Read the panel</a><ol><li><a href="#en-41-json">4.1 JSON</a></li><li><a href="#en-42-next-step">4.2 Next step</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>This starter dashboard contains a single panel with one PromQL query: <code>sum(rate(http_requests_total[5m]))</code>, which represents a request rate. The file intentionally holds no datapoints or live values like <code>12.4</code>, and the <code>5m</code> window is simply a lesson choice rather than Amazon's live traffic. Keep in mind that an SLI is a measurement while an SLO is a target.</p>

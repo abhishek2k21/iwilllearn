@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=if">if</a> <a class="tag" href="../../../search/?tag=switch">switch</a> <a class="tag" href="../../../search/?tag=loops">loops</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A discount check treats the string 0 and empty array as truthy, and a switch falls through two cases. In 90 seconds: how do truthiness, strict comparison, and loop control cause these bugs?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">if checks condition and else runs otherwise. Empty string and zero are falsy, and switch case needs break else next case also runs.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Falsy values are a short fixed list: false, 0, empty string, null, undefined, and NaN; everything else, including empty array and the string 0, is truthy. I compare explicitly, like count === 0, instead of relying on truthiness for numbers. Switch needs break per case or deliberate fallthrough comments. Trade-off: clever one-line conditions save lines and cost debuggability; explicit branches win in business rules.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-if-aur-else">1. if aur else</a><ol><li><a href="#hi-11-ek-branch">1.1 Ek branch</a></li><li><a href="#hi-12-truthy-ka-jaal">1.2 Truthy ka jaal</a></li></ol></li><li><a href="#hi-2-switch">2. switch</a><ol><li><a href="#hi-21-case-aur-break">2.1 case aur break</a></li><li><a href="#hi-22-kab-if-better-hai">2.2 Kab if better hai</a></li></ol></li><li><a href="#hi-3-loops">3. Loops</a><ol><li><a href="#hi-31-for-aur-while">3.1 for aur while</a></li><li><a href="#hi-32-kab-loop-rukta-hai">3.2 Kab loop rukta hai</a></li></ol></li><li><a href="#hi-4-break-aur-continue">4. break aur continue</a><ol><li><a href="#hi-41-continue-skip-karta-hai">4.1 continue skip karta hai</a></li><li><a href="#hi-42-ek-loop-kaafi-hai">4.2 Ek loop kaafi hai</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Program seedhi line mein nahi chalta jab faisla ya repeat hota hai. if ek branch chunta hai. Loop ek kaam ko tab tak dohrata hai jab tak condition true rahe. Is chapter mein aap if, else if, switch, for, aur while likhoge. Break loop ko turant rokta hai. Continue sirf is iteration ko chhod kar agli pe chala jata hai. Sample files fare aur fares ki list pe yeh dono dikhati hain.</p>
@@ -252,10 +272,30 @@ while (left &gt; 0) {
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=if">if</a> <a class="tag" href="../../../search/?tag=switch">switch</a> <a class="tag" href="../../../search/?tag=loops">loops</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A discount check treats the string 0 and empty array as truthy, and a switch falls through two cases. In 90 seconds: how do truthiness, strict comparison, and loop control cause these bugs?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">if checks condition and else runs otherwise. Empty string and zero are falsy, and switch case needs break else next case also runs.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Falsy values are a short fixed list: false, 0, empty string, null, undefined, and NaN; everything else, including empty array and the string 0, is truthy. I compare explicitly, like count === 0, instead of relying on truthiness for numbers. Switch needs break per case or deliberate fallthrough comments. Trade-off: clever one-line conditions save lines and cost debuggability; explicit branches win in business rules.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-if-and-else">1. if and else</a><ol><li><a href="#en-11-one-branch">1.1 One branch</a></li><li><a href="#en-12-the-truthy-trap">1.2 The truthy trap</a></li></ol></li><li><a href="#en-2-switch">2. switch</a><ol><li><a href="#en-21-case-and-break">2.1 case and break</a></li><li><a href="#en-22-when-if-is-better">2.2 When if is better</a></li></ol></li><li><a href="#en-3-loops">3. Loops</a><ol><li><a href="#en-31-for-and-while">3.1 for and while</a></li><li><a href="#en-32-when-a-loop-stops">3.2 When a loop stops</a></li></ol></li><li><a href="#en-4-break-and-continue">4. break and continue</a><ol><li><a href="#en-41-continue-skips">4.1 continue skips</a></li><li><a href="#en-42-one-loop-is-enough">4.2 One loop is enough</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A program does not stay in a straight line when it decides or repeats. if chooses one branch. A loop repeats one job while a condition stays true. In this chapter you will write if, else if, switch, for, and while. break stops the loop at once. continue skips only this iteration and moves to the next. The sample files show both on a fare and on a list of fares.</p>

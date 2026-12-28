@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=objects">objects</a> <a class="tag" href="../../../search/?tag=this">this</a> <a class="tag" href="../../../search/?tag=methods">methods</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Copying a user object with spread still shares the nested address, and a method extracted to a variable loses this. In 90 seconds: explain references, shallow copy, and method call binding.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Object stores key value pairs. Spread copies top level only, nested object is shared. this depends on how function is called, dot call sets it.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Objects are references: assignment and spread copy the reference or the top level, so nested objects stay shared and mutations leak across copies. Deep copy needs structuredClone or manual mapping. this is set by the call form: obj.method binds obj, a bare extracted function gets undefined in strict mode. Guard: bracket notation is required for dynamic keys, and comparing objects with === compares identity, not contents.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-literal">1. Literal</a><ol><li><a href="#hi-11-key-aur-value">1.1 Key aur value</a></li><li><a href="#hi-12-bracket">1.2 Bracket</a></li></ol></li><li><a href="#hi-2-method-aur-this">2. Method aur this</a><ol><li><a href="#hi-21-dot-call">2.1 Dot call</a></li><li><a href="#hi-22-this-kho-jata-hai">2.2 this kho jata hai</a></li></ol></li><li><a href="#hi-3-nesting">3. Nesting</a><ol><li><a href="#hi-31-object-ke-andar-array">3.1 Object ke andar array</a></li><li><a href="#hi-32-list-of-objects">3.2 List of objects</a></li></ol></li><li><a href="#hi-4-naam-aur-structure">4. Naam aur structure</a><ol><li><a href="#hi-41-field-ka-naam">4.1 Field ka naam</a></li><li><a href="#hi-42-chhota-object">4.2 Chhota object</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Object fields ka group hai. Har field ka key aur value hota hai. order.id dot se padhta hai. order[&quot;id&quot;] bracket se, jab key variable ho. Method ek function hai jo object ke andar rakha ho. cart.add(2) mein this cart hai, kyunki call dot se hui. Agar aap function ko dot se alag kar do, this cart nahi rehta. Yeh chapter wahi farak print karke dikhata hai.</p>
@@ -245,10 +265,30 @@ console.log(cart.add(1));</code></pre></figure>
       <ul class="meta">
         <li>14 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=objects">objects</a> <a class="tag" href="../../../search/?tag=this">this</a> <a class="tag" href="../../../search/?tag=methods">methods</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Copying a user object with spread still shares the nested address, and a method extracted to a variable loses this. In 90 seconds: explain references, shallow copy, and method call binding.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Object stores key value pairs. Spread copies top level only, nested object is shared. this depends on how function is called, dot call sets it.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Objects are references: assignment and spread copy the reference or the top level, so nested objects stay shared and mutations leak across copies. Deep copy needs structuredClone or manual mapping. this is set by the call form: obj.method binds obj, a bare extracted function gets undefined in strict mode. Guard: bracket notation is required for dynamic keys, and comparing objects with === compares identity, not contents.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-a-literal">1. A literal</a><ol><li><a href="#en-11-key-and-value">1.1 Key and value</a></li><li><a href="#en-12-brackets">1.2 Brackets</a></li></ol></li><li><a href="#en-2-a-method-and-this">2. A method and this</a><ol><li><a href="#en-21-a-call-with-a-dot">2.1 A call with a dot</a></li><li><a href="#en-22-this-gets-lost">2.2 this gets lost</a></li></ol></li><li><a href="#en-3-nesting">3. Nesting</a><ol><li><a href="#en-31-an-array-inside-an-object">3.1 An array inside an object</a></li><li><a href="#en-32-a-list-of-objects">3.2 A list of objects</a></li></ol></li><li><a href="#en-4-names-and-structure">4. Names and structure</a><ol><li><a href="#en-41-a-field-name">4.1 A field name</a></li><li><a href="#en-42-a-small-object">4.2 A small object</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>An object is a group of fields. Each field has a key and a value. order.id reads with a dot. order[&quot;id&quot;] reads with brackets, when the key is a variable. A method is a function stored inside the object. In cart.add(2), this is cart, because the call used a dot. If you pull the function off the dot, this is no longer cart. This chapter shows that difference with a print.</p>

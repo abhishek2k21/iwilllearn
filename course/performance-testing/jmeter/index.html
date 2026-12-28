@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jmeter">jmeter</a> <a class="tag" href="../../../search/?tag=sampler">sampler</a> <a class="tag" href="../../../search/?tag=thread-group">thread-group</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">You need a repeatable load check for GET /cards/1 in CI. In 90 seconds: what shape does a JMeter plan take, and why run it from the CLI?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">JMeter GUI is easy, we record requests and press run. Results we can see in graphs and share screenshot with team.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The plan is an XML file: a thread group sets users and ramp, say 10 threads over 5 seconds, a sampler sends GET /cards/1, and results save to a .jtl file for analysis. CLI mode runs the same plan headlessly in CI, because the GUI itself consumes resources and skews numbers. Ramp matters: 10 users at once is a spike, spread over 5 seconds is arrival behaviour, and the report must say which one ran.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-cli-plan-ko-gui-ke-bina-chalati-hai">CLI plan ko GUI ke bina chalati hai</a></li><li><a href="#hi-thread-group-count-aur-ramp-alag-rakhta-hai">Thread group count aur ramp alag rakhta hai</a></li><li><a href="#hi-sampler-url-ko-chaar-hisson-mein-likhta-hai">Sampler URL ko chaar hisson mein likhta hai</a></li><li><a href="#hi-result-collector-row-ko-yaad-nahi-rehne-deta">Result collector row ko yaad nahi rehne deta</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Graph akela yeh nahi batata ki kitne threads chale, kaun sa URL maanga gaya, aur rows kis file mein girin. Bina plan file ke aap 180 ms ko kisi bhi request ka number bana dete ho. Interviewer thread group, sampler, aur listener alag poochta hai, aur non-GUI command bhi poochta hai. Asli job mein <code>desk.jmx</code> repo mein rehti hai, aur job wahi file CLI se chalati hai. Yeh page JMeter start nahi karta.</p>
@@ -193,10 +213,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jmeter">jmeter</a> <a class="tag" href="../../../search/?tag=sampler">sampler</a> <a class="tag" href="../../../search/?tag=thread-group">thread-group</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">You need a repeatable load check for GET /cards/1 in CI. In 90 seconds: what shape does a JMeter plan take, and why run it from the CLI?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">JMeter GUI is easy, we record requests and press run. Results we can see in graphs and share screenshot with team.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The plan is an XML file: a thread group sets users and ramp, say 10 threads over 5 seconds, a sampler sends GET /cards/1, and results save to a .jtl file for analysis. CLI mode runs the same plan headlessly in CI, because the GUI itself consumes resources and skews numbers. Ramp matters: 10 users at once is a spike, spread over 5 seconds is arrival behaviour, and the report must say which one ran.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-cli-runs-the-plan-without-the-window">The CLI runs the plan without the window</a></li><li><a href="#en-the-thread-group-keeps-count-and-ramp-apart">The thread group keeps count and ramp apart</a></li><li><a href="#en-the-sampler-writes-the-url-in-four-parts">The sampler writes the URL in four parts</a></li><li><a href="#en-the-result-collector-does-not-leave-the-row-as-a-memory">The result collector does not leave the row as a memory</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A graph by itself does not say how many threads ran, which URL was requested, or which file kept the rows. Without the plan file you can attach 180 ms to any request. An interviewer asks for the thread group, the sampler, and the listener as separate parts, and also asks for the non-GUI command. Where you'll see this in a real job: <code>desk.jmx</code> lives in the repo, and the job runs that file from the CLI. This page does not start JMeter.</p>
