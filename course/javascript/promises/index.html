@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=promise">promise</a> <a class="tag" href="../../../search/?tag=then">then</a> <a class="tag" href="../../../search/?tag=catch">catch</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-state">1. State</a><ol><li><a href="#hi-11-teen-states">1.1 Teen states</a></li><li><a href="#hi-12-value-ek-baar">1.2 Value ek baar</a></li></ol></li><li><a href="#hi-2-then-aur-catch">2. then aur catch</a><ol><li><a href="#hi-21-then-naya-promise">2.1 then naya promise</a></li><li><a href="#hi-22-catch">2.2 catch</a></li></ol></li><li><a href="#hi-3-galtiyan">3. Galtiyan</a><ol><li><a href="#hi-31-unhandled">3.1 Unhandled</a></li><li><a href="#hi-32-order-stable-hai">3.2 Order stable hai</a></li></ol></li><li><a href="#hi-4-ek-chhota-design">4. Ek chhota design</a><ol><li><a href="#hi-41-success-aur-failure-alag">4.1 Success aur failure alag</a></li><li><a href="#hi-42-agle-chapter-ka-await">4.2 Agle chapter ka await</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Promise ek object hai jo baad ki success value ya failure reason ko represent karta hai. Woh pending se shuru hota hai, phir fulfilled ya rejected. Promise.resolve(&quot;paid&quot;) pehle se fulfilled promise deta hai. then us value pe callback lagata hai. Woh callback current synchronous lines ke khatam hone ke baad chalta hai, beech mein nahi. Isliye sample pehle placed print karti hai, phir paid. Yeh delay timer nahi hai.</p>
@@ -234,8 +236,10 @@ Promise.reject(new Error(&quot;declined&quot;)).catch((error) =&gt; {
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=javascript">javascript</a> <a class="tag" href="../../../search/?tag=promise">promise</a> <a class="tag" href="../../../search/?tag=then">then</a> <a class="tag" href="../../../search/?tag=catch">catch</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-state">1. The state</a><ol><li><a href="#en-11-three-states">1.1 Three states</a></li><li><a href="#en-12-the-value-once">1.2 The value once</a></li></ol></li><li><a href="#en-2-then-and-catch">2. then and catch</a><ol><li><a href="#en-21-then-returns-a-new-promise">2.1 then returns a new promise</a></li><li><a href="#en-22-catch">2.2 catch</a></li></ol></li><li><a href="#en-3-mistakes">3. Mistakes</a><ol><li><a href="#en-31-unhandled">3.1 Unhandled</a></li><li><a href="#en-32-the-order-is-stable">3.2 The order is stable</a></li></ol></li><li><a href="#en-4-a-small-design">4. A small design</a><ol><li><a href="#en-41-success-and-failure-apart">4.1 Success and failure apart</a></li><li><a href="#en-42-await-in-the-next-chapter">4.2 await in the next chapter</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A promise is an object that represents a later success value or a failure reason. It starts pending, then becomes fulfilled or rejected. Promise.resolve(&quot;paid&quot;) gives a promise that is already fulfilled. then attaches a callback to that value. The callback runs after the current synchronous lines finish, not in the middle of them. That is why the sample prints placed first, then paid. This is not a timer delay.</p>
@@ -357,6 +361,6 @@ Promise.reject(new Error(&quot;declined&quot;)).catch((error) =&gt; {
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=static">static</a> <a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=fields">fields</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-class-par-ek-shared-slot-vs-heap-par-per-object-slots">Class par ek shared slot vs heap par per-object slots</a></li><li><a href="#hi-static-methods-mein-this-kyun-nahi-hota-aur-main-static-kyun-hai"><code>static</code> methods mein <code>this</code> kyun nahi hota (aur <code>main</code> <code>static</code> kyun hai)</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Maan lo aap ek building mein aane wale visitors ko track kar rahe ho. Har visitor ka apna <code>name</code> alag hona chahiye—Rahul ke aane par Meera ka naam <code>&quot;Meera&quot;</code> hi rehna chahiye. Agar aapne galti se <code>name</code> ko <code>static</code> bana diya, to Rahul ke login karte hi Meera ka naam silently mit jayega kyunki dono ek hi memory slot par likh rahe honge.</p>
@@ -264,8 +266,10 @@ main: 50</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=static">static</a> <a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=fields">fields</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-one-shared-slot-on-the-class-vs-per-object-slots-on-the-heap">One shared slot on the class vs per-object slots on the heap</a></li><li><a href="#en-why-static-methods-have-no-this-and-why-main-is-static">Why <code>static</code> methods have no <code>this</code> (and why <code>main</code> is <code>static</code>)</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Suppose you are tracking visitors entering a building. Every visitor has their own <code>name</code>—Meera's name must stay <code>&quot;Meera&quot;</code> even after Rahul walks in. If you accidentally mark <code>name</code> as <code>static</code>, Rahul's login silently wipes out Meera's name because both objects are writing to the exact same slot.</p>
@@ -427,6 +431,6 @@ main: 50</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

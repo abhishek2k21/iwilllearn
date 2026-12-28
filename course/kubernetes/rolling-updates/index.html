@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=rollout">rollout</a> <a class="tag" href="../../../search/?tag=readiness">readiness</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-surge-aur-unavailable">Surge aur unavailable</a></li><li><a href="#hi-readiness-gate">Readiness gate</a></li><li><a href="#hi-history-aur-undo">History aur undo</a></li><li><a href="#hi-recreate">Recreate</a></li><li><a href="#hi-percent-ka-rounding-surge-upar-unavailable-neeche">Percent ka rounding: surge upar, unavailable neeche</a></li><li><a href="#hi-jab-rollout-atak-jaaye">Jab rollout atak jaaye</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap image tag badalte hi saare purane pods ek saath band kar doge, to beech mein aapke paas zero pods bachenge. Rolling update naye pods dheere-dheere laata hai aur purane pods tabhi hatata hai jab naye pods <code>Ready</code> ho jayein. Bina in bounds ke aap ya to downtime jhelte ho, ya itne extra pods bana dete ho ki nodes pe jagah kam pad jaaye aur pods <code>Pending</code> reh jayein. Interviewer aksar <code>maxSurge</code>, <code>maxUnavailable</code>, aur <code>rollout undo</code> ke baare mein poochta hai. Asli job mein aap dekhoge ki readiness fail hone par rollout safely ruk jaata hai aur purane pods traffic sambhalte rehte hain.</p>
@@ -211,8 +213,10 @@ spec:
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=rollout">rollout</a> <a class="tag" href="../../../search/?tag=readiness">readiness</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-surge-and-unavailable">Surge and unavailable</a></li><li><a href="#en-the-readiness-gate">The readiness gate</a></li><li><a href="#en-history-and-undo">History and undo</a></li><li><a href="#en-recreate">Recreate</a></li><li><a href="#en-percent-rounding-surge-up-unavailable-down">Percent rounding: surge up, unavailable down</a></li><li><a href="#en-when-a-rollout-gets-stuck">When a rollout gets stuck</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you kill every old pod the moment an image tag changes, your application can drop to zero running pods in the middle of a release. A rolling update starts new pods gradually and removes old ones only after the new pods pass their readiness checks. Without proper bounds, you either suffer downtime or schedule so many extra pods that nodes run out of room and pods stay <code>Pending</code>. Interviewers frequently ask about <code>maxSurge</code>, <code>maxUnavailable</code>, and <code>rollout undo</code>. Where you'll see this in a real job: you will see a rollout pause safely on a readiness failure while the old pods continue serving traffic.</p>
@@ -321,6 +325,6 @@ spec:
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

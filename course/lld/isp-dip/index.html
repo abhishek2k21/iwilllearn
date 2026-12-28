@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=isp">isp</a> <a class="tag" href="../../../search/?tag=dip">dip</a> <a class="tag" href="../../../search/?tag=payport">payport</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-payport-par-sirf-pay-hai">PayPort par sirf pay hai</a></li><li><a href="#hi-desk-concrete-class-ko-new-nahi-karti">Desk concrete class ko new nahi karti</a></li><li><a href="#hi-fat-interface-pehle-aur-baad-mein">Fat interface, pehle aur baad mein</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar interface mein refund, invoice, aur email bhi daal diye jaayein, to har payment lane ko aise methods likhne padte hain jinhe checkout kabhi call hi nahi karta. Aur agar desk khud <code>new CardLane()</code> likh le, to wallet lane test karne ke liye bhi desk ki file kholni padegi. Interviewer chhota interface aur bahar se object pass karne ko alag-alag poochta hai. Asli job mein checkout <code>PayPort</code> interface leta hai, aur <code>main</code> card ya wallet pass karta hai; agar desk ke andar concrete class ka naam likha ho, to har nayi lane par purani file kholni padti hai.</p>
@@ -288,8 +290,10 @@ card 40</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=isp">isp</a> <a class="tag" href="../../../search/?tag=dip">dip</a> <a class="tag" href="../../../search/?tag=payport">payport</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-payport-has-only-pay">PayPort has only pay</a></li><li><a href="#en-the-desk-does-not-construct-the-concrete-class">The desk does not construct the concrete class</a></li><li><a href="#en-the-fat-interface-before-and-after">The fat interface, before and after</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If a payment interface also includes refund, invoice, and email methods, every payment lane has to implement methods that checkout never calls. Worse, if the checkout desk instantiates <code>new CardLane()</code> itself, even testing a wallet lane forces you to edit the desk's file. Interviewers ask about keeping interfaces small and injecting dependencies from outside as two distinct principles. In real production code, checkout depends on a <code>PayPort</code> interface while <code>main</code> (or a DI container) passes in the card or wallet implementation; hardcoding concrete class names inside the desk forces you to modify it for every new lane.</p>
@@ -475,6 +479,6 @@ card 40</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

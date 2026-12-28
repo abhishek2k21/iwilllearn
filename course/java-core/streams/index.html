@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=stream">stream</a> <a class="tag" href="../../../search/?tag=filter">filter</a> <a class="tag" href="../../../search/?tag=map">map</a> <a class="tag" href="../../../search/?tag=reduce">reduce</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-lazy-evaluation-aur-single-use-rule-ko-trace-karna">Lazy evaluation aur single-use rule ko trace karna</a></li><li><a href="#hi-flatmap-se-nested-lists-flatten-karna-aur-short-circuiting"><code>flatMap</code> se nested lists flatten karna aur short-circuiting</a></li><li><a href="#hi-core-stream-operations-ek-nazar-mein">Core stream operations ek nazar mein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho jab aap ek normal <code>for</code> loop se list process karte ho: ek temporary list banao, <code>if</code> lagao, value badlo, aur accumulator mein jodo—sab kuch ek hi block mein uljha rehta hai. Chhah mahine baad koi woh loop padhe, to har line trace karni padti hai yeh samajhne ke liye ki code kar kya raha hai, aur ek galti se laga <code>.remove()</code> original list ko bhi bigaad deta hai.</p>
@@ -270,8 +272,10 @@ Asha</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=stream">stream</a> <a class="tag" href="../../../search/?tag=filter">filter</a> <a class="tag" href="../../../search/?tag=map">map</a> <a class="tag" href="../../../search/?tag=reduce">reduce</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tracing-lazy-evaluation-and-the-single-use-rule">Tracing lazy evaluation and the single-use rule</a></li><li><a href="#en-flattening-nested-lists-with-flatmap-and-short-circuiting">Flattening nested lists with <code>flatMap</code> and short-circuiting</a></li><li><a href="#en-core-stream-operations-at-a-glance">Core stream operations at a glance</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think about how you normally process a list with a <code>for</code> loop: you create a temporary list, write an <code>if</code> to filter, transform the item, and add to an accumulator—all tangled together in one block. If someone reads that loop six months later, they have to trace every line to figure out <em>what</em> you are trying to compute, and one stray <code>.remove()</code> call silently corrupts the original list.</p>
@@ -439,6 +443,6 @@ Asha</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

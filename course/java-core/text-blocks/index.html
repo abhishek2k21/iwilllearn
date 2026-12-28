@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=text-block">text-block</a> <a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=sql">sql</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-compiler-incidental-indentation-kaise-kaat-ta-hai">Compiler incidental indentation kaise kaat-ta hai</a></li><li><a href="#hi-text-blocks-vs-escaped-strings-vs-files">Text blocks vs. escaped strings vs. files</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aapne kabhi purani Java mein 5 line ki SQL query ya JSON likhne ki koshish ki hai, to dard samajhte hoge: <code>&quot;{\n&quot; + &quot;  \&quot;name\&quot;: \&quot;Meera\&quot;\n&quot; + &quot;}&quot;</code>. Har quote par <code>\&quot;</code> lagao, har line par <code>\n</code> jodo, aur ek <code>+</code> chhoota to poora block toot gaya. Java 15 ke text blocks aapko bina quote escape kiye seedha multi-line SQL, JSON, ya HTML likhne dete hain.</p>
@@ -195,8 +197,10 @@ from card</code></pre></figure>
       <ul class="meta">
         <li>5 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=text-block">text-block</a> <a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=sql">sql</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-the-compiler-strips-incidental-indentation">How the compiler strips incidental indentation</a></li><li><a href="#en-text-blocks-vs-escaped-strings-vs-files">Text blocks vs. escaped strings vs. files</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you have ever tried embedding a 5-line SQL query or a JSON payload in classic Java, you know the pain: <code>&quot;{\n&quot; + &quot;  \&quot;name\&quot;: \&quot;Meera\&quot;\n&quot; + &quot;}&quot;</code>. Every quote has to be escaped with <code>\&quot;</code>, every newline needs <code>\n</code>, and one missing <code>+</code> breaks the whole block. Java 15 text blocks let you paste multi-line SQL, JSON, or HTML straight into your source file with zero quote-escaping clutter.</p>
@@ -289,6 +293,6 @@ from card</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

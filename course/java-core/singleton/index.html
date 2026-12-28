@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=singleton">singleton</a> <a class="tag" href="../../../search/?tag=static">static</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a> <a class="tag" href="../../../search/?tag=test">test</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-class-initialization-se-ek-hi-instance-kaise-milta-hai">Class initialization se ek hi instance kaise milta hai</a></li><li><a href="#hi-double-checked-locking-wala-lazy-singleton-aur-volatile-kyun-zaroori-hai">Double-checked locking wala lazy singleton (aur <code>volatile</code> kyun zaroori hai)</a></li><li><a href="#hi-asli-trade-off-global-mutable-state">Asli trade-off: global mutable state</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Kabhi-kabhi lagta hai ki poore program mein kisi class ka sirf ek hi shared object hona chahiye. Sunne mein bada saaf lagta hai—jab tak aap unit tests nahi likhte. Agar Test A ne us ek global object ki koi field badal di, to Test B ke paas Test A ka bacha hua data aa jaata hai aur test bina kisi wajah ke fail hone lagte hain.</p>
@@ -308,8 +310,10 @@ prod</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=singleton">singleton</a> <a class="tag" href="../../../search/?tag=static">static</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a> <a class="tag" href="../../../search/?tag=test">test</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-class-initialization-guarantees-one-instance">How class initialization guarantees one instance</a></li><li><a href="#en-lazy-singleton-with-double-checked-locking-and-why-volatile-is-mandatory">Lazy singleton with double-checked locking (and why <code>volatile</code> is mandatory)</a></li><li><a href="#en-the-real-trade-off-global-mutable-state">The real trade-off: global mutable state</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Sometimes you want only one shared instance of a class across the whole program. Sounds tidy—until you write unit tests. If Test A mutates a field on that one global object, Test B runs right after it and sees Test A's leftover data, failing for no obvious reason.</p>
@@ -515,6 +519,6 @@ prod</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

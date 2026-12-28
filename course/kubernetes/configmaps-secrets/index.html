@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=configmap">configmap</a> <a class="tag" href="../../../search/?tag=secret">secret</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-keys-pod-tak-kaise-jaati-hain">Keys pod tak kaise jaati hain</a></li><li><a href="#hi-env-freeze-file-baad-mein-badal-sakti-hai">Env freeze, file baad mein badal sakti hai</a></li><li><a href="#hi-base64-value-ko-chhupata-nahi">Base64 value ko chhupata nahi</a></li><li><a href="#hi-teen-chhoti-baatein-jo-production-mein-kaat-ti-hain">Teen chhoti baatein jo production mein kaat-ti hain</a></li><li><a href="#hi-secret-ki-asal-hifazat">Secret ki asal hifazat</a></li><li><a href="#hi-jab-config-pod-tak-nahi-pahunchti">Jab config pod tak nahi pahunchti</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap log level aur token ko container image ke andar hi bake kar doge, to har chhote change ke liye naya image build karna padega. ConfigMap plain config ko image ke bahar rakhta hai, jabki Secret sensitive bytes ko sambhalta hai. Is farq ko na samajhne par aap token ko git mein plain text chhod doge ya base64 ko chhupa hua password maan loge. Interviewer aksar env, volume mount, aur base64 ke baare mein poochta hai. Asli job mein config badalne ke baad naya pod chahiye hota hai kyunki env start hote waqt hi set ho chuka hota hai.</p>
@@ -232,8 +234,10 @@ spec:
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=configmap">configmap</a> <a class="tag" href="../../../search/?tag=secret">secret</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-keys-reach-the-pod">How keys reach the pod</a></li><li><a href="#en-env-is-frozen-a-file-can-change-later">Env is frozen, a file can change later</a></li><li><a href="#en-base64-does-not-hide-the-value">Base64 does not hide the value</a></li><li><a href="#en-three-small-things-that-bite-in-production">Three small things that bite in production</a></li><li><a href="#en-what-really-protects-a-secret">What really protects a Secret</a></li><li><a href="#en-when-config-never-reaches-the-pod">When config never reaches the pod</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you bake log levels and API tokens directly into a container image, every small config change forces you to rebuild and push a new image. A ConfigMap keeps plain configuration outside the image, while a Secret holds sensitive bytes. Missing this split leads to leaving plain-text tokens in git or mistakenly treating base64 as encryption. Interviewers regularly ask about environment variables, volume mounts, and base64 encoding. Where you'll see this in a real job: you replace or roll out pods after changing a ConfigMap because environment variables are frozen when a container starts.</p>
@@ -363,6 +367,6 @@ spec:
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=equals">equals</a> <a class="tag" href="../../../search/?tag=immutability">immutability</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-java-ne-string-ko-immutable-kyun-banaya">Java ne <code>String</code> ko immutable kyun banaya</a></li><li><a href="#hi-string-pool-aur-kyun-dhokha-deta-hai">String Pool aur <code>==</code> kyun dhokha deta hai</a></li><li><a href="#hi-text-check-clean-aur-slice-karne-ke-zaroori-methods">Text check, clean, aur slice karne ke zaroori methods</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho aapne ek login check mein do emails ko <code>==</code> se compare kiya. Unit test mein jab dono literals the tab code pass ho gaya, lekin production mein jab ek email user input ya database se aaya to check silently fail ho gaya! Aur isi tarah agar aap <code>raw.trim()</code> likh kar return value save na karo, to original spaces wahin ke wahin reh jaati hain.</p>
@@ -257,8 +259,10 @@ CS
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=equals">equals</a> <a class="tag" href="../../../search/?tag=immutability">immutability</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-java-made-string-immutable">Why Java made <code>String</code> immutable</a></li><li><a href="#en-the-string-pool-and-why-betrays-you">The String Pool and why <code>==</code> betrays you</a></li><li><a href="#en-checking-cleaning-and-slicing-text">Checking, cleaning, and slicing text</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Imagine writing a login check that compares two emails with <code>==</code>. It passes every unit test where you used string literals, then silently fails in production the moment an email comes from user input or a database! Even weirder, calling <code>raw.trim()</code> on a name leaves the original spaces completely untouched if you forget to save the return value.</p>
@@ -413,6 +417,6 @@ CS
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

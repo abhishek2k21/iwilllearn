@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=encapsulation">encapsulation</a> <a class="tag" href="../../../search/?tag=polymorphism">polymorphism</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-class-blueprint-hai-object-ek-sample-hai">Class blueprint hai, object ek sample hai</a></li><li><a href="#hi-private-field-rule-ko-compiler-ke-paas-rakhta-hai">Private field rule ko compiler ke paas rakhta hai</a></li><li><a href="#hi-same-method-name-do-bodies">Same method name, do bodies</a></li><li><a href="#hi-composition-has-a-hai-inheritance-is-a-hai">Composition has-a hai, inheritance is-a hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar wallet ka balance public ho, to koi bhi doosri class use zero kar sakti hai aur <code>spend</code> ka check kabhi chalega hi nahi. Isi tarah, bike aur cab ka kiraya alag hota hai, lekin caller ko har jagah <code>if</code> likhne ki zaroorat nahi padni chahiye. Interviewer class, object, encapsulation, aur polymorphism ko alag-alag concepts ke roop mein poochta hai. Asli job mein payment code kabhi bhi balance ko raw field ki tarah bahar expose nahi karta; balki ek method deta hai jo paise kam hone par transaction ko mana kar deta hai.</p>
@@ -259,8 +261,10 @@ cab 88</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=encapsulation">encapsulation</a> <a class="tag" href="../../../search/?tag=polymorphism">polymorphism</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-class-is-the-blueprint-an-object-is-one-sample">A class is the blueprint, an object is one sample</a></li><li><a href="#en-a-private-field-keeps-the-rule-with-the-compiler">A private field keeps the rule with the compiler</a></li><li><a href="#en-one-method-name-two-bodies">One method name, two bodies</a></li><li><a href="#en-composition-is-has-a-inheritance-is-is-a">Composition is has-a, inheritance is is-a</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If a wallet balance is public, any other class can set it to zero and bypass the check inside <code>spend</code>. Similarly, a bike and a cab charge different fares, so the caller should not have to write an <code>if</code> at every call site. Interviewers often ask about class, object, encapsulation, and polymorphism as distinct concepts. In real production code, payment modules never expose a balance as a raw field; instead, they provide a single method that rejects the transaction when funds are low.</p>
@@ -417,6 +421,6 @@ cab 88</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

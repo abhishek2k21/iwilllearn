@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=parking">parking</a> <a class="tag" href="../../../search/?tag=allocation">allocation</a> <a class="tag" href="../../../search/?tag=ticket">ticket</a> <a class="tag" href="../../../search/?tag=concurrency">concurrency</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-requirements-se-classes">Requirements se classes</a></li><li><a href="#hi-design-flow-pehle-park-phir-leave">Design flow: pehle park, phir leave</a></li><li><a href="#hi-race-do-gate-ek-spot">Race: do gate, ek spot</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Parking lot aasan lagta hai, jab tak do entry gate ek hi khaali spot do car ko ek hi second mein nahi de dete. Phir ek car us bay pe pahunchti hai jo pehle se bhari hai, aur koi nahi bata sakta ki kaun sa ticket asli hai. Interviewer is problem se teen cheezein check karta hai: aap requirements ko classes mein badal sakte ho ya nahi, spot samajhdaari se chunte ho ya nahi, aur woh ek rule bacha sakte ho ya nahi jo kabhi tootna nahi chahiye. Woh rule simple hai: ek spot pe ek time pe zyada se zyada ek vehicle hota hai.</p>
@@ -294,8 +296,10 @@ missing MH12XY1001</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=parking">parking</a> <a class="tag" href="../../../search/?tag=allocation">allocation</a> <a class="tag" href="../../../search/?tag=ticket">ticket</a> <a class="tag" href="../../../search/?tag=concurrency">concurrency</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-from-the-requirements">Classes from the requirements</a></li><li><a href="#en-design-flow-park-then-leave">Design flow: park, then leave</a></li><li><a href="#en-the-race-two-gates-one-spot">The race: two gates, one spot</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A parking lot looks easy until two entry gates hand the same empty spot to two cars in the same second. Then one car reaches a bay that is already taken, and nobody can say which ticket is real. Interviewers use this problem to check three things: can you turn requirements into classes, can you pick a spot sensibly, and can you protect the one rule that must never break. That rule is simple: one spot holds at most one vehicle at a time.</p>
@@ -487,6 +491,6 @@ missing MH12XY1001</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

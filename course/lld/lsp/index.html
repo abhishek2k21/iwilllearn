@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=lsp">lsp</a> <a class="tag" href="../../../search/?tag=subclass">subclass</a> <a class="tag" href="../../../search/?tag=fare">fare</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-alag-fare-allowed-hai">Alag fare allowed hai</a></li><li><a href="#hi-throw-break-hai">Throw break hai</a></li><li><a href="#hi-square-aur-rectangle-mashhoor-break">Square aur rectangle, mashhoor break</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Caller ke paas parent type ka reference hota hai aur woh <code>fare</code> se ek number expect karta hai. Agar bike <code>20</code> de aur cab <code>60</code> de, to caller dono ko number ki tarah jod ya compare kar sakta hai; lekin agar koi subclass usi call par exception throw kar de, to caller ka agla hisaab chal hi nahi paata. Interviewer substitution ka yehi farq poochta hai. Asli job mein alag price return karna bilkul theek hai, lekin parent ke promise ko exception se todna galat hai.</p>
@@ -276,8 +278,10 @@ break</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=lsp">lsp</a> <a class="tag" href="../../../search/?tag=subclass">subclass</a> <a class="tag" href="../../../search/?tag=fare">fare</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-different-fare-is-allowed">A different fare is allowed</a></li><li><a href="#en-a-throw-is-the-break">A throw is the break</a></li><li><a href="#en-square-and-rectangle-the-classic-break">Square and rectangle, the classic break</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A caller holding a parent reference asks <code>fare</code> for a number. If a bike returns <code>20</code> and a cab returns <code>60</code>, the caller can safely add or compare both results as numbers; if a subclass throws an exception on that same call, the caller's calculation crashes before it can finish. Interviewers ask about this distinction to test whether you truly understand substitution. In real code, returning a different price is completely valid, whereas breaking the parent's contract with an unexpected exception violates LSP.</p>
@@ -451,6 +455,6 @@ break</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

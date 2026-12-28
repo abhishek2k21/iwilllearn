@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=deployment">deployment</a> <a class="tag" href="../../../search/?tag=replica">replica</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-template-aur-count">Template aur count</a></li><li><a href="#hi-selector-match">Selector match</a></li><li><a href="#hi-replicaset-aur-self-heal">ReplicaSet aur self-heal</a></li><li><a href="#hi-file-source-of-truth">File source of truth</a></li><li><a href="#hi-count-ka-hisaab-aur-statefulset-se-farq">Count ka hisaab aur StatefulSet se farq</a></li><li><a href="#hi-jab-deployment-count-poora-nahi-karta">Jab Deployment count poora nahi karta</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aapko teen pods chahiye hon to teen alag Pod files banana jaldi toot jaata hai, kyunki ek pod delete hote hi count gir jaata hai. Deployment ek template aur ek target number rakhta hai, aur us count ko khud poora rakhta hai. Bina is object ke aap har crash ke baad pods haath se banate rahoge. Interviewer aksar replicas, selector, aur ReplicaSet ke baare mein poochta hai. Asli job mein aap file mein count likhte ho, cluster us count ko zinda rakhta hai, aur generated pod names aap manifest mein kabhi nahi likhte.</p>
@@ -216,8 +218,10 @@ demo-web-7d9f8b6c4-ccccc    1/1     Running   0          18s</code></pre></figur
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=deployment">deployment</a> <a class="tag" href="../../../search/?tag=replica">replica</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-template-and-count">Template and count</a></li><li><a href="#en-the-selector-must-match">The selector must match</a></li><li><a href="#en-replicaset-and-self-heal">ReplicaSet and self-heal</a></li><li><a href="#en-the-file-is-the-source-of-truth">The file is the source of truth</a></li><li><a href="#en-count-the-booking-and-deployment-vs-statefulset">Count the booking, and Deployment vs StatefulSet</a></li><li><a href="#en-when-the-count-never-fills">When the count never fills</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Managing three separate Pod files falls apart as soon as a single deletion drops your running count. A Deployment keeps one pod template and one target number, and it maintains that count automatically so you do not have to recreate pods by hand after every crash. Interviewers frequently ask about replicas, how selectors work, and the role of the ReplicaSet. Where you'll see this in a real job is a single replica count in your manifest, a cluster that keeps that count alive, and generated pod names that you never write yourself.</p>
@@ -331,6 +335,6 @@ demo-web-7d9f8b6c4-ccccc    1/1     Running   0          18s</code></pre></figur
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

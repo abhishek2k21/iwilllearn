@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=ingress">ingress</a> <a class="tag" href="../../../search/?tag=http">http</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-host-path-aur-pathtype">Host, path, aur pathType</a></li><li><a href="#hi-controller-warna-koi-traffic-nahi">Controller warna koi traffic nahi</a></li><li><a href="#hi-service-ab-bhi-beech-mein-hai">Service ab bhi beech mein hai</a></li><li><a href="#hi-gateway-api-ingress-ka-agla-roop">Gateway API: Ingress ka agla roop</a></li><li><a href="#hi-jab-request-nahi-pahunchti">Jab request nahi pahunchti</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Cluster ke andar Service ka naam kaafi hota hai, lekin bahar se client ko ek host aur path chahiye hota hai, jaise <code>shop.example.com/api</code>. Ingress wahi HTTP rule hai jo us request ko sahi Service tak pahunchata hai. Bina Ingress ke aapko har app ke liye alag public port kholna padega. Interviewer aksar host, path, aur controller ke baare mein poochta hai. Asli job mein ek hi host ke kai paths alag-alag Services pe jaate hain, jabki pods ko select karne ka kaam ab bhi Service hi karti hai.</p>
@@ -201,8 +203,10 @@ Backend: demo-web:80</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=ingress">ingress</a> <a class="tag" href="../../../search/?tag=http">http</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-host-path-and-pathtype">Host, path, and pathType</a></li><li><a href="#en-no-controller-means-no-traffic">No controller means no traffic</a></li><li><a href="#en-the-service-is-still-in-the-middle">The Service is still in the middle</a></li><li><a href="#en-gateway-api-the-successor-to-ingress">Gateway API: the successor to Ingress</a></li><li><a href="#en-when-the-request-never-arrives">When the request never arrives</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Inside the cluster, a Service name is enough, but from outside, a client needs a host and a path such as <code>shop.example.com/api</code>. An Ingress is the HTTP routing rule that maps that incoming request to the right Service name. Without it, you would have to expose a separate public port for every app. Interviewers ask about host rules, path matching, and how the ingress controller works. Where you'll see this in a real job: you use one host with multiple paths pointing to different Services, while each Service still selects the underlying pods.</p>
@@ -301,6 +305,6 @@ Backend: demo-web:80</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

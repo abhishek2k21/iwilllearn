@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=strategy">strategy</a> <a class="tag" href="../../../search/?tag=observer">observer</a> <a class="tag" href="../../../search/?tag=behavioral">behavioral</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-plan-trip-ke-andar-nahi-hai">Plan trip ke andar nahi hai</a></li><li><a href="#hi-ek-drop-list-ke-order-mein">Ek drop, list ke order mein</a></li><li><a href="#hi-ek-slot-ya-poori-list">Ek slot ya poori list</a></li><li><a href="#hi-yeh-do-patterns-kahan-fail-hote-hain">Yeh do patterns kahan fail hote hain</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar <code>TripQuote</code> ke andar vehicle ke hisaab se <code>if</code> likhoge, to har nayi ride ke liye purani file kholni padegi. Fare ka formula trip ka fixed field nahi hai, balki ek alag plan hai jise aap swap kar sakte ho. Doosri taraf observer hai: ek event aata hai aur kai listeners ko khabar mil jaati hai, bina <code>drop</code> ko <code>InboxNote</code> ya <code>BannerNote</code> ka class naam jaane. Interviewer aksar poochta hai ki teesra listener add karne par <code>drop</code> ko edit kyun nahi karna padta. Asli job mein naya fare plan ek nayi class hoti hai, aur naya listener list mein ek <code>subscribe</code> call.</p>
@@ -263,8 +265,10 @@ banner Show-12</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=strategy">strategy</a> <a class="tag" href="../../../search/?tag=observer">observer</a> <a class="tag" href="../../../search/?tag=behavioral">behavioral</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-plan-is-not-inside-the-trip">The plan is not inside the trip</a></li><li><a href="#en-one-drop-in-list-order">One drop, in list order</a></li><li><a href="#en-one-slot-or-the-whole-list">One slot, or the whole list</a></li><li><a href="#en-where-these-two-patterns-fail">Where these two patterns fail</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Putting an <code>if</code> on the vehicle type inside <code>TripQuote</code> forces you to open and edit the trip class for every new ride. The fare calculation is not a fixed property of the trip—it is an interchangeable plan you can swap. Observer solves the opposite problem: a single event notifies many listeners without the emitter knowing the concrete class names of the inbox or banner. Interviewers often ask why adding a third listener does not require editing <code>drop</code>. In real production code, a new fare plan is one new class, and a new listener is just one <code>subscribe</code> call on a list.</p>
@@ -425,6 +429,6 @@ banner Show-12</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

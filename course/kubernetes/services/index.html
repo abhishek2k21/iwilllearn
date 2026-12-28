@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=service">service</a> <a class="tag" href="../../../search/?tag=clusterip">clusterip</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-port-aur-targetport">Port aur targetPort</a></li><li><a href="#hi-endpoints-aur-dns">Endpoints aur DNS</a></li><li><a href="#hi-clusterip-nodeport-aur-loadbalancer">ClusterIP, NodePort, aur LoadBalancer</a></li><li><a href="#hi-headless-service-aur-pehchan-wale-pods">Headless Service aur pehchan wale pods</a></li><li><a href="#hi-jab-service-jawab-nahi-deti">Jab Service jawab nahi deti</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Pod ka IP har naye pod ke saath badal jaata hai, isliye client us address par bharosa nahi kar sakta. Service pods ko ek stable naam aur ek virtual IP deti hai, aur labels ke hisaab se ready pods chunti hai. Bina Service ke aapko har naye pod ka IP baar-baar config mein update karna padega. Interviewer aksar <code>port</code>, <code>targetPort</code>, aur <code>ClusterIP</code> ke baare mein poochta hai. Asli job mein same namespace ke andar Service ka short naam hi kaafi hota hai, aur koi bhi pod IP bookmark nahi karta.</p>
@@ -194,8 +196,10 @@ demo-web   10.244.0.8:8080,10.244.0.9:8080</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=service">service</a> <a class="tag" href="../../../search/?tag=clusterip">clusterip</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-port-and-targetport">Port and targetPort</a></li><li><a href="#en-endpoints-and-dns">Endpoints and DNS</a></li><li><a href="#en-clusterip-nodeport-and-loadbalancer">ClusterIP, NodePort, and LoadBalancer</a></li><li><a href="#en-headless-services-and-pods-with-identity">Headless Services and pods with identity</a></li><li><a href="#en-when-a-service-does-not-answer">When a Service does not answer</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Because a pod IP changes with every new pod lifecycle, a client cannot rely on that address. A Service provides one stable name and one virtual IP, and it routes traffic to ready pods selected by label. Without a Service, you would have to update client config with every new pod IP. Interviewers commonly ask about <code>port</code>, <code>targetPort</code>, and <code>ClusterIP</code>. Where you'll see this in a real job: you call another app by a short Service name inside the same namespace, and nobody bookmarks a pod IP.</p>
@@ -287,6 +291,6 @@ demo-web   10.244.0.8:8080,10.244.0.9:8080</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

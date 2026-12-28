@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=kubectl">kubectl</a> <a class="tag" href="../../../search/?tag=debug">debug</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-context-phir-status-word">Context, phir status word</a></li><li><a href="#hi-events-logs-aur-previous">Events, logs, aur previous</a></li><li><a href="#hi-port-forward-aur-rbac">port-forward aur RBAC</a></li><li><a href="#hi-rbac-role-clusterrole-aur-serviceaccount">RBAC: Role, ClusterRole, aur ServiceAccount</a></li><li><a href="#hi-status-dekh-kar-pehla-command">Status dekh kar pehla command</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar pod <code>Pending</code> mein ho aur aap seedha <code>kubectl exec</code> chala do, to command fail ho jaati hai kyunki container abhi bana hi nahi hota. Debugging ka ek chhota aur fixed order hota hai: context, <code>get</code>, <code>describe</code>, <code>logs</code>, aur phir <code>logs --previous</code>. Is order ko chhodne par aap khaali current log padhte rehte ho aur pichhle crash ki asli line miss kar dete ho. Interviewer aksar events, <code>--previous</code>, aur RBAC ke baare mein poochta hai. Asli job mein <code>Forbidden</code> ka matlab aksar missing permission hota hai (sirf galat cluster nahi), aur Secret ka YAML kabhi chat mein nahi bheja jaata.</p>
@@ -212,8 +214,10 @@ previous: process exited on startup</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=kubectl">kubectl</a> <a class="tag" href="../../../search/?tag=debug">debug</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-context-then-the-status-word">Context, then the status word</a></li><li><a href="#en-events-logs-and-previous">Events, logs, and previous</a></li><li><a href="#en-port-forward-and-rbac">port-forward and RBAC</a></li><li><a href="#en-rbac-role-clusterrole-and-serviceaccount">RBAC: Role, ClusterRole, and ServiceAccount</a></li><li><a href="#en-first-command-by-status">First command by status</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If a pod is stuck in <code>Pending</code> and you jump straight to <code>kubectl exec</code>, the command fails because the container does not even exist yet. Effective debugging follows a short, fixed order: context, <code>get</code>, <code>describe</code>, <code>logs</code>, and then <code>logs --previous</code>. Skipping that order often leaves you staring at an empty current log while missing the crash line from the previous container instance. Interviewers ask about <code>describe</code> events, <code>--previous</code>, and RBAC. Where you'll see this in a real job: <code>Forbidden</code> points to a missing permission rather than just the wrong cluster, and you never paste Secret YAML into chat.</p>
@@ -323,6 +327,6 @@ previous: process exited on startup</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
