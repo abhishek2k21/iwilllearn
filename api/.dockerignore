@@ -1,0 +1,10 @@
+target/
+.mvn/wrapper/dists/
+*.md
+.git/
+.gitignore
+.dockerignore
+Dockerfile
+.idea/
+*.iml
+.vscode/

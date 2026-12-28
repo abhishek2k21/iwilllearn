@@ -1,0 +1,212 @@
+# iwilllearn-api configuration.
+# Everything environment-specific comes from environment variables.
+# See ../../.env.example (repo root) and ../README.md for the full table.
+#
+# Profiles:
+#   local (default for `mvn spring-boot:run` on your machine, set explicitly):
+#         SPRING_PROFILES_ACTIVE=local  -> plain-text logs, Swagger UI on,
+#         actuator health details shown. Needs local Postgres + Redis
+#         (or run only those two: `docker compose up postgres redis`).
+#   prod  (default inside docker compose): JSON logs, Swagger UI off,
+#         actuator health details hidden. Set real JWT_SECRET / OAuth secrets.
+#   test  : used by tests (Testcontainers supplies the datasource).
+
+spring:
+  application:
+    name: iwilllearn-api
+  profiles:
+    # No profile forced here: compose sets prod, local runs set local.
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/iwilllearn}
+    username: ${DB_USER:iwilllearn}
+    password: ${DB_PASSWORD:iwilllearn}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 10000
+      pool-name: iwilllearn-hikari
+
+  jpa:
+    # Schema is owned by Flyway migrations; Hibernate only validates it.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID:change-me}
+            client-secret: ${GITHUB_CLIENT_SECRET:change-me}
+            scope:
+              - read:user
+              - user:email
+            # Default redirect-uri template resolves to:
+            #   {baseUrl}/login/oauth2/code/github
+            client-name: GitHub
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:change-me}
+            client-secret: ${GOOGLE_CLIENT_SECRET:change-me}
+            scope:
+              - openid
+              - profile
+              - email
+            # Default redirect-uri template resolves to:
+            #   {baseUrl}/login/oauth2/code/google
+            client-name: Google
+        # Provider endpoints for github/google are built into Spring Security;
+        # no provider block is needed for these two.
+
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Phase-2 backend for iwilllearn
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+logging:
+  level:
+    root: INFO
+    com.iwilllearn: ${LOG_LEVEL:INFO}
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
+
+# Application-specific settings (bound via @ConfigurationProperties("app")).
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  auth:
+    cookie-secure: ${AUTH_COOKIE_SECURE:true}     # false only for plain-http local dev
+    cookie-same-site: ${AUTH_COOKIE_SAME_SITE:Lax} # None only if frontend is cross-site (+ CSRF defense, see SecurityConfig)
+  jwt:
+    # MUST be overridden in prod. HS256 needs >= 32 bytes of key material.
+    # Generate: openssl rand -base64 48
+    secret: ${JWT_SECRET:dev-only-secret-change-me-at-least-32-chars-long}
+    issuer: ${JWT_ISSUER:iwilllearn-api}
+    access-token-ttl: ${JWT_ACCESS_TTL:PT15M}
+    refresh-token-ttl: ${JWT_REFRESH_TTL:P7D}
+  cors:
+    # Comma-separated list of exact origins (no trailing slash).
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:8080,http://localhost:3000,http://127.0.0.1:5500}
+  rate-limit:
+    # Hand-rolled Redis Lua limiter (no Bucket4j). Tune per deployment.
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    requests-per-minute: ${RATE_LIMIT_RPM:120}
+
+# Aliases so code binding either `app.jwt.*`/`app.cors.*` (canonical, above)
+# or bare `jwt.*`/`cors.*` reads the same environment values.
+jwt:
+  secret: ${JWT_SECRET:dev-only-secret-change-me-at-least-32-chars-long}
+  issuer: ${JWT_ISSUER:iwilllearn-api}
+  access-token-ttl: ${JWT_ACCESS_TTL:PT15M}
+  refresh-token-ttl: ${JWT_REFRESH_TTL:P7D}
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:8080,http://localhost:3000,http://127.0.0.1:5500}
+
+---
+# Local development profile: SPRING_PROFILES_ACTIVE=local
+spring:
+  config:
+    activate:
+      on-profile: local
+  jpa:
+    show-sql: false
+management:
+  endpoint:
+    health:
+      show-details: always
+logging:
+  level:
+    com.iwilllearn: DEBUG
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+---
+# Production profile: SPRING_PROFILES_ACTIVE=prod (docker compose default)
+spring:
+  config:
+    activate:
+      on-profile: prod
+management:
+  endpoint:
+    health:
+      show-details: never
+logging:
+  level:
+    root: INFO
+    com.iwilllearn: ${LOG_LEVEL:INFO}
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

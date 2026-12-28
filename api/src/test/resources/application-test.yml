@@ -1,0 +1,32 @@
+# Test profile: datasource/Redis come from Testcontainers via
+# @DynamicPropertySource in AbstractIntegrationTest. Slice/unit tests do not
+# need this file but it keeps any @SpringBootTest deterministic.
+spring:
+  jpa:
+    hibernate:
+      # Flyway owns the schema; validate entity mapping against it.
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      timeout: 2s
+
+app:
+  jwt:
+    # Test-only secret (>= 32 bytes for HS256). Never reuse outside tests.
+    secret: test-only-secret-test-only-secret-0123456789
+    issuer: iwilllearn-api-test
+    access-token-ttl: PT15M
+    refresh-token-ttl: P7D
+  rate-limit:
+    # Generous limits so integration tests are not throttled; the limiter
+    # itself is unit-tested with mocked Redis.
+    enabled: true
+    capacity: 10000
+    refill-per-second: 10000
+
+logging:
+  level:
+    com.iwilllearn: DEBUG

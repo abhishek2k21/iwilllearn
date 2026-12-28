@@ -1,0 +1,93 @@
+# iwilllearn Phase-2 stack: api (Spring Boot) + PostgreSQL 16 + Redis 7.
+#
+#   cp .env.example .env   # then fill in secrets (optional for a first boot)
+#   docker compose up --build
+#
+# API:      http://localhost:8080/actuator/health
+# Postgres: localhost:5432   Redis: localhost:6379  (ports env-configurable)
+name: iwilllearn
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-iwilllearn}
+      POSTGRES_USER: ${POSTGRES_USER:-iwilllearn}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-iwilllearn}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    # AOF persistence; password only if REDIS_PASSWORD is set in .env.
+    command:
+      - sh
+      - -c
+      - |
+        if [ -n "$$REDIS_PASSWORD" ]; then
+          exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"
+        else
+          exec redis-server --appendonly yes
+        fi
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          if [ -n "$$REDIS_PASSWORD" ]; then
+            redis-cli -a "$$REDIS_PASSWORD" ping | grep -q PONG
+          else
+            redis-cli ping | grep -q PONG
+          fi
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    # .env is optional: defaults below let the stack boot for a smoke test,
+    # but JWT_SECRET and the OAuth secrets must be real values for real use.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # These override .env on purpose: inside the compose network the
+      # database is host "postgres" and Redis is host "redis", not localhost.
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      SERVER_PORT: "8080"
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-iwilllearn}
+      DB_USER: ${POSTGRES_USER:-iwilllearn}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-iwilllearn}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  redis-data:

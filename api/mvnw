@@ -1,0 +1,46 @@
+#!/bin/sh
+# ---------------------------------------------------------------------------
+# iwilllearn-api Maven bootstrap script (NOT the official Maven Wrapper).
+#
+# The official wrapper binary jar is not committed in this repo, so this
+# small script does the same job: it downloads the pinned Maven 3.9.9
+# tarball into ~/.m2/wrapper/dists/ on first run and execs it. If the
+# download is impossible but a system `mvn` exists, it falls back to that
+# (with a warning, since the version may differ).
+#
+# To replace this with the official wrapper, run once:
+#   mvn wrapper:wrapper -Dmaven=3.9.9
+# ---------------------------------------------------------------------------
+set -eu
+
+MAVEN_VERSION="3.9.9"
+DIST_HOME="${MAVEN_USER_HOME:-$HOME/.m2}/wrapper/dists/apache-maven-$MAVEN_VERSION"
+MVN_BIN="$DIST_HOME/apache-maven-$MAVEN_VERSION/bin/mvn"
+TARBALL_URL="https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz"
+
+if [ ! -x "$MVN_BIN" ]; then
+  echo "mvnw: downloading Apache Maven $MAVEN_VERSION ..." >&2
+  mkdir -p "$DIST_HOME"
+  TMP_TARBALL="$(mktemp "${TMPDIR:-/tmp}/apache-maven-XXXXXX.tar.gz")"
+  trap 'rm -f "$TMP_TARBALL"' EXIT INT TERM
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$TARBALL_URL" -o "$TMP_TARBALL" || true
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q "$TARBALL_URL" -O "$TMP_TARBALL" || true
+  fi
+  if [ -s "$TMP_TARBALL" ]; then
+    tar -xzf "$TMP_TARBALL" -C "$DIST_HOME"
+  fi
+  trap - EXIT INT TERM
+  rm -f "$TMP_TARBALL"
+fi
+
+if [ -x "$MVN_BIN" ]; then
+  exec "$MVN_BIN" "$@"
+elif command -v mvn >/dev/null 2>&1; then
+  echo "mvnw: WARNING could not download Maven $MAVEN_VERSION; using system mvn ($(mvn -v 2>/dev/null | head -n 1))" >&2
+  exec mvn "$@"
+else
+  echo "mvnw: ERROR no Maven available. Install Maven $MAVEN_VERSION or check network access to archive.apache.org." >&2
+  exit 1
+fi

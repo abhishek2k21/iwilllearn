@@ -57,9 +57,21 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHAPTER_GUIDE.md](CHAPTER_GUIDE.md).
 Open-core: code is MIT, learning content is CC BY-SA 4.0. See
 [LICENSE](LICENSE).
 
-## Phase 2 (planned)
+## Phase 2 (backend, in `api/`)
 
-Today everything is static and runs on GitHub Pages / Vercel. In the next
-phase an `api/` service — Spring Boot 3 + PostgreSQL 16 + Redis 7 — plugs
-in behind the same site for auth, progress tracking, and code sandbox
-execution. The static content layer stays as-is; the API is additive.
+The static site still runs on GitHub Pages / Vercel as-is. Alongside it,
+`api/` now holds the Phase-2 backend — Java 21, Spring Boot 3.4.1,
+PostgreSQL 16, Redis 7 — for auth (GitHub/Google OAuth2 login issuing
+JWTs), progress tracking, and related features. The API is additive; the
+static content layer is unchanged.
+
+One command runs the whole stack (API + Postgres + Redis, healthcheck-gated):
+
+```sh
+cp .env.example .env   # fill in JWT_SECRET + OAuth secrets
+docker compose up --build
+curl http://localhost:8080/actuator/health
+```
+
+See [`api/README.md`](api/README.md) for architecture, local Maven run,
+environment variables, and OAuth app setup.
