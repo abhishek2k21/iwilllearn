@@ -5,6 +5,10 @@ section: sql
 description: "Create B-tree, composite, and covering indexes, understand clustered vs secondary lookups across engines, and know when indexes hurt writes."
 tags: ["sql","index","explain","btree","covering-index"]
 code: none
+interview:
+  prompt: "A query filtering on city and sorting by created_at is slow on a 50-million-row table. In 90 seconds: which index do you create, and what does it cost you?"
+  junior: "We create index on city and created_at columns so query becomes fast. Index uses B-tree and database can search quickly instead of full table scan. Too many indexes slow down writes."
+  senior: "A composite index on (city, created_at) serves equality first, then ordering, so the database avoids both scan and sort \u2014 I would confirm with EXPLAIN. The cost is write amplification and storage on every insert, so I index for measured query patterns, not every column."
 ---
 
 ## Why it matters

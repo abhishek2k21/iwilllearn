@@ -1556,4 +1556,70 @@
     table.parentNode.insertBefore(wrap, table);
     wrap.appendChild(table);
   });
+
+  // Interview Mode: toggle panel, hide hints/answers, 90s timer, reveal.
+  // State is per-page only (not persisted across chapters).
+  document.querySelectorAll("[data-interview-toggle]").forEach(function (toggle) {
+    var view = toggle.closest(".lang-hi, .lang-en") || document;
+    var panel = view.querySelector("[data-interview-panel]");
+    if (!panel) return;
+    var timerEl = panel.querySelector("[data-interview-timer]");
+    var startBtn = panel.querySelector("[data-interview-start]");
+    var revealBtn = panel.querySelector("[data-interview-reveal]");
+    var answer = panel.querySelector("[data-interview-answer]");
+    var status = panel.querySelector("[data-interview-status]");
+    var interval = null;
+    var remaining = 90;
+    function fmt(sec) {
+      return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+    }
+    function stopTimer() {
+      if (interval) { clearInterval(interval); interval = null; }
+    }
+    function reset() {
+      stopTimer();
+      remaining = 90;
+      timerEl.textContent = fmt(remaining);
+      revealBtn.disabled = true;
+      answer.hidden = true;
+      status.textContent = "";
+      startBtn.disabled = false;
+    }
+    toggle.addEventListener("click", function () {
+      var on = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(on));
+      panel.hidden = !on;
+      document.documentElement.classList.toggle("interview-on", on);
+      if (on) {
+        // Close any open hint/answer details so nothing leaks.
+        document.querySelectorAll("details.answer[open], details.qa[open]").forEach(function (d) {
+          d.removeAttribute("open");
+        });
+        startBtn.focus();
+      } else {
+        reset();
+        toggle.focus();
+      }
+    });
+    startBtn.addEventListener("click", function () {
+      reset();
+      startBtn.disabled = true;
+      revealBtn.disabled = false;
+      status.textContent = "";
+      interval = setInterval(function () {
+        remaining -= 1;
+        timerEl.textContent = fmt(Math.max(0, remaining));
+        if (remaining <= 0) {
+          stopTimer();
+          status.textContent = "Time up — reveal the phrasing and compare.";
+          revealBtn.focus();
+        }
+      }, 1000);
+    });
+    revealBtn.addEventListener("click", function () {
+      stopTimer();
+      answer.hidden = false;
+      revealBtn.disabled = true;
+    });
+  });
 })();

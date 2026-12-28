@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=jenkins">jenkins</a> <a class="tag" href="../../../search/?tag=agent">agent</a> <a class="tag" href="../../../search/?tag=label">label</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-do-role-alag-kyun-hain">Do role alag kyun hain</a></li><li><a href="#hi-controller-pe-build-mat-chalao">Controller pe build mat chalao</a></li><li><a href="#hi-label-tag-hai-scan-nahi">Label tag hai, scan nahi</a></li><li><a href="#hi-any-tabhi-theek-hai-jab-tools-same-hon">any tabhi theek hai jab tools same hon</a></li><li><a href="#hi-sample-agent-start-nahi-karta">Sample agent start nahi karta</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar controller pe heavy compile chalaoge, to UI usi load mein atak jaati hai, aur ek galat test poore Jenkins ko rok sakta hai. Isse scheduling aur build ka kaam ek hi process mein mix ho jaata hai. Asli job mein build agent pe chalta hai, aur controller sirf job dikhata aur queue manage karta hai. Interviewer controller, agent, aur label ka farak poochta hai. Yeh chapter woh do roles aur woh tag sikhata hai.</p>
@@ -189,8 +191,10 @@ Finished: SUCCESS</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=jenkins">jenkins</a> <a class="tag" href="../../../search/?tag=agent">agent</a> <a class="tag" href="../../../search/?tag=label">label</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-the-two-roles-stay-apart">Why the two roles stay apart</a></li><li><a href="#en-do-not-build-on-the-controller">Do not build on the controller</a></li><li><a href="#en-a-label-is-a-tag-not-a-scan">A label is a tag, not a scan</a></li><li><a href="#en-any-is-fine-only-when-the-tools-match">any is fine only when the tools match</a></li><li><a href="#en-the-sample-does-not-start-an-agent">The sample does not start an agent</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A heavy compile on the controller stalls the UI under the same load, and one bad test can stop all of Jenkins. That mixes scheduling and heavy build work in one process. Where you'll see this in a real job: the build runs on an agent, and the controller only shows the job and manages the queue. An interviewer often asks how a controller, an agent, and a label differ. This chapter teaches those two roles and that tag.</p>
@@ -277,6 +281,6 @@ Finished: SUCCESS</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

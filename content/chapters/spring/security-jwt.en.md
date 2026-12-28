@@ -6,6 +6,10 @@ description: A JWT is a signed token the client sends back so the server knows w
 tags: [security, jwt, authentication]
 template: concept
 code: java
+interview:
+  prompt: "Your JWT access token is stolen. In 90 seconds: how does your Spring Security design limit the damage, and why is signature verification not authorization?"
+  junior: "JWT is signed so nobody can change it, and we check roles in token. If token is stolen, user can logout and we blacklist token. Expiry is set to one day for good user experience."
+  senior: "Access tokens live 15 minutes; refresh tokens rotate on every use with reuse detection, so a replayed refresh token revokes the whole family. Signature verification only proves authentication \u2014 who you are; authorization is the separate role check on each endpoint, returning 403, not 401."
 ---
 
 ## Why it matters

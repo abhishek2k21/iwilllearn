@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=scheduler">scheduler</a> <a class="tag" href="../../../search/?tag=fcfs">fcfs</a> <a class="tag" href="../../../search/?tag=round-robin">round-robin</a> <a class="tag" href="../../../search/?tag=os">os</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-preemptive-vs-non-preemptive-scheduling">Preemptive vs Non-preemptive scheduling</a></li><li><a href="#hi-classic-algorithms-aur-linux-cfs">Classic algorithms aur Linux CFS</a></li><li><a href="#hi-scheduling-algorithms-comparison">Scheduling algorithms comparison</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Production mein jab ek machine par 500 threads ready hote hain aur CPU cores sirf 8 hote hain, tab OS scheduler decide karta hai ki kis thread ko agla millisecond milega aur kis ko wait karna padega. Galat scheduling policy ya CPU-bound jobs ka bina preemption chalna interactive API requests ki tail latency (p99) ko seconds tak pahuncha sakta hai. Interviewer aksar FCFS, SJF, Round Robin, aur Linux CFS ke tradeoffs poochte hain taaki dekh sakein ki aap throughput aur responsiveness ka balance samajhte ho ya nahi.</p>
@@ -171,8 +173,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=scheduler">scheduler</a> <a class="tag" href="../../../search/?tag=fcfs">fcfs</a> <a class="tag" href="../../../search/?tag=round-robin">round-robin</a> <a class="tag" href="../../../search/?tag=os">os</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-preemptive-vs-non-preemptive-scheduling">Preemptive vs Non-preemptive scheduling</a></li><li><a href="#en-classic-algorithms-and-linux-cfs">Classic algorithms and Linux CFS</a></li><li><a href="#en-scheduling-algorithms-comparison">Scheduling algorithms comparison</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When 500 threads are runnable on a production machine with only 8 CPU cores, the OS scheduler decides which thread gets the next millisecond and which ones wait. A poor scheduling policy or unpreempted CPU-bound work can push interactive API tail latency (p99) into seconds. Interviewers ask about FCFS, SJF, Round Robin, and Linux CFS to test whether you understand the real trade-off between throughput and responsiveness.</p>
@@ -231,6 +235,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

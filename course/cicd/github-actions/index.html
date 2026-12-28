@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=github-actions">github-actions</a> <a class="tag" href="../../../search/?tag=workflow">workflow</a> <a class="tag" href="../../../search/?tag=runner">runner</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-teen-naam-mix-mat-karo">Teen naam mix mat karo</a></li><li><a href="#hi-runner-aapka-laptop-nahi-hai">Runner aapka laptop nahi hai</a></li><li><a href="#hi-trigger-aur-permissions">Trigger aur permissions</a></li><li><a href="#hi-checkout-aur-setup-java">checkout aur setup-java</a></li><li><a href="#hi-jenkins-se-milta-julta-idea">Jenkins se milta-julta idea</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Bina workflow ke har pull request pe alag command chalti hai, aur agar runner pe JDK na ho to jo test laptop pe green tha woh yahan red ho jaata hai—ya phir aap checkout step hi bhool jaate ho. Asli job mein <code>.github/workflows</code> ki file har push aur pull request pe wahi steps chalati hai. Interviewer aksar trigger, permissions, aur <code>uses</code> versus <code>run</code> ke baare mein poochta hai. Yeh chapter wahi YAML padhna sikhata hai; yeh site Actions start nahi karti hai.</p>
@@ -201,8 +203,10 @@ unit tests passed</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=github-actions">github-actions</a> <a class="tag" href="../../../search/?tag=workflow">workflow</a> <a class="tag" href="../../../search/?tag=runner">runner</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-do-not-mix-the-three-names">Do not mix the three names</a></li><li><a href="#en-the-runner-is-not-your-laptop">The runner is not your laptop</a></li><li><a href="#en-trigger-and-permissions">Trigger and permissions</a></li><li><a href="#en-checkout-and-setup-java">checkout and setup-java</a></li><li><a href="#en-the-idea-next-to-jenkins">The idea next to Jenkins</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Without a workflow, every pull request runs a different command, and a test that is green on a laptop goes red here when the runner has no JDK, or you might forget checkout altogether. Where you'll see this in a real job: the file under <code>.github/workflows</code> runs the same steps on every push and pull request. An interviewer often asks about the trigger, permissions, and <code>uses</code> versus <code>run</code>. This chapter teaches you how to read that YAML.</p>
@@ -301,6 +305,6 @@ unit tests passed</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

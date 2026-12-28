@@ -107,6 +107,19 @@ The build reads those exact lines from the repo file, renders them as a highligh
 
 Every chapter page shows a badge under the title, computed from the exact jobs the full CI build checks for that chapter — never hand-written. `✓ CI-verified: Java ×3 run (JDK 21) · SQL ×2 run · YAML ×1 syntax` means those blocks are compiled/run in CI and their output is compared with the output printed in the chapter; a mismatch fails the build, so the page cannot ship with a lying output. The badge links to the GitHub Actions workflow runs. Chapters whose code is only a concept model, or that have `code: none`, get a dashed muted chip saying so instead of a verified claim. Do not write "verified" claims in prose that the badge does not back: if a block is illustrative or concept-model, the badge already says it is not run.
 
+## Interview Mode (`interview:` front matter)
+
+Key chapters can carry an optional Interview Mode block in front matter, in both language files or neither:
+
+```yaml
+interview:
+  prompt: "Your product page reads are hammering the database. In 90 seconds: where do you put a cache, and how do you stop stale prices?"
+  junior: "We will add Redis cache so reads become fast..."
+  senior: "Cache-aside in Redis, delete-on-write with a short TTL as backstop..."
+```
+
+`prompt` is the 90-second English senior prompt (40-400 characters), `junior` is the weak phrasing a fresher gives (20-400), `senior` is the strong phrasing with trade-offs and numbers (40-600). Prompt and phrasing stay in English in both files; the panel intro is Hinglish in the `.md` file. The build fails on a missing field, an unknown field, or a length outside the bounds, and when only one language file has the block. On the page, the Interview Mode toggle hides hints, answers, quiz and say-lines, shows the prompt with a 90-second timer, and reveals junior-vs-senior phrasing on demand. Write the senior line the way the chapter teaches: mechanism, trade-off, number, failure guard — not a definition.
+
 ## Language, claims, pictures
 
 One language per file, as in Plain language. Talk to the reader as "you" or "aap". Do not open with "socho" or "imagine" unless the picture is the real mechanism. Never claim a company uses a structure internally.

@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=virtual-memory">virtual-memory</a> <a class="tag" href="../../../search/?tag=page-fault">page-fault</a> <a class="tag" href="../../../search/?tag=fifo">fifo</a> <a class="tag" href="../../../search/?tag=os">os</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-address-translation-mmu-aur-tlb">Address translation, MMU, aur TLB</a></li><li><a href="#hi-page-faults-aur-replacement-policies">Page faults aur replacement policies</a></li><li><a href="#hi-paging-vs-segmentation-comparison">Paging vs Segmentation comparison</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab ek server par JVM ko 4 GB heap chahiye aur saath mein database aur monitoring agent bhi chal rahe hain, tab bhi har process ko lagta hai ki uske paas poora contiguous address space hai. Agar RAM kam pade ya koi service memory leak kare, to Linux OOM killer ya thrashing poori machine ko freeze kar sakti hai. Interviewer virtual memory se yeh check karte hain ki kya aap virtual address (VSZ), resident physical RAM (RSS), page tables, TLB, aur page faults ko samajhte ho.</p>
@@ -171,8 +173,10 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=virtual-memory">virtual-memory</a> <a class="tag" href="../../../search/?tag=page-fault">page-fault</a> <a class="tag" href="../../../search/?tag=fifo">fifo</a> <a class="tag" href="../../../search/?tag=os">os</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-address-translation-mmu-and-tlb">Address translation, MMU, and TLB</a></li><li><a href="#en-page-faults-and-replacement-policies">Page faults and replacement policies</a></li><li><a href="#en-paging-vs-segmentation-comparison">Paging vs Segmentation comparison</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>When a JVM requests a 4 GB heap on a host alongside a database and monitoring agents, every process still sees its own clean, contiguous address space. If physical RAM runs short or a service leaks memory, Linux OOM kills or disk thrashing can freeze the entire machine. Interviewers use virtual memory questions to check whether you understand virtual size (VSZ), resident physical RAM (RSS), page tables, the TLB, and page faults.</p>
@@ -231,6 +235,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

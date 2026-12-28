@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=elb">elb</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=health-check">health-check</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-front-door">Ek front door</a></li><li><a href="#hi-200-ka-matlab-up">200 ka matlab up</a></li><li><a href="#hi-arn-aur-subnets-kyun-missing-hain">ARN aur subnets kyun missing hain</a></li><li><a href="#hi-app-ka-contract">App ka contract</a></li><li><a href="#hi-alb-banam-nlb-aur-health-ka-asal-matlab">ALB banam NLB, aur health ka asal matlab</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar users seedha ek instance ke IP par hit karein, to us machine ke down hote hi saara traffic ruk jaata hai—aur agar <code>/health</code> endpoint hamesha <code>200</code> return kare, to tooti hui app bhi healthy dikhti rehti hai. Production mein users ek load balancer ke DNS naam par aate hain aur <code>/health</code> sach bolta hai. Interviewer aksar target group, health check, aur thresholds ke baare mein poochta hai.</p>
@@ -199,8 +201,10 @@ aws elbv2 describe-target-health \
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=elb">elb</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=health-check">health-check</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-one-front-door">One front door</a></li><li><a href="#en-200-means-up">200 means up</a></li><li><a href="#en-why-the-arn-and-subnets-are-omitted">Why the ARN and subnets are omitted</a></li><li><a href="#en-the-app-contract">The app contract</a></li><li><a href="#en-alb-versus-nlb-and-what-health-really-means">ALB versus NLB, and what health really means</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Pointing users directly at a single instance IP means all traffic stops the moment that machine goes down, and configuring a <code>/health</code> endpoint that always returns <code>200</code> hides broken apps behind a false healthy status. In production, users connect through a single load balancer DNS name while <code>/health</code> reports whether the service is genuinely ready. Interviewers ask about target groups, health checks, and healthy/unhealthy thresholds to test how you keep traffic flowing reliably.</p>
@@ -297,6 +301,6 @@ aws elbv2 describe-target-health \
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

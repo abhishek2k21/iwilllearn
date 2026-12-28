@@ -5,6 +5,10 @@ section: system-design
 description: "Using a hash ring and virtual nodes (vnodes) so adding a node moves only about 1/(N+1) of keys."
 tags: ["hash","ring"]
 code: java
+interview:
+  prompt: "You shard data across cache nodes with hash(key) mod N and must add a node at peak traffic. In 90 seconds: what breaks, and how does consistent hashing with virtual nodes fix it?"
+  junior: "Mod N changes when N changes, so many keys move to wrong nodes and cache misses increase. Consistent hashing puts nodes on a ring and only nearby keys move, so it is better for scaling."
+  senior: "With mod N, adding one node remaps most keys, so hit ratio collapses exactly when traffic peaks. On a hash ring each key moves only to the next node \u2014 roughly 1/(N+1) of keys \u2014 and virtual nodes smooth load imbalance; I would still warm the new node gradually to protect the origin."
 ---
 
 ## Why it matters

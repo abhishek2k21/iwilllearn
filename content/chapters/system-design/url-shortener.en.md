@@ -5,6 +5,10 @@ section: system-design
 description: "100M new links a month is about 40 writes/s and, at 100 reads per write, about 3,900 reads/s; 7 base-62 characters give about 3.5 trillion codes for 6B links in 5 years."
 tags: [url, redirect, base62]
 code: java
+interview:
+  prompt: "Design a URL shortener for 100 million new links a month with a 100:1 read-to-write ratio. In 90 seconds: ID generation, storage, redirect choice, and your first bottleneck."
+  junior: "We generate a short code using hashing or counter and store mapping in database. Redirect with 301 for speed and cache popular links. Database will scale with replicas if traffic grows."
+  senior: "That is about 39 writes and 3,900 reads per second, so reads dominate: counter-based base62 IDs avoid collisions, storage is a simple key-value lookup, and 302 redirects keep analytics while a CDN/cache absorbs hot links. First bottleneck is redirect read latency, not writes."
 ---
 
 ## Why it matters

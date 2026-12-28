@@ -5,6 +5,10 @@ section: java-core
 description: Map key-value pairs ko fast lookup (HashMap mein O(1) average) ke liye store karta hai, aur same key par dubara put purani value replace kar deta hai.
 tags: [hashmap, treemap, buckets]
 template: concept
+interview:
+  prompt: "Explain HashMap internals in 90 seconds: hashing, buckets, treeification, resize, and why mutable keys are dangerous. What changed after Java 8?"
+  junior: "HashMap stores key-value pairs using hashCode and equals. When bucket has many entries it becomes tree for speed. Resize doubles size when load factor crosses. Mutable key is bad practice."
+  senior: "Keys are spread by hash into buckets; collisions chain, and a bucket treeifies at 8 entries when capacity is at least 64, giving O(log n) worst case instead of O(n). Resize rehashes at load factor 0.75. A mutated key changes its hash, so the entry sits in the wrong bucket and becomes unreachable."
 ---
 
 ## Why it matters

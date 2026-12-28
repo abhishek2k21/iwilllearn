@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=ec2">ec2</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=ami">ami</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-image-type-aur-count">Image, type, aur count</a></li><li><a href="#hi-name-tag-security-nahi-hai">Name tag security nahi hai</a></li><li><a href="#hi-keys-aur-secrets-file-mein-nahi-jaate">Keys aur secrets file mein nahi jaate</a></li><li><a href="#hi-stop-aur-terminate-alag-hain">Stop aur terminate alag hain</a></li><li><a href="#hi-jo-file-mein-nahi-hai">Jo file mein nahi hai</a></li><li><a href="#hi-storage-identity-aur-bill">Storage, identity, aur bill</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap EC2 instance start karke band karna bhool jaao, to bill chalta rehta hai—chahe machine bilkul idle hi kyun na ho. Isi tarah, kisi tutorial se purana AMI ID copy karne par galat OS image boot ho sakti hai. Real projects mein aap apne region ke hisaab se image, instance size, aur ek clear name tag chunte ho, aur account ID ya secrets ko config files se bahar rakhte ho. Interviewer aksar AMI, instance type, aur stop vs terminate ke farq par sawaal poochta hai.</p>
@@ -197,8 +199,10 @@ aws ec2 stop-instances --instance-ids i-0demo1234567890a</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=ec2">ec2</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=ami">ami</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-image-type-and-count">Image, type, and count</a></li><li><a href="#en-name-tags-are-labels-not-security">Name tags are labels, not security</a></li><li><a href="#en-keys-and-secrets-stay-out-of-the-config">Keys and secrets stay out of the config</a></li><li><a href="#en-stop-and-terminate-are-different">Stop and terminate are different</a></li><li><a href="#en-what-the-file-leaves-out">What the file leaves out</a></li><li><a href="#en-storage-identity-and-the-bill">Storage, identity, and the bill</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Leaving an EC2 instance running continues to generate charges even when it sits completely idle, and copying a stale AMI ID from a tutorial can boot the wrong operating system image. In a real workflow, you pick a region-specific AMI, an instance type, and a descriptive name tag while keeping account IDs and secrets out of your config files. Interviewers ask about AMIs, instance types, and the difference between stopping and terminating an instance to check your operational fundamentals.</p>
@@ -293,6 +297,6 @@ aws ec2 stop-instances --instance-ids i-0demo1234567890a</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

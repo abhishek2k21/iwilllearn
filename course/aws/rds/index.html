@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=rds">rds</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=postgres">postgres</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-aap-sql-likhte-ho-host-aws-sambhalta-hai">Aap SQL likhte ho, host AWS sambhalta hai</a></li><li><a href="#hi-password-file-se-bahar-rakho">Password file se bahar rakho</a></li><li><a href="#hi-public-flag-false-rakho">Public flag false rakho</a></li><li><a href="#hi-backup-aur-delete">Backup aur delete</a></li><li><a href="#hi-json-mein-kya-hai-aur-kya-nahi">JSON mein kya hai aur kya nahi</a></li><li><a href="#hi-multi-az-read-replica-nahi-hai">Multi-AZ read replica nahi hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Database ko public internet par khol dene se koi bhi port scan aur brute-force attack try kar sakta hai, aur master password ko JSON mein likhne se woh Git history mein leak ho jaata hai. Production mein aap schema aur SQL likhte ho, jabki OS patching AWS sambhalta hai aur master password Secrets Manager mein safe rehta hai. Interviewer aksar database engine, <code>PubliclyAccessible</code> flag, aur Secrets Manager ke baare mein poochta hai.</p>
@@ -187,8 +189,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=rds">rds</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=postgres">postgres</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-you-write-sql-aws-handles-the-host">You write SQL, AWS handles the host</a></li><li><a href="#en-keeping-the-password-out-of-the-file">Keeping the password out of the file</a></li><li><a href="#en-keeping-the-public-flag-false">Keeping the public flag false</a></li><li><a href="#en-backups-and-deletion">Backups and deletion</a></li><li><a href="#en-what-is-in-the-json-and-what-is-not">What is in the JSON and what is not</a></li><li><a href="#en-multi-az-is-not-a-read-replica">Multi-AZ is not a read replica</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Exposing a database directly to the public internet invites constant brute-force and port-scanning attacks, while hardcoding a master password in JSON leaks credentials into Git history. In production, you design schemas and write SQL while AWS handles OS patching and stores the master password in Secrets Manager. Interviewers ask about the engine, the <code>PubliclyAccessible</code> flag, and Secrets Manager integration to test whether you can run a database safely.</p>
@@ -273,6 +277,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

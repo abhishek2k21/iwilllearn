@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=s3">s3</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=bucket">bucket</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-bucket-aur-key">Bucket aur key</a></li><li><a href="#hi-yeh-disk-nahi-hai">Yeh disk nahi hai</a></li><li><a href="#hi-public-access-band-insecure-transport-deny">Public access band, insecure transport deny</a></li><li><a href="#hi-policy-ke-fields-aur-naming-rules">Policy ke fields aur naming rules</a></li><li><a href="#hi-consistency-classes-aur-ek-object-share-karna">Consistency, classes, aur ek object share karna</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap S3 bucket ko public chhod do ya galat ACL laga do, to poori duniya aapka private data padh sakti hai—aur plain HTTP calls data ko bina encryption ke bhejti hain. Production mein buckets by default private rehte hain aur bucket policy non-HTTPS requests ko explicitly deny karti hai. Interviewer aksar bucket, object key, aur explicit <code>Deny</code> ke baare mein poochta hai.</p>
@@ -198,8 +200,10 @@ aws s3 presign s3://example-orders-bucket-placeholder/orders/2026/demo.txt \
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=s3">s3</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=bucket">bucket</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-bucket-and-key">Bucket and key</a></li><li><a href="#en-object-storage-is-not-a-disk">Object storage is not a disk</a></li><li><a href="#en-block-public-access-and-deny-insecure-transport">Block public access and deny insecure transport</a></li><li><a href="#en-fields-in-the-policy">Fields in the policy</a></li><li><a href="#en-consistency-classes-and-sharing-one-object">Consistency, classes, and sharing one object</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Leaving an S3 bucket public or misconfiguring an ACL can expose private data to the entire internet, and allowing plain HTTP calls sends data in the clear. In production, buckets stay private by default and bucket policies explicitly deny non-HTTPS requests. Interviewers ask about buckets, object keys, and how an explicit <code>Deny</code> overrides <code>Allow</code> to test your storage security fundamentals.</p>
@@ -295,6 +299,6 @@ aws s3 presign s3://example-orders-bucket-placeholder/orders/2026/demo.txt \
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

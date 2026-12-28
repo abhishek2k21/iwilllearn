@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=tcp">tcp</a> <a class="tag" href="../../../search/?tag=udp">udp</a> <a class="tag" href="../../../search/?tag=handshake">handshake</a> <a class="tag" href="../../../search/?tag=datagram">datagram</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-tcp-3-way-handshake-aur-reliable-delivery">TCP 3-Way Handshake aur Reliable Delivery</a></li><li><a href="#hi-flow-control-vs-congestion-control-aur-udp">Flow Control vs Congestion Control aur UDP</a></li><li><a href="#hi-tcp-vs-udp-comparison">TCP vs UDP comparison</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab aap video call karte ho to ek lost frame skip karna better hota hai wait karne se, lekin jab aap bank transfer ya SQL query bhejte ho to ek single byte miss ya out-of-order hona system tod sakta hai. Production mein TCP tuning, <code>TIME_WAIT</code> sockets, aur head-of-line blocking samajhna backend aur distributed systems interviews ka core hissa hai. Interviewer TCP 3-way handshake, flow vs congestion control, aur UDP ke use cases (DNS, QUIC/HTTP3, WebRTC) zaroor poochte hain.</p>
@@ -170,8 +172,10 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=tcp">tcp</a> <a class="tag" href="../../../search/?tag=udp">udp</a> <a class="tag" href="../../../search/?tag=handshake">handshake</a> <a class="tag" href="../../../search/?tag=datagram">datagram</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tcp-3-way-handshake-and-reliable-delivery">TCP 3-Way Handshake and Reliable Delivery</a></li><li><a href="#en-flow-control-vs-congestion-control-and-udp">Flow Control vs Congestion Control and UDP</a></li><li><a href="#en-tcp-vs-udp-comparison">TCP vs UDP comparison</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>On a live video call, skipping one dropped frame is better than freezing the stream, whereas on a bank transfer or SQL query, losing or reordering a single byte breaks correctness. Understanding TCP's handshake, <code>TIME_WAIT</code> states, and head-of-line blocking is essential for debugging production latency and answering backend or distributed-systems interview questions. Interviewers routinely test the 3-way handshake, flow vs congestion control, and why protocols like DNS and QUIC choose UDP.</p>
@@ -230,6 +234,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

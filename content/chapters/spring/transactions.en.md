@@ -6,6 +6,10 @@ description: A transaction is a group of database writes that commit or roll bac
 tags: [transaction, rollback, proxy]
 template: concept
 code: java
+interview:
+  prompt: "A @Transactional method calls another @Transactional method in the same class and the inner rollback does not happen. In 90 seconds: why, and how do you fix propagation properly?"
+  junior: "Spring transaction should rollback automatically when exception comes. Maybe annotation is missing or exception is checked, so we add rollbackFor and it will work for inner method also."
+  senior: "Self-invocation bypasses the proxy, so the inner annotation is never seen \u2014 propagation settings cannot help. I move the inner work to a separate bean or use ObjectProvider, then choose REQUIRED versus REQUIRES_NEW deliberately, remembering checked exceptions do not roll back by default."
 ---
 
 ## Why it matters

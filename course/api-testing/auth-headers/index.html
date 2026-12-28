@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=auth">auth</a> <a class="tag" href="../../../search/?tag=header">header</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-header-pehle-body-baad-mein">Header pehle, body baad mein</a></li><li><a href="#hi-missing-header-401-hai">Missing header 401 hai</a></li><li><a href="#hi-galat-token-bhi-401-hai-alag-row">Galat token bhi 401 hai, alag row</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Bina header ke request card tak pahunchti hai aur aap use 200 samajh lete ho. Server us caller ko pehchaan hi nahi paata, isliye jawab 401 hona chahiye. Galat token bhi 401 hai, kyunki trust us value pe hai jo pehle se thi. Sirf number likhoge to developer yeh nahi jaanta ki header jodna hai ya value badalni hai. Asli job mein report mein token ki copy reh jaati hai, isliye test status print karta hai aur token ki value nahi print karta. Interviewer poochta hai ki missing header 500 kyun nahi hai.</p>
@@ -208,8 +210,10 @@ wrong token -&gt; 401</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=auth">auth</a> <a class="tag" href="../../../search/?tag=header">header</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-header-first-the-body-after">The header first, the body after</a></li><li><a href="#en-a-missing-header-is-401">A missing header is 401</a></li><li><a href="#en-a-wrong-token-is-also-401-on-a-different-row">A wrong token is also 401, on a different row</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Without the header the request still reaches the card, and you can treat it as a 200. The server cannot tell who the caller is, so the answer should be 401. A wrong token is 401 too, because the trust sits on the value that was already accepted. If you write only the number, the developer does not know whether to add the header or to change the value. Where you'll see this in a real job, a copy of the token stays in the report, so the test prints the status and not the token value. An interviewer asks why a missing header is not a 500.</p>
@@ -315,6 +319,6 @@ wrong token -&gt; 401</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

@@ -5,6 +5,10 @@ section: system-design
 description: "Distributed rate limiting: local counters leak 4 x 10 = 40, one shared atomic counter holds 10, plus race, clock skew, hot key, and fail-open versus fail-closed choices."
 tags: ["rate-limit", "redis", "distributed"]
 code: java
+interview:
+  prompt: "Design a distributed rate limiter for an API running on 20 instances. In 90 seconds: algorithm, where state lives, and what happens when that store is down."
+  junior: "We use token bucket in Redis so all instances share the count. Each request checks Redis and rejects if limit crossed. If Redis is down, we can allow requests so users are not blocked."
+  senior: "Token bucket state lives in Redis, updated atomically with a Lua script so 20 instances cannot race past the limit. On Redis failure I fail closed for payment endpoints and fail open with local buckets for reads \u2014 the choice depends on what abuse costs more than downtime."
 ---
 
 ## Why it matters

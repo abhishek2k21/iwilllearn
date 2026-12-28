@@ -5,6 +5,10 @@ section: system-design
 description: "Cache-aside and the other cache patterns, TTL and eviction, stampede, penetration and avalanche protection, with hit-ratio and memory math."
 tags: ["cache","ttl","invalidation"]
 code: java
+interview:
+  prompt: "Your product page reads are hammering the database. In 90 seconds: where do you put a cache, which pattern, and how do you stop stale prices and a stampede when a hot key expires?"
+  junior: "We will add Redis cache so reads become fast. We set TTL of some minutes and delete cache on update. If many requests come together, database might get load but cache will fill again quickly."
+  senior: "Cache-aside in Redis for product reads, delete-on-write with a short TTL as backstop, so staleness is bounded. For hot keys I add TTL jitter plus single-flight request coalescing, so expiry causes one database load, not a stampede; I would watch hit ratio and origin QPS to prove it worked."
 ---
 
 ## Why it matters

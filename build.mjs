@@ -71,11 +71,12 @@ async function main() {
         errors.push(`${where}: ${error.message}`);
       }
       const codeKind = codeKindOf(loaded.data);
-      for (const problem of validateChapter(where, blocks, codeKind, "hi", String(loaded.data.template || ""))) errors.push(`${where}: ${problem}`);
+      for (const problem of validateChapter(where, blocks, codeKind, "hi", String(loaded.data.template || ""), loaded.data)) errors.push(`${where}: ${problem}`);
       const enFull = loaded.full.replace(/\.md$/, ".en.md");
       let enTitle = spec.title;
       let enDescription = spec.summaryEn || spec.summary;
       let enBlocks = null;
+      let enInterview = null;
       let enWords = 0;
       const needsEnglish = !DRAFT;
       if (!fs.existsSync(enFull)) {
@@ -97,9 +98,13 @@ async function main() {
             errors.push(`${path.relative(ROOT, enFull)}: title and description are required`);
           }
           enTitle = String(enParsed.data.title || spec.title);
+          enInterview = enParsed.data.interview || null;
+          if (Boolean(loaded.data.interview) !== Boolean(enInterview)) {
+            errors.push(`${where}: interview front matter must be present in both language files or neither`);
+          }
           enDescription = String(enParsed.data.description || enDescription);
           if (enBlocks) {
-            for (const problem of validateChapter(path.relative(ROOT, enFull), enBlocks, codeKind, "en", String(enParsed.data.template || loaded.data.template || ""))) {
+            for (const problem of validateChapter(path.relative(ROOT, enFull), enBlocks, codeKind, "en", String(enParsed.data.template || loaded.data.template || ""), enParsed.data)) {
               errors.push(`${path.relative(ROOT, enFull)}: ${problem}`);
             }
             enWords = wordCount(plainText(enBlocks.filter((block) => block.type !== "code"), { skipCompanyHi: true }));
@@ -116,6 +121,8 @@ async function main() {
         enTitle,
         enDescription,
         tags: loaded.data.tags,
+        interview: loaded.data.interview || null,
+        enInterview,
         blocks,
         enBlocks,
         words: wordCount(plainText(blocks.filter((block) => block.type !== "code"))),

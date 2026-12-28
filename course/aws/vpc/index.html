@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=vpc">vpc</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=cidr">cidr</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-cidr-ek-range-hai">CIDR ek range hai</a></li><li><a href="#hi-public-subnet-aur-private-subnet">Public subnet aur private subnet</a></li><li><a href="#hi-security-group-aur-network-acl">Security group aur network ACL</a></li><li><a href="#hi-jo-ids-gayab-hain">Jo ids gayab hain</a></li><li><a href="#hi-route-table-decide-karta-hai-ki-public-kya-hai">Route table decide karta hai ki public kya hai</a></li><li><a href="#hi-failure-modes-jinka-naam-lena-chahiye">Failure modes jinka naam lena chahiye</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar do VPCs ke CIDR ranges overlap kar jayein to baad mein unhe connect (peer) karna mushkil ho jaata hai, aur SSH (<code>22</code>) ko <code>0.0.0.0/0</code> par kholne se poora internet aapke server par brute-force kar sakta hai. Production mein databases private subnets mein rehte hain aur sirf load balancers ya web tier public subnets mein hote hain. Interviewer aksar CIDR, public vs private subnets, aur security groups ke baare mein poochta hai.</p>
@@ -193,8 +195,10 @@ aws ec2 describe-route-tables \
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=vpc">vpc</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=cidr">cidr</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-cidr-is-a-range">A CIDR is a range</a></li><li><a href="#en-public-subnets-vs-private-subnets">Public subnets vs private subnets</a></li><li><a href="#en-security-groups-vs-network-acls">Security groups vs network ACLs</a></li><li><a href="#en-the-ids-that-are-absent">The ids that are absent</a></li><li><a href="#en-route-tables-decide-what-public-means">Route tables decide what public means</a></li><li><a href="#en-failure-modes-worth-naming">Failure modes worth naming</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Overlapping CIDR ranges make peering two VPCs painful later, and opening SSH (<code>22</code>) to <code>0.0.0.0/0</code> exposes your servers to the entire internet. In production, databases live in private subnets while only load balancers or web tiers sit in public subnets. Interviewers ask about CIDRs, public versus private subnets, and security groups to test your cloud networking fundamentals.</p>
@@ -285,6 +289,6 @@ aws ec2 describe-route-tables \
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

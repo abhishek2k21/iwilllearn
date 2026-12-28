@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=compose">compose</a> <a class="tag" href="../../../search/?tag=yaml">yaml</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-services-naam-aur-project">Services, naam, aur project</a></li><li><a href="#hi-dependson-ready-kyun-nahi-hota">depends_on ready kyun nahi hota</a></li><li><a href="#hi-up-down-aur-ek-host">up, down, aur ek host</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Teen alag-alag <code>docker run</code> commands chalane se aksar alag network ya bhoola hua volume reh jaata hai, aur agli baar aadha stack hi start hota hai. Interviews mein pucha jaata hai ki <code>depends_on</code> ko ready kyun nahi maante. Asli job mein ek <code>compose.yaml</code> web, api, aur database ko ek project ki tarah ek saath start karti hai aur <code>down</code> unhe saaf tarah hata deta hai. Yaad rakhein ki <code>service_started</code> sirf process start hone ko batata hai, jabki healthy hone ke liye alag check chahiye. Is chapter mein hum isi file aur uske startup order ko samjhenge.</p>
@@ -223,8 +225,10 @@ volumes:
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=compose">compose</a> <a class="tag" href="../../../search/?tag=yaml">yaml</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-services-names-and-the-project">Services, names, and the project</a></li><li><a href="#en-why-dependson-is-not-ready">Why depends_on is not ready</a></li><li><a href="#en-up-down-and-one-host">up, down, and one host</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Running three separate <code>docker run</code> commands often leaves containers on different networks or with a forgotten volume, turning your next startup into a half-working stack. In interviews, you will be asked why <code>depends_on</code> does not mean a service is ready. Where you'll see this in a real job is a single <code>compose.yaml</code> that brings up web, api, and a database together as one project and tears them down cleanly with <code>down</code>. Remember that <code>service_started</code> only means the process started, while <code>service_healthy</code> requires an explicit check. This chapter covers that file structure and startup order.</p>
@@ -345,6 +349,6 @@ volumes:
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

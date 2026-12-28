@@ -5,6 +5,10 @@ section: system-design
 description: "Mahine ke 100M naye links matlab lagbhag 40 writes/s, aur 100 reads per write par lagbhag 3,900 reads/s; 7 base-62 characters se lagbhag 3.5 trillion codes bante hain, 5 saal ke 6B links ke liye."
 tags: [url, redirect, base62]
 code: java
+interview:
+  prompt: "Design a URL shortener for 100 million new links a month with a 100:1 read-to-write ratio. In 90 seconds: ID generation, storage, redirect choice, and your first bottleneck."
+  junior: "We generate a short code using hashing or counter and store mapping in database. Redirect with 301 for speed and cache popular links. Database will scale with replicas if traffic grows."
+  senior: "That is about 39 writes and 3,900 reads per second, so reads dominate: counter-based base62 IDs avoid collisions, storage is a simple key-value lookup, and 302 redirects keep analytics while a CDN/cache absorbs hot links. First bottleneck is redirect read latency, not writes."
 ---
 
 ## Why it matters

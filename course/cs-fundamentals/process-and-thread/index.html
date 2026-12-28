@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=process">process</a> <a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=os">os</a> <a class="tag" href="../../../search/?tag=stack">stack</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-address-space-aur-isolation">Address space aur isolation</a></li><li><a href="#hi-thread-states-aur-context-switch">Thread states aur context switch</a></li><li><a href="#hi-process-vs-thread-comparison">Process vs Thread comparison</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jab bhi aap production mein ek backend service chalate ho, browser mein naya tab kholte ho, ya JVM ke worker pool ko tune karte ho, aapka pehla faisla yahi hota hai: alag process chahiye ya ek hi process ke andar multiple threads? Agar ek worker crash ho aur poori service na gire, to process boundary bachati hai. Agar workers ko ek hi in-memory cache ya connection pool share karna ho, to threads fast aur saste hote hain. Interviewer yahin check karta hai ki kya aap sirf textbook definition bol rahe ho ya context switch, memory isolation, aur Linux ke <code>ps -eLf</code> output ko real debugging se jod paate ho.</p>
@@ -172,8 +174,10 @@ appuser   1842     1  1846  0   14 10:12 ?        00:00:00 java -jar orders.jar<
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=process">process</a> <a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=os">os</a> <a class="tag" href="../../../search/?tag=stack">stack</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-address-space-and-isolation">Address space and isolation</a></li><li><a href="#en-thread-states-and-context-switching">Thread states and context switching</a></li><li><a href="#en-process-vs-thread-comparison">Process vs Thread comparison</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Every time you run a backend service in production, open a new browser tab, or size a JVM worker pool, your first architectural choice is whether work needs a separate process or multiple threads inside one process. If one worker crashes and must not bring down the rest of the system, a process boundary protects you. If workers must share an in-memory cache or connection pool with low overhead, threads are faster and cheaper. Interviewers check whether you can connect textbook definitions to context switching, memory isolation, and real Linux inspection with <code>ps -eLf</code>.</p>
@@ -233,6 +237,6 @@ appuser   1842     1  1846  0   14 10:12 ?        00:00:00 java -jar orders.jar<
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

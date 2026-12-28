@@ -5,6 +5,10 @@ section: system-design
 description: "CAP is a partition-time choice between consistency and availability, not pick-two-always: CP refusal, AP divergence, per-operation choices, and healing."
 tags: ["cap", "partition", "availability"]
 code: java
+interview:
+  prompt: "A network partition splits your payment service from its database replica. In 90 seconds: what does CAP actually force you to choose, and would your answer differ for the shopping cart?"
+  junior: "CAP says pick any two of consistency, availability and partition tolerance. For payments we pick consistency, and for cart we can pick availability because cart data is less important."
+  senior: "Partition tolerance is not optional when the network fails; the real choice is per operation during a partition. Payments must refuse or queue rather than double-charge, so consistency wins; the cart can accept writes and merge later, because a stale cart is recoverable and a lost sale is not."
 ---
 
 ## Why it matters

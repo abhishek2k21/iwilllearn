@@ -4,6 +4,10 @@ slug: hashing
 section: dsa
 description: Map se two sum, pehla unique character, Java HashMap collisions aur treeified bins, aur HashSet.
 tags: [hashmap, two-sum, frequency]
+interview:
+  prompt: "Given an array, find two numbers that sum to a target in O(n). In 90 seconds: your approach, why lookup-before-store matters, and the duplicate/self-pair trap."
+  junior: "We store numbers in HashMap and for each number check if target minus number exists. If yes return both. Time complexity is O(n) and space is also O(n)."
+  senior: "One pass: for each value, check whether target minus value was already seen, then store it. Lookup-before-store prevents pairing an element with itself when target is twice its value, and duplicates still work because the first copy is already in the map. O(n) time, O(n) space."
 ---
 
 ## Why it matters
