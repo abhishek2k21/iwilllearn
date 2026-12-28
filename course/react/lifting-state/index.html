@@ -144,7 +144,7 @@
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h2>Senior phrasing (mazboot)</h2>
-          <p lang="en">The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source, say Celsius text, and derive Fahrenheit and the warning during render instead of storing three copies that can disagree. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further.</p>
+          <p lang="en">The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source—{value, scale} for the field last edited—and derive the other temperature and the warning during render, instead of storing three copies that can disagree or reformatting the field being typed in. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further.</p>
         </div>
       </div>
     </section>
@@ -175,7 +175,7 @@ console.log(lines[1]);</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pickup:Home
 pickup:Airport</code></pre></figure>
 <h3 id="hi-12-setter-prop"><a href="#hi-12-setter-prop" tabindex="-1">1.2 Setter prop</a></h3>
-<p>Parent <code>setPickup</code> ko prop ke roop mein neeche bhejta hai, aur child agli jagah ke saath use call karta hai jabki state variable parent ke paas rehta hai. Rider ke type karne par Uber text field us setter prop ko call karta hai, aur map bilkul wahi <code>pickup</code> padhta hai. State lift karna props ki jagah nahi leta—yeh bas tay karta hai ki state ka maalik kaun hai.</p>
+<p>Parent ek callback prop ke roop mein neeche bhejta hai—raw setter ki jagah <code>onPickupChange</code> jaisa named wrapper behtar hai, taaki child updater function ya galat shape na bhej sake—aur child agli jagah ke saath use call karta hai jabki state variable parent ke paas rehta hai. Rider ke type karne par Uber text field us setter prop ko call karta hai, aur map bilkul wahi <code>pickup</code> padhta hai. State lift karna props ki jagah nahi leta—yeh bas tay karta hai ki state ka maalik kaun hai.</p>
 <p>Child mein parent ke setter prop ke saath ya uski jagah local <code>setState</code> call karne se bacho. Local update sibling components tak kabhi nahi pahunchta—kisi bhi shared field ke liye hamesha parent ka setter prop call karo taaki Uber form aur map dono sync mein rahein.</p>
 <h2 id="hi-2-do-readers"><a href="#hi-2-do-readers" tabindex="-1">2. Do readers</a></h2>
 <h3 id="hi-21-same-text"><a href="#hi-21-same-text" tabindex="-1">2.1 Same text</a></h3>
@@ -202,10 +202,10 @@ from:Ravi</code></pre></figure>
 <h2 id="hi-3-kitna-upar"><a href="#hi-3-kitna-upar" tabindex="-1">3. Kitna upar</a></h2>
 <h3 id="hi-31-nazdeek-parent"><a href="#hi-31-nazdeek-parent" tabindex="-1">3.1 Nazdeek parent</a></h3>
 <p>State ko sirf un children ke sabse nazdeek common parent tak lift karo jinhe uski zaroorat ho; usse upar le jane se faltu re-renders badh jaate hain. Agar sirf map aur form ko <code>pickup</code> chahiye, to woh app root ki bajaye Uber trip screen mein rehna chahiye. Ek ya do level neeche props bhejna bilkul normal hai, jabki Context un values ke liye hai jinhe kai door ki branches padhti hain.</p>
-<p>Pehle hi din har state ko root <code>App</code> component mein mat daal do, warna ek form mein ek keystroke par poora component tree re-render hoga. Local shuru karo, aur sabse nazdeek parent tak tabhi lift karo jab doosre child ko sach mein us value ki zaroorat ho.</p>
+<p>Pehle hi din har state ko root <code>App</code> component mein mat daal do, warna ek keystroke par woh poora subtree re-render hoga jab tak memoisation ya composition kuch hisso ko bail out na kare. Local shuru karo, aur sabse nazdeek parent tak tabhi lift karo jab doosre child ko sach mein us value ki zaroorat ho.</p>
 <h3 id="hi-32-drilling"><a href="#hi-32-drilling" tabindex="-1">3.2 Drilling</a></h3>
 <p>Prop drilling ka matlab hai kisi prop ko beech ke aise components se guzarna jo khud use use nahi karte, sirf kisi gehre child tak pahunchane ke liye. Uber <code>setPickup</code> ko ek layout wrapper se guzar sakta hai jo sirf form ko position karta hai, aur ek-do extra hops bilkul theek hain—thode se explicit props aksar Context se zyada saaf hote hain (Context agle chapter mein hai).</p>
-<p>Sirf ek <code>pickup</code> ko do siblings ke beech share karne ke liye Context mat lagao jab unka paas wala parent dono ko dekh sakta ho. Context explicit data flow chhupa deta hai—chhote hops ke liye props pass karo, aur Context tab use karo jab kai door ke readers ko wahi value chahiye ho.</p>
+<p>Sirf ek <code>pickup</code> ko do siblings ke beech share karne ke liye Context mat lagao jab unka paas wala parent dono ko dekh sakta ho. Context explicit data flow chhupa deta hai aur value badalne par har consumer ko re-render karta hai—chhote hops ke liye props pass karo, aur Context tab use karo jab kai door ke readers ko wahi value chahiye ho.</p>
 <h2 id="hi-4-kaise-bolein"><a href="#hi-4-kaise-bolein" tabindex="-1">4. Kaise bolein</a></h2>
 <h3 id="hi-41-home-se-airport"><a href="#hi-41-home-se-airport" tabindex="-1">4.1 Home se Airport</a></h3>
 <p>Aap lifting state ko Uber example se saaf samjha sakte ho: <code>pickup</code> parent mein rehta hai, form <code>setPickup</code> call karta hai, aur map <code>pickup</code> padhta hai—ek variable, do views. Jod do ki derived labels store karne ki bajaye render ke dauran compute hote hain, aur state sirf sabse nazdeek common parent tak lift hoti hai.</p>
@@ -247,7 +247,7 @@ from:Ravi</code></pre></figure>
 <ol start="5"><li>Local state kab rakhein?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Jo value kisi aur ko nahi chahiye use local rakho, lift sirf shared value ke liye hai.</p>
 <ol><li>Ek dropdown ka khula hona local ho sakta hai.</li><li>Pickup do widgets mein shared hai.</li><li>Extra lift parent ko bhari banata hai.</li></ol>
-<p><strong>Edges:</strong> Sab state parent mein rakhna har keystroke pe bada tree render kar sakta hai.</p></div></details>
+<p><strong>Edges:</strong> Sab state parent mein rakhna har keystroke pe bada subtree render kar sakta hai.</p></div></details>
 <ol start="6"><li>Derived value state kyun nahi?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Jo value pickup se calculate ho sake use render mein nikalo, doosri state sync tod sakti hai.</p>
 <ol><li>Label pickup string se banta hai.</li><li>Alag label state purani jagah dikha sakti hai.</li><li>Ek source of truth rakho.</li></ol>
@@ -264,7 +264,7 @@ from:Ravi</code></pre></figure>
 <details class="note qa" id="hi-q4"><summary>Beech ke components setter ko aage kyun bhejte hain?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Prop drilling ka matlab hai beech ke components woh props aage bhejein jinhe sirf gehra child use karta hai. Parent state rakhta hai. Uber jaisa chhota scene yeh point pakad leta hai. Beech wala component use nahi padhta. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
 <p>Edge bhi bolo. Bahut gehra drilling context ka signal ho sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Leaf setter call karta hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf do level hon, props theek hain.</p></div></details>
 <details class="note qa" id="hi-q5"><summary>Har input ko parent mein kyun nahi uthate?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Jo value kisi aur ko nahi chahiye use local rakho, lift sirf shared value ke liye hai. Ek dropdown ka khula hona local ho sakta hai. Uber jaisa chhota scene yeh point pakad leta hai. Pickup do widgets mein shared hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
-<p>Edge bhi bolo. Sab state parent mein rakhna har keystroke pe bada tree render kar sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Extra lift parent ko bhari banata hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf yeh component padhe, useState yahin rakho.</p></div></details>
+<p>Edge bhi bolo. Sab state parent mein rakhna har keystroke pe bada subtree render kar sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Extra lift parent ko bhari banata hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf yeh component padhe, useState yahin rakho.</p></div></details>
 <details class="note qa" id="hi-q6"><summary>Full address ko alag state mein kyun na rakhein?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Jo value pickup se calculate ho sake use render mein nikalo, doosri state sync tod sakti hai. Label pickup string se banta hai. Uber jaisa chhota scene yeh point pakad leta hai. Alag label state purani jagah dikha sakti hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
 <p>Edge bhi bolo. Do setters ek fact ke liye bug ka common roop hain. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Ek source of truth rakho. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab text sirf pickup ka view ho, use compute karo.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
@@ -296,7 +296,7 @@ from:Ravi</code></pre></figure>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h2>Senior phrasing (strong)</h2>
-          <p lang="en">The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source, say Celsius text, and derive Fahrenheit and the warning during render instead of storing three copies that can disagree. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further.</p>
+          <p lang="en">The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source—{value, scale} for the field last edited—and derive the other temperature and the warning during render, instead of storing three copies that can disagree or reformatting the field being typed in. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further.</p>
         </div>
       </div>
     </section>
@@ -327,7 +327,7 @@ console.log(lines[1]);</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pickup:Home
 pickup:Airport</code></pre></figure>
 <h3 id="en-12-a-setter-prop"><a href="#en-12-a-setter-prop" tabindex="-1">1.2 A setter prop</a></h3>
-<p>The parent passes <code>setPickup</code> down as a prop, and the child calls it with the next location while the parent holds the state. An Uber text field calls that setter prop as the rider types, and the map reads the exact same <code>pickup</code>. Lifting state does not replace props—it simply decides which component owns the state.</p>
+<p>The parent passes a callback down as a prop—prefer a named <code>onPickupChange</code> wrapper over the raw setter, so the child cannot pass an updater function or set unrelated shapes—and the child calls it with the next location while the parent holds the state. An Uber text field calls that setter prop as the rider types, and the map reads the exact same <code>pickup</code>. Lifting state does not replace props—it simply decides which component owns the state.</p>
 <p>Avoid calling a local <code>setState</code> inside the child alongside or instead of the parent's setter prop. A local update never reaches sibling components—for any shared field, always call the parent's setter prop so both the Uber form and the map stay in sync.</p>
 <h2 id="en-2-two-readers"><a href="#en-2-two-readers" tabindex="-1">2. Two readers</a></h2>
 <h3 id="en-21-the-same-text"><a href="#en-21-the-same-text" tabindex="-1">2.1 The same text</a></h3>
@@ -354,10 +354,10 @@ from:Ravi</code></pre></figure>
 <h2 id="en-3-how-far-up"><a href="#en-3-how-far-up" tabindex="-1">3. How far up</a></h2>
 <h3 id="en-31-the-closest-parent"><a href="#en-31-the-closest-parent" tabindex="-1">3.1 The closest parent</a></h3>
 <p>Lift state only to the closest common parent of the children that need it; lifting any higher widens unnecessary re-renders. An Uber <code>pickup</code> belongs in the trip screen rather than the app root if only the map and form use it. Passing props down one or two levels is completely normal, while Context is reserved for values read by many distant branches.</p>
-<p>Do not put every piece of state in the root <code>App</code> component on day one, or a single keystroke in one form will re-render the entire component tree. Start local, and lift to the closest parent only when a second child actually needs the value.</p>
+<p>Do not put every piece of state in the root <code>App</code> component on day one, or a single keystroke re-renders that whole subtree unless memoisation or composition bails parts out. Start local, and lift to the closest parent only when a second child actually needs the value.</p>
 <h3 id="en-32-drilling"><a href="#en-32-drilling" tabindex="-1">3.2 Drilling</a></h3>
 <p>Prop drilling means passing a prop through intermediate components that do not use it themselves just to reach a deeper child. Uber might pass <code>setPickup</code> through a layout wrapper that only positions the form, and one or two extra hops are completely fine—a handful of explicit props is often clearer than Context, which is covered in the next chapter.</p>
-<p>Avoid reaching for Context just for one <code>pickup</code> shared by two siblings under a nearby parent. Context hides the explicit data flow when a parent can already see both children—pass props for short hops, and save Context for many distant readers.</p>
+<p>Avoid reaching for Context just for one <code>pickup</code> shared by two siblings under a nearby parent. Context hides the explicit data flow and re-renders every consumer when its value changes—pass props for short hops, and save Context for many distant readers.</p>
 <h2 id="en-4-how-to-say-it"><a href="#en-4-how-to-say-it" tabindex="-1">4. How to say it</a></h2>
 <h3 id="en-41-home-to-airport"><a href="#en-41-home-to-airport" tabindex="-1">4.1 Home to Airport</a></h3>
 <p>You can explain lifting state cleanly with the Uber example: <code>pickup</code> lives in the parent, the form calls <code>setPickup</code>, and the map reads <code>pickup</code>—one variable, two views. Add that derived labels are computed during render rather than stored, and that state is lifted only to the closest common parent.</p>
@@ -399,7 +399,7 @@ from:Ravi</code></pre></figure>
 <ol start="5"><li>When should state stay local?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Keep a value local when nobody else needs it. Lift only a value that is shared.</p>
 <ol><li>Whether one dropdown is open can be local.</li><li>Pickup is shared by two widgets.</li><li>Extra lifting makes the parent heavy.</li></ol>
-<p><strong>Edges:</strong> Keeping all state in the parent can re-render a large tree on each keystroke.</p></div></details>
+<p><strong>Edges:</strong> Keeping all state in the parent can re-render a large subtree on each keystroke.</p></div></details>
 <ol start="6"><li>Why is a derived value not state?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> If a value can be calculated from pickup, compute it during render. A second piece of state can fall out of sync.</p>
 <ol><li>The label is built from the pickup string.</li><li>A separate label state can show the old place.</li><li>Keep one source of truth.</li></ol>
@@ -416,7 +416,7 @@ from:Ravi</code></pre></figure>
 <details class="note qa" id="en-q4"><summary>Why do middle components pass the setter onward?</summary><div class="qa__a prose"><p>The direct answer is this. Prop drilling means middle components pass props onward that only a deeper child uses. The parent holds the state. A small Uber scene makes the point concrete. The middle component does not read it. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
 <p>Name the edge as well. Very deep drilling can be a signal for context. It matters because a later review gets stuck on this part. The leaf calls the setter. If that part is missing, the happy path still sounds fine and the review fails later. When there are only two levels, props are fine.</p></div></details>
 <details class="note qa" id="en-q5"><summary>Why not lift every input into the parent?</summary><div class="qa__a prose"><p>The direct answer is this. Keep a value local when nobody else needs it. Lift only a value that is shared. Whether one dropdown is open can be local. A small Uber scene makes the point concrete. Pickup is shared by two widgets. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
-<p>Name the edge as well. Keeping all state in the parent can re-render a large tree on each keystroke. It matters because a later review gets stuck on this part. Extra lifting makes the parent heavy. If that part is missing, the happy path still sounds fine and the review fails later. When only this component reads it, keep useState here.</p></div></details>
+<p>Name the edge as well. Keeping all state in the parent can re-render a large subtree on each keystroke. It matters because a later review gets stuck on this part. Extra lifting makes the parent heavy. If that part is missing, the happy path still sounds fine and the review fails later. When only this component reads it, keep useState here.</p></div></details>
 <details class="note qa" id="en-q6"><summary>Why not keep the full address in separate state?</summary><div class="qa__a prose"><p>The direct answer is this. If a value can be calculated from pickup, compute it during render. A second piece of state can fall out of sync. The label is built from the pickup string. A small Uber scene makes the point concrete. A separate label state can show the old place. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
 <p>Name the edge as well. Two setters for one fact are a common bug. It matters because a later review gets stuck on this part. Keep one source of truth. If that part is missing, the happy path still sounds fine and the review fails later. When the text is only a view of pickup, compute it.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>

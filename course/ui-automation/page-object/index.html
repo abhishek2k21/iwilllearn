@@ -188,6 +188,7 @@
 
     <span class="tok-k">public</span> <span class="tok-k">void</span> signIn(String who) {
         <span class="tok-c">// type the name, then press the login button</span>
+        driver.findElement(nameField).clear();
         driver.findElement(nameField).sendKeys(who);
         driver.findElement(loginButton).click();
     }
@@ -296,6 +297,7 @@ click login-button</code></pre></figure>
 
     <span class="tok-k">public</span> <span class="tok-k">void</span> signIn(String who) {
         <span class="tok-c">// type the name, then press the login button</span>
+        driver.findElement(nameField).clear();
         driver.findElement(nameField).sendKeys(who);
         driver.findElement(loginButton).click();
     }

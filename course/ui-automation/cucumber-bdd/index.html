@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">UI Automation with Selenium &amp; Playwright</a> · Chapter 8 of 12</p>
       <p class="lede">Feature ki har line ek Java method se milti hai. @Given, @When, aur @Then Cart ko call karte hain, aur assertEquals size S check karta hai.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cucumber">cucumber</a> <a class="tag" href="../../../search/?tag=gherkin">gherkin</a> <a class="tag" href="../../../search/?tag=scenario">scenario</a></li>
@@ -169,7 +169,7 @@
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Feature line</th><th scope="col">Step method</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Woh text jo non-programmer padhta hai</td><td>Woh Java jo Cart ko call karta hai</td></tr><tr><th scope="row">Syntax</th><td><code>Then the cart holds size S</code></td><td><code>@Then(&quot;the cart holds size S&quot;)</code></td></tr><tr><th scope="row">Kab use karo</th><td>Jab story badle</td><td>Jab size ka rule badle</td></tr><tr><th scope="row">Speed ya memory</th><td>File chhoti, koi jar nahi</td><td>Ek object, teen methods, ek field</td></tr><tr><th scope="row">Common pitfall</th><td>Ek word badal kar line chhod dena</td><td>Then ke andar naya Cart bana dena</td></tr></tbody></table></div>
 <p>Line ke liye feature file chuno, aur kaam ke liye step method, kyunki padhne wala aur chalane wala alag hain. Annotation ka string dono ko jodta hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p><code>cucumber-java</code> 7.20.1 annotations laata hai.</p>
+<p><code>cucumber-java</code> 7.20.1 annotations laata hai. Scenario chalane ke liye runner bhi chahiye, jaise JUnit Platform suite ke saath <code>cucumber-junit-platform-engine</code>; sirf annotations kuch nahi chalate. Matching sirf step ke text par hoti hai: Given/When/Then keyword match ka hissa nahi hai, aur <code>&quot;the shopper adds size {word}&quot;</code> jaisi expression size ko capture kar sakti hai, har size ke liye alag method nahi chahiye.</p>
 <figure class="code"><figcaption><span>XML</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&lt;dependency&gt;
   &lt;groupId&gt;io.cucumber&lt;/groupId&gt;
   &lt;artifactId&gt;cucumber-java&lt;/artifactId&gt;
@@ -236,7 +236,7 @@ Then the cart holds size S
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Feature ki line mein ek word badal dena aur purana <code>@Then</code> chhod dena, taaki step undefined rahe.</li><li>Then ke andar naya <code>Cart</code> bana dena, taaki When ka <code>S</code> gayab ho jaaye.</li><li><code>Given</code> ko <code>io.cucumber.java.en</code> ke bajaye kisi aur package se import karna.</li><li>Step method ko private rakhna, taaki Cucumber use call na kar sake.</li><li>Undefined step ko <code>assertEquals</code> ki failure keh dena. Method chala hi nahi.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Gherkin.</strong> Teen lines state, action, aur result bolti hain, Java method nahi.</li><li><strong>Glue.</strong> Annotation ka string line ke barabar hota hai, warna step undefined rehta hai.</li><li><strong>Cart.</strong> <code>@When</code> <code>cart.add(&quot;S&quot;)</code> karta hai aur <code>@Then</code> <code>assertEquals(&quot;S&quot;, cart.size())</code> karta hai.</li><li><strong>Ek object.</strong> Scenario ka ek <code>CartSteps</code> teen methods ko ek field deta hai.</li><li><strong>Fail.</strong> Galat size par assert expected S aur actual size likhta hai.</li></ul>
+<ul><li><strong>Gherkin.</strong> Teen lines state, action, aur result bolti hain, Java method nahi.</li><li><strong>Glue.</strong> Annotation ki expression step ke text se match karti hai (keyword alag hai), warna step undefined rehta hai.</li><li><strong>Cart.</strong> <code>@When</code> <code>cart.add(&quot;S&quot;)</code> karta hai aur <code>@Then</code> <code>assertEquals(&quot;S&quot;, cart.size())</code> karta hai.</li><li><strong>Ek object.</strong> Scenario ka ek <code>CartSteps</code> teen methods ko ek field deta hai.</li><li><strong>Fail.</strong> Galat size par assert expected S aur actual size likhta hai.</li></ul>
 <p>Agle chapter mein Flaky Tests aayega, jahan fixed sleep result ko hila deta hai.</p>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li><code>Then the cart holds size S</code> kis method se milti hai, aur method kya check karta hai?</li></ol>
@@ -255,7 +255,7 @@ Then the cart holds size S
       <p class="kicker"><a href="../">UI Automation with Selenium &amp; Playwright</a> · Chapter 8 of 12</p>
       <p class="lede">Each feature line matches a Java method. @Given, @When, and @Then call a Cart, and assertEquals checks size S.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cucumber">cucumber</a> <a class="tag" href="../../../search/?tag=gherkin">gherkin</a> <a class="tag" href="../../../search/?tag=scenario">scenario</a></li>
@@ -303,7 +303,7 @@ Then the cart holds size S
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Feature line</th><th scope="col">Step method</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>The text a non-programmer reads</td><td>The Java that calls the Cart</td></tr><tr><th scope="row">Syntax</th><td><code>Then the cart holds size S</code></td><td><code>@Then(&quot;the cart holds size S&quot;)</code></td></tr><tr><th scope="row">When you use it</th><td>When the story changes</td><td>When the size rule changes</td></tr><tr><th scope="row">Speed or memory</th><td>A short file, no jar of its own</td><td>One object, three methods, one field</td></tr><tr><th scope="row">Common pitfall</th><td>Changing one word and leaving the line</td><td>Building a new Cart inside Then</td></tr></tbody></table></div>
 <p>Pick the feature file for the line, and the step method for the work, because the reader and the runner are different. The annotation string joins them.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p><code>cucumber-java</code> 7.20.1 brings the annotations.</p>
+<p><code>cucumber-java</code> 7.20.1 brings the annotations. To run the scenario you also need a runner, such as <code>cucumber-junit-platform-engine</code> with the JUnit Platform suite; the annotations alone do not run anything. Matching uses only the step text: the Given/When/Then keyword is not part of the match, and an expression such as <code>&quot;the shopper adds size {word}&quot;</code> can capture the size instead of one method per size.</p>
 <figure class="code"><figcaption><span>XML</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&lt;dependency&gt;
   &lt;groupId&gt;io.cucumber&lt;/groupId&gt;
   &lt;artifactId&gt;cucumber-java&lt;/artifactId&gt;
@@ -370,7 +370,7 @@ Then the cart holds size S
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Changing one word in the feature line and leaving the old <code>@Then</code>, so the step stays undefined.</li><li>Building a new <code>Cart</code> inside Then, so the <code>S</code> from When disappears.</li><li>Importing <code>Given</code> from a package other than <code>io.cucumber.java.en</code>.</li><li>Keeping the step method private, so Cucumber cannot call it.</li><li>Calling an undefined step an <code>assertEquals</code> failure. The method never ran.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Gherkin.</strong> The three lines say the state, the action, and the result, not a Java method.</li><li><strong>Glue.</strong> The annotation string equals the line, or the step stays undefined.</li><li><strong>Cart.</strong> <code>@When</code> calls <code>cart.add(&quot;S&quot;)</code> and <code>@Then</code> calls <code>assertEquals(&quot;S&quot;, cart.size())</code>.</li><li><strong>One object.</strong> One <code>CartSteps</code> for the scenario gives the three methods one field.</li><li><strong>Fail.</strong> On the wrong size, the assert writes expected S and the actual size.</li></ul>
+<ul><li><strong>Gherkin.</strong> The three lines say the state, the action, and the result, not a Java method.</li><li><strong>Glue.</strong> The annotation expression matches the step text (keyword aside), or the step stays undefined.</li><li><strong>Cart.</strong> <code>@When</code> calls <code>cart.add(&quot;S&quot;)</code> and <code>@Then</code> calls <code>assertEquals(&quot;S&quot;, cart.size())</code>.</li><li><strong>One object.</strong> One <code>CartSteps</code> for the scenario gives the three methods one field.</li><li><strong>Fail.</strong> On the wrong size, the assert writes expected S and the actual size.</li></ul>
 <p>The next chapter is Flaky Tests, where a fixed sleep moves the result.</p>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Which method matches <code>Then the cart holds size S</code>, and what does the method check?</li></ol>

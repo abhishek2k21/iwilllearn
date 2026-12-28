@@ -149,7 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-har-folder-ek-sawal-ka-jawab-hai">Har folder ek sawal ka jawab hai</a></li><li><a href="#hi-locator-pages-mein-rehta-hai">Locator pages mein rehta hai</a></li><li><a href="#hi-data-aur-config-alag-sawal-hain">Data aur config alag sawal hain</a></li><li><a href="#hi-ek-kaam-ek-edit">Ek kaam, ek edit</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Locator test method mein pada ho to button ka ek id har test ko tod deta hai. Token git mein chala jaaye to history us line ko commit ke baad bhi rakhti hai. Interviewer chaar folders poochta hai: pages, tests, data, aur config. Asli job mein secret config mein rehta hai, repo ke test class mein nahi, aur <code>LoginTest</code> sirf <code>page.signIn(&quot;Meera&quot;)</code> call karta hai. Ek change ek folder chhue, do nahi.</p>
+<p>Locator test method mein pada ho to button ka ek id har test ko tod deta hai. Token git mein chala jaaye to history us line ko commit ke baad bhi rakhti hai. Interviewer chaar folders poochta hai: pages, tests, data, aur config. Asli job mein secret environment variable mein rehta hai, test class ya commit hui config file mein nahi, aur <code>LoginTest</code> sirf <code>page.signIn(&quot;Meera&quot;)</code> call karta hai. Ek change ek folder chhue, do nahi.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
 <p>Framework shape woh chaar folders hain jinme har folder ka ek kaam hai: pages, tests, data, aur config. English mein ise framework shape kehte hain. Pages locators aur actions rakhte hain. Tests call aur expected rakhte hain. Data rows rakhta hai. Config url rakhta hai.</p>
 <p>Chhota example <code>pages/LoginPage.java</code> aur <code>tests/LoginTest.java</code> hai. Test <code>new LoginPage(driver)</code> banata hai, <code>signIn(&quot;Meera&quot;)</code> call karta hai, aur <code>page.shownName()</code> ko <code>Meera</code> se milata hai. Token git mein nahi jaata.</p>
@@ -161,10 +161,10 @@
 src/test/java/tests/LoginTest.java
 src/test/resources/data/names.csv
 src/test/resources/config/local.properties</code></pre></figure>
-<p><code>pages</code> aur <code>tests</code> Java hain, isliye <code>src/test/java</code> ke andar hain. <code>data</code> aur <code>config</code> text hain, isliye <code>src/test/resources</code> ke andar hain. Test classpath resources ko padh sakti hai. Java folder resources ko compile nahi karta. Dono ko ek directory mein daal doge to csv bhi class ki tarah treat hone lagegi, aur url properties compile ke beech kho jaayegi.</p>
+<p><code>pages</code> aur <code>tests</code> Java hain, isliye <code>src/test/java</code> ke andar hain. <code>data</code> aur <code>config</code> text hain, isliye <code>src/test/resources</code> ke andar hain. Test classpath resources ko padh sakti hai. Java folder resources ko compile nahi karta. Resources ko Java folder mein daal doge to Maven unhe classpath par copy nahi karega, isliye csv aur properties runtime par nahi milengi.</p>
 <h3 id="hi-locator-pages-mein-rehta-hai"><a href="#hi-locator-pages-mein-rehta-hai" tabindex="-1">Locator pages mein rehta hai</a></h3>
 <p><code>LoginPage</code> fields mein <code>By.id(&quot;name&quot;)</code> aur <code>By.id(&quot;login-button&quot;)</code> rakhti hai. <code>signIn</code> un par <code>sendKeys</code> aur <code>click</code> chalata hai. <code>shownName</code> <code>getText</code> lautaata hai. Test yeh teeno <code>By</code> nahi dekhta. <code>LoginTest</code> page banata hai, <code>signIn(&quot;Meera&quot;)</code> call karta hai, aur <code>assertEquals(&quot;Meera&quot;, page.shownName())</code> chalata hai. Id badle to <code>LoginPage</code> ki ek field badalti hai. <code>LoginTest</code> tab tak nahi badalta jab tak expected naam na badle.</p>
-<p><code>shownName</code> page par isliye hai taaki test <code>By.id(&quot;name&quot;)</code> dobara na likhe. Agar assert ke andar locator aa jaaye to pages ka folder adhoora reh jaata hai. Review mein <code>tests</code> ke andar <code>By.id</code> dikhe to ruk jao. Woh line galat folder mein hai.</p>
+<p><code>shownName</code> alag <code>By.id(&quot;shown-name&quot;)</code> text element padhta hai, <code>name</code> input nahi, kyunki input par <code>getText</code> khaali aata hai. Woh page par isliye hai taaki test woh <code>By</code> dobara na likhe. Agar assert ke andar locator aa jaaye to pages ka folder adhoora reh jaata hai. Review mein <code>tests</code> ke andar <code>By.id</code> dikhe to ruk jao. Woh line galat folder mein hai.</p>
 <h3 id="hi-data-aur-config-alag-sawal-hain"><a href="#hi-data-aur-config-alag-sawal-hain" tabindex="-1">Data aur config alag sawal hain</a></h3>
 <p><code>names.csv</code> rows rakhta hai, jaise Meera aur Asha. Locator jo name field dhoondhe woh pages mein hai, row data mein hai. Dono ek constant mein mat milao. Row roz badal sakti hai. Locator tab badalta hai jab screen badle. Test dono ko use karta hai. Woh dono ko store nahi karta. Nayi insaan Asha data mein aati hai, <code>LoginPage</code> mein nahi.</p>
 <p><code>local.properties</code> host rakhti hai, jaise <code>base.url=https://example.com/login</code>. Host staging aur local par alag hota hai, isliye url test class ki string nahi hai. Timeout bhi config mein reh sakta hai, kyunki woh number machine par badal sakta hai bina expected text ko chhede. Token git mein nahi jaata.</p>
@@ -184,21 +184,23 @@ src/test/resources/config/local.properties</code></pre></figure>
     <span class="tok-k">private</span> <span class="tok-k">final</span> WebDriver driver;
     <span class="tok-k">private</span> <span class="tok-k">final</span> By nameField = By.id(<span class="tok-s">&quot;name&quot;</span>);
     <span class="tok-k">private</span> <span class="tok-k">final</span> By loginButton = By.id(<span class="tok-s">&quot;login-button&quot;</span>);
+    <span class="tok-k">private</span> <span class="tok-k">final</span> By shownName = By.id(<span class="tok-s">&quot;shown-name&quot;</span>);
 
     <span class="tok-k">public</span> LoginPage(WebDriver driver) {
         <span class="tok-k">this</span>.driver = driver;
     }
 
     <span class="tok-k">public</span> <span class="tok-k">void</span> signIn(String who) {
+        driver.findElement(nameField).clear();
         driver.findElement(nameField).sendKeys(who);
         driver.findElement(loginButton).click();
     }
 
     <span class="tok-k">public</span> String shownName() {
-        <span class="tok-k">return</span> driver.findElement(nameField).getText();
+        <span class="tok-k">return</span> driver.findElement(shownName).getText();
     }
 }</code></pre></figure>
-<p><code>LoginTest</code> tests folder ki class hai. Woh page object use karti hai.</p>
+<p><code>LoginTest</code> tests folder ki class hai. Woh page object use karti hai. Setup (yahan nahi dikhaya) <code>driver</code> banata hai, login URL kholta hai, aur test ke baad quit karta hai, setup chapter ki tarah; uske bina <code>driver</code> null hai.</p>
 <figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> tests;
 
 <span class="tok-k">import</span> org.junit.jupiter.api.Test;
@@ -274,7 +276,7 @@ shownName Meera</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-each-folder-answers-one-question">Each folder answers one question</a></li><li><a href="#en-the-locator-stays-in-pages">The locator stays in pages</a></li><li><a href="#en-data-and-config-are-different-questions">Data and config are different questions</a></li><li><a href="#en-one-job-one-edit">One job, one edit</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>A locator inside the test method means one button id breaks every test. Once a token lands in git, history keeps that line even after the next commit. An interviewer asks for four folders: pages, tests, data, and config. Where you'll see this in a real job, the secret stays in config, not in a test class in the repo, and <code>LoginTest</code> only calls <code>page.signIn(&quot;Meera&quot;)</code>. One change should touch one folder, not two.</p>
+<p>A locator inside the test method means one button id breaks every test. Once a token lands in git, history keeps that line even after the next commit. An interviewer asks for four folders: pages, tests, data, and config. Where you'll see this in a real job, the secret stays in an environment variable, not in a test class or a committed config file, and <code>LoginTest</code> only calls <code>page.signIn(&quot;Meera&quot;)</code>. One change should touch one folder, not two.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
 <p>Framework shape is the four folders in which each folder has one job: pages, tests, data, and config. That split is called framework shape. Pages keep locators and actions. Tests keep the call and the expected value. Data keeps rows. Config keeps the url.</p>
 <p>The small example is <code>pages/LoginPage.java</code> and <code>tests/LoginTest.java</code>. The test builds <code>new LoginPage(driver)</code>, calls <code>signIn(&quot;Meera&quot;)</code>, and matches <code>page.shownName()</code> to <code>Meera</code>. A token does not belong in git.</p>
@@ -286,10 +288,10 @@ shownName Meera</code></pre></figure>
 src/test/java/tests/LoginTest.java
 src/test/resources/data/names.csv
 src/test/resources/config/local.properties</code></pre></figure>
-<p><code>pages</code> and <code>tests</code> are Java, so they sit under <code>src/test/java</code>. <code>data</code> and <code>config</code> are text, so they sit under <code>src/test/resources</code>. A test can read resources from the classpath. The Java folder does not compile resources. Put both in one directory and the csv starts to be treated like a class, and the url properties get lost among the compile.</p>
+<p><code>pages</code> and <code>tests</code> are Java, so they sit under <code>src/test/java</code>. <code>data</code> and <code>config</code> are text, so they sit under <code>src/test/resources</code>. A test can read resources from the classpath. The Java folder does not compile resources. Put resources under the Java folder and Maven does not copy them to the classpath, so the csv and properties are not found at runtime.</p>
 <h3 id="en-the-locator-stays-in-pages"><a href="#en-the-locator-stays-in-pages" tabindex="-1">The locator stays in pages</a></h3>
 <p><code>LoginPage</code> keeps <code>By.id(&quot;name&quot;)</code> and <code>By.id(&quot;login-button&quot;)</code> in fields. <code>signIn</code> runs <code>sendKeys</code> and <code>click</code> on them. <code>shownName</code> returns <code>getText</code>. The test does not see those three <code>By</code> values. <code>LoginTest</code> builds the page, calls <code>signIn(&quot;Meera&quot;)</code>, and runs <code>assertEquals(&quot;Meera&quot;, page.shownName())</code>. When the id changes, one field on <code>LoginPage</code> changes. <code>LoginTest</code> does not change until the expected name changes.</p>
-<p><code>shownName</code> lives on the page so the test does not write <code>By.id(&quot;name&quot;)</code> again. If a locator appears inside the assert, the pages folder is only half done. If a review shows <code>By.id</code> inside <code>tests</code>, stop. That line is in the wrong folder.</p>
+<p><code>shownName</code> reads a separate <code>By.id(&quot;shown-name&quot;)</code> text element, not the <code>name</code> input, because <code>getText</code> on an input returns empty text. It lives on the page so the test does not write that <code>By</code> again. If a locator appears inside the assert, the pages folder is only half done. If a review shows <code>By.id</code> inside <code>tests</code>, stop. That line is in the wrong folder.</p>
 <h3 id="en-data-and-config-are-different-questions"><a href="#en-data-and-config-are-different-questions" tabindex="-1">Data and config are different questions</a></h3>
 <p><code>names.csv</code> keeps rows, such as Meera and Asha. The locator that finds the name field lives in pages, and the row lives in data. Do not mix the two in one constant. A row can change often. A locator changes when the screen changes. The test uses both. It does not store both. A new person adds Asha in data, not in <code>LoginPage</code>.</p>
 <p><code>local.properties</code> keeps the host, such as <code>base.url=https://example.com/login</code>. The host differs between staging and local, so the url is not a string in the test class. A timeout can also stay in config, because that number can change on the machine without touching the expected text. A token does not belong in git.</p>
@@ -309,21 +311,23 @@ src/test/resources/config/local.properties</code></pre></figure>
     <span class="tok-k">private</span> <span class="tok-k">final</span> WebDriver driver;
     <span class="tok-k">private</span> <span class="tok-k">final</span> By nameField = By.id(<span class="tok-s">&quot;name&quot;</span>);
     <span class="tok-k">private</span> <span class="tok-k">final</span> By loginButton = By.id(<span class="tok-s">&quot;login-button&quot;</span>);
+    <span class="tok-k">private</span> <span class="tok-k">final</span> By shownName = By.id(<span class="tok-s">&quot;shown-name&quot;</span>);
 
     <span class="tok-k">public</span> LoginPage(WebDriver driver) {
         <span class="tok-k">this</span>.driver = driver;
     }
 
     <span class="tok-k">public</span> <span class="tok-k">void</span> signIn(String who) {
+        driver.findElement(nameField).clear();
         driver.findElement(nameField).sendKeys(who);
         driver.findElement(loginButton).click();
     }
 
     <span class="tok-k">public</span> String shownName() {
-        <span class="tok-k">return</span> driver.findElement(nameField).getText();
+        <span class="tok-k">return</span> driver.findElement(shownName).getText();
     }
 }</code></pre></figure>
-<p><code>LoginTest</code> is the class in the tests folder. It uses the page object.</p>
+<p><code>LoginTest</code> is the class in the tests folder. It uses the page object. Setup (not shown) builds <code>driver</code>, opens the login URL, and quits after the test, as in the setup chapter; without it <code>driver</code> is null.</p>
 <figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> tests;
 
 <span class="tok-k">import</span> org.junit.jupiter.api.Test;
