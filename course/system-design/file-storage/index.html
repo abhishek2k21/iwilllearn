@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Chunking, content-hash dedup, delta sync, resumable upload, metadata banaam blob store, aur conflict handling, 10 MB file aur 4 MB chunks ke saath.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=chunks">chunks</a> <a class="tag" href="../../../search/?tag=blob">blob</a> <a class="tag" href="../../../search/?tag=delta">delta</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-kaise-kaam-karta-hai">Kaise kaam karta hai</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-chunks-metadata-dedup">Estimation: chunks, metadata, dedup</a></li><li><a href="#hi-code-mein-chunking-aur-delta-sync">Code mein chunking aur delta sync</a></li><li><a href="#hi-code-mein-dedup-aur-reference-counts">Code mein dedup aur reference counts</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -282,6 +283,7 @@ stored after delete MB: 12</code></pre></figure>
       <p class="lede">Chunking, content-hash dedup, delta sync, resumable upload, metadata versus blob store, and conflict handling, with a 10 MB file in 4 MB chunks.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=chunks">chunks</a> <a class="tag" href="../../../search/?tag=blob">blob</a> <a class="tag" href="../../../search/?tag=delta">delta</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-chunks-metadata-dedup">Estimation: chunks, metadata, dedup</a></li><li><a href="#en-chunking-and-delta-sync-in-code">Chunking and delta sync in code</a></li><li><a href="#en-dedup-and-reference-counts-in-code">Dedup and reference counts in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

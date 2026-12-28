@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Roz 10M payments matlab lagbhag 116/s aur peak par 580/s; idempotency keys retry charge rokti hain, aur double-entry ledger mein debit aur credit barabar rehte hain.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=ledger">ledger</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a> <a class="tag" href="../../../search/?tag=webhook">webhook</a> <a class="tag" href="../../../search/?tag=reconciliation">reconciliation</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-paisa-aur-double-entry-ledger">Paisa aur double-entry ledger</a></li><li><a href="#hi-idempotency-keys-retry-se-do-baar-charge-nahi">Idempotency keys: retry se do baar charge nahi</a></li><li><a href="#hi-payment-state-machine-aur-webhooks">Payment state machine aur webhooks</a></li><li><a href="#hi-card-data-aur-pci-scope">Card data aur PCI scope</a></li><li><a href="#hi-psp-ke-saath-reconciliation">PSP ke saath reconciliation</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-ilaaj">Failure modes aur ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -320,6 +321,7 @@ charges: 2, status: CAPTURED</code></pre></figure>
       <p class="lede">10M payments a day is about 116/s and 580/s at peak; idempotency keys stop retry charges, and a double-entry ledger keeps debits equal to credits.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=ledger">ledger</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a> <a class="tag" href="../../../search/?tag=webhook">webhook</a> <a class="tag" href="../../../search/?tag=reconciliation">reconciliation</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-money-and-the-double-entry-ledger">Money and the double-entry ledger</a></li><li><a href="#en-idempotency-keys-retries-must-not-charge-twice">Idempotency keys: retries must not charge twice</a></li><li><a href="#en-payment-state-machine-and-webhooks">Payment state machine and webhooks</a></li><li><a href="#en-card-data-and-pci-scope">Card data and PCI scope</a></li><li><a href="#en-reconciliation-with-the-psp">Reconciliation with the PSP</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

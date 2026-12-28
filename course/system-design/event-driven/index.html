@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Events facts ki ghoshna karte hain, commands action maangte hain, queries data. Choreography chupchaap couple karti hai, outbox dual-write khaai band karta hai, aur schema versioning tay karta hai ki consumer surakshit roop se kya ignore kar sakta hai.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=events">events</a> <a class="tag" href="../../../search/?tag=outbox">outbox</a> <a class="tag" href="../../../search/?tag=schema">schema</a> <a class="tag" href="../../../search/?tag=choreography">choreography</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-events-banaam-commands-banaam-queries">Events banaam commands banaam queries</a></li><li><a href="#hi-choreography-banaam-orchestration-imaandaari-se">Choreography banaam orchestration, imaandaari se</a></li><li><a href="#hi-event-notification-banaam-event-carried-state-transfer">Event notification banaam event-carried state transfer</a></li><li><a href="#hi-dual-write-problem-aur-outbox">Dual-write problem aur outbox</a></li><li><a href="#hi-schema-evolution-aur-versioning">Schema evolution aur versioning</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-payload-size-hi-retention-size-hai">Estimation: payload size hi retention size hai</a></li><li><a href="#hi-code-mein-dual-write-banaam-outbox">Code mein dual write banaam outbox</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -241,6 +242,7 @@ parked in DLQ=1</code></pre></figure>
       <p class="lede">Events announce facts, commands ask for action, queries ask for data. Choreography couples implicitly, the outbox closes the dual-write gap, and schema versioning decides what a consumer may safely ignore.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=events">events</a> <a class="tag" href="../../../search/?tag=outbox">outbox</a> <a class="tag" href="../../../search/?tag=schema">schema</a> <a class="tag" href="../../../search/?tag=choreography">choreography</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-events-versus-commands-versus-queries">Events versus commands versus queries</a></li><li><a href="#en-choreography-versus-orchestration-honestly">Choreography versus orchestration, honestly</a></li><li><a href="#en-event-notification-versus-event-carried-state-transfer">Event notification versus event-carried state transfer</a></li><li><a href="#en-the-dual-write-problem-and-the-outbox">The dual-write problem and the outbox</a></li><li><a href="#en-schema-evolution-and-versioning">Schema evolution and versioning</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-payload-size-is-retention-size">Estimation: payload size is retention size</a></li><li><a href="#en-dual-write-versus-outbox-in-code">Dual write versus outbox in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

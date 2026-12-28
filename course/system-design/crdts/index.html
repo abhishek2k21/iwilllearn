@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Conflict-free Replicated Data Types: replicas bina lock ke local likhte hain aur merge pakka ek hi state deta hai — G-Counter, PN-Counter, OR-Set, aur LWW ki hadd.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=crdt">crdt</a> <a class="tag" href="../../../search/?tag=merge">merge</a> <a class="tag" href="../../../search/?tag=replica">replica</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-g-counter-aur-pn-counter">G-Counter aur PN-Counter</a></li><li><a href="#hi-or-set-add-wins-banam-remove-wins">OR-Set: add-wins banam remove-wins</a></li><li><a href="#hi-lww-lubhaavna-shortcut-aur-uske-jaal">LWW: lubhaavna shortcut aur uske jaal</a></li><li><a href="#hi-state-based-banam-operation-based">State-based banam operation-based</a></li><li><a href="#hi-failure-modes">Failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -187,7 +188,7 @@
 value B=6
 merged P=[4, 3, 2] N=[1, 1, 0] value=7
 merge(B,A) same value=7
-merge again with A, value=7</code></pre></figure>
+merged again with A, value=7</code></pre></figure>
 <p>Line by line: <code>merge</code> har slot par <code>Math.max</code> hai, aur kuch nahi. <code>value</code> <code>P</code> ka sum minus <code>N</code> ka sum hai. Dono order mein merge 7 deta hai (commutative), aur result ko A ki purani state se dobara merge karne par bhi 7 rehta hai (idempotent) — duplicate gossip double-count nahi kar sakta. (Yahan output haath se trace kiye gaye hain; har number upar wale arrays se banta hai.)</p>
 <p>Doosra, OR-Set jahan remove aur concurrent re-add takraate hain. Andaaza lagao <code>sku-9</code> bachega ya nahi.</p>
 <figure class="code"><figcaption><span>OrSetMerge.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
@@ -275,6 +276,7 @@ after observed remove, sku-9 present=false</code></pre></figure>
       <p class="lede">Conflict-free Replicated Data Types: replicas write locally without locks and merge deterministically — G-Counter, PN-Counter, OR-Set, and the limits of LWW.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=crdt">crdt</a> <a class="tag" href="../../../search/?tag=merge">merge</a> <a class="tag" href="../../../search/?tag=replica">replica</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-g-counter-and-pn-counter">G-Counter and PN-Counter</a></li><li><a href="#en-or-set-add-wins-versus-remove-wins">OR-Set: add-wins versus remove-wins</a></li><li><a href="#en-lww-the-tempting-shortcut-and-its-pitfalls">LWW: the tempting shortcut and its pitfalls</a></li><li><a href="#en-state-based-versus-operation-based">State-based versus operation-based</a></li><li><a href="#en-failure-modes">Failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
@@ -344,7 +346,7 @@ after observed remove, sku-9 present=false</code></pre></figure>
 value B=6
 merged P=[4, 3, 2] N=[1, 1, 0] value=7
 merge(B,A) same value=7
-merge again with A, value=7</code></pre></figure>
+merged again with A, value=7</code></pre></figure>
 <p>Line by line: <code>merge</code> is per-slot <code>Math.max</code> and nothing else. <code>value</code> sums <code>P</code> minus <code>N</code>. Merging in either order gives 7 (commutative), and merging the result with A's old state again still gives 7 (idempotent) — duplicate gossip cannot double-count. (Outputs here are hand-traced; every number follows from the arrays above.)</p>
 <p>Second, an OR-Set where a remove and a concurrent re-add collide. Guess whether <code>sku-9</code> survives.</p>
 <figure class="code"><figcaption><span>OrSetMerge.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;

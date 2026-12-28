@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">50M daily users roz 20 messages bhejein to lagbhag 12,000 messages/s bante hain; ordering har conversation ki apni hoti hai, aur read receipts ke liye har user ka ek watermark kaafi hai.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=chat">chat</a> <a class="tag" href="../../../search/?tag=websocket">websocket</a> <a class="tag" href="../../../search/?tag=fanout">fanout</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-api-aur-connection-design">API aur connection design</a></li><li><a href="#hi-ordering-har-conversation-ki-apni-global-nahi">Ordering: har conversation ki apni, global nahi</a></li><li><a href="#hi-delivery-states-imaandari-se">Delivery states, imaandari se</a></li><li><a href="#hi-read-receipts-aur-presence-scale-par">Read receipts aur presence scale par</a></li><li><a href="#hi-group-fan-out">Group fan-out</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -265,6 +266,7 @@ Bala unread after reading: 0</code></pre></figure>
       <p class="lede">50M daily users sending 20 messages a day is about 12,000 messages/s; ordering is per conversation, and read receipts use one watermark per user, not one row per message.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=chat">chat</a> <a class="tag" href="../../../search/?tag=websocket">websocket</a> <a class="tag" href="../../../search/?tag=fanout">fanout</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-api-and-connection-design">API and connection design</a></li><li><a href="#en-ordering-per-conversation-not-global">Ordering: per conversation, not global</a></li><li><a href="#en-delivery-states-honestly">Delivery states, honestly</a></li><li><a href="#en-read-receipts-and-presence-at-scale">Read receipts and presence at scale</a></li><li><a href="#en-group-fan-out">Group fan-out</a></li><li><a href="#en-trade-offs-in-production">Trade-offs in production</a></li><li><a href="#en-failure-modes">Failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">CDN edge banam API gateway banam BFF: auth termination aur token propagation, TLS termination, routing aur versioning, aggregation ki keemat, aur gateway mein business logic kyun nahi.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=gateway">gateway</a> <a class="tag" href="../../../search/?tag=cdn">cdn</a> <a class="tag" href="../../../search/?tag=bff">bff</a> <a class="tag" href="../../../search/?tag=edge">edge</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-teen-desk-ek-table">Teen desk, ek table</a></li><li><a href="#hi-auth-gateway-par-termination-services-tak-propagation">Auth: gateway par termination, services tak propagation</a></li><li><a href="#hi-tls-termination">TLS termination</a></li><li><a href="#hi-routing-aur-versioning">Routing aur versioning</a></li><li><a href="#hi-aggregation-ki-keemat-bff-fan-out">Aggregation ki keemat: BFF fan-out</a></li><li><a href="#hi-bottleneck-aur-single-point-of-failure">Bottleneck aur single point of failure</a></li><li><a href="#hi-gateway-mein-business-logic-nahi">Gateway mein business logic nahi</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -263,6 +264,7 @@ chance at least one of 5 is slow: 4.9%</code></pre></figure>
       <p class="lede">CDN edge versus API gateway versus BFF: auth termination and token propagation, TLS termination, routing and versioning, aggregation cost, and why the gateway must not hold business logic.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=gateway">gateway</a> <a class="tag" href="../../../search/?tag=cdn">cdn</a> <a class="tag" href="../../../search/?tag=bff">bff</a> <a class="tag" href="../../../search/?tag=edge">edge</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-three-desks-one-table">Three desks, one table</a></li><li><a href="#en-auth-termination-at-the-gateway-propagation-to-services">Auth: termination at the gateway, propagation to services</a></li><li><a href="#en-tls-termination">TLS termination</a></li><li><a href="#en-routing-and-versioning">Routing and versioning</a></li><li><a href="#en-aggregation-cost-the-bff-fan-out">Aggregation cost: the BFF fan-out</a></li><li><a href="#en-bottleneck-and-single-point-of-failure">Bottleneck and single point of failure</a></li><li><a href="#en-no-business-logic-at-the-gateway">No business logic at the gateway</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Roz 10M posts ko 200 followers tak fan out karna lagbhag 23,000 timeline writes/s hai; 10,000-follower cutoff se bade authors read par pull hote hain.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=fanout">fanout</a> <a class="tag" href="../../../search/?tag=timeline">timeline</a> <a class="tag" href="../../../search/?tag=ranking">ranking</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-fan-out-on-write-vs-fan-out-on-read">Fan-out on write vs fan-out on read</a></li><li><a href="#hi-ranking-vs-chronological">Ranking vs chronological</a></li><li><a href="#hi-feed-cache-aur-invalidation">Feed cache aur invalidation</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -268,6 +269,7 @@ ranked first: p3</code></pre></figure>
       <p class="lede">10M posts a day fanned out to 200 followers each is about 23,000 timeline writes/s; authors past a 10,000-follower cutoff are pulled on read instead.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=fanout">fanout</a> <a class="tag" href="../../../search/?tag=timeline">timeline</a> <a class="tag" href="../../../search/?tag=ranking">ranking</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-fan-out-on-write-vs-fan-out-on-read">Fan-out on write vs fan-out on read</a></li><li><a href="#en-ranking-vs-chronological">Ranking vs chronological</a></li><li><a href="#en-feed-cache-and-invalidation">Feed cache and invalidation</a></li><li><a href="#en-trade-offs-in-production">Trade-offs in production</a></li><li><a href="#en-failure-modes">Failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

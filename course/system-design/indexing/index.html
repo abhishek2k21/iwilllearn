@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">B-tree versus LSM, composite aur covering aur partial indexes, selectivity, write cost aur UUID locality, 40 million rows ke depth aur size hisaab ke saath.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=b-tree">b-tree</a> <a class="tag" href="../../../search/?tag=lsm">lsm</a> <a class="tag" href="../../../search/?tag=uuid">uuid</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-b-tree-versus-lsm-ek-table">B-tree versus LSM, ek table</a></li><li><a href="#hi-depth-fanout-aur-lookup-chhota-kyun-rehta-hai">Depth, fanout, aur lookup chhota kyun rehta hai</a></li><li><a href="#hi-composite-indexes-equality-pehle-range-baad-mein">Composite indexes: equality pehle, range baad mein</a></li><li><a href="#hi-covering-aur-partial-indexes">Covering aur partial indexes</a></li><li><a href="#hi-selectivity-aur-cardinality">Selectivity aur cardinality</a></li><li><a href="#hi-write-cost-aur-uuid-locality">Write cost aur UUID locality</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-depth-size-write-cost">Estimation: depth, size, write cost</a></li><li><a href="#hi-code-mein-composite-index">Code mein composite index</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -256,6 +257,7 @@ uuidv7-like inserts: page switches=99</code></pre></figure>
       <p class="lede">B-tree versus LSM, composite and covering and partial indexes, selectivity, write cost, and UUID locality, with depth and size math for 40 million rows.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=b-tree">b-tree</a> <a class="tag" href="../../../search/?tag=lsm">lsm</a> <a class="tag" href="../../../search/?tag=uuid">uuid</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-b-tree-versus-lsm-one-table">B-tree versus LSM, one table</a></li><li><a href="#en-depth-fanout-and-why-lookups-stay-short">Depth, fanout, and why lookups stay short</a></li><li><a href="#en-composite-indexes-equality-before-range">Composite indexes: equality before range</a></li><li><a href="#en-covering-and-partial-indexes">Covering and partial indexes</a></li><li><a href="#en-selectivity-and-cardinality">Selectivity and cardinality</a></li><li><a href="#en-write-cost-and-uuid-locality">Write cost and UUID locality</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-depth-size-write-cost">Estimation: depth, size, write cost</a></li><li><a href="#en-composite-index-in-code">Composite index in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

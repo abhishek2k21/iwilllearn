@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Services ke liye ghar wala MCB: CLOSED, OPEN aur HALF_OPEN states, window ka hisaab, half-open permits, imaandaar fallback aur retry ka rishta.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=breaker">breaker</a> <a class="tag" href="../../../search/?tag=failure">failure</a> <a class="tag" href="../../../search/?tag=half-open">half-open</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-closed-window-mein-nateeje-gino">CLOSED: window mein nateeje gino</a></li><li><a href="#hi-open-fast-fail-karo-kuch-mat-bhejo">OPEN: fast fail karo, kuch mat bhejo</a></li><li><a href="#hi-halfopen-bandhe-hue-probes-aur-permit-leak">HALF_OPEN: bandhe hue probes, aur permit leak</a></li><li><a href="#hi-timeout-aur-breaker-alag-kaam">Timeout aur breaker: alag kaam</a></li><li><a href="#hi-fallback-imaandaar-hona-chahiye">Fallback imaandaar hona chahiye</a></li><li><a href="#hi-retry-aur-bulkhead-padosi-patterns">Retry aur bulkhead: padosi patterns</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-threads-hi-mudra-hain">Estimation: threads hi mudra hain</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -263,6 +264,7 @@ fixed version: permits left=3, probe failures=3, decision=reopen</code></pre></f
       <p class="lede">The home MCB for services: CLOSED, OPEN, and HALF_OPEN states, window math, half-open permits, honest fallbacks, and retry interaction.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=breaker">breaker</a> <a class="tag" href="../../../search/?tag=failure">failure</a> <a class="tag" href="../../../search/?tag=half-open">half-open</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-closed-count-outcomes-in-a-window">CLOSED: count outcomes in a window</a></li><li><a href="#en-open-fail-fast-send-nothing">OPEN: fail fast, send nothing</a></li><li><a href="#en-halfopen-bounded-probes-and-the-permit-leak">HALF_OPEN: bounded probes, and the permit leak</a></li><li><a href="#en-timeout-versus-breaker-different-jobs">Timeout versus breaker: different jobs</a></li><li><a href="#en-fallbacks-must-be-honest">Fallbacks must be honest</a></li><li><a href="#en-retries-and-bulkheads-the-neighbours">Retries and bulkheads: the neighbours</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-threads-are-the-currency">Estimation: threads are the currency</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

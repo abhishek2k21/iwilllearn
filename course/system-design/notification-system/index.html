@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Roz 20M events, har ek 2 channels par, lagbhag 460 jobs/s bante hain; idempotency keys duplicate sends rokti hain, aur exactly-once delivery ka promise koi imaandar design nahi karta.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=notification">notification</a> <a class="tag" href="../../../search/?tag=dedup">dedup</a> <a class="tag" href="../../../search/?tag=queue">queue</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-event-se-jobs-tak-preferences-aur-opt-out">Event se jobs tak: preferences aur opt-out</a></li><li><a href="#hi-dedup-idempotency-keys">Dedup: idempotency keys</a></li><li><a href="#hi-priority-queues-aur-per-channel-rate-limits">Priority queues aur per-channel rate limits</a></li><li><a href="#hi-provider-failure-retry-aur-status">Provider failure, retry aur status</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -276,6 +277,7 @@ digest3 (email): deferred, channel limit</code></pre></figure>
       <p class="lede">20M events a day on 2 channels each is about 460 jobs/s; idempotency keys stop duplicate sends, and exactly-once delivery is a promise no honest design makes.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=notification">notification</a> <a class="tag" href="../../../search/?tag=dedup">dedup</a> <a class="tag" href="../../../search/?tag=queue">queue</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-from-event-to-jobs-preferences-and-opt-out">From event to jobs: preferences and opt-out</a></li><li><a href="#en-dedup-idempotency-keys">Dedup: idempotency keys</a></li><li><a href="#en-priority-queues-and-per-channel-rate-limits">Priority queues and per-channel rate limits</a></li><li><a href="#en-provider-failure-retry-and-status">Provider failure, retry, and status</a></li><li><a href="#en-trade-offs-in-production">Trade-offs in production</a></li><li><a href="#en-failure-modes">Failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

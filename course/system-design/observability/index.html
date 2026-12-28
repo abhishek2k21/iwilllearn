@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Metrics, logs aur traces; cardinality, sampling, RED vs USE, aur SLO error budget burn-rate alerting ke saath.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=logs">logs</a> <a class="tag" href="../../../search/?tag=metrics">metrics</a> <a class="tag" href="../../../search/?tag=slo">slo</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-teen-pillars-aur-exemplars">Teen pillars, aur exemplars</a></li><li><a href="#hi-cardinality-woh-label-jo-metrics-system-kha-jaata-hai">Cardinality: woh label jo metrics system kha jaata hai</a></li><li><a href="#hi-red-vs-use">RED vs USE</a></li><li><a href="#hi-sampling-head-vs-tail">Sampling: head vs tail</a></li><li><a href="#hi-slos-error-budgets-aur-burn-rate-alerts">SLOs, error budgets, aur burn-rate alerts</a></li><li><a href="#hi-structured-logging-aur-correlation-surakshit-tareeke-se">Structured logging aur correlation, surakshit tareeke se</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-series-aur-budget">Estimation: series aur budget</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -190,7 +191,7 @@ adding user_id label=40000000</code></pre></figure>
         <span class="tok-k">long</span> requests = <span class="tok-n">360_000</span>;         <span class="tok-c">// one hour of traffic</span>
         <span class="tok-k">long</span> errors = <span class="tok-n">5_184</span>;
         <span class="tok-k">double</span> errorRatio = (<span class="tok-k">double</span>) errors / requests;
-        <span class="tok-k">double</span> allowedRatio = <span class="tok-n">1.0</span> - slo; <span class="tok-c">// 0.001</span>
+        <span class="tok-k">double</span> allowedRatio = <span class="tok-n">1.0</span> - slo; <span class="tok-c">// about 0.001</span>
         <span class="tok-k">double</span> burnRate = errorRatio / allowedRatio;
         <span class="tok-k">double</span> budgetPercentInHour = burnRate * <span class="tok-n">1.0</span> / (<span class="tok-n">30</span> * <span class="tok-n">24</span>) * <span class="tok-n">100</span>;
 
@@ -205,14 +206,14 @@ adding user_id label=40000000</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error ratio=1.4400%
 burn rate=14.4x
 30-day budget spent in 1h=2.0%
-page=true</code></pre></figure>
+page=false</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
 <p>Pehla: 20 × 4 × 5 = 400 base series; das buckets 4,000 kar dete hain. <code>user_id</code> 100,000 users se guna — ek label se 40,000,000 series, baaki labels nahi badle.</p>
-<p>Doosra program: 360,000 requests mein 5,184 errors 1.44% error ratio hai. SLO 0.1% deta hai, toh burn rate 1.44 ÷ 0.1 = 14.4 guna sustainable pace. 30-din (720 ghante) budget ke khilaf ek ghanta, woh 14.4 ÷ 720 = 2.0% mahine ka budget ek ghante mein kharch karta hai, fast-burn paging threshold paar. Dhyaan do kisne page nahi kiya: 5,184 alag error log lines ne nahi. Ratio aur uski raftaar ne kiya.</p>
+<p>Doosra program: 360,000 requests mein 5,184 errors 1.44% error ratio hai. SLO 0.1% deta hai, toh exact hisaab mein burn rate 1.44 ÷ 0.1 = 14.4 guna sustainable pace hai, aur us pace par ek ghanta 30-din (720 ghante) budget ka 14.4 ÷ 720 = 2.0% kharch karta hai. Lekin program <code>page=false</code> print karta hai. Binary floating point mein <code>1.0 - 0.999</code> = 0.0010000000000000009 hai, 0.001 se thoda upar, isliye <code>burnRate</code> 14.399999999999986 banta hai, 14.4 threshold se just neeche. <code>%.1f</code> format use dikhane ke liye <code>14.4x</code> (aur budget ko <code>2.0%</code>) round kar deta hai, lekin <code>&gt;=</code> comparison unrounded value par hota hai. Paging threshold par exactly baitha burn representation error se tay hota hai; alerts ko threshold par nahi, usse saaf upar test karo.</p>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>user_id</code>, <code>order_id</code> ya poore URLs metric labels banana aur cardinality phodna.</li><li>Har error log line ya manmaane CPU threshold par page karke alert fatigue banana.</li><li>Traces 1% head-sample karke phir sochna rare failure ka trace kyun nahi hai.</li><li>Average latency batana jabki p99 woh tail chhupata hai jo users jhelte hain.</li><li>Bina trace id ke free-text logs, toh incident mein logs, metrics, traces jud nahi sakte.</li><li>Tokens, passwords ya personal data log karna, log store ko breach ka intezaar banana.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Teen pillars, teen sawaal.</strong> Metrics kitna bura, logs kya hua, traces kaunsa hop; exemplars aur trace ids inhe jodte hain.</li><li><strong>Cardinality guna hai.</strong> 20 × 4 × 5 = 400 series; ek <code>user_id</code> label use 40,000,000 kar deta hai. Identifiers logs aur traces mein rehte hain.</li><li><strong>Services ke liye RED, resources ke liye USE.</strong> Rate, errors, duration requests ke liye; utilization, saturation, errors unke neeche ke resources ke liye.</li><li><strong>Interesting traces sample karo.</strong> Tail sampling lagbhag 220 traces per second rakhta hai har error ke saath, jahan 1% head sampling 200 rakhta hai aur lagbhag koi error nahi.</li><li><strong>Noise par nahi, burn par page karo.</strong> Burn 14.4× ek ghante ke liye 30-din budget ka 2% kharch karta hai; woh page karta hai, alag error lines nahi.</li></ul>
+<ul><li><strong>Teen pillars, teen sawaal.</strong> Metrics kitna bura, logs kya hua, traces kaunsa hop; exemplars aur trace ids inhe jodte hain.</li><li><strong>Cardinality guna hai.</strong> 20 × 4 × 5 = 400 series; ek <code>user_id</code> label use 40,000,000 kar deta hai. Identifiers logs aur traces mein rehte hain.</li><li><strong>Services ke liye RED, resources ke liye USE.</strong> Rate, errors, duration requests ke liye; utilization, saturation, errors unke neeche ke resources ke liye.</li><li><strong>Interesting traces sample karo.</strong> Tail sampling lagbhag 220 traces per second rakhta hai har error ke saath, jahan 1% head sampling 200 rakhta hai aur lagbhag koi error nahi.</li><li><strong>Noise par nahi, burn par page karo.</strong> Ek ghante 14.4× burn pace 30-din budget ka 2% kharch karta hai aur wahi paging threshold hai; alag error lines page nahi karti. Test ko exactly threshold par mat rakho: floating point ne is program ka burn usse just neeche rakha, isliye <code>page=false</code> print hua.</li></ul>
 <p>Agla, CI/CD rollouts: badlaav ka asar dikhne lage toh use surakshit bhejna.</p>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Metric mein 12 endpoints, 3 methods, 6 status values hain. Saathi 50,000 customers wala <code>customer_id</code> label jodta hai. Pehle aur baad mein kitni series?</li></ol>
@@ -239,7 +240,8 @@ page=true</code></pre></figure>
       <p class="kicker"><a href="../">System Design</a> · Chapter 45 of 60</p>
       <p class="lede">Metrics, logs, and traces; cardinality, sampling, RED vs USE, and SLO error budgets with burn-rate alerting.</p>
       <ul class="meta">
-        <li>11 min read</li>
+        <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=logs">logs</a> <a class="tag" href="../../../search/?tag=metrics">metrics</a> <a class="tag" href="../../../search/?tag=slo">slo</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-the-three-pillars-and-exemplars">The three pillars, and exemplars</a></li><li><a href="#en-cardinality-the-label-that-eats-the-metrics-system">Cardinality: the label that eats the metrics system</a></li><li><a href="#en-red-vs-use">RED vs USE</a></li><li><a href="#en-sampling-head-vs-tail">Sampling: head vs tail</a></li><li><a href="#en-slos-error-budgets-and-burn-rate-alerts">SLOs, error budgets, and burn-rate alerts</a></li><li><a href="#en-structured-logging-and-correlation-done-safely">Structured logging and correlation, done safely</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-series-and-budget">Estimation: series and budget</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
@@ -312,7 +314,7 @@ adding user_id label=40000000</code></pre></figure>
         <span class="tok-k">long</span> requests = <span class="tok-n">360_000</span>;         <span class="tok-c">// one hour of traffic</span>
         <span class="tok-k">long</span> errors = <span class="tok-n">5_184</span>;
         <span class="tok-k">double</span> errorRatio = (<span class="tok-k">double</span>) errors / requests;
-        <span class="tok-k">double</span> allowedRatio = <span class="tok-n">1.0</span> - slo; <span class="tok-c">// 0.001</span>
+        <span class="tok-k">double</span> allowedRatio = <span class="tok-n">1.0</span> - slo; <span class="tok-c">// about 0.001</span>
         <span class="tok-k">double</span> burnRate = errorRatio / allowedRatio;
         <span class="tok-k">double</span> budgetPercentInHour = burnRate * <span class="tok-n">1.0</span> / (<span class="tok-n">30</span> * <span class="tok-n">24</span>) * <span class="tok-n">100</span>;
 
@@ -327,14 +329,14 @@ adding user_id label=40000000</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error ratio=1.4400%
 burn rate=14.4x
 30-day budget spent in 1h=2.0%
-page=true</code></pre></figure>
+page=false</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
 <p>First: 20 × 4 × 5 = 400 base series; ten buckets multiply to 4,000. <code>user_id</code> multiplies by 100,000 users — 40,000,000 series from one label, others unchanged.</p>
-<p>Second program: 5,184 errors in 360,000 requests is a 1.44% error ratio. The SLO allows 0.1%, so the burn rate is 1.44 ÷ 0.1 = 14.4 times the sustainable pace. Sustained for one hour against a 30-day (720-hour) budget, that spends 14.4 ÷ 720 = 2.0% of the month's budget in an hour, which crosses the fast-burn paging threshold. Note what did not page anyone: the 5,184 individual error log lines. The ratio and its pace did.</p>
+<p>Second program: 5,184 errors in 360,000 requests is a 1.44% error ratio. The SLO allows 0.1%, so in exact arithmetic the burn rate is 1.44 ÷ 0.1 = 14.4 times the sustainable pace, and one hour at that pace spends 14.4 ÷ 720 = 2.0% of a 30-day (720-hour) budget. But the program prints <code>page=false</code>. In binary floating point, <code>1.0 - 0.999</code> is 0.0010000000000000009, slightly above 0.001, so <code>burnRate</code> is 14.399999999999986, just below the 14.4 threshold. The <code>%.1f</code> format rounds that to <code>14.4x</code> (and the budget to <code>2.0%</code>) for display, but the <code>&gt;=</code> comparison uses the unrounded value. A burn sitting exactly on a paging threshold is decided by representation error; test alerts clearly above the threshold, not on it.</p>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Adding <code>user_id</code>, <code>order_id</code>, or full URLs as metric labels and exploding cardinality.</li><li>Paging on every error log line or an arbitrary CPU threshold, creating alert fatigue.</li><li>Head-sampling traces at 1% and then wondering why the rare failure has no trace.</li><li>Reporting average latency while p99 hides the tail users actually feel.</li><li>Free-text logs with no trace id, so logs, metrics, and traces cannot be joined during an incident.</li><li>Logging tokens, passwords, or personal data, turning the log store into a breach waiting to happen.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Three pillars, three questions.</strong> Metrics say how bad, logs say what happened, traces say which hop; exemplars and trace ids connect them.</li><li><strong>Cardinality is multiplication.</strong> 20 × 4 × 5 = 400 series; one <code>user_id</code> label makes it 40,000,000. Identifiers belong in logs and traces.</li><li><strong>RED for services, USE for resources.</strong> Rate, errors, duration for requests; utilization, saturation, errors for the resources under them.</li><li><strong>Sample the interesting traces.</strong> Tail sampling kept about 220 traces per second with every error present, where 1% head sampling kept 200 and almost no errors.</li><li><strong>Page on burn, not noise.</strong> 14.4× burn for an hour spends 2% of a 30-day budget; that pages, while individual error lines do not.</li></ul>
+<ul><li><strong>Three pillars, three questions.</strong> Metrics say how bad, logs say what happened, traces say which hop; exemplars and trace ids connect them.</li><li><strong>Cardinality is multiplication.</strong> 20 × 4 × 5 = 400 series; one <code>user_id</code> label makes it 40,000,000. Identifiers belong in logs and traces.</li><li><strong>RED for services, USE for resources.</strong> Rate, errors, duration for requests; utilization, saturation, errors for the resources under them.</li><li><strong>Sample the interesting traces.</strong> Tail sampling kept about 220 traces per second with every error present, where 1% head sampling kept 200 and almost no errors.</li><li><strong>Page on burn, not noise.</strong> Burn at the 14.4×-for-an-hour pace spends 2% of a 30-day budget and is the paging threshold, while individual error lines do not page. Do not rest a test exactly on the threshold: floating point put this program's burn just under it, so it printed <code>page=false</code>.</li></ul>
 <p>Next, the CI/CD rollouts chapter looks at shipping changes safely once you can see their effect.</p>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>A metric has 12 endpoints, 3 methods, and 6 status values. A teammate adds a <code>customer_id</code> label with 50,000 customers. How many series before and after?</li></ol>

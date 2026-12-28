@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Active-passive banam active-active, write conflicts, RPO aur RTO ka hisaab, DNS failover ki limits, split-brain, data residency, aur doosre region ki imaandaar keemat.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=multi-region">multi-region</a> <a class="tag" href="../../../search/?tag=active-active">active-active</a> <a class="tag" href="../../../search/?tag=rpo">rpo</a> <a class="tag" href="../../../search/?tag=rto">rto</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-requirements-pehle">Requirements pehle</a></li><li><a href="#hi-estimation-hisaab-ke-saath">Estimation, hisaab ke saath</a></li><li><a href="#hi-active-active-write-conflicts">Active-active write conflicts</a></li><li><a href="#hi-failover-dns-ttl-aur-split-brain">Failover, DNS TTL aur split-brain</a></li><li><a href="#hi-data-residency-aur-gdpr">Data residency aur GDPR</a></li><li><a href="#hi-trade-offs-ek-table-mein">Trade-offs ek table mein</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -205,7 +206,7 @@ pinned tenant:   region 1</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>region A wrote 3 at t=100
 region B wrote 4 at t=101
 last-write-wins keeps: 4
-merged counter keeps: 6</code></pre></figure>
+merged counter keeps:  6</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
 <p>Latencies 20, 80, 150 ms, sab healthy: scan region 0 rakhta hai, kyunki na 80 na 150, 20 se chhota hai. Region 0 unhealthy: sabse paas hone par bhi chhoot jaata hai, aur 80 ms wala region 1, 150 ms wale region 2 ko haraata hai. Region 1 par pinned: pin turant laut ta hai aur latency compare hi nahi hoti, isliye user 20 ms ki jagah 80 ms deta hai kyunki data region 0 mein reh hi nahi sakta.</p>
 <p>Dono regions quantity 1 se shuru karte hain. A 2 jodkar time 100 par 3 likhta hai; B, A ko dekhe bina, 3 jodkar time 101 par 4 likhta hai. Last-write-wins B ka 4 rakhta hai aur A ka jod chupchaap gayab ho jaata hai; asli kul 1 + 2 + 3 = 6 hai. Merged counter dono deltas base mein jodkar 6 rakhta hai. Jod merge hota hai; liya gaya username ya kharch balance ek authority maangta hai.</p>
@@ -241,6 +242,7 @@ merged counter keeps: 6</code></pre></figure>
       <p class="lede">Active-passive versus active-active, write conflicts, RPO and RTO math, DNS failover limits, split-brain, data residency, and the honest cost of a second region.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=multi-region">multi-region</a> <a class="tag" href="../../../search/?tag=active-active">active-active</a> <a class="tag" href="../../../search/?tag=rpo">rpo</a> <a class="tag" href="../../../search/?tag=rto">rto</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-active-active-write-conflicts">Active-active write conflicts</a></li><li><a href="#en-failover-dns-ttl-and-split-brain">Failover, DNS TTL, and split-brain</a></li><li><a href="#en-data-residency-and-gdpr">Data residency and GDPR</a></li><li><a href="#en-trade-offs-in-one-table">Trade-offs in one table</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
@@ -329,7 +331,7 @@ pinned tenant:   region 1</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>region A wrote 3 at t=100
 region B wrote 4 at t=101
 last-write-wins keeps: 4
-merged counter keeps: 6</code></pre></figure>
+merged counter keeps:  6</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
 <p>Latencies 20, 80, 150 ms, all healthy: the scan keeps region 0, since neither 80 nor 150 is smaller than 20. Region 0 unhealthy: it is skipped despite being nearest, and region 1 at 80 ms beats region 2 at 150 ms. Pinned to region 1: the pin returns immediately and latency is never compared, so the user pays 80 ms instead of 20 ms because the data may not live in region 0.</p>
 <p>Both regions start from quantity 1. A adds 2, writes 3 at time 100; B, not yet seeing A, adds 3, writes 4 at time 101. Last-write-wins keeps B's 4 and A's addition silently disappears; the true total is 1 + 2 + 3 = 6. The merged counter adds both deltas to the base and keeps 6. Addition merges; a claimed username or spent balance needs a single authority instead.</p>
