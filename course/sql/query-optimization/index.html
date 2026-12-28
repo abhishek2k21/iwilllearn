@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">PostgreSQL, MySQL, aur SQLite mein EXPLAIN aur EXPLAIN ANALYZE padhein, ANALYZE TABLE t se stats refresh karein, aur index todne wale expressions se bachein.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=analyze">analyze</a> <a class="tag" href="../../../search/?tag=optimization">optimization</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-primary-key-search-vs-bina-index-wala-scan-dialect-sqlite-3">1. Primary key search vs bina index wala scan (Dialect: SQLite 3)</a></li><li><a href="#hi-2-lowername-plain-name-index-ko-kyun-skip-karta-hai-dialect-sqlite-3">2. <code>LOWER(name)</code> plain <code>name</code> index ko kyun skip karta hai (Dialect: SQLite 3)</a></li><li><a href="#hi-3-expression-index-se-isko-theek-karna-dialect-sqlite-3-postgresql-aur-mysql-8-mein-bhi-chalta-hai">3. Expression index se isko theek karna (Dialect: SQLite 3; PostgreSQL aur MySQL 8+ mein bhi chalta hai)</a></li><li><a href="#hi-4-postgresql-aur-mysql-mein-asli-explain-output-padhna-dialects-postgresql-mysql-8">4. PostgreSQL aur MySQL mein asli <code>EXPLAIN</code> output padhna (Dialects: PostgreSQL, MySQL 8+)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -219,6 +220,7 @@ EXPLAIN SELECT name FROM dish WHERE id = 1;
       <p class="lede">Read EXPLAIN and EXPLAIN ANALYZE in PostgreSQL, MySQL, and SQLite, refresh stats with ANALYZE TABLE t, and avoid index-breaking expressions.</p>
       <ul class="meta">
         <li>7 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=analyze">analyze</a> <a class="tag" href="../../../search/?tag=optimization">optimization</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-primary-key-search-vs-unindexed-scan-dialect-sqlite-3">1. Primary key search vs unindexed scan (Dialect: SQLite 3)</a></li><li><a href="#en-2-why-lowername-skips-a-plain-name-index-dialect-sqlite-3">2. Why <code>LOWER(name)</code> skips a plain <code>name</code> index (Dialect: SQLite 3)</a></li><li><a href="#en-3-fixing-it-with-an-expression-index-dialect-sqlite-3-also-supported-in-postgresql-and-mysql-8">3. Fixing it with an expression index (Dialect: SQLite 3; also supported in PostgreSQL and MySQL 8+)</a></li><li><a href="#en-4-reading-real-explain-output-in-postgresql-and-mysql-dialects-postgresql-mysql-8">4. Reading real <code>EXPLAIN</code> output in PostgreSQL and MySQL (Dialects: PostgreSQL, MySQL 8+)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>

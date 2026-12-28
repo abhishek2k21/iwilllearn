@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Cache-aside, read-through, write-through, write-behind ya write-around ka chunav, aur stampede, penetration, avalanche aur hot key se bachaav.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=patterns">patterns</a> <a class="tag" href="../../../search/?tag=stampede">stampede</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-paanch-patterns-ek-table">Paanch patterns, ek table</a></li><li><a href="#hi-chaar-failures-aur-unke-ilaaj">Chaar failures aur unke ilaaj</a></li><li><a href="#hi-consistency-window-imaandaari-se">Consistency window, imaandaari se</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-misses-stampede-avalanche">Estimation: misses, stampede, avalanche</a></li><li><a href="#hi-code-mein-patterns">Code mein patterns</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -190,7 +191,7 @@
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>write-through price: cache=499 db=499
-write-around invoice: cache=77 db=77
+write-around invoice: cache=null db=77
 read invoice (miss) -&gt; 77
 read invoice (hit) -&gt; 77
 write-behind views: cache=1000 db=null pending=1
@@ -290,6 +291,7 @@ db queries: 2</code></pre></figure>
       <p class="lede">Choosing cache-aside, read-through, write-through, write-behind, or write-around, and surviving stampede, penetration, avalanche, and hot keys.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=patterns">patterns</a> <a class="tag" href="../../../search/?tag=stampede">stampede</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-five-patterns-one-table">Five patterns, one table</a></li><li><a href="#en-four-failures-and-their-mitigations">Four failures and their mitigations</a></li><li><a href="#en-the-consistency-window-honestly">The consistency window, honestly</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-misses-stampede-avalanche">Estimation: misses, stampede, avalanche</a></li><li><a href="#en-patterns-in-code">Patterns in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
@@ -362,7 +364,7 @@ db queries: 2</code></pre></figure>
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>write-through price: cache=499 db=499
-write-around invoice: cache=77 db=77
+write-around invoice: cache=null db=77
 read invoice (miss) -&gt; 77
 read invoice (hit) -&gt; 77
 write-behind views: cache=1000 db=null pending=1

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Regular views vs materialized views, aur MySQL tatha PostgreSQL mein asli CREATE PROCEDURE syntax.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=view">view</a> <a class="tag" href="../../../search/?tag=materialized-view">materialized-view</a> <a class="tag" href="../../../search/?tag=procedure">procedure</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-view-banana-aur-query-karna-dialect-sqlite-3-postgresql-mysql-compatible">1. View banana aur query karna (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-2-views-base-table-updates-ko-live-dikhate-hain-dialect-sqlite-3-postgresql-mysql-compatible">2. Views base-table updates ko live dikhate hain (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-3-reporting-ke-liye-aggregation-view-dialect-sqlite-3-postgresql-mysql-compatible">3. Reporting ke liye aggregation view (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-4-materialized-view-dialect-postgresql">4. Materialized view (Dialect: PostgreSQL)</a></li><li><a href="#hi-5-mysql-aur-postgresql-mein-stored-procedures-dialects-mysql-8-aur-postgresql-11">5. MySQL aur PostgreSQL mein stored procedures (Dialects: MySQL 8+ aur PostgreSQL 11+)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -233,6 +234,7 @@ CALL raise_price('south', 10);</code></pre></figure>
       <p class="lede">Regular views vs materialized views, plus real CREATE PROCEDURE syntax in MySQL and PostgreSQL.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=view">view</a> <a class="tag" href="../../../search/?tag=materialized-view">materialized-view</a> <a class="tag" href="../../../search/?tag=procedure">procedure</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-creating-and-querying-a-view-dialect-sqlite-3-compatible-with-postgresql-mysql">1. Creating and querying a view (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-2-views-reflect-base-table-updates-live-dialect-sqlite-3-compatible-with-postgresql-mysql">2. Views reflect base-table updates live (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-3-aggregation-view-for-reporting-dialect-sqlite-3-compatible-with-postgresql-mysql">3. Aggregation view for reporting (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-4-materialized-view-dialect-postgresql">4. Materialized view (Dialect: PostgreSQL)</a></li><li><a href="#en-5-stored-procedures-in-mysql-and-postgresql-dialects-mysql-8-and-postgresql-11">5. Stored procedures in MySQL and PostgreSQL (Dialects: MySQL 8+ and PostgreSQL 11+)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>

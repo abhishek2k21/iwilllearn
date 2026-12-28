@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Oracle 12c pehla page FETCH FIRST 2 ROWS ONLY se kata hai. Purana code ROWNUM use karta tha. Postgres aur MySQL LIMIT likhte hain.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=oracle">oracle</a> <a class="tag" href="../../../search/?tag=fetch-first">fetch-first</a> <a class="tag" href="../../../search/?tag=rownum">rownum</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehli-tab-matlab-rakhti-hai-jab-order-ho">Pehli tab matlab rakhti hai jab order ho</a></li><li><a href="#hi-rownum-order-se-pehle-lagta-tha">ROWNUM order se pehle lagta tha</a></li><li><a href="#hi-dual-limit-aur-keyset-pagination">DUAL, LIMIT, aur Keyset Pagination</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
@@ -211,6 +212,7 @@ SELECT 1 AS n FROM DUAL;</code></pre></figure>
       <p class="lede">On Oracle 12c the first page is cut with FETCH FIRST 2 ROWS ONLY. Older code used ROWNUM. Postgres and MySQL write LIMIT.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=oracle">oracle</a> <a class="tag" href="../../../search/?tag=fetch-first">fetch-first</a> <a class="tag" href="../../../search/?tag=rownum">rownum</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-first-means-something-only-when-there-is-an-order">First means something only when there is an order</a></li><li><a href="#en-rownum-was-applied-before-the-order">ROWNUM was applied before the order</a></li><li><a href="#en-dual-limit-and-keyset-pagination">DUAL, LIMIT, and Keyset Pagination</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>

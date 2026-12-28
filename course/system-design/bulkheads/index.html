@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Per-dependency thread-pool aur semaphore bulkheads, Little's-law sizing, bounded queues aur rejection, aur connection-pool isolation.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=bulkhead">bulkhead</a> <a class="tag" href="../../../search/?tag=pool">pool</a> <a class="tag" href="../../../search/?tag=permits">permits</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-slow-dependencies-pools-kyun-khaati-hain-littles-law">Slow dependencies pools kyun khaati hain: Little's law</a></li><li><a href="#hi-bulkhead-ka-size">Bulkhead ka size</a></li><li><a href="#hi-semaphore-bulkhead-banam-thread-pool-bulkhead">Semaphore bulkhead banam thread-pool bulkhead</a></li><li><a href="#hi-queue-bounds-aur-rejection">Queue bounds aur rejection</a></li><li><a href="#hi-per-dependency-pools-aur-connection-pools">Per-dependency pools aur connection pools</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-littles-law-se-sizing">Estimation: Little's law se sizing</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -251,6 +252,7 @@ after one release, retry accepted=true</code></pre></figure>
       <p class="lede">Per-dependency thread-pool and semaphore bulkheads, Little's-law sizing, bounded queues and rejection, and connection-pool isolation.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=bulkhead">bulkhead</a> <a class="tag" href="../../../search/?tag=pool">pool</a> <a class="tag" href="../../../search/?tag=permits">permits</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-why-slow-dependencies-eat-pools-littles-law">Why slow dependencies eat pools: Little's law</a></li><li><a href="#en-sizing-a-bulkhead">Sizing a bulkhead</a></li><li><a href="#en-semaphore-bulkhead-versus-thread-pool-bulkhead">Semaphore bulkhead versus thread-pool bulkhead</a></li><li><a href="#en-queue-bounds-and-rejection">Queue bounds and rejection</a></li><li><a href="#en-per-dependency-pools-and-connection-pools">Per-dependency pools and connection pools</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-sizing-with-littles-law">Estimation: sizing with Little's law</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>

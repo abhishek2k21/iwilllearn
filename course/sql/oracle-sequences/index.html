@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Naya id sequence_name.NEXTVAL se aata hai. PostgreSQL sequences aur identity dono support karta hai. MySQL AUTO_INCREMENT use karta hai.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=oracle">oracle</a> <a class="tag" href="../../../search/?tag=sequence">sequence</a> <a class="tag" href="../../../search/?tag=nextval">nextval</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-nextval-table-ke-bahar-rehta-hai">NEXTVAL table ke bahar rehta hai</a></li><li><a href="#hi-gap-roll-back-se-wapas-nahi-aata">Gap roll back se wapas nahi aata</a></li><li><a href="#hi-identity-postgres-sequences-aur-autoincrement">Identity, Postgres sequences, aur AUTO_INCREMENT</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
@@ -217,6 +218,7 @@ CREATE TABLE my_cards (
       <p class="lede">A new id comes from sequence_name.NEXTVAL. PostgreSQL supports both sequences and identity. MySQL uses AUTO_INCREMENT.</p>
       <ul class="meta">
         <li>7 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=oracle">oracle</a> <a class="tag" href="../../../search/?tag=sequence">sequence</a> <a class="tag" href="../../../search/?tag=nextval">nextval</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-nextval-lives-outside-the-table">NEXTVAL lives outside the table</a></li><li><a href="#en-a-gap-does-not-come-back-after-roll-back">A gap does not come back after roll back</a></li><li><a href="#en-identity-postgres-sequences-and-autoincrement">Identity, Postgres sequences, and AUTO_INCREMENT</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>

@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">B-tree, composite, aur covering indexes banayein, engines mein clustered vs secondary lookup samjhein, aur jaanein index writes ko kab slow karta hai.</p>
       <ul class="meta">
         <li>10 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=btree">btree</a> <a class="tag" href="../../../search/?tag=covering-index">covering-index</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-primary-key-vs-bina-index-wala-column-dialect-sqlite-3">1. Primary key vs bina index wala column (Dialect: SQLite 3)</a></li><li><a href="#hi-2-create-index-se-secondary-index-banana-dialect-sqlite-3-create-index-standard-sql-hai">2. <code>CREATE INDEX</code> se secondary index banana (Dialect: SQLite 3; <code>CREATE INDEX</code> standard SQL hai)</a></li><li><a href="#hi-3-composite-covering-index-dialect-sqlite-3">3. Composite covering index (Dialect: SQLite 3)</a></li><li><a href="#hi-4-category-price-par-leftmost-prefix-miss-dialect-sqlite-3">4. <code>(category, price)</code> par leftmost-prefix miss (Dialect: SQLite 3)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -240,6 +241,7 @@ SCAN dish</code></pre></figure>
       <p class="lede">Create B-tree, composite, and covering indexes, understand clustered vs secondary lookups across engines, and know when indexes hurt writes.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=explain">explain</a> <a class="tag" href="../../../search/?tag=btree">btree</a> <a class="tag" href="../../../search/?tag=covering-index">covering-index</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-primary-key-vs-unindexed-column-dialect-sqlite-3">1. Primary key vs unindexed column (Dialect: SQLite 3)</a></li><li><a href="#en-2-adding-a-secondary-index-with-create-index-dialect-sqlite-3-create-index-is-standard-sql">2. Adding a secondary index with <code>CREATE INDEX</code> (Dialect: SQLite 3; <code>CREATE INDEX</code> is standard SQL)</a></li><li><a href="#en-3-composite-covering-index-dialect-sqlite-3">3. Composite covering index (Dialect: SQLite 3)</a></li><li><a href="#en-4-leftmost-prefix-miss-on-category-price-dialect-sqlite-3">4. Leftmost-prefix miss on <code>(category, price)</code> (Dialect: SQLite 3)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>

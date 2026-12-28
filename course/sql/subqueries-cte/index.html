@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">CTE inner query ko naam deti hai. WITH, correlated subqueries, aur NOT IN NULL trap seekhein.</p>
       <ul class="meta">
         <li>9 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=cte">cte</a> <a class="tag" href="../../../search/?tag=with">with</a> <a class="tag" href="../../../search/?tag=subquery">subquery</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-with-ke-saath-named-cte-dialect-sqlite-3-postgresql-aur-mysql-8-compatible">1. <code>WITH</code> ke saath named CTE (Dialect: SQLite 3; PostgreSQL aur MySQL 8+ compatible)</a></li><li><a href="#hi-2-correlated-subquery-apni-category-ke-average-se-upar-dialect-sqlite-3-postgresql-mysql-compatible">2. Correlated subquery: apni category ke average se upar (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-3-not-in-null-trap-dialect-sqlite-3-postgresql-aur-mysql-mein-bhi-same-behavior">3. <code>NOT IN</code> <code>NULL</code> trap (Dialect: SQLite 3; PostgreSQL aur MySQL mein bhi same behavior)</a></li><li><a href="#hi-4-not-exists-se-safe-exclusion-dialect-sqlite-3-postgresql-mysql-compatible">4. <code>NOT EXISTS</code> se safe exclusion (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -238,6 +239,7 @@ chai|25</code></pre></figure>
       <p class="lede">A CTE names an inner query. Learn WITH, correlated subqueries, and the NOT IN NULL trap.</p>
       <ul class="meta">
         <li>8 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=cte">cte</a> <a class="tag" href="../../../search/?tag=with">with</a> <a class="tag" href="../../../search/?tag=subquery">subquery</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-named-cte-with-with-dialect-sqlite-3-compatible-with-postgresql-mysql-8">1. Named CTE with <code>WITH</code> (Dialect: SQLite 3; compatible with PostgreSQL, MySQL 8+)</a></li><li><a href="#en-2-correlated-subquery-above-average-per-category-dialect-sqlite-3-compatible-with-postgresql-mysql">2. Correlated subquery: above-average per category (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-3-the-not-in-null-trap-dialect-sqlite-3-same-behavior-in-postgresql-and-mysql">3. The <code>NOT IN</code> <code>NULL</code> trap (Dialect: SQLite 3; same behavior in PostgreSQL and MySQL)</a></li><li><a href="#en-4-safe-exclusion-with-not-exists-dialect-sqlite-3-compatible-with-postgresql-mysql">4. Safe exclusion with <code>NOT EXISTS</code> (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>

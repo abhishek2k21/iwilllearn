@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=8b47e531">
+  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
   
 </head>
 <body>
@@ -118,6 +118,7 @@
       <p class="lede">Ek bit array jismein false negatives nahi hote aur false-positive rate bandha hota hai: p aur optimal-k ka hisaab, counting aur scalable variants, aur lookup ki bachat.</p>
       <ul class="meta">
         <li>12 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><a class="tag" href="../../../search/?tag=bloom">bloom</a> <a class="tag" href="../../../search/?tag=bits">bits</a> <a class="tag" href="../../../search/?tag=memory">memory</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-hisaab-false-positive-rate-aur-optimal-k">Hisaab: false-positive rate aur optimal k</a></li><li><a href="#hi-false-negatives-nahi-shartein-batakar">False negatives nahi — shartein batakar</a></li><li><a href="#hi-variants-counting-aur-scalable">Variants: counting aur scalable</a></li><li><a href="#hi-failure-modes-aur-ilaaj">Failure modes aur ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-bache-hue-lookups">Estimation: bache hue lookups</a></li><li><a href="#hi-code-mein-bloom-filter">Code mein bloom filter</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
@@ -305,6 +306,7 @@ shared counter at bit 17: 1</code></pre></figure>
       <p class="lede">A bit array with no false negatives and a bounded false-positive rate: the p and optimal-k math, counting and scalable variants, and lookup savings.</p>
       <ul class="meta">
         <li>11 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><a class="tag" href="../../../search/?tag=bloom">bloom</a> <a class="tag" href="../../../search/?tag=bits">bits</a> <a class="tag" href="../../../search/?tag=memory">memory</a></li>
       </ul>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-the-math-false-positive-rate-and-optimal-k">The math: false-positive rate and optimal k</a></li><li><a href="#en-no-false-negatives-with-the-conditions-stated">No false negatives — with the conditions stated</a></li><li><a href="#en-variants-counting-and-scalable">Variants: counting and scalable</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-lookups-saved">Estimation: lookups saved</a></li><li><a href="#en-bloom-filter-in-code">Bloom filter in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
