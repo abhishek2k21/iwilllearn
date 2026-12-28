@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">Console logs print in a surprising order around promises and setTimeout, and a heavy loop freezes clicks. In 90 seconds: explain call stack, microtasks, and macrotasks with a concrete order.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">JavaScript runs synchronous code first, then promise callbacks, then setTimeout. Microtask queue runs before timer queue after stack is empty.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">The call stack runs to completion first; then all microtasks, promise reactions and queueMicrotask, drain before the next macrotask like a timer. So sync, promise, timeout is the order even with a 0 ms timer. A long synchronous loop blocks rendering and input because nothing else gets the thread; chunking work or moving it to a worker keeps the page responsive. Guard: endless microtasks starve timers and paint entirely.</p>
         </div>
       </div>
@@ -211,7 +211,7 @@ later</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The call stack is the list of functions running now." aria-label="Play: The call stack is the list of functions running now.">🔊</button><span class="speak__say">The call stack is the list of functions running now.</span><span class="speak__gloss">Call stack abhi chal rahi functions ki list hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A microtask runs after the stack is empty and before timers." aria-label="Play: A microtask runs after the stack is empty and before timers.">🔊</button><span class="speak__say">A microtask runs after the stack is empty and before timers.</span><span class="speak__gloss">Microtask stack ke baad aur timer se pehle chalti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="await ke baad ka code microtask hai." aria-label="Play: await ke baad ka code microtask hai.">🔊</button><span class="speak__say">await ke baad ka code microtask hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Resolved promise await ko sync nahi banati." aria-label="Play: Resolved promise await ko sync nahi banati.">🔊</button><span class="speak__say">Resolved promise await ko sync nahi banati.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Order is sync, then microtask." aria-label="Play: Order is sync, then microtask.">🔊</button><span class="speak__say">Order is sync, then microtask.</span><span class="speak__gloss">Order sync hai, phir microtask.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Around the call, the order is before, start, after, later." aria-label="Play: Around the call, the order is before, start, after, later.">🔊</button><span class="speak__say">Around the call, the order is before, start, after, later.</span><span class="speak__gloss">Call ke aas-paas order before, start, after, later hai.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The call stack is the list of functions running now." aria-label="Play: The call stack is the list of functions running now."><span aria-hidden="true">🔊</span></button><span class="speak__say">The call stack is the list of functions running now.</span><span class="speak__gloss">Call stack abhi chal rahi functions ki list hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A microtask runs after the stack is empty and before timers." aria-label="Play: A microtask runs after the stack is empty and before timers."><span aria-hidden="true">🔊</span></button><span class="speak__say">A microtask runs after the stack is empty and before timers.</span><span class="speak__gloss">Microtask stack ke baad aur timer se pehle chalti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="await ke baad ka code microtask hai." aria-label="Play: await ke baad ka code microtask hai."><span aria-hidden="true">🔊</span></button><span class="speak__say">await ke baad ka code microtask hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Resolved promise await ko sync nahi banati." aria-label="Play: Resolved promise await ko sync nahi banati."><span aria-hidden="true">🔊</span></button><span class="speak__say">Resolved promise await ko sync nahi banati.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Order is sync, then microtask." aria-label="Play: Order is sync, then microtask."><span aria-hidden="true">🔊</span></button><span class="speak__say">Order is sync, then microtask.</span><span class="speak__gloss">Order sync hai, phir microtask.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Around the call, the order is before, start, after, later." aria-label="Play: Around the call, the order is before, start, after, later."><span aria-hidden="true">🔊</span></button><span class="speak__say">Around the call, the order is before, start, after, later.</span><span class="speak__gloss">Call ke aas-paas order before, start, after, later hai.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -280,11 +280,11 @@ later</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">Console logs print in a surprising order around promises and setTimeout, and a heavy loop freezes clicks. In 90 seconds: explain call stack, microtasks, and macrotasks with a concrete order.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">JavaScript runs synchronous code first, then promise callbacks, then setTimeout. Microtask queue runs before timer queue after stack is empty.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">The call stack runs to completion first; then all microtasks, promise reactions and queueMicrotask, drain before the next macrotask like a timer. So sync, promise, timeout is the order even with a 0 ms timer. A long synchronous loop blocks rendering and input because nothing else gets the thread; chunking work or moving it to a worker keeps the page responsive. Guard: endless microtasks starve timers and paint entirely.</p>
         </div>
       </div>
@@ -356,7 +356,7 @@ later</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The call stack is the list of functions running now." aria-label="Play: The call stack is the list of functions running now.">🔊</button><span class="speak__say">The call stack is the list of functions running now.</span><span class="speak__gloss">The call stack is the functions running now.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A microtask runs after the stack is empty and before timers." aria-label="Play: A microtask runs after the stack is empty and before timers.">🔊</button><span class="speak__say">A microtask runs after the stack is empty and before timers.</span><span class="speak__gloss">A microtask runs after the stack and before timers.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The code after await is a microtask." aria-label="Play: The code after await is a microtask.">🔊</button><span class="speak__say">The code after await is a microtask.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A resolved promise does not make await sync." aria-label="Play: A resolved promise does not make await sync.">🔊</button><span class="speak__say">A resolved promise does not make await sync.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Order is sync, then microtask." aria-label="Play: Order is sync, then microtask.">🔊</button><span class="speak__say">Order is sync, then microtask.</span><span class="speak__gloss">The order is sync, then microtask.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Around the call, the order is before, start, after, later." aria-label="Play: Around the call, the order is before, start, after, later.">🔊</button><span class="speak__say">Around the call, the order is before, start, after, later.</span><span class="speak__gloss">Around the call: before, start, after, later.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The call stack is the list of functions running now." aria-label="Play: The call stack is the list of functions running now."><span aria-hidden="true">🔊</span></button><span class="speak__say">The call stack is the list of functions running now.</span><span class="speak__gloss">The call stack is the functions running now.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A microtask runs after the stack is empty and before timers." aria-label="Play: A microtask runs after the stack is empty and before timers."><span aria-hidden="true">🔊</span></button><span class="speak__say">A microtask runs after the stack is empty and before timers.</span><span class="speak__gloss">A microtask runs after the stack and before timers.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The code after await is a microtask." aria-label="Play: The code after await is a microtask."><span aria-hidden="true">🔊</span></button><span class="speak__say">The code after await is a microtask.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A resolved promise does not make await sync." aria-label="Play: A resolved promise does not make await sync."><span aria-hidden="true">🔊</span></button><span class="speak__say">A resolved promise does not make await sync.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Order is sync, then microtask." aria-label="Play: Order is sync, then microtask."><span aria-hidden="true">🔊</span></button><span class="speak__say">Order is sync, then microtask.</span><span class="speak__gloss">The order is sync, then microtask.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Around the call, the order is before, start, after, later." aria-label="Play: Around the call, the order is before, start, after, later."><span aria-hidden="true">🔊</span></button><span class="speak__say">Around the call, the order is before, start, after, later.</span><span class="speak__gloss">Around the call: before, start, after, later.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

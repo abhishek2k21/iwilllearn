@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">A cart total is wrong after map and filter chains, and sorting mutates the original list shown elsewhere. In 90 seconds: which array methods copy, which mutate, and how do you build totals safely?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">map creates new array, filter selects items, and push adds to same array. We use reduce or loop for total and copy array before sorting.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">map, filter, and slice return new arrays; push, splice, and sort mutate in place, and sort without a comparator sorts as strings, so 10 comes before 9. I copy before sorting when the original is shared, and use reduce or a plain loop for totals with an explicit initial value. Guard: assigning an array copies the reference, not the items, so two variables can mutate each other.</p>
         </div>
       </div>
@@ -210,7 +210,7 @@ console.log(prices.join(&quot;,&quot;));</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Pehla item index zero pe hai." aria-label="Play: Pehla item index zero pe hai.">🔊</button><span class="speak__say">Pehla item index zero pe hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Aakhri index length minus one hai." aria-label="Play: Aakhri index length minus one hai.">🔊</button><span class="speak__say">Aakhri index length minus one hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="push usi array ke aakhir mein jodta hai." aria-label="Play: push usi array ke aakhir mein jodta hai.">🔊</button><span class="speak__say">push usi array ke aakhir mein jodta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="map returns a new array and leaves the old one." aria-label="Play: map returns a new array and leaves the old one.">🔊</button><span class="speak__say">map returns a new array and leaves the old one.</span><span class="speak__gloss">map naya array deta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="filter keeps items whose test is true." aria-label="Play: filter keeps items whose test is true.">🔊</button><span class="speak__say">filter keeps items whose test is true.</span><span class="speak__gloss">filter true test wale items rakhta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Array pe for in mat lagao." aria-label="Play: Array pe for in mat lagao.">🔊</button><span class="speak__say">Array pe for in mat lagao.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Pehla item index zero pe hai." aria-label="Play: Pehla item index zero pe hai."><span aria-hidden="true">🔊</span></button><span class="speak__say">Pehla item index zero pe hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Aakhri index length minus one hai." aria-label="Play: Aakhri index length minus one hai."><span aria-hidden="true">🔊</span></button><span class="speak__say">Aakhri index length minus one hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="push usi array ke aakhir mein jodta hai." aria-label="Play: push usi array ke aakhir mein jodta hai."><span aria-hidden="true">🔊</span></button><span class="speak__say">push usi array ke aakhir mein jodta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="map returns a new array and leaves the old one." aria-label="Play: map returns a new array and leaves the old one."><span aria-hidden="true">🔊</span></button><span class="speak__say">map returns a new array and leaves the old one.</span><span class="speak__gloss">map naya array deta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="filter keeps items whose test is true." aria-label="Play: filter keeps items whose test is true."><span aria-hidden="true">🔊</span></button><span class="speak__say">filter keeps items whose test is true.</span><span class="speak__gloss">filter true test wale items rakhta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Array pe for in mat lagao." aria-label="Play: Array pe for in mat lagao."><span aria-hidden="true">🔊</span></button><span class="speak__say">Array pe for in mat lagao.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -279,11 +279,11 @@ console.log(prices.join(&quot;,&quot;));</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">A cart total is wrong after map and filter chains, and sorting mutates the original list shown elsewhere. In 90 seconds: which array methods copy, which mutate, and how do you build totals safely?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">map creates new array, filter selects items, and push adds to same array. We use reduce or loop for total and copy array before sorting.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">map, filter, and slice return new arrays; push, splice, and sort mutate in place, and sort without a comparator sorts as strings, so 10 comes before 9. I copy before sorting when the original is shared, and use reduce or a plain loop for totals with an explicit initial value. Guard: assigning an array copies the reference, not the items, so two variables can mutate each other.</p>
         </div>
       </div>
@@ -354,7 +354,7 @@ console.log(prices.join(&quot;,&quot;));</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The first item is index zero." aria-label="Play: The first item is index zero.">🔊</button><span class="speak__say">The first item is index zero.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The last index is length minus one." aria-label="Play: The last index is length minus one.">🔊</button><span class="speak__say">The last index is length minus one.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="push adds at the end of the same array." aria-label="Play: push adds at the end of the same array.">🔊</button><span class="speak__say">push adds at the end of the same array.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="map returns a new array and leaves the old one." aria-label="Play: map returns a new array and leaves the old one.">🔊</button><span class="speak__say">map returns a new array and leaves the old one.</span><span class="speak__gloss">map returns a new array.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="filter keeps items whose test is true." aria-label="Play: filter keeps items whose test is true.">🔊</button><span class="speak__say">filter keeps items whose test is true.</span><span class="speak__gloss">filter keeps items with a true test.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not use for in on an array." aria-label="Play: Do not use for in on an array.">🔊</button><span class="speak__say">Do not use for in on an array.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The first item is index zero." aria-label="Play: The first item is index zero."><span aria-hidden="true">🔊</span></button><span class="speak__say">The first item is index zero.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The last index is length minus one." aria-label="Play: The last index is length minus one."><span aria-hidden="true">🔊</span></button><span class="speak__say">The last index is length minus one.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="push adds at the end of the same array." aria-label="Play: push adds at the end of the same array."><span aria-hidden="true">🔊</span></button><span class="speak__say">push adds at the end of the same array.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="map returns a new array and leaves the old one." aria-label="Play: map returns a new array and leaves the old one."><span aria-hidden="true">🔊</span></button><span class="speak__say">map returns a new array and leaves the old one.</span><span class="speak__gloss">map returns a new array.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="filter keeps items whose test is true." aria-label="Play: filter keeps items whose test is true."><span aria-hidden="true">🔊</span></button><span class="speak__say">filter keeps items whose test is true.</span><span class="speak__gloss">filter keeps items with a true test.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not use for in on an array." aria-label="Play: Do not use for in on an array."><span aria-hidden="true">🔊</span></button><span class="speak__say">Do not use for in on an array.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">A discount check treats the string 0 and empty array as truthy, and a switch falls through two cases. In 90 seconds: how do truthiness, strict comparison, and loop control cause these bugs?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">if checks condition and else runs otherwise. Empty string and zero are falsy, and switch case needs break else next case also runs.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">Falsy values are a short fixed list: false, 0, empty string, null, undefined, and NaN; everything else, including empty array and the string 0, is truthy. I compare explicitly, like count === 0, instead of relying on truthiness for numbers. Switch needs break per case or deliberate fallthrough comments. Trade-off: clever one-line conditions save lines and cost debuggability; explicit branches win in business rules.</p>
         </div>
       </div>
@@ -218,7 +218,7 @@ while (left &gt; 0) {
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Only the first true branch runs." aria-label="Play: Only the first true branch runs.">🔊</button><span class="speak__say">Only the first true branch runs.</span><span class="speak__gloss">Pehli true branch chalti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Zero is falsy, so test the number directly." aria-label="Play: Zero is falsy, so test the number directly.">🔊</button><span class="speak__say">Zero is falsy, so test the number directly.</span><span class="speak__gloss">0 falsy hai, number ko seedha test karo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="switch triple equals se match karta hai." aria-label="Play: switch triple equals se match karta hai.">🔊</button><span class="speak__say">switch triple equals se match karta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="case ke end pe break likho." aria-label="Play: case ke end pe break likho.">🔊</button><span class="speak__say">case ke end pe break likho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A for loop updates the index after the body." aria-label="Play: A for loop updates the index after the body.">🔊</button><span class="speak__say">A for loop updates the index after the body.</span><span class="speak__gloss">for index ko body ke baad badalta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="continue is pass ko chhodta hai. break loop chhodta hai." aria-label="Play: continue is pass ko chhodta hai. break loop chhodta hai.">🔊</button><span class="speak__say">continue is pass ko chhodta hai. break loop chhodta hai.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Only the first true branch runs." aria-label="Play: Only the first true branch runs."><span aria-hidden="true">🔊</span></button><span class="speak__say">Only the first true branch runs.</span><span class="speak__gloss">Pehli true branch chalti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Zero is falsy, so test the number directly." aria-label="Play: Zero is falsy, so test the number directly."><span aria-hidden="true">🔊</span></button><span class="speak__say">Zero is falsy, so test the number directly.</span><span class="speak__gloss">0 falsy hai, number ko seedha test karo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="switch triple equals se match karta hai." aria-label="Play: switch triple equals se match karta hai."><span aria-hidden="true">🔊</span></button><span class="speak__say">switch triple equals se match karta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="case ke end pe break likho." aria-label="Play: case ke end pe break likho."><span aria-hidden="true">🔊</span></button><span class="speak__say">case ke end pe break likho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A for loop updates the index after the body." aria-label="Play: A for loop updates the index after the body."><span aria-hidden="true">🔊</span></button><span class="speak__say">A for loop updates the index after the body.</span><span class="speak__gloss">for index ko body ke baad badalta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="continue is pass ko chhodta hai. break loop chhodta hai." aria-label="Play: continue is pass ko chhodta hai. break loop chhodta hai."><span aria-hidden="true">🔊</span></button><span class="speak__say">continue is pass ko chhodta hai. break loop chhodta hai.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -287,11 +287,11 @@ while (left &gt; 0) {
       <p class="interview-mode__prompt" lang="en">A discount check treats the string 0 and empty array as truthy, and a switch falls through two cases. In 90 seconds: how do truthiness, strict comparison, and loop control cause these bugs?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">if checks condition and else runs otherwise. Empty string and zero are falsy, and switch case needs break else next case also runs.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">Falsy values are a short fixed list: false, 0, empty string, null, undefined, and NaN; everything else, including empty array and the string 0, is truthy. I compare explicitly, like count === 0, instead of relying on truthiness for numbers. Switch needs break per case or deliberate fallthrough comments. Trade-off: clever one-line conditions save lines and cost debuggability; explicit branches win in business rules.</p>
         </div>
       </div>
@@ -370,7 +370,7 @@ while (left &gt; 0) {
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Only the first true branch runs." aria-label="Play: Only the first true branch runs.">🔊</button><span class="speak__say">Only the first true branch runs.</span><span class="speak__gloss">The first true branch runs.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Zero is falsy, so test the number directly." aria-label="Play: Zero is falsy, so test the number directly.">🔊</button><span class="speak__say">Zero is falsy, so test the number directly.</span><span class="speak__gloss">0 is falsy. Test the number directly.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="switch matches with triple equals." aria-label="Play: switch matches with triple equals.">🔊</button><span class="speak__say">switch matches with triple equals.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write break at the end of a case." aria-label="Play: Write break at the end of a case.">🔊</button><span class="speak__say">Write break at the end of a case.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A for loop updates the index after the body." aria-label="Play: A for loop updates the index after the body.">🔊</button><span class="speak__say">A for loop updates the index after the body.</span><span class="speak__gloss">for updates the index after the body.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="continue skips this pass. break leaves the loop." aria-label="Play: continue skips this pass. break leaves the loop.">🔊</button><span class="speak__say">continue skips this pass. break leaves the loop.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Only the first true branch runs." aria-label="Play: Only the first true branch runs."><span aria-hidden="true">🔊</span></button><span class="speak__say">Only the first true branch runs.</span><span class="speak__gloss">The first true branch runs.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Zero is falsy, so test the number directly." aria-label="Play: Zero is falsy, so test the number directly."><span aria-hidden="true">🔊</span></button><span class="speak__say">Zero is falsy, so test the number directly.</span><span class="speak__gloss">0 is falsy. Test the number directly.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="switch matches with triple equals." aria-label="Play: switch matches with triple equals."><span aria-hidden="true">🔊</span></button><span class="speak__say">switch matches with triple equals.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write break at the end of a case." aria-label="Play: Write break at the end of a case."><span aria-hidden="true">🔊</span></button><span class="speak__say">Write break at the end of a case.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A for loop updates the index after the body." aria-label="Play: A for loop updates the index after the body."><span aria-hidden="true">🔊</span></button><span class="speak__say">A for loop updates the index after the body.</span><span class="speak__gloss">for updates the index after the body.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="continue skips this pass. break leaves the loop." aria-label="Play: continue skips this pass. break leaves the loop."><span aria-hidden="true">🔊</span></button><span class="speak__say">continue skips this pass. break leaves the loop.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

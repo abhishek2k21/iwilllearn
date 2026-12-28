@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">A pricing function returns undefined for some inputs, mutates its argument, and arrow versus regular this confuses the team. In 90 seconds: what makes a function predictable to call and test?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">Function takes parameters and returns value with return keyword. Arrow function is shorter and does not have its own this like normal function.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">A predictable function returns a value on every path, does not mutate inputs, and depends only on its arguments, which makes it trivially testable. Missing return gives undefined, the most common silent bug. Arrow functions capture this from the surrounding scope, suiting callbacks; regular functions get this from the call site, suiting methods. Guard: default parameters only apply to undefined, not null, so null input still needs handling.</p>
         </div>
       </div>
@@ -205,7 +205,7 @@ Hello guest</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A function returns a value to the caller." aria-label="Play: A function returns a value to the caller.">🔊</button><span class="speak__say">A function returns a value to the caller.</span><span class="speak__gloss">Function caller ko value deti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A parameter is the name. An argument is the value." aria-label="Play: A parameter is the name. An argument is the value.">🔊</button><span class="speak__say">A parameter is the name. An argument is the value.</span><span class="speak__gloss">Parameter naam hai. Argument value hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Without return, the function gives undefined." aria-label="Play: Without return, the function gives undefined.">🔊</button><span class="speak__say">Without return, the function gives undefined.</span><span class="speak__gloss">Bina return ke undefined milta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A default parameter fills a skipped argument." aria-label="Play: A default parameter fills a skipped argument.">🔊</button><span class="speak__say">A default parameter fills a skipped argument.</span><span class="speak__gloss">Default chhode gaye argument ko bharta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Arrow this call se nahi leti." aria-label="Play: Arrow this call se nahi leti.">🔊</button><span class="speak__say">Arrow this call se nahi leti.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Pure function sirf arguments pe depend karti hai." aria-label="Play: Pure function sirf arguments pe depend karti hai.">🔊</button><span class="speak__say">Pure function sirf arguments pe depend karti hai.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A function returns a value to the caller." aria-label="Play: A function returns a value to the caller."><span aria-hidden="true">🔊</span></button><span class="speak__say">A function returns a value to the caller.</span><span class="speak__gloss">Function caller ko value deti hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A parameter is the name. An argument is the value." aria-label="Play: A parameter is the name. An argument is the value."><span aria-hidden="true">🔊</span></button><span class="speak__say">A parameter is the name. An argument is the value.</span><span class="speak__gloss">Parameter naam hai. Argument value hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Without return, the function gives undefined." aria-label="Play: Without return, the function gives undefined."><span aria-hidden="true">🔊</span></button><span class="speak__say">Without return, the function gives undefined.</span><span class="speak__gloss">Bina return ke undefined milta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A default parameter fills a skipped argument." aria-label="Play: A default parameter fills a skipped argument."><span aria-hidden="true">🔊</span></button><span class="speak__say">A default parameter fills a skipped argument.</span><span class="speak__gloss">Default chhode gaye argument ko bharta hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Arrow this call se nahi leti." aria-label="Play: Arrow this call se nahi leti."><span aria-hidden="true">🔊</span></button><span class="speak__say">Arrow this call se nahi leti.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Pure function sirf arguments pe depend karti hai." aria-label="Play: Pure function sirf arguments pe depend karti hai."><span aria-hidden="true">🔊</span></button><span class="speak__say">Pure function sirf arguments pe depend karti hai.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -274,11 +274,11 @@ Hello guest</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">A pricing function returns undefined for some inputs, mutates its argument, and arrow versus regular this confuses the team. In 90 seconds: what makes a function predictable to call and test?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">Function takes parameters and returns value with return keyword. Arrow function is shorter and does not have its own this like normal function.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">A predictable function returns a value on every path, does not mutate inputs, and depends only on its arguments, which makes it trivially testable. Missing return gives undefined, the most common silent bug. Arrow functions capture this from the surrounding scope, suiting callbacks; regular functions get this from the call site, suiting methods. Guard: default parameters only apply to undefined, not null, so null input still needs handling.</p>
         </div>
       </div>
@@ -344,7 +344,7 @@ Hello guest</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A function returns a value to the caller." aria-label="Play: A function returns a value to the caller.">🔊</button><span class="speak__say">A function returns a value to the caller.</span><span class="speak__gloss">A function gives a value to the caller.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A parameter is the name. An argument is the value." aria-label="Play: A parameter is the name. An argument is the value.">🔊</button><span class="speak__say">A parameter is the name. An argument is the value.</span><span class="speak__gloss">Parameter is the name. Argument is the value.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Without return, the function gives undefined." aria-label="Play: Without return, the function gives undefined.">🔊</button><span class="speak__say">Without return, the function gives undefined.</span><span class="speak__gloss">No return means undefined.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A default parameter fills a skipped argument." aria-label="Play: A default parameter fills a skipped argument.">🔊</button><span class="speak__say">A default parameter fills a skipped argument.</span><span class="speak__gloss">A default fills a skipped argument.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An arrow does not take this from the call." aria-label="Play: An arrow does not take this from the call.">🔊</button><span class="speak__say">An arrow does not take this from the call.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A pure function depends only on its arguments." aria-label="Play: A pure function depends only on its arguments.">🔊</button><span class="speak__say">A pure function depends only on its arguments.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A function returns a value to the caller." aria-label="Play: A function returns a value to the caller."><span aria-hidden="true">🔊</span></button><span class="speak__say">A function returns a value to the caller.</span><span class="speak__gloss">A function gives a value to the caller.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A parameter is the name. An argument is the value." aria-label="Play: A parameter is the name. An argument is the value."><span aria-hidden="true">🔊</span></button><span class="speak__say">A parameter is the name. An argument is the value.</span><span class="speak__gloss">Parameter is the name. Argument is the value.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Without return, the function gives undefined." aria-label="Play: Without return, the function gives undefined."><span aria-hidden="true">🔊</span></button><span class="speak__say">Without return, the function gives undefined.</span><span class="speak__gloss">No return means undefined.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A default parameter fills a skipped argument." aria-label="Play: A default parameter fills a skipped argument."><span aria-hidden="true">🔊</span></button><span class="speak__say">A default parameter fills a skipped argument.</span><span class="speak__gloss">A default fills a skipped argument.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="An arrow does not take this from the call." aria-label="Play: An arrow does not take this from the call."><span aria-hidden="true">🔊</span></button><span class="speak__say">An arrow does not take this from the call.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A pure function depends only on its arguments." aria-label="Play: A pure function depends only on its arguments."><span aria-hidden="true">🔊</span></button><span class="speak__say">A pure function depends only on its arguments.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
