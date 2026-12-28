@@ -2,172 +2,253 @@
 title: "Bulkheads"
 slug: bulkheads
 section: system-design
-description: "Thread pool aur semaphore isolation se slow dependencies ka blast radius rokna aur cascading failures se bachna."
+description: "Per-dependency thread-pool aur semaphore bulkheads, Little's-law sizing, bounded queues aur rejection, aur connection-pool isolation."
 tags: ["bulkhead","pool","permits"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Ship mein watertight compartments (bulkheads) isliye hote hain taaki ek hisse mein paani bharne par poora jahaz na doobe. Microservices mein agar aapki saari downstream calls ek hi shared thread pool ya HTTP connection pool use karein, toh ek slow payment provider poore service ke 100 threads block kar sakta hai. Jab saare threads wahan phans jaate hain, toh healthy `/search` aur `/catalog` endpoints bhi 503 dene lagte hain. Bulkhead pattern har dependency ko alag capacity budget deta hai taaki ek dependency slow hone par baaki features normal chalte rahein.
+Ship ka hull paani-band compartments (bulkheads) mein banta hota hai: ek bhare toh baaki sookhe. Shared thread pool wale server mein compartments nahi: ek slow payment provider saare threads pakad leta hai, phir healthy search/health checks bhi fail hote hain.
+
+Bulkhead har dependency ko threads/permits ka apna limited hissa deta hai, taaki failure apne compartment mein rahe — har us service mein jo bahar ki dependencies call karti hai.
 
 ## Definition
 
-Bulkhead ek fault-isolation pattern hai jo shared resources (threads, connections, CPU, ya memory) ko alag-alag compartments mein baant ta hai taaki ek failing dependency baaki system ko starve na kare.
+**Bulkhead** shared resource (threads, concurrent calls, connections) ko har dependency/workload ke bounded pools mein baant-ta hai. Ek pool bhare toh sirf usi ki extra calls reject/queue hoti hain; baaki apna hissa rakhti hain. Example: payments max 16 concurrent calls, search 30 — payment stall search ke 30 nahi le sakta.
 
-Do common implementations hain: (1) **Thread-pool bulkhead**, jahan har downstream dependency ko alag fixed worker thread pool milta hai, aur (2) **Semaphore bulkhead**, jahan in-flight concurrent calls ko ek atomic counter (`maxConcurrentCalls`) se cap kiya jaata hai bina extra thread context-switch ke.
+### Slow dependencies pools kyun khaati hain: Little's law
 
-Little's Law (`L = λ * W`) batata hai ki kyun slow dependencies pools bhar deti hain: agar concurrency `L` arrival rate `λ` aur latency `W` ka product hai, toh latency 20 ms se 5,000 ms (250x) hone par threads 250x zyada der tak busy rehte hain aur shared pool turant bhar jaata hai.
+Little's law kehta hai average concurrency L = λ × W, jahan λ arrival rate aur W har call ka average samay hai. Payments 40 requests per second aur 50 ms latency par L = 40 × 0.05 = 2 concurrent calls maangta hai. Provider bigde aur calls 2-second timeout tak jaayein toh L = 40 × 2 = 80. Traffic nahi badha; sirf dheemepan ne pakde hue threads 40 guna kar diye.
 
-Requirement yeh hai: ek slow external dependency ke dauran bhi unrelated healthy endpoints apna normal throughput aur p99 latency maintain karein.
+Shared 60-thread pool mein woh 80 chahe hue slots saare 60 le lete hain aur baaki queue karte hain. Search ko sirf 300 × 0.02 = 6 concurrent calls chahiye, lekin use ek bhi nahi milta, kyunki payments sab pakde hue hai. Yeh chain — slow dependency, pakde threads, queueing, timeouts, retries se aur load, upstream pools bharna — **cascading failure** hai. Bulkhead ise pehle step par todta hai: payments 16 par cap, har call 2 second ki toh zyada se zyada 16 / 2 = 8 payment calls per second complete, baaki 32 per second tez reject, aur search chalta rehta hai.
+
+### Bulkhead ka size
+
+Size support karne wale rate aur latency se rakho: permits ≈ target λ × p99 latency, plus headroom. Payments 40 per second aur 250 ms p99 par 10 chahiye, toh 16 permits headroom dete hain. Mean latency se size pool chhota kar deta hai, kyunki slow-tail calls permits sabse lambi pakadti hain.
+
+Phir total host limits — threads, memory, file descriptors, downstream capacity — se check karo. Ek thread ka reserved stack aam taur par 512 KB se 1 MB hota hai (configurable, saara resident nahi), toh 100 pool threads heap se pehle lagbhag 50–100 MB reserve karte hain.
+
+### Semaphore bulkhead banam thread-pool bulkhead
+
+**Semaphore bulkhead** counter hai: call permit lekar shuru, baad mein wapas. Caller thread kaam karta hai — overhead kam, extra queue nahi. Pakad: atki call ko koi chhod nahi sakta; client timeout na maane toh caller thread/permit pakde rehte hain. Bharosemand client timeouts wali calls ke liye sahi hai.
+
+**Thread-pool bulkhead** dependency ko dedicated threads/bounded queue deta hai. Caller timeout par intezaar chhod sakta hai; blocking kaam caller threads se alag. Keemat: threads, queueing delay, context switches. Trap: `Future` timeout task rukne ki guarantee nahi, khaas kar interrupts na maane toh.
+
+### Queue bounds aur rejection
+
+Bulkhead queue ka intezaar tabhi kaam ka hai jab call deadline se pehle khatam ho sake. 16 threads har ek 2 second busy hon toh throughput 8 per second hai; 32 queued calls mein aakhri lagbhag 4 second intezaar karti hai — 2-second timeout se aage. Aisi queue failure der karti hai. Queue chhoti ya zero rakho, extra ko `Retry-After` ke saath 503 tez reject karo.
+
+Rejection policy matter karti hai. Abort (throw / 503) dikhai dete hue fail karta hai aur pool bachata hai. Caller-runs load upstream dhakelta hai lekin isolation aadha tod deta hai, kyunki caller threads phir kharch hote hain. Discard kaam chupchaap girata hai, sirf wahan theek jahan loss harmless ho, jaise kuch telemetry. `ThreadPoolExecutor` ka trap bhi yaad rakho: unbounded queue ke saath pool aam taur par core size se aage nahi badhta, kyunki tasks naye threads trigger karne ki jagah queue hoti hain — toh unbounded queue ke saath bada maximum pool size zyada-tar sajawat hai.
+
+### Per-dependency pools aur connection pools
+
+Har important dependency ko apna bulkhead do: payments, search aur recommendations alag fail hoti hain, toh ek budget share na karein. Milti-julti kam-risk dependencies threads bachane ke liye pool share kar sakti hain.
+
+Connections ko bhi bulkheads chahiye. Batch/checkout ek 50-connection pool share karein toh reporting saare 50 pakad checkout bhooka rakh sakti hai; alag pools (40 checkout, 10 batch) nuksaan cap karte hain. Par pools per instance multiply hote hain: 10 × 20 = 200 connections, database limit 150. Per-instance pool total limit ÷ instance count, headroom ke saath rakho.
+
+### Trade-offs
+
+| Row | Shared pool | Semaphore bulkhead | Thread-pool bulkhead | Alag connection pools |
+| --- | --- | --- | --- | --- |
+| Kya cap karta hai | Dependency ke hisaab se kuch nahi | Har dependency ki concurrent calls | Har dependency ke threads + queue | Har workload ki DB connections |
+| Overhead | Sabse kam | Ek counter; lagbhag zero | Threads, queue, context switches | Tune karne ko zyada pools |
+| Atki call | Shared threads pakadti hai | Caller thread + permit pakadti hai | Pool thread pakadti hai; caller intezaar chhod sakta hai | Timeout tak connection pakadti hai |
+| Kab use karein | Chhoti services, ek dependency | Timeout-guarded client calls | Blocking ya CPU-heavy dependency kaam | Ek database par checkout banam batch |
+| Aam galti | Ek slow dependency sabko bhooka rakhti hai | Bina asli timeout wala client | Badi queue failure der karti hai; task interrupt nahi maanta | Instances × pool size DB limit se aage |
+
+Chunein: aam timeout-guarded HTTP calls par semaphore, blocking/CPU isolation par thread-pool, ek database par ladte workloads par alag connection pools. Shared pool sirf tab jab asal mein ek hi dependency ho.
+
+### Failure modes aur unke ilaaj
+
+**Shared pool se cascading failure.** Ek slow dependency saare threads pakadti hai; healthy endpoints queue, timeout, aur retries load badhati hain. Ilaaj: per-dependency bulkheads, tight timeouts, aur circuit breaker (circuit-breaker chapter) taaki tooti dependency ki calls jaldi ruken.
+
+**Badi queue, der se failure.** Queued calls deadline ke baad intezaar karti hain, phir un jawabon par capacity kharch karti hain jo koi nahi chahta. Ilaaj: queue ko deadline ke hisaab se baandho, ya queue rakho hi mat aur `Retry-After` ke saath 503 tez reject karo.
+
+**Bina enforced timeout wala semaphore.** Permits atki calls mein leak hote hain aur dependency theek hone ke baad bhi bulkhead bhara rehta hai. Ilaaj: client mein connect aur read timeouts enforce karo, aur permit saturation aur call duration par alert karo.
+
+**Fragmentation aur khaali capacity.** Payments 16 par reject karta hai jabki search ka pool khaali hai; isolation peak utilization ghata-ti hai. Ilaaj: kuch fragmentation maano, p99 plus headroom se size rakho, saturation metrics se phir dekho.
+
+**Pool total host ya database se aage.** Mil kar theek pools threads, memory ya DB limit se aage nikal jaate hain. Ilaaj: pools aur instances ke paar total budget rakho; total load-test karo.
+
+**Chup rejection.** Bina monitor wali bulkhead-full rejections bigadti dependency chhupa deti hain. Ilaaj: rejections, active permits aur queue wait par alert rakho.
 
 ## Example
 
-Brute ka matlab pehla seedha tarika hai. Brute design mein poori API service ek hi global Tomcat/Netty worker pool (100 threads) aur ek shared HTTP connection pool use karti hai. Payment gateway hang hote hi saare 100 threads payment timeouts par wait karne lagte hain aur `/search` bhi down ho jaata hai.
+### Estimation: Little's law se sizing
 
-Better ka matlab ek step aage hai, lekin ek kharabi ke saath. Better design mein downstream calls par 5-second timeout lagaya jaata hai, par pool abhi bhi shared hai. 30 req/s ki slow payment calls (`30 * 5s = 150` concurrent slots) ab bhi poore 100-thread pool ko saturate kar deti hain.
+Payments: healthy mein 40 per second × 0.05 second = 2 concurrent calls; timeout par 40 × 2 second = 80, shared 60-thread pool se zyada. Search: 300 × 0.02 = 6. Payments ko 16 permits par cap karne se stall ke dauran 16 / 2 = 8 completions per second hote hain aur 40 − 8 = 32 per second tez reject hote hain, jabki search ka apna pool chhua nahi jaata.
 
-Optimal ka matlab per-dependency bulkheads + tight timeouts + circuit breaker hai: Payments ko max `20` concurrent permits aur `Search` ko `60` permits milte hain. Neeche diya gaya diagram isolated lanes dikhata hai.
+Pehla program yahi sizing hisaab karta hai. Output padhne se pehle degraded concurrency guess karo.
 
-:::diagram
-title: Bulkhead isolates payment slowness from search
-caption: Payments and Search use separate permit pools. When Payments saturates its 20 slots, Search keeps serving requests using its own 60 slots.
-lane: API Ingress | Payments Bulkhead (20 permits) | Payment Provider (5000 ms)
-lane: API Ingress | Search Bulkhead (60 permits) | Search Index (10 ms)
-:::
+```java BulkheadSizingDemo.java run
+// Little's law sizing: slowness, not traffic, eats the shared pool.
+public class BulkheadSizingDemo {
+    static int concurrency(int ratePerSec, int latencyMs) {
+        return ratePerSec * latencyMs / 1000; // L = lambda x W
+    }
 
-Neeche ek realistic Resilience4j / gateway bulkhead configuration contract hai:
-
-```yaml
-bulkheads:
-  payments:
-    type: semaphore
-    max_concurrent_calls: 20
-    max_wait_duration_ms: 0
-    timeout_ms: 1500
-  search:
-    type: semaphore
-    max_concurrent_calls: 60
-    max_wait_duration_ms: 10
-    timeout_ms: 300
+    public static void main(String[] args) {
+        int payHealthy = concurrency(40, 50);
+        int payDegraded = concurrency(40, 2000);
+        int search = concurrency(300, 20);
+        int sharedPool = 60;
+        int payPermits = 16;
+        int payDonePerSec = payPermits * 1000 / 2000; // permits / latency
+        System.out.println("payments healthy concurrency=" + payHealthy);
+        System.out.println("payments degraded concurrency=" + payDegraded
+            + " shared pool=" + sharedPool);
+        System.out.println("search concurrency=" + search);
+        System.out.println("bulkhead permits=" + payPermits
+            + " completed per sec=" + payDonePerSec
+            + " rejected per sec=" + (40 - payDonePerSec));
+    }
+}
 ```
 
-Jab Payments bulkhead ke saare 20 permits busy hon, toh 21st request bina wait kiye fail-fast contract return karti hai:
+**Expected output** (hand-traced; the build runs this program)
 
-```http
-POST /payments/charge HTTP/1.1
-Host: api.example.com
-
-HTTP/1.1 503 Service Unavailable
-Retry-After: 2
-X-Bulkhead-Rejected: payments
-Content-Type: application/json
-
-{"error": "BULKHEAD_FULL", "dependency": "payments", "activeCalls": 20, "maxCalls": 20}
+```output
+payments healthy concurrency=2
+payments degraded concurrency=80 shared pool=60
+search concurrency=6
+bulkhead permits=16 completed per sec=8 rejected per sec=32
 ```
 
-Ab Little's Law (`L = λ * W`) se shared pool vs isolated bulkhead ka math dekho (total capacity = 100 slots):
+Dusra program asli semaphores use karta hai, single-threaded taaki result exact ho: payments 4 concurrent calls allow karta hai, search 3, aur ek permit release hone ke baad rejected payment call succeed hoti hai.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Healthy Payments concurrency | 30 req/s * 0.1s (100 ms) | `3` concurrent slots used |
-| Degraded Payments concurrency | 30 req/s * 5.0s timeout | Needs `150` slots (exceeds 100 total!) |
-| Shared pool impact on Search | Search needs 5 slots (`500 req/s * 0.01s`) | 0 slots free -> Search drops to 0 RPS (full outage) |
-| Bulkhead (20 Payments / 60 Search) | Payments capped at 20 (`4` req/s succeed, rest `503`) | Search keeps all 60 slots -> serves 500 RPS at 10 ms |
-| Memory overhead (semaphore) | 1 atomic counter per dependency | ~64 bytes RAM, 0 context-switch cost |
+```java SemaphoreBulkheadDemo.java run
+import java.util.concurrent.Semaphore;
 
-Trade-off yeh hai: bulkhead lagane se jab Payments normal ho aur achanak 25 payment requests aayein, toh 5 requests reject ho sakti hain bhale hi Search pool khaali pada ho (kam global utilization). Lekin yahi strict wall cascading failure rokti hai aur Search, Browse, aur Health checks ko 100% up rakhti hai.
+// Semaphore bulkheads: each dependency has its own permit count.
+public class SemaphoreBulkheadDemo {
+    public static void main(String[] args) {
+        Semaphore payments = new Semaphore(4);
+        Semaphore search = new Semaphore(3);
+        int payOk = 0, payRejected = 0;
+        for (int i = 1; i <= 6; i++) {
+            if (payments.tryAcquire()) {
+                payOk++;
+            } else {
+                payRejected++; // fail fast, do not queue
+            }
+        }
+        int searchOk = 0;
+        for (int i = 1; i <= 2; i++) {
+            if (search.tryAcquire()) {
+                searchOk++;
+            }
+        }
+        System.out.println("payments accepted=" + payOk
+            + " rejected=" + payRejected);
+        System.out.println("search accepted=" + searchOk
+            + " while payments is full");
+        payments.release(); // one payment call finished
+        System.out.println("after one release, retry accepted="
+            + payments.tryAcquire());
+    }
+}
+```
+
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+payments accepted=4 rejected=2
+search accepted=2 while payments is full
+after one release, retry accepted=true
+```
 
 ## Dry run
 
-Maan lo service mein Payments ke liye `20` permits aur Search ke liye `60` permits hain. Payment provider slow hokar `5,000 ms` (5s) lene lagta hai aur `30 req/s` traffic aa raha hai. Pehle 0.7 seconds mein Payments ke saare `20` permits occupy ho jaate hain. 21st payment request `max_wait_duration_ms: 0` dekhti hai aur `0.1 ms` mein `503 BULKHEAD_FULL` return karke slot free rakhti hai.
+Pehla program: healthy mein 2 calls in flight; 2,000 ms timeout par 80, shared 60-thread pool se zyada, toh search ki 6 calls ko thread nahi milega. 16 permits ke saath 8 complete aur 32 reject per second hote hain.
 
-Isi dauran `500 req/s` Search traffic (`10 ms` latency) aata hai. Little's Law ke hisaab se Search ko sirf `500 * 0.01 = 5` concurrent permits chahiye, jo uske `60`-slot pool mein aaram se fit hota hai. Search users ko zero impact mehsoos hota hai.
+Dusra program: 4 permits ke saamne chhah koshishein 4 accept, 2 reject karti hain. Search ke apne permits se dono search calls succeed hoti hain jab payments bhara hai. Ek release ke baad retry accept hoti hai.
 
 ## Common mistakes
 
-- Saari outbound HTTP clients ke liye ek hi global connection pool ya thread pool share karna; ek slow endpoint sabko freeze kar deta hai.
-- Bulkhead ke saath `max_wait_duration_ms` ko bahut bada (jaise `5000 ms`) rakhna; caller threads queue mein wait karte-karte upstream pool bhar dete hain.
-- Sirf CPU/thread pool isolate karna aur shared DB connection pool bhool jaana; agar ek noisy tenant saare Postgres connections le le, toh wahan bhi bulkhead chahiye.
-- Bulkhead saturation par metrics aur alerts na lagana; `BULKHEAD_FULL` rejections turant downstream degradation dikhate hain.
+- Har dependency ke liye ek shared thread ya connection pool, taaki sabse slow wali sabki availability tay kare.
+- Permits p99 ki jagah mean latency se size karna, phir hairaan hona ki pool slow tail par kyun saturate hota hai.
+- Badi bulkhead queue jiska intezaar call deadline se aage hai, tez rejection ko der se failure mein badal kar.
+- Bina enforced timeout wale client ke chaaron or semaphore bulkhead, taaki atki calls permits hamesha pakdein.
+- Caller-runs rejection jo chupchaap un caller threads ko kharch kare jinhe bulkhead bachana tha.
+- Har pool akela size karna jabki pools aur instances ka total host threads ya database connection limit se aage hai.
 
 ## Summary
 
-- **Blast radius isolation.** Bulkhead har dependency ko alag thread ya semaphore pool deta hai taaki ek slow provider poora app na giraye.
-- **Little's Law math.** `30 req/s * 5s` timeout = `150` slots; shared 100-slot pool mein yeh Search ko bhi 0 RPS par gira deta hai, jabki 20-slot bulkhead Search ke 60 slots bachaata hai.
-- **Fail fast.** `max_wait_duration_ms: 0` rakhne se 21st call turant `503 BULKHEAD_FULL` dekar caller threads free rakhti hai.
-- **Thread pool vs semaphore.** Semaphore bulkhead ~0 overhead deta hai (non-blocking/timeout-guarded calls ke liye); thread pool strict CPU/blocking isolation deta hai.
-- **Utilization trade-off.** Strict pools idle capacity share nahi karte, par cascading outages rokne ke liye yeh keemat zaroori hai.
+- **Compartments failure rokte hain.** Per-dependency pools cap karte hain ki ek slow dependency service ka kitna hissa pakad sakti hai.
+- **Little's law saturation samjhata hai.** Payments latency timeout tak jaane par 40 × 0.05 = 2 se 40 × 2 = 80 concurrent calls ho jaata hai, traffic badhe bina.
+- **p99 plus headroom se size rakho.** Permits ≈ target rate × p99 latency; phir pools aur instances ka total host aur database limits se check karo.
+- **Semaphore sasta hai, thread pool alag karta hai.** Semaphores ko enforced client timeouts chahiye; thread pools threads aur queue delay lete hain, aur intezaar karta caller timeout ho jaaye toh task rukna zaroori nahi.
+- **Tez, dikhai dete hue reject karo.** Chhoti ya zero queues, `Retry-After` ke saath 503, aur rejections par alerts deadline ke baad chup queueing se behtar hain.
 
-Agla chapter real-time chat architecture dekhta hai jahan persistent WebSocket connections aur fanout scale kiye jaate hain.
+Agla, observability chapter un metrics aur alerts ko dekhta hai jo bulkhead bharna dikhate hain.
 
 ## Practice
 
-1. Agar Payments endpoint par `30 req/s` aa rahi hain aur downstream latency `5 seconds` ho jaaye, toh Little's Law (`L = λ * W`) se kitne concurrent slots chahiye honge?
+1. Recommendations dependency ko 60 requests per second milti hain. Healthy latency 100 ms hai; incident mein calls 1.5-second timeout tak jaati hain. Har haal mein woh kitni concurrency chahti hai, aur bulkhead 12 permits allow kare toh incident mein kitni calls per second complete aur kitni reject hongi?
 
 :::answer
-`L = 30 req/s * 5 s = 150` concurrent slots. Agar total server pool 100 threads ka hai aur koi bulkhead nahi hai, toh yeh akela endpoint poora server saturate kar dega.
+Healthy: 60 × 0.1 = 6 concurrent calls. Degraded: 60 × 1.5 = 90. 12 permits har ek 1.5 second ke saath completions 12 / 1.5 = 8 per second hain, toh 60 − 8 = 52 per second shared threads pakadne ki jagah tez reject hoti hain.
 :::
 
-2. Bulkhead configuration mein `max_wait_duration_ms: 0` rakhne ka kya fayda hai?
+2. Thread-pool bulkhead mein 10 threads hain, har call 500 ms leti hai, aur queue 40 rakhti hai. Aakhri queued call shuru hone se pehle lagbhag kitna intezaar karti hai, aur call deadline 1 second ho toh queue samajhdari hai?
 
 :::answer
-Jab bulkhead full ho, toh incoming request queue mein wait karke upstream worker threads hold nahi karti; woh turant `503 BULKHEAD_FULL` ke saath fail-fast karti hai.
+Throughput 10 / 0.5 = 20 calls per second hai, toh 40 queued calls drain hone mein lagbhag 40 / 20 = 2 second lete hain; aakhri shuru hone se pehle lagbhag 2 second intezaar karti hai, 1-second deadline se aage. Queue bahut badi hai: use itna chhota karo ki intezaar plus service deadline mein aaye, aur baaki tez reject karo.
 :::
 
-3. Thread-pool bulkhead aur semaphore bulkhead mein kya farq hai?
+3. Baarah instances har ek 25-connection database pool configure karte hain. Database total 200 connections allow karta hai. Kya galat hai, aur headroom ke liye per-instance pool size kitna ho?
 
 :::answer
-Thread-pool bulkhead har dependency ko alag OS/JVM threads deta hai (true async timeout aur CPU isolation, par context-switch aur memory overhead). Semaphore bulkhead sirf ek atomic permit counter se concurrency cap karta hai (minimal overhead, par blocking calls ko khud timeout enforce karna padta hai).
+12 × 25 = 300 sambhav connections 200 ki limit ke saamne hain, toh load par instances connect fail honge. Per instance budget: 200 / 12 ≈ 16, toh admin aur failover connections ke headroom ke liye lagbhag 12–14 per instance rakho.
 :::
 
-4. Search endpoint `500 req/s` serve karta hai aur `10 ms` (0.01s) latency leta hai. Use average kitne concurrent permits chahiye?
+4. Semaphore bulkhead sasta hote hue bhi kab galat chunav hai?
 
 :::answer
-`L = 500 * 0.01 = 5` concurrent permits. `60` permits ka bulkhead Search ko peak bursts ke liye bhi 12x headroom deta hai.
+Jab call bina enforced timeout ke block ho sakti ho, ya CPU-heavy ho: caller ka thread kaam karta hai, toh atki ya bhaari call caller threads kharch karti rehti hai. Thread-pool bulkhead woh kaam dedicated threads par alag karta hai aur caller ko intezaar chhodne deta hai, haalaanki neeche wala task interrupts na maane toh chalta reh sakta hai.
 :::
 
 ## Interview Q&A
 
 :::qa
-Bulkhead aur Circuit Breaker ek saath kaise kaam karte hain?
+Bulkhead kya hai, aur woh kaunsi failure rokta hai?
 ---
-Bulkhead concurrency ko cap karta hai (e.g., max 20 in-flight calls) taaki slow dependency threads exhaust na kare. Circuit Breaker failure rate ya timeout spike dekh kar calls ko poore tarike se open (short-circuit) kar deta hai. Bulkhead slowness se bachaata hai; Circuit Breaker failing calls rokta hai.
+Say: "Bulkhead har dependency ko threads/permits/connections ka bounded pool deta hai, ship compartments ki tarah. Yeh cascading failure rokta hai: slow dependency sirf apna pool bharti hai, extra calls reject, healthy endpoints apna hissa rakhte hain."
 :::
 
 :::qa
-Kya bulkhead sirf downstream HTTP calls ke liye hota hai?
+Bulkhead ka size kaise rakhte ho? Numbers do.
 ---
-Nahi. Bulkheads multi-tenant DB connection pools (Tenant A ko max 20 connections), Kafka consumer worker pools (high-priority vs low-priority topics), aur API Gateway routes par bhi lagaye jaate hain.
+Say: "Little's law se: permits lagbhag target rate guna p99 latency, plus headroom. 40 requests per second aur 250 ms p99 par woh 10 hai, toh main 16 allow kar sakta hoon. Latency 2-second timeout tak bigde toh dependency 80 concurrent calls chahti hai, lekin bulkhead use 16 par cap karta hai, 8 per second complete karke baaki tez reject karta hai."
 :::
 
 :::qa
-Bulkhead sizing kaise decide karte hain?
+Semaphore bulkhead ya thread-pool bulkhead?
 ---
-Little's Law se: `permits = target_RPS * expected_p99_latency_seconds` plus burst headroom (jaise 2x). Saath hi verify karo ki saare bulkheads ka sum host ke total threads/connections/RAM se kam rahe.
+Say: "Semaphore sirf permit counter hai; caller ka thread kaam karta hai, toh woh lagbhag muft hai, lekin use enforced client timeouts chahiye warna atki calls permits aur caller threads pakadti hain. Thread pool blocking ya CPU-heavy kaam dedicated threads par bounded queue ke saath alag karta hai, threads aur context switches ki keemat par — aur intezaar mein timeout hona task rukne ki guarantee nahi deta."
 :::
 
 :::qa
-Bulkhead ka main trade-off kya hai?
+Bulkhead queue chhoti ya zero kyun rakhein?
 ---
-Resource fragmentation: jab Payments idle ho aur Search par spike aaye, toh Search Payments ke unused permits nahi le sakta. Lekin yeh lower peak utilization cascading outage se bachne ke liye acceptable trade-off hai.
+Say: "Queued calls bhi purani hoti hain. 16 threads har ek 2 second lein toh throughput 8 per second hai, toh 32 queued calls shuru hone se pehle lagbhag 4 second intezaar karti hain — deadline se aage. Retry-After ke saath tez 503 rejection wali chhoti queue accept hue kaam ko bachati hai, failure der karne ki jagah."
 :::
 
 :::qa
-Shared DB connection pool mein noisy-neighbor problem bulkhead se kaise solve hoti hai?
+Bulkheads database connection pools par kaise lagte hain?
 ---
-Per-tenant ya per-priority-tier connection pools (ya PgBouncer pools) configure karke—jaise batch analytics ko max 10 DB connections aur checkout API ko 50 dedicated connections dena.
+Say: "Har workload ke alag pools: checkout ko reserved connections, batch reporting ko capped pool, taaki reporting ki bheed checkout ko bhooka na rakhe. Main total bhi check karta hoon: instances guna per-instance pool size database connection limit ke neeche headroom ke saath rahe."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke official docs hain jin par yeh course khada hai.
+Is course ke peeche ke official docs:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+1. [Semaphore (Java SE API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html)
+2. [ThreadPoolExecutor (Java SE API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)
+3. [503 Service Unavailable (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503)
+4. [Retry-After header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
 5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+6. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+7. [PostgreSQL connection settings](https://www.postgresql.org/docs/current/runtime-config-connection.html)

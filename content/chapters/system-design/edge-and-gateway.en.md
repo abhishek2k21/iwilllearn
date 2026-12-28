@@ -1,125 +1,264 @@
 ---
-title: Proxy and gateway
+title: "Edge and gateway"
 slug: edge-and-gateway
 section: system-design
-description: A path through an L4 proxy and a gateway is 3 hops, and a direct call to the fee service is 1 hop.
-tags: [proxy, gateway]
-template: concept
-code: none
+description: "CDN edge versus API gateway versus BFF: auth termination and token propagation, TLS termination, routing and versioning, aggregation cost, and why the gateway must not hold business logic."
+tags: ["gateway", "cdn", "bff", "edge"]
+code: java
 ---
 
 ## Why it matters
 
-A request often passes through several network hops before it reaches a backend service, and each hop is allowed to inspect different parts of the traffic. In a system design interview, you need to explain that separation clearly: who sees the network connection, who reads the URL path, and who validates the auth token. In a real system, an external caller hits your edge infrastructure to open a fee page, and the front-facing layer decides what can be inspected or blocked before any application code runs. In this lesson, we compare a 3-hop edge path against a 1-hop direct call. Using a baseline assumption of 2 ms per hop, that is 6 ms versus 2 ms — numbers you can easily adjust for your own network topology.
+Picture three different desks. A photocopy shop near your home keeps copies of popular forms, so you never travel to the head office. That is the CDN edge. The security desk at an office building checks your ID and tells you which floor to visit. That is the API gateway. A personal assistant who collects papers from five departments and hands you one file is a BFF, a backend built for one app. Confusing these three desks is the common interview failure.
+
+Each desk can inspect, cache, or reject, and adds latency and a failure point. In a real job: the first hop of every public API and static website.
 
 ## Definition
 
-An **L4 proxy** operates at the transport layer and only sees connection metadata: source and destination IP addresses and ports. An **L7 proxy** operates at the application layer and can read the HTTP host and URL path. An **API gateway** is an L7 entry point that goes a step further by authenticating the caller, enforcing rate limits, and then forwarding the request. Finally, a **reverse proxy** is the general term for any front-facing box that accepts external traffic and forwards it inward; whether it is L4 or L7 determines what it can inspect.
+The **CDN edge** is a network of cache servers near users. It serves copies of cacheable responses, usually static files and sometimes public API responses, and forwards misses to the origin. Its job is distance: answer close to the user.
 
-To keep the math concrete: a path from browser → L4 proxy → API gateway → fee service takes 3 hops, whereas a direct call from the browser to the fee service takes 1 hop — a difference of 2 extra hops.
+An **API gateway** is the single entry point in front of your services. It routes by host and path, terminates TLS, validates the caller's token, applies rate limits, and forwards the request. Its job is control: one door, checked once.
 
-## How it works
+A **BFF** (backend for frontend) is a backend shaped for one client, such as the mobile app or the web app. It calls several services and assembles exactly the response that one screen needs. Its job is fit: one client, one tailored response.
 
-### What each hop can inspect
+Underneath sit proxies. An **L4 proxy** sees only IP addresses and ports. An **L7 proxy** reads HTTP host and path, so it can route `/orders` and `/payments` differently. A gateway is an L7 entry point with auth and policy added; "reverse proxy" names the front-facing role, not a separate species.
 
-The 3-hop path in this lesson gives us a fixed baseline to count network overhead. First, the browser opens a TCP connection to the L4 proxy (hop 1). Next, the L4 proxy forwards that connection to the API gateway (hop 2). Finally, the gateway calls the upstream fee service (hop 3). By contrast, a direct call skips both intermediaries and hits the service in 1 hop, saving 2 hops.
+The golden rule of this chapter: **the edge serves copies, the gateway checks and routes, the BFF assembles, and business rules stay in the services that own the data.**
 
-If we assume each network hop adds 2 ms of latency, the 3-hop path takes 6 ms while the 1-hop direct path takes 2 ms. If your network has 5 ms hops instead, those same paths take 15 ms and 5 ms. Always state the hop count (3 vs 1) before multiplying by your per-hop latency assumption.
+### How it works
 
-Because the L4 proxy only inspects source/destination IPs and ports, it cannot read `/fee` or `/card` in the URL. Asking an L4 proxy to route `/fee` traffic to one backend and `/card` traffic to another is asking for application-layer data it never parses.
+### Three desks, one table
 
-The API gateway, on the other hand, terminates HTTP and sees the full path. It can route `/fee` to the fee service and `/card` to the card service, while also validating the caller's token and enforcing rate limits. While a plain L7 proxy can split traffic by path without checking auth, an API gateway centralizes both routing and security checks in one place in front of your services.
-
-### The direct path trade-off
-
-The 1-hop direct path takes only 2 ms in our baseline, saving 2 hops (4 ms). However, because the gateway is bypassed, the fee service must validate the auth token itself — and so must the card service, or any other service exposed directly to callers. You trade 2 extra hops of latency on the long path to keep authentication and rate limiting in a single place rather than duplicating them across every service.
-
-Remember that "reverse proxy" simply describes the front-facing role: if it only forwards connections by IP and port, it acts as an L4 hop; if it inspects paths and validates tokens, it acts as an API gateway. (The load-balancer spread of 4, 3, and 3 from the previous chapter still applies behind these doors; this chapter focuses on what each hop is allowed to read.)
-
-:::diagram
-title: The gate, the path, and the token
-caption: The L4 proxy sees only the connection. The gateway reads the path, checks the token, and only then calls the fee service.
-lane: college gate | path desk | fee service
-:::
-
-| | L4 proxy | L7 path | API gateway |
+| Point | CDN edge | API gateway | BFF |
 | --- | --- | --- | --- |
-| What it is | A hop that sees the connection | A hop that sees the path | An L7 hop that adds auth and a limit |
-| Syntax | address and port | host and path, such as /fee | check the token, then forward |
-| When to use | You only steer a connection | /fee and /card must split | The door must know who is calling |
-| Performance or memory | 1 of the 3 hops, no path to parse | Reads the path on its hop | The check sits on a hop inside the 3 |
-| Common pitfall | Expecting it to read /fee | Splitting the path and skipping the token | A direct call that never meets this door |
+| Main job | Serve cached copies near the user | Route, authenticate, rate-limit, terminate TLS | Assemble one screen's data for one client |
+| Sits where | Many locations worldwide, before your origin | One logical door in front of services, replicated | Behind the gateway, one per client type |
+| Sees | Cache keys: URL, headers, cookies if configured | Path, token, caller identity, quotas | The client's screen needs and several services |
+| Typical failure | Stale copy served, or miss flood to origin | Bad config or overload blocks every route | One slow service delays the whole screen |
+| Do not put here | Per-user private data under a shared cache key | Pricing, order rules, domain logic | Shared rules other clients also need |
 
-Pick the 3-hop path when the token and the limit must live once, in front. Pick the 1-hop path when each service checks the token. At 2 ms a hop the paths are 6 ms or 2 ms. At 5 ms a hop they are 15 ms and 5 ms. The spread 4, 3, and 3 belongs to the previous chapter.
+Which one should you pick? They are layers, not rivals: CDN for cacheable content, gateway as the checked door, BFF when one screen needs fan-out. A small system may need only the gateway.
+
+### Auth: termination at the gateway, propagation to services
+
+The gateway usually validates the external token: signature, expiry, issuer, audience. That is authentication, proving who the caller is. It is not the whole of authorization. Whether user 42 may see order 7, which belongs to user 99, is a data question only the order service can answer. Gateway checks identity and coarse scopes; services still check ownership and fine-grained permissions.
+
+After validating, the gateway must tell services who called. Three options, in rising strength. Forward the original token, and each service validates it again: simple, but every service needs the same validation code and keys. Strip any incoming identity headers, then set your own, such as `X-User-Id: 42`: cheap, but safe only if services accept traffic from the gateway alone, enforced by network rules or mutual TLS. Or exchange the external token for a short-lived internal token with narrower scope: strongest, and the most moving parts.
+
+The trap is header spoofing. If the gateway forwards a client-supplied `X-User-Id: admin` untouched, or a service is reachable directly, the caller simply claims an identity. So the gateway deletes inbound identity headers before setting its own, and services refuse non-gateway callers. Forwarding the raw external token everywhere also spreads a powerful credential to every service and log; prefer a narrow internal identity when the system justifies it.
+
+### TLS termination
+
+TLS termination means the encrypted connection from the client ends at the CDN or gateway, which decrypts, inspects and routes the plain HTTP request, then opens a new connection to the service. Benefits: one place for certificates, L7 routing and filtering become possible, and services are freed from per-connection crypto setup. Costs: traffic between gateway and service is plain unless you re-encrypt, and the gateway holds private keys, making it a high-value target.
+
+The honest default: terminate at the gateway, re-encrypt to services, mutual TLS when service identity matters. Full passthrough (forwarding encrypted bytes it cannot read) keeps end-to-end encryption but loses path routing, auth checks and rate limiting at that hop. Choose it only when no intermediary may see the payload, accepting the gateway then behaves like an L4 proxy.
+
+### Routing and versioning
+
+Routing matches host, path, headers or method to a service: `/v1/orders` to orders-v1, `/v2/orders` to orders-v2. Gateway versioning lets old and new clients coexist while services migrate at their own pace. Weighted routing sends, say, 5% to the new version as a canary: at 50,000 requests/s that is still 2,500 requests/s, so start smaller for risky changes. The gateway owns the route table, not version logic: what `/v2` means lives in the service. Keep route config versioned, reviewed, rolled out gradually: one bad route misdirects every caller at once.
+
+### Aggregation cost: the BFF fan-out
+
+Assembling one screen from five services is not free. Suppose the calls take 30, 50, 80, 40 and 60 ms. Sequentially they cost `30 + 50 + 80 + 40 + 60 = 260 ms`. In parallel they cost about the slowest call, 80 ms, plus gateway overhead. Parallel is the default, with a timeout per call and a partial response when a non-critical part, such as reviews, fails: show the screen without reviews instead of failing the whole screen.
+
+Tail latency also multiplies. If each of five services answers within budget 99% of the time, the chance at least one is slow is `1 - 0.99^5`, about 4.9%. The screen's p95 is decided by the slowest of five, not the average. This is why aggregation belongs in a BFF close to the services, not in the mobile app over a slow network, and why every fan-out call needs its own timeout and bulkhead.
+
+### Bottleneck and single point of failure
+
+Everything passes the gateway, so its capacity is the system's capacity. Estimate it: at 20,000 requests/s, if one gateway replica comfortably handles 5,000 requests/s under your TLS and auth load, you need 4 replicas for the traffic and at least 1 extra so losing one replica, or deploying, does not drop capacity below demand. Keep replicas stateless so any replica can take any request, autoscale on CPU and connection count, and put a load balancer in front.
+
+Subtler failures are shared fate. One bad config push can break every route, so roll config out gradually with automatic rollback. One slow downstream can exhaust the connection pool and starve healthy routes, so use per-service pools, timeouts and circuit breakers. Auth key fetching is a hidden dependency: cache signing keys, tolerate brief fetch failures with the last known keys. Retries at client and gateway multiply load; retry in one layer only, with a budget.
+
+### No business logic at the gateway
+
+Cross-cutting checks belong at the gateway: authentication, rate limiting, request IDs, payload size limits, CORS, logging. Business rules do not: discounts, order state transitions, eligibility. Gateway changes deploy to every route at once, so a pricing bug becomes a total outage. Domain rules need domain data, dragging database access into the door, and every team queues behind one gateway codebase: a god service. If a check needs the data, it belongs in the owning service; the gateway passes identity and lets it decide.
 
 ## Example
 
-The caller opens the fee window from outside.
-
-Long path: browser to L4, L4 to gateway, gateway to fee service. Count the arrows. That is 3 hops. At 2 ms each, the network time in this lesson is 6 ms. The L4 hop knows the connection and does not know that the path is `/fee`. The gateway reads `/fee`, checks the token, applies the limit, and only then calls the service.
-
-Direct path: browser to fee service. That is 1 hop and 2 ms. The service must check the token, because the gateway was not on the path. The saving is 2 hops, which is 4 ms at 2 ms each. The cost is a copied check. Drop only the L4 proxy and the path is browser to gateway to fee service, which is 2 hops and 4 ms. The token check stays, because the gateway stayed.
-
-Try it yourself. If you drop the L4 proxy and keep the gateway, how many hops are on the path from the browser to the fee service?
-
-:::answer
-2. The browser calls the gateway, and the gateway calls the fee service. The lesson time at 2 ms a hop is 4 ms. The L4 hop was the one that could not read the path, so dropping it does not remove the token check. The full long path is still 3 hops and 6 ms when the L4 proxy stays.
+:::diagram
+title: Edge, gateway, BFF, services
+caption: The CDN serves cached copies. The gateway checks the token and routes. The BFF assembles one screen from several services.
+lane: client | cdn edge | api gateway | bff | services
 :::
+
+This program is a tiny gateway: it checks the token first, strips the client-supplied identity header, and routes by path prefix. Guess each line before reading the output.
+
+```java GatewayRouter.java run
+import java.util.Map;
+
+// Gateway order: authenticate, strip spoofed headers, then route.
+public class GatewayRouter {
+    static Map<String, String> routes = Map.of(
+            "/v1/orders", "orders-v1",
+            "/v2/orders", "orders-v2",
+            "/v1/payments", "payments-v1");
+
+    static void handle(String path, String tokenUser, String spoofedHeader) {
+        if (tokenUser == null) {
+            System.out.println(path + " -> 401 no valid token");
+            return;
+        }
+        // spoofedHeader is deleted here; identity comes from the token only.
+        for (Map.Entry<String, String> route : routes.entrySet()) {
+            if (path.startsWith(route.getKey())) {
+                System.out.println(path + " -> " + route.getValue()
+                        + " user=" + tokenUser);
+                return;
+            }
+        }
+        System.out.println(path + " -> 404 no route");
+    }
+
+    public static void main(String[] args) {
+        handle("/v1/orders/7", "42", "admin");
+        handle("/v2/orders/7", "42", null);
+        handle("/v1/payments/9", "7", null);
+        handle("/v1/orders/7", null, "admin");
+        handle("/admin", "42", null);
+    }
+}
+```
+
+**Expected output**
+
+```output
+/v1/orders/7 -> orders-v1 user=42
+/v2/orders/7 -> orders-v2 user=42
+/v1/payments/9 -> payments-v1 user=7
+/v1/orders/7 -> 401 no valid token
+/admin -> 404 no route
+```
+
+The second program prices a BFF fan-out: five service calls, sequential versus parallel, one failure with a partial response, and the tail-latency math.
+
+```java AggregationDemo.java run
+// BFF fan-out: parallel calls, partial failure, tail latency.
+public class AggregationDemo {
+    public static void main(String[] args) {
+        String[] services = {"profile", "orders", "offers", "reviews", "wallet"};
+        int[] latencyMs = {30, 50, 80, 40, 60};
+
+        int sequential = 0;
+        int slowest = 0;
+        for (int ms : latencyMs) {
+            sequential += ms;
+            slowest = Math.max(slowest, ms);
+        }
+        System.out.println("sequential: " + sequential + " ms");
+        System.out.println("parallel: " + slowest + " ms + 5 ms overhead = "
+                + (slowest + 5) + " ms");
+
+        for (int i = 0; i < services.length; i++) {
+            if (services[i].equals("reviews")) {
+                System.out.println(services[i] + ": timeout, show fallback");
+            } else {
+                System.out.println(services[i] + ": ok in " + latencyMs[i] + " ms");
+            }
+        }
+        double slowChance = (1 - Math.pow(0.99, services.length)) * 100;
+        System.out.printf("chance at least one of %d is slow: %.1f%%%n",
+                services.length, slowChance);
+    }
+}
+```
+
+**Expected output**
+
+```output
+sequential: 260 ms
+parallel: 80 ms + 5 ms overhead = 85 ms
+profile: ok in 30 ms
+orders: ok in 50 ms
+offers: ok in 80 ms
+reviews: timeout, show fallback
+wallet: ok in 60 ms
+chance at least one of 5 is slow: 4.9%
+```
+
+## Dry run
+
+In the router, `/v1/orders/7` with token user 42 matches the `/v1/orders` prefix and forwards as user 42; the spoofed `admin` header never reaches the service. The same path under `/v2` lands on orders-v2, which is versioning by route. Without a token the request stops at 401 before routing, and `/admin` matches no prefix, so 404. One caution: prefix matching must respect path segments in real config, or `/v1/ordersXYZ` could match `/v1/orders`.
+
+In the fan-out, sequential calls add to 260 ms, while parallel calls wait only for the slowest, offers at 80 ms, plus 5 ms overhead: 85 ms. Reviews times out and the screen renders with a fallback instead of failing. And with each service inside budget 99% of the time, about 4.9% of screens still wait on a slow call.
 
 ## Common mistakes
 
-- Asking the L4 proxy to route `/fee` and `/card`. It sees the connection, not the path.
-- Calling 6 ms a measured page load. It is 3 hops times a lesson time of 2 ms. At 5 ms a hop the same path is 15 ms.
-- Putting the token check in every service and also in the gateway, then giving two different answers.
-- Drawing the load-balancer spread again. That chapter already printed 4, 3, and 3.
-- Adding a separate proxy box when the L4 hop or the gateway is already that box.
+- Calling the CDN, gateway and BFF by one name, then putting caching, auth and screen assembly in whichever box was drawn first.
+- Validating the token at the gateway and skipping authorization in services, so any logged-in user can read another user's order by changing the ID.
+- Forwarding client-supplied identity headers, or leaving services directly reachable, which makes the gateway check decorative.
+- Terminating TLS at the gateway and sending plain HTTP onwards without deciding that the internal network is trusted.
+- Putting pricing or eligibility rules in the gateway, coupling every route's deployment to one codebase.
+- Sequential fan-out in the BFF, or parallel fan-out with no per-call timeout, so one slow service sets the screen latency.
+- One gateway replica, or config pushed everywhere at once, turning the door into a single point of failure.
 
 ## Summary
 
-- **Three hops.** Browser, L4 proxy, gateway, and fee service are 3 hops on the long path, and at 2 ms each that is 6 ms.
-- **One hop.** A direct call to the fee service is 1 hop and 2 ms, and the service checks the token. The extra hops are 2, which is 4 ms.
-- **L4.** That hop sees the address and the port. It does not read `/fee` or `/card`.
-- **Gateway.** It reads the path, checks the token, applies a limit, and then forwards. A plain L7 split can skip the token.
-- **Assumption.** At 2 ms a hop the paths are 6 ms and 2 ms. At 5 ms they are 15 ms and 5 ms. The spread 4, 3, and 3 stays in the previous chapter.
+- **Three desks, three jobs.** CDN edge serves copies near users, the gateway checks and routes at one door, the BFF assembles one client's screen.
+- **Auth splits in two.** The gateway authenticates and propagates a trustworthy identity, stripping spoofed headers; services still authorize against their own data.
+- **TLS termination is a trade.** Terminate and re-encrypt for routing and checks; passthrough keeps end-to-end encryption and loses L7 control.
+- **Aggregation costs tail latency.** Five calls at 30 to 80 ms cost 260 ms sequentially, about 85 ms in parallel, and about 4.9% of screens still hit a slow call.
+- **The gateway is shared fate.** Stateless replicas with headroom, gradual config rollout, per-service pools and timeouts, and no business logic in the door.
 
-The next chapter is the rate limit itself: a cap on how many requests one caller may make in a window of time.
+Next, the rate-limiter-design chapter covers the counter behind the gateway's limit check.
 
 ## Practice
 
-1. What may the L4 hop read on the fee call, and what is it missing?
+1. A BFF calls four services taking 20, 90, 45 and 70 ms. What is the sequential cost, the parallel cost before overhead, and what should happen if the 90 ms call is for recommendations and times out?
 
 :::answer
-It may read the addresses and the ports, the connection. It does not read `/fee` or `/card`. A split between the fee service and the card service needs a hop that sees the path, which in this lesson is the gateway. On the long path that L4 hop is 1 of the 3, and the whole path is 6 ms at 2 ms a hop.
+Sequential: `20 + 90 + 45 + 70 = 225 ms`. Parallel: about the slowest call, 90 ms, plus overhead. Recommendations are non-critical, so return a partial response with an empty or cached recommendations section instead of failing the screen, and give that call its own short timeout.
 :::
 
-2. Why is the direct path 2 ms in this lesson, and what did you give up?
+2. Your gateway sets `X-User-Id` from the token, but the order service also accepts direct internal calls from any pod. A teammate says the header is safe because only the gateway sets it. What is wrong, and what two fixes close it?
 
 :::answer
-One hop times 2 ms is 2 ms. You gave up the single door. The fee service must check the token itself, and so must any other service a caller can reach directly. The long path spends 2 extra hops so that check lives once. Those 2 hops are 4 ms at 2 ms each. At 5 ms a hop the direct path would be 5 ms and the long path 15 ms.
+Any pod, or an attacker who reaches one, can call the order service directly with a forged `X-User-Id: admin`; nothing proves the gateway set it. Close it by accepting traffic only from the gateway (network policy or mutual TLS with gateway identity), and by having the gateway strip inbound identity headers so clients cannot inject them through the front door either. A signed internal token is the stronger version.
+:::
+
+3. Traffic is 50,000 requests/s and you canary a new orders version at 2%. How many requests/s hit the new version, and why might you still start at 0.1%?
+
+:::answer
+`50,000 x 0.02 = 1,000 requests/s`. That is already a large blast radius if the new version corrupts data or crashes under load. Starting at 0.1%, about 50 requests/s, still gives real traffic signals while limiting damage, then raise the weight in steps with automatic rollback on error rate.
 :::
 
 ## Interview Q&A
 
 :::qa
-What is the difference between L4 and L7 here?
+CDN edge, API gateway, BFF: what is the difference?
 ---
-L4 sees the connection, the addresses and the ports, and can forward that connection. It does not see `/fee`. L7 sees the host and the path, so it can send `/fee` and `/card` to different services. In this lesson the gateway is the L7 hop that also checks a token and applies a limit. The long path that includes an L4 proxy and that gateway is 3 hops, which is 6 ms at 2 ms a hop.
+Say: "The CDN edge serves cached copies close to the user. The API gateway is the checked door: TLS termination, token validation, rate limits and routing. A BFF sits behind the gateway and assembles one client's screen from several services. They are layers, not alternatives."
 :::
 
 :::qa
-Where do 6 ms and 2 ms come from?
+If the gateway validates the token, do services still check anything?
 ---
-This lesson sets each hop at 2 ms, an assumption, separate from a measured ping. The long path has 3 hops, so 3 times 2 is 6 ms. The direct path has 1 hop, so it is 2 ms. The extra hops are 2, which is 4 ms. If you set the hop to 5 ms, the same paths are 15 ms and 5 ms. Say the hop count before the product. Dropping only the L4 proxy leaves 2 hops.
+Say: "Yes. The gateway authenticates who the caller is and propagates that identity, stripping any client-supplied identity headers. The service still authorizes against its data, for example that this user owns this order. Skipping that is how ID-changing attacks work."
 :::
 
 :::qa
-Why put auth on the gateway?
+Where do you terminate TLS, and why?
 ---
-So the token is checked once, in front of the fee service and the card service. A direct call of 1 hop skips that door, and each service must check the token or a caller walks past it. The cost of the single door is the extra hops, 2 in this lesson, and 4 ms at 2 ms each. The limit can sit on that same door. The next chapter asks which machine remembers the count. This chapter does not redo the spread of 4, 3, and 3.
+Say: "At the gateway, then re-encrypt to services, with mutual TLS when service identity matters. Termination enables path routing, auth and rate limiting in one place. Passthrough keeps end-to-end encryption but the gateway can no longer read the request, so it loses those controls."
 :::
 
 :::qa
-What is a reverse proxy in this lesson?
+How do you stop the gateway becoming a bottleneck or single point of failure?
 ---
-It is the box in front that forwards inward. With only the connection, it is the L4 hop. With the path and a token check, it is the gateway. The load balancer chapter already printed 4, 3, and 3. This chapter says what each hop may read, and it prices the long path at 6 ms when each hop is 2 ms.
+Say: "Stateless replicas behind a load balancer, sized with headroom: 20,000 requests a second at 5,000 per replica needs four replicas plus at least one spare. I also roll config out gradually, use per-service connection pools and timeouts, and cache auth signing keys."
 :::
+
+:::qa
+What must never go in the gateway?
+---
+Say: "Business logic: pricing, eligibility, order rules. Gateway deploys hit every route at once, and domain rules need domain data. The gateway does cross-cutting checks, authentication, rate limits, request IDs, and passes identity to the service that owns the decision."
+:::
+
+## Problems
+
+Official docs behind this chapter:
+
+1. [CloudFront introduction](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
+2. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
+3. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+4. [TLS 1.3 (RFC 8446)](https://www.rfc-editor.org/rfc/rfc8446.html)
+5. [JWT (RFC 7519)](https://www.rfc-editor.org/rfc/rfc7519.html)

@@ -2,156 +2,247 @@
 title: "WebSockets, SSE and long polling"
 slug: realtime-transports
 section: system-design
-description: "10s mein har 2s pe short polling 4 requests barbaad karti hai; long polling 3 events pe 3 holds leti hai, jabki SSE 1 stream aur WebSocket 2-way frames deta hai."
+description: "WebSocket banam SSE banam long polling, connection aur heartbeat hisaab, sticky sessions banam pub/sub fanout, reconnect backoff, ordering, aur proxy idle timeouts."
 tags: [websocket, sse, polling]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Jab client live receipt status, chat room, ya score feed dekh raha ho, to server ko bina page refresh kiye updates bhejne hote hain. Har kuch second mein polling karne se API par khali responses ki baadh aa jaati hai; persistent connection khula rakhne se proxies, load balancers, aur connection pools ka behavior badal jaata hai. Is lesson ke model mein—`10`-second ki window aur `1` event—har `2` second par short polling `5` requests bhejti hai (`4` bekaar), long polling `3` events ke liye `3` held requests kholti hai, aur Server-Sent Events (SSE) sabhi `3` events `1` HTTP response par bhejti hai.
+Delivery status refresh karke dekhna parcel ke liye baar-baar darwaze jaane jaisa hai: zyada-tar chakkar khaali, parcel dekhne ke turant baad bhi aa sakta hai. Realtime transports baar-baar checking ko ek connection se badalte hain jisse server kuch hote hi push kare.
+
+Keemat: khule connections memory, file descriptors, load-balancer slots pakadte hain — chat, notifications, live scores, order tracking, streaming responses mein dikhta hai.
 
 ## Definition
 
-Realtime transports protocol ki complexity aur bekaar requests ya directionality ke beech trade-off karte hain:
+**Realtime transport** pehle page load ke baad client/server updates ka tareeka hai. Chaar chunav direction, barbaad requests, operational keemat mein alag hain. Example: teen order events (paid, packed, shipped) polling se, teen held long-polls se, ek SSE stream se, ya ek WebSocket se aa sakte hain.
 
-- **Short polling:** Client ek fixed timer (`every 2 s`) par normal `GET` bhejta hai. Simple aur stateless hai, par events kam hon to `5` mein se `4` requests khali lautati hain aur updates poll interval tak delay hote hain.
-- **Long polling:** Client `GET` bhejta hai jise server tab tak hold karta hai jab tak event na aaye ya timeout (`30 s`) na ho, phir client turant naya hold kholta hai. `3` events ke liye `3` lagataar held requests lagti hain, aur holds ke beech gap mein events buffer karne padte hain.
-- **Server-Sent Events (SSE):** Client `1` HTTP connection (`Accept: text/event-stream`) kholta hai, aur server usi ek response par `data:` lines stream karta rehta hai. Yeh sirf ek-tarfa (server -> client) hai.
-- **WebSockets:** HTTP `101 Switching Protocols` upgrade se shuru hota hai, phir ek full-duplex binary/text frame channel ban jaata hai jahan client aur server dono ek saath messages bhej sakte hain.
+### Chaar transports
+
+**Short polling:** client timer par normal GET bhejta hai, maano har 2 second. Simple aur stateless hai, lekin events kam hon toh zyada-tar responses "kuch nahi badla" kehte hain, aur update poore interval tak ruk sakta hai.
+
+**Long polling:** server GET ko event aane ya timeout (maano 30 second) tak khula rakhta hai; client turant agla hold kholta hai. Teen events matlab lagbhag teen held requests, plus holds ke beech ka gap jahan events buffer ya cursor se replay na hon toh miss ho jaate hain.
+
+**Server-Sent Events (SSE):** ek HTTP request (`Accept: text/event-stream`), aur server usi response par `data:` lines stream karta hai. Bilkul one-way hai; client actions normal POSTs se hote hain. Browser khud reconnect karke `Last-Event-ID` bhejta hai, taaki server buffer se replay kar sake.
+
+**WebSockets:** HTTP upgrade (`101 Switching Protocols`) text ya binary frames ka full-duplex channel ban jaata hai. Yeh chat, multiplayer state aur collaborative editing ke liye sahi hai. Keemat: browser ka built-in reconnect ya replay nahi, woh aapko banana padta hai.
+
+### Connections scale karna: per connection memory
+
+Khaali connection muft nahi hota: kernel buffers, TLS state aur application state chahiye. Exact number stack se badalta hai, toh use measure karne wala assumption maano, constant nahi. Maano 16 KB per connection hai; toh 200,000 connections ko sirf state ke liye 3,125 MiB chahiye.
+
+Ek node surakshit 25,000 connections rakhe toh 200,000 / 25,000 = 8 nodes, plus ek node girne ka headroom. File-descriptor limits per node connections plus outbound connections se zyada hon. Per-connection outbound queues bhi baandho, warna padhna band karne wala slow consumer memory badhata hai.
+
+### Sticky sessions banam pub/sub fanout
+
+Sockets stateful hote hain: node 1 par user A ko node 2 ka message tabhi milega jab kuch use paar le jaaye. **Sticky sessions** client ko ek node par pin karti hain, jo in-memory session state mein madad karta hai, lekin cross-node messages nahi pahunchaati aur rebalancing aur deploys se ladti hain.
+
+Aam jawab **pub/sub backplane** hai: nodes har message channel par ek baar publish karte hain (example Redis Pub/Sub), subscribed nodes ko copy milti hai, aur har node sirf apne local members ko deta hai. 5,000-member room 20 messages per second par kinaron par 100,000 deliveries per second maangta hai, lekin backplane par per message per subscribed node ek publish jaata hai. Redis Pub/Sub kuch store nahi karta, toh disconnected clients messages miss karte hain; replay ke liye sequence ids wala stored stream ya log chahiye. Presence expiries ke saath rakho, kyunki crashed nodes purani entries chhodte hain.
+
+### Heartbeat, idle timeouts aur reconnect storms
+
+Proxies aur load balancers khaali dikhne wale connections band kar dete hain. Timeout product aur configuration se badalta hai — 60 second ek aam default example hai, universal value nahi — toh har hop check karo: client, CDN, load balancer, reverse proxy, server. Har 25 second heartbeat bytes behata rakhta hai 60-second window ke andar. SSE comment line (`: ping`) use karta hai; WebSockets ping/pong frames. Buffering proxy bhai-trap hai: response buffer karne wala proxy SSE events rok sakta hai, toh streaming responses par buffering band karo (example nginx par `X-Accel-Buffering: no`) aur no-cache headers rakho.
+
+Heartbeats scale par keemat lete hain: 200,000 connections har 25 second ping karein toh poore fleet mein 8,000 pings per second. Sabse chhote idle timeout se surakshit neeche sabse lamba interval chuno; chhota interval maut jaldi pakadta hai lekin load aur battery drain badhata hai.
+
+Reconnects thundering herd hain: 25,000-client node gire, sab ek second mein retry karein toh bache nodes par 25,000 koshishein ek saath. Jitter wala exponential backoff phailata hai: 1, 2, 4, 8 second, 30 cap tak dugna, har intezaar randomised (full jitter). 25,000 reconnects 30 second mein average ~833/second. Server retry hint (SSE `retry:`) aur `Retry-After` wala 503 bhi de sakta hai.
+
+### Ordering aur miss hue events
+
+Ek TCP connection bytes order mein deta hai, toh ek stream ke frames order mein aate hain. Yeh reconnects aur multiple publishers par khatam ho jaata hai: global order tabhi hai jab aap banayein, aam taur par badi keemat par. Room ke hisaab se order rakho: per channel monotonic sequence id, clients last-seen rakhein, duplicates giraayein, aur gap par replay maangein. SSE `Last-Event-ID` khud bhejta hai; WebSocket clients apna last sequence khud bhejte hain. Replay ke liye server-side buffer chahiye, clients kitni der bahar reh sakte hain us hisaab se size rakho.
+
+### Trade-offs
+
+| Row | Short polling | Long polling | SSE | WebSocket |
+| --- | --- | --- | --- | --- |
+| Direction | Client poochta, server jawab deta hai | Client poochta, server jawab rokta hai | Sirf server se client | Dono taraf, frames |
+| 3 events ki requests | Interval par; bahut khaali | Lagbhag 3 held requests | 1 khula response | 1 upgraded connection |
+| Reconnect aur replay | Agla poll; stateless | Client phir kholta hai; cursor chahiye | Browser auto-reconnect, `Last-Event-ID` | Reconnect aur replay aap banate ho |
+| Binary data | Normal HTTP bodies | Normal HTTP bodies | Sirf text | Text aur binary frames |
+| Kab use karein | Kam updates, sabse simple clients | Sakht proxies, purane clients | Notifications, feeds, token streaming | Chat, games, collaborative editing |
+| Aam galti | Scale par khaali responses barbaad | Holds ke gap mein events miss | Stream par client messages bhejna | One-way feeds ke liye chun-na; heartbeat bhoolna |
+
+Chunein: server-se-client par SSE, client bhi low-latency stream kare toh WebSockets, proxies streams/upgrades rokein toh long polling, updates kam/simplicity jeete toh hi short polling.
+
+### Failure modes aur unke ilaaj
+
+**Proxy ya load-balancer idle timeout.** Shaant connections beech stream mein band hote hain aur clients ko random drops dikhte hain. Ilaaj: raaste ke sabse chhote idle timeout se neeche heartbeat, aur har hop ki setting verify karo, default mat maano.
+
+**Reconnect thundering herd.** Node failure ya deploy dasiyon hazaar clients ek saath wapas bhejta hai. Ilaaj: full jitter ke saath exponential backoff, server retry hints, deploys par dheere connection draining, aur ek node bhar ke clients ka headroom.
+
+**Slow consumer.** Ek client padhna band karta hai aur uski outbound queue memory khaati hai ya doosron ko rokti hai. Ilaaj: bounded per-connection queues, peeche reh gaye clients ko drop ya disconnect karo, aur ek socket ko shared writer block na karne do.
+
+**Reconnect ke baad miss ya duplicate events.** Gap mein hue events kho jaate hain, ya replay dikhaye hue phir bhejta hai. Ilaaj: per-channel sequence ids, client last-seen tracking, duplicate girana, gap par bounded buffer se replay.
+
+**Sticky-session bheed.** Pin hue clients nodes asantulit karte hain aur draining rokte hain. Ilaaj: phir ban sakne wala connection state, pub/sub delivery, dheere draining.
+
+**Fanout visphot.** Bada room har message ko hazaaron deliveries banata hai. Ilaaj: channel par ek baar publish karo, locally do, jahan allowed ho rapid updates jodo, bahut bade rooms shard karo.
 
 ## Example
 
-Interview mein **brute**, **better**, aur **optimal** ke order mein samjhao:
+### Estimation: connections, heartbeats, fanout
 
-- **Brute:** Har khule tab se har `2` second mein `GET /v1/receipts/42` short-poll karna. `10` seconds mein `1` event ke saath `5` mein se `4` requests (`80%`) bina kisi kaam ke CPU, TLS handshakes, aur database reads jalati hain.
-- **Better:** Jab purane corporate proxies long-lived streams block karein, to **long polling** pe aao. Khali responses lagbhag khatam hote hain, par `3` events ke liye phir bhi `3` baar HTTP request band aur shuru hoti hai, aur sequence cursor na ho to beech gap mein events miss ho sakte hain.
-- **Optimal:** Server-to-client feeds (notifications, live order status, AI token streaming) ke liye **SSE** (`text/event-stream` aur `Last-Event-ID` resume) use karo, aur jab client ko bhi tez upstream frames bhejne hon (chat typing indicators, multiplayer state) to **WebSockets** (`wss://`) use karo.
+200,000 connections maane hue 16 KB har ek par 200,000 × 16 / 1024 = 3,125 MiB maangte hain. 25,000 per node par 8 nodes. Har 25 second heartbeats 200,000 / 25 = 8,000 pings per second jodte hain. 5,000-member room 20 messages per second par 100,000 deliveries per second maangta hai. Gire node ke 25,000 clients 30 second jittered backoff mein phailen toh average lagbhag 833 reconnects per second, ek saath 25,000 ki jagah.
 
-:::diagram
-title: Long polling har event par naya hold leti hai jabki SSE aur WebSockets ek stream rakhte hain
-caption: Short polling 10s mein 5 mein se 4 requests barbaad karti hai. Long polling har event par 1 hold leti hai (3 events ke liye 3 holds). SSE server push ke liye 1 stream aur WebSockets 2-way frames dete hain.
-lane: client tab | edge proxy | realtime server | event bus
-:::
+Pehla program yahi capacity hisaab karta hai. Output se pehle heartbeat rate guess karo.
 
-Yahan WebSocket upgrade handshake, SSE stream wire format, aur ALB proxy timeout config hai:
-
-```http
-GET /v1/chat/stream HTTP/1.1
-Host: rt.example.com
-Upgrade: websocket
-Connection: Upgrade
-Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
-Sec-WebSocket-Version: 13
+```java RealtimeCapacityDemo.java run
+// Capacity math: memory, nodes, heartbeats, fanout, reconnects.
+public class RealtimeCapacityDemo {
+    public static void main(String[] args) {
+        int connections = 200000;
+        int kbPerConnection = 16; // assumption: measure your stack
+        int memoryMiB = connections * kbPerConnection / 1024;
+        int nodes = connections / 25000;
+        int heartbeatsPerSec = connections / 25;
+        int deliveriesPerSec = 5000 * 20; // room members x messages
+        int reconnectsPerSec = 25000 / 30; // jittered over 30 seconds
+        System.out.println("connection memory MiB=" + memoryMiB);
+        System.out.println("nodes at 25000 each=" + nodes);
+        System.out.println("heartbeats per sec=" + heartbeatsPerSec);
+        System.out.println("room deliveries per sec=" + deliveriesPerSec);
+        System.out.println("spread reconnects per sec~" + reconnectsPerSec);
+    }
+}
 ```
 
-```http
-HTTP/1.1 200 OK
-Content-Type: text/event-stream
-Cache-Control: no-cache
+**Expected output** (hand-traced; the build runs this program)
 
-id: evt_101
-event: receipt_ready
-data: {"receipt_id":"rcpt_42","status":"PAID"}
-
+```output
+connection memory MiB=3125
+nodes at 25000 each=8
+heartbeats per sec=8000
+room deliveries per sec=100000
+spread reconnects per sec~833
 ```
 
-```yaml
-realtime_gateway:
-  transport: sse_and_websocket
-  idle_timeout_sec: 3600
-  heartbeat_interval_sec: 25
-  sse_reconnect_header: Last-Event-ID
-  max_connections_per_pod: 10000
+Dusra program reconnect ke baad per-channel sequence handling dikhata hai: duplicates girte hain, gap report hota hai, aur replay hue events order mein bharte hain.
+
+```java SequenceGapDemo.java run
+// Sequence ids per channel: drop duplicates, detect gaps, replay.
+public class SequenceGapDemo {
+    public static void main(String[] args) {
+        int[] incoming = {101, 102, 102, 104, 103, 104};
+        int lastSeen = 100;
+        for (int id : incoming) {
+            if (id <= lastSeen) {
+                System.out.println(id + " duplicate, dropped");
+            } else if (id == lastSeen + 1) {
+                lastSeen = id;
+                System.out.println(id + " accepted");
+            } else {
+                System.out.println(id + " gap, expected "
+                    + (lastSeen + 1) + ", request replay");
+            }
+        }
+        System.out.println("lastSeen=" + lastSeen);
+    }
+}
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Short poll waste | `10 s` window, `2 s` interval, `1` event | `5` requests, `4` khali (`80%` waste) |
-| Long poll requests | `3` events lagataar deliver hue | `3` held HTTP requests (+ reconnect gaps) |
-| SSE responses | HTTP/2 par `3` server-push events | `1` khula response (`Last-Event-ID` resume) |
-| WebSocket framing | Bidirectional chat (`100` bytes/msg) | `1` TCP socket, `2–6 bytes` frame overhead |
-| Idle connection memory | `10,000` concurrent sockets, `32 KB` buffers | `~320 MB` RAM per pod |
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+101 accepted
+102 accepted
+102 duplicate, dropped
+104 gap, expected 103, request replay
+103 accepted
+104 accepted
+lastSeen=104
+```
 
 ## Dry run
 
-Order tracker ke liye `10` seconds mein aane wale `3` status events (`PAID`, `PACKED`, `SHIPPED`) trace karo. **Short polling** (`2 s` interval) mein client `t = 2, 4, 6, 8, 10 s` par `5` `GET` requests bhejta hai; agar window mein sirf `1` event aaye to `4` requests bina badlav ke lautati hain (`5 - 1 = 4` bekaar). **Long polling** mein request 1 `t = 2 s` par `PAID` aane tak rukti hai, khatam hoti hai, phir client `PACKED` ke liye request 2 aur `SHIPPED` ke liye request 3 kholta hai—kul `3` poore HTTP cycles. **SSE** mein client `Accept: text/event-stream` ke saath ek `GET` bhejta hai, aur server usi `1` khule response par `id: 1`, `id: 2`, aur `id: 3` push karta hai; agar Wi-Fi gir jaaye, to `EventSource` apne aap `Last-Event-ID: 2` ke saath reconnect karta hai taaki `SHIPPED` miss na ho. Agar user ko live typing keystrokes bhi bhejne hon, to connection ko `101 Switching Protocols` se **WebSocket** par upgrade karo.
+Pehla program: 3,125 MiB connection state, 8 nodes, 8,000 heartbeats aur 100,000 room deliveries per second; 25,000 reconnects 30 second mein average 833 per second — average hai, per-second guarantee nahi.
+
+Dusra program: 101 aur 102 order mein accept hote hain; dusra 102 duplicate hai; 104, 103 se pehle aata hai toh gap report hota hai; replay hua 103, phir 104, accept hote hain. Kuch do baar nahi dikhta aur kuch chupchaap nahi chhootta.
 
 ## Common mistakes
 
-- Hazaaron idle tabs se `1–2 s` interval par short polling chalana, jisse backend par `80%+` bekaar load padta hai.
-- Long polling ko "always connected" samajhna aur ek hold band hone aur agla shuru hone ke beech ke gap mein aane wale events buffer na karna.
-- Ek-tarfa server-to-client feeds (jaise stock tickers ya LLM streaming) ke liye WebSockets chunna jabki simple HTTP-native SSE apne aap reconnect aur `Last-Event-ID` deta hai.
-- Proxy idle timeouts (kai load balancers par `60 s` default) aur heartbeat pings (`every 25 s`) bhool jaana, jisse connections chupchaap toot jaate hain.
-- Khule hue SSE response par client se server ko message bhejne ki koshish karna, jabki uske liye alag `POST` ya WebSocket chahiye.
+- One-way feed ke liye WebSockets chun-na, phir woh reconnect aur replay phir banana jo SSE browser se deta hai.
+- Proxy aur load-balancer idle timeouts bhoolna, ya har hop ke liye ek default value maan-na.
+- Heartbeat na rakhna, ya raaste ke sabse chhote idle timeout se lamba heartbeat.
+- Bina backoff ya jitter turant reconnect, ek node failure ko khud banaya overload bana kar.
+- Alag nodes ke users ke beech message delivery ke liye sticky sessions par bharosa.
+- Bina hadd per-connection outbound queues, taaki ek slow client sabke liye memory badhaye.
+- Bina sequence ids publishers aur reconnects ke paar global ordering maan-na.
 
 ## Summary
 
-- **Short polling ki barbaadi:** `10` seconds mein har `2` second par poll karne se `5` requests jaati hain; `1` event par `4` requests bilkul bekaar hain.
-- **Long polling:** Har request ko event ya timeout tak hold karta hai, isliye `3` events ke liye `3` alag holds aur reconnect gap buffer chahiye.
-- **1-way push ke liye SSE:** `1` khule HTTP response par `data:` events stream karta hai aur browser mein auto-reconnect + `Last-Event-ID` resume deta hai.
-- **2-way ke liye WebSockets:** HTTP ko full-duplex frames mein upgrade karta hai jab client aur server dono ko tez messages bhejne hon.
-- **Operational sachai:** Persistent transports ke liye `25 s` heartbeats, tuned load-balancer idle timeouts, aur `~32 KB` per-socket memory budget zaroori hai.
+- **Direction pehle tay karta hai.** Server-se-client ke liye SSE, two-way streaming ke liye WebSockets, sakht proxies ke liye long polling, updates kam hon toh short polling.
+- **Connections memory aur descriptors lete hain.** Maane hue 16 KB har ek par 200,000 connections 3,125 MiB aur, 25,000 per node par, 8 nodes plus headroom maangte hain.
+- **Delivery ke liye pub/sub pinning se behtar hai.** Channel par ek baar publish karo; har node local members ko deta hai. Redis Pub/Sub kuch store nahi karta, toh replay ke liye stream ya log chahiye.
+- **Sabse chhote idle timeout se neeche heartbeat.** 60-second window mein har 25 second, yaad rakh kar ki 200,000 connections tab 8,000 baar per second ping karte hain.
+- **Sequence ids reconnect surakshit karte hain.** Per-channel ids, duplicate girana, gap pakadna, aur jittered exponential backoff loss, repeats aur thundering herds rokte hain.
+
+Agla, idempotency chapter dekhta hai ki retry hue requests dohrana surakshit kaise karein.
 
 ## Practice
 
-1. Agar ek client `20`-second ki window mein har `2` second par short-poll karta hai aur sirf `1` response mein naya event aata hai, to kul kitni requests jaayengi aur kitni bekaar hongi?
+1. Service 120,000 concurrent connections ki ummeed karti hai. Measurement lagbhag 24 KB per connection kehta hai, aur ek node surakshit 20,000 rakhta hai. Total connection memory kitni chahiye, aur headroom se pehle kitne nodes?
 
 :::answer
-Kul `20 / 2 = 10` requests jaayengi. Kyunki sirf `1` mein event hai, isliye `10 - 1 = 9` requests bekaar hongi.
+Memory: 120,000 × 24 / 1024 = 2,812.5 MiB, lagbhag 2.8 GiB. Nodes: 120,000 / 20,000 = 6, plus headroom taaki ek node ke clients kahin aur ja sakein. 24 KB phir measure karne wala assumption hai, constant nahi.
 :::
 
-2. Server crash na hone par bhi long polling mein ek event miss kaise ho sakta hai?
+2. 40,000 clients rakhne wala node girta hai. Clients 20 second mein phaila jitter lekar reconnect karte hain. Average lagbhag kitne reconnects per second aate hain, aur average poori kahani kyun nahi hai?
 
 :::answer
-Jab ek held HTTP response khatam hota hai aur client ki agli `GET` request server tak pahunchti hai, unke beech ek chhota gap hota hai. Agar us gap mein event aa jaaye aur server use cursor (`since_id`) se buffer/replay na kare, to client use miss kar deta hai.
+40,000 / 20 = 2,000 reconnects per second average. Jitter koshishein randomly phailata hai, toh kuch seconds average se garam chalte hain; bache nodes har reconnect par authentication aur subscription setup bhi dete hain, toh headroom bursts ke liye ho, sirf mean ke liye nahi.
 :::
 
-3. Aapko WebSockets ke bajaye SSE kab chunna chahiye?
+3. Client ne room mein aakhri sequence 57 dekha, phir use 58, 60, 59, 60 milte hain. Har ek ke saath woh kya kare?
 
 :::answer
-Jab communication sirf server-to-client ho (notifications, live scores, progress bars, AI token streaming) tab SSE chuno. SSE standard HTTP/2 par chalta hai, proxies se aaram se guzarta hai, aur `Last-Event-ID` ke saath auto-reconnect deta hai.
+58 agla hai, accept karo. 60 gap chhodta hai (59 gayab), toh use roko ya buffer karo aur replay maango. 59 aakar accept hota hai, phir buffer ya phir bheja 60 ek baar accept hota hai; dusra 60 duplicate hai aur girta hai. Aakhri lastSeen 60 hai.
+:::
+
+4. Load balancer khaali connections 45 second baad band karta hai aur saamne wala proxy 30 second allow karta hai. Heartbeat interval kitna chuno, aur aur kya check karo?
+
+:::answer
+Heartbeat sabse chhote timeout, 30 second, ko margin ke saath haraaye: lagbhag har 15–20 second. Server ki apni idle settings aur koi CDN hop bhi check karo, pakka karo ki SSE responses proxy buffer nahi karta, aur infrastructure badalne ke baad phir check karo, kyunki defaults product se badalte hain.
 :::
 
 ## Interview Q&A
 
 :::qa
-SSE aur WebSockets mein directionality aur protocol ka kya farq hai?
+WebSocket, SSE, ya long polling: kaise chunte ho?
 ---
-SSE standard HTTP (`Content-Type: text/event-stream`) par ek-tarfa (server se client) hai, isliye client-to-server actions normal `POST` requests use karte hain. WebSockets HTTP `101 Switching Protocols` handshake karke ek do-tarfa, full-duplex TCP frame channel banate hain.
+Say: "Direction pehle. Notifications ya streaming tokens jaise server-se-client updates ke liye SSE, kyunki woh plain HTTP hai browser auto-reconnect aur Last-Event-ID replay ke saath. Chat ya games jaise client bhi low latency se stream kare toh WebSockets, yeh maan kar ki reconnect aur replay main banaunga. Proxies streams ya upgrades rokein toh long polling, aur updates kam hon toh hi short polling."
 :::
 
 :::qa
-Load balancers ke peeche WebSockets ya SSE connections chupchaap kyun toot jaate hain?
+200,000 concurrent connections tak kaise scale karte ho?
 ---
-Reverse proxies aur load balancers idle timeouts (aksar `60` seconds) rakhte hain. Agar us window mein socket par koi byte na chale, to proxy TCP connection band kar deti hai. Har `25` seconds mein ek halka heartbeat (`: ping` SSE mein ya `PING` frame WebSocket mein) bhejne se connection zinda rehta hai.
+Say: "Per-connection budget measurement se: maane 16 KB har ek par 200,000 connections ~3,125 MiB, 25,000/node par 8 nodes plus node-girne ka headroom. File-descriptor limits badhata hoon, slow consumers ke liye outbound queues baandhta hoon, nodes peeche pub/sub backplane taaki koi node kisi user tak pahunche."
 :::
 
 :::qa
-WebSocket ya SSE client reconnect hone par events khone se kaise bachate hain?
+Sticky sessions ya pub/sub fanout?
 ---
-Har event ko ek badhta hua sequence ID (`id: evt_101`) do. Reconnect par SSE apne aap `Last-Event-ID` bhejta hai (aur WebSocket clients handshake mein `last_seq` bhejte hain), jisse server Redis Stream ya Kafka buffer se chhoote hue events replay kar sakta hai.
+Say: "Delivery ke liye pub/sub. Sticky sessions client ko node par pin karti hain; node 1 ke user ka message node 2 ke user tak nahi pahunchaati, aur rebalancing aur deploys se ladti hain. Redis Pub/Sub ke saath har node channel par ek baar publish karke local members ko deta hai. Pub/Sub kuch store nahi karta, toh replay sequence ids wale stream ya log se aata hai."
 :::
 
 :::qa
-Jab User A Pod 1 par ho aur User B Pod 2 par, to WebSockets horizontally kaise scale hote hain?
+Reconnect thundering herds aur chup drops kaise rokte ho?
 ---
-Har pod apne local socket file descriptors rakhta hai, isliye Pod 1 seedha Pod 2 par User B ke socket pe nahi likh sakta. WebSocket pods ke peeche ek pub/sub backplane (jaise Redis Pub/Sub ya Kafka) lagao taaki Pod 1 message publish kare aur Pod 2 use User B tak pahunchaye.
+Say: "Sabse chhote proxy ya load-balancer idle timeout se neeche heartbeats chup drops rokte hain — 60-second window mein har 25 second, har hop check karke. Reconnects ke liye, full jitter ke saath cap tak dugna exponential backoff gire node ke 25,000 clients ko lagbhag 30 second mein phailata hai, lagbhag 833 per second, ek saath sab ki jagah."
 :::
 
 :::qa
-Long polling abhi bhi SSE ya WebSockets se behtar kab hoti hai?
+Kaunsi ordering ka vaada kar sakte ho?
 ---
-Jab purane enterprise proxies ya legacy clients ko support karna ho jo streaming HTTP responses ko buffer kar lete hain ya `Upgrade: websocket` headers block karte hain. Long polling simple request-response HTTP use karti hai jise har proxy samajhta hai.
+Say: "Ek connection par order, kyunki TCP bytes order mein deta hai. Reconnects aur publishers ke paar global order nahi hai, toh main room ya conversation ke hisaab se sequence rakhta hoon: monotonic ids, clients duplicates giraate hain, gaps pakadte hain, aur last-seen id se bounded buffer se replay maangte hain."
 :::
 
 ## Problems
 
-WebSockets, Server-Sent Events, aur proxy timeouts par yeh official docs padho:
+Is course ke peeche ke official docs:
 
 1. [The WebSocket Protocol (RFC 6455)](https://www.rfc-editor.org/rfc/rfc6455.html)
 2. [Server-Sent Events API (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)
 3. [WebSockets API (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
-4. [AWS ALB WebSocket & Idle Timeout](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html#connection-idle-timeout)
+4. [AWS ALB connection idle timeout](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html#connection-idle-timeout)
 5. [Redis Pub/Sub](https://redis.io/docs/latest/develop/interact/pubsub/)
-6. [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+6. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)

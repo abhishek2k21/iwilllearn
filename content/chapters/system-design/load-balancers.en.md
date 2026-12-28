@@ -2,172 +2,236 @@
 title: "Load balancers"
 slug: load-balancers
 section: system-design
-description: "Ten requests across three servers print 4 3 3. The quietest server is index 1."
+description: "L4 vs L7 routing, round-robin, least-connections and consistent hashing, health-check damping, sticky sessions, draining, and making the balancer itself redundant."
 tags: ["load-balancer","round-robin","health-check"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Adding more backend servers accomplishes very little if every caller hardcodes a single machine's address. A **load balancer** acts as a single front door that distributes incoming requests across a pool of servers and automatically stops routing traffic to any machine that fails its health check. With **round robin**, requests rotate evenly (`i % 3`), whereas **least connections** inspects active in-flight work so an idle machine with zero open jobs takes the next request even if round robin would have skipped it. In production, clients connect to one stable endpoint while unhealthy instances seamlessly enter and leave the pool.
+One reception desk with a list of free rooms: every guest asks the desk, and the desk sends each guest to a room that is actually free. A load balancer is that desk for servers, and the servers are the rooms.
+
+Without it, clients hardcode one server's address, so adding servers helps nobody and one dead server breaks everyone. With it, clients keep one stable address while servers join, leave, and fail behind it. The interviewer wants the routing choice, the health story, and what happens when the balancer itself dies. Where you'll see this in a real job: in front of every stateless app tier, and between services inside a cluster.
 
 ## Definition
 
-A **load balancer** is a front-door reverse proxy that spreads incoming traffic across a backend **pool** of machines, using periodic **health checks** to evict unresponsive servers before routing runs — because sending requests to a dead machine defeats the purpose of the front door.
+A load balancer is a front door that receives requests at one address and forwards each one to a healthy server from a pool, using a routing algorithm.
 
-With 10 requests distributed across 3 servers via round robin (`counts[i % 3]` for requests `0..9`), the split comes out to `4, 3, 3`: server `0` gets one extra request because indexes `0, 3, 6, 9` land on it. With least connections scanning open job counts `[2, 0, 1]`, the balancer picks index `1` because it has the fewest active jobs.
+Health checks decide who is in the pool: the balancer probes each server and stops sending traffic to one that keeps failing. Tiny example: 10 requests over 3 healthy servers by round-robin land 4, 3, 3, because the first server gets the extra one.
 
-At **Layer 4 (L4)**, a balancer routes based on TCP/UDP connection addresses and ports, whereas at **Layer 7 (L7)** it inspects the HTTP path (for example, routing `/health` differently). **Sticky sessions** pin a caller to one backend machine, which helps when session state lives only in local memory, though it makes draining or removing a machine harder. While the balancer adds one network hop, it decouples callers from individual servers.
+### L4 vs L7: what the balancer can see
 
-The exact baseline outputs here are `4 3 3` (round robin) and `1` (least connections) — any other numbers belong to different inputs.
+Layer 4 (L4) routing uses the connection: source and destination IP addresses and ports, over TCP or UDP. It does not read the HTTP request inside, so it cannot route `/api` and `/images` differently, but it also does less parsing work and can pass TLS through untouched to the server.
+
+Layer 7 (L7) routing reads the HTTP request: host, path, headers, and cookies. That enables path-based routing, header-based canary releases, and cookie-based stickiness, at the cost of parsing (and often terminating TLS) on the balancer. Neither is simply "faster" in every setup; L7 does more work per request, but it can also reuse pooled backend connections, which can win some of that back.
+
+### Choosing a server: three algorithms, one table
+
+| Row | Round-robin | Least connections | Consistent hashing |
+| --- | --- | --- | --- |
+| How it picks | Next server in turn, cycling through the healthy pool. Weighted round-robin gives bigger servers more turns. | The healthy server with the fewest open connections right now; ties go to the first such server. | Hash a key (user id, session id, cache key) onto a ring; the same key lands on the same server while the ring is unchanged. |
+| What it balances | Request count, not load. Equal counts still overload a server if its requests are expensive or it is weaker. | In-flight work, so a slow server naturally gets fewer new requests. | Key ownership, not load. A hot key still overloads its one server. |
+| When to use | Servers and requests are roughly equal; the simple default. | Request costs or server speeds vary, or connections are long-lived. | Locality matters: cache on the server, or state tied to a key. |
+| Cost or pitfall | Blind to a struggling server until health checks remove it. | Connection count is not cost: one heavy request can outweigh ten light ones, and counts can be stale across balancer replicas. | Adding a server moves only about 1/(N+1) of keys, but skew needs virtual nodes (consistent-hashing chapter). |
+
+Which one should you pick? Start with round-robin (weighted if servers differ), move to least connections when request cost varies, and use consistent hashing only when the same key must keep landing on the same server.
+
+### Health checks, flapping, and damping
+
+An active health check probes each server on a schedule, for example `GET /healthz` every 5 seconds with a 2-second timeout. One failure proves little — a garbage-collection pause or a dropped packet can cause it — so balancers usually require consecutive results: out after 2 failed checks, back in after 2 passed checks. With checks starting every 5 seconds, a 2-second timeout, and a threshold of 2, a dead server is detected roughly 7 to 12 seconds after it dies, depending on where in the check cycle it died. Faster detection means more probe traffic and more false alarms; that trade-off is yours to set.
+
+Flapping is a server alternating pass and fail, joining and leaving the pool again and again. Each flip shifts load suddenly, breaks or resets connections, and can overload the survivors, whose checks then fail too. Damping is the cure: consecutive-result thresholds (hysteresis), a minimum time in each state, and slow start, where a returning server's share ramps up gradually instead of taking a full share while its caches are still cold. Passive checks help too: real request errors can eject a server between active probes.
+
+### Sticky sessions and connection draining
+
+Sticky sessions pin a client to one server, by a balancer-set cookie or by hashing the source IP. They help when session state lives only in that server's memory. The cost is real: load stops being even (one heavy user stays heavy on one server), source-IP stickiness lumps every user behind one NAT address onto one server, and removing or deploying that server breaks its pinned sessions. The usual fix is to remove the need: keep sessions in a shared store or in a signed token, so any server can serve any request, and use stickiness only as a temporary crutch.
+
+Connection draining is how a server leaves politely: the balancer stops sending it new requests, lets in-flight requests finish, and only then closes it — with a timeout, after which remaining connections are cut. Skipping draining drops live requests on every deploy. Long-lived connections (WebSockets, long polling) need a drain timeout long enough to matter, plus clients that reconnect on their own.
+
+### Failure modes and their mitigations
+
+The balancer itself is a single point of failure if there is only one. Mitigation: run a pair — active-passive, where a standby takes over the virtual IP when the active one stops answering heartbeats, or active-active, where DNS or anycast spreads clients over several balancers. Failover is not free or instant: existing connections usually drop and must reconnect, DNS answers are cached by clients, and a badly tuned pair can split-brain, with both sides believing they are active.
+
+All backends unhealthy is a policy choice, not a crash: fail closed with 503 and protect the backends, or fail open and send traffic anyway in case the checks are wrong. Retries amplify failure: if the balancer retries a timed-out request on another server while the client also retries, one slow server can multiply load on the rest; cap retries, retry only idempotent requests, and add backoff. A recovering server can be crushed by its full share plus cold caches; slow start fixes that. Finally, spread servers across availability zones, so one zone's failure only shrinks the pool instead of emptying it.
 
 ## Example
 
-Brute means the first plain try: one bigger machine, and a hope that every caller can find it. Better means you spread the requests, and a gap remains, such as a slow machine that still receives an equal share, or a pin that traps a caller on one box. Optimal means the diagram plus the upstream pool config and math table, and numbers you can recompute: 10 requests across 3 servers split 4 3 3, and open jobs 2, 0, 1 pick index 1.
+### Estimation: headroom for one failure
 
-:::diagram
-title: Request 1 to A, request 2 to B
-caption: Round robin sends request 1 to app A and request 2 to app B. A failed health check takes B out of the rotation.
-lane: request 1 | balancer | app A
-lane: request 2 | balancer | app B
-:::
+Suppose traffic is 9,000 requests per second and each server safely handles 4,000. Three servers take 3,000 each, which is 75% of safe capacity. If one dies, the two survivors take 4,500 each — above the safe 4,000, so queues and latency grow exactly when you can least afford it. Four servers take 2,250 each, and after one death the three survivors take 3,000 each, back at 75%. That extra server is the N+1 rule: size the pool so losing one server still fits. Concurrency follows Little's law: 9,000 requests per second at 0.2 seconds average latency means about 1,800 requests in flight at once, which is what least connections is counting.
 
-Here is the Layer-7 load balancer pool and health-check contract:
+### Round-robin and least connections in code
 
-```yaml
-upstream_pool:
-  name: checkout-app
-  algorithm: least_conn   # fallback: round_robin
-  health_check:
-    path: /healthz
-    interval_sec: 5
-    timeout_sec: 2
-    unhealthy_threshold: 2
-  servers:
-    - id: app-0
-      open_connections: 2
-    - id: app-1
-      open_connections: 0
-    - id: app-2
-      open_connections: 1
-```
+This program routes 10 requests over servers A, B, C, then asks least connections with open counts 5, 2, 2. Guess the counts and the pick before reading the output.
 
-```json
-{
-  "round_robin_10_req_3_servers": [4, 3, 3],
-  "least_conn_selected_index": 1,
-  "unhealthy_servers_routed": 0
+```java LoadBalancerDemo.java run
+import java.util.Arrays;
+
+// Round-robin cycles evenly; least connections picks the quietest server.
+public class LoadBalancerDemo {
+    public static void main(String[] args) {
+        String[] servers = {"A", "B", "C"};
+        int[] counts = new int[3];
+        StringBuilder sequence = new StringBuilder();
+        for (int i = 0; i < 10; i++) {
+            int pick = i % servers.length; // round-robin
+            counts[pick]++;
+            sequence.append(servers[pick]).append(' ');
+        }
+        System.out.println("round robin: " + sequence.toString().trim());
+        System.out.println("counts A B C: " + counts[0] + " " + counts[1] + " " + counts[2]);
+
+        int[] open = {5, 2, 2}; // in-flight requests per server
+        int quietest = 0;
+        for (int i = 1; i < open.length; i++) {
+            if (open[i] < open[quietest]) quietest = i; // ties keep the first
+        }
+        System.out.println("least connections open " + Arrays.toString(open)
+                + " -> " + servers[quietest]);
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Round-robin split | 10 requests across 3 healthy servers | 4, 3, 3 (indexes 0,3,6,9 on server 0) |
-| Least-connections pick | Open jobs [2, 0, 1] | Server index 1 (0 open jobs) |
-| Failover capacity drop | 1 of 3 servers fails `/healthz` | 33% pool capacity lost |
-| Proxy hop overhead | 1 extra L7 TLS/HTTP hop | +1 to +2 ms per request |
+**Expected output**
 
-Say the design in an order a listener can check. The requirement comes first. Any live machine can take the next request, and a dead one leaves the rotation. The estimate comes next. 10 requests. 3 servers. Open jobs 2, 0, and 1.
+```output
+round robin: A B C A B C A B C A
+counts A B C: 4 3 3
+least connections open [5, 2, 2] -> B
+```
 
-The diagram sends request 1 to app A and request 2 to app B. A failed health check takes B out of the rotation. The deep dive is the program. Remainders of 0 through 9 modulo 3 land 4, 3, and 3. The minimum of 2, 0, and 1 is at index 1, where the open count is 0. If a listener changes the request count, recompute the 4 3 3.
+The second program shows damping and draining. Server B is probed 8 times; it leaves only after 2 consecutive failures and returns only after 2 consecutive passes. Then server C drains: no new requests, in-flight ones finish.
 
-The trade-off is the loss that comes with the gain. Round robin is easy to explain and can keep feeding a slow server. Least connections reacts to the pile and needs a fresh count of open work. Sticky sessions protect memory sessions and make it harder to remove the pinned machine. The front door itself is one extra hop. Stop there.
+```java HealthDampingDemo.java run
+// Damping: 2 consecutive fails to leave, 2 consecutive passes to return.
+public class HealthDampingDemo {
+    public static void main(String[] args) {
+        boolean[] pass = {false, true, false, false, true, true, false, false};
+        boolean inPool = true;
+        int fails = 0, passes = 0;
+        for (int i = 0; i < pass.length; i++) {
+            if (pass[i]) { passes++; fails = 0; }
+            else { fails++; passes = 0; }
+            if (inPool && fails >= 2) inPool = false;
+            if (!inPool && passes >= 2) inPool = true;
+            System.out.println("check " + (i + 1) + (pass[i] ? " PASS" : " FAIL")
+                    + " -> " + (inPool ? "IN" : "OUT"));
+        }
+        int inFlight = 3; // server C is draining
+        for (int tick = 1; inFlight > 0; tick++) {
+            inFlight--; // one request finishes; none arrive
+            System.out.println("drain tick " + tick + ": new=0 left=" + inFlight);
+        }
+    }
+}
+```
+
+**Expected output**
+
+```output
+check 1 FAIL -> IN
+check 2 PASS -> IN
+check 3 FAIL -> IN
+check 4 FAIL -> OUT
+check 5 PASS -> OUT
+check 6 PASS -> IN
+check 7 FAIL -> IN
+check 8 FAIL -> OUT
+drain tick 1: new=0 left=2
+drain tick 2: new=0 left=1
+drain tick 3: new=0 left=0
+```
 
 ## Dry run
 
-Take requests 0 through 9 and three servers. The server index is the remainder modulo 3. Request 0 goes to server 0. Request 1 goes to server 1. Request 2 goes to server 2. Then the cycle repeats. Indexes 0, 3, 6, and 9 hit server 0, so that count is 4. Servers 1 and 2 each receive 3. Print 4 3 3. Then read the open jobs. Index 0 has 2. Index 1 has 0. Index 2 has 1. The smallest is 0, at index 1. Print 1. A health check that fails removes a server before this choice. Read both prints again and match each digit to this walk before you trust the diagram.
+In the first program, request `i` goes to server `i % 3`, so the sequence is A B C repeating, and the tenth request lands on A again. Counts end at 4, 3, 3: with 10 requests over 3 servers, one server must take the remainder, and round-robin gives it to the first. Least connections then scans open counts 5, 2, 2: B and C tie at 2, and because the scan only replaces the pick on a strictly smaller count, the first of the tie, B, wins.
+
+In the second program, B fails, passes, fails — never two failures in a row, so it stays IN through check 3; that is damping absorbing single blips. Checks 3 and 4 are two consecutive failures, so B goes OUT at check 4. One pass at check 5 is not enough to return; the second consecutive pass at check 6 brings it back IN. Checks 7 and 8 fail consecutively, so it leaves again. Draining then shows C taking zero new requests while its 3 in-flight requests finish one per tick, reaching 0 at tick 3, when it can close without dropping anyone.
 
 ## Common mistakes
 
-- Sending work to a server that failed its health check.
-- Expecting exactly equal counts when 10 is not divisible by 3. The print is 4 3 3.
-- Using sticky sessions and still claiming any machine can be removed safely.
-- Confusing least connections with round robin. One looks at open jobs 2, 0, and 1. The other walks request numbers.
-- Quoting a memorized 75 or 140 for these ten requests.
+- One balancer, no standby: the pool is redundant, the front door is not.
+- Health check on a shallow endpoint that returns 200 while the database connection is dead — or so deep that a slow dependency ejects every server at once.
+- Removing a server on a single failed check, so one pause flaps it out and its load crushes the rest.
+- Sticky sessions to hide in-memory state, then being unable to drain or deploy that server.
+- Sizing the pool for the average day with no headroom, so one death overloads the survivors.
+- Retrying at the balancer and the client with no cap, multiplying load during an outage.
 
 ## Summary
 
-- A load balancer is a front door that spreads requests across machines so callers keep one address.
-- Ten requests and three servers print 4 3 3 under round robin, because indexes 0, 3, 6, and 9 hit server 0.
-- Least connections on open jobs 2, 0, and 1 prints index 1, the server whose open count is 0.
-- A failed health check removes a server before the choice runs. A layer-7 door can read the path. A layer-4 door sees the connection.
-- Sticky sessions protect a memory session and weaken the chance to remove any machine. The door adds one hop.
+- **One address, many servers.** Clients keep a single front door; the pool behind it changes freely.
+- **L4 sees connections, L7 sees requests.** L4 routes on IP and port and can pass TLS through; L7 routes on host, path, headers, and cookies, and does more work per request.
+- **Pick by what you balance.** Round-robin balances count (10 over 3 is 4, 3, 3), least connections balances in-flight work (open 5, 2, 2 picks B), consistent hashing balances key ownership.
+- **Health needs damping.** Consecutive thresholds, slow start, and draining stop flapping and dropped requests; detection takes seconds, not zero time.
+- **The balancer must not be the SPOF.** Active-passive pairs or active-active DNS/anycast, N+1 capacity, and capped retries keep one failure from becoming every failure.
 
-The next chapter is the proxy and the gateway: what each hop is allowed to read, the connection or the path.
+Next, the edge-and-gateway chapter puts routing, auth, and limits at that front door.
 
 ## Practice
 
-1. What are the round-robin counts for 10 requests across 3 servers?
+1. Round-robin sends 14 requests over 4 healthy servers, starting at the first. What are the counts, and which servers get the extra requests?
 
 :::answer
-4 3 3. Ten requests across three servers leave one extra on the first server, because 10 is not divisible by 3. Indexes 0, 3, 6, and 9 are the four that hit server 0.
+14 = 4 × 3 + 2, so two servers get one extra: counts are 4, 4, 3, 3. The extras go to the first two servers in the cycle, because requests 13 and 14 land on them.
 :::
 
-2. Which index does least connections pick for open jobs 2, 0, 1?
+2. Least connections sees open counts A=7, B=7, C=3, D=3. Which server is picked, and why not D?
 
 :::answer
-1. The open counts are 2, 0, and 1, and 0 is the smallest. That 0 sits at index 1, so the balancer picks index 1.
+C is picked: 3 is the smallest count, and C is the first server holding it. D ties C at 3, but a tie keeps the earlier server; D gets a later request once C's count rises.
 :::
 
-3. What happens to a server that fails the health check?
+3. Traffic is 12,000 requests per second and each server safely handles 3,000. How many servers do you need so the pool still fits after losing one?
 
 :::answer
-It leaves the rotation. Neither round robin nor least connections should send it the next request. The diagram takes app B out when the check fails.
+After one death, survivors must carry 12,000 at 3,000 each, so you need 4 survivors, meaning 5 servers in total. Normally each takes 12,000 / 5 = 2,400; after one death each survivor takes 3,000, exactly at the safe limit.
 :::
 
-4. What does a layer-7 balancer see that a layer-4 balancer does not?
+4. A server's checks go PASS, FAIL, PASS, FAIL, FAIL with thresholds of 2 to leave and 2 to return. When does it leave the pool?
 
 :::answer
-The HTTP path and the headers. It can send /health on a different route from a checkout call. A layer-4 balancer sees the connection, the addresses and the ports, and it does not read the URL. The counts 4 3 3 stay a separate print.
+At the fifth check. The alternating results never reach 2 consecutive failures until checks 4 and 5 fail back to back; damping keeps it in through the earlier blips.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why is the first server's count 4?
+L4 or L7 load balancer: which do you pick?
 ---
-Ten is not a multiple of three. Requests run from 0 through 9, and the remainder cycle visits server 0 at indexes 0, 3, 6, and 9. That is one more visit than the other two servers, so the print is 4 3 3. Change the request count and you recompute. The open-job choice is a different program and prints 1.
+Say: "L4 routes on IP and port, so it is simple, does less parsing, and can pass TLS through, but it cannot see the HTTP path. L7 reads host, path, headers, and cookies, so it can do path routing and canaries, at more cost per request. I pick L7 for HTTP APIs that need that routing, and L4 for raw TCP or when the backend must terminate TLS itself."
 :::
 
 :::qa
-When is least connections worth the extra count?
+Round-robin or least connections?
 ---
-When servers run at different speeds. Round robin will keep feeding a slow server an equal share of the 10 requests. Least connections waits until that server's open work drops. In this lesson the open jobs are 2, 0, and 1, so index 1 is chosen because its open count is 0. The cost is that you need a fresh count of open work.
+Say: "Round-robin balances request count, which is fine when servers and requests are similar, and weighted round-robin handles unequal servers. Least connections balances in-flight work, so it reacts when requests vary in cost or a server slows down. Its weakness is that connection count is not cost, and counts can be stale across balancer replicas."
 :::
 
 :::qa
-What does a layer-7 balancer see that layer-4 does not?
+How do health checks avoid flapping?
 ---
-The HTTP path and the headers. It can route /health differently from a checkout call. Layer-4 sees the connection, not the URL. Both still sit at the front door that spreads requests across machines. The round-robin print 4 3 3 does not depend on the path. A failed health check still removes a machine before the spread runs.
+Say: "I require consecutive results: out after two failed checks, back after two passes, so one pause or dropped packet changes nothing. A returning server also gets slow start, ramping its share while caches warm. Detection then takes a few seconds, and I state that number instead of pretending it is instant."
 :::
 
 :::qa
 Why are sticky sessions a trade-off?
 ---
-They keep a caller on the machine that holds its session memory. Removing that machine loses the session. A shared store removes the need for the pin, so any live machine can take the next request. The lesson still prints 4 3 3 for round robin and 1 for the quietest open count. The pin is a separate choice from those two prints.
+Say: "Stickiness keeps a client on the server holding its in-memory session, but it unbalances load and makes that server hard to drain or deploy. Source-IP stickiness is worse, because everyone behind one NAT lands on one server. I prefer a shared session store or signed tokens so any server can serve any request."
 :::
 
 :::qa
-Does the balancer add latency?
+Isn't the load balancer itself a single point of failure?
 ---
-Yes, one hop. The gain is that callers stop binding to one machine and a dead machine can leave the pool. The hop is the price of the front door. It does not change the arithmetic: 10 requests and 3 servers still print 4 3 3, and open jobs 2, 0, and 1 still pick index 1.
-:::
-
-:::qa
-What should you say if someone quotes 75 or 140 for this pool?
----
-Ask for the inputs. This lesson prints 4 3 3 for 10 requests on 3 servers, and 1 for open jobs 2, 0, and 1. A memorized 7, or 75, or 140, belongs to a different assumption. A loop that refuses five writes is a small check, and it is a poor picture of this front door. Recompute from 10, from 3, and from the open array.
+Say: "A single one is, so I run a pair: active-passive with a virtual IP that the standby takes over, or active-active behind DNS or anycast. Failover still drops existing connections and DNS answers are cached, so clients must reconnect. I also size the pool N+1, so losing a backend does not overload the survivors."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis pages behind this course.
+Official docs behind this course:
 
 1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
+2. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+3. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+4. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
 5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+6. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)

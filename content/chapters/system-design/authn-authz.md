@@ -1,172 +1,287 @@
 ---
-title: "AuthN and AuthZ"
+title: "AuthN aur AuthZ"
 slug: authn-authz
 section: system-design
-description: "Authentication (401) vs Authorization (403), stateless JWT vs stateful sessions, revocation, aur RBAC contracts."
+description: "Authentication vs authorization, session vs JWT aur revocation, OAuth 2.0 vs OIDC, RBAC vs ABAC, password hashing aur MFA."
 tags: ["authn","authz","jwt"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Har protected API request ko do alag sawalon ka jawab chahiye: "Tum kaun ho?" (Authentication — AuthN) aur "Kya tum yeh action kar sakte ho?" (Authorization — AuthZ). In dono ko mix karne se security bugs aur galat HTTP status codes aate hain: invalid token par `401 Unauthorized` jaana chahiye, aur valid user ke unauthorized action par `403 Forbidden`. Production mein bada architectural decision yeh hota hai ki har request par central session store (Redis) check karein ya signed stateless JWT locally verify karein—aur jab kisi user ka password reset ya account compromise ho, toh token turant revoke kaise ho.
+Hotel ka key card picture hai. Reception pehle aapki ID check karta hai, phir card deta hai — yeh authentication hai: aap kaun ho? Card aapka room kholta hai, doosre guest ka nahi — yeh authorization hai: aap kya kar sakte ho? Card kho jaye toh reception use turant deactivate kar deta hai. Kal tak valid printed pass aise cancel nahi hota; jiske paas hai, woh expiry tak use kar sakta hai.
+
+Yahi session vs token behes hai — login, gateway, role checks, aur "JWT revoke kaise karoge?" mein dikhti hai.
 
 ## Definition
 
-Authentication (AuthN) caller ki identity verify karne ka process hai; Authorization (AuthZ) verified identity ko specific resource ya action ki permission dene ya rokne ka process hai.
+**Authentication (AuthN)** saabit karta hai caller kaun hai; **authorization (AuthZ)** tay karta hai woh is resource par yeh action kar sakta hai ya nahi. Example: valid token wala clerk refund maange toh AuthN pass, AuthZ fail — `403 Forbidden`; expired token par pehle AuthN fail — `401 Unauthorized`.
 
-Stateful session mein server login par ek random opaque `sessionId` banata hai aur use Redis mein store karta hai; har request par gateway Redis se session lookup karta hai, jisse instant logout/revocation aasaan hota hai. Stateless JWT (JSON Web Token) mein user claims (`sub`, `role`, `exp`) cryptographic signature (RS256/EdDSA) ke saath token ke andar hote hain; koi bhi service JWKS public key se bina DB call ke verify kar sakti hai, par token expiry tak valid rehta hai jab tak explicit revocation list na ho.
+### 401 vs 403, aur check ka order
 
-RBAC (Role-Based Access Control) permissions ko roles (`clerk`, `manager`, `admin`) se jodta hai, jabki ABAC (Attribute-Based Access Control) resource owner, tenant ID, ya IP jaise attributes bhi check karta hai.
+Pehle authenticate, phir authorize. `401` matlab "pata nahi aap kaun ho" — credentials missing, galat format, expired ya buri signature; naam ke bawajood `401 Unauthorized` unauthenticated hai. `403` matlab "pata hai kaun ho, par yeh nahi kar sakte". Expired token par `403` client ko galat raaste bhejta hai: use dobara login hai, admin se permission nahi maangni.
 
-Requirement yeh hai: identity aur permission checks kam latency mein chalein, aur compromised sessions minutes ke andar block ho sakein.
+Nuance: resource ka hona chhupana ho toh kuch APIs `403` ki jagah `404` deti hain — har resource ke liye tay karke consistent raho.
+
+### Session vs token
+
+**Stateful session** mein server session state store karta hai (Redis ya database mein) aur client ko ek opaque session id deta hai, aam taur par cookie mein. Har request use lookup karti hai. Revocation turant hota hai — row delete karo, agli request fail — keemat hai har request par shared store ka lookup.
+
+**Stateless token** design mein, aam taur par JWT (JSON Web Token), server claims sign karta hai — `sub` (subject), `exp` (expiry), roles, tenant — aur har service cached public key se signature locally verify karti hai. Per-request lookup nahi, shared session store nahi. Keemat: standard JWT signed hota hai, encrypted nahi, toh jiske paas hai woh claims padh sakta hai — secrets ya sensitive personal data kabhi mat rakho — aur valid signature `exp` tak valid rehta hai, yahi neeche wali revocation problem hai.
+
+Koi "the secure one" nahi: session browser/turant revocation ke liye, token APIs/mobile/independent verification ke liye; kai systems dono milate hain.
+
+### JWT revocation problem
+
+JWT un-sign nahi hota. 24-ghante expiry wala token leak ho ya employee chala jaye, toh locally verify karne wali har service use expiry tak accept karegi — central list check hi nahi ho rahi. Teen tools window chhota karte hain, har ek ki keemat hai:
+
+- **Chhoti access-token expiry** (5–15 minute). Leaked token ki max zindagi 24 ghante se 10 minute — 144 guna chhoti window (24 × 60 ÷ 10). Keemat: baar-baar refresh, toh refresh flow reliable ho.
+- **Refresh-token rotation.** Lamba jeene wala refresh token stateful hota hai, server par password ki tarah hashed store hota hai. Har use par naya milta hai, purana invalid ho jaata hai. Purana refresh token dobara aaye matlab kisi ne mara hua token replay kiya — possible theft samjho, poori token family revoke karo, fresh login karwao. Logout sach mein kaam karta hai: refresh token delete, naye access token band; sirf current access token apne bache minute jeeta hai. Keemat: statefulness wapas aati hai, par sirf refresh path par. Ek chhoti grace window chahiye ho sakti hai taaki ek client ke do lagbhag-saath refresh theft na lagein.
+- **Denylist** — revoked token ids (`jti`) ki list jo har request par check ho, un cases ke liye jo 10 minute bhi nahi ruk sakte, jaise confirmed compromise. Keemat: request path par lookup wapas, stateless fayda kuch kam — haalaanki list chhoti rehti hai, hisaab neeche hai. Sirf gateway par check ya per-service chhota cache, kuch seconds ki deri ke badle kam load deta hai.
+
+"JWT revoke nahi ho sakta" sirf pure stateless design ke liye sach hai; sahi jawab accepted window aur use baandhne wala tool batata hai.
+
+### OAuth 2.0 vs OIDC
+
+**OAuth 2.0** delegation framework hai: user bina password diye application ko limited API access deta hai, application ko us API ke liye **access token** milta hai. **OpenID Connect (OIDC)** uske upar identity layer hai: **ID token** (ek JWT) batata hai kaun login hua, stable subject identifier ke saath. "Login with Google" OIDC hai; "yeh app aapka calendar padh sakti hai" OAuth 2.0 hai. Access token ko login ka saboot banana classic galti hai — woh ek API audience ke liye bana tha, doosri jagah identity nahi ban sakta.
+
+Jaane wale flows:
+
+- **Authorization code with PKCE** user-facing apps (web, mobile, single-page) ka default hai. User authorization server par login karta hai; app ko short-lived code milta hai, woh tokens se badalti hai. PKCE (Proof Key for Code Exchange) exchange ko flow shuru karne wale app instance se baandhta hai, toh chori code akela bekaar hai.
+- **Client credentials** machine-to-machine hai, user nahi: service apne credentials se doosri API ka access token leti hai. Login/ID token nahi.
+- **Implicit flow** aur **resource owner password credentials flow** current OAuth security guidance mein deprecated hain: implicit tokens ko browser URL aur history mein expose karta tha; password flow users ko applications ko password dena sikhata hai aur MFA/federation ko achhe se support nahi karta. Naye design mein mat chuno; purane system mein authorization code with PKCE par migration ka naam lo.
+
+Scopes token ki hadd hain, par server har request authorize karta hai, ownership samet.
+
+### RBAC vs ABAC
+
+**RBAC (role-based access control)** permissions roles se jodta hai: `clerk` ko `order:read`, `order:create`; `manager` ko `order:refund` bhi. Audit aasan, coarse job-shaped permissions ke liye fit; kamzori role explosion — har exception ek role.
+
+**ABAC (attribute-based access control)** user/resource/context attributes se tay karta hai: wahi tenant, owner, amount limit, business hours — "refund sirf apne tenant ka, 10,000 tak" jaise rules jo RBAC nahi keh sakta. Kamzori: policy complexity.
+
+Zyadaatar systems dono milate hain. Role check bina owner check classic IDOR hai — order id badlo, doosre tenant ka order padho.
+
+### Passwords aur MFA
+
+Password plain/fast hash mein kabhi mat rakho: **slow, salted hash** — bcrypt ya Argon2id. Salt precomputed tables harata hai, tuned slowness guessing mehenga karti hai, Argon2id memory cost jodta hai.
+
+**MFA (multi-factor authentication)** password ke upar doosra saboot jodta hai, jaise authenticator code (TOTP) ya hardware key. Factors barabar nahi hain: SMS SIM-swap se redirect ho sakta hai; WebAuthn/passkeys site ke origin se bandhe hote hain aur phishing rokte hain. MFA AuthN mazboot karta hai, AuthZ ki jagah kabhi nahi leta.
+
+### Trade-offs
+
+| Row | Stateful session | Stateless JWT | Chhota JWT + rotating refresh |
+| --- | --- | --- | --- |
+| Per-request check | Har request par store lookup | Local signature verify | Local verify; store sirf refresh par |
+| Revocation | Turant: session delete karo | Sirf expiry par | Refresh turant marta hai; access token minutes mein |
+| Scaling | Shared store hot path par hai | Shared store nahi chahiye | Store load refresh-rate hai, request-rate nahi |
+| Client fit | Browser cookies, server-rendered apps | APIs, mobile, kai services | APIs aur mobile jahan logout sach mein kaam kare |
+| Common pitfall | Store outage sabko logout kar de | Lambi expiry, claims mein secrets | Refresh tokens par reuse detection nahi |
+
+Chunein: session turant revocation ke liye; chhote JWT + rotating refresh jab independent verification aur matlab wala logout dono chahiye.
+
+### Failure modes aur unke ilaaj
+
+**Leaked lamba JWT.** 24-ghante token poora din chalega. Ilaaj: 5–15 minute access tokens, reuse detection wala refresh rotation, confirmed compromise par denylist.
+
+**Role bina ownership.** Koi clerk id badal kar kisi tenant ka order padh le. Ilaaj: har request tenant/owner attributes se authorize karo, sirf role se nahi.
+
+**Galat audience token.** Ek API ka access token doosri par replay, ya login saboot. Ilaaj: issuer, audience, expiry, signature validate karo; login ID token se, API access token se.
+
+**Refresh replay miss.** Chori refresh token access tokens banata rahe. Ilaaj: har use rotate, hashes store, purana aate hi family revoke.
+
+**Kamzor password storage.** Database leak password leak bane. Ilaaj: tuned-cost bcrypt/Argon2id, unique salts, MFA.
+
+**401/403 confusion.** Client permission na hone par login retry kare, token expire par permission maange. Ilaaj: pehle authenticate (`401`), phir authorize (`403`).
 
 ## Example
 
-Brute ka matlab pehla seedha tarika hai. Brute design mein har microservice har request par central SQL `users` aur `sessions` table ko query karta hai. 10,000 RPS par database connection pool saturate ho jaata hai aur AuthN latency 20 ms+ pahunch jaati hai.
+### Estimation: hybrid ki keemat
 
-Better ka matlab ek step aage hai, lekin ek kharabi ke saath. Better design mein 24-hour expiry wala stateless JWT use hota hai aur gateway signature verify karke request aage bhejta hai. Latency toh kam hoti hai, par agar employee resign kare ya account hack ho, toh 24 hours tak purana JWT valid rehta hai kyunki koi revocation check nahi hai.
+Maan lo 10,000 requests per second aur 60,000 active users 10-minute tokens ke saath. Pure sessions: lagbhag 10,000 lookups per second. Pure JWTs: zero, par revocation window token ki zindagi ke barabar. Hybrid: local verify, aur 60,000 ÷ 600 = 100 refreshes per second — API rate ka 1% — store ko chhoote hain. 900 revocations per hour aur 10-minute entries ke saath denylist mein lagbhag 900 × 10 ÷ 60 = 150 entries rehti hain; use check karna phir bhi path par lookup ya cache rakhta hai. Yahi trade hai.
 
-Optimal ka matlab hybrid architecture hai: short-lived JWT access tokens (5–15 min TTL) + JWKS local verification API Gateway par + Redis-backed refresh tokens aur sensitive actions (refund, password change) ke liye revocation denylist. Neeche diya gaya diagram AuthN aur AuthZ flow dikhata hai.
+Pehla program: identity (`401`), phir role/ownership (`403`), phir allow. Output se pehle har status guess karo.
 
-:::diagram
-title: Gateway verifies JWT before RBAC check
-caption: API Gateway verifies the JWT signature locally via cached JWKS (401 on failure), then checks RBAC policy (403 on denial) before forwarding.
-lane: Client (Bearer JWT) | API Gateway (JWKS AuthN) | Policy Check (RBAC AuthZ) | Order Service
-:::
+```java AuthDecisionDemo.java run
+import java.util.Map;
+import java.util.Set;
 
-Neeche ek realistic HTTP request aur `403` AuthZ denial contract hai jab `clerk` role `/refund` call karta hai:
+// Authenticate first (401), then role + ownership (403), then allow.
+public class AuthDecisionDemo {
+    static int decide(boolean tokenValid, String role,
+                      String userTenant, String orderTenant,
+                      String action) {
+        if (!tokenValid) {
+            return 401; // who are you? not proven
+        }
+        Map<String, Set<String>> permissions = Map.of(
+            "clerk", Set.of("order:read", "order:create"),
+            "manager", Set.of("order:read", "order:create", "order:refund"));
+        if (!permissions.getOrDefault(role, Set.of()).contains(action)) {
+            return 403; // known user, role lacks the permission
+        }
+        if (!userTenant.equals(orderTenant)) {
+            return 403; // role is fine, but not your tenant's order
+        }
+        return 200;
+    }
 
-```http
-POST /orders/12/refund HTTP/1.1
-Host: api.example.com
-Authorization: Bearer eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9...
-
-HTTP/1.1 403 Forbidden
-Content-Type: application/json
-
-{"error": "FORBIDDEN_ACTION", "requiredPermission": "order:refund", "role": "clerk"}
-```
-
-Aur decoded JWT claims + RBAC policy config aise dikhte hain:
-
-```json
-{
-  "jwtClaims": {
-    "sub": "user_482",
-    "tenantId": "t_9",
-    "role": "clerk",
-    "jti": "tok_77a1c",
-    "exp": 1768471800
-  },
-  "rbacPolicy": {
-    "clerk": ["order:read", "order:create"],
-    "manager": ["order:read", "order:create", "order:refund"]
-  }
+    public static void main(String[] args) {
+        System.out.println("expired token, manager refund: "
+            + decide(false, "manager", "t1", "t1", "order:refund"));
+        System.out.println("valid token, clerk refund: "
+            + decide(true, "clerk", "t1", "t1", "order:refund"));
+        System.out.println("valid token, manager, other tenant: "
+            + decide(true, "manager", "t1", "t2", "order:refund"));
+        System.out.println("valid token, manager, own tenant: "
+            + decide(true, "manager", "t1", "t1", "order:refund"));
+    }
 }
 ```
 
-Ab latency aur store load ka math dekho 10,000 RPS API traffic par:
+**Expected output** (hand-traced; the build runs this program)
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Stateful Redis session | 10,000 RPS, 1 Redis GET/req (1.5 ms) | 10,000 Redis ops/s; instant revocation |
-| Stateless JWT (JWKS cached) | 10,000 RPS, local EdDSA verify (0.3 ms) | 0 Redis ops/s; stale window = token TTL |
-| Hybrid (10-min JWT + refresh) | 10,000 RPS + refresh every 10 min | 0.3 ms auth p99 + ~17 refresh req/s |
-| Denylist size (revoked JTIs) | 500 revocations/hour, 10-min TTL | ~83 active keys in Redis (~8 KB RAM) |
+```output
+expired token, manager refund: 401
+valid token, clerk refund: 403
+valid token, manager, other tenant: 403
+valid token, manager, own tenant: 200
+```
 
-Trade-off yeh hai: pure stateful sessions instant revocation dete hain par har request par central Redis lookup aur network hop jodte hain. Pure stateless JWT zero network hop par scale karta hai, par expiry se pehle revoke nahi hota. Short-lived JWT + tiny Redis JTI denylist dono ke fayde balance karta hai.
+Doosra: denylist zinda token rokta hai; refresh reuse family revoke karta hai.
+
+```java TokenRevocationDemo.java run
+import java.util.HashSet;
+import java.util.Set;
+
+// Denylist blocks a live token; refresh reuse kills the family.
+public class TokenRevocationDemo {
+    public static void main(String[] args) {
+        Set<String> denylist = new HashSet<>();
+        String accessJti = "tok-1";
+        boolean expired = false;
+        System.out.println("before revoke, allowed="
+            + (!expired && !denylist.contains(accessJti)));
+        denylist.add(accessJti); // confirmed compromise
+        System.out.println("after denylist, allowed="
+            + (!expired && !denylist.contains(accessJti)));
+
+        Set<String> liveRefresh = new HashSet<>();
+        liveRefresh.add("r1");
+        // Normal rotation: r1 is used once, replaced by r2.
+        liveRefresh.remove("r1");
+        liveRefresh.add("r2");
+        System.out.println("after rotation, r2 live=" + liveRefresh.contains("r2"));
+        // Attacker replays the dead r1: reuse means possible theft.
+        boolean reuseDetected = !liveRefresh.contains("r1");
+        if (reuseDetected) {
+            liveRefresh.clear(); // revoke the whole family
+        }
+        System.out.println("reuse of r1 detected=" + reuseDetected
+            + ", r2 still live=" + liveRefresh.contains("r2"));
+    }
+}
+```
+
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+before revoke, allowed=true
+after denylist, allowed=false
+after rotation, r2 live=true
+reuse of r1 detected=true, r2 still live=false
+```
 
 ## Dry run
 
-Ek user `clerk` role wale JWT ke saath `POST /orders/12/refund` bhejta hai. API Gateway pehle `Authorization: Bearer ...` header parse karta hai aur cached JWKS public key se signature + `exp` check karta hai (`0.3 ms`). Token valid hai, isliye AuthN pass hota hai (`user_482`, `role: clerk`).
+Pehla program: expired token identity par fail, toh `401`, chahe role refund allow karta. Clerk valid hai par `order:refund` nahi hai, toh `403`. Manager ke paas permission hai par order tenant `t2` ka hai, toh ownership `403` deta hai — IDOR case jo akela RBAC allow kar deta. Sirf apne tenant par manager `200` tak pahunchta hai.
 
-Agle step mein AuthZ middleware `clerk` role ke permissions (`order:read`, `order:create`) ko required permission `order:refund` se match karta hai. Match nahi milta, isliye gateway Order Service ko call kiye bina `403 Forbidden` return karta hai. Agar wahi token expired ya tampered hota, toh pehle hi step par `401 Unauthorized` return hota.
+Doosra program: unexpired, unlisted token allowed hai; `jti` denylist mein jaate hi wahi token refused. Refresh `r1` se `r2` rotate hota hai; mara `r1` dobara aate hi reuse detection family saaf kar deta hai, toh sahi `r2` bhi marta hai aur user dobara login karta hai — replay ko theft manne ki keemat.
 
 ## Common mistakes
 
-- Invalid/missing token par `403` aur unauthorized role par `401` bhejna; `401` identity failure (AuthN) hai aur `403` permission failure (AuthZ) hai.
-- Stateless JWT ko 7 days ya 30 days ka TTL dena bina revocation denylist ke, jisse stolen token hafton tak chalta rehta hai.
-- JWT payload mein sensitive PII ya secrets rakhna; JWT base64-encoded hota hai (readable by anyone), encrypted nahi (jab tak JWE na ho).
-- Sirf role (`clerk`) check karna aur resource ownership (`tenantId` / `userId`) bhool jaana, jisse Tenant A ka user Tenant B ka order padh leta hai (IDOR bug).
+- Expired token par `403`, ya permission na hone par `401` — dono failures ko alag client behaviour chahiye.
+- Dinon jeene wale JWT bina rotation ya denylist ke, toh leak revoke nahi hota.
+- JWT claims mein secrets ya sensitive personal data; signed token uske holder ke liye readable hai.
+- Role check karke owner ya tenant check na karna — IDOR ka chhed.
+- OAuth access token ko login saboot banana, ya audience validation chhodna.
+- Fast password hashes, ya SMS aur passkeys ko barabar mazboot manna.
 
 ## Summary
 
-- **AuthN vs AuthZ.** AuthN (`401`) identity verify karta hai; AuthZ (`403`) verified user ke permissions aur resource ownership check karta hai.
-- **Stateful vs stateless.** Stateful sessions instant revocation dete hain par har request par Redis hit karte hain; stateless JWT 0.3 ms mein locally verify hota hai.
-- **Hybrid pattern.** Short-lived JWT (5–15 min) + stateful refresh token + tiny JTI denylist low latency aur fast revocation dono deta hai.
-- **RBAC + ABAC.** Role permissions (`order:refund`) ke saath `tenantId` ya `ownerId` check lagao taaki cross-tenant access (IDOR) na ho.
-- **Denylist math.** 10-minute JWT TTL par 500 revocations/hour sirf ~83 active keys (~8 KB RAM) leti hain.
+- **Pehle AuthN, phir AuthZ.** `401`: identity saabit nahi. `403`: saabit hai par allowed nahi. `404` sirf jahan hona hi secret hai.
+- **Session vs token revocation trade hai.** Session turant revoke, lookup ke badle; JWT locally verify, expiry tak jeeta hai.
+- **JWT window baandho.** 10-minute tokens 24-ghante leak window 144 guna chhoti karte hain; rotating refresh logout sach banata hai; denylist confirmed compromise sambhalta hai.
+- **OAuth delegate karta hai, OIDC pehchanta hai.** Users ke liye authorization code with PKCE, machines ke liye client credentials; implicit aur password flows deprecated hain.
+- **RBAC + attributes, hashed passwords, MFA.** Roles coarse permission, ownership IDOR ke khilaf, bcrypt/Argon2id, bata-sakne-wala doosra factor.
 
-Agla chapter queues mein backpressure aur dead-letter queues (DLQ) se poison messages handle karna dikhata hai.
+Agla, observability: auth failure spike pehle pakadna.
 
 ## Practice
 
-1. Agar ek user valid JWT ke saath `/orders/12/refund` call kare jiske liye uske `clerk` role mein permission nahi hai, toh kaunsa HTTP status code return hona chahiye?
+1. Access tokens 15 minute jeete hain; 1,200 tokens per hour denylist hote hain. Ek samay par lagbhag kitni entries hongi? Denylist check na ho toh abhi-revoke hua token kitni der chal sakta hai?
 
 :::answer
-`403 Forbidden`. User ki identity verify ho chuki hai (AuthN pass), lekin uske paas `order:refund` permission nahi hai (AuthZ fail). `401` sirf missing ya invalid credentials par jaata hai.
+Har entry max 15 minute jeeti hai: ~1,200 × 15 ÷ 60 = 300 entries. Check bina, issue ke turant baad revoke token lagbhag poore 15 minute chal sakta hai.
 :::
 
-2. 10,000 RPS par stateless JWT (JWKS cached) aur stateful Redis session mein central store load ka kya farq hota hai?
+2. 90,000 active users ke paas 15-minute access tokens hain. Store par lagbhag kitne refresh requests per second aayenge, aur store load wahi kyun hai, API rate kyun nahi?
 
 :::answer
-Stateful Redis session har request par 1 lookup karta hai (10,000 Redis ops/s). Stateless JWT mein gateway locally signature verify karta hai (0 Redis ops/s), aur sirf token refresh par (~17 req/s agar TTL 10 min ho) store hit hota hai.
+90,000 ÷ 900 = 100 refreshes/second. API calls signature locally verify karte hain; store sirf renewal par, har user token-lifetime mein ek baar.
 :::
 
-3. 10-minute TTL wale JWTs ke saath agar 500 users per hour logout ya revoke hon, toh Redis JTI denylist mein ek waqt par kitni keys rahengi?
+3. Mobile app users ko external identity provider se login karati hai; nightly batch job bina user ke billing API bulata hai. Har ek ke liye kaunsa flow, aur login ka saboot kya hai?
 
 :::answer
-Kyunki har key sirf bache hue TTL (max 10 min = 1/6 hour) tak rakhni hoti hai, ek samay par lagbhag `500 / 6 ≈ 83` active keys hi denylist mein rahengi.
+App: authorization code with PKCE; OIDC ID token login saabit karta hai. Batch: client credentials, sirf access token — user nahi, ID token nahi.
 :::
 
-4. Sirf RBAC check kafi kyun nahi hota jab multi-tenant API mein `/orders/12` access ho raha ho?
+4. Support lead refunds sirf apne region ke aur 5,000 se neeche dekh sakta hai. RBAC, ABAC, ya dono? Sirf roles se kya tootta hai?
 
 :::answer
-RBAC sirf yeh check karta hai ki role ko `order:read` allow hai ya nahi; woh yeh nahi rokta ki Tenant A ka clerk Tenant B ka order `12` padh le. Resource ownership (`order.tenantId == claims.tenantId`) check karne ke liye ABAC/ownership check zaroori hai.
+Dono: role `refund:read` deta hai; attributes (region, amount) har request tay karte hain. Sirf roles har region ka role maangte hain, amount limit phir bhi nahi keh sakte — role explosion.
 :::
 
 ## Interview Q&A
 
 :::qa
-401 Unauthorized aur 403 Forbidden mein kya farq hai?
+JWT ko expiry se pehle revoke kaise karoge?
 ---
-`401 Unauthorized` (actually unauthenticated) tab aata hai jab request mein valid token ya credentials missing ya expired hon. `403 Forbidden` tab aata hai jab caller authenticated ho chuka hai, par uske role ya policy ke paas requested action ki permission nahi hai.
+Say: "Signed JWT un-sign nahi hota, toh main window baandhta hoon. Access tokens 5 se 15 minute jeete hain; refresh tokens stateful hain, har use par rotate hote hain, aur reuse family revoke karta hai, toh logout renewal turant band karta hai. Confirmed compromise par token id gateway par check hone wali short-lived denylist mein jaata hai."
 :::
 
 :::qa
-Stateless JWT ko expiry se pehle kaise revoke kiya ja sakta hai?
+Session ya JWT — kaunsa chunoge?
 ---
-Access token ka TTL chhota (5–15 min) rakho aur refresh tokens ko Redis/DB mein store karo taaki logout par refresh block ho jaaye. Immediate revocation ke liye revoked token IDs (`jti`) ko unke remaining TTL ke saath ek chhoti Redis denylist mein rakhte hain.
+Say: "Session turant revoke hota hai par har request par lookup maangta hai, browser apps ke liye fit. JWT har service mein locally verify hota hai, APIs aur mobile ke liye fit, revocation window ki keemat par. Main aam taur par chhote JWT rotating refresh tokens ke saath milata hoon aur accept ki hui window batata hoon."
 :::
 
 :::qa
-Microservices mein JWT signature har service verify kare ya sirf API Gateway?
+OAuth 2.0 aur OIDC mein farq kya hai?
 ---
-API Gateway edge par external JWT verify karke internal user context headers (`X-User-Id`, `X-Tenant-Id`, `X-Roles`) ya signed internal token aage bhej sakta hai. Zero-trust environments mein internal services bhi mTLS ya short-lived internal JWT verify karti hain.
+Say: "OAuth 2.0 limited API access delegate karta hai; access token API audience ke liye hai. OIDC identity jodta hai: ID token batata hai kaun login hua. Access token ko login saboot banana galti hai; issuer, audience, expiry dono mein validate karta hoon."
 :::
 
 :::qa
-JWT mein kaun sa data kabhi nahi rakhna chahiye?
+RBAC ya ABAC?
 ---
-Passwords, API secrets, credit card numbers, ya sensitive PII. Standard JWT (JWS) sirf signed aur base64url-encoded hota hai, encrypted nahi—koi bhi client payload decode karke padh sakta hai.
+Say: "RBAC coarse job-shaped permissions ke liye — audit aasan. Attributes ownership/tenant/limits ke liye, jo roles nahi keh sakte. Bina ownership role classic IDOR hai; zyadaatar systems dono use karte hain."
 :::
 
 :::qa
-RBAC aur ABAC mein kab kaunsa chunein?
+Passwords kaise store karoge aur login mazboot kaise karoge?
 ---
-RBAC simple admin/editor/viewer roles ke liye best hai. Jab rules dynamic attributes par depend karein—jaise "sirf apna order cancel kar sake", "sirf business hours mein", ya "same `tenantId`"—tab ABAC ya RBAC + ownership checks use karte hain.
+Say: "Slow, salted hash — bcrypt ya Argon2id, tuned cost — kabhi plain text ya fast hash nahi. Phir MFA: authenticator codes baseline, SMS SIM-swap ke saamne kamzor, WebAuthn passkeys phishing-resistant kyunki site origin se bandhe hain."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke official docs hain jin par yeh course khada hai.
+Docs:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [OAuth 2.0 (RFC 6749)](https://www.rfc-editor.org/rfc/rfc6749.html)
+2. [PKCE (RFC 7636)](https://www.rfc-editor.org/rfc/rfc7636.html)
+3. [OAuth 2.0 Security Best Current Practice (RFC 9700)](https://www.rfc-editor.org/rfc/rfc9700.html)
+4. [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)
+5. [JSON Web Token (RFC 7519)](https://www.rfc-editor.org/rfc/rfc7519.html)
+6. [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+7. [Bearer Token Usage (RFC 6750)](https://www.rfc-editor.org/rfc/rfc6750.html)

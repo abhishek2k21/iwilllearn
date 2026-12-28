@@ -2,176 +2,251 @@
 title: Observability
 slug: observability
 section: system-design
-description: A 0.1 percent error budget on one million calls is 1,000 failures, requiring 999,000 calls to pass for a 99.9 percent SLO.
+description: "Metrics, logs, and traces; cardinality, sampling, RED vs USE, and SLO error budgets with burn-rate alerting."
 tags: [logs, metrics, slo]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Without telemetry signals, engineers restart services in the dark with no idea which call failed or why. In production, a single error log line should never wake an engineer; a burning error budget should. An interviewer expects you to distinguish logs, metrics, traces, and SLOs clearly. In this lesson, a `0.1%` error budget on `1,000,000` requests equals `1,000` allowed failures, meaning `999,000` calls must succeed.
+A hospital ward is the picture. The vitals chart shows numbers over time — worsening or not. Nurse notes record what happened at 3 a.m. The patient file follows one person through every department, showing where they waited. An alarm for every cough teaches staff to ignore alarms; "deteriorating fast" saves lives.
+
+Production needs the same views/alarm discipline — dashboards, on-call pages, debugging when it breaks.
 
 ## Definition
 
-Observability rests on three core signals: a **Log** is a timestamped event record (what one call did, tagged with a `trace_id`), a **Metric** is a numeric counter or latency gauge tracked over time, and a **Trace** connects all service hops (spans) for a single request to pinpoint which hop was slow.
+**Observability** is understanding internal state from emitted signals: **metrics** (numbers over time), **logs** (timestamped event records), **traces** (one request across services). Example: error rate jumped to 1.44%, a log line says one payment timed out, the trace shows the database span took 420 ms of 500 ms.
 
-An **SLI** (Service Level Indicator) is the ratio you measure (such as request success rate or p99 latency), an **SLO** (Service Level Objective) is the target promise (`99.9%` success), and the **Error Budget** is the allowed failure margin (`0.1%` = `1/1000`). Alerts should page only when the error budget is burning rapidly, not on every isolated error line or noisy dashboard chart. Keeping logs, metrics, traces, and SLOs distinct ensures you know which signal wakes a human and which signals help debug the root cause.
+### The three pillars, and exemplars
 
-| | Log | Metric | Trace | SLO |
-| --- | --- | --- | --- | --- |
-| What it is | One event record | Numeric time-series | Hops (spans) of one request | Failure budget promise |
-| Question | What failed in this call? | What is the rate and burn? | Which hop is slow? | Is our promise breaking? |
-| Alert rule | Never page per log line | Page on budget burn | Clue, not an alert | Fast budget burn -> page |
+**Metrics** are aggregated numbers: request/error count, latency histogram. Cheap to store, fast to query: "is something wrong, how bad?" Aggregation throws individual events away, so they cannot say what happened to one user.
+
+**Logs** are per-event records. Structured logs — JSON fields (`level`, `service`, `trace_id`, `status`, `latency_ms`), not free text — machines can filter/count. They answer "what happened in this call?" Volume is expensive; you cannot keep everything forever.
+
+**Traces** connect one request's spans (timed operations) across services: "which hop was slow/failed?" They work only if every service propagates the same trace id (usually W3C `traceparent`) and stamps it into logs. That **correlation id** jumps from log line to full journey.
+
+**Exemplars** link metrics to traces: a histogram bucket stores one example trace id from it. On a p99 spike, the exemplar takes you to a real slow trace, not a blind search. Metrics detect, exemplars point, traces/logs explain.
+
+### Cardinality: the label that eats the metrics system
+
+A metric series is one unique combination of label values. Labels like `endpoint`, `method`, and `status` are bounded: 20 endpoints × 4 methods × 5 status classes = 400 series. Add a label with unbounded values — `user_id` with 100,000 users — and the same metric becomes 400 × 100,000 = 40,000,000 series. Every series costs memory and indexing in the metrics system, multiplied again by instances and by histogram buckets. This is **cardinality explosion**, and it can take down the monitoring system during the very incident you need it for.
+
+Rule: labels are bounded dashboard dimensions; per-user detail belongs in logs/traces. Before adding a label, multiply out the series count aloud.
+
+### RED vs USE
+
+Two checklists keep dashboards honest. **RED**, for request-driven services: **Rate** (requests per second), **Errors** (failed requests per second or ratio), **Duration** (latency distribution, as percentiles). If a service serves requests, these three are its vital signs.
+
+**USE**, for resources such as CPU, memory, disk, and connection pools: **Utilization** (how busy), **Saturation** (how much work is queued waiting), **Errors** (failed operations). Saturation is the one people forget: a thread pool at 100% utilization with a growing queue is already hurting users, even before errors appear. RED tells you users are suffering; USE helps find which resource is the cause.
+
+Use percentiles, not averages: 99 requests at 20 ms and 1 at 2,000 ms average about 40 ms, while p99 exposes the tail users hit.
+
+### Sampling: head vs tail
+
+Storing every trace at high volume is too expensive, so sampling. **Head sampling** decides at request start, outcome unknown: keep random 1%. Simple/cheap, but blind — rare failures sample at the same 1% as healthy traffic.
+
+**Tail sampling** decides after the request, outcome known: keep all error/slow traces plus a small healthy baseline. Spans buffer until the decision — collector memory/complexity cost.
+
+The math shows why it matters. At 20,000 requests per second with a 0.1% error rate, there are 20 error traces per second. Head sampling at 1% keeps 200 traces per second but only about 0.2 error traces per second — roughly one kept error every five seconds, and the specific failure you are debugging is probably gone. Tail sampling keeping all 20 errors plus 1% of the 19,980 healthy requests stores about 20 + 200 = 220 traces per second: nearly the same volume, but every failure is present. Sampling is a budget decision; spend the budget on the interesting traces.
+
+### SLOs, error budgets, and burn-rate alerts
+
+An **SLI** is the measured ratio (successful/total). An **SLO** is the target (99.9% over 30 days). **Error budget** is allowed failure: 99.95% over 2,000,000 requests gives 0.05% × 2,000,000 = 1,000 failures. An **SLA** is the external contract; alert on the internal SLO before it breaks.
+
+**Burn rate** is how fast budget is spent versus the allowed pace. Burn 1 spends a 30-day budget in exactly 30 days. Burn 14.4 for 1 hour consumes 14.4 × 1 ÷ (30 × 24) = 2% of the month's budget in that hour — a page. Burn 6 for 6 hours consumes 6 × 6 ÷ 720 = 5% — also a page, on a slower fuse. Multi-window alerts check a long window (is the burn real?) and a short one (is it still happening?), so paging stops when the incident stops.
+
+This answers **alert fatigue**. Paging on every error line/arbitrary CPU line trains on-call to ignore pages, including the real one. Page on budget-burning symptoms; ticket causes. Every page actionable — "wait and see" wakes nobody.
+
+### Structured logging and correlation, done safely
+
+Each log line is a structured event: timestamp, level, service, trace/span id, short message, debug fields. Propagate the trace id across every hop/async work (queue messages), or the trace breaks where the system gets interesting.
+
+Two cautions: logs are a data store — never log passwords/tokens/sensitive data; mind request bodies. Volume is cost: production debug logging, or one failure logged at every layer, multiplies storage and hides the original. Log once, with context/trace id.
+
+### Trade-offs
+
+| Row | Metrics | Logs | Traces |
+| --- | --- | --- | --- |
+| Question answered | Is it wrong, how bad, since when? | What happened in this event? | Which hop was slow or failed? |
+| Cost shape | Cheap per series; cardinality is the risk | Expensive at volume; retention is the lever | Expensive unsampled; sampling is the lever |
+| Alerting fit | Page on burn rate from metrics | Never page per log line | Clue for debugging, not an alert source |
+| Weakness | Aggregation hides individuals | No journey across services alone | Useless if ids are not propagated |
+| Common pitfall | `user_id` as a label | Free-text logs, secrets in logs | 100% sampling, or head-sampling away errors |
+
+Pick all three, each for its question: metrics detect/page, exemplars connect spike to request, traces locate the hop, logs explain the event.
+
+### Failure modes and their mitigations
+
+**Cardinality explosion.** A `user_id` or `order_id` label multiplies series into the tens of millions and the metrics system falls over. Mitigation: bounded labels only; multiply out series counts before adding a label; put identifiers in logs and traces.
+
+**Alert fatigue.** Pages fire for log lines and arbitrary thresholds until on-call stops trusting them. Mitigation: page on multi-window error-budget burn, ticket the causes, and delete or demote alerts nobody acts on.
+
+**Head sampling discards the incident.** A 1% head sample keeps almost none of a rare failure mode. Mitigation: tail sampling that keeps errors and slow traces, or at minimum a higher sample on error paths.
+
+**Broken correlation.** One service does not propagate `traceparent`, so traces end mid-journey and logs cannot be joined. Mitigation: propagate ids through HTTP headers and message metadata, and test the full journey, not one service.
+
+**Logs leak secrets or drown the signal.** Tokens in log lines, or the same error logged at five layers. Mitigation: structured fields with a redaction rule, log once with context, and treat log access as sensitive-data access.
+
+**Dashboards without an SLO.** Fifty charts, no definition of "bad", so nobody knows whether to page. Mitigation: pick the user-facing SLI, set the SLO, and let burn rate decide paging.
 
 ## Example
 
-Brute is paging the on-call engineer on every `ERROR` log line: across `1,000,000` calls, transient errors happen daily, causing alert fatigue and hiding real outages.
+### Estimation: series and budget
 
-Better is building 50 metric dashboards and tracing 100% of requests with no SLO or error budget: trace storage costs explode and engineers still cannot tell which chart warrants a page.
+20 × 4 × 5 = 400 series; 10 buckets make ~4,000 per instance. `user_id` for 100,000 users takes the base metric to 40,000,000 series from one label. Budget: 99.95% over 2,000,000 requests allows 1,000 failures; burn 14.4 for an hour spends 2% of a 30-day budget. Small multiplications decide whether paging works or the system falls over.
 
-Optimal combines structured JSON logs (carrying `trace_id`), a `99.9%` SLO (`1,000` error budget / `999,000` good calls per `1,000,000` requests), burn-rate alerts, and sampled distributed traces (`5%` baseline plus error-triggered).
+The first program computes series counts with and without a high-cardinality label.
 
-:::diagram
-title: Signals to error-budget alert
-caption: Structured logs, metrics, and traces capture request behavior, while only SLO error-budget burn wakes the on-call engineer.
-lane: request (trace_id) | metrics & logs | SLO error budget | on-call page
-:::
+```java CardinalityDemo.java run
+// One unbounded label multiplies series by its value count.
+public class CardinalityDemo {
+    public static void main(String[] args) {
+        int endpoints = 20;
+        int methods = 4;
+        int statusClasses = 5;
+        int buckets = 10;
+        int users = 100_000;
 
-The SLO and error-budget alerting policy in YAML:
-
-```yaml
-observability_policy:
-  service: checkout-api
-  slo_target_percent: 99.9
-  window_requests: 1000000
-  error_budget_failures: 1000
-  good_calls_floor: 999000
-  trace_sampling_rate: 0.05
-  alert_rule:
-    name: FastBudgetBurn
-    trigger: "burn_rate > 14.4x over 1h"
-```
-
-A structured JSON log event emitted when a request fails:
-
-```json
-{
-  "ts": "2026-04-01T11:22:05Z",
-  "level": "ERROR",
-  "service": "checkout-api",
-  "trace_id": "tr_991a",
-  "span_id": "sp_db_04",
-  "status": 500,
-  "latency_ms": 420,
-  "msg": "payment_gateway_timeout"
+        long base = (long) endpoints * methods * statusClasses;
+        System.out.println("base series=" + base);
+        System.out.println("with histogram buckets=" + base * buckets);
+        System.out.println("adding user_id label=" + base * users);
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Error budget (1M calls) | `1,000,000 × 0.1%` (`1/1000`) | `1,000` allowed failures |
-| Good calls floor | `1,000,000 - 1,000` | `999,000` required passes (`99.9%`) |
-| Scaled window (100K calls) | `100,000 × 0.1%` | `100` allowed failures |
-| Trace storage (5% sample) | `1,000,000 × 5%` | `50,000` traces stored |
-| Alert threshold | Error burn exceeds fast threshold | Wakes on-call (no log-line spam) |
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+base series=400
+with histogram buckets=4000
+adding user_id label=40000000
+```
+
+The second program computes a burn rate from one hour of traffic and decides whether to page.
+
+```java BurnRateDemo.java run
+// Burn rate: observed error ratio over the SLO's allowed ratio.
+public class BurnRateDemo {
+    public static void main(String[] args) {
+        double slo = 0.999;              // 99.9% success target
+        long requests = 360_000;         // one hour of traffic
+        long errors = 5_184;
+        double errorRatio = (double) errors / requests;
+        double allowedRatio = 1.0 - slo; // 0.001
+        double burnRate = errorRatio / allowedRatio;
+        double budgetPercentInHour = burnRate * 1.0 / (30 * 24) * 100;
+
+        System.out.printf("error ratio=%.4f%%%n", errorRatio * 100);
+        System.out.printf("burn rate=%.1fx%n", burnRate);
+        System.out.printf("30-day budget spent in 1h=%.1f%%%n",
+            budgetPercentInHour);
+        System.out.println("page=" + (burnRate >= 14.4));
+    }
+}
+```
+
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+error ratio=1.4400%
+burn rate=14.4x
+30-day budget spent in 1h=2.0%
+page=true
+```
 
 ## Dry run
 
-Suppose `checkout-api` runs under a `99.9%` SLO over a `1,000,000`-request window, giving an error budget of `1,000` failures and a good-calls floor of `999,000`. During one hour, a slow downstream payment gateway causes `500` errors (burning `50%` of the budget). The burn-rate alert pages the on-call engineer. The engineer first confirms the 5xx spike and p99 latency jump in metrics, filters structured logs to find `trace_id: tr_991a`, and opens the distributed trace to see that span `sp_db_04` took `420 ms` — pinpointing the bottleneck without reading a million log lines.
+First: 20 × 4 × 5 = 400 base series; ten buckets multiply to 4,000. `user_id` multiplies by 100,000 users — 40,000,000 series from one label, others unchanged.
+
+Second program: 5,184 errors in 360,000 requests is a 1.44% error ratio. The SLO allows 0.1%, so the burn rate is 1.44 ÷ 0.1 = 14.4 times the sustainable pace. Sustained for one hour against a 30-day (720-hour) budget, that spends 14.4 ÷ 720 = 2.0% of the month's budget in an hour, which crosses the fast-burn paging threshold. Note what did not page anyone: the 5,184 individual error log lines. The ratio and its pace did.
 
 ## Common mistakes
 
-- Paging on every error log line, burying real budget-burning outages inside noise.
-- Calling `1,000` and `999,000` a live company error rate; they are the arithmetic of a `0.1%` SLO.
-- Lumping logs, metrics, traces, and SLOs together under "monitoring" without separating their roles.
-- Storing 100% of distributed traces without sampling, inflating telemetry storage costs.
-- Confusing SLI (the measured ratio) with SLO (the promised target).
+- Adding `user_id`, `order_id`, or full URLs as metric labels and exploding cardinality.
+- Paging on every error log line or an arbitrary CPU threshold, creating alert fatigue.
+- Head-sampling traces at 1% and then wondering why the rare failure has no trace.
+- Reporting average latency while p99 hides the tail users actually feel.
+- Free-text logs with no trace id, so logs, metrics, and traces cannot be joined during an incident.
+- Logging tokens, passwords, or personal data, turning the log store into a breach waiting to happen.
 
 ## Summary
 
-- **Logs.** Structured events (with `trace_id`) capture per-call failure details, but should not trigger pages directly.
-- **Metrics.** Time-series counts (`1,000` failures) track error rates and budget burn.
-- **Traces.** Request hops (spans) show which downstream dependency caused latency or failure.
-- **SLO & Budget.** Under a `99.9%` SLO on `1,000,000` calls, `1,000` failures are budgeted and `999,000` calls must pass.
-- **Actionable paging.** Wake on-call engineers on error-budget burn, not on a vendor tool checklist.
+- **Three pillars, three questions.** Metrics say how bad, logs say what happened, traces say which hop; exemplars and trace ids connect them.
+- **Cardinality is multiplication.** 20 × 4 × 5 = 400 series; one `user_id` label makes it 40,000,000. Identifiers belong in logs and traces.
+- **RED for services, USE for resources.** Rate, errors, duration for requests; utilization, saturation, errors for the resources under them.
+- **Sample the interesting traces.** Tail sampling kept about 220 traces per second with every error present, where 1% head sampling kept 200 and almost no errors.
+- **Page on burn, not noise.** 14.4× burn for an hour spends 2% of a 30-day budget; that pages, while individual error lines do not.
+
+Next, the CI/CD rollouts chapter looks at shipping changes safely once you can see their effect.
 
 ## Practice
 
-1. For `1,000,000` requests under a `99.9%` SLO, what is the error budget, and what does it become for `100,000` requests?
+1. A metric has 12 endpoints, 3 methods, and 6 status values. A teammate adds a `customer_id` label with 50,000 customers. How many series before and after?
 
 :::answer
-`1,000,000 × 0.1% = 1,000` allowed failures (and `999,000` good calls). For a `100,000`-request window, `100,000 / 1,000 = 100` allowed failures.
+Before: 12 × 3 × 6 = 216 series. After: 216 × 50,000 = 10,800,000 series. The label, not the traffic, caused the explosion; customer-level detail belongs in logs and traces.
 :::
 
-2. When an error-budget page wakes an on-call engineer, in what order should they inspect metrics, logs, and traces?
+2. An SLO is 99.95% over a window of 4,000,000 requests. What is the error budget, and how many requests must succeed?
 
 :::answer
-Start with metrics to identify which endpoint and status code spiked, pull a `trace_id` from structured logs, and then open the trace to see which span (`span_id`) slowed down or failed.
+Allowed failure ratio is 0.05%, so the budget is 4,000,000 × 0.0005 = 2,000 failures. At least 4,000,000 − 2,000 = 3,998,000 requests must succeed.
 :::
 
-3. Why do production systems sample distributed traces instead of storing 100% of requests?
+3. Traffic is 5,000 requests per second with a 0.2% error rate. Head sampling keeps 2% of traces. About how many error traces per second are kept, and what would tail sampling keep instead if it stores all errors plus 2% of healthy traces?
 
 :::answer
-At high throughput, capturing and indexing every request trace costs significant network and storage overhead. Keeping a 1%–5% baseline sample (plus tail-based error sampling) gives full debugging power at low cost.
+Errors are 5,000 × 0.002 = 10 per second; head sampling keeps 2% of them, about 0.2 per second. Tail sampling keeps all 10 errors plus 2% of 4,990 healthy requests, about 100, for roughly 110 traces per second with every failure present.
+:::
+
+4. Burn rate is 3× and stays there. Roughly how long until a 30-day error budget is exhausted, and should this page immediately or be handled as urgent-but-not-waking work?
+
+:::answer
+At 3× the sustainable pace, the budget lasts 30 ÷ 3 = 10 days. That is serious but not a 3 a.m. page by itself; it warrants a prompt ticket and investigation, while fast-burn thresholds like 14.4× over an hour are the paging rule.
 :::
 
 ## Interview Q&A
 
 :::qa
-How do logs, metrics, traces, and SLOs differ?
+How do metrics, logs, and traces differ?
 ---
-A log records details of a single event (with `trace_id`). A metric is a numeric aggregation over time (error count, p99 latency). A trace follows a request across service spans. An SLO is the reliability target (`99.9%` success = `1,000` error budget per `1M` calls).
+Say: "Metrics are aggregated numbers over time and answer how bad it is; they are what I alert on. Logs are per-event records that explain what happened in one call. Traces follow one request across services and show which hop was slow. Exemplars and trace ids connect a metric spike to a real trace and its logs."
 :::
 
 :::qa
-Why should you not page on every error log line?
+What is cardinality, and why does it matter?
 ---
-Across `1,000,000` requests, isolated transient errors are normal and fit inside the `1,000`-failure error budget. Paging on individual log lines causes alert fatigue; paging should be tied to SLO burn rate.
+Say: "A series is one combination of label values, so series count is a multiplication. Twenty endpoints, four methods, five status classes is 400 series; adding user_id with a hundred thousand users makes forty million and can kill the metrics system. Labels stay bounded; identifiers go in logs and traces."
 :::
 
 :::qa
-What is the difference between SLI, SLO, and SLA?
+Head sampling or tail sampling?
 ---
-An SLI is the measured ratio (e.g., 99.95% successful HTTP responses). An SLO is the internal target promise (99.9%). An SLA is the external customer contract carrying financial credits or penalties if breached.
+Say: "Head sampling decides before the outcome, so a 1% sample keeps ~1% of rare errors too. Tail decides after, keeping all errors/slow traces plus a healthy baseline. At 20,000 requests/second volumes were similar — ~200 versus 220/second — but tail kept every failure; cost is collector buffering."
 :::
 
 :::qa
-What happens when a team exhausts its error budget?
+When should an alert page a human?
 ---
-Once the `1,000`-failure budget is spent, teams typically freeze risky feature launches and prioritize reliability fixes, timeout/retry tuning, and rollback safety until the budget recovers.
+Say: "When user-facing error budget is burning fast — for example 14.4 times the sustainable rate for an hour, which spends 2% of a 30-day budget. I use multi-window burn-rate alerts on the SLO, and send causes as tickets. Paging on log lines or arbitrary thresholds creates alert fatigue and the real page gets ignored."
 :::
 
 :::qa
-Why is `trace_id` propagation essential in microservices?
+RED or USE — which dashboard do you build?
 ---
-One user request can cross five or more services. Propagating the same `trace_id` via HTTP headers (`traceparent`) and structured JSON logs lets engineers correlate logs and spans across all services instantly.
-:::
-
-:::qa
-How does tail-based sampling differ from head-based sampling?
----
-Head-based sampling decides whether to keep a trace at the start of the request (e.g., 5%), which can miss rare 500 errors. Tail-based sampling waits until the request finishes so it can keep 100% of error traces and slow p99 outliers while dropping healthy baseline traffic.
-:::
-
-:::qa
-Why track p95 and p99 latency instead of average latency?
----
-Average latency hides slow outliers behind fast majority requests. If 99% of requests take 20 ms and 1% take 2,000 ms, the average still looks healthy around 40 ms, whereas p99 immediately exposes the 2,000 ms tail degradation affecting users.
-:::
-
-:::qa
-Why is a list of vendor tools not an observability answer in an interview?
----
-Tools and collectors do not define when to page or how to debug. Interviewers want to hear how logs, metrics, traces, and SLO error budgets work together to detect budget burn and isolate the failing span.
+Say: "Both, for different layers. RED — rate, errors, duration — for request-driven services, with latency as percentiles, not averages. USE — utilization, saturation, errors — for resources like CPU and connection pools. RED shows users suffering; USE, especially saturation, helps find the resource causing it."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis pages behind this course.
+Official docs:
 
-1. [Amazon CloudWatch metrics and alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
-2. [AWS X-Ray distributed tracing](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html)
-3. [W3C Trace Context / HTTP headers](https://www.rfc-editor.org/rfc/rfc9110.html)
-4. [PostgreSQL logging and monitoring](https://www.postgresql.org/docs/current/runtime-config-logging.html)
-5. [Redis SLOWLOG and latency monitoring](https://redis.io/docs/latest/commands/slowlog-get/)
-6. [MDN Performance and Server-Timing](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server-Timing)
+1. [OpenTelemetry documentation](https://opentelemetry.io/docs/)
+2. [Google SRE Workbook: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
+3. [W3C Trace Context](https://www.w3.org/TR/trace-context/)
+4. [CloudWatch metrics (AWS)](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/working_with_metrics.html)
+5. [CloudWatch Logs (AWS)](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html)
+6. [AWS X-Ray tracing](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html)
+7. [PostgreSQL pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html)
+8. [Redis latency monitoring](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/)

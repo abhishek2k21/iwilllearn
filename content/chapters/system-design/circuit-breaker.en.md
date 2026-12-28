@@ -2,169 +2,271 @@
 title: "Circuit breaker"
 slug: circuit-breaker
 section: system-design
-description: "Closed, Open, and Half-Open state machine for fail-fast protection and safe recovery probing."
+description: "The home MCB for services: CLOSED, OPEN, and HALF_OPEN states, window math, half-open permits, honest fallbacks, and retry interaction."
 tags: ["breaker","failure","half-open"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-When a downstream service goes down or hangs at 2-second timeouts, retrying endlessly pours fuel on the fire. Every caller thread blocks for 2 seconds, retry amplification triples downstream load, and the entire upstream service freezes. A circuit breaker acts like an automatic electrical switch: once failure or slow-call rates cross a threshold, it trips `OPEN` and fails calls locally in 0.1 ms, protecting upstream threads and giving the downstream dependency time to recover.
+Picture the MCB in a home fuse box: a short circuit trips it and cuts power at once, instead of heating wires while someone keeps flipping switches. You fix the fault, reset it, and test with one appliance first.
+
+A software circuit breaker does the same for a failing dependency. Without it, callers wait out full timeouts, threads pile up, and retries load a service that is already down. With it, calls fail fast locally, the dependency breathes, and a few probes test recovery. Where you'll see this in a real job: Resilience4j in Spring services and gateway or mesh outlier detection.
 
 ## Definition
 
-A circuit breaker is a state-machine resilience pattern that monitors downstream failures and short-circuits calls once a failure threshold is breached.
+A **circuit breaker** watches calls to a dependency and, when failures cross a threshold, stops sending calls for a cooldown period, then allows a few probes to test recovery. It is a state machine with three states: **CLOSED** (calls flow, outcomes are counted), **OPEN** (calls fail fast locally, nothing is sent downstream), and **HALF_OPEN** (a limited number of probe calls test whether the dependency recovered).
 
-It has three states: **CLOSED** (normal operation—requests flow downstream while a sliding window tracks failures and slow calls), **OPEN** (circuit tripped—all requests fail fast in `0.1 ms` with a fallback or `503` without making network calls), and **HALF_OPEN** (after `waitDurationInOpenState` expires, only a small number of probe calls such as `3` are allowed; if they succeed, the circuit returns to `CLOSED`, otherwise it trips back to `OPEN`).
+Tiny example: in a window of 20 calls with a 50% failure threshold, 12 failures is a 60% failure rate, so the breaker opens. After the cooldown, 3 probes run; if they pass, it closes, and if they fail, it opens again.
 
-Circuit breakers work alongside timeouts and bulkheads: a timeout caps how long one call can wait, a bulkhead caps concurrency, and the circuit breaker gives a failing dependency a temporary cooldown.
+### How it works
 
-The requirement is clear: stop wasted timeout waits and retry storms against a broken dependency, and resume traffic safely once it recovers.
+### CLOSED: count outcomes in a window
+
+In CLOSED state, outcomes fill a sliding window — the last N calls (count-based) or last T seconds (time-based) — and the breaker opens when the failure rate reaches a threshold such as 50%. Two guards matter. A **minimum number of calls** stops tiny samples tripping it: 4 failures in 4 calls is 100%, but below a minimum of 10 it stays closed, because four calls prove little. And only dependency failures count: timeouts, connection errors, usually 5xx. Client errors like 400 or 404 mean bad input, not a down dependency.
+
+Slow calls can count too: a dependency answering in 4 seconds exhausts threads like a failing one, so many breakers track the rate of calls over a duration threshold — "gray failure", where nothing errors but everything crawls. Window size trades speed for steadiness: 20 calls reacts fast but a blip can fill it; 200 is steadier and slower. Time-based windows age out old failures at low traffic, another reason for the minimum guard.
+
+### OPEN: fail fast, send nothing
+
+Once open, calls reject locally with no network round trip, freeing the caller thread. At 400 requests per second with a 2-second timeout and a hanging dependency, about 400 × 2 = 800 threads are stuck waiting (Little's law); with a 200-thread pool, unrelated work starves behind them. Open, downstream load from this caller drops to near zero.
+
+The cost is the false-open window: recovery 5 seconds into a 30-second cooldown still fails fast for 25 seconds. Shorter cooldowns recover sooner but probe a sick dependency more often; the right number depends on typical recovery time and probe cost.
+
+### HALF_OPEN: bounded probes, and the permit leak
+
+After cooldown, HALF_OPEN allows only a few probe calls, say 3 permits. Probes succeeding at an acceptable rate close the breaker; failures reopen it. The bound stops full traffic knocking a just-recovered service back down. Count the fleet multiplier: per-instance breakers on 20 pods with 3 permits each can send 20 × 3 = 60 probes at once.
+
+Permits must return on every path. The classic bug: acquire a permit, the call throws or the thread is interrupted, and the release — placed after the call, not in `finally` — is skipped. Three leaks and no probe can ever run; half-open wedges shut. An unrecorded probe outcome can likewise stall the decision. So: acquire, `try` the call, record the outcome, release in `finally`, and on interrupt restore the interrupt flag.
+
+### Timeout versus breaker: different jobs
+
+A **timeout** bounds one call: "wait at most 2 seconds for this attempt." A **circuit breaker** bounds repeated calls: "this dependency has failed often enough; stop trying for a while." Neither replaces the other. A breaker without timeouts may never trip, because the first calls hang and no outcomes are recorded. Timeouts without a breaker still let every request pay the full 2-second wait, forever, at full traffic. In practice the timeout produces the failure signal, and the breaker acts on the pattern.
+
+### Fallbacks must be honest
+
+An open breaker can return a fallback: cached recommendations, a default avatar, an empty review list. That is safe only when labelled degraded or stale, with its age where it matters. Yesterday's price served as today's, or a payment reported successful when it never ran, turns an outage into wrong data. Critical mutations fail fast with a clear error; optional content can degrade. Watch the fallback's own load, too — every breaker falling back to one cache makes that cache the bottleneck.
+
+### Retries and bulkheads: the neighbours
+
+Compose retries deliberately. Retries inside the breaker hide attempts from it, so a storm can run under a closed breaker. Breaker inside the retry loop checks each attempt and fails fast once open — but "circuit open" must be non-retryable, or the loop spins on a local rejection. Either way, cap attempts and use backoff with jitter (the retries chapter).
+
+A **bulkhead** is the neighbour: it caps threads or permits one dependency may consume, so a slow dependency cannot starve healthy calls. Breaker limits calls over time; bulkhead limits concurrency at an instant. Next chapter covers bulkheads.
+
+### Trade-offs
+
+| Row | Timeout only | Breaker + fast error | Breaker + labelled fallback |
+| --- | --- | --- | --- |
+| Caller threads in an outage | Stuck for the full timeout, every request | Freed immediately | Freed immediately |
+| Downstream load | Full traffic plus retries | Near zero during cooldown | Near zero; fallback path takes load |
+| User experience | Slow failures | Fast, honest failures | Degraded but usable, if labelled |
+| Recovery | Instant when dependency returns | After cooldown plus probes | After cooldown plus probes |
+| Common pitfall | Thread-pool exhaustion cascades | False-open window after early recovery | Stale data presented as fresh |
+
+Which one should you pick? Timeout always; add a breaker for any dependency whose failure can cascade; add a fallback only where stale or partial answers are genuinely acceptable and can be labelled as such.
+
+### Failure modes and their mitigations
+
+**Tripping on client errors.** Bad requests counted as failures open the circuit for everyone. Mitigation: count timeouts, connection errors, and 5xx; exclude most 4xx.
+
+**Tiny window, no minimum.** Two blips open the breaker. Mitigation: a minimum number of calls before the rate is judged, and a window sized to traffic.
+
+**Half-open thundering herd.** Full traffic, or 60 fleet-wide probes, re-crashes a recovering service. Mitigation: few permits per instance, and count the fleet multiplier.
+
+**Permit leak.** Exceptions or interrupts skip the release, and half-open wedges shut. Mitigation: release in `finally`, record every outcome, restore the interrupt flag.
+
+**Dishonest fallback.** Stale or invented answers presented as real. Mitigation: label degraded data with its age; fail fast for payments and other mutations.
+
+**Retry storm under a closed breaker.** Attempts multiply while the breaker sees one outcome. Mitigation: cap attempts, backoff with jitter, and make open-circuit rejections non-retryable.
 
 ## Example
 
-Brute means the first naive approach. In a brute design, clients retry every failed downstream call 3 times with no circuit breaker. During a 1,000 RPS outage, retries hammer the broken service with 3,000 RPS while caller threads block on 2-second timeouts until the upstream crashes.
+### Estimation: threads are the currency
 
-Better means an improved step that still leaves a flaw. In a better design, a basic failure counter trips the circuit `OPEN`, but on recovery (`HALF_OPEN`) it lets all 1,000 concurrent threads probe the downstream at once. That thundering herd immediately knocks the recovering service back down.
+At 400 requests per second, a healthy 50 ms dependency occupies about 400 × 0.05 = 20 threads; a hanging one with a 2-second timeout occupies about 800 — forty times as many, for zero useful work. Threads stuck on one dependency cannot serve requests that never touch it; that gap is what cascades.
 
-Optimal means a sliding-window circuit breaker + cooldown timer + bounded `HALF_OPEN` probes + graceful fallback. The diagram below shows the three states and traffic flow.
+The first program simulates the window rule: minimum 10 calls, threshold 50%, and a fixed outcome sequence. Guess at which call the breaker opens before reading the output.
 
-:::diagram
-title: Circuit breaker trips open and probes half-open
-caption: In CLOSED state requests hit Payment Service. Above 50% failures it trips OPEN for 30s, then sends 3 HALF_OPEN probes before closing.
-lane: Caller Service | Circuit Breaker (CLOSED / OPEN / HALF_OPEN) | Payment Gateway | Fallback or 503
-:::
-
-Below is a realistic Resilience4j-style circuit breaker configuration contract:
-
-```yaml
-circuit_breaker:
-  name: payment-gateway
-  sliding_window_type: count_based
-  sliding_window_size: 20
-  failure_rate_threshold_percent: 50
-  slow_call_duration_ms: 1500
-  slow_call_rate_threshold_percent: 80
-  wait_duration_in_open_state_s: 30
-  permitted_calls_in_half_open_state: 3
+```java BreakerWindowDemo.java run
+// The failure rate is judged only after a minimum number of calls.
+public class BreakerWindowDemo {
+    public static void main(String[] args) {
+        String outcomes = "FFFFSSFFSF"; // F = failure, S = success
+        int minimumCalls = 10;
+        int thresholdPercent = 50;
+        int failures = 0;
+        for (int call = 1; call <= outcomes.length(); call++) {
+            if (outcomes.charAt(call - 1) == 'F') {
+                failures++;
+            }
+            int rate = failures * 100 / call;
+            boolean judged = call >= minimumCalls;
+            boolean open = judged && rate >= thresholdPercent;
+            System.out.println("call " + call + ": failures=" + failures
+                + "/" + call + ", rate=" + rate + "%, judged=" + judged
+                + ", state=" + (open ? "OPEN" : "CLOSED"));
+        }
+    }
+}
 ```
 
-When the circuit is `OPEN`, the caller returns a fast-fail contract without opening a network socket:
+**Expected output** (hand-traced; the build runs this program)
 
-```http
-POST /checkout/pay HTTP/1.1
-Host: api.example.com
-
-HTTP/1.1 503 Service Unavailable
-Retry-After: 30
-X-Circuit-State: OPEN
-Content-Type: application/json
-
-{"error": "DEPENDENCY_CIRCUIT_OPEN", "service": "payment-gateway", "retryAfterSeconds": 30}
+```output
+call 1: failures=1/1, rate=100%, judged=false, state=CLOSED
+call 2: failures=2/2, rate=100%, judged=false, state=CLOSED
+call 3: failures=3/3, rate=100%, judged=false, state=CLOSED
+call 4: failures=4/4, rate=100%, judged=false, state=CLOSED
+call 5: failures=4/5, rate=80%, judged=false, state=CLOSED
+call 6: failures=4/6, rate=66%, judged=false, state=CLOSED
+call 7: failures=5/7, rate=71%, judged=false, state=CLOSED
+call 8: failures=6/8, rate=75%, judged=false, state=CLOSED
+call 9: failures=6/9, rate=66%, judged=false, state=CLOSED
+call 10: failures=7/10, rate=70%, judged=true, state=OPEN
 ```
 
-Now check the latency, thread saturation, and retry-storm math at 1,000 RPS when Payment Gateway hangs at 2,000 ms:
+The second program models half-open permits. Three probes throw; one version forgets to release permits, the other releases in `finally`. Guess the permit counts before reading.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Normal traffic | 1,000 RPS * 50 ms latency | `50` concurrent threads used |
-| Outage without breaker (3x retry) | 1,000 RPS * 3 attempts * 2,000 ms timeout | `3,000` req/s storm; needs `6,000` threads (outage!) |
-| With breaker (`OPEN` in < 1s) | 20-call window trips at >= 10 failures (50%) | `0` downstream req/s during 30s cooldown |
-| Fast-fail latency in `OPEN` | Local state check only | `0.1 ms` response (20,000x faster than 2s timeout) |
-| `HALF_OPEN` recovery probe | After 30s, allow `3` probe requests | 3/3 pass -> `CLOSED`; any fail -> `OPEN` another 30s |
+```java HalfOpenPermitDemo.java run
+// A probe permit must be released in finally, even when the probe throws.
+public class HalfOpenPermitDemo {
+    static void probe() {
+        throw new RuntimeException("dependency still down");
+    }
 
-The trade-off has two sides. While the circuit is `OPEN` for 30 seconds, all requests fail fast even if the downstream recovers after 5 seconds (false-open window). Tuning `sliding_window_size` (e.g., `20`) and `wait_duration` (`15–30s`) balances avoiding premature trips on brief blips with detecting recovery promptly.
+    public static void main(String[] args) {
+        int leakyPermits = 3;
+        for (int i = 1; i <= 3; i++) {
+            leakyPermits--;
+            try {
+                probe();
+            } catch (RuntimeException e) {
+                // BUG: no release on the exception path.
+            }
+        }
+        System.out.println("leaky version: permits left=" + leakyPermits
+            + ", next probe allowed=" + (leakyPermits > 0));
+
+        int fixedPermits = 3;
+        int probeFailures = 0;
+        for (int i = 1; i <= 3; i++) {
+            fixedPermits--;
+            try {
+                probe();
+            } catch (RuntimeException e) {
+                probeFailures++;
+            } finally {
+                fixedPermits++;
+            }
+        }
+        System.out.println("fixed version: permits left=" + fixedPermits
+            + ", probe failures=" + probeFailures
+            + ", decision=" + (probeFailures > 0 ? "reopen" : "close"));
+    }
+}
+```
+
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+leaky version: permits left=0, next probe allowed=false
+fixed version: permits left=3, probe failures=3, decision=reopen
+```
 
 ## Dry run
 
-Suppose `payment-gateway` is configured with `sliding_window_size: 20` and `failure_rate_threshold_percent: 50`. The Payment Gateway database crashes and calls begin timing out at `1,500 ms`. Out of the first 20 calls, 12 fail (`60% >= 50%`), so the breaker transitions from `CLOSED` to `OPEN` and starts a 30-second cooldown timer.
+First program: four opening failures are a 100% rate, yet CLOSED holds because 4 is below the minimum of 10. Judgement starts at call 10: 7/10 is 70%, at or above threshold, so OPEN. Integer division makes 4/6 print 66%, not 67%.
 
-Over the next 30 seconds, ~30,000 incoming requests see `OPEN` in local memory and return `503 DEPENDENCY_CIRCUIT_OPEN` in `0.1 ms`; `0` requests reach the Payment Gateway and caller threads stay free. After 30 seconds, the state moves to `HALF_OPEN`. The first 3 requests probe downstream; all three return `200 OK`, so the breaker transitions back to `CLOSED` and normal traffic resumes.
+Second program: the leaky version spends one permit per throwing probe and never returns it, ending at 0 permits with no next probe allowed — half-open is wedged. The fixed version releases in `finally`, so permits return to 3, while the recorded 3 probe failures still drive the correct decision: reopen for another cooldown. Releasing the permit and recording the failure are separate duties; both must happen.
 
 ## Common mistakes
 
-- Counting `4xx` client errors (`400 Bad Request`, `404 Not Found`) as circuit breaker failures; bad user input must never trip a breaker—count only `5xx` and network timeouts.
-- Omitting a probe limit (`permitted_calls_in_half_open_state: 3`) in `HALF_OPEN`, allowing full traffic to flood and re-crash a recovering service.
-- Setting a tiny sliding window (such as `2` calls), causing 2 random network blips to block all traffic.
-- Forgetting that per-pod breakers maintain independent local state: across 20 pods, `HALF_OPEN` sends `20 * 3 = 60` probes unless coordinated at an edge gateway.
+- Counting 400 and 404 responses as dependency failures, so bad input trips the breaker.
+- No minimum number of calls, so the first few failures of the day open the circuit.
+- Unlimited half-open probes, or forgetting that 20 pods multiply 3 permits into 60 probes.
+- Releasing probe permits only on the success path, leaking them on exceptions and interrupts.
+- Returning a stale fallback as if it were fresh, or faking success for a payment.
+- Retrying an open-circuit rejection, or hiding a retry storm inside a closed breaker.
 
 ## Summary
 
-- **Three states.** `CLOSED` monitors calls, `OPEN` fails fast in 0.1 ms, and `HALF_OPEN` sends bounded probes after cooldown.
-- **Retry storm prevention.** During a 1,000 RPS outage, a breaker turns a `3,000 req/s` retry storm (`6,000` blocked threads) into `0` downstream load.
-- **Count only 5xx/timeouts.** Exclude `400`/`404` client errors so bad inputs cannot trip the circuit.
-- **Bounded half-open.** `permitted_calls_in_half_open_state: 3` verifies recovery without creating a thundering herd.
-- **Fast-fail + fallback.** In `OPEN` state, return `503` or a cached/degraded fallback (such as cached recommendations) immediately.
+- **Three states.** CLOSED counts outcomes, OPEN fails fast and sends nothing, HALF_OPEN probes with bounded permits.
+- **Window math needs a minimum.** 4 failures in 4 calls is 100% but proves little; judge the rate only after enough calls.
+- **Timeout bounds one call, breaker bounds repeated calls.** The timeout supplies the failure signal; the breaker acts on the pattern.
+- **Permits are released in `finally`.** A leaked permit wedges half-open; record the outcome and release on every path, interrupts included.
+- **Fallbacks must be labelled.** Stale or degraded answers are fine when marked as such; critical mutations fail fast and honestly.
 
-The next chapter covers consensus and quorum algorithms (Raft/Paxos) that elect a single leader and maintain majority agreement in distributed clusters.
+Next, the bulkheads chapter covers the neighbouring guard: capping how much concurrency one dependency may consume.
 
 ## Practice
 
-1. If a circuit breaker has `sliding_window_size: 20` and `failure_rate_threshold_percent: 50`, what is the minimum number of failed calls needed to trip `OPEN`?
+1. A breaker has a window of 40 calls, a minimum of 20 calls, and a 60% failure threshold. After 20 calls, 13 have failed. Does it open? What if only 8 calls have happened and all 8 failed?
 
 :::answer
-`20 * 50% = 10` failed calls (timeouts or `5xx`) in the window will reach the 50% threshold and transition the circuit from `CLOSED` to `OPEN`.
+13/20 is 65%, at or above 60%, and the minimum is met, so it opens. With 8 calls the rate is 100% but below the minimum of 20, so it stays closed until enough calls are judged.
 :::
 
-2. Why should `400 Bad Request` and `404 Not Found` responses be excluded from circuit breaker failure counts?
+2. A service runs 25 pods, each breaker allowing 4 half-open probe permits. The dependency starts recovering. How many probes can hit it at once, and name one way to soften that.
 
 :::answer
-`400` and `404` indicate client input errors, not a downstream service outage. Counting them would let invalid user requests trip the circuit for a healthy dependency.
+25 × 4 = 100 probes. Soften it with fewer permits per pod, jittered cooldowns so pods do not probe in lockstep, or a shared gateway-level breaker for the fleet.
 :::
 
-3. Why does `HALF_OPEN` allow only `3` trial calls instead of immediately restoring full traffic?
+3. Traffic is 600 requests per second and the dependency hangs until a 2.5-second timeout. About how many caller threads are stuck waiting, and what changes when the breaker opens?
 
 :::answer
-If full traffic (e.g., 1,000 RPS) hits a service the instant its 30s cooldown ends and it has not fully recovered, it will immediately crash again. `3` probes test health safely before reopening the floodgates.
+About 600 × 2.5 = 1,500 threads stuck. Once open, calls reject locally, so threads stop waiting on the dependency and downstream load from these callers falls to near zero during the cooldown.
 :::
 
-4. At 1,000 RPS with 2,000 ms downstream timeouts and 3x retries, how many concurrent threads block without a breaker vs with an `OPEN` breaker?
+4. The breaker for recommendations opens, and the breaker for payments opens. What fallback is acceptable for each, and how must it be presented?
 
 :::answer
-Without a breaker, `1,000 * 3 = 3,000` req/s * `2s` = `6,000` concurrent threads block. With an `OPEN` breaker, calls fail fast in `0.1 ms` and `0` threads block on downstream I/O.
+Recommendations can serve a cached list labelled stale or degraded, with its age. Payments must fail fast with a clear error; never report a charge as successful when it did not run.
 :::
 
 ## Interview Q&A
 
 :::qa
-How do circuit breakers and retries with exponential backoff work together?
+Explain the three circuit breaker states.
 ---
-Retries handle brief transient glitches (like a single pod restart or packet drop) for one request. A circuit breaker detects sustained outages and stops both normal calls and retries from hammering the failing service. Typically retries run inside or outside the breaker with a strict cap (1–2 attempts), while the breaker protects the whole pool.
+Say: "CLOSED is normal: calls flow, outcomes fill a window. Past a failure threshold and a minimum call count, it opens: calls fail fast locally through a cooldown. Then HALF_OPEN lets a few probes through; success closes, failure reopens. Bounded probes protect a recovering service from full traffic."
 :::
 
 :::qa
-What is the difference between count-based and time-based sliding windows?
+How is a circuit breaker different from a timeout?
 ---
-A count-based window evaluates the last `N` calls (e.g., 20 calls)—predictable at any traffic level, though old errors linger during low traffic. A time-based window evaluates calls in the last `T` seconds (e.g., 10s), and requires a `minimumNumberOfCalls` guard so a single failure at 1 req/10s does not trip the breaker.
+Say: "A timeout bounds one call — wait at most two seconds. A breaker bounds repeated calls — this dependency keeps failing, so stop trying for a while. Without timeouts the first calls hang and the breaker records no outcomes; without a breaker every request still pays the full timeout. The timeout produces the failure signal and the breaker acts on the pattern."
 :::
 
 :::qa
-Should an `OPEN` circuit always return `503`, or are there alternatives?
+What can go wrong in HALF_OPEN?
 ---
-For non-critical features (recommendations, avatars, reviews), return a graceful fallback such as a stale cached value or empty list. For critical mutations (payment charges), fail fast with `503` and `Retry-After`.
+Say: "Two things. Too many probes, especially multiplied across pods — 20 pods with 3 permits is 60 probes — can re-crash a recovering service. And permits can leak: if a probe throws or is interrupted and the release is not in a finally block, permits drain to zero and half-open wedges shut. Release in finally and record every outcome."
 :::
 
 :::qa
-Why configure `slow_call_duration_ms` in addition to failure rate?
+How do retries and circuit breakers interact?
 ---
-Sometimes a degraded service does not return `500`s—it returns `200 OK` after `4,000 ms`. This "gray failure" still exhausts thread pools, so `slow_call_rate_threshold` trips the circuit on latency spikes too.
+Say: "Carefully, because ordering decides what the breaker sees. Retries inside the breaker hide attempts from it, so a storm can run under a closed breaker. Breaker inside the retry loop checks each attempt, but then an open-circuit rejection must be non-retryable. Either way I cap attempts, use backoff with jitter, and never retry a local rejection like a network error."
 :::
 
 :::qa
-How do per-pod circuit breakers differ from a centralized gateway circuit breaker?
+When is a fallback acceptable?
 ---
-Per-pod breakers run in local memory with `0` extra network hops, though 20 pods trip and probe independently (`20 * 3 = 60` half-open probes). A centralized gateway or Envoy mesh shares state across fewer proxies.
+Say: "When the answer can be honestly labelled degraded or stale — cached recommendations with their age, an empty review list. Not when correctness matters: a payment must fail fast with a clear error, never fake success. I also check the fallback path's own capacity, because every open breaker falling back at once can overload the cache behind it."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis docs behind this course.
+Official docs behind this course:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [Resilience4j circuit breaker](https://resilience4j.readme.io/docs/circuitbreaker)
+2. [Martin Fowler: Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
+3. [Envoy outlier detection](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)
+4. [AWS Builders' Library: timeouts, retries, backoff](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+5. [Release It! pattern summary (Microsoft)](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
+6. [503 Service Unavailable (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503)
+7. [Retry-After header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
+8. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+9. [ALB target group health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
+10. [SNS message delivery retries](https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.html)

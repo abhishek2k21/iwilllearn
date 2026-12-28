@@ -1,161 +1,256 @@
 ---
-title: Rate limiter design
+title: "Rate limiter design"
 slug: rate-limiter-design
 section: system-design
-description: Char machines local cap 10 ke saath hopping caller ko 40 requests deti hain, jabki ek shared Redis counter cap ko 10 pe rakhta hai.
-tags: [rate-limit, placement, redis]
-code: none
+description: "Distributed rate limiting: local counters 4 x 10 = 40 leak karte hain, ek shared atomic counter 10 par rokta hai, saath mein race, clock skew, hot key aur fail-open banam fail-closed ke faisle."
+tags: ["rate-limit", "redis", "distributed"]
+code: java
 ---
 
 ## Why it matters
 
-`10` requests per minute ki rate limit bekaar ho jaati hai agar caller char stateless nodes ke beech kud sake jo har ek apni local memory mein ginti rakhti hon. System design interview mein algorithm (token bucket ya sliding window) sirf aadha jawab hai; baaki aadha yeh hai ki **counter kahan baitha hai** aur **counter store fail hone par kya hota hai**. Is lesson ke model mein—char machines har ek local cap `10` ke saath—round-robin caller `4 × 10 = 40` requests le jaata hai, jabki ek shared counter asli cap ko `10` pe rokta hai.
+Ek building socho jiske chaar entry gate hain. Har guard apni private notebook rakhta hai aur ek hi visitor ko 10 baar andar aane deta hai. Visitor bas gate badal-badal kar 40 baar andar aa jaata hai. Chaaron gates par ek shared notebook ho, toh visitor 10 par ruk jaata hai. Yeh picture bilkul exact hai: algorithm se zyada matter karta hai ki counter kahan baitha hai.
+
+Token bucket jaise algorithms pehle aa chuke hain. Yeh chapter distributed design hai: shared state, races, clock skew, hot keys, store failure. Job mein: API quotas, login protection, paid API budgets.
 
 ## Definition
 
-Rate limiter placement yeh tay karta hai ki limit kaun sa tier lagayega aur state kahan rahegi:
+Distributed rate limiter har request par decide karta hai ki caller abhi budget ke andar hai ya nahi, jaise 10 requests per minute, chahe requests alag-alag machines par girti hon. Caller ki key aam taur par user ID, API key ya tenant ID hoti hai. Allowed request aage badhti hai; rejected request ko HTTP `429 Too Many Requests` milta hai, behtar hai `Retry-After` ke saath, taaki client turant retry karne ke bajaye ruk kar aaye.
 
-- **Local in-memory counter:** Har application ya gateway instance apni memory mein `caller_id -> count` rakhti hai. Yeh tez (`0` network hops) hai, par `N` instances effective cap ko `N` guna (`4 × 10 = 40`) kar deti hain jab tak sticky routing caller ko ek node pe na baandhe.
-- **Shared distributed counter:** Har gateway ya API node ek hi central store (aksar Redis) mein `caller_id` (user ID, API key, ya tenant ID) ke hisaab se atomically ginti padhti aur badhati hai. Sabhi nodes bilkul wahi `10`-request cap dekhti hain.
-- **Fail-closed vs. fail-open:** Jab shared Redis store unreachable ho, to **fail-closed** downstream services ko bachane ke liye requests reject (`503` ya `429`) karta hai, jabki **fail-open** limit bypass karke valid traffic chalne deta hai.
+Is chapter ka golden rule: **jo machine request allow kar sakti hai, use usi ek budget mein ginti karni hogi, warna budget machine count se guna ho jaata hai.**
+
+Chhota example: 4 gateway nodes, har ek ka private cap 10, toh round-robin caller ko `4 x 10 = 40` requests milti hain. Caller par bana ek shared counter 10 hi deta hai, request chahe kisi node par jaaye.
+
+### How it works
+
+### Local, shared ya leased: trade-off
+
+| Point | Har node par local counter | Shared counter (jaise Redis) | Leased local allowance |
+| --- | --- | --- | --- |
+| Accuracy | Cap node count se guna ho jaata hai: 4 x 10 = 40 | Har node ek hi budget dekhta hai | Budget blocks mein reserve hota hai, isliye total paar nahi hota, lekin unused tokens shaant node par phanse reh sakte hain |
+| Latency | Koi network hop nahi | Har request par ek network round trip | Zyada tar local; store sirf lease ke time chhoota hai |
+| Store load | Kuch nahi | Har request par ek operation: 50,000 requests/s matlab lagbhag 50,000 store operations/s | Ek baar mein 10 lease karne se yeh lagbhag 5,000 leases/s reh jaata hai |
+| Failure behaviour | Node restart par uski ginti reset | Store down ya slow ho toh fail-open ya fail-closed chunna padta hai | Maujooda leases khatm hone tak kaam karte rehte hain |
+
+Kaunsa chunein? Jab cap ka matlab hona chahiye, jaise paid quota ya login attempts, toh shared counter se shuru karo. Local counting sirf ek moti safety net ki tarah rakho, ya jab store load ya latency naapi hui problem ban jaaye tab allowance lease karo, aur phanse hue tokens ko uski keemat samjho.
+
+Sticky routing (ek caller hamesha ek node par) local counting ko sahi dikhata hai, lekin node restart, autoscaling rebalance ya heavy caller par chup-chaap toot jaata hai. Yeh routing choice hai, correctness ka saboot nahi.
+
+### Atomicity: race aur Lua wala fix
+
+Khatarnak pattern hai read, decide, write alag-alag steps mein karna. Do concurrent requests dono count 9 padhti hain, limit 10 hai, dono "allow" decide karti hain aur dono 10 likh deti hain. Gyarah requests allow ho gayin, aur stored count 10 bolta hai, isliye leak baad mein dikhta bhi nahi.
+
+Fix yeh hai ki check-and-increment ek atomic step ho. Redis mein Lua script key wale node par poora chalta hai; beech mein doosre commands nahi ghuste, isliye koi request aadhi-updated ginti nahi padh sakti. Script ko expiry bhi usi step mein set karni chahiye. Alag `INCR`/`EXPIRE` mein beech ka crash counter bina expiry chhod sakta hai, caller key delete hone tak blocked.
+
+Do imaandar limits: clustered store mein script ki saari keys ek hi shard par honi chahiye, isliye ek caller, ek key. Aur atomicity durability nahi hai: asynchronous replication mein failover par naye increments kho sakte hain, budget thodi der dobara bhar jaata hai. Zyada tar quotas mein yeh chal jaata hai; exactness ka vaada mat karo.
+
+### Clock skew: "abhi" kiski ghadi ka hai?
+
+Token refill aur window boundaries time par depend karte hain. Har gateway apni ghadi use kare aur ek gateway 5 seconds aage, doosra 5 seconds peeche ho, toh dono mein 10 seconds ka farq hai. Refill rate 10 tokens per second ho, toh ek hi caller par 100 tokens ki asahmati ban jaati hai. Fix yeh hai ki time ek hi jagah se lo: counter update karne wale script ke andar store ki apni ghadi padho, taaki har faisla ek hi timeline par ho. Client ke bheje timestamp par faisla kabhi mat karo; limit client par hi lag rahi hai.
+
+### Hot key: ek caller, ek shard
+
+Sharding callers ko baant deta hai, lekin heavy tenant phir bhi ek key, ek shard par rehta hai. Traffic 50,000 requests/s aur ek tenant 20% ho, toh akeli key 10,000 operations/s jhelti hai, baaki shards khaali. Bachaav: gateways ko allowance lease karo; counter ko `rl:tenant:0` se `rl:tenant:7` sub-counters mein baant kar approximate sum accept karo; ya heavy tenant ko alag path do. Baantna exactness ke badle spread hai, interview mein naam lekar bolo.
+
+### Estimation: users guna counters
+
+Memory matlab callers guna entry size. Maan lo ek window mein 5 million callers active hain aur ek counter entry key aur overhead milakar lagbhag 100 bytes ki hai: `5,000,000 x 100 = 500 MB`. Sliding-window log har request ka timestamp rakhta hai: limit 100 par 100 timestamps, har ek 8 bytes, overhead milakar lagbhag 900 bytes per caller, matlab `5,000,000 x 900 = 4.5 GB`. Limit wahi, memory lagbhag nau guna. Isiliye counters aur token buckets, jo per caller do numbers rakhte hain, scale par aam default hain; logs chhote, sakht cases ke liye. Entries window ke saath expire hon, taaki memory active callers par tike.
+
+### Failure modes aur bachaav
+
+- **Store down.** Har endpoint ke liye pehle se chuno. Fail-open bina limit ke traffic jaane deta hai: availability bachi, protection gayi. Fail-closed traffic reject karta hai: protection bachi, aur store ki outage aapki outage ban jaati hai. Beech ka raasta hai ek bada local emergency cap, taaki traffic chale lekin flood phir bhi ruk jaaye.
+- **Store slow.** Down se bhi bura, agar har request intezaar kare. Check ko chhota timeout budget do, jaise kuch milliseconds, phir fail-open ya fail-closed policy lagao. Timeout na ho toh limiter apni sabse buri latency har request mein jod deta hai.
+- **Failover mein counts kho jaana.** Asynchronous replication haal ke increments gira sakti hai, budget thodi der ke liye dobara bhar jaata hai. Quotas ke liye accept karo; sakht security limits ke liye limit itni kam rakho ki refill jhel sake, aur failover par alert lagao.
+- **Galat key.** Sirf IP par limit lagana ek NAT ya office network ke peeche sabko saza deta hai, aur IP badalne wale caller ko chhod deta hai. API key ya user ID pehle rakho, IP ko bina-login wale traffic ke liye ek moti extra layer ki tarah.
+- **Retry storm.** Bina `Retry-After` wala `429`, ya ek saath retry karte clients, rejection ko extra load bana dete hain. `Retry-After` bhejo, aur achhe clients se jitter ki ummeed rakho.
+
+Login/OTP fail closed: bina-limit attempts hi attack hai. Public reads local cap ke saath fail open: har reader rokna chhote leak badle poori outage hai. Faisla abuse ki keemat banam downtime hai.
 
 ## Example
 
-Interview mein **brute**, **better**, aur **optimal** ke order mein samjhao:
-
-- **Brute:** Charon application servers ke andar `limit = 10` ka in-memory counter rakh dena. Round-robin load balancer ke peeche caller charon servers par jaata hai aur `10` ke bajaye `40` allowed requests paa leta hai, aur yahi local counter `4` gateway instances par le jaane se bhi wahi `40` wala bug rehta hai.
-- **Better:** Load balancer par sticky sessions lagao taaki ek `caller_id` hamesha ek hi node par jaaye. Isse local counting `10` ke kareeb rehti hai, par autoscaling, node restarts, ya uneven key distribution se cap toot sakti hai ya ek node overload ho sakti hai.
-- **Optimal:** Rate-limit check ko **API gateway** par rakho aur peeche **shared Redis cluster** mein atomic Lua scripts (ya `INCR` + `EXPIRE`) chalao, standard `429 Too Many Requests` aur `Retry-After` headers wapas bhejo, aur har route ke hisaab se **fail-open** ya **fail-closed** policy tay rakho.
-
 :::diagram
-title: Gateway par shared counter hopping caller ko 10 pe rokta hai
-caption: Char gateway nodes sab ek hi shared Redis counter se caller_id ke hisaab se poochti hain. Nodes ke beech kudne wala caller wahi ginti hit karta hai aur 10 requests ke baad ruk jaata hai.
-lane: hopping caller | api gateway nodes | shared redis counter | backend service
+title: Shared counter cap ko 10 par rokta hai
+caption: Chaar gateway nodes caller par bane ek shared counter se poochte hain. Node badalne wala caller wahi ginti dekhta hai aur 10 ke baad reject ho jaata hai.
+lane: caller | gateway nodes | shared counter | backend
 :::
 
-Yahan HTTP `429` contract, gateway rate-limit config, aur atomic Redis key pattern hai:
+Yeh program limit 10 ke saath 4 nodes par round-robin 44 requests bhejta hai, pehle private counters ke saath, phir ek shared counter ke saath. Output padhne se pehle dono allowed counts guess karo.
 
-```http
-HTTP/1.1 429 Too Many Requests
-Content-Type: application/json
-X-RateLimit-Limit: 10
-X-RateLimit-Remaining: 0
-Retry-After: 42
+```java LocalVsShared.java run
+import java.util.Arrays;
 
-{
-  "error": "rate_limit_exceeded",
-  "message": "Caller exceeded 10 requests per 60s window."
+// Private counters leak by node count; one shared counter holds the cap.
+public class LocalVsShared {
+    public static void main(String[] args) {
+        int limit = 10;
+        int nodes = 4;
+        int requests = 44;
+
+        int[] local = new int[nodes];
+        int localAllowed = 0;
+        for (int i = 0; i < requests; i++) {
+            int node = i % nodes; // round-robin caller
+            if (local[node] < limit) {
+                local[node]++;
+                localAllowed++;
+            }
+        }
+        System.out.println("local per-node counts: " + Arrays.toString(local));
+        System.out.println("local allowed: " + localAllowed
+                + ", rejected: " + (requests - localAllowed));
+
+        int shared = 0;
+        int sharedAllowed = 0;
+        for (int i = 0; i < requests; i++) {
+            if (shared < limit) {
+                shared++;
+                sharedAllowed++;
+            }
+        }
+        System.out.println("shared count: " + shared);
+        System.out.println("shared allowed: " + sharedAllowed
+                + ", rejected: " + (requests - sharedAllowed));
+    }
 }
 ```
 
-```yaml
-rate_limiter:
-  tier: api-gateway
-  key_by: caller_id
-  limit: 10
-  window_sec: 60
-  store:
-    type: redis-cluster
-    timeout_ms: 5
-    failure_mode: fail_open # login ya payment endpoints ke liye fail_closed rakho
+**Expected output**
+
+```output
+local per-node counts: [10, 10, 10, 10]
+local allowed: 40, rejected: 4
+shared count: 10
+shared allowed: 10, rejected: 34
 ```
 
-```json
-{
-  "redis_key": "rl:caller_882:1714560000",
-  "ttl_sec": 60,
-  "current_count": 10,
-  "decision": "ALLOW_LAST"
+Doosra program race ko step by step chalata hai. Count 9 se shuru hai, limit 10 hai, aur do requests saath aati hain. Pehle woh alag-alag read aur write karti hain; phir check-and-increment ek atomic step mein chalta hai, jaise Lua script chalta hai.
+
+```java RaceDemo.java run
+// Read-decide-write leaks; atomic check-and-increment does not.
+public class RaceDemo {
+    public static void main(String[] args) {
+        int limit = 10;
+
+        // Non-atomic: both requests read before either writes.
+        int count = 9;
+        int allowed = 9; // requests already allowed in this window
+        int readByA = count;
+        int readByB = count;
+        if (readByA < limit) { allowed++; count = readByA + 1; }
+        if (readByB < limit) { allowed++; count = readByB + 1; }
+        System.out.println("non-atomic allowed: " + allowed + ", stored count: " + count);
+
+        // Atomic: check and increment cannot be split by another request.
+        count = 9;
+        allowed = 9;
+        for (String who : new String[] {"A", "B"}) {
+            if (count < limit) {
+                count++;
+                allowed++;
+                System.out.println(who + " allow, count " + count);
+            } else {
+                System.out.println(who + " reject 429, count " + count);
+            }
+        }
+        System.out.println("atomic allowed: " + allowed + ", stored count: " + count);
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Local counters across 4 nodes | `4` machines × local cap `10` | Caller ko `40` requests milti hain (`4x` leak) |
-| Shared Redis counter | `1` atomic key per `caller_id`, cap `10` | Caller `10` requests pe rukta hai |
-| Redis check overhead | In-AZ mein `1` Lua `EVAL` round-trip | p99 mein `~0.5–1.5 ms` judta hai |
-| Redis outage (fail-open) | `5 ms` timeout pe local fallback | `0%` valid traffic drop, cap dheeli |
-| Redis outage (fail-closed) | `5 ms` timeout pe request reject | Origin `100%` safe, callers ko `503` |
+**Expected output**
+
+```output
+non-atomic allowed: 11, stored count: 10
+A allow, count 10
+B reject 429, count 10
+atomic allowed: 10, stored count: 10
+```
 
 ## Dry run
 
-Ek caller (`caller_882`) ko trace karo jo round-robin load balancer ke peeche `4` API gateway instances par ek minute mein `12` requests bhejta hai. Local counters ke saath requests `1–4` nodes 1–4 par girti hain (har counter `1` hota hai), aur caller node 1 par `10` tak pahunchne se pehle `40` requests le chuka hota hai. Ab shared Redis counter `rl:caller_882:<window>` par `limit = 10` ke saath switch karo. Request 1 gateway node 1 par jaati hai, jo atomic Redis check (`count = 1 <= 10`) chalakar request aage bhejti hai. Request 2 gateway node 2 par jaati hai, jo wahi Redis key padhti hai (`count = 2 <= 10`) aur allow karti hai. Request 10 (node 2 par) pe Redis `count = 10`, `X-RateLimit-Remaining: 0` deta hai aur allow karta hai. Request 11 (node 3 par) pe Redis `count > 10` dekhta hai, isliye node 3 backend service ko chhue bina turant `429 Too Many Requests` aur `Retry-After` lautata hai.
+Pehle program mein requests 1 se 40 har node ke private counter ko baari-baari 10 tak bhar deti hain, isliye 40 allow hoti hain aur sirf aakhri 4 reject. Shared counter ke saath pehli 10 requests ek hi count ko 10 tak le jaati hain; requests 11 se 44 sab wahi bhara budget dekhkar reject ho jaati hain, matlab 10 allowed aur 34 rejected. Caller ne kuch chaalaaki nahi ki; counter ki jagah ne result decide kiya.
+
+Race mein dono 9 padhkar `9 < 10` pass karti hain aur 10 likhti hain: allowed 11, stored count 10. Atomic mein A 10 par allow, B 10 dekhkar reject. Allowed 10, stored count sach se milta hai.
 
 ## Common mistakes
 
-- `40` ko koi achanak aayi bheed samajhna jabki woh `4` machines ke local cap `10` ka gunaa hai.
-- Rate limiter ko app servers se `4` API gateway instances par le jaana par counter local memory mein chhod dena—jisse phir bhi `40` requests nikal jaati hain.
-- Counter ki key `caller_id` ya `api_key` ke bajaye `machine_id` ya NAT ke peeche badalne wale IP par rakhna.
-- Redis timeouts ya outages ko ignore karna, jabki har endpoint ke liye `fail_open` ya `fail_closed` tay hona chahiye.
-- Redis mein `GET` ke baad alag se `INCR` chalana, jisse race condition mein concurrent requests cap paar kar jaati hain.
+- Limiter ko gateway par le jaana lekin har gateway replica par private counters chhod dena: 4 x 10 wala leak edge par waisa ka waisa pahunch jaata hai.
+- Alag store commands mein read-decide-write karna, jo concurrency mein leak karta hai aur leak ko stored count mein chhupa bhi deta hai.
+- `INCR` ke baad `EXPIRE` do commands mein karna, jisse beech mein process mar jaaye toh counter bina expiry ke reh jaata hai.
+- Refill aur window ke hisaab ke liye har gateway ki apni ghadi, ya usse bhi bura, client ka timestamp use karna.
+- Har endpoint ke liye ek global fail-open ya fail-closed setting, route ke abuse cost se faisla karne ke bajaye.
+- Store check par timeout na rakhna, jisse slow store har request ko dheema kar deta hai, failure policy chalne ke bajaye.
+- Sirf IP par limit lagana, jo NAT ke peeche poore office ko rok deta hai jabki IP badalne wala caller nikal jaata hai.
 
 ## Summary
 
-- **Local leak:** Private cap `10` wali char stateless machines ek round-robin caller ko `40` requests tak jaane deti hain.
-- **Shared state:** `caller_id` par bana ek central Redis counter har node par asli cap `10` lagu karta hai.
-- **Gateway placement:** Gateway par rate limiting lagane se backend bachta hai, bas sabhi gateway replicas ko ek hi counter store share karna chahiye.
-- **Atomic updates:** Redis Lua script ya atomic `INCR` + `EXPIRE` use karo taaki concurrent requests limit na tod sakein.
-- **Failure mode:** Shared store timeout hone par saaf chuno ki **fail-closed** (login jaise sensitive routes bachao) ya **fail-open** (availability bachao) chahiye.
+- **Placement hi design hai.** Private counters cap ko node count se guna kar dete hain (4 x 10 = 40); caller par bana ek shared counter use 10 par rokta hai.
+- **Check-and-increment atomic hona chahiye.** Expiry samet Lua script read-decide-write race ko rokta hai; failover phir bhi haal ke increments kho sakta hai, isliye exactness ki hadd hai.
+- **Ek ghadi.** Script ke andar store ka time lo; 10 tokens/s par 10 seconds ki gateway clock skew 100 tokens ki asahmati hai.
+- **Hot keys ka plan chahiye.** Allowance lease karo, approximate sum ke saath sub-counters baanto, ya heavy tenant ko alag path do.
+- **Failure policy per endpoint hai.** Jahan abuse hi attack hai wahan fail closed, jahan downtime mehenga hai wahan local cap ke saath fail open, aur check hamesha timeout se bandha rakho.
+
+Agla chapter edge-and-gateway hai, woh tier jahan yeh limiter aam taur par baithta hai.
 
 ## Practice
 
-1. Agar `4` gateway instances apni memory mein local cap `5` rakhti hain, to round-robin caller har jagah block hone se pehle kitni requests bhej sakta hai?
+1. Chhah gateway replicas har ek private cap 15 requests per minute rakhti hain. Caller sab chhah par barabar ghumta hai. Caller ek minute mein kitni requests kar sakta hai, aur kaunsa ek badlaav use 15 par rokega?
 
 :::answer
-`20` requests (`4` instances × `5` local cap har ek). Code ko gateway par le jaane se leak band nahi hota jab tak har instance akeli ginti rakhti hai.
+`6 x 15 = 90` requests, kyunki har replica sirf wahi ginti hai jo woh dekhti hai. Caller ko 15 par rokne ke liye ek shared store mein caller par ginti karo, atomic check-and-increment ke saath, taaki har replica wahi budget dekhe.
 :::
 
-2. Distributed rate limiter mein Redis ke andar `GET` ke baad `SET` chalana unsafe kyun hai?
+2. Ek limiter 2 million active callers track karta hai. Counter entry lagbhag 120 bytes ki hai; sliding-window log entry lagbhag 1,000 bytes ki. Dono ki memory estimate karo, aur batao public API quota ke liye kaunsa bhejoge.
 
 :::answer
-Ek hi caller ki do concurrent requests ek saath `count = 9` padh sakti hain, dono `< 10` check pass kar sakti hain, aur dono `10` likh sakti hain—jisse `11` ya zyada requests nikal jaayengi. Atomic Redis Lua script ya `INCR` is race ko rokta hai.
+Counter: `2,000,000 x 120 = 240 MB`. Log: `2,000,000 x 1,000 = 2 GB`. Public quota ke liye counter (ya token bucket) bhejo: woh per caller do numbers rakhta hai, aur log ki extra precision lagbhag aath guna memory ke layak aam taur par nahi hoti. Logs chhoti, sakht limits ke liye rakho.
 :::
 
-3. Redis unreachable hone par aap `fail_open` ke bajaye `fail_closed` kab chunenge?
+3. Counter store timeout hone lagta hai. Aapke routes hain `POST /login`, `POST /otp/verify` aur `GET /products`. Har ek ki failure policy aur wajah batao, saath mein yeh bhi ki store down rehne par system ko kya bachata hai.
 
 :::answer
-Security-critical ya mehnge endpoints—jaise password login, OTP verification, ya LLM inference—par `fail_closed` chuno, jahan bina limit ka traffic credential stuffing ya heavy resource bill la sakta hai.
+Login aur OTP par fail closed: bina-limit attempts credential stuffing aur OTP guessing hain, isliye allow karne ke bajaye saaf error ke saath reject karo. Product reads par per node bade local emergency cap ke saath fail open: readers chalte rehte hain, aur local cap flood ko phir bhi rokta hai. Teeno ko store check par chhota timeout chahiye taaki requests slow store ke peeche line na laga lein.
 :::
 
 ## Interview Q&A
 
 :::qa
-Horizontally scaled service mein local in-memory rate limiter fail kyun hota hai?
+Local in-memory rate limiter scale par kyun fail hota hai?
 ---
-Har node sirf unhi requests ko ginti hai jo uske paas aati hain. `4` nodes aur local cap `10` ke saath, sabhi `4` nodes par jaane wala caller `4 × 10 = 40` requests paa leta hai. Shared counter ke bina effective limit instance count ke saath badhti jaati hai.
+Bolo: "Har node sirf wahi requests ginti hai jo use dikhti hain, isliye effective cap local cap guna node count hai: 10 par 4 nodes 40 allow karte hain. Main caller par bane ek shared store mein ginti karta hoon, taaki har node wahi budget lagaye."
 :::
 
 :::qa
-Kya rate limiter ko API gateway par rakhne se problem apne aap solve ho jaati hai?
+Concurrent requests ko limit paar karne se kaise rokte ho?
 ---
-Sirf tab jab sabhi gateway replicas ek central counter store jaise Redis ko share karti hon. Local in-memory counters wali char gateway replicas phir bhi `40` requests allow karengi, bas app tier ke bajaye edge par.
+Bolo: "Check-and-increment ek atomic step hona chahiye. Redis mein main use expiry samet Lua script ki tarah chalata hoon, taaki koi request aadhi-updated ginti na padhe. Main hadd bhi maanta hoon: asynchronous replication failover par haal ke increments kho sakti hai, budget thodi der ke liye dobara bhar jaata hai."
 :::
 
 :::qa
-Shared Redis counter update karte waqt race conditions kaise rokte hain?
+Gateway nodes ke beech clock skew kaise handle karte ho?
 ---
-Read, increment, aur TTL assignment ko ek single atomic Redis Lua script (`EVAL`) ke andar chalao ya `INCR` ke saath `EXPIRE` use karo. Redis har Lua script ko apne single-threaded event loop par atomically chalata hai, jisse concurrent requests purani ginti nahi padh paatin.
+Bolo: "Refill ke hisaab ke liye main gateway ya client ki ghadi par kabhi bharosa nahi karta. Script store ka apna time padhta hai, taaki saare faisle ek timeline par hon. Das tokens per second par das seconds ki skew warna sau tokens ki asahmati ban jaati."
 :::
 
 :::qa
-Jab har API request Redis check karti hai to latency par kya asar padta hai?
+Ek tenant traffic ka 20% hai. Kya tootta hai, aur aap kya karte ho?
 ---
-In-AZ co-located Redis call request latency mein lagbhag `0.5–1.5 ms` jodta hai. Bahut bade scale par network round-trips aur kam karne ke liye gateways local token allowances ko periodically sync kar sakti hain (thodi strictness chhodkar Redis load kam karne ke liye).
+Bolo: "Us tenant ka counter ek shard par hot key hai, 50,000 total par 10,000 operations per second jhelta hua, jabki baaki shards khaali hain. Main pehle gateways ko allowance lease karta hoon; woh kaafi na ho toh counter ko sub-counters mein baant kar approximate sum accept karta hoon."
 :::
 
 :::qa
-Redis cluster down hone par rate limiter ko kaise behave karna chahiye?
+Rate-limit store down hai. Fail open ya fail closed?
 ---
-Aapko `fail_open` (requests aage jaane do, ya ek generous local emergency cap lagao) aur `fail_closed` (`503`/`429` se reject karo) mein se ek chunna hota hai. Public read APIs aksar self-inflicted outage se bachne ke liye fail open hoti hain, jabki auth aur billing endpoints aksar fail closed rehte hain.
+Bolo: "Yeh endpoint par depend karta hai. Login aur OTP fail closed, kyunki bina-limit attempts hi attack hai. Public reads local emergency cap ke peeche fail open, kyunki sabko rokna thodi der ke leak se mehenga hai. Dono haal mein store check ko chhota timeout milta hai."
 :::
 
 ## Problems
 
-Distributed rate limiting, Redis atomicity, aur HTTP `429` headers par yeh official docs padho:
+Is chapter ke peeche ke official docs:
 
-1. [Redis Rate Limiting Pattern](https://redis.io/glossary/rate-limiting/)
-2. [Redis Lua Scripting](https://redis.io/docs/latest/develop/interact/programmability/eval-intro/)
-3. [AWS API Gateway Throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html)
+1. [Redis rate limiting pattern](https://redis.io/glossary/rate-limiting/)
+2. [Redis Lua scripting](https://redis.io/docs/latest/develop/interact/programmability/eval-intro/)
+3. [AWS API Gateway throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html)
 4. [HTTP 429 Too Many Requests (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)
-5. [HTTP Retry-After Header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
-6. [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+5. [HTTP Retry-After header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
+6. [Redis sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/)

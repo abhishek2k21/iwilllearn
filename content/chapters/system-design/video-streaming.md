@@ -1,46 +1,79 @@
 ---
-title: Video streaming
+title: "Video streaming"
 slug: video-streaming
 section: system-design
-description: "Adaptive bitrate 2,500 kbps bandwidth par 1,500 kbps rung chunta hai, aur 4s segments ke saath 60s ka video 15 cacheable CDN chunks mein batta hai."
-tags: [hls, bitrate, segment]
-code: none
+description: "Transcoding ladder ka kharcha, 4-second segments, 2,500 kbps par ABR rung ka chunav, CDN hit ratio, aur live banaam VOD latency, estimation ke hisaab ke saath."
+tags: ["hls", "bitrate", "segment"]
+code: java
 ---
 
 ## Why it matters
 
-Agar aap 1 ghante ka video ek single MP4 file ke roop mein bhejein, to dheeme mobile network par viewer minutes tak buffer dekhta rahega ya bandwidth girte hi video ruk jaayega. Modern streaming har video ko chhote, alag-alag cache hone wale **segments** aur kai **bitrate rungs** (HLS/DASH) mein baantti hai taaki playback pehle chunk se shuru ho aur beech mein adjust ho sake. Is lesson ke baseline mein—`{800, 1500, 3000, 6000}` kbps ki bitrate ladder par `2,500` kbps bandwidth hone par—player `1,500` kbps rung chunta hai (`3,000` kabhi nahi), aur `4`-second segments ke saath `60`-second video har rung ke liye `60 / 4 = 15` segments banata hai.
+Ek hi notes chhote, medium aur bade print mein photocopy karke page-page kaat do. Kamzor aankh wala bada print lega, jaldi wala chhota, aur koi pehle page ke liye poori book ka wait nahi karega. Video streaming yahi karta hai: video kai quality sizes mein copy hokar chhote tukdo mein kat jaata hai, player network par fit size chunta hai.
+
+Ek badi MP4 bhejo toh dheeme mobile data wala viewer atkega, tez fiber wale ko bhi wahi file milegi. Interviewer poori pipeline (upload, transcode, segment, CDN, player) aur har chunav ka hisaab chahta hai. Asli job mein yeh course videos, reels aur live classes par dikhta hai.
 
 ## Definition
 
-Video streaming asynchronous transcoding, segmented manifests, aur adaptive playback ko milati hai:
+Video streaming matlab player video ko chhote segments (aam taur par 4 second) mein download karta hai aur har boundary par quality badal sakta hai. Quality copies ka set bitrate ladder hai; yahan 800, 1,500, 3,000 aur 6,000 kbps. Manifest (HLS `.m3u8` ya DASH `.mpd`) rungs aur segment URLs ki list rakhta hai. Adaptive bitrate (ABR) woh player logic hai jo speed aur buffer naapkar agla segment fit rung se maangti hai.
 
-- **Transcode DAG:** Raw upload object storage mein aane ke baad, ek asynchronous Directed Acyclic Graph (DAG) use kai quality rungs (`800, 1500, 3000, 6000` kbps) mein transcode karta hai aur manifest publish karne se pehle har rung ko `4`-second segments mein kaatata hai.
-- **HLS / DASH Manifest:** Ek halki playlist file (`.m3u8` ya `.mpd`) jo available bitrate rungs aur har rung ki `15` segment URLs (`60 s / 4 s = 15`) ki list rakhti hai.
-- **Adaptive Bitrate (ABR):** Client player lagataar download speed (`2,500` kbps) naapta hai aur sabse bada fit hone wala rung (`1,500` kbps) maangta hai, aur buffer kam hone par video rokne ke bajaye `800` kbps par neeche utar aata hai.
-- **Origin vs. CDN:** Hot segments seedha edge CDN PoPs (`90%+` offload) se milte hain, jabki cold/kam dekhe jaane wale segments pehli baar object-storage origin se aate hain.
+Chhota example: 2,500 kbps bandwidth naapne par player 3,000 kbps rung nahi maangta. Safety factor ke saath woh 1,500 kbps maangta hai, jaisa pehla demo dikhata hai.
+
+### Pehle requirements
+
+Functional: creator upload kare; system bina roke transcode kare; viewer jaldi play kare, seek kare, aur network dheema hone par bhi video chale. Live mein event seconds mein dikhe, minutes mein nahi.
+
+Non-functional: tez start, kam stalls, aur kam serving kharcha, kyunki video ke bytes bahut bade hote hain. Upload ek baar hota hai aur reads bahut hote hain, isliye mehnat ek baar transcode ke samay karo taaki har baad wala read sasta pade.
+
+### Pipeline kaise kaam karti hai
+
+Raw upload pehle object storage mein jaata hai. Phir asynchronous transcode job (aksar DAG: baanto, parallel encode, package) har rung ko 4-second segments mein kaatata hai. Boundaries sab rungs mein ek jagah hon aur har segment keyframe se shuru ho, warna rung badalne par gadbad dikhegi. Segments ke baad hi manifest publish hota hai; pehle publish karne se player 404 wale URLs par jaayega.
+
+Segments immutable hain, isliye CDN unhe viewers ke paas edge par cache karta hai. Origin sirf cache miss par jawab deta hai: region ka pehla viewer, ya cold long-tail video. Manifest chhota hai aur live mein badalta hai, isliye uska cache time kam ya bilkul nahi; segments kabhi nahi badalte, isliye lambe cache hote hain.
+
+ABR logic player mein chalti hai, server par nahi. Har segment se pehle player throughput ka andaaza lagakar safety factor lagata hai (yahan 0.8, matlab naapi speed ka 80% bharosa) aur sabse bada fit rung chunta hai. Buffer doosra signal hai: kuch hi seconds buffered hon toh neeche utar jao, warna ek dheema segment playback rok dega. Upar chadhna neeche utarne se dheema rakha jaata hai; har segment par uchhalna (oscillation) ek rung neeche rehne se bura lagta hai.
+
+Live aur VOD mein bada farq latency ka hai. VOD mein poora video pehle se hai, player kai segments aage buffer kar sakta hai. Live segment record aur package hone se pehle download nahi ho sakta, aur player 2 se 3 segments buffered rakhta hai, isliye 4-second segments matlab lagbhag 8 se 12 second ya zyada deri. Chhote ya partial segments deri kam karte hain, badle mein zyada requests aur kamzor compression.
+
+### Trade-offs
+
+| Chunav | Fayda | Kharcha | Kab chunein |
+| --- | --- | --- | --- |
+| Zyada ladder rungs | Quality ke bareek steps, kam stalls | Har video par zyada transcode samay aur storage | Audience ke networks bahut alag-alag hon |
+| Lambe segments (10s) | Kam requests, behtar compression, behtar CDN caching | Dheema ABR reaction, zyada live latency | VOD catalog, kharcha kam rakhna ho |
+| Chhote segments (2s) | Tez quality switch, kam live latency | 4s ke mukable dugni requests, bade manifests | Live events jahan deri matter karti hai |
+| CDN pre-warm karna | Pehle viewers edge se milte hain, origin se nahi | Un videos ko push karne ka kharcha jo shayad koi na dekhe | Tay launch ya viral push ho |
+| Sab kuch pehle transcode karna | Publish par har rung taiyaar | Un videos ka poora kharcha jo koi nahi dekhta | Chhota catalog, views ka andaaza pakka ho |
+
+Kaunsa chunein? 4-second segments aur chhoti ladder se shuru karo; rungs ya chhote segments tabhi jodo jab data kahe.
+
+### Failure modes aur bachaav
+
+Segments banne se pehle publish hua manifest players ko 404 errors deta hai. Bachaav: pehle segments likho, manifest sabse aakhir mein publish karo, aur publish ko ek atomic pointer flip rakho.
+
+Kharab video (corrupt ya ajeeb codec) workers ko baar-baar crash kar sakta hai. Bachaav: limit ke saath retry, phir file alag rakho aur creator ko bata do.
+
+Transcode backlog publish mein deri karta hai. Bachaav: lambe videos ko keyframes par baantkar parallel encode karo; pehle ek neeche wala rung publish kar do taaki video dekhne layak ho jaaye jabki upar wale rungs baad mein manifest mein judte rahein.
+
+Viral video miss storm laata hai: kai edge ek saath miss karke origin par toot padte hain. Bachaav: request collapsing, origin shielding, aur expected spike ke liye pre-warming.
+
+ABR oscillation se quality har kuch seconds mein uchhalti hai. Bachaav: safety factor, buffer dekhkar neeche utarna, aur upar chadhne se pehle lagataar headroom maangna.
+
+Live ingest fail ho jaaye toh stream jam jaati hai. Bachaav: backup ingest endpoint, player mein saaf "reconnecting" state, aur ab tak record hue segments VOD ki tarah chalte rahein.
 
 ## Example
 
-Interview mein **brute**, **better**, aur **optimal** ke order mein samjhao:
+### Estimation: ladder ka kharcha, storage, CDN
 
-- **Brute:** Raw uploaded `.mp4` ko seedha origin server se ek progressive download ki tarah bhejna. `2,500` kbps wale viewers `6,000` kbps ki file kheenchne mein atak jaate hain, seeking mein byte-range andaze lagane padte hain, aur origin ki egress bandwidth bhar jaati hai.
-- **Better:** Ek single `1,500` kbps MP4 transcode karke uske aage CDN laga dena. Origin load ghatta hai, par `6,000` kbps fiber wale viewers ko dhundhla video dikhta hai aur `900` kbps mobile data wale phir bhi buffer karte hain.
-- **Optimal:** Async **transcode DAG** chalao jo multi-rung ABR ladder (`800, 1500, 3000, 6000` kbps) banaye, har rung ko `4`-second `.ts`/`.m4s` chunks (`60 s` ke liye `15` segments) mein baante, packaging poori hone ke baad hi **HLS/DASH manifests** publish kare, aur segments ko **CDN edge** par cache kare taaki players har segment boundary par rung badal sakein.
+Har rung par ek minute ka video: size = bitrate × 60 / 8. Isse 800 kbps par 6 MB, 1,500 par 11.25 MB, 3,000 par 22.5 MB aur 6,000 par 45 MB banta hai. Chaaro rungs milkar 84.75 MB per minute hote hain, sirf sabse upar wale rung se lagbhag 1.9 guna (84.75 / 45). Ek ghante ka video isliye rungs milakar lagbhag 5.1 GB store karta hai (84.75 × 60 = 5,085 MB).
 
-:::diagram
-title: Upload, transcode DAG, CDN edge, aur adaptive player flow
-caption: Raw upload origin storage mein jaata hai. Transcode DAG bitrate rungs aur 4-second segments banata hai, CDN hot segments cache karta hai, aur player 2,500 kbps bandwidth par 1,500 kbps rung chunta hai.
-lane: creator upload | transcode dag | object origin | cdn edge | abr player
-:::
+Transcoding kharcha rungs aur minutes se badhta hai. Estimate ke liye maano $0.01 per minute per rung: chaar rungs $0.04 per minute, 60-minute video $2.40. Roz 1,000 uploaded hours par 60,000 × $0.04 = $2,400 per day aur nayi storage lagbhag 5.1 TB per day. Isiliye popular rungs pehle transcode hote hain; ladder muft nahi hai.
 
-Yahan HLS master playlist (`.m3u8`), HTTP request, aur ABR telemetry payload hai:
+Dekhne wali taraf: 100,000 concurrent viewers agar average 1,500 kbps par dekhein toh 150 Gbps egress chahiye. 95% CDN hit ratio par origin 5% deta hai, matlab 7.5 Gbps; 90% hits par origin traffic dugna hokar 15 Gbps ho jaata hai. Segment requests: har viewer har 4 second mein ek segment maangta hai, isliye 25,000 requests per second.
 
-```http
-GET /videos/vid_404/master.m3u8 HTTP/1.1
-Host: cdn.example.com
-Accept: application/vnd.apple.mpegurl
-```
+Segment size ki jaanch: 1,500 kbps par 4-second segment 1,500 × 4 / 8 = 750 KB hota hai. 60-second video mein har rung par 60 / 4 = 15 segments hote hain, 4 rungs milakar 60 segment files. 61-second video mein har rung par 16 segments honge, kyunki aakhri 1 second ko bhi apna segment chahiye.
+
+Master manifest rungs ki list rakhta hai; har rung ki apni segment playlist hoti hai. Yeh text playlist hai, YAML nahi:
 
 ```text
 #EXTM3U
@@ -50,106 +83,188 @@ rung_800/index.m3u8
 rung_1500/index.m3u8
 #EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1920x1080
 rung_3000/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=2560x1440
+rung_6000/index.m3u8
 ```
 
-```json
-{
-  "video_id": "vid_404",
-  "duration_sec": 60,
-  "segment_sec": 4,
-  "segments_per_rung": 15,
-  "measured_bandwidth_kbps": 2500,
-  "selected_rung_kbps": 1500
+### Code mein ABR rung ka chunav
+
+Yeh program upar wala ABR rule hai: naapi gayi bandwidth ka 80% bharosa karo, sabse bada fit rung chuno, aur buffer 4 second se kam ho toh ek rung neeche utar jao. Output padhne se pehle andaaza lagao ki 2,500 kbps par kaunsa rung aayega.
+
+```java AbrDemo.java run
+// ABR: pick a rung from measured bandwidth and buffer level.
+public class AbrDemo {
+    static int pick(int bandwidthKbps, int bufferSec) {
+        int[] ladder = {800, 1500, 3000, 6000};
+        int usable = (int) (bandwidthKbps * 0.8); // safety factor
+        int index = 0; // lowest rung is the fallback
+        for (int i = 0; i < ladder.length; i++) {
+            if (ladder[i] <= usable) index = i;
+        }
+        if (bufferSec < 4 && index > 0) index--; // protect the buffer
+        return ladder[index];
+    }
+
+    public static void main(String[] args) {
+        System.out.println("bw 2500 buffer 12 -> " + pick(2500, 12));
+        System.out.println("bw 4000 buffer 12 -> " + pick(4000, 12));
+        System.out.println("bw 1000 buffer 12 -> " + pick(1000, 12));
+        System.out.println("bw 700 buffer 12 -> " + pick(700, 12));
+        System.out.println("bw 6000 buffer 2 -> " + pick(6000, 2));
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| ABR rung at `2,500` kbps | Ladder `{800, 1500, 3000, 6000}` kbps | `1,500` kbps chunta hai (`3,000` > `2,500`) |
-| ABR rung at `4,000` kbps | Ladder `{800, 1500, 3000, 6000}` kbps | `3,000` kbps chunta hai (`6,000` > `4,000`) |
-| Segment count (`60 s` clip) | `duration = 60 s`, `segment = 4 s` | Har rung mein `60 / 4 = 15` segments |
-| Total segment objects | `4` rungs × `15` segments | `60` immutable CDN-cacheable files |
-| `1,500` kbps segment size | `1,500 kbps × 4 s / 8` | `750 KB` per `4 s` chunk (`~11.25 MB`/min) |
+**Expected output**
+
+```output
+bw 2500 buffer 12 -> 1500
+bw 4000 buffer 12 -> 3000
+bw 1000 buffer 12 -> 800
+bw 700 buffer 12 -> 800
+bw 6000 buffer 2 -> 1500
+```
+
+### Code mein segment aur CDN ka hisaab
+
+Doosra program estimation ke numbers dobara nikaalta hai, taaki formulas imaandaar rahein.
+
+```java SegmentMathDemo.java run
+// Segment counts, ladder storage, and CDN origin traffic.
+public class SegmentMathDemo {
+    public static void main(String[] args) {
+        int[] ladder = {800, 1500, 3000, 6000};
+        int durationSec = 60;
+        int segmentSec = 4;
+        int perRung = (durationSec + segmentSec - 1) / segmentSec;
+        System.out.println("segments per rung: " + perRung);
+        System.out.println("total segment files: " + perRung * ladder.length);
+        double totalMb = 0;
+        for (int kbps : ladder) {
+            double mb = kbps * 60.0 / 8 / 1000; // one minute, in MB
+            totalMb += mb;
+            System.out.printf("rung %d kbps: %.2f MB per minute%n", kbps, mb);
+        }
+        System.out.printf("all rungs: %.2f MB per minute%n", totalMb);
+        double egressGbps = 100000 * 1500.0 / 1000000;
+        System.out.printf("egress at 100k viewers: %.0f Gbps%n", egressGbps);
+        System.out.printf("origin at 95%% hit: %.1f Gbps%n", egressGbps * 0.05);
+        System.out.printf("origin at 90%% hit: %.1f Gbps%n", egressGbps * 0.10);
+    }
+}
+```
+
+**Expected output**
+
+```output
+segments per rung: 15
+total segment files: 60
+rung 800 kbps: 6.00 MB per minute
+rung 1500 kbps: 11.25 MB per minute
+rung 3000 kbps: 22.50 MB per minute
+rung 6000 kbps: 45.00 MB per minute
+all rungs: 84.75 MB per minute
+egress at 100k viewers: 150 Gbps
+origin at 95% hit: 7.5 Gbps
+origin at 90% hit: 15.0 Gbps
+```
 
 ## Dry run
 
-`2,500` kbps bandwidth ke neeche ek `60`-second video upload aur playback trace karo. Pehle creator raw video object storage par upload karta hai. Transcode DAG `4` parallel workers (`800, 1500, 3000, 6000` kbps) chalata hai, jinmein har ek `60`-second output ko `60 / 4 = 15` segments (`seg_001.m4s` se `seg_015.m4s`) mein kaatata hai. Jab kisi rung ke sabhi segments origin storage mein pahunch jaate hain, tabhi packager `master.m3u8` likhta hai (pehle manifest publish karne se `404` aayenge). Ab ek viewer `2,500` kbps throughput par video kholta hai. Player `master.m3u8` lata hai, `{800, 1500, 3000, 6000}` dekhta hai, `1,500` kbps (sabse bada rung `<= 2,500`) chunta hai, aur CDN edge se `rung_1500/seg_001.m4s` (`750 KB`) download karta hai. Playback `1` second se kam mein shuru ho jaata hai. Beech mein agar bandwidth `4,000` kbps ho jaaye, to player agli `4`-second boundary par bina video roke `rung_3000/seg_008.m4s` par switch kar leta hai.
+AbrDemo mein 2,500 kbps par 0.8 factor se 2,000 usable banta hai, sabse bada fit rung 1,500 hai, aur 12-second buffer kuch nahi badalta. 4,000 par usable 3,200, player 3,000 chunta hai. 1,000 par usable theek 800, sabse neeche wala rung fit hai. 700 par usable 560, koi rung fit nahi, fallback 800 chuna jaata hai aur player phir bhi atak sakta hai; ABR bandwidth paida nahi kar sakta. 6,000 par 2 second buffer ho toh usable 4,800 aur pehla chunav 3,000 hai, lekin kam buffer use 1,500 par utaar deta hai.
+
+SegmentMathDemo mein har rung par 15 segments, 4 rungs milakar 60 files. Per-minute size bitrate × 60 / 8 hai; chaaro rungs 84.75 MB per minute. Egress 150 Gbps; origin ko 95% hits par 5% (7.5 Gbps), 90% par 10% (15.0 Gbps).
 
 ## Common mistakes
 
-- Transcode DAG ke sabhi `15` segments upload karne se pehle hi HLS/DASH `.m3u8` manifest publish kar dena, jisse `404 Not Found` errors aate hain.
-- Naapi gayi bandwidth se upar ka rung chunna (`2,500` kbps link par `3,000` kbps maangna), jisse buffer pakka rukta hai.
-- `4`-second chunks ke bajaye ek poora unsegmented MP4 bhejna, jisse beech mein quality badalna namumkin hota hai aur seek karne par CDN cache waste hota hai.
-- Cold long-tail videos par CDN cache hit maan lena—hot segments CDN se aate hain jabki cold videos pehli baar origin se hi aate hain.
-- Yeh bhool jaana ki remainder wale duration (jaise `61 s / 4 s`) par asli packagers mein ek chhota aakhri trailing segment (kul `16` chunks, `15` nahi) banta hai.
+- Saare segments upload hone se pehle manifest publish kar dena, jisse players ko 404 errors milte hain.
+- Bina safety factor ke naapi gayi bandwidth ke barabar rung chunna; aam jitter par playback atak jaata hai.
+- Segment boundaries ka sab rungs mein ek jagah na hona, ya segment ka keyframe se shuru na hona, jisse beech video ke switches toot jaate hain.
+- Live manifest ko lambe samay tak cache karna, jisse players ko naye segments kabhi dikhte hi nahi.
+- Har upload ke har rung ko transcode karna, un videos ke bhi jinhe koi nahi dekhta, aur ladder ka kharcha bekaar dena.
+- Origin ka hisaab kiye bina CDN hit ratio bolna: 95% se 90% chhota lagta hai lekin origin traffic dugna kar deta hai.
 
 ## Summary
 
-- **Segmented playback:** `60`-second video ko `4`-second chunks mein kaatne se har rung mein `15` segments bante hain, jisse playback chunk `1` par turant shuru hota hai.
-- **ABR selection:** `{800, 1500, 3000, 6000}` kbps par `2,500` kbps bandwidth hone par player `1,500` kbps chunta hai (`3,000` atak jaayega; `4,000` kbps par `3,000` chunta hai).
-- **Transcode DAG order:** `.m3u8` / `.mpd` manifest publish karne se pehle sabhi segments transcode aur upload karo taaki players ko missing chunks na milein.
-- **CDN offload:** Immutable `4`-second segments (`1,500` kbps par `~750 KB`) CDN edge PoPs par aasani se cache hote hain, jisse origin storage bachti hai.
-- **Seamless adaptation:** Sabhi rungs mein ek jaisi segment boundaries player ko beech stream mein neeche (`1500 -> 800`) ya upar (`1500 -> 3000`) switch karne deti hain.
+- **Segments aur ladder.** 60-second video ko 4-second segments mein kaatne se har rung par 15 segments bante hain; player rung sirf segment boundaries par badalta hai.
+- **ABR do signals use karta hai.** Naapi gayi bandwidth ka 80% bharosa karo (2,500 kbps par 1,500 rung chunta hai) aur buffer kam hone par neeche utar jao.
+- **Ladder ka kharcha padta hai.** Saare rungs 84.75 MB per minute store karte hain, sirf sabse upar wale rung ke 45 MB ke mukable, isliye popular rungs pehle transcode karo.
+- **CDN hit ratio origin ko bachaata hai.** 1,500 kbps par 100,000 viewers ko 150 Gbps chahiye; origin ko 95% hits par 7.5 Gbps aur 90% par 15 Gbps milta hai.
+- **Live mein latency ka sauda hota hai.** 4-second segments aur 2 se 3 buffered segments ke saath live deri lagbhag 8 se 12 second ya zyada hoti hai; VOD ko isse farq nahi padta.
+
+Agla chapter search-crawler hai, jahan video bytes chhodkar web pages crawl karenge.
 
 ## Practice
 
-1. Bitrate ladder `{800, 1500, 3000, 6000}` kbps ke saath, `4,000` kbps bandwidth par ABR player kaun sa rung chunega, aur `700` kbps par kya hoga?
+1. Bandwidth 5,200 kbps hai aur buffer 12 second par theek hai. AbrDemo wala rule kaunsa rung chunega, aur 6,000 kyun nahi?
 
 :::answer
-`4,000` kbps par player `3,000` kbps chunega (sabse bada rung `<= 4,000`). `700` kbps par koi bhi rung `700` se kam nahi hai, isliye player sabse neeche ke rung (`800` kbps) par jaata hai aur shuru hone se pehle thoda zyada buffer karta hai.
+Usable bandwidth 5,200 × 0.8 = 4,160 kbps hai. 4,160 ya usse neeche ka sabse bada rung 3,000 kbps hai. 6,000 rung ko 6,000 usable chahiye, matlab is safety factor ke saath lagbhag 7,500 kbps naapi gayi bandwidth.
 :::
 
-2. Ek `60`-second video ko `4`-second segments ke saath `4` bitrate rungs (`800, 1500, 3000, 6000` kbps) mein encode kiya gaya hai. Sabhi rungs mein kul kitni segment files hongi?
+2. Ek 90-second video 6-second segments aur 5 rungs use karta hai. Kul kitni segment files hongi?
 
 :::answer
-Har rung mein `60 / 4 = 15` segments hain. `4` rungs mein kul `4 × 15 = 60` segment files hongi (saath mein `1` master playlist aur `4` rung playlists).
+Har rung par: 90 / 6 = 15 segments. 5 rungs milakar: 15 × 5 = 75 segment files, manifests alag se.
 :::
 
-3. Packager ko HLS manifest likhne se pehle transcoding khatam hone ka wait kyun karna chahiye?
+3. 50,000 viewers average 3,000 kbps par dekhte hain aur CDN hit ratio 92% hai. Origin tak kitna traffic pahunchega?
 
 :::answer
-Jaise hi `master.m3u8` aur `index.m3u8` publish hoti hain, players turant `seg_001.m4s` se `seg_015.m4s` maangte hain (ya aage seek karte hain). Agar woh segment objects abhi origin storage mein nahi hain, to viewers ko `404` errors milenge aur playback toot jaayega.
+Kul egress 50,000 × 3,000 kbps = 150 Gbps hai. Origin 8% misses deta hai: 150 × 0.08 = 12 Gbps.
+:::
+
+4. Is chapter ki ladder se 30-minute video ke saare rungs kitni storage lenge?
+
+:::answer
+Saare rungs milkar 84.75 MB per minute hain. 30 minutes ke liye: 84.75 × 30 = 2,542.5 MB, lagbhag 2.54 GB.
 :::
 
 ## Interview Q&A
 
 :::qa
-Ek MP4 file stream karne ke bajaye video ko 4-second segments mein kyun baantte hain?
+Ek MP4 stream karne ke bajaye video ko segments mein kyun baantte hain?
 ---
-Chhote segments player ko sirf `1` chunk (`750 KB`, poori video nahi) download karke playback shuru karne dete hain, `4`-second boundaries par beech stream mein bitrate switch karne dete hain, aur CDNs ko kisi video ke sirf hot shuruati segments cache karne dete hain.
+Bolo: "Segments se playback ek chhote download ke baad shuru ho jaata hai, poori file ke baad nahi. Inse player har kuch seconds mein quality badal sakta hai aur CDN sirf wahi hisse cache karta hai jo log sach mein dekhte hain. Ek MP4 in teeno mein se kuch nahi deta."
 :::
 
 :::qa
-Adaptive Bitrate (ABR) mobile networks par buffering stalls kaise rokta hai?
+ABR agla rung kaise tay karta hai?
 ---
-Player haal ke segment download speed aur buffer bharav ko naapta hai. Agar bandwidth `2,500` kbps se gir kar `1,000` kbps ho jaaye, to player agli segment ke liye `rung_1500` se `rung_800` par switch kar leta hai, `1,500` kbps par atakne ke bajaye.
+Bolo: "Player haal ke segment downloads se throughput ka andaaza lagata hai aur uska sirf ek hissa, jaise 80 percent, bharosa karta hai. Woh sabse bada fit rung chunta hai, aur buffer kam ho toh jaldi neeche utar jaata hai. Upar chadhna dheema rakha jaata hai taaki quality uchhale nahi."
 :::
 
 :::qa
-Video CDN delivery mein hot path aur cold path mein kya farq hai?
+Transcoding ladder ka aapko kya kharcha padta hai?
 ---
-Viral/trending videos ke segments regional CDN edge PoPs par cached rehte hain, jo high cache-hit ratio ke saath milliseconds mein serve hote hain. Cold ya naye uploaded videos pehli request par CDN edge miss karte hain aur origin object storage se aate hain.
+Bolo: "Har rung transcode samay aur storage khaata hai; mere example mein saare rungs 84.75 MB per minute store karte hain, sirf sabse upar wale rung ke 45 MB ke mukable. Isliye main popular rungs pehle transcode karta hoon aur baaki maang par jodta hoon. Ladder kharche ka faisla hai, sirf quality ka nahi."
 :::
 
 :::qa
-Segment duration (`4 s` vs. `10 s` vs. `2 s`) mein kya trade-off hota hai?
+Viral spike ke samay origin ko kaise bachaate hain?
 ---
-Chhote segments (`2 s`) tez ABR reaction aur kam live-stream latency dete hain, par `2x` zyada HTTP requests, badi manifests, aur thodi kam compression efficiency (zyada keyframes) laate hain. `4–6 s` VOD ke liye ek achha balance hai.
+Bolo: "Segments immutable hote hain, isliye CDN lagbhag sab kuch deta hai aur origin ko sirf misses milte hain. 95 percent hits par origin traffic egress ka 5 percent hota hai. Main request collapsing aur origin shielding jodta hoon taaki miss storm ek origin fetch ban jaaye, hazaaro nahi."
 :::
 
 :::qa
-2-ghante ki movie ke liye transcoding tez kaise karte hain?
+Live streaming mein deri kyun hoti hai, aur use kam kaise karte hain?
 ---
-Source video ko keyframe/scene boundaries (GOP splitting) par kaat kar ek worker fleet par parallel mein chunks transcode karo (map-reduce transcode DAG), phir manifest publish karne se pehle har rung ke `4`-second segments jodo/package karo.
+Bolo: "Live segment ko download hone se pehle record aur package hona padta hai, aur player do ya teen segments buffer rakhta hai, isliye 4-second segments ka matlab lagbhag 8 se 12 second ki deri hota hai. Chhote ya partial segments deri kam karte hain, lekin zyada requests aur compression ka kharcha lete hain. VOD mein yeh dikkat nahi hai kyunki poora video pehle se maujood hota hai."
+:::
+
+:::qa
+Transcode hue video ko kis order mein publish karte hain?
+---
+Bolo: "Pehle segments, sabse aakhir mein manifest. Agar manifest segments se pehle aa jaaye toh player un files ko maangta hai jo hain hi nahi aur 404 errors milte hain. Pehle ek neeche wala rung publish karna theek hai, bas list mein diya har segment pehle se maujood ho."
 :::
 
 ## Problems
 
-CDN video delivery, object storage, aur HTTP range/cache semantics par yeh official docs padho:
+Is chapter ke peeche ke official docs:
 
-1. [Amazon CloudFront Streaming & Caching](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-2. [Amazon S3 Performance Guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html)
-3. [AWS Elemental MediaConvert](https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html)
-4. [HTTP Caching (RFC 9111)](https://www.rfc-editor.org/rfc/rfc9111.html)
-5. [HTTP Range Requests (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-range-requests)
+1. [Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
+2. [AWS Elemental MediaConvert](https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html)
+3. [Amazon S3 performance guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html)
+4. [HTTP caching (RFC 9111)](https://www.rfc-editor.org/rfc/rfc9111.html)
+5. [HTTP range requests (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-range-requests)
 6. [Media Source Extensions (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API)

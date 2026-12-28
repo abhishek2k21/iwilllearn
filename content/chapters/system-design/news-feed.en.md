@@ -2,166 +2,291 @@
 title: News feed
 slug: news-feed
 section: system-design
-description: Fanout-on-write creates 200 timeline rows for 200 followers, while past the cutoff a celebrity post is stored once and pulled on read.
-tags: [fanout, timeline, pull]
-code: none
+description: "10M posts a day fanned out to 200 followers each is about 23,000 timeline writes/s; authors past a 10,000-follower cutoff are pulled on read instead."
+tags: [fanout, timeline, ranking]
+code: java
 ---
 
 ## Why it matters
 
-A new post has to reach followers quickly — that is the core job of a news feed. If you write a row into every follower's timeline, write cost scales linearly with follower count. Past a cutoff, that same write path overwhelms workers for celebrity authors. In production, small authors and large authors are not handled the same way. An interviewer expects fanout-on-write, fanout-on-read, and a hybrid cutoff. In this lesson, `200` followers mean `200` timeline rows, and past the cutoff the store is `1`.
+A news feed must show each user fresh posts from people they follow, fast, every time they open the app. The core tension is when to do the work: copy a post into every follower's timeline when it is published, or gather posts when the feed is opened. Where you'll see this in a real job: a home timeline, an activity feed in a work tool, or a "for you" page that mixes followed accounts with recommendations.
 
 ## Definition
 
-Fanout-on-write writes one timeline row for each follower as soon as a post is published. Reads are cheap because each timeline list is pre-built, but writes scale with followers (`200` followers = `200` writes). Fanout-on-read (pull) stores the post once (`1` write), and the reader pulls and merges fresh posts when opening their feed.
+Think of a school notice board and a personal diary. Fan-out on write is like a teacher pasting a notice into every student's diary: reading your diary is instant, but pasting into 10,000 diaries takes long. Fan-out on read is like one notice on the board: posting is one paste, but every student must walk to the board and collect notices when they want to read. A news feed combines both: small authors are pasted into followers' timelines, and very large authors are collected at read time. The timeline stores post ids, not full posts; the post content is loaded when the feed is shown.
 
-A hybrid feed combines both: authors below the follower cutoff use the write path, while celebrity authors above the cutoff use the pull path. Never run both paths for the same post, or the timeline shows duplicate entries. At read time, the feed service merges the reader's pre-built timeline rows with pulled celebrity posts using a unique post ID and timestamp cursor so scrolling across pages stays consistent even as new posts arrive.
+### Requirements first
 
-| | Fanout-on-write | Pull-on-read |
+Functional: publish a post; show a feed of posts from followed accounts, newest or best first; support follow and unfollow; deleted or hidden posts must stop showing; scrolling must not repeat or skip posts.
+
+Non-functional: feed opens fast, in well under a second; a new post appears in followers' feeds within seconds, not minutes; one viral author must not stall everyone else's posts. A few seconds of delay is normally acceptable.
+
+### Estimation, with the math shown
+
+Assume 100 million daily active users. Each follows 200 accounts on average, opens the feed 5 times a day, and 10 million posts are published a day.
+
+| Item | Math | Result |
 | --- | --- | --- |
-| When | `200` followers, below cutoff | Celebrity past the cutoff |
-| Writes | `200` timeline rows | `1` post row stored once |
-| Read | Timeline is already populated | Reader pulls and merges at read time |
-| Cost | Writes grow with follower count | Reads do merge work on every open |
+| Posts per second | 10M / 86,400 s | about 116 posts/s, about 580 at 5× peak |
+| Feed reads | 100M × 5 / 86,400 s | about 5,800 reads/s, about 29,000 at peak |
+| Fan-out writes | 10M posts × 200 followers | 2 billion timeline writes/day |
+| Fan-out write rate | 2B / 86,400 s | about 23,000 writes/s, about 116,000 at peak |
+| One celebrity post | 10M followers, fan-out on write | 10M timeline writes for one post |
+| Timeline cache | 500 post ids × 16 bytes | about 8 KB per user |
+| Hot timeline cache | 20M recently active users × 8 KB | about 160 GB |
+
+Reads outnumber posts about 50 to 1, but fan-out turns each post into 200 small writes. That write flood, and the celebrity spike inside it, is what the design must control. Caching a timeline for all 100M users would be about 800 GB, so cache only recently active users and rebuild the rest on return.
+
+### Fan-out on write vs fan-out on read
+
+Fan-out on write (push): when an author posts, a worker writes the post id into each follower's timeline list. Reading a feed is then one list lookup. But 200 followers means 200 writes, and 10M followers means 10M writes, which can clog the queue behind one celebrity.
+
+Fan-out on read (pull): the post is saved once, in the author's own list. When a user opens the feed, the service reads recent posts from every followed account and merges them. Writing is cheap, but following 200 accounts makes every feed open merge 200 lists, and at 5,800 reads/s that adds up.
+
+The hybrid answer: authors below a follower cutoff, say 10,000 followers, use fan-out on write. Authors above it are pulled at read time, so their post is one write and each reader merges in a few celebrity lists. The cutoff is a tuning knob based on measured cost, not a magic number. One post must travel one path only; if it is both pushed and pulled, followers see it twice, so the merge also deduplicates by post id as a safety net.
+
+### Ranking vs chronological
+
+Chronological order is simple and predictable: newest first, easy to explain, easy to page through. Its weakness is volume: a user following 200 active accounts misses good older posts under a flood of new ones.
+
+Ranking scores candidate posts, for example by recency, the reader's past interaction with the author (affinity), and engagement like likes and comments, then shows the best first. It can surface better posts, but it is harder to explain, can feel unpredictable, and needs candidate generation first: gather a few hundred recent candidates, score them, show the top 20. Ranking sits on top of the same timeline lists; it does not replace fan-out. "Ranked, with a chronological option" is a fair production answer.
+
+Pagination uses a cursor, not page numbers: the client sends the last seen post id and timestamp, and the server returns posts after that point. New posts arriving while scrolling then do not shift the page and cause repeats.
+
+### Feed cache and invalidation
+
+Pushed timelines usually live in a cache as sorted lists of post ids, trimmed to the newest 500 or so. That cache is a copy, so it can go stale, and invalidation is the hard part:
+
+- Post deleted or made private: removing it from millions of timelines is expensive. Mark the post deleted, filter it out at read time, and clean timeline entries in the background. The read-time filter makes deletion feel instant.
+- Author blocked or unfollowed: same approach. Filter that author's posts at read time; do not rewrite every timeline.
+- Post edited: timelines hold only the post id, and content is loaded fresh at read time, so edits show up without touching timelines. This is a strong reason to store ids, not copies of the post.
+- Inactive followers: pushing into timelines nobody reads wastes writes. Skip fan-out for long-inactive users; rebuild their timeline when they return.
+
+The honest summary: the timeline cache is eventually consistent. Deletion and blocking are enforced at read time, not by hunting down every cached copy.
+
+### Trade-offs in production
+
+| Point | Fan-out on write | Fan-out on read | Hybrid |
+| --- | --- | --- | --- |
+| Post cost | One write per follower | One write total | Small authors push, large pull |
+| Feed read cost | One list lookup | Merge all followed lists | One list plus a few pulls |
+| Celebrity post | 10M writes, queue spike | One write | One write |
+| Freshness | Seconds, after fan-out | Immediate on next read | Mixed, both within seconds |
+| Main risk | Write flood, stale cache copies | Slow reads for heavy followers | Two paths to keep consistent |
+
+Fair pick here: hybrid with a measured cutoff, ids-only timelines, deletion filtered at read time, and cursor pagination.
+
+### Failure modes
+
+- Celebrity posts during peak: with pure fan-out on write, 10M timeline writes clog workers and delay everyone. The cutoff routes that author to pull, and fan-out workers are separated so one author cannot starve others.
+- Fan-out worker falls behind: feeds show slightly old posts. Show what is ready and catch up; do not block posting on fan-out.
+- Author crosses the cutoff: switch the path only for new posts, and deduplicate by post id during merge so the changeover cannot double-show a post. A small gap between the promote and demote thresholds stops flip-flopping.
+- Cache loss: timelines rebuild from the post store and follow graph. Reads slow during rebuild, but posts survive: the cache was never the source of truth.
+- Deleted post still in cached timelines: the read-time filter hides it immediately; background cleanup removes the entries later.
 
 ## Example
 
-Brute is running fanout-on-write for every author. Writing `200` rows for `200` followers is fine, but a celebrity with 10 million followers triggers `10,000,000` timeline writes on a single post and stalls the fanout queue.
-
-Better is running pull-on-read for every author. Writes drop to `1`, yet a user following 500 small authors forces the read path to query and merge 500 timelines on every feed refresh.
-
-Optimal is a hybrid fanout: below the cutoff (`200` followers) fan out on write (`200` rows), and above the cutoff store `1` post and pull on read.
+A small author posts and the post id is pushed into 200 follower timelines. A celebrity posts and the post is saved once. When a follower opens the feed, the service reads the pushed timeline, pulls recent celebrity posts, deduplicates, ranks or sorts, and loads the post content for the top items.
 
 :::diagram
-title: A small fanout writes a row each
-caption: Two hundred followers each get one timeline row when the author posts, while past the cutoff a celebrity post is stored once and pulled on read.
-lane: author | fanout writer | reader timeline
+title: Small authors push, celebrities are pulled at read time
+caption: A post from a small author is written into each follower timeline. A celebrity post is saved once and merged in when a follower opens the feed.
+lane: author | fan-out worker | follower timelines
+lane: celebrity | post store | feed reader
 :::
-
-The hybrid fanout cutoff and timeline cache policy in YAML:
-
-```yaml
-news_feed_policy:
-  celebrity_follower_cutoff: 10000
-  small_author_sample_followers: 200
-  timeline_cache_max_items: 500
-  fanout_mode:
-    below_cutoff: push_to_follower_timelines
-    above_cutoff: store_once_pull_on_read
-```
-
-A `GET /v1/feed` response merging the precomputed timeline with a pulled celebrity post:
 
 ```json
 {
-  "user_id": "u_88",
+  "userId": "u88",
   "items": [
-    {"post_id": "p_902", "author_id": "celeb_1", "source": "pull_on_read", "ts": 1712000500},
-    {"post_id": "p_899", "author_id": "friend_4", "source": "pushed_timeline", "ts": 1712000410}
+    { "postId": "p902", "authorId": "celeb1", "source": "pull" },
+    { "postId": "p899", "authorId": "friend4", "source": "timeline" }
   ],
-  "next_cursor": "1712000410_p_899"
+  "nextCursor": "p899"
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Small author writes | `200` followers × `1` timeline row | `200` writes per post |
-| Celebrity writes | Author above cutoff | `1` post write (pull on read) |
-| Writes saved (celebrity) | `1,000,000` followers -> `1` store | `999,999` writes avoided |
-| Timeline entry size | `64 B` (`post_id + author_id + ts`) | `32 KB` per 500-item user cache |
-| Hybrid read merge | `1` Redis timeline + `3` celebrity pulls | Merged top 20 items in ~15 ms |
+This program applies the hybrid rule: authors at or below the cutoff fan out on write, authors above it are stored once, and the merge deduplicates by post id.
+
+```java HybridFanout.java run
+import java.util.ArrayList;
+import java.util.HashSet;
+
+public class HybridFanout {
+    static final int CUTOFF = 10000;
+
+    public static void main(String[] args) {
+        String[] authors = {"friend4", "celeb1"};
+        int[] followers = {200, 50000};
+        int totalWrites = 0;
+
+        for (int i = 0; i < authors.length; i++) {
+            if (followers[i] <= CUTOFF) {
+                totalWrites += followers[i];
+                System.out.println(authors[i] + ": push, " + followers[i] + " timeline writes");
+            } else {
+                totalWrites += 1;
+                System.out.println(authors[i] + ": pull, 1 write, merged at read time");
+            }
+        }
+        System.out.println("total writes: " + totalWrites);
+
+        // Merge pushed timeline with pulled posts; p899 arrives twice, keep one
+        String[] timeline = {"p899", "p870"};
+        String[] pulled = {"p902", "p899"};
+        ArrayList<String> feed = new ArrayList<>();
+        HashSet<String> seen = new HashSet<>();
+        for (String id : pulled) {
+            if (seen.add(id)) feed.add(id);
+        }
+        for (String id : timeline) {
+            if (seen.add(id)) feed.add(id);
+        }
+        System.out.println("merged feed: " + feed);
+    }
+}
+```
+
+**Expected output**
+
+```output
+friend4: push, 200 timeline writes
+celeb1: pull, 1 write, merged at read time
+total writes: 201
+merged feed: [p902, p899, p870]
+```
+
+The second program scores three candidate posts and compares ranked order with chronological order. The score rewards affinity and likes, and divides likes by age so old posts fade.
+
+```java FeedRanker.java run
+import java.util.Arrays;
+
+// Rank score: affinity dominates, likes decay with age.
+public class FeedRanker {
+    static int score(int affinity, int likes, int ageHours) {
+        return affinity * 20 + likes / (ageHours + 1);
+    }
+
+    public static void main(String[] args) {
+        String[] posts = {"p1", "p2", "p3"};
+        int[] affinity = {3, 1, 2};
+        int[] likes = {90, 10, 400};
+        int[] ageHours = {2, 1, 5};
+
+        Integer[] ranked = {0, 1, 2};
+        Arrays.sort(ranked, (a, b) ->
+            score(affinity[b], likes[b], ageHours[b])
+            - score(affinity[a], likes[a], ageHours[a]));
+
+        for (int i : ranked) {
+            System.out.println(posts[i] + " score " + score(affinity[i], likes[i], ageHours[i]));
+        }
+        System.out.println("chronological first: p2 (age 1h)");
+        System.out.println("ranked first: " + posts[ranked[0]]);
+    }
+}
+```
+
+**Expected output**
+
+```output
+p3 score 106
+p1 score 90
+p2 score 25
+chronological first: p2 (age 1h)
+ranked first: p3
+```
+
+Ranking puts the older, well-liked p3 first; chronological order would start with the newest, p2.
 
 ## Dry run
 
-Suppose a small author (`200` followers) publishes post `p_899`. Because their follower count is below the cutoff, the fanout worker pushes `p_899` into each follower's Redis timeline list — `200` writes total. Next, a celebrity (`celeb_1`) publishes post `p_902`. Above the cutoff, the system writes `1` post row and skips fanout. When user `u_88` opens their feed, the server fetches their pre-filled timeline (`p_899`), pulls `p_902` from followed celebrities, deduplicates by `post_id`, merges by timestamp, and returns the top 20 items cleanly.
+In the first program, friend4 has 200 followers, at or below the 10,000 cutoff, so the post costs 200 timeline writes. celeb1 has 50,000 followers, above the cutoff, so the post costs 1 write and is pulled at read time; total writes are 201. The merge reads pulled posts first, p902 then p899, then the timeline, where p899 is already seen and skipped, then p870, giving [p902, p899, p870] with no duplicate. In the second program, p1 scores 3×20 + 90/3 = 90, p2 scores 1×20 + 10/2 = 25, and p3 scores 2×20 + 400/6 = 40 + 66 = 106, so ranked order is p3, p1, p2, while chronological order starts with p2, the newest.
 
 ## Common mistakes
 
-- Treating `200` rows as a measured fanout from a live social network; it is a lesson input.
-- Pushing timeline rows to every follower even for celebrity authors.
-- Running both write fanout and pull-on-read for the same post, creating duplicate feed items.
-- Mistaking `200` for the celebrity cutoff itself when it represents a small author.
-- Assuming pull-on-read is free; read-time querying, merging, and deduplication carry latency cost.
+- Fan-out on write for every author. One 10M-follower post becomes 10M timeline writes and stalls the queue for everyone.
+- Fan-out on read for every author. A user following 200 accounts makes every feed open merge 200 lists, at about 5,800 reads/s.
+- Running both paths for the same post without deduplication, so followers see it twice.
+- Storing full post copies in timelines. Edits and deletions then need updates in millions of places; store post ids and load content at read time.
+- Trying to delete a post from every cached timeline before hiding it. Mark it deleted and filter at read time; clean the cache in the background.
+- Page-number pagination on a live feed. New posts shift pages and cause repeats; use a cursor.
 
 ## Summary
 
-- **Fanout-on-write.** `200` followers produce `200` timeline rows, keeping reads fast because lists are pre-built.
-- **Pull-on-read.** Past the cutoff, a post is stored once (`1` write) and merged at read time.
-- **Hybrid rule.** Small authors use the write path; celebrity authors use the read/pull path.
-- **No double path.** Never push and pull the same post, or duplicates appear in the feed.
-- **Scale trade-off.** Write fanout spends worker/storage IOPS; pull spends read-time query and merge latency.
+- At 10M posts a day and 200 followers each, pure fan-out on write is about 23,000 timeline writes/s on average and about 116,000 at peak.
+- Hybrid fan-out pushes small authors into follower timelines and pulls authors above a cutoff, here 10,000 followers, at read time.
+- Timelines store post ids only, so edits appear without cache updates and deletions are hidden by a read-time filter.
+- Ranking scores candidates by signals like affinity, likes, and age; chronological order is simpler and predictable. Pick deliberately.
+- Cursor pagination and merge-time deduplication keep scrolling free of repeats when new posts arrive mid-scroll.
+
+Next chapter is 2PC and saga, about keeping multi-step writes consistent across services.
 
 ## Practice
 
-1. How many timeline rows does fanout-on-write create for a small author with `200` followers, and what about `50` followers?
+1. A feed app has 5M posts a day, and authors average 300 followers. Estimate fan-out writes per day and per second under pure fan-out on write. One author has 2M followers; what does one of their posts cost on each path?
 
 :::answer
-`200` timeline rows for `200` followers, and `50` rows for `50` followers. On the write path, write cost scales directly with follower count.
+Fan-out writes: 5M × 300 = 1.5 billion per day, which is 1.5B / 86,400 s, about 17,400 writes/s on average. The 2M-follower author costs 2M timeline writes per post on the write path, and 1 write plus read-time merge on the pull path, which is why authors like that sit above the cutoff.
 :::
 
-2. How many times is a celebrity post stored past the cutoff, and how does it reach readers?
+2. Using this chapter's scoring rule, score a post with affinity 4, likes 120, and age 3 hours, and a post with affinity 2, likes 30, and age 0 hours. Which ranks first, and which is first chronologically?
 
 :::answer
-It is stored `1` time in the author's posts store. When a follower opens their feed, the server pulls recent celebrity posts and merges them with the follower's pushed timeline.
+First post: 4×20 + 120/4 = 80 + 30 = 110. Second post: 2×20 + 30/1 = 40 + 30 = 70. The older post ranks first with 110, while chronological order puts the age-0 post first.
 :::
 
-3. What bug occurs if both fanout-on-write and pull-on-read run on the same post?
+3. A user unfollows an author whose posts fill half their cached timeline. Do you rewrite the timeline at once? What do you do instead, and what does the user see?
 
 :::answer
-The same post arrives from both the pre-filled timeline and the celebrity pull, causing duplicate entries in the feed while paying both write and read costs.
+No. Rewriting timelines on every unfollow is expensive and slow. Filter that author's posts out at read time, so the user stops seeing them immediately, and let the cached entries age out or be cleaned in the background. The same read-time filter handles blocks and deleted posts.
 :::
 
 ## Interview Q&A
 
 :::qa
-What is the core trade-off between fanout-on-write and fanout-on-read?
+Fan-out on write or fan-out on read: which do you pick?
 ---
-Fanout-on-write writes `1` row per follower at publish time (`200` followers = `200` writes), making feed reads instant. Fanout-on-read stores the post once (`1` write) and queries followed authors at read time, making writes cheap and reads more expensive.
+Both, split by author size. Authors below a follower cutoff fan out on write, so feed reads are one list lookup. Authors above it, like a celebrity with 10M followers, are saved once and pulled at read time, so one post cannot create 10M writes.
 :::
 
 :::qa
-Why does a hybrid feed use a follower cutoff for celebrities?
+How do you estimate the load of a news feed?
 ---
-Running fanout-on-write for an author with 1,000,000 followers turns one post into `1,000,000` timeline writes and clogs fanout queues. Routing authors above the cutoff to pull-on-read keeps their write cost at `1`.
+With 100M daily users opening the feed 5 times, reads are about 5,800 per second. With 10M posts a day fanned out to 200 followers each, timeline writes are about 23,000 per second on average. The write flood, not the post rate, drives the design.
 :::
 
 :::qa
-How do you prevent duplicate items and pagination drift during read-time merge?
+Ranked feed or chronological feed?
 ---
-Assign each author strictly to either push or pull, deduplicate by `post_id` during the merge step, and use `(timestamp, post_id)` cursor pagination so scrolling never repeats or skips posts.
+Chronological is simple, predictable, and easy to page. Ranking scores candidates by recency, affinity, and engagement, so good older posts are not buried, at the cost of explainability. I would rank by default and keep a chronological option.
 :::
 
 :::qa
-How do you avoid wasting fanout writes on inactive followers?
+A post is deleted. How does it disappear from cached timelines?
 ---
-Skip pushing timeline entries into warm caches for users who have not logged in for 30 days. When an inactive user returns, hydrate their timeline lazily from recent posts.
+The post is marked deleted in the post store and filtered out when the feed is read, so it vanishes immediately. Cached timeline entries are cleaned later in the background. Timelines store only post ids, so edits also appear without touching the cache.
 :::
 
 :::qa
-Why are Redis sorted sets a common choice for pushed timelines?
+How do you stop duplicates and repeats while scrolling?
 ---
-Redis `ZADD` stores `post_id` keyed by timestamp score and `ZREVRANGE` fetches the latest K items in `O(log N + K)` time, keeping precomputed timeline reads fast in memory.
+One post travels one fan-out path, the merge deduplicates by post id, and pagination uses a cursor of last seen post instead of page numbers, so new posts arriving mid-scroll do not shift the page.
 :::
 
 :::qa
-How do you handle an author whose follower count oscillates near the celebrity cutoff?
+What happens when an author crosses the celebrity cutoff?
 ---
-Use a hysteresis band (for example, promote to pull-on-read at 10,000 followers and demote only below 8,000) so the author does not flip paths repeatedly, and apply the new path only to future posts while older posts age out naturally.
-:::
-
-:::qa
-Why should ranking and hydration happen at read time rather than write time?
----
-Pre-built timelines store only compact `(post_id, author_id, timestamp)` tuples (`64 B`). Hydrating post text, media URLs, and like counts at read time avoids updating millions of timeline copies whenever a post is edited or liked.
+Only new posts switch to the pull path; older pushed entries age out naturally. Deduplication by post id during merge covers the changeover, and separate promote and demote thresholds stop the author flip-flopping between paths.
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis pages behind this course.
+Official references on sorted sets, queues, and caching behind this design:
 
-1. [Redis Sorted Sets for timelines](https://redis.io/docs/latest/develop/data-types/sorted-sets/)
-2. [Amazon DynamoDB feed design patterns](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html)
-3. [Amazon SQS fanout workers](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [PostgreSQL keyset/cursor pagination](https://www.postgresql.org/docs/current/queries-limit.html)
-5. [HTTP Cache-Control (RFC 9111)](https://www.rfc-editor.org/rfc/rfc9111.html)
-6. [MDN HTTP pagination and caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching)
+1. [Redis sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/)
+2. [Amazon SQS fan-out workers](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
+3. [DynamoDB modeling patterns](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html)
+4. [PostgreSQL limit and cursor-style queries](https://www.postgresql.org/docs/current/queries-limit.html)
+5. [HTTP caching (RFC 9111)](https://www.rfc-editor.org/rfc/rfc9111.html)
+6. [MDN HTTP caching guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching)

@@ -2,169 +2,271 @@
 title: "Circuit breaker"
 slug: circuit-breaker
 section: system-design
-description: "Closed, Open, aur Half-Open state machine se failing dependencies par fail-fast aur recovery probing."
+description: "Services ke liye ghar wala MCB: CLOSED, OPEN aur HALF_OPEN states, window ka hisaab, half-open permits, imaandaar fallback aur retry ka rishta."
 tags: ["breaker","failure","half-open"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Jab koi downstream service down ho ya 2-second timeouts de rahi ho, toh uspe baar-baar retries bhejna aag mein ghee daalne jaisa hai. Har caller thread 2 seconds tak wait karta hai, retry amplification se downstream load 3x badh jaata hai, aur poora upstream service freeze ho jaata hai. Circuit breaker ek automatic electrical switch ki tarah kaam karta hai: jab failure rate threshold cross kare, toh woh circuit `OPEN` karke calls ko 0.1 ms mein fail-fast kar deta hai taaki upstream bache rahe aur downstream ko recover hone ka waqt mile.
+Ghar ke fuse box wale MCB ki picture rakho: short circuit ho toh woh turant trip karke power kaat deta hai, taaron ko garam hone dene ki jagah. Fault theek karo, MCB reset karo, aur pehle ek appliance se test karo.
+
+Software circuit breaker failing dependency ke saath yahi karta hai. Uske bina caller poora timeout jhelta hai, threads jam jaate hain, aur retries pehle se giri service par load jodti hain. Uske saath calls kuch der locally fast-fail hoti hain, dependency ko saans milti hai, aur kuch probe calls recovery parakhti hain. Asli job mein yeh Spring services mein Resilience4j aur gateway ya mesh outlier detection mein dikhta hai.
 
 ## Definition
 
-Circuit breaker ek state-machine resilience pattern hai jo downstream failures ko monitor karta hai aur threshold tootne par calls ko short-circuit kar deta hai.
+**Circuit breaker** dependency ki calls dekhta hai aur failures threshold paar kar jaayein toh kuch cooldown ke liye calls bhejna band kar deta hai, phir kuch probes se recovery parakhta hai. Yeh teen states wali state machine hai: **CLOSED** (calls jaati hain, nateeje gine jaate hain), **OPEN** (calls locally fast-fail hoti hain, downstream kuch nahi jaata), aur **HALF_OPEN** (gini-chuni probe calls parakhti hain ki dependency theek hui ya nahi).
 
-Iske teen states hote hain: **CLOSED** (normal operation—requests downstream jaati hain aur sliding window mein failures/slow calls count hote hain), **OPEN** (circuit trip ho gaya—saari requests bina network call kiye turant `0.1 ms` mein fallback ya `503` return karti hain), aur **HALF_OPEN** (cooldown `waitDurationInOpenState` khatam hone ke baad sirf kuch trial requests jaise `3` probes allow hoti hain; agar woh pass hon toh `CLOSED`, warna wapas `OPEN`).
+Chhota example: 20 calls ki window aur 50% failure threshold par 12 failures matlab 60% failure rate, isliye breaker khul jaata hai. Cooldown ke baad 3 probes chalte hain; pass hon toh band, fail hon toh phir khul jaata hai.
 
-Circuit breaker timeout aur bulkhead ke saath mil kar kaam karta hai: timeout ek single call ki wait cap karta hai, bulkhead concurrency cap karta hai, aur circuit breaker lagataar fail hone wali dependency ko temporary break deta hai.
+### How it works
 
-Requirement yeh hai: broken downstream par wasted timeout waits aur retry storms roko, aur recovery ke baad traffic safely wapas resume karo.
+### CLOSED: window mein nateeje gino
+
+CLOSED state mein nateeje sliding window mein bharte hain — pichli N calls (count-based) ya pichle T seconds (time-based) — aur failure rate threshold, jaise 50%, tak pahunche toh breaker khul jaata hai. Do chaukasiyan zaroori hain. **Minimum calls** chhote sample ko trip karne se rokti hai: 4 calls mein 4 failures matlab 100%, par minimum 10 se neeche breaker band rehta hai, kyunki chaar calls kuch khaas saabit nahi karti. Aur sirf dependency failures gino: timeouts, connection errors, aam taur par 5xx. 400 ya 404 jaisi client galtiyon ka matlab kharab input hai, giri dependency nahi.
+
+Slow calls bhi gin sakti hain: 4 second mein jawab dene wali dependency threads waise hi khaati hai jaise fail hone wali, isliye kai breakers slow-call rate bhi dekhte hain — "gray failure", error koi nahi par sab reng raha hai. Window size raftaar aur sthirta ka sauda hai: 20 calls tez par blip se bhar sakti hai; 200 sthir aur dheere trip hoti hai.
+
+### OPEN: fast fail karo, kuch mat bhejo
+
+Khulte hi calls bina network round trip ke locally reject hoti hain, caller thread azaad ho jaata hai. 400 requests per second, 2-second timeout aur atki dependency par lagbhag 400 × 2 = 800 threads intezaar mein atke rehte hain (Little's law); 200-thread pool ho toh bina sambandh wala kaam unke peeche bhooka rehta hai. Open hone par is caller se downstream load lagbhag zero ho jaata hai.
+
+Keemat false-open khidki hai: 30-second cooldown ke 5 second par recovery ho jaaye, phir bhi 25 second fast-fail chalta hai. Chhota cooldown jaldi recover karta hai par beemar dependency ko zyada parakhta hai; sahi number aam recovery samay aur probe ki keemat par nirbhar hai.
+
+### HALF_OPEN: bandhe hue probes, aur permit leak
+
+Cooldown ke baad HALF_OPEN sirf kuch probe calls deta hai, maano 3 permits. Probes theek rate se pass hon toh breaker band ho jaata hai; fail hon toh phir khul jaata hai. Yeh bandhan abhi theek hui service ko poore traffic se phir girne se bachata hai. Fleet ka guna bhi gino: 20 pods par har ek ke 3 permits matlab ek saath 20 × 3 = 60 probes ja sakte hain.
+
+Permit har raste se wapas aana chahiye. Mashhoor bug: permit liya, call ne exception phenka ya thread interrupt hua, aur release — call ke baad rakha tha, `finally` mein nahi — chhoot gaya. Teen leak aur koi probe chal hi nahi sakta; half-open atka rehta hai. Nateeja record na ho toh faisla bhi atakta hai. Isliye `try` mein call, nateeja record, `finally` mein release, interrupt par flag wapas.
+
+### Timeout aur breaker: alag kaam
+
+**Timeout** ek call ko baandhta hai: "is attempt ke liye zyada se zyada 2 second ruko." **Circuit breaker** baar-baar ki calls ko baandhta hai: "yeh dependency kaafi fail ho chuki, kuch der koshish band karo." Ek doosre ki jagah nahi leta. Bina timeout ke pehli calls atki rehti hain aur breaker koi nateeja record nahi karta. Bina breaker ke har request hamesha poora 2-second intezaar bhugatti hai. Timeout failure ka sanket deta hai; breaker us pattern par kaam karta hai.
+
+### Fallback imaandaar hona chahiye
+
+Open breaker fallback de sakta hai: cached recommendations, default avatar, khaali review list — tabhi surakshit jab degraded ya stale saaf likha ho, umar ke saath. Kal ki keemat aaj ki batana, ya na chale payment ko safal batana, outage ko galat data bana deta hai. Zaroori mutations saaf error se fast fail hon; optional content degrade ho sakta hai. Fallback ka load bhi dekho — har breaker ek cache par gire toh wahi bottleneck hai.
+
+### Retry aur bulkhead: padosi patterns
+
+Retry soch kar jodo. Breaker ke andar retry attempts ko usse chhupa deti hai, isliye storm band breaker ke neeche chal sakta hai. Retry loop ke andar breaker har attempt parakhta hai aur khulte hi fast-fail karta hai — par "circuit open" non-retryable hona chahiye, warna loop local rejection par ghoomta rahega. Dono haal mein attempts cap karo aur jitter ke saath backoff rakho (retries chapter).
+
+**Bulkhead** padosi pattern hai: woh cap karta hai ki ek dependency kitne threads ya permits kha sakti hai, taaki slow dependency healthy calls ko bhooka na rakhe. Breaker samay ke saath calls baandhta hai; bulkhead ek pal ki concurrency. Agla chapter bulkheads par hai.
+
+### Trade-offs
+
+| Row | Sirf timeout | Breaker + fast error | Breaker + labelled fallback |
+| --- | --- | --- | --- |
+| Outage mein caller threads | Har request poora timeout atki | Turant azaad | Turant azaad |
+| Downstream load | Poora traffic, retries ke saath | Cooldown mein lagbhag zero | Lagbhag zero; fallback raste par load |
+| User ka anubhav | Dheemi failures | Tez, imaandaar failures | Degraded par chalta hua, agar label ho |
+| Recovery | Dependency lautte hi turant | Cooldown aur probes ke baad | Cooldown aur probes ke baad |
+| Aam galti | Thread-pool khatam hokar cascade | Jaldi recovery par false-open khidki | Purana data taza bata kar dena |
+
+Kaunsa chunein? Timeout hamesha; breaker har us dependency ke liye jiski failure cascade kar sakti hai; fallback sirf wahan jahan purana ya aadha jawab sach mein chal sake aur label ho sake.
+
+### Failure modes aur unke ilaaj
+
+**Client galtiyon par trip.** Kharab requests failures gin kar sab ke liye circuit khol deti hain. Ilaaj: timeouts, connection errors aur 5xx gino; zyadaatar 4xx chhodo.
+
+**Chhoti window, minimum nahi.** Do blip breaker khol dein. Ilaaj: rate parakhne se pehle minimum calls, aur traffic ke hisaab ki window.
+
+**Half-open thundering herd.** Poora traffic, ya fleet bhar ke 60 probes, theek hoti service ko phir gira dein. Ilaaj: per instance kam permits, aur fleet ka guna gino.
+
+**Permit leak.** Exception ya interrupt release chhuda de, half-open band atka rahe. Ilaaj: `finally` mein release, har nateeja record, interrupt flag wapas.
+
+**Be-imaan fallback.** Purana ya gadha jawab asal bata kar dena. Ilaaj: degraded data umar ke saath label karo; payments aur mutations fast fail karo.
+
+**Band breaker ke neeche retry storm.** Attempts badhte rahein, breaker ek nateeja dekhe. Ilaaj: attempts cap, jitter ke saath backoff, open-circuit rejection non-retryable rakho.
 
 ## Example
 
-Brute ka matlab pehla seedha tarika hai. Brute design mein har failed downstream call par client 3 baar retry karta hai aur koi circuit breaker nahi hota. 1,000 RPS ke outage mein downstream par 3,000 RPS ka retry storm padta hai aur caller threads 2s timeout par block hokar crash ho jaate hain.
+### Estimation: threads hi mudra hain
 
-Better ka matlab ek step aage hai, lekin ek kharabi ke saath. Better design mein ek simple failure counter hai jo circuit ko `OPEN` toh kar deta hai, par `HALF_OPEN` state mein saare 1,000 concurrent threads ko ek saath probe bhejne deta hai. Recovery hote hi thundering herd phir se downstream ko gira deta hai.
+400 requests per second par healthy 50 ms dependency lagbhag 400 × 0.05 = 20 threads rakhti hai; atki hui, 2-second timeout wali lagbhag 800 — chaalis guna, zero kaam ke liye. Ek dependency par atke threads un requests ko nahi chala sakte jo use chhooti bhi nahi; yahi faasla cascade karta hai.
 
-Optimal ka matlab sliding-window circuit breaker + cooldown timer + bounded `HALF_OPEN` probes + fallback response hai. Neeche diya gaya diagram teeno states aur traffic flow dikhata hai.
+Pehla program window ka niyam dikhata hai: minimum 10 calls, threshold 50%, aur ek tay nateeja sequence. Output se pehle andaza lagao breaker kis call par khulega.
 
-:::diagram
-title: Circuit breaker trips open and probes half-open
-caption: In CLOSED state requests hit Payment Service. Above 50% failures it trips OPEN for 30s, then sends 3 HALF_OPEN probes before closing.
-lane: Caller Service | Circuit Breaker (CLOSED / OPEN / HALF_OPEN) | Payment Gateway | Fallback or 503
-:::
-
-Neeche ek realistic Resilience4j-style circuit breaker configuration contract hai:
-
-```yaml
-circuit_breaker:
-  name: payment-gateway
-  sliding_window_type: count_based
-  sliding_window_size: 20
-  failure_rate_threshold_percent: 50
-  slow_call_duration_ms: 1500
-  slow_call_rate_threshold_percent: 80
-  wait_duration_in_open_state_s: 30
-  permitted_calls_in_half_open_state: 3
+```java BreakerWindowDemo.java run
+// The failure rate is judged only after a minimum number of calls.
+public class BreakerWindowDemo {
+    public static void main(String[] args) {
+        String outcomes = "FFFFSSFFSF"; // F = failure, S = success
+        int minimumCalls = 10;
+        int thresholdPercent = 50;
+        int failures = 0;
+        for (int call = 1; call <= outcomes.length(); call++) {
+            if (outcomes.charAt(call - 1) == 'F') {
+                failures++;
+            }
+            int rate = failures * 100 / call;
+            boolean judged = call >= minimumCalls;
+            boolean open = judged && rate >= thresholdPercent;
+            System.out.println("call " + call + ": failures=" + failures
+                + "/" + call + ", rate=" + rate + "%, judged=" + judged
+                + ", state=" + (open ? "OPEN" : "CLOSED"));
+        }
+    }
+}
 ```
 
-Jab circuit `OPEN` hota hai, toh caller service bina network socket khole fast-fail contract return karti hai:
+**Expected output** (haath se trace kiya; build is program ko chalata hai)
 
-```http
-POST /checkout/pay HTTP/1.1
-Host: api.example.com
-
-HTTP/1.1 503 Service Unavailable
-Retry-After: 30
-X-Circuit-State: OPEN
-Content-Type: application/json
-
-{"error": "DEPENDENCY_CIRCUIT_OPEN", "service": "payment-gateway", "retryAfterSeconds": 30}
+```output
+call 1: failures=1/1, rate=100%, judged=false, state=CLOSED
+call 2: failures=2/2, rate=100%, judged=false, state=CLOSED
+call 3: failures=3/3, rate=100%, judged=false, state=CLOSED
+call 4: failures=4/4, rate=100%, judged=false, state=CLOSED
+call 5: failures=4/5, rate=80%, judged=false, state=CLOSED
+call 6: failures=4/6, rate=66%, judged=false, state=CLOSED
+call 7: failures=5/7, rate=71%, judged=false, state=CLOSED
+call 8: failures=6/8, rate=75%, judged=false, state=CLOSED
+call 9: failures=6/9, rate=66%, judged=false, state=CLOSED
+call 10: failures=7/10, rate=70%, judged=true, state=OPEN
 ```
 
-Ab latency, thread saturation, aur retry-storm math dekho 1,000 RPS traffic par jab Payment Gateway 2,000 ms par hang ho jaaye:
+Doosra program half-open permits dikhata hai. Teen probes exception phenkte hain; ek version permit wapas karna bhool jaata hai, doosra `finally` mein release karta hai. Pehle permit counts ka andaza lagao.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Normal traffic | 1,000 RPS * 50 ms latency | `50` concurrent threads used |
-| Outage without breaker (3x retry) | 1,000 RPS * 3 attempts * 2,000 ms timeout | `3,000` req/s storm; needs `6,000` threads (outage!) |
-| With breaker (`OPEN` in < 1s) | 20-call window trips at >= 10 failures (50%) | `0` downstream req/s during 30s cooldown |
-| Fast-fail latency in `OPEN` | Local state check only | `0.1 ms` response (20,000x faster than 2s timeout) |
-| `HALF_OPEN` recovery probe | After 30s, allow `3` probe requests | 3/3 pass -> `CLOSED`; any fail -> `OPEN` another 30s |
+```java HalfOpenPermitDemo.java run
+// A probe permit must be released in finally, even when the probe throws.
+public class HalfOpenPermitDemo {
+    static void probe() {
+        throw new RuntimeException("dependency still down");
+    }
 
-Trade-off yeh hai: circuit `OPEN` hone par poore 30 seconds tak saari requests (even agar downstream 5 seconds mein theek ho jaaye) fast-fail hongi—ise false-open window kehte hain. Isliye `sliding_window_size` itna chhota (jaise `20`) aur `wait_duration` balanced (`15–30s`) rakhte hain taaki ek 2-second glitch par trip na ho aur recovery bhi jaldi detect ho.
+    public static void main(String[] args) {
+        int leakyPermits = 3;
+        for (int i = 1; i <= 3; i++) {
+            leakyPermits--;
+            try {
+                probe();
+            } catch (RuntimeException e) {
+                // BUG: no release on the exception path.
+            }
+        }
+        System.out.println("leaky version: permits left=" + leakyPermits
+            + ", next probe allowed=" + (leakyPermits > 0));
+
+        int fixedPermits = 3;
+        int probeFailures = 0;
+        for (int i = 1; i <= 3; i++) {
+            fixedPermits--;
+            try {
+                probe();
+            } catch (RuntimeException e) {
+                probeFailures++;
+            } finally {
+                fixedPermits++;
+            }
+        }
+        System.out.println("fixed version: permits left=" + fixedPermits
+            + ", probe failures=" + probeFailures
+            + ", decision=" + (probeFailures > 0 ? "reopen" : "close"));
+    }
+}
+```
+
+**Expected output** (haath se trace kiya; build is program ko chalata hai)
+
+```output
+leaky version: permits left=0, next probe allowed=false
+fixed version: permits left=3, probe failures=3, decision=reopen
+```
 
 ## Dry run
 
-Maan lo `payment-gateway` par `sliding_window_size: 20` aur `failure_rate_threshold_percent: 50` set hai. Payment Gateway ka DB crash hota hai aur calls `1,500 ms` par timeout hone lagti hain. Pehle 20 calls mein se 12 fail hoti hain (`60% >= 50%`), isliye state `CLOSED` se `OPEN` ho jaati hai aur 30-second cooldown timer start hota hai.
+Pehla program: shuru ki chaar failures 100% rate hain, phir bhi CLOSED rehta hai kyunki 4 minimum 10 se neeche hai. Faisla call 10 par shuru hota hai: 7/10 matlab 70%, threshold par ya upar, isliye OPEN. Integer division se 4/6, 67% nahi, 66% chhapta hai.
 
-Agle 30 seconds mein aane wali ~30,000 requests local memory state `OPEN` dekh kar `0.1 ms` mein `503 DEPENDENCY_CIRCUIT_OPEN` return karti hain; Payment Gateway par `0` requests jaati hain aur caller threads free rehte hain. 30 seconds baad state `HALF_OPEN` hoti hai. Pehli 3 requests downstream jaati hain; teeno `200 OK` deti hain, isliye breaker wapas `CLOSED` ho jaata hai aur normal traffic resume hota hai.
+Doosra: leaky version permit wapas nahi karta, 0 par khatam hota hai, agla probe allowed nahi — half-open atak gaya. Fixed version `finally` mein release karta hai, permits 3 par lautte hain, aur 3 record failures sahi faisla dete hain: phir kholo. Release aur record alag farz hain; dono chahiye.
 
 ## Common mistakes
 
-- `4xx` client errors (`400 Bad Request`, `404 Not Found`) ko circuit breaker failure mein count karna; kisi user ke galat input par breaker trip nahi hona chahiye, sirf `5xx` aur network timeouts count karo.
-- `HALF_OPEN` state mein probe limit (`permitted_calls_in_half_open_state: 3`) na lagana, jisse 30s ke baad saara traffic ek saath toot kar recovering service ko phir gira deta hai.
-- Sliding window size bahut chhota (jaise `2` calls) rakhna, jisse 2 random network blips par poora traffic block ho jaaye.
-- Circuit breaker ko local in-memory state samajhna bhool jaana: 20 pods hain toh har pod apna breaker rakhta hai (`20 * 3 = 60` probes in `HALF_OPEN`), jabki gateway-level breaker centralized hota hai.
+- 400 aur 404 jawabon ko dependency failures ginna, jisse kharab input breaker trip kar de.
+- Minimum calls na rakhna, jisse din ki pehli kuch failures circuit khol dein.
+- Bina seema ke half-open probes, ya bhoolna ki 20 pods 3 permits ko 60 probes bana dete hain.
+- Probe permit sirf success wale raste par release karna, exceptions aur interrupts par leak karna.
+- Purana fallback taza bata kar dena, ya payment ki nakli safalta dikhana.
+- Open-circuit rejection ko retry karna, ya retry storm ko band breaker ke andar chhupana.
 
 ## Summary
 
-- **Three states.** `CLOSED` calls monitor karta hai, `OPEN` 0.1 ms mein fail-fast karta hai, aur `HALF_OPEN` cooldown ke baad limited probes bhejta hai.
-- **Retry storm prevention.** 1,000 RPS outage par breaker `3,000 req/s` retry storm aur `6,000` blocked threads ko `0` downstream load par le aata hai.
-- **Count only 5xx/timeouts.** Client errors (`400`/`404`) ko ignore karo taaki bad user input circuit na khol de.
-- **Bounded half-open.** `permitted_calls_in_half_open_state: 3` ensure karta hai ki recovery check thundering herd na banaye.
-- **Fast-fail + fallback.** `OPEN` state mein `503` ya cached/degraded fallback (jaise cached recommendations) turant return karo.
+- **Teen states.** CLOSED nateeje ginata hai, OPEN fast-fail karke kuch nahi bhejta, HALF_OPEN bandhe permits se parakhta hai.
+- **Window ke hisaab ko minimum chahiye.** 4 calls mein 4 failures 100% hai par kuch khaas saabit nahi karta; rate kaafi calls ke baad parakho.
+- **Timeout ek call baandhta hai, breaker baar-baar ki calls.** Timeout failure ka sanket deta hai; breaker pattern par kaam karta hai.
+- **Permit `finally` mein release hota hai.** Leak hua permit half-open ko atka deta hai; nateeja record karo aur har raste par release karo, interrupt samet.
+- **Fallback par label zaroori hai.** Purana ya degraded jawab label ke saath theek hai; zaroori mutations imaandaari se fast fail hon.
 
-Agla chapter consensus aur quorum algorithms (Raft/Paxos) dekhta hai jo distributed cluster mein ek single leader aur majority agreement maintain karte hain.
+Aage bulkheads chapter padosi chaukasi dikhata hai: ek dependency kitni concurrency kha sakti hai, is par cap.
 
 ## Practice
 
-1. Agar circuit breaker mein `sliding_window_size: 20` aur `failure_rate_threshold_percent: 50` hai, toh kam se kam kitni calls fail hone par circuit `OPEN` hoga?
+1. Breaker ki window 40 calls, minimum 20 calls, aur threshold 60% failure hai. 20 calls ke baad 13 fail hui hain. Kya woh khulega? Aur sirf 8 calls hui hon aur aathon fail hon toh?
 
 :::answer
-`20 * 50% = 10` failed calls (timeout ya `5xx`) hone par failure rate 50% threshold reach karega aur circuit `CLOSED` se `OPEN` ho jaayega.
+13/20 matlab 65%, 60% par ya upar, aur minimum poora hai, isliye khulega. 8 calls par rate 100% hai par minimum 20 se neeche, isliye kaafi calls parkhe jaane tak band rahega.
 :::
 
-2. `400 Bad Request` aur `404 Not Found` responses ko circuit breaker failure count se bahar kyun rakhte hain?
+2. Service 25 pods par chalti hai, har breaker 4 half-open probe permits deta hai. Dependency theek hona shuru karti hai. Ek saath kitne probes us par pad sakte hain, aur use naram karne ka ek tarika batao.
 
 :::answer
-Kyunki `400` aur `404` client ki galti hain, downstream service ke outage ka signal nahi. Agar unhe count kiya toh invalid user requests ki wajah se healthy service ka circuit `OPEN` ho jaayega.
+25 × 4 = 100 probes. Naram karo per pod kam permits se, cooldowns mein jitter daal kar taaki pods ek saath na parakhein, ya fleet ke liye shared gateway-level breaker se.
 :::
 
-3. `HALF_OPEN` state mein sirf `3` trial calls allow karne ka kya maksad hai?
+3. Traffic 600 requests per second hai aur dependency 2.5-second timeout tak atki rehti hai. Lagbhag kitne caller threads intezaar mein atke hain, aur breaker khulne par kya badalta hai?
 
 :::answer
-Agar 30s cooldown ke baad saari 1,000 RPS ek saath downstream par chhod di jaayein aur downstream abhi poori tarah recover na hua ho, toh woh turant dubara crash ho jaayega. `3` probes safely health verify karti hain.
+Lagbhag 600 × 2.5 = 1,500 threads atke hain. Khulte hi calls locally reject hoti hain, isliye threads dependency ka intezaar band kar dete hain aur cooldown mein in callers se downstream load lagbhag zero ho jaata hai.
 :::
 
-4. Agar 1,000 RPS par downstream 2,000 ms timeout de raha ho aur client 3x retry kare, toh kitne concurrent threads block honge vs `OPEN` circuit breaker?
+4. Recommendations ka breaker khul gaya, aur payments ka breaker bhi. Har ek ke liye kaunsa fallback chalega, aur use kaise pesh karna hoga?
 
 :::answer
-Bina breaker ke `1,000 * 3 = 3,000` req/s * `2s` = `6,000` concurrent threads block honge. `OPEN` breaker par calls `0.1 ms` mein fail-fast hoti hain, isliye downstream par `0` threads block hote hain.
+Recommendations cached list de sakti hain, stale ya degraded label aur umar ke saath. Payments ko saaf error ke saath fast fail hona chahiye; jo charge chala hi nahi use safal kabhi mat batao.
 :::
 
 ## Interview Q&A
 
 :::qa
-Circuit breaker aur retry with exponential backoff mein kya farq hai aur dono saath kaise chalte hain?
+Teen circuit breaker states samjhao.
 ---
-Retry transient glitches (ek pod restart, packet drop) ke liye ek hi request ko dubara bhejta hai. Circuit breaker sustained outage detect karke retries aur normal calls dono ko block kar deta hai taaki failing service par load na pade. Usually retry outer/inner layer par 1–2 baar chalta hai, aur circuit breaker poore pool ko protect karta hai.
+Bolo: "CLOSED aam haal hai: calls jaati hain, nateeje window bharte hain. Failure threshold aur minimum call count ke paar jaate hi woh khul jaata hai: cooldown bhar calls locally fast-fail hoti hain. Phir HALF_OPEN kuch probes jaane deta hai; safalta band karti hai, failure phir kholta hai. Bandhe probes theek hoti service ko poore traffic se bachate hain."
 :::
 
 :::qa
-Count-based aur Time-based sliding window mein kya farq hai?
+Circuit breaker timeout se kaise alag hai?
 ---
-Count-based window pichle `N` calls (jaise last 20 calls) dekhta hai—kam traffic par bhi predictable hai par slow traffic mein purane errors der tak rehte hain. Time-based window pichle `T` seconds (jaise last 10s) ke calls dekhta hai, jiske liye `minimumNumberOfCalls` set karna zaroori hota hai taaki 1 single failure par trip na ho.
+Bolo: "Timeout ek call baandhta hai — zyada se zyada do second ruko. Breaker baar-baar ki calls baandhta hai — dependency lagataar fail ho rahi hai, kuch der koshish band karo. Bina timeout ke calls atki rehti hain; bina breaker ke har request poora timeout bhugatti hai."
 :::
 
 :::qa
-Circuit `OPEN` hone par har baar `503` dena zaroori hai ya kuch aur return kar sakte hain?
+HALF_OPEN mein kya gadbad ho sakti hai?
 ---
-Non-critical features (recommendations, user avatars, reviews) par graceful fallback return karna best hai—jaise cached stale value, empty list, ya default UI. Critical mutations (payment charge) par `503` + `Retry-After` return karna chahiye.
+Bolo: "Do cheezein. Bahut zyada probes, khaas kar pods mein guna hokar — 20 pods ke 3 permits matlab 60 probes — theek hoti service ko phir gira sakte hain. Aur permits leak ho sakte hain: probe exception phenke ya interrupt ho aur release `finally` mein na ho, toh permits zero ho jaate hain aur half-open band atak jaata hai. `finally` mein release karo, har nateeja record karo."
 :::
 
 :::qa
-Slow-call threshold (`slow_call_duration_ms`) failure rate ke alawa kyun rakhte hain?
+Retries aur circuit breakers aapas mein kaise chalte hain?
 ---
-Kai baar downstream `500` error nahi deta, balki `200 OK` deta hai lekin `4,000 ms` mein. Aise "gray failure" mein thread pools saturate ho jaate hain; `slow_call_rate_threshold` slow responses par bhi circuit open kar deta hai.
+Bolo: "Dhyaan se, kyunki kram tay karta hai breaker kya dekhta hai. Breaker ke andar retries attempts chhupa deti hain, isliye storm band breaker ke neeche chal sakta hai. Retry loop ke andar breaker har attempt parakhta hai, par tab open-circuit rejection non-retryable hona chahiye. Dono haal mein attempts cap karo, jitter ke saath backoff rakho, aur local rejection ko network galti ki tarah retry mat karo."
 :::
 
 :::qa
-Per-pod circuit breaker aur centralized/gateway circuit breaker mein kya farq hai?
+Fallback kab chal sakta hai?
 ---
-Per-pod breaker har app instance ki memory mein chalta hai (`0` extra network hop, par 20 pods alag-alag trip aur probe karte hain). Centralized gateway/Envoy mesh mein kam instances par state share hoti hai aur per-pod state drift kam hota hai.
+Bolo: "Jab jawab imaandaari se degraded ya stale label ho sake — umar ke saath cached recommendations, khaali review list. Jab sahi hona zaroori ho tab nahi: payment saaf error ke saath fast fail ho, nakli safalta kabhi nahi. Fallback raste ki apni capacity bhi parakho, kyunki saare breaker ek saath gir kar peeche wale cache ko overload kar sakte hain."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke official docs hain jin par yeh course khada hai.
+Is course ke peeche ke official docs:
 
-1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+1. [Resilience4j circuit breaker](https://resilience4j.readme.io/docs/circuitbreaker)
+2. [Martin Fowler: Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
+3. [Envoy outlier detection](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)
+4. [AWS Builders' Library: timeouts, retries, backoff](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+5. [Release It! pattern summary (Microsoft)](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
+6. [503 Service Unavailable (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503)
+7. [Retry-After header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After)
+8. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+9. [ALB target group health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
+10. [SNS message delivery retries](https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.html)

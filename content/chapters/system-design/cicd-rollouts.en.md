@@ -2,168 +2,254 @@
 title: "CI/CD rollouts and production security"
 slug: cicd-rollouts
 section: system-design
-description: "Canary, blue-green, and rolling deployments, automated rollback gates, and backward-compatible DB migrations."
-tags: ["cicd","canary","rollout"]
-code: none
+description: "Canary analysis with rollback triggers, blue-green versus rolling versus feature flags, and expand-and-contract database migrations on a 20-pod, 10,000 RPS fleet."
+tags: ["cicd", "canary", "rollout", "feature-flags"]
+code: java
 ---
 
 ## Why it matters
 
-Shipping code is more than `git push`: if a new release has a bug and hits 100% of production traffic at once, the entire site goes down. Production rollout pipelines are designed to keep the blast radius small (e.g., 5% canary traffic), trigger automated rollbacks on error-rate or latency spikes, and allow old (`v1`) and new (`v2`) pods to share the same database safely. Zero-downtime deploys and fast, automated rollbacks are what separate reliable teams from outage-prone ones.
+A restaurant that changes its whole menu for every customer on one night learns about a bad dish from a full house of complaints. A careful one serves the new dish to a few tables first, watches reactions, and can pull it in minutes.
+
+Deploying is the same. A bug released to 100% of traffic at once is an outage; the same bug at 5% with automatic rollback is a bad quarter-hour for a few users. The interviewer wants how you limit blast radius, what triggers rollback, and how old and new versions share one database. Where you'll see this in a real job: every production deploy, migration, and feature launch.
 
 ## Definition
 
-A CI/CD rollout is the controlled process of releasing a new build to production without downtime or an unbounded blast radius.
+CI (continuous integration) builds and tests every change automatically. CD means continuous delivery or deployment: releasing that build to production in controlled steps, with health gates that can stop or reverse it.
 
-A **rolling update** replaces old pods in small batches (`maxSurge`, `maxUnavailable`). **Blue-Green** runs two full fleets (Blue = v1, Green = v2) and flips the load balancer at once—giving near-instant rollback at 2x compute cost. A **canary rollout** routes 1%–5% of traffic to `v2` first, watches `5xx` rate and p99 latency gates, and only promotes to 25% -> 100% if metrics stay within SLO.
+A rollout is that controlled release. Rolling replaces instances in small batches. Blue-green runs a full old fleet (blue) and a full new fleet (green) and flips traffic between them. Canary sends a small share of real traffic, say 5%, to the new version first and promotes it only if metrics stay healthy. A feature flag is different: a runtime switch inside already-deployed code that turns a feature on or off per user, without a new deploy.
 
-**Expand-and-contract** is the rule for database migrations: while `v1` and `v2` run side by side, schema changes must be backward-compatible (add nullable column -> dual-write -> deploy `v2` -> drop legacy column in a later release).
+### Requirements first
 
-The requirement is clear: avoid capacity drops during rollout, cap blast radius at <= 5%, and complete rollbacks in under 60 seconds.
+Functional: deploy with no planned downtime; expose gradually; roll back quickly; run old and new versions against the same database; turn a risky feature off without redeploying. Non-functional, for this chapter: 20 pods serving 10,000 requests per second (RPS), so 500 RPS per pod; first exposure at most 5%; rollback decision automated; capacity must not drop below what traffic needs during rollout.
+
+### Estimation, with the math shown
+
+Blast radius: 5% of 10,000 RPS is 500 RPS exposed; 9,500 RPS stays on the old version. Big-bang exposes all 10,000. That multiplication is the core canary argument. Capacity: 500 RPS is exactly one pod's worth, leaving no headroom, so run 2 canary pods at about 250 RPS each. Traffic percentage and pod count are different knobs; check both.
+
+Analysis samples: 180 seconds at 500 RPS collects 90,000 canary requests. At a healthy 0.1% error rate that is about 90 errors; at a 0.5% threshold, 450. Percentages without sample counts are noise, so the gate demands a minimum request count before judging.
+
+Low traffic breaks this: on a 10 RPS service, 5% is 0.5 RPS, so 180 seconds yields 90 requests, where one error reads as about 1.1%. Collecting 10,000 samples takes 20,000 seconds, about 5.6 hours. Use longer windows, a bigger first step, synthetic checks, or shadow traffic instead of pretending 5% is meaningful.
+
+Rollout time: 5% for 3 minutes, 25% for 5 minutes, then 100%, plus startup and readiness, is roughly 10 minutes. Blue-green pays differently: 20 blue plus 20 green is 40 pods, double compute during verification. Backfill: 20 million rows at 20,000 rows per second (batches of 2,000, ten per second, throttled) takes 1,000 seconds, about 17 minutes. Migrations have duration; plan around it.
+
+### Canary analysis and rollback triggers
+
+Compare the canary against the baseline (the old version on the other 95%), not only a fixed number. If a downstream dependency fails, both versions error together and rolling back fixes nothing. Triggers: error-rate difference (canary above 0.5% while baseline is near 0.1%), p99 latency ratio (canary p99 over about 20% above baseline), saturation such as CPU or connection-pool exhaustion, and one business metric, like checkout success.
+
+Three guardrails: a minimum sample count before deciding; a minimum observation window, because rare code paths and slow leaks need time and a 10-second pause proves almost nothing; and a pre-decided split of automatic rollback, pause-and-page, and promote. A gate that only alerts at 3 a.m. is a slower big-bang deploy.
+
+Rollback must be rehearsed: shift weight back, keep old pods until the canary is proven, drain connections instead of cutting them. If the new version wrote data the old cannot read, traffic rollback alone is not a real rollback; expand-and-contract prevents that.
+
+### Blue-green versus rolling versus feature flags
+
+| Row | Rolling | Blue-green | Canary | Feature flag |
+| --- | --- | --- | --- | --- |
+| What changes | Pods replaced in batches; versions mix | Whole fleet duplicated; traffic flips | Traffic share grows in gated steps | Switch inside deployed code, per user |
+| Blast radius | Grows batch by batch; bug can reach 100% | 100% at flip, but flip back is one change | Smallest first step: 5% = 500 of 10,000 RPS | Flagged users only, but code is on 100% of pods |
+| Extra cost | Little; surge pods only | Double fleet: 40 pods here | 2 canary pods, plus pipeline complexity | Flag service, targeting, cleanup |
+| Rollback | Another rolling update, minutes | Flip back in seconds, if data stayed compatible | Weight to 0%, seconds to minutes | Flag off in seconds, no deploy |
+| Main pitfall | Long version skew; no metric gate alone | Flip is still 100% exposure; schema can block flip-back | Needs traffic and good metrics; slow | Flag debt; combinations multiply |
+
+Which one should you pick? Rolling as the base, canary steps with automated analysis for important services, blue-green when instant flip-back is worth double compute, and flags to release features separately from deploys. They compose; they are not rivals.
+
+Deploy is not release. With a flag, code deploys to every pod Monday and releases to 5% of users Wednesday, then switches off in seconds with no redeploy. But a flag does not protect against a bad binary, a bad migration, or a crash before the flag check. Flags control features; rollouts control versions.
+
+Flag debt is the price. Every flag is a branch to test, and 10 independent flags have up to 2^10 = 1,024 combinations, most untested. Stale flags confuse readers, and a flag that fails open can release to everyone. Give each flag an owner and expiry date, remove it when the feature is fully on or abandoned, and keep the off path tested: it is your rollback.
+
+### Database migrations: expand and contract
+
+Old and new code share one database during rollout, so schema changes must be backward-compatible. Expand: add the new column or table, nullable, removing nothing. Migrate: new code dual-writes old and new, backfill old rows in throttled batches, verify counts. Switch reads once complete. Contract: after 100% rollout and the rollback window, in a later release, drop the old column.
+
+A rename is add, copy, drop across releases, never one `RENAME COLUMN` beside a deploy: old pods use the old name and rollback would crash them. Likewise `NOT NULL` and big indexes can lock or scan large tables; use online options where they exist (for example concurrent index builds in PostgreSQL) and test on production-sized data.
+
+### Failure modes and mitigations
+
+A bad canary metrics miss: rare-path bugs and slow leaks survive 3 minutes, so gate later steps too and keep the previous version after 100%. False-positive rollback: baseline comparison and minimum samples reduce it, and an aborted deploy beats an outage. Capacity dip: surge capacity and readiness probes, so traffic reaches only warmed-up pods. Migration locks: additive changes, small backfill batches, watch replication lag. Flag service outage: safe local default, last known value or off for risky features, never on-for-everyone. Secrets: inject at runtime from a secret manager; an image is copied everywhere and a secret in git history stays leaked.
 
 ## Example
 
-Brute means the first naive approach. In a brute design, a deploy script stops all 20 pods at once to start `v2`, and runs `ALTER TABLE RENAME COLUMN` in the same step. Users hit 2–3 minutes of hard downtime, and rolling back takes 15 minutes of manual recovery.
+Walk a release on the 20-pod, 10,000 RPS fleet. The pipeline builds and tests the image, deploys 2 canary pods, waits for readiness, and shifts 5% of traffic (500 RPS) to them. For 180 seconds the gate compares canary and baseline errors and p99. Healthy: 25% for 5 minutes, gate again, then 100%, then remove old pods. Unhealthy: weight back to 0%, canary drained and kept for debugging, old version untouched at 9,500 RPS throughout.
 
-Better means an improved step that still leaves a flaw. In a better design, rolling updates (`batch = 4`) prevent full downtime, yet there are no automated canary metric gates and DB migrations remain destructive. A bug rolls across all 20 pods before anyone notices an alert, and `v1` pods crash on rollback because the old column was dropped.
+The first program is that gate: a bad canary, a healthy canary, and a low-traffic window. Error rates use basis points (1 basis point = 0.01%) in integer math, so output never depends on locale. Guess each decision first.
 
-Optimal means automated canary rollouts + SLO rollback gates + expand-and-contract migrations. The diagram below shows the 95%/5% canary split and automated gate.
+```java CanaryGateDemo.java run
+// Canary gate: enough samples, error rate, and p99 versus baseline.
+public class CanaryGateDemo {
+    static String decide(long requests, long errors, int p99Ms, int baselineP99Ms) {
+        if (requests < 10_000) {
+            return "WAIT (too few samples)";
+        }
+        long errorBasisPoints = errors * 10_000 / requests;
+        if (errorBasisPoints > 50) { // above 0.50%
+            return "ROLLBACK (errors " + errorBasisPoints + " bp)";
+        }
+        if (p99Ms * 10 > baselineP99Ms * 12) { // p99 over 1.2x baseline
+            return "ROLLBACK (p99 " + p99Ms + "ms vs baseline " + baselineP99Ms + "ms)";
+        }
+        return "PROMOTE (errors " + errorBasisPoints + " bp)";
+    }
 
-:::diagram
-title: Canary rollout gates promotion on live metrics
-caption: Load balancer sends 95% traffic to stable v1 and 5% to canary v2. Metrics gate promotes v2 only if 5xx and p99 stay within SLO, otherwise rolls back.
-lane: Load Balancer | Canary v2 (5% Traffic) | Metrics Gate (SLO Check) | Auto Rollback or Promote
-:::
-
-Below is a realistic Kubernetes / Argo Rollouts canary configuration contract:
-
-```yaml
-rollout_strategy:
-  canary:
-    max_surge: 2
-    max_unavailable: 0
-    steps:
-      - setWeight: 5
-      - pause: { duration: 180s }
-      - analysis:
-          max_5xx_rate_percent: 0.5
-          max_p99_latency_ms: 120
-      - setWeight: 25
-      - pause: { duration: 300s }
-      - setWeight: 100
+    public static void main(String[] args) {
+        // 60s at 500 RPS = 30,000 requests, 960 errors = 3.20%
+        System.out.println("bad canary:     " + decide(30_000, 960, 210, 110));
+        // 180s at 500 RPS = 90,000 requests, 135 errors = 0.15%
+        System.out.println("healthy canary: " + decide(90_000, 135, 115, 110));
+        // Low-traffic service: 90 requests, 1 error, still not judgeable
+        System.out.println("low traffic:    " + decide(90, 1, 115, 110));
+    }
+}
 ```
 
-For `v1` and `v2` coexistence, an expand-and-contract SQL migration contract avoids breaking rollbacks:
+**Expected output**
 
-```sql illustrative
--- Step 1 (Expand): add new nullable column while v1 still reads/writes old column
-ALTER TABLE orders ADD COLUMN total_paise BIGINT;
--- Step 2: deploy v2 writing both total_inr and total_paise, backfill old rows
--- Step 3 (Contract, only after 100% v2): drop legacy column in a later release
+```output
+bad canary:     ROLLBACK (errors 320 bp)
+healthy canary: PROMOTE (errors 15 bp)
+low traffic:    WAIT (too few samples)
 ```
 
-Now check the blast radius, capacity, and rollout time math on a 20-pod fleet serving 10,000 RPS:
+The second program is a feature flag: code already deployed everywhere, released to a percentage of users by stable bucket, then killed without a deploy. Guess how many of users 1 to 20 see it at 25%.
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Total fleet capacity | 20 pods serving 10,000 RPS (500 RPS/pod) | 0% capacity loss with `maxUnavailable: 0` |
-| Big-bang deploy blast radius | 100% traffic switched at once | 10,000 RPS affected if v2 has a bug |
-| Canary 5% blast radius | 5% weight (1 canary pod = 500 RPS) | Max 500 RPS exposed; auto-abort in <= 60s |
-| Rolling update batches | 20 pods, `maxSurge: 2`, 30s readiness/batch | 10 batches = ~5 min total rollout |
-| Blue-Green compute overhead | 20 Blue + 20 Green pods during deploy | 2x compute cost (40 pods), < 5s rollback |
+```java FeatureFlagDemo.java run
+import java.util.ArrayList;
+import java.util.List;
 
-The trade-off has two sides. Canary rollouts minimize blast radius (5%) with automated validation, but add pipeline complexity and lengthen total deploy time (10+ min). Blue-Green gives < 5s rollback, but requires 2x compute capacity during the cutover window.
+// Deploy is not release: a flag buckets users, kill switch overrides.
+public class FeatureFlagDemo {
+    static boolean enabled(int userId, int rolloutPercent, boolean killSwitchOff) {
+        if (killSwitchOff) {
+            return false;
+        }
+        int bucket = (userId * 37) % 100; // stable per user, 0-99
+        return bucket < rolloutPercent;
+    }
+
+    public static void main(String[] args) {
+        List<Integer> on = new ArrayList<>();
+        for (int userId = 1; userId <= 20; userId++) {
+            if (enabled(userId, 25, false)) {
+                on.add(userId);
+            }
+        }
+        System.out.println("code deployed to 100% of pods");
+        System.out.println("flag at 25%: users " + on + " (" + on.size() + " of 20)");
+
+        int afterKill = 0;
+        for (int userId = 1; userId <= 20; userId++) {
+            if (enabled(userId, 25, true)) {
+                afterKill++;
+            }
+        }
+        System.out.println("kill switch off: " + afterKill + " of 20 users");
+    }
+}
+```
+
+**Expected output**
+
+```output
+code deployed to 100% of pods
+flag at 25%: users [3, 6, 11, 14, 19] (5 of 20)
+kill switch off: 0 of 20 users
+```
 
 ## Dry run
 
-Suppose 20 pods of `order-service` serve 10,000 RPS on `v1`. CI pushes `v2.14` and triggers the rollout. Step 1 spins up canary pods with `maxSurge: 2`. Once `/healthz` readiness passes, the Load Balancer shifts 5% of traffic (`500 RPS`) to `v2.14`, leaving `9,500 RPS` safely on `v1`.
+The bad canary ran 60 seconds at 500 RPS: 30,000 requests, 960 errors, so 960 × 10,000 / 30,000 = 320 basis points (3.20%), above the 50 basis point (0.50%) threshold. It rolls back on errors before latency is even checked; p99 210 ms against baseline 110 ms would also fail. The healthy canary ran 180 seconds: 90,000 requests, 135 errors, 15 basis points (0.15%), and p99 115 ms within 1.2 × 110 = 132 ms, so it promotes. Low traffic has 90 requests and 1 error, about 1.1%, but below the 10,000-sample minimum, so the gate waits instead of rolling back on noise.
 
-Suppose `v2.14` has a null-pointer bug on checkout that throws `500` errors. Within 45 seconds, the Metrics Gate observes a `3.2%` `5xx` rate on the canary (above the `0.5%` threshold). The gate aborts the rollout, resets canary weight to `0%`, and drains traffic back to `v1`. 95% of users never see the outage.
+In the flag program, user id × 37 mod 100 gives a stable bucket. Users 3, 6, 11, 14, and 19 land below 25, so 5 of 20 see the feature while code sits on every pod. The kill switch overrides every bucket: 0 of 20, no deploy, no restart. That speed is the flag's value; deleting the flag later is its cost.
 
 ## Common mistakes
 
-- Running destructive schema changes (`DROP COLUMN`, `RENAME COLUMN`) in the same deploy as app code; rolling back crashes `v1` pods against the missing column.
-- Deploying without a readiness probe (`/readyz`), causing new pods to receive live traffic before JVM/cache warm-up and return `502`/`503`.
-- Setting a tiny canary pause window (10s); catching slow memory leaks or rare code paths requires at least a 2–5 minute observation window.
-- Baking production secrets (API keys, DB passwords) into Docker images or git repos instead of injecting them from a runtime secret manager.
+- Big-bang deploys, or a canary with no automated gate, so a bug reaches 100% before a human reads the alert.
+- Judging percentages from a handful of requests, or absolute errors while a downstream outage fails both versions.
+- Destructive migrations (`DROP COLUMN`, `RENAME COLUMN`) with the code, so rollback crashes the old version.
+- Treating a flag as a deployment strategy; binary and migration still reach every pod at deploy time.
+- Leaving flags forever, until nobody knows which combinations are tested or what the off path does.
+- Removing old pods before new ones pass readiness, shrinking capacity when traffic needs it.
 
 ## Summary
 
-- **Blast radius control.** A canary rollout (5% -> 25% -> 100%) limits a buggy release on a 10,000 RPS fleet to 500 RPS.
-- **Zero-downtime rolling.** Setting `maxUnavailable: 0` and `maxSurge: 2` keeps fleet capacity at 100% throughout the rollout.
-- **Automated rollback gates.** When `5xx > 0.5%` or `p99 > 120 ms`, the pipeline reverts traffic to `v1` automatically without human intervention.
-- **Expand-and-contract DBs.** Keep schema migrations additive and backward-compatible so `v1` and `v2` coexist and rollbacks stay safe.
-- **Blue-Green vs Canary.** Blue-Green gives < 5s rollback at 2x compute cost; Canary validates progressively with minimal extra compute.
+- **Blast radius first.** A 5% canary on 10,000 RPS exposes 500 RPS and leaves 9,500 on the old version; big-bang exposes all 10,000.
+- **Gates need samples.** 180 seconds at 500 RPS is 90,000 requests, enough for a 0.5% error threshold; 90 requests is not, so the gate waits.
+- **Compare to baseline.** Error and p99 triggers are differences against the old version, so a downstream outage causes no useless rollback.
+- **Deploy is not release.** Rolling, blue-green, and canary control versions; flags control features in deployed code, and 10 stale flags mean up to 1,024 combinations.
+- **Expand and contract.** Additive schema, dual-write and backfill (20 million rows at 20,000 per second, about 17 minutes), drop the old column in a later release.
 
-The next chapter covers circuit breakers, which automatically short-circuit calls to failing downstream dependencies.
+Next, the news-feed chapter changes the question from releasing safely to fanning one post out to millions of followers.
 
 ## Practice
 
-1. On a 20-pod fleet handling 10,000 RPS, if a 5% canary release has a bug causing `500` errors, how many RPS are exposed?
+1. A service serves 4,000 RPS. A canary exposes 2% for 5 minutes. How many RPS and total requests does it see?
 
 :::answer
-`5% of 10,000 = 500 RPS` are exposed to the canary, while the remaining `95% (9,500 RPS)` stay safely on stable `v1` pods.
+2% of 4,000 is 80 RPS. Over 300 seconds, 80 × 300 = 24,000 requests, above a 10,000-sample minimum, so an error gate can judge it.
 :::
 
-2. What does setting `maxUnavailable: 0` and `maxSurge: 2` accomplish in a rolling update?
+2. A canary window has 40,000 requests, 160 errors, p99 equal to baseline. With rollback above 0.50% errors, what happens?
 
 :::answer
-No healthy `v1` pods are terminated until 2 new `v2` pods have started and passed their readiness probes. Total serving capacity never drops below 100% during the rollout.
+160 / 40,000 = 0.40%, or 40 basis points, below the 50 threshold. Samples suffice and p99 is fine, so it promotes, though a stricter delta gate might pause.
 :::
 
-3. Why is running `ALTER TABLE orders DROP COLUMN legacy_fee` alongside an app rollout dangerous?
+3. Rename `total_inr` to `total_paise` while old and new pods share the database. Give the steps in order.
 
 :::answer
-During rollout, `v1` pods still read/write `legacy_fee`, and if you need to roll back from `v2` to `v1`, `v1` pods will crash because the column is gone. Remove code usage first and drop the column in a subsequent release.
+Add nullable `total_paise`. Deploy code dual-writing both, reading old or new with fallback. Backfill in throttled batches and verify. Switch reads to `total_paise`. After 100% rollout and the rollback window, drop `total_inr` in a later release.
 :::
 
-4. What is the main infrastructure trade-off of Blue-Green deployments?
+4. A team has 12 stale independent flags. How many combinations exist, and what two habits prevent this?
 
 :::answer
-You must run both Blue (`v1`) and Green (`v2`) fleets simultaneously during the deploy and verification window, doubling temporary compute cost.
+2^12 = 4,096 combinations, almost none tested. Every flag gets an owner and expiry at creation, and removing it is part of finishing the feature, shipped or abandoned.
 :::
 
 ## Interview Q&A
 
 :::qa
-When would you choose Canary vs Blue-Green vs Rolling deployments?
+Canary, blue-green, or rolling: which do you choose?
 ---
-Use Rolling updates by default for stateless services when minimizing compute cost. Use Blue-Green when you need an instant cutover and < 5s rollback (at 2x compute cost). Use Canary for high-traffic services where you want progressive validation (1–5% live traffic) with automated metric-driven rollback.
+Say: "Rolling is the base, replacing pods in batches with surge capacity. Important services add canary steps, 5% then 25% then 100%, gated by automated analysis. Blue-green earns its double fleet only when flip-back in seconds beats compute cost."
 :::
 
 :::qa
-What is the difference between a Readiness probe and a Liveness probe?
+What exactly triggers an automated rollback?
 ---
-A Readiness probe signals whether a pod is ready to receive traffic (if it fails, the load balancer removes the pod from the pool without restarting it). A Liveness probe checks whether the process is alive vs deadlocked (if it fails, Kubernetes restarts the pod).
+Say: "Canary versus baseline: errors above a threshold like 0.5% while baseline is near 0.1%, p99 over about 20% worse, or a business metric dropping. A minimum sample count comes first, so 90 requests cannot roll back on noise."
 :::
 
 :::qa
-How does an Expand-and-Contract database migration work?
+How is a feature flag different from a canary deploy?
 ---
-Phase 1 (Expand): add the new column/table without dropping the old one. Phase 2 (Migrate): deploy `v2` to dual-write both columns and backfill historical rows. Phase 3 (Contract): once 100% of traffic is stable on `v2` past the rollback window, drop the legacy column.
+Say: "A canary controls which code version gets traffic. A flag controls a feature inside code already deployed everywhere, per user, and switches off in seconds without a deploy. Deploy is not release, and a flag does not stop a bad binary or migration."
 :::
 
 :::qa
-What goes wrong with canary analysis on low-traffic services (e.g., 10 RPS)?
+How do you migrate a database during a rollout?
 ---
-5% of 10 RPS is only 0.5 RPS, which is too little traffic to reach statistical significance quickly—detecting a 2% error spike takes far too long. For low-traffic services, combine synthetic smoke tests with shadow traffic (dark launches).
+Say: "Expand and contract: add the new column nullable, dual-write, backfill in throttled batches, switch reads, drop the old column in a later release after the rollback window. A one-step rename breaks old pods and makes rollback crash."
 :::
 
 :::qa
-What security gates belong in a production CI/CD pipeline?
+Why does canary analysis fail on low-traffic services?
 ---
-Immutable signed container images, automated CVE/dependency vulnerability scanning, least-privilege IAM roles, runtime secrets injection (never secrets in git or images), and peer approval with an audit log for production deploys.
+Say: "Five percent of 10 RPS is 0.5 RPS, so three minutes gives about 90 requests and one error looks like 1.1%. Ten thousand samples would take about 5.6 hours. I use a bigger first step, synthetic checks, or shadow traffic."
+:::
+
+:::qa
+What is flag debt and how do you control it?
+---
+Say: "Every flag is an untested branch; 10 flags mean up to 1,024 combinations. Each flag gets an owner and expiry date, the off path stays tested because it is the rollback, and deleting the flag finishes the feature."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis docs behind this course.
+Official references:
 
 1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
-2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
-3. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
-4. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)
-5. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
-6. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-7. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
-8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)
+2. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+3. [PostgreSQL ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html)
+4. [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+5. [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+6. [DynamoDB partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html)

@@ -1,152 +1,293 @@
 ---
-title: Search and web crawler
+title: "Search and web crawler"
 slug: search-crawler
 section: system-design
-description: "Per-host politeness delays (last=10, delay=5, now=12 -> wait 3s) origins ko bachate hain, aur inverted index postings [2, 5, 5, 9] ko 3 unique docs mein badalta hai."
-tags: [crawler, index, politeness]
-code: none
+description: "Polite URL frontier, Bloom-filter dedup aur inverted index: 1 billion pages 30 din mein, lagbhag 386 pages per second, bina kisi host ko hammer kiye."
+tags: ["crawler", "frontier", "inverted-index", "bloom-filter"]
+code: java
 ---
 
 ## Why it matters
 
-Agar search engine query ke waqt har web page ko scan kare, to jawab aane mein seconds ya minutes lag jaayenge. Doosri taraf, agar web crawler bina ruke ek hi host par lagataar requests bheje, to woh host aapka IP block kar dega ya crash ho jaayega. System design interview mein aapko **asynchronous crawl pipeline** (URL frontier, politeness, deduplication) aur **low-latency query pipeline** (inverted index) ko bilkul alag rakhna hota hai. Is lesson ke baseline mein—ek host ko aakhri baar `t = 10` par fetch kiya gaya, `crawl_delay = 5 s` hai, aur clock `t = 12` hai—crawler `10 + 5 - 12 = 3` seconds wait karta hai, jabki ek word ki postings `[2, 5, 5, 9]` `3` unique documents (`2, 5, 9`) dikhati hain.
+Jo librarian har sawal par har shelf tak bhaagta hai, woh dheema hota hai, aur jo ek hi author ke darwaze par har second knock karta hai, woh ban ho jaata hai. Search system dono se bachta hai: crawler peeche pages ikattha karta hai, aur index taiyaar catalogue se jawab deta hai.
+
+Yeh alagav na ho toh query dheemi hogi aur laparwah crawler chhoti site overload karega. Interviewer agla URL chunna, politeness aur duplicate rokna sunna chahta hai. Asli job mein yeh site search aur link checker mein dikhta hai.
 
 ## Definition
 
-Web search system ke do alag hisse hote hain:
+Web crawler pages fetch karta hai, unke links nikaalta hai, aur yahi dohraata hai. Search engine usme inverted index jodta hai: har word se un documents ki list, jinme woh word hai, taaki query har page scan karne ki jagah chhoti list padhe. Hisse hain: seed URLs, URL frontier (fetch ke intezaar wali queue), fetchers, parser, dekhe hue URLs ka seen-set, aur postings likhne wala indexer. Posting matlab document id, word kitni baar aaya, aur kabhi positions.
 
-- **URL Frontier:** Uncrawled URLs ki priority aur politeness queue. Yeh har host ke `robots.txt` rules aur `Crawl-Delay` (`next_allowed = last_fetch + delay`) ka paalan karti hai taaki workers ek origin par flood na karein.
-- **URL Deduplication:** Naye mile links ko frontier par daalne se pehle Bloom filter ya URL-hash set mein check karti hai taaki ek hi page baar-baar fetch na ho.
-- **Inverted Index:** Har normalized token (`"sharding"`) ko uske document IDs ki **postings list** (`[2, 5, 5, 9]`) se map karta hai. Document `5` mein ek word ke kai baar aane par bhi unique document hits `3` (`2, 5, 9`) rehte hain, jisse query time par poora corpus scan nahi karna padta.
+### Requirements pehle
+
+Functional: seeds se shuru karo, links se naye URLs dhoondho, fetch karke text nikaalo, index se keyword queries ka jawab do, `robots.txt` ka paalan karo, aur tez badalne wale pages jaldi dobara crawl karo. Non-functional: 1 billion pages 30 din mein, kisi host ko hammer nahi, duplicates ya ant-heen generated URLs par budget barbaad nahi, aur search latency kam. Freshness aur coverage ek-doosre se takraate hain: har re-crawl woh budget khaata hai jo naya page dhoondh sakta tha.
+
+### Estimation, hisaab ke saath
+
+Throughput: 1,000,000,000 / (30 × 86,400) = 1,000,000,000 / 2,592,000 ≈ 386 pages per second, lagataar. Average se zyada rakho; hosts fail aur dheeme hote hain.
+
+Ek page 100 KB maano toh bandwidth 386 × 100 KB ≈ 38.6 MB per second hai. Raw pages 100 TB honge, isliye extracted text rakho (10 KB per page, lagbhag 10 TB). Fetch average 0.5 second le toh 386 × 0.5 ≈ 193 fetches ek saath chalenge.
+
+Seen-set: 1 billion URLs exact rakho toh 32 bytes per entry par lagbhag 32 GB. Bloom filter 1% false positives par lagbhag 9.6 bits per URL leta hai, matlab lagbhag 1.2 GB. Yahi farq Bloom filter ko design mein laata hai.
+
+Freshness ka budget: 360,000 hot pages har ghante re-crawl karna 360,000 / 3,600 = 100 pages per second khaata hai. Nayi coverage ke liye 286 per second bachte hain, jo 30 din mein 286 × 2,592,000 ≈ 741 million pages hai, 1 billion nahi. Freshness muft nahi hai; bolo kaunsi taraf kharid rahe ho.
+
+### Frontier: priority pehle, politeness hamesha
+
+FIFO queue homepage aur bhoole hue footer link ko barabar maanti hai. Asli frontier URLs ko score deta hai: link dene wale page ki importance, badlav ki raftaar, seed se depth, aur intezaar ka time. Zyada score pehle; prioritization tay karti hai ki 386 pages per second kya kharidenge.
+
+Politeness priority ko hara deti hai. Har host ko requests ke beech minimum gap milta hai, `robots.txt` ke crawl-delay se jahan mile, warna apne default se: wait = max(0, lastFetch + delay − now). Aam shape hai priority front queues aur per-host back queues; back queue tabhi khulti hai jab host ka timer ijazat de. Hostname par hash karo taaki ek host ke saare URLs ek hi back queue mein jaayein; warna do workers dono sochenge host free hai aur milkar delay tod denge.
+
+Politeness bade host ko bhi rok ti hai: har 5 second mein ek request par 1 million pages ko lagbhag 58 din lagenge. Partial coverage maano, zyada rate maango, ya sitemap se important pages chuno.
+
+### robots.txt, DNS aur chhupe bottlenecks
+
+`robots.txt` batata hai crawler kaun se paths fetch kar sakta hai. Har host se ek baar lo, cache karo (ek din ka TTL aam hai), aur schedule karne se pehle check karo. Do imaandaar baatein: crawl-delay ek aam taur par maana jaane wala extension hai, core robots standard ka hissa nahi, aur robots rules ek convention hain, access control nahi. `robots.txt` server error de toh back off karke baad mein try karo; yeh mat maano ki sab allowed hai.
+
+DNS chupchaap bottleneck ban sakta hai: ek shared resolver ya bina cache ke 386 fetches per second usi ki queue ban jaayenge. Jawab per host cache karo, local resolver cache rakho, naam pehle resolve karo, connection reuse karo.
+
+### Dedup: seen-set, Bloom filter, content copies
+
+Seen-set check se pehle URL normalize karo: host lowercase, fragment hatao, query parameters sort karo, tracking parameters hatao. `Example.com/a#top` aur `example.com/a` ek hi page hai, do name tags ke saath.
+
+Bloom filter ki galti ek-tarfa hai: "no" pakka naya, "yes" shayad dekha. 1% false positives par har 100 naye URLs mein lagbhag 1 chhootega. Yeh nuksaan maano, ya positives ko exact store se verify karo.
+
+URL dedup content dedup nahi hai: ek article das URLs par das baar guzrega. Content hash exact copies aur near-duplicate detection (SimHash) halki badli copies pakadta hai.
+
+### Trap URLs, freshness aur coverage
+
+Kuch sites ant-heen URLs banaati hain: hamesha "next day" wala calendar, session ids, filter combinations. Har URL naya hai, seen-set nahi bachaayega. Bachaav: maximum depth, per-host cap, parameter limits, pattern detection, aur kam yield wale host ko dheema karna.
+
+News homepage har minute badalta hai; purana blog post shayad kabhi na badle. Badlav ki raftaar itihaas se andaaza lagao, tez badalne walon ko jaldi schedule karo, aur budget split bolo.
+
+### Trade-offs ek table mein
+
+| Row | FIFO, exact seen-set | Priority frontier, Bloom dedup | Aggressive, bina politeness |
+| --- | --- | --- | --- |
+| Kaise kaam karta hai | Discovery order; har URL hash store | URLs ko score; per-host back queues; pehle Bloom | Bahut workers kuch bhi ek saath fetch karein |
+| Coverage quality | Kharab: budget pehle kachre par | Fixed budget ka sabse achha istemaal | Tez, jab tak hosts block na karein |
+| Memory | 1 billion URLs par lagbhag 32 GB | 1% false positives par lagbhag 1.2 GB | Wahi seen-set dikkat, upar se bans |
+| Asli risk | Important pages trivia ke peeche | Lagbhag 1% naye URLs chhootein, jab tak verify na karo | IP bans, chhoti sites overload |
+| Kab use karein | Chhote single-site crawls | Web-scale ya multi-site crawling | Doosron ki sites par lagbhag kabhi nahi |
+
+Kaunsa chunein? Priority frontier politeness aur Bloom dedup ke saath; positives exact verify tabhi karo jab lagbhag 1% naye pages khona manzoor na ho.
+
+### Failure modes aur bachaav
+
+Host dheema ho ya 5xx de: exponentially back off karo. Fetcher mare toh lease se uske URLs queue mein wapas aayein. Frontier par cap lagao, kam score girao. Poison page ke liye size, redirect, timeout limits rakho. Indexer peeche ho toh crawling dheemi karo; backpressure chahiye.
 
 ## Example
 
-Interview mein **brute**, **better**, aur **optimal** ke order mein samjhao:
+Seed `news.example.com/x` ko link karta hai: normalize, Bloom "naya", frontier score, back queue politeness timer tak rokti hai. Fetcher cached `robots.txt` aur DNS cache se fetch karta hai; parser text indexer ko aur links dedup se wapas bhejta hai.
 
-- **Brute:** Bina kisi per-host delay ke ek FIFO queue se pages fetch karna aur search queries ke liye stored HTML blobs par `grep` / `LIKE '%term%'` chalana. Crawler hosts se ban ho jaata hai aur query latency total pages ke saath linearly (`O(N)`) badhti hai.
-- **Better:** `robots.txt` caching aur per-host `last_fetch + delay` check (`wait = max(0, 10 + 5 - 12) = 3 s`) jodo, aur nikala hua text SQL table mein rakho. Politeness theek ho jaati hai, par laakhon documents ke baad substring scans phir bhi atak jaate hain.
-- **Optimal:** **Politeness-sharded frontier queues** (hostname par consistent-hashed taaki ek host ek hi politeness timer dekhe, saath mein URL dedup ke liye Bloom filter) ko **sharded inverted index** se alag rakho jo postings (`[2, 5, 5, 9] -> 3` unique docs) deduplicate karke query time par BM25/TF-IDF se rank kare.
+Search ke liye `sharding` merge se pehle documents 2, 5, 5, 9 mein ho sakta hai: document 5 mein woh do baar aaya. Index har document ki ek entry term frequency ke saath rakhta hai, isliye unique documents 2, 5, 9 hain, aur document 5 ki frequency 2 ranking mein phir bhi kaam aati hai. Query wahi list padhti hai; frontier ko chhooti hi nahi.
 
-:::diagram
-title: Alag crawl frontier aur inverted index query path
-caption: Frontier host politeness delay ke hisaab se URLs schedule karti hai, fetcher robots.txt check aur deduplication karta hai, aur indexer tez search ke liye postings inverted index mein likhta hai.
-lane: url frontier | fetcher + robots | indexer | inverted index
-:::
+Pehla program frontier ka faisla hai: priority order, robots se roka URL, aur politeness waits. Pehle fetch order ka andaaza lagao.
 
-Yahan search HTTP query contract, `robots.txt` politeness rule, aur JSON response hai:
+```java FrontierDemo.java run
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
 
-```http
-GET /v1/search?q=sharding&limit=20 HTTP/1.1
-Host: search.example.com
-Accept: application/json
-```
+// Frontier: highest score first, but robots and politeness can veto.
+public class FrontierDemo {
+    record Url(String host, String path, int score) {}
 
-```json
-{
-  "query": "sharding",
-  "unique_docs": 3,
-  "doc_ids": [2, 5, 9],
-  "took_ms": 14
+    public static void main(String[] args) {
+        List<Url> frontier = new ArrayList<>(List.of(
+                new Url("shop.example.com", "/private", 95),
+                new Url("docs.example.org", "/a", 90),
+                new Url("news.example.com", "/x", 80),
+                new Url("docs.example.org", "/b", 70),
+                new Url("blog.example.org", "/p", 60)));
+        frontier.sort(Comparator.comparingInt(Url::score).reversed());
+
+        Map<String, Long> lastFetch = Map.of("docs.example.org", 10L, "news.example.com", 0L);
+        Map<String, Long> delay = Map.of("docs.example.org", 5L, "news.example.com", 2L);
+        long now = 12;
+        int fetched = 0;
+        int waiting = 0;
+
+        for (Url url : frontier) {
+            if (url.path().equals("/private")) {
+                System.out.println("SKIP robots " + url.host() + url.path());
+                continue;
+            }
+            long wait = Math.max(0,
+                    lastFetch.getOrDefault(url.host(), -100L)
+                            + delay.getOrDefault(url.host(), 1L) - now);
+            if (wait > 0) {
+                waiting++;
+                System.out.println("WAIT " + wait + "s " + url.host() + url.path());
+            } else {
+                fetched++;
+                System.out.println("FETCH " + url.host() + url.path());
+            }
+        }
+        System.out.println("fetched: " + fetched + ", waiting: " + waiting);
+    }
 }
 ```
 
-```yaml
-crawler_politeness:
-  host: "docs.example.org"
-  robots_allowed: true
-  crawl_delay_sec: 5
-  last_fetch_epoch: 10
-  current_epoch: 12
-  wait_sec: 3 # max(0, 10 + 5 - 12)
+**Expected output**
+
+```output
+SKIP robots shop.example.com/private
+WAIT 3s docs.example.org/a
+FETCH news.example.com/x
+WAIT 3s docs.example.org/b
+FETCH blog.example.org/p
+fetched: 2, waiting: 2
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Per-host politeness wait | `last = 10`, `delay = 5`, `now = 12` | `3 s` wait (`now >= 15` par `0 s`) |
-| Unique doc count | Ek word ke liye postings `[2, 5, 5, 9]` | `4` mentions -> `3` unique docs (`2, 5, 9`) |
-| URL dedup memory (Bloom) | `1B` URLs aur `1%` false-positive rate | `~1.2 GB` RAM (`~9.6 bits/URL`) |
-| Crawl throughput | `1B` pages / `30` days (`2.59M s`) | `~386` pages/sec lagataar |
-| Inverted index lookup | Sharded postings list intersection | `~10–30 ms` p99 vs. seconds full scan |
+Doosra program 32-bit Bloom filter hai, 3 hash functions ke saath, jaan-boojhkar overloaded taaki false positive dikhe. Andaaza lagao kaunsa test jhooth bolega.
+
+```java BloomSeenDemo.java run
+// Bloom filter: "no" is certain, "yes" is only probable.
+public class BloomSeenDemo {
+    static final int SIZE = 32;
+    static final boolean[] BITS = new boolean[SIZE];
+
+    static int position(String url, int seed) {
+        int hash = seed;
+        for (int i = 0; i < url.length(); i++) {
+            hash = hash * 31 + url.charAt(i);
+        }
+        hash ^= hash >>> 16; // mix high bits into low bits
+        return (hash & Integer.MAX_VALUE) % SIZE;
+    }
+
+    static void add(String url) {
+        for (int i = 0; i < 3; i++) {
+            BITS[position(url, 17 + i * 101)] = true;
+        }
+    }
+
+    static boolean maybeSeen(String url) {
+        for (int i = 0; i < 3; i++) {
+            if (!BITS[position(url, 17 + i * 101)]) {
+                return false; // one unset bit: definitely new
+            }
+        }
+        return true; // all set: seen, or a false positive
+    }
+
+    public static void main(String[] args) {
+        add("example.com/a");
+        add("example.com/b");
+        add("news.com/x");
+        System.out.println("example.com/a maybeSeen=" + maybeSeen("example.com/a"));
+        System.out.println("example.com/c maybeSeen=" + maybeSeen("example.com/c"));
+        System.out.println("blog.com/3 maybeSeen=" + maybeSeen("blog.com/3")
+                + " (never inserted)");
+    }
+}
+```
+
+**Expected output**
+
+```output
+example.com/a maybeSeen=true
+example.com/c maybeSeen=false
+blog.com/3 maybeSeen=true (never inserted)
+```
 
 ## Dry run
 
-System ke dono hisson ko trace karo. Pehle **crawl side** par, `docs.example.org` ka `Crawl-Delay: 5` hai aur aakhri baar `t = 10` par fetch hua tha. `t = 12` par worker us host ka URL uthata hai aur `wait = max(0, last + delay - now) = 10 + 5 - 12 = 3` seconds nikaalta hai, isliye woh host ko hammer karne ke bajaye URL ko `t = 15` ke liye wapas queue mein daal deta hai. (Agar `now` `16` hota, to `10 + 5 - 16 = -1` hota, jise `0` par clamp karke turant fetch kiya jaata.) Fetch hone ke baad URL hash dedup filter mein save hota hai taaki usi page ke wapas aane wale links ignore hon. Doosre, **index/query side** par, parser `"sharding"` word ke liye `[2, 5, 5, 9]` postings nikaalta hai. Indexer doc `2` (`count = 1`), doc `5` (`count = 2`) likhta hai, unique-doc count ke liye duplicate doc `5` skip karta hai (ranking ke liye term frequency `2` rakhte hue), aur doc `9` (`count = 3`) likhta hai. Query aane par search engine URL frontier ko chhue bina seedha un `3` unique docs ki list par jaata hai.
+Score se sort karne par `shop.example.com/private` (95) pehle aata hai, lekin robots use rokta hai: priority permission ko nahi haraati. `docs.example.org/a` (90) max(0, 10 + 5 − 12) = 3 seconds rukta hai. `news.example.com/x` (80) aakhri baar 0 par fetch hua tha, delay 2 hai, isliye wait 0 aur woh fetch hota hai. `docs.example.org/b` (70) docs host ka wahi timer saajha karta hai, isliye woh bhi 3 seconds rukta hai: timer per host hai, per URL nahi. `blog.example.org/p` (60) kabhi fetch nahi hua, isliye fetch hota hai. Kul: 2 fetched, 2 waiting, 1 skipped.
+
+Teen URLs daalne se 32 Bloom bits mein se 9 set hote hain. `example.com/a` ko apne bits set milte hain: maybe-seen, sahi. `example.com/c` ko ek unset bit milta hai: pakka naya. `blog.com/3` kabhi daala hi nahi gaya, phir bhi uske saare bits doosron ne set kar diye: false positive. Production mein lagbhag 9.6 bits per URL ka size yeh lagbhag 1% naye URLs ke saath karta hai, is khilone ki tarah lagataar nahi.
 
 ## Common mistakes
 
-- URL frontier (crawl-time queue) aur inverted index (query-time lookup structure) ko ek hi list bana dena.
-- Distributed crawler workers mein per-host politeness (`last + delay - now`) ignore karna, jisse kai pods ek hi domain par ek saath toot padte hain.
-- Negative wait time (`10 + 5 - 16 = -1`) ko `0` par clamp na karna jab host pehle hi crawl ke liye ready ho.
-- Nikale gaye links par URL deduplication na lagana, jisse crawler infinite calendar ya session-ID loops mein phans jaata hai.
-- Sirf unique-document count (`3`) ko bina TF-IDF/BM25 ya PageRank signals ke poora production ranker maan lena.
+- Ek global queue bina per-host timer ke, jisse workers ek chhoti site par ek saath toot padte hain aur ban hote hain.
+- `robots.txt` fetch ke baad check karna, ya har URL par dobara laana, per host cache karne ki jagah.
+- Bloom ke "yes" ko saboot maan lena aur chupchaap naye pages khona, false-positive rate bole bina.
+- Trap bachaav na hona, jisse calendar aur session-id URLs frontier bhar dein aur asli pages bhooke rahein.
+- Saara budget coverage par lagakar stale ho jaana, ya sab re-crawl karke kuch naya na dhoondhna.
+- Frontier aur index ko ek hi structure bana dena, jisse queries crawl kaam se takraayein.
 
 ## Summary
 
-- **Two pipelines:** Asynchronous **URL frontier** (crawling) ko **inverted index** (low-latency search queries) se alag rakho.
-- **Politeness math:** `wait = max(0, last_fetch + delay - now)` nikaalo; `last = 10`, `delay = 5`, aur `now = 12` par crawler `3` seconds rukta hai.
-- **URL deduplication:** Dekhe hue URLs ko compact Bloom filter ya hash set mein rakho taaki cyclic links dobara queue mein na jaayein.
-- **Inverted index:** Har word ko uski postings list (`[2, 5, 5, 9]` -> `3` unique docs) se map karo taaki queries ko poora corpus scan na karna pade.
-- **Host sharding:** Ek hostname ke sabhi URLs ek hi frontier partition par bhejo taaki distributed workers ek single per-host delay timer maanein.
+- **Do pipelines.** Frontier, fetchers aur dedup peeche pages ikattha karte hain; inverted index postings se jawab deta hai, jaise ek word ke liye documents 2, 5, 9.
+- **Budget ka hisaab.** 1 billion pages 30 din mein matlab lagbhag 386 pages per second; 360,000 hot pages har ghante re-crawl karna 100 khaata hai aur nayi coverage lagbhag 741 million pages reh jaati hai.
+- **Priority aur politeness.** URLs ko score do taaki important pages pehle jaayein, lekin per-host timer aur `robots.txt` rok sakte hain: wait = max(0, lastFetch + delay − now).
+- **Bade scale par dedup.** Normalization aur Bloom filter, 1 billion URLs par 1% false positives ke saath lagbhag 1.2 GB, lagbhag 32 GB ke exact set ki jagah leta hai.
+- **Traps aur freshness.** Depth limits, per-host caps aur pattern detection ant-heen URL spaces rokte hain; badlav ki raftaar budget ko fresh aur naye mein baant ti hai.
+
+Agla chapter payment-system hai, jahan duplicates ki yahi savdhani paise par lagti hai: dohraai request kabhi do baar charge na kare.
 
 ## Practice
 
-1. Ek host ka `Crawl-Delay = 5` aur `last_fetch = 10` hai. Agar `now = 12` ho to wait time kya hoga, aur `now = 17` ho to kya hoga?
+1. 600 million pages 20 din mein crawl karo. Kitni sustained rate chahiye, aur har fetch average 0.4 second le toh kitne fetches ek saath chalenge?
 
 :::answer
-`now = 12` par `10 + 5 - 12 = 3` seconds wait hoga. `now = 17` par `10 + 5 - 17 = -2` aayega, jo `0` seconds par clamp hota hai—matlab crawler turant fetch kar sakta hai.
+20 din matlab 1,728,000 seconds. Rate = 600,000,000 / 1,728,000 ≈ 347 pages per second. Ek saath fetches = 347 × 0.4 ≈ 139; headroom ke liye kuch sau rakho.
 :::
 
-2. Ek hi hostname ke sabhi URLs ko ek hi frontier queue partition par kyun bhejna chahiye?
+2. Ek host har 2 second mein ek request deta hai aur uske 400,000 pages chahiye. Kitna time lagega, aur do imaandaar options kya hain?
 
 :::answer
-Agar do alag crawler workers alag queues se `example.com` ke URLs uthayein, to dono ko ek-doosre ka `last_fetch` timestamp nahi dikhega aur woh ek saath `Crawl-Delay` tod denge. Host-based partitioning pakka karti hai ki ek host par ek hi worker politeness lagu kare.
+400,000 × 2 = 800,000 seconds, lagbhag 9.3 din. Sirf important pages crawl karo, jaise sitemap se, ya zyada rate maango. Zyada workers kaam nahi karenge; limit politeness hai.
 :::
 
-3. Postings list `[2, 5, 5, 9]` mein `4` postings par `3` unique documents kyun hain, aur hum doc `5` ka term count phir bhi kyun rakhte hain?
+3. Bloom filter mein 2 billion URLs hain, 1% false positives par. Memory kitni, aur 10 million naye URLs check karne par har "yes" par bharosa karo toh kitne galti se chhootenge?
 
 :::answer
-Document `5` mein woh word do baar aaya hai, jisse do postings bani (`3` unique docs `2, 5, 9` mein kul `4` mentions). Term frequency (`2` doc `5` mein) rakhne se BM25 jaise ranking algorithms doc `5` ko ek mention wale doc se upar score kar paate hain.
+2 billion × 9.6 bits ≈ 2.4 GB. 10 million ka lagbhag 1%, karib 100,000 naye URLs, false positives honge aur chhoot jaayenge, jab tak positives exact verify na karo.
+:::
+
+4. Calendar har aane wali date ke liye naya URL banaata hai, har page agle se link hai. Teen bachaav batao, aur seen-set akela kyun nahi bacha sakta?
+
+:::answer
+Maximum depth, per-host page cap, aur sirf date ya number mein alag URLs ke liye pattern detection. Seen-set madad nahi kar sakta kyunki har calendar URL sach mein naya hai; trap ko sirf budget aur pattern rules rokte hain.
 :::
 
 ## Interview Q&A
 
 :::qa
-Distributed crawler workers bina global lock ke per-host politeness kaise lagu karte hain?
+Crawler agla URL kaun sa fetch karega, yeh kaise tay karte ho?
 ---
-URL ke hostname par consistent hashing karke us domain ke sabhi URLs ko ek dedicated frontier queue/worker par bhejo. Woh akela worker us host ke liye `last_fetch + crawl_delay` apni memory mein rakhta hai, jisse cross-worker coordination ki zaroorat nahi padti.
+Bolo: "Frontier URLs ko importance, badlav ki raftaar aur depth se score deta hai, taaki keemti pages pehle jaayein. Politeness score ko hara deti hai: har host ka timer hai, aur uske URLs lastFetch plus delay tak rukte hain. Priority front queues per-host back queues ko khilaati hain, hostname par hash karke."
 :::
 
 :::qa
-Web crawler ko infinite URL loops ya duplicates crawl karne se kaise rokte hain?
+Distributed workers ek host ko hammer karne se kaise bachte hain?
 ---
-URLs ko normalize karo (host lowercase, fragments hatao, query params sort karo), frontier par daalne se pehle Bloom filter ya distributed hash set mein check karo, aur infinite calendars jaise crawler traps se bachne ke liye max URL depth aur per-domain page cap lagao.
+Bolo: "Ek hostname ke saare URLs ek hi frontier partition mein jaate hain, isliye us host ka timer aur robots rules ek hi jagah rehte hain. Wait hai max of zero aur lastFetch plus delay minus now. Host partitioning na ho toh do workers milkar delay tod denge."
 :::
 
 :::qa
-Inverted index SQL `LIKE '%word%'` query se itna tez kyun hota hai?
+URL dedup ke liye Bloom filter ya exact seen-set?
 ---
-`LIKE '%word%'` ko har document ka text scan (`O(N)`) karna padta hai. Inverted index pehle se `word -> [doc_id_1, doc_id_2, ...]` bana kar rakhta hai, isliye query `O(1)`/`O(log V)` mein seedha word dhoondh kar sirf matching postings list (yahan arabon ke bajaye `3` docs) padhti hai.
+Bolo: "1 billion URLs par exact set 32 bytes per entry se lagbhag 32 GB hai; Bloom filter 1% false positives par lagbhag 1.2 GB. Bloom ka no pakka hai, lekin yes naya page galti se chhod sakta hai, isliye main woh nuksaan maanta hoon ya positives exact verify karta hoon."
 :::
 
 :::qa
-Jab ek hi word ek document mein kai baar aaye to kya hota hai?
+Crawler traps aur ant-heen URL spaces kaise rokte ho?
 ---
-Indexing ke dauran doc `5` ki kai occurrences ko postings list mein ek document entry mein joda jaata hai aur saath mein `term_frequency` (aur phrase queries ke liye positions) rakhi jaati hai. Isse unique doc count `3` rehta hai aur relevance signal bhi bachta hai.
+Bolo: "Depth limits, per-host page caps, URL aur parameter limits, aur sirf date ya id mein alag URLs ke liye pattern detection. Main per-host yield dekhta hoon aur kachra hosts ko dheema karta hoon. Dedup akela madad nahi kar sakta, kyunki trap URLs har ek sach mein naya hota hai."
 :::
 
 :::qa
-Har URL par fetch kiye bina `robots.txt` ko kaise handle karte hain?
+Freshness ya coverage: crawl budget kaise baant te ho?
 ---
-Har host ki parsed `robots.txt` ko Redis ya local LRU cache mein ek TTL (jaise `24` hours) ke saath cache karo. Frontier se URL schedule karne se pehle fetcher cached allow/disallow rules aur `Crawl-Delay` check karta hai.
+Bolo: "Main badlav ki raftaar andaaza lagakar tez badalne walon ko jaldi re-crawl karta hoon. 386 pages per second par 360,000 hot pages har ghante re-crawl karna 100 per second khaata hai aur nayi coverage 30 din mein lagbhag 741 million pages reh jaati hai. Main dono ka vaada karne ki jagah split bolta hoon."
+:::
+
+:::qa
+Web scale par bandwidth ke alawa sabse pehle kya tootta hai?
+---
+Bolo: "DNS, agar har fetch ek resolver se bina cache lookup kare, isliye main jawab per host cache karta hoon aur local resolver caches chalata hoon. Phir frontier growth aur trap URLs, jinhe score-based dropping aur per-host limits se rokta hoon. Dheeme hosts ko backoff chahiye taaki retries healthy hosts ko na dabayein."
 :::
 
 ## Problems
 
-Full-text indexing, Bloom/hash structures, aur HTTP caching/crawl semantics par yeh official docs padho:
+Official references:
 
-1. [PostgreSQL Full-Text Search & GIN Indexes](https://www.postgresql.org/docs/current/textsearch.html)
-2. [PostgreSQL GIN Implementation](https://www.postgresql.org/docs/current/gin.html)
-3. [Redis Bloom Filters](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/)
-4. [Robots Exclusion Protocol (RFC 9309)](https://www.rfc-editor.org/rfc/rfc9309.html)
-5. [HTTP Caching (RFC 9111)](https://www.rfc-editor.org/rfc/rfc9111.html)
-6. [AWS OpenSearch Service Overview](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html)
+1. [Robots Exclusion Protocol (RFC 9309)](https://www.rfc-editor.org/rfc/rfc9309.html)
+2. [PostgreSQL Full-Text Search](https://www.postgresql.org/docs/current/textsearch.html)
+3. [PostgreSQL GIN indexes](https://www.postgresql.org/docs/current/gin.html)
+4. [Redis Bloom filters](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/)
+5. [HTTP caching (RFC 9111)](https://www.rfc-editor.org/rfc/rfc9111.html)
+6. [AWS OpenSearch Service overview](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html)

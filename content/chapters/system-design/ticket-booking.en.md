@@ -2,159 +2,322 @@
 title: Ticket booking
 slug: ticket-booking
 section: system-design
-description: "A 120-second TTL hold locks 1 seat for the first buyer (1) and rejects the second (0); payment finalizes the seat, while expiry or failure releases it."
-tags: [tickets, lock, hold]
-code: none
+description: "200,000 buyers chase 20,000 seats in 10 minutes, about 333 arrivals/s; a 5-minute seat hold plus a database constraint prevents overselling."
+tags: [tickets, seat-hold, queue, optimistic-locking]
+code: java
 ---
 
 ## Why it matters
 
-If two fans try to buy the last concert or train seat at the exact same second without an exclusive **hold** before checkout, both see the seat as free, both pay, and the system double-sells `1` seat to `2` buyers. Conversely, a lock without an expiration time permanently strands inventory whenever a buyer abandons their cart. Under this lesson's baseline—`1` remaining seat with a `120`-second hold (`2` minutes, not `120` milliseconds)—the first buyer acquires the seat (`1`), the second buyer gets `0`, and payment finalizes the booking while expiry or payment failure returns the seat to available inventory.
+Ticket booking is a race for a fixed number of seats. If two buyers both see the last seat as free and both pay, one of them gets a refund and an angry story instead of a ticket. If you lock seats forever while people decide, abandoned checkouts strand inventory that others would buy. Where you'll see this in a real job: concert and train booking, hotel rooms, and any limited stock sold under a flash-sale rush.
 
 ## Definition
 
-Ticket booking separates **temporary seat reservation** from **final payment settlement**:
+Think of a cinema counter with numbered seats. When you reach the counter, the clerk puts your name on seat A12 for a few minutes while you pay; nobody else can take it, and if you walk away, the name comes off. Ticket booking does the same: a seat hold reserves one seat for one buyer for a short time, payment confirms it, and expiry or payment failure releases it. In this chapter the hold lasts 5 minutes, that is 300 seconds.
 
-- **Seat hold (TTL lock):** A time-bounded lock (`120 s` here) that reserves a specific `seat_id` for `buyer_id` while they enter card details.
-- **Exclusive allocation:** With `1` seat left and `2` concurrent buyers, an atomic conditional update or Redis `SET NX EX 120` gives `1` seat to the first buyer and `0` to the second. (If `2` seats existed, the second buyer could acquire the other seat.)
-- **Confirm vs. release:** Payment confirmation transitions the seat from `HELD` to `BOOKED`; payment failure or TTL expiration at `120 s` automatically returns the seat to `AVAILABLE`.
+### Requirements first
+
+Functional: seat map, hold seats, take payment, confirm, release on failure or expiry, support general admission counts and numbered seats. Non-functional: never sell one seat twice, limit bot and retry advantage, keep the seat map fast, recover from slow or duplicated payment. Correctness beats speed for the hold.
+
+### Estimation, with the math shown
+
+Assume a popular show with 20,000 seats and 200,000 buyers arriving in the first 10 minutes.
+
+| Item | Math | Result |
+| --- | --- | --- |
+| Buyer arrivals | 200,000 / 600 s | about 333 arrivals/s |
+| Demand vs supply | 200,000 buyers / 20,000 seats | 10 buyers per seat |
+| Seat-map reads | 50,000 waiting users polling every 5 s | about 10,000 reads/s |
+| Concurrent holds | 2,000 holds/min × 2 min average hold | about 4,000 holds at once |
+| Hold TTL | Chosen checkout window | 300 s (5 minutes) |
+
+Concurrent holds use Little's law: 2,000 holds a minute is about 33/s, and 33 × 120 s is about 4,000 live holds. Storage is tiny, 20,000 seat rows. Pressure is contention for the best seats plus seat-map reads: cache reads, serialize holds.
+
+### Seat holds with TTL
+
+The flow is hold first, pay second. A hold is one atomic conditional update: claim the seat only if it is available or its old hold has expired. In PostgreSQL that is a single `UPDATE ... WHERE status = 'AVAILABLE' OR hold_expires_at < now() ... RETURNING`; in Redis it is `SET hold:show:seat buyer NX EX 300`, set only if absent, expiring in 300 seconds. Exactly one buyer wins; the loser gets `409 Conflict` and picks another seat. Never do read-then-write in application code: two buyers can both read `AVAILABLE` before either writes.
+
+Every hold carries a hold ID or token, the buyer, and an expiry time. Confirming checks all three atomically: the seat is still held by this buyer, with this token, and the hold has not expired. A database unique constraint on confirmed bookings, one active booking per show and seat, is the final guard even if a cache or lock layer misbehaves.
+
+For general admission there is no seat row, so use optimistic locking on a count: read `available` and `version`, then update only `WHERE version = ? AND available > 0`. If the update changes 0 rows, someone else took a ticket first; re-read and retry a few times, then report sold out. Pessimistic row locks also work for the short hold transaction, but never hold a database lock across the minutes a user spends paying.
+
+### Queue fairness
+
+When demand is 10 buyers per seat, letting everyone hammer the hold endpoint rewards fast networks, retries, and bots. A virtual waiting room admits buyers at a rate the checkout can handle, for example 2,000 admissions a minute in our estimate, and gives each admitted buyer a signed token with a short life.
+
+Be honest about fairness. First-come rewards whoever, or whatever script, clicked first. Many sales randomize pre-sale arrivals, then use first-come order. State your rule; do not promise perfect fairness, since no queue proves one human per account. Add hold limits, rate limits, bot checks, and an honest wait estimate.
+
+### Payment timeout and releasing the hold
+
+Payment is the slow, uncertain part, so design for its failures:
+
+- Payment succeeds in time: confirm atomically against the hold token and expiry, then mark the seat `BOOKED`.
+- Payment fails or the user cancels: release the hold at once so the seat returns to sale.
+- Payment times out: the result is unknown, not failed. Keep the hold until its TTL while you ask the payment provider for the true status, using an idempotency key so a retry cannot charge twice. The payment chapter covers this in detail.
+- Payment succeeds after the hold expired and the seat was resold: do not confirm. The confirm update matches 0 rows, so refund the late payer automatically and tell them plainly.
+
+Extending a hold while payment is genuinely in progress is reasonable, once and briefly. Extending forever recreates the stranded-inventory problem.
+
+### Hot event contention
+
+Cache the seat map with a short TTL; seconds-stale browsing is fine because the hold decides ownership. Partition inventory by show and section, keep hold transactions short, pre-warm caches, and rate-limit holds per account. Redis holds absorb contention, but its expiry and failover become correctness concerns; the database constraint keeps the last word.
+
+### Trade-offs
+
+| Choice | Gain | Cost | Pick when |
+| --- | --- | --- | --- |
+| Hold in database row | One source of truth, constraints built in | Hot-row contention on best seats | Default for numbered seats |
+| Hold in Redis with TTL | Very fast, expiry is automatic | Extra system to keep correct on failover | Extreme flash sales, with DB as final guard |
+| Optimistic locking on count | No lock held, simple retries | Retries multiply under heavy contention | General admission inventory |
+| Long hold TTL | Relaxed checkout, fewer lost payments | Seats stranded by abandoners | Payment needs OTP or bank steps |
+| Short hold TTL | Inventory returns fast | Slow payers lose seats and retry | Simple, fast payment methods |
+| Waiting room queue | Smooth load, explainable fairness | Extra build, users wait visibly | Demand far above supply |
+
+### Failure modes and mitigations
+
+- Two buyers, one seat: the atomic conditional update lets one win; the other gets `409` and a refreshed seat map.
+- Buyer abandons checkout: the 300-second TTL releases the seat without any cleanup job; a sweeper can tidy rows, but correctness must not depend on it.
+- Payment webhook arrives late, after expiry and resale: confirm matches 0 rows, so the system refunds instead of double-selling.
+- Duplicate payment confirmation: idempotency key plus the unique booking constraint make the second confirmation a no-op.
+- Seat-map cache serves stale data: users may try to hold a taken seat and get `409`; acceptable, because the hold check is authoritative.
+- Hold service or Redis fails mid-sale: fall back to database holds, slow admissions from the queue, and never confirm a booking without the database constraint.
 
 ## Example
 
-In an interview, walk through **brute**, **better**, and **optimal**:
-
-- **Brute:** Show the seat map as `AVAILABLE`, send the user straight to the payment gateway, and mark `BOOKED` after payment succeeds. Under flash-sale concurrency, `10` buyers pay for the same seat before the first webhook returns, causing double-selling and angry refunds.
-- **Better:** Acquire a permanent database row lock (`status = 'HELD'`) on checkout without an expiry timestamp. Double-selling stops, but anyone who closes their browser tab leaves that seat locked forever—requiring manual cleanup jobs.
-- **Optimal:** Place an **atomic expiring hold** (`SET hold:seat:A12 buyer_1 NX EX 120` in Redis, or `UPDATE seats SET status='HELD', hold_expires_at=now() + interval '120 seconds' WHERE seat_id='A12' AND (status='AVAILABLE' OR hold_expires_at < now()) RETURNING *` in PostgreSQL), then transition `HELD -> BOOKED` atomically on payment confirmation (matching `hold_token` and checking expiry).
+Buyer 1 holds seat A12 for 300 seconds and pays. Buyer 2, asking for the same seat during that window, receives `409 Conflict`. If buyer 1 does not pay, the hold expires and A12 returns to the map.
 
 :::diagram
-title: Atomic 120-second seat hold before payment confirmation
-caption: Buyer 1 acquires the 120-second atomic seat lock and proceeds to payment, while Buyer 2 receives 0 (409 Conflict). Payment success marks the seat BOOKED; expiry or failure releases it.
-lane: buyers (1 & 2) | seat lock (120s ttl) | payment desk | inventory db
+title: Hold first, then pay
+caption: The waiting room admits buyers at a steady rate, an atomic 300-second hold claims the seat for one buyer, payment confirms it, and expiry or failure releases it.
+lane: buyers | waiting room | booking api
+lane: booking api | seat inventory db
+lane: booking api | payment provider
 :::
-
-Here is the HTTP seat-hold contract, PostgreSQL atomic hold/confirm SQL, and JSON response:
 
 ```http
 POST /v1/shows/sh_901/holds HTTP/1.1
 Host: tickets.example.com
 Content-Type: application/json
 
-{
-  "seat_id": "A12",
-  "buyer_id": "usr_101",
-  "ttl_seconds": 120
-}
-```
-
-```json
-{
-  "hold_id": "hold_77c1",
-  "seat_id": "A12",
-  "status": "HELD",
-  "expires_in_sec": 120
-}
+{ "seatId": "A12", "buyerId": "usr_101" }
 ```
 
 ```sql illustrative
--- Atomic 120-second hold: succeeds for 1 buyer even if an earlier hold expired
+-- Atomic hold: one winner, expired holds are reclaimable
 UPDATE seats
-SET status = 'HELD',
-    held_by = 'usr_101',
-    hold_expires_at = now() + interval '120 seconds'
-WHERE show_id = 'sh_901'
-  AND seat_id = 'A12'
-  AND (status = 'AVAILABLE' OR (status = 'HELD' AND hold_expires_at < now()))
+SET status = 'HELD', held_by = 'usr_101',
+    hold_token = 'hold_77c1',
+    hold_expires_at = now() + interval '300 seconds'
+WHERE show_id = 'sh_901' AND seat_id = 'A12'
+  AND (status = 'AVAILABLE'
+       OR (status = 'HELD' AND hold_expires_at < now()))
 RETURNING seat_id, hold_expires_at;
+
+-- Confirm only if this buyer still holds it and it has not expired
+UPDATE seats SET status = 'BOOKED'
+WHERE show_id = 'sh_901' AND seat_id = 'A12'
+  AND status = 'HELD' AND hold_token = 'hold_77c1'
+  AND hold_expires_at >= now()
+RETURNING seat_id;
+-- Final guard: one active booking per seat
+CREATE UNIQUE INDEX one_booking_per_seat
+  ON bookings (show_id, seat_id) WHERE status = 'CONFIRMED';
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Hold duration | `120` seconds (`2` min checkout window) | Auto-releases at `t + 120 s` if unpaid |
-| Competing buyers (1 seat) | `1` seat left, `2` concurrent buyers | Buyer 1 gets `1` (`HELD`), Buyer 2 gets `0` (`409`) |
-| Competing buyers (2 seats) | `2` seats left, `2` concurrent buyers | Buyer 1 gets `1`, Buyer 2 gets `1` |
-| Flash-sale hot row contention | `10,000` req/s on `1` seat row in Postgres | Redis `SET NX EX 120` absorbs contention in `< 1 ms` |
-| Orphaned cart recovery | `15%` checkout abandonment rate | `100%` of abandoned seats freed in `<= 120 s` |
+The first program models a hold with a logical clock, so expiry is easy to trace. Time is in seconds from the sale opening.
+
+```java SeatHold.java run
+import java.util.HashMap;
+import java.util.Map;
+
+public class SeatHold {
+    // seat -> "buyer:expirySecond"; a hold lives for 300 seconds
+    static Map<String, String> holds = new HashMap<>();
+    static final int TTL = 300;
+
+    static boolean tryHold(String seat, String buyer, int now) {
+        String current = holds.get(seat);
+        if (current != null) {
+            int expiry = Integer.parseInt(current.split(":")[1]);
+            if (now < expiry) {
+                System.out.println(now + "s " + buyer + " cannot hold " + seat);
+                return false;
+            }
+        }
+        holds.put(seat, buyer + ":" + (now + TTL));
+        System.out.println(now + "s " + buyer + " holds " + seat
+            + " until " + (now + TTL) + "s");
+        return true;
+    }
+
+    static void confirm(String seat, String buyer, int now) {
+        String current = holds.get(seat);
+        if (current != null && current.startsWith(buyer + ":")
+                && now < Integer.parseInt(current.split(":")[1])) {
+            holds.remove(seat);
+            System.out.println(now + "s " + buyer + " booked " + seat);
+        } else {
+            System.out.println(now + "s " + buyer + " confirm failed for " + seat
+                + ", refund if paid");
+        }
+    }
+
+    public static void main(String[] args) {
+        tryHold("A12", "buyer1", 0);
+        tryHold("A12", "buyer2", 10);
+        confirm("A12", "buyer2", 20);
+        tryHold("A12", "buyer2", 301);
+        confirm("A12", "buyer1", 310);
+        confirm("A12", "buyer2", 320);
+    }
+}
+```
+
+**Expected output**
+
+```output
+0s buyer1 holds A12 until 300s
+10s buyer2 cannot hold A12
+20s buyer2 confirm failed for A12, refund if paid
+301s buyer2 holds A12 until 601s
+310s buyer1 confirm failed for A12, refund if paid
+320s buyer2 booked A12
+```
+
+The second program shows optimistic locking for general admission: a version number guards the ticket count, and a stale version fails instead of overselling.
+
+```java GeneralAdmission.java run
+public class GeneralAdmission {
+    // Shared inventory: tickets left, and a version that changes per sale
+    static int available = 2;
+    static int version = 7;
+
+    static boolean buy(String buyer, int seenVersion) {
+        if (seenVersion != version || available == 0) {
+            System.out.println(buyer + " failed: version " + seenVersion
+                + ", available " + available);
+            return false;
+        }
+        available--;
+        version++;
+        System.out.println(buyer + " bought, available " + available
+            + ", version " + version);
+        return true;
+    }
+
+    public static void main(String[] args) {
+        int seenByA = version;
+        int seenByB = version;
+        buy("A", seenByA);
+        buy("B", seenByB);
+        buy("B", version);
+        buy("C", version);
+    }
+}
+```
+
+**Expected output**
+
+```output
+A bought, available 1, version 8
+B failed: version 7, available 1
+B bought, available 0, version 9
+C failed: version 9, available 0
+```
+
+In a real system the version check is one conditional `UPDATE ... WHERE version = ? AND available > 0`, so the check and the decrement cannot be split by another buyer.
 
 ## Dry run
 
-Trace two buyers (`usr_101` and `usr_102`) clicking "Book Seat A12" at the exact same millisecond when `seats = 1`. Both requests hit the Booking API. The API executes the atomic conditional `UPDATE` (or Redis `SET hold:sh_901:A12 usr_101 NX EX 120`). Because the operation is serialized by the row lock or Redis single-threaded loop, `usr_101` wins first: `seats` drops from `1` to `0`, `status` becomes `HELD` with `hold_expires_at = now() + 120 s`, and `usr_101` receives `201 Created` (`1` seat held) to enter payment details. Milliseconds later, `usr_102`'s conditional write matches `0` rows (or `SET NX` returns `nil`), so `usr_102` receives `409 Conflict` (`0` seats) and is prompted to pick another seat. If `usr_101`'s card declines or `120` seconds elapse without payment, the hold expires and `A12` becomes `AVAILABLE` again.
+Buyer1 holds A12 at 0s until 300s; buyer2 is refused at 10s and cannot confirm a seat they do not hold. Buyer1 never pays, so at 301s buyer2 takes A12 until 601s. Buyer1's late confirm at 310s fails, triggering a refund if they paid. Buyer2 confirms at 320s. One seat, one booking.
+
+In `GeneralAdmission`, A and B both read version 7 with 2 tickets left. A buys first: available becomes 1 and version becomes 8. B's attempt with the stale version 7 fails without changing anything. B re-reads, retries with version 8, and buys the last ticket: available 0, version 9. C then fails because nothing is left. The count never goes negative, so the event is never oversold.
 
 ## Common mistakes
 
-- Checking `SELECT status FROM seats` in application code and then issuing a separate `UPDATE`, allowing two buyers to both read `AVAILABLE` and double-sell the seat.
-- Confusing `120` seconds (`2` minutes) with `120` milliseconds, which would expire before a human even types their name.
-- Creating a seat hold without a TTL (`hold_expires_at`), permanently locking seats when users close their browser.
-- Finalizing a booking on payment webhook without verifying that the buyer's `hold_id` is still active and has not already expired and been sold to someone else.
-- Assuming `0` for the second buyer also applies when `2` seats are available; each available seat can satisfy one buyer.
+- Reading seat status in the app and then writing, instead of one atomic conditional update.
+- Holds without a TTL, so abandoned checkouts lock seats until someone cleans up by hand.
+- Confirming on payment success without re-checking hold token and expiry.
+- Holding a database row lock while the user pays, blocking everyone else for minutes.
+- Serving the seat map from the database on every poll during a rush, instead of caching it.
+- Promising a perfectly fair queue while ignoring bots, multiple accounts, and retry storms.
+- Treating a payment timeout as failure and reselling the seat while the charge may still succeed.
 
 ## Summary
 
-- **Hold before pay:** Acquire an atomic `120`-second hold on the seat before sending the buyer to payment, never after.
-- **Exclusive lock:** With `1` seat and `2` competing buyers, an atomic conditional lock grants `1` to the winner and `0` (`409 Conflict`) to the second buyer.
-- **Mandatory expiry:** Every hold needs a TTL (`120 s`) so abandoned checkouts or failed payments automatically return inventory.
-- **Verify on confirm:** When payment succeeds, atomically verify `held_by = buyer_id AND hold_expires_at >= now()` before setting `status = 'BOOKED'`.
-- **Contention scaling:** For massive flash sales, terminate lock contention in Redis (`SET NX EX 120`) or queue-backed virtual waiting rooms before hitting PostgreSQL.
+- With 200,000 buyers for 20,000 seats in 10 minutes, expect about 333 arrivals/s and roughly 4,000 live holds; contention, not storage, is the problem.
+- Hold before payment with one atomic conditional update and a 300-second TTL; exactly one buyer wins a seat.
+- Confirm only against a live hold token, and keep a unique database constraint as the final anti-oversell guard.
+- A waiting room admits buyers at checkout speed; state the fairness rule honestly and limit holds per account.
+- Payment timeout means unknown: keep the hold to its TTL, check with the provider idempotently, and refund if success arrives after resale.
+
+Next chapter is the notification system, where the race is replaced by delivering many messages without spamming anyone.
 
 ## Practice
 
-1. If `2` seats remain (`A12` and `A13`) and `2` buyers request seats concurrently, what do the first and second buyers receive?
+1. A stadium has 50,000 seats and 600,000 buyers arrive in the first 15 minutes. Estimate arrivals per second and buyers per seat. If holds are created at 3,000 a minute and last 90 seconds on average, how many holds are live at once?
 
 :::answer
-Both buyers receive `1` seat each (assuming they target different seats or the allocator assigns the next `AVAILABLE` seat atomically). The `0` result only happens when `1` seat remains and both compete for that same seat.
+Arrivals: 600,000 / 900 s is about 667 arrivals/s. Buyers per seat: 600,000 / 50,000 = 12. Live holds by Little's law: 3,000 a minute is 50 a second, and 50 × 90 s = 4,500 holds at once.
 :::
 
-2. What goes wrong if `usr_101`'s `120`-second hold expires at `t = 121 s`, `usr_102` grabs the seat at `t = 122 s`, and `usr_101`'s slow payment webhook arrives at `t = 125 s`?
+2. General admission has 1 ticket left at version 20. Buyers X and Y both read version 20. X buys, then Y tries with version 20, then Y retries after re-reading. Trace available and version after each step.
 
 :::answer
-If the confirm query does not re-check `held_by = 'usr_101' AND hold_expires_at >= now()`, it would overwrite `usr_102`'s valid hold and double-sell the seat. The confirm step must fail if the hold expired and trigger an automatic refund for `usr_101`.
+X buys: available goes 1 to 0 and version goes 20 to 21. Y tries with stale version 20 and fails; nothing changes. Y re-reads version 21 and retries, but available is 0, so Y fails as sold out. Final state: available 0, version 21, and exactly one ticket sold.
 :::
 
-3. Why is `SELECT status ...` followed by `UPDATE seats SET status = 'HELD'` unsafe?
+3. A buyer's hold expires at 300s. Their payment provider times out at 280s, the seat is resold at 305s, and at 320s the provider confirms the first buyer actually paid. What should the system do, and what design choices would have reduced the harm?
 
 :::answer
-Between the `SELECT` and the `UPDATE`, a second concurrent request can read the same `AVAILABLE` status and also execute the `UPDATE`, causing both buyers to believe they hold the seat. A single atomic `UPDATE ... WHERE status = 'AVAILABLE' RETURNING *` or Redis `SET NX` eliminates the race.
+The first buyer's confirm must fail because the hold expired and the seat now belongs to someone else, so the system refunds the first buyer automatically and tells them clearly; it must not cancel the second booking. Harm reducers: treat the 280s timeout as unknown and query the provider before expiry, extend the hold briefly once while payment is genuinely in progress, and make the payment idempotent so checking status cannot double-charge.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why must the seat hold happen before payment rather than after?
+How do you stop two buyers from booking the same seat?
 ---
-Payment processing takes seconds and can involve user 3DS challenges. Without locking the seat first, multiple concurrent buyers would all pass availability checks, charge their cards, and force the system to refund everyone except one—damaging trust and incurring PSP fees.
+Hold before payment with one atomic conditional update: claim only if available or the old hold expired. One winner, loser gets 409. Confirm re-checks token and expiry; a unique booking constraint is the final guard.
 :::
 
 :::qa
-How do you prevent abandoned checkouts from locking seats forever?
+Why do holds need a TTL, and how long should it be?
 ---
-Attach a strict TTL (`120` seconds) to every hold. In Redis, `EX 120` deletes the lock automatically; in PostgreSQL, include `(status = 'AVAILABLE' OR (status = 'HELD' AND hold_expires_at < now()))` in the atomic acquire query so expired holds are immediately reclaimable.
+Without a TTL, abandoned checkouts strand seats. Size it from measured checkout time including OTP steps; here 300 seconds. Longer strands inventory, shorter punishes slow payers. Allow one brief extension while payment is in progress.
 :::
 
 :::qa
-How do you handle a late payment confirmation after the 120-second hold has already expired?
+How do you handle a hot event with far more buyers than seats?
 ---
-When the payment webhook arrives, run an atomic confirm (`UPDATE seats SET status = 'BOOKED' WHERE seat_id = $1 AND held_by = $2 AND hold_expires_at >= now()`). If `0` rows update, the hold expired and may belong to someone else, so issue an automatic refund to the late buyer.
+Waiting room admitting at checkout rate, cached seat map, short atomic holds, inventory partitioned by show and section, per-account hold limits, and an honestly stated fairness rule.
 :::
 
 :::qa
-How can you handle 100,000 fans competing for 500 concert seats without crashing PostgreSQL?
+What happens when payment times out?
 ---
-Put a virtual waiting room / queue in front of checkout to smooth traffic, cache the seat map read path in Redis/CDN, and run atomic `SET NX EX 120` seat holds in Redis (or partitioned inventory shards) so hot-row lock contention does not stall the relational database.
+Timeout means unknown. Keep the hold to its TTL, ask the provider idempotently for true status, confirm only if the hold is live. Success after expiry and resale means automatic refund.
 :::
 
 :::qa
-What HTTP status code should the second buyer receive when a seat is already held?
+Numbered seats versus general admission: what changes?
 ---
-Return `409 Conflict` with a clear message that the seat is temporarily held by another buyer, along with a refreshed list of nearby available seats so the client UI can recover smoothly.
+Numbered seats are individual rows claimed by conditional update. General admission is a count, so I use optimistic locking: update only where the version matches what I read and tickets remain, retry a few times on conflict, then report sold out. Both end with a database guard so the count or the seat can never be sold twice.
+:::
+
+:::qa
+Redis holds or database holds?
+---
+Database holds keep one source of truth with constraints built in, and they are my default. Redis holds with TTL absorb extreme flash-sale contention, but expiry, persistence, and failover become correctness concerns. If I use Redis, the database unique constraint still has the last word on confirmed bookings.
 :::
 
 ## Problems
 
-Read these official references on conditional locks, transaction isolation, and HTTP conflict semantics:
+Official references on conditional updates, constraints, and conflict semantics:
 
-1. [Redis Distributed Locks (SET NX)](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/)
-2. [PostgreSQL Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
-3. [PostgreSQL UPDATE RETURNING](https://www.postgresql.org/docs/current/dml-returning.html)
-4. [DynamoDB Conditional Writes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalUpdate)
+1. [PostgreSQL UPDATE](https://www.postgresql.org/docs/current/dml-update.html)
+2. [PostgreSQL Unique Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS)
+3. [PostgreSQL Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+4. [Redis Distributed Locks](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/)
 5. [HTTP 409 Conflict (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409)
 6. [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)

@@ -2,39 +2,115 @@
 title: Payment system
 slug: payment-system
 section: system-design
-description: Double-entry ledger lines balance to 0, idempotency keys deduplicate retries, and webhooks confirm PSP settlement.
-tags: [ledger, idempotency, webhook]
-code: none
+description: "10M payments a day is about 116/s and 580/s at peak; idempotency keys stop retry charges, and a double-entry ledger keeps debits equal to credits."
+tags: [ledger, idempotency, webhook, reconciliation]
+code: java
 ---
 
 ## Why it matters
 
-If you mark a fee paid the moment you send a charge request, the user gets a receipt before any money moves. If a network retry sends that same request twice without deduplication, the card is charged twice. In a real system, client retries and asynchronous Payment Service Provider (PSP) webhooks can arrive out of order or multiple times on the same attempt. Under a simple lesson model—two transfers of `500` and `200`—four balanced ledger lines (`+500, -500, +200, -200`) sum to `0`, and three requests with idempotency keys `1, 1, 2` produce `2` charges.
+A payment looks like one API call, but money moves through retries, timeouts, and another company's systems. If a client retries after a timeout and you charge again, the user pays twice for one order. If you mark an order paid before the provider confirms, you may ship goods for money that never arrived. Where you'll see this in a real job: checkout, subscriptions, refunds, and payout systems, where every rupee must be explainable months later.
 
 ## Definition
 
-A payment system separates **internal accounting** from **external card movement**:
+Think of a careful shop ledger book. Every entry says where money came from and where it went, so the two sides always match. A payment system does the same in software: it asks a payment service provider (PSP), the external company that talks to banks and cards, to move money, and it records each movement in its own ledger. For a ₹499.00 order, the amount is stored as `49900` paise, and the ledger lines for that payment add up to zero.
 
-- **Double-entry ledger:** Every money movement writes two balanced lines that sum to zero—a debit from the payer/clearing account and a credit to the fee/merchant account (`+500` and `-500`). If the sum across a transaction is not `0`, a line is missing and the book is corrupt.
-- **Payment Service Provider (PSP):** The external processor that tokenizes and moves card funds. Our database never stores raw card numbers; it stores our `payment_id` and the PSP's `psp_reference`.
-- **Idempotency key:** A client-generated key (UUID) attached to a payment attempt so retries or duplicate webhooks execute at most one charge and return the stored outcome.
-- **Webhook & Reconciliation:** Webhooks push asynchronous PSP settlement status to our API. Reconciliation compares our ledger against the PSP's daily settlement file to surface any mismatched rows.
+### Requirements first
+
+Functional: create a payment, charge through a PSP, refund, show status, record who owes whom. Non-functional: never charge twice for one attempt, never lose or invent money, keep raw card data out, survive duplicate and out-of-order notifications, keep a reconcilable audit trail. Correctness beats speed.
+
+### Estimation, with the math shown
+
+Assume 10 million payments a day. One day has 86,400 seconds.
+
+| Item | Math | Result |
+| --- | --- | --- |
+| Payments | 10,000,000 / 86,400 s | about 116/s average |
+| Peak payments | 5 × average | about 580/s |
+| Webhook events | 2 per payment × 116 | about 232/s, about 1,160/s at peak |
+| Ledger rows | 3 rows per captured payment × 10M | 30M rows/day |
+| Ledger storage | 30M × 365 × about 200 bytes | about 2.2 TB/year before indexes and copies |
+| Idempotency records | 10M/day kept 7 days × about 300 bytes | 70M records, about 21 GB |
+
+The three rows are clearing, merchant, and fee; a simpler payment may need two. Request rate is modest; correctness and ledger growth are the hard parts.
+
+### Money and the double-entry ledger
+
+Store money as an integer count of minor units: paise for INR, cents for USD. Floating point cannot represent many decimal amounts exactly, so `499.00` as a `double` can drift in sums. Keep the currency beside the amount, and remember that minor units differ by currency; Japanese yen normally has no smaller unit in payment APIs.
+
+Double-entry means every movement writes lines that balance: total debits equal total credits. In this chapter a credit is positive and a debit is negative, so each transaction's lines sum to `0`. For the ₹499.00 order with a 2% platform fee:
+
+| Account | Amount (paise) | Meaning |
+| --- | ---: | --- |
+| `psp_clearing` | -49,900 | Money expected from the PSP |
+| `merchant_payable` | +48,902 | Owed to the merchant |
+| `platform_fee` | +998 | Our 2% fee |
+
+-49,900 + 48,902 + 998 = 0. The ledger is append-only: a refund or correction is a new balanced transaction, never an edit or delete of old lines. A cached balance column may exist for fast reads, but it is derived from the ledger, not the source of truth. Write the payment status change and its ledger lines in one database transaction, so they commit together or not at all.
+
+### Idempotency keys: retries must not charge twice
+
+A timeout does not mean the charge failed; it means you do not know. The client therefore sends an idempotency key, a unique ID for one checkout attempt, and reuses the same key on every retry of that attempt. The server stores the key with a fingerprint of the request (amount, currency, order) and the result, under a unique constraint.
+
+- First request: process it and store the outcome.
+- Retry, same key and same fingerprint: return the stored outcome; do not call the PSP again.
+- Same key, different fingerprint: reject it, for example with `422`. The key was reused for a different payment.
+- Retry while the first is still running: return `409` or wait briefly; do not start a second charge.
+
+Pass your payment ID as the PSP's idempotency key too, where supported. Keep keys for a retention window, here 7 days; a replay after expiry is a new payment, so clients must not reuse keys across attempts.
+
+### Payment state machine and webhooks
+
+A payment moves through states, and only some moves are legal: `CREATED -> PROCESSING -> AUTHORIZED -> CAPTURED`, with `FAILED` or `CANCELLED` as endings, and `REFUNDED` or `PARTIALLY_REFUNDED` possible after capture. Authorization reserves money; capture takes it. Some flows combine both in one step, but the states still help you reason.
+
+The PSP reports progress by webhook: an HTTP callback to your server. Webhooks are usually delivered at least once, so duplicates are normal, and they can arrive out of order: `captured` before `authorized`. Defend in layers:
+
+1. Verify the signature over the raw request body with the webhook secret, and reject stale timestamps, so strangers cannot forge events.
+2. Store the event under a unique constraint on the PSP event ID. A duplicate insert fails, and you return `200` without reprocessing.
+3. Apply only legal state moves. A late `authorized` after `CAPTURED` is recorded but does not move the payment backwards.
+4. Answer `200` quickly after durably storing the event, then process it in a worker. Slow answers invite more retries.
+
+If an event seems missing, ask the PSP for the payment status instead of guessing. The synchronous PSP response and the webhook can both confirm; whichever arrives first wins, and the second must be a harmless no-op.
+
+### Card data and PCI scope
+
+Never store raw card numbers or CVV in your database, logs, or queues. Use PSP hosted fields or a redirect so card data goes from browser to PSP; keep only a token and maybe last four digits. This shrinks your PCI DSS scope, but does not erase it: you still protect tokens, secrets, and your systems.
+
+### Reconciliation with the PSP
+
+Reconciliation compares your records with the PSP settlement report, usually daily. Match on PSP reference and amount. Breaks are: settled but missing in your ledger, recorded but not settled, or amount mismatch. Queue breaks for investigation and fix them with new balanced transactions, never silent edits to history.
+
+### Trade-offs
+
+| Choice | Gain | Cost | Pick when |
+| --- | --- | --- | --- |
+| Confirm from sync PSP response | Fast answer to the user | Response can be lost after PSP charged | Always record it, but treat timeout as unknown |
+| Confirm from webhook | Survives lost responses | Delayed, duplicated, out of order | As the safety net for every payment |
+| Single balance column | Simple reads | No audit trail, races overwrite history | Only as a derived cache |
+| Double-entry ledger | Auditable, refunds and fees fit | More rows, more care | Whenever real money is tracked |
+| Store card data yourself | Full control of checkout | Large PCI scope and breach risk | Almost never for a normal product |
+| PSP hosted fields | Small PCI scope | Less control over the form | The default choice |
+
+### Failure modes and mitigations
+
+- Client timeout after PSP charged: the retry carries the same idempotency key and gets the stored result, so no second charge.
+- Duplicate webhook: unique event ID makes the second delivery a no-op.
+- Out-of-order webhook: the state machine refuses backward moves; fetch PSP status if a gap persists.
+- Crash after PSP charge, before ledger write: the payment sits in `PROCESSING`; a recovery job asks the PSP for status and then writes the balanced lines, and reconciliation catches anything still missed.
+- PSP outage: queue or fail checkout cleanly; never mark orders paid on hope. A second PSP adds routing and reconciliation work, so it is a business decision.
+- Amount or currency mismatch in a webhook: do not capture into the ledger; park the payment for review and alert.
 
 ## Example
 
-In a system design interview, walk through **brute**, **better**, and **optimal**:
-
-- **Brute:** Update `orders.status = 'PAID'` synchronously as soon as the client clicks Pay and fire a raw `POST /charges` to the PSP without an idempotency key. If the network times out and the client retries, the user is double-charged and there is no audit trail if the PSP call failed.
-- **Better:** Store an idempotency key on the payment record and wait for the PSP response before marking `PAID`. This stops duplicate charges on retries, but a single `status` column still cannot explain partial refunds, chargebacks, or where funds sit in transit, and missed responses leave orders stuck in `PENDING`.
-- **Optimal:** Combine an **append-only double-entry ledger** with **idempotent PSP calls**, **HMAC-verified webhooks**, and **daily reconciliation**. Requests transition a payment to `PENDING`, webhooks confirm `CAPTURED` and commit balanced ledger entries, and reconciliation catches any drift between our ledger and the PSP settlement report.
+The client creates a payment with an idempotency key. Our API stores the payment, calls the PSP with a card token, and waits for confirmation by response or webhook before writing ledger lines.
 
 :::diagram
-title: Payment flow with idempotency and double-entry ledger
-caption: The API validates the idempotency key, writes pending state, calls the PSP, and commits balanced double-entry ledger lines once the verified webhook confirms settlement.
-lane: client | payment api | ledger db | psp | webhook worker
+title: Payment flow with idempotency and ledger
+caption: The client sends an idempotency key, the API records the payment and calls the PSP, a verified webhook confirms capture, and balanced ledger lines are written in one transaction.
+lane: client | payment api | ledger db
+lane: payment api | psp
+lane: psp | webhook worker
 :::
-
-Here is the HTTP contract, webhook payload, and double-entry ledger schema:
 
 ```http
 POST /v1/payments HTTP/1.1
@@ -42,126 +118,245 @@ Host: api.example.com
 Idempotency-Key: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
 Content-Type: application/json
 
-{
-  "order_id": "ord_4021",
-  "amount_cents": 50000,
-  "currency": "INR",
-  "payment_method_token": "pm_tok_visa_4242"
-}
-```
-
-```json
-{
-  "payment_id": "pay_8812",
-  "status": "PENDING",
-  "psp_reference": "ch_3P9xK2L",
-  "idempotency_key": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"
-}
+{ "orderId": "ord_4021", "amountMinor": 49900, "currency": "INR",
+  "paymentMethodToken": "pm_tok_4242" }
 ```
 
 ```sql illustrative
-CREATE TABLE ledger_entries (
-  entry_id      BIGSERIAL PRIMARY KEY,
-  tx_id         UUID NOT NULL,
-  account_id    TEXT NOT NULL,
-  amount_cents  BIGINT NOT NULL, -- positive = credit, negative = debit
-  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+CREATE TABLE payments (
+  payment_id      TEXT PRIMARY KEY,
+  order_id        TEXT NOT NULL,
+  amount_minor    BIGINT NOT NULL,
+  currency        CHAR(3) NOT NULL,
+  status          TEXT NOT NULL,
+  idempotency_key TEXT NOT NULL UNIQUE,
+  request_fingerprint TEXT NOT NULL,
+  psp_reference   TEXT UNIQUE
 );
 
--- Every tx_id must sum to 0 (e.g., +50000 fee_acct, -50000 clearing_acct)
-SELECT tx_id, SUM(amount_cents) AS net
-FROM ledger_entries
-GROUP BY tx_id
-HAVING SUM(amount_cents) <> 0;
+CREATE TABLE ledger_entries (
+  entry_id     BIGSERIAL PRIMARY KEY,
+  tx_id        TEXT NOT NULL,
+  account_id   TEXT NOT NULL,
+  amount_minor BIGINT NOT NULL,  -- credit positive, debit negative
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+-- Check: every tx_id must sum to 0
+SELECT tx_id, SUM(amount_minor) AS net
+FROM ledger_entries GROUP BY tx_id HAVING SUM(amount_minor) <> 0;
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Ledger balance check | 2 transfers (`+500, -500`, `+200, -200`) | Sum = `0` (`0` missing lines) |
-| Missing credit detection | `-200` line dropped from 2nd transfer | Sum = `+200` (invariant violated) |
-| Idempotent charge count | 3 requests with keys `1, 1, 2` | `2` PSP charges (`1` retry deduplicated) |
-| Checkout p99 latency | Sync API (`15 ms` DB + `250 ms` PSP) | `~265 ms` to `PENDING`/`CAPTURED` |
-| Reconciliation lag | Daily PSP settlement batch at `02:00 UTC` | Max `24 h` to surface orphan rows |
+The first program writes the ₹499.00 split as ledger lines and checks that debits equal credits. It also tries an unbalanced transaction and rejects it.
+
+```java LedgerCheck.java run
+import java.util.ArrayList;
+import java.util.List;
+
+public class LedgerCheck {
+    // One ledger line: credit positive, debit negative, amount in paise
+    record Line(String account, long amountMinor) {}
+
+    static void post(String txId, List<Line> lines) {
+        long sum = 0;
+        for (Line line : lines) {
+            sum += line.amountMinor();
+        }
+        if (sum != 0) {
+            System.out.println(txId + " rejected: lines sum to " + sum);
+            return;
+        }
+        for (Line line : lines) {
+            System.out.println(txId + " " + line.account() + " " + line.amountMinor());
+        }
+        System.out.println(txId + " balanced");
+    }
+
+    public static void main(String[] args) {
+        List<Line> capture = new ArrayList<>();
+        capture.add(new Line("psp_clearing", -49900));
+        capture.add(new Line("merchant_payable", 48902));
+        capture.add(new Line("platform_fee", 998));
+        post("tx_1", capture);
+
+        List<Line> broken = List.of(
+            new Line("psp_clearing", -10000),
+            new Line("merchant_payable", 9800));
+        post("tx_2", broken);
+    }
+}
+```
+
+**Expected output**
+
+```output
+tx_1 psp_clearing -49900
+tx_1 merchant_payable 48902
+tx_1 platform_fee 998
+tx_1 balanced
+tx_2 rejected: lines sum to -200
+```
+
+The second program is an idempotency gate plus webhook handling. Same key and amount replays; same key with a different amount is rejected; a duplicate webhook and a late out-of-order event change nothing.
+
+```java PaymentGate.java run
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+public class PaymentGate {
+    // Stores idempotency key -> amount, seen webhook event ids, and status
+    static Map<String, Long> byKey = new HashMap<>();
+    static Set<String> seenEvents = new HashSet<>();
+    static String status = "CREATED";
+    static int charges = 0;
+
+    static void pay(String key, long amountMinor) {
+        Long stored = byKey.get(key);
+        if (stored == null) {
+            byKey.put(key, amountMinor);
+            charges++;
+            status = "PROCESSING";
+            System.out.println(key + " charged " + amountMinor);
+        } else if (stored == amountMinor) {
+            System.out.println(key + " replay, no new charge");
+        } else {
+            System.out.println(key + " rejected: amount differs");
+        }
+    }
+
+    static void webhook(String eventId, String event) {
+        if (!seenEvents.add(eventId)) {
+            System.out.println(eventId + " duplicate, ignored");
+            return;
+        }
+        if (event.equals("captured") && status.equals("PROCESSING")) {
+            status = "CAPTURED";
+            System.out.println(eventId + " captured");
+        } else {
+            System.out.println(eventId + " " + event + " ignored in state " + status);
+        }
+    }
+
+    public static void main(String[] args) {
+        pay("key-1", 49900);
+        pay("key-1", 49900);
+        pay("key-1", 59900);
+        pay("key-2", 25000);
+        webhook("evt_1", "captured");
+        webhook("evt_1", "captured");
+        webhook("evt_2", "authorized");
+        System.out.println("charges: " + charges + ", status: " + status);
+    }
+}
+```
+
+**Expected output**
+
+```output
+key-1 charged 49900
+key-1 replay, no new charge
+key-1 rejected: amount differs
+key-2 charged 25000
+evt_1 captured
+evt_1 duplicate, ignored
+evt_2 authorized ignored in state CAPTURED
+charges: 2, status: CAPTURED
+```
+
+In production the maps become database tables with unique constraints, since two servers can receive the same retry together.
 
 ## Dry run
 
-Trace a `$500` (`50000` cents) fee payment where the client times out and retries. First, the client sends `POST /v1/payments` with `Idempotency-Key: key-1`. The Payment API inserts `(key-1, status='PENDING')` in a transaction, forwards the tokenized charge to the PSP, and gets `psp_reference: ch_3P9xK2L`, but the response drops before reaching the client. Two seconds later, the client retries with the same `Idempotency-Key: key-1`. The API sees `key-1` already exists and returns the stored `pay_8812` without calling the PSP again—preventing a second charge. Next, the PSP sends a signed webhook (`payment.captured`) twice due to its own retry policy. The webhook worker verifies the HMAC signature, deduplicates on `(psp_reference, event_id)`, updates `pay_8812` to `CAPTURED`, and inserts two ledger rows: `-50000` on `psp_clearing` and `+50000` on `fee_revenue`, summing to `0`.
+For `tx_1`, the lines are -49,900, +48,902, and +998. Their sum is 0, so the transaction posts: the PSP owes us ₹499.00, we owe the merchant ₹489.02, and ₹9.98 is our fee. For `tx_2`, -10,000 + 9,800 = -200, so 200 paise are unexplained and the post is rejected before anything is written.
+
+In `PaymentGate`, the first `key-1` charges 49,900 paise. The retry with the same key and amount replays without charging. The third call reuses `key-1` with 59,900, which does not match the stored fingerprint, so it is rejected. `key-2` is a new attempt and charges, making 2 charges in total. Webhook `evt_1` moves the payment from `PROCESSING` to `CAPTURED`; its duplicate is ignored by event ID; the late `authorized` event cannot move a captured payment backwards.
 
 ## Common mistakes
 
-- Marking an order `PAID` the instant the outbound PSP request is sent, before confirmation arrives.
-- Storing raw PAN/CVV card numbers in your own database instead of delegating tokenization to the PSP (PCI-DSS scope violation).
-- Generating a new idempotency key on the server during a retry instead of requiring the client to send a stable key per checkout attempt.
-- Processing duplicate PSP webhooks without deduplicating on event ID, causing double ledger credits.
-- Updating a single `balance` column in place instead of using an immutable, append-only double-entry ledger.
+- Marking the order paid when the request is sent, before the PSP confirms capture.
+- Generating a fresh idempotency key on each retry, which defeats deduplication completely.
+- Storing amounts as `double` rupees instead of integer minor units with a currency.
+- Storing raw card numbers or CVV, or logging them, instead of using PSP tokens and hosted fields.
+- Processing every webhook delivery as new, without a unique event ID and legal state moves.
+- Editing or deleting ledger lines to fix a mistake, instead of posting a correcting transaction.
+- Skipping reconciliation because webhooks exist; missed events then stay invisible.
 
 ## Summary
 
-- **Double-entry:** Every transfer writes a balanced debit and credit pair (`+500, -500`) that sums to `0`; any non-zero sum signals a missing line.
-- **PSP boundary:** Keep raw card data out of your store; persist only your internal `payment_id` and the PSP's `psp_reference`.
-- **Idempotency:** Deduplicate both client payment retries and PSP webhook deliveries using stable keys so `keys 1, 1, 2` yield `2` charges.
-- **Settlement truth:** Mark a fee paid only when both the PSP capture confirmation and the balanced ledger entries exist.
-- **Reconciliation:** Compare your internal ledger against the PSP settlement report regularly to catch orphan or mismatched transactions.
+- At 10M payments a day, plan for about 116 payments/s, 580/s at peak, and roughly 30M ledger rows a day.
+- Money is integer minor units plus currency; every ledger transaction balances, debits equal credits, and history is append-only.
+- One idempotency key per checkout attempt, reused on retries, with a stored fingerprint, prevents double charges.
+- Webhooks are at-least-once and may be out of order: verify signatures, deduplicate by event ID, and allow only legal state moves.
+- Keep raw card data with the PSP to shrink PCI scope, and reconcile against PSP settlement reports to catch what events missed.
+
+This closes the case studies: the same habits, clear requirements, honest math, and named failure modes, carry into every design interview.
 
 ## Practice
 
-1. In a double-entry ledger with entries `+500, -500, +200`, why does the balance check fail if `-200` is missing?
+1. A platform grows to 30M payments a day, still with 2 webhook events and 3 ledger rows per payment. Estimate average payments/s, peak payments/s at 5 times average, and ledger rows per day.
 
 :::answer
-The sum of `+500, -500, +200` is `+200`, not `0`. A non-zero sum proves that the offsetting credit/debit leg of the second transfer was never written, leaving the ledger unbalanced.
+Payments: 30,000,000 / 86,400 is about 347/s average. Peak at 5 times average is about 1,736/s. Ledger rows: 30M × 3 = 90M rows a day. Webhooks, if asked, would be about 694/s average.
 :::
 
-2. A client sends three payment requests with idempotency keys `k1`, `k1`, and `k2`. How many PSP charges occur and why?
+2. An order is ₹1,250.00 and the platform fee is 1.5%. Write the three ledger lines in paise and check the balance.
 
 :::answer
-Two charges occur. The first `k1` executes the PSP charge and stores the result; the second `k1` hits the idempotency store and returns the cached response without calling the PSP; `k2` is a new key and executes the second charge.
+The amount is 125,000 paise. The fee is 1.5% of 125,000 = 1,875 paise, so the merchant gets 125,000 - 1,875 = 123,125 paise. Lines: `psp_clearing` -125,000, `merchant_payable` +123,125, `platform_fee` +1,875. Sum: -125,000 + 123,125 + 1,875 = 0, so the transaction balances.
 :::
 
-3. Why do we still need daily reconciliation if we already use idempotency keys and webhooks?
+3. A payment is `CAPTURED`. Then three webhooks arrive: a duplicate `captured` with a new event ID, a late `authorized`, and a genuine `refunded`. What should happen to each, and what ledger entry does the refund need?
 
 :::answer
-Webhooks can be delayed, dropped after max retries, or affected by bugs in either system. Daily reconciliation compares our ledger against the PSP's authoritative settlement file to detect any payments that settled at the PSP without matching ledger rows (or vice versa).
+Event-ID dedup cannot catch a new ID, so the state machine must: capture is not legal from `CAPTURED`, so it is a no-op with no second ledger transaction. Late `authorized` is ignored. `refunded` is legal, so the payment becomes `REFUNDED` and a new balanced transaction reverses the money, summing to zero.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why use a double-entry ledger instead of simply updating a user's `balance` column?
+How do you prevent a double charge when the client retries?
 ---
-Updating a single `balance` column overwrites history and makes it impossible to audit how a number was reached or where money is in transit. An append-only double-entry ledger records every debit and credit immutably, enforces the zero-sum invariant per transaction, and cleanly models holds, captures, and refunds.
+One idempotency key per checkout attempt, reused on retries. I store key, fingerprint, and result under a unique constraint. Same key and fingerprint returns the stored result without calling the PSP; different fingerprint is rejected. I also pass a key to the PSP.
 :::
 
 :::qa
-Where should the idempotency key be generated and stored?
+Why a double-entry ledger instead of a balance column?
 ---
-The client should generate a unique key (such as a UUIDv4) per checkout attempt so retries reuse the exact same key. The server stores the key in a unique-indexed database table (or atomic cache + DB constraint) alongside the request hash and cached response.
+A balance column shows the number, not how it got there. Double-entry records balanced lines, debits equal credits, so fees, refunds, and money in transit are explainable. History is append-only; cached balances are derived.
 :::
 
 :::qa
-What happens if a client reuses an idempotency key with a different payment amount?
+Webhooks arrive twice or out of order. How do you cope?
 ---
-The server should hash the request payload (amount, currency, order ID) and compare it against the stored hash for that idempotency key. If they differ, reject the request with `422 Unprocessable Entity` or `409 Conflict` to prevent accidental misuse.
+Verify the signature on the raw body, store events under a unique PSP event ID, and apply only legal state moves, so late `authorized` cannot undo capture. Acknowledge after storing, process in a worker, and query the PSP if an event is missing.
 :::
 
 :::qa
-How do you secure PSP webhooks against spoofing and replay attacks?
+How do you handle card data and PCI scope?
 ---
-Verify the PSP's cryptographic HMAC signature header against the raw request body using your webhook secret, check that the event timestamp is within a tight tolerance window (such as 5 minutes), and deduplicate on the PSP's unique `event_id`.
+Never store raw card numbers or CVV. Card data goes from browser to PSP through hosted fields; I keep a token and maybe last four digits. That shrinks PCI DSS scope, though I still protect tokens and secrets.
 :::
 
 :::qa
-When is it safe to mark an invoice or fee as `PAID`?
+If you have webhooks, why reconcile with the PSP?
 ---
-Only after the PSP confirms capture (synchronously or via a verified webhook) AND our database has atomically committed the payment status update along with the balanced double-entry ledger lines. Sending the request alone is never proof of payment.
+Webhooks can be missed or misapplied. Reconciliation compares ledger and PSP settlement report by reference and amount, surfacing missing or mismatched breaks. Fixes are new balanced transactions, never edits.
+:::
+
+:::qa
+How should money be represented in code and the database?
+---
+As an integer count of minor units, such as 49900 paise for ₹499.00, together with the currency code. Floating point cannot represent many decimal amounts exactly, so sums drift. I also remember minor units differ by currency; yen normally has no smaller unit in payment APIs.
 :::
 
 ## Problems
 
-Read these official references on idempotency, transactional integrity, and HTTP semantics:
+Official references on transactions, constraints, and HTTP semantics:
 
 1. [PostgreSQL Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
-2. [PostgreSQL Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
-3. [AWS Lambda Idempotency](https://docs.aws.amazon.com/powertools/python/latest/utilities/idempotency/)
-4. [DynamoDB Transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html)
-5. [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
-6. [Web Crypto HMAC (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify)
+2. [PostgreSQL Unique Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS)
+3. [PostgreSQL Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+4. [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+5. [Redis Distributed Locks](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/)
+6. [AWS DynamoDB Transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html)

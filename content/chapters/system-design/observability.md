@@ -2,170 +2,251 @@
 title: Observability
 slug: observability
 section: system-design
-description: Das lakh calls ka 0.1 percent error budget 1,000 failures hai, aur 99.9 percent SLO ke liye 999,000 calls pass honi chahiye.
+description: "Metrics, logs aur traces; cardinality, sampling, RED vs USE, aur SLO error budget burn-rate alerting ke saath."
 tags: [logs, metrics, slo]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Bina telemetry signals ke aap andhere mein servers restart karte ho aur pata nahi chalta kaunsi call kahan mari. Asli job mein ek single error log line pe phone nahi bajta; error budget jalne pe on-call page bajta hai. Interviewer chahta hai ki aap log, metric, trace, aur SLO ko alag-alag samjhao. Is lesson mein `1,000,000` requests ka `0.1%` error budget `1,000` failures hai, aur `999,000` calls pass honi chahiye.
+Hospital ward picture hai. Vitals chart samay ke numbers dikhata hai — haal bigad raha hai ya nahi. Nurse notes batate hain raat 3 baje kya hua. Patient file ek insaan ko har department mein follow karti hai, dikhati hai woh kahan ruka. Har khaansi par alarm staff ko alarms ignore karna sikhata hai; "tezi se bigad raha hai" wala jaan bachata hai.
+
+Production ko wahi views/alarm discipline chahiye — dashboards, on-call pages, bigadne par debugging.
 
 ## Definition
 
-Observability teen core signals se banti hai: **Log** ek timestamped event hai (kis request ne kya kiya, `trace_id` ke saath), **Metric** ek numeric counter ya latency gauge hai jo waqt ke saath move hota hai, aur **Trace** ek request ke saare service hops (spans) ko jodta hai taaki pata chale kaunsa hop slow tha.
+**Observability** system ke signals se andar ki haalat samajhne ki taakat hai: **metrics** (samay ke numbers), **logs** (timestamp wale event records), **traces** (ek request ka services-paar safar). Example: metric kehta hai error rate 1.44%, log line ek payment timeout, trace dikhata hai database span ne 500 ms mein se 420 ms liye.
 
-**SLI** (Service Level Indicator) woh ratio hai jo aap naapte ho (jaise success rate), **SLO** (Service Level Objective) woh target promise hai (`99.9%` success), aur **Error Budget** uska bacha hua hissa hai (`0.1%` = `1/1000`). Alert sirf tab page kare jab error budget tezi se jal raha ho, har random log line pe nahi.
+### Teen pillars, aur exemplars
 
-| | Log | Metric | Trace | SLO |
-| --- | --- | --- | --- | --- |
-| Kya hai | Ek event record | Ek numeric time-series | Request ke hops (spans) | Failure ka budget |
-| Sawal | Kis call mein kya fail hua? | Rate aur burn kitna hai? | Kaunsa hop slow hai? | Promise toot rahi hai kya? |
-| Alert rule | Alert mat banao | Budget burn pe page karo | Clue hai, page nahi | Budget burn rate high -> page |
+**Metrics** aggregated numbers hain: request/error count, latency histogram. Store sasta, query tez; jawab: "kuch galat hai kya, kitna bura?" Aggregation individual events phenk deta hai, toh ek user ke saath kya hua nahi bata sakte.
+
+**Logs** per-event records hain. Structured logs — free text ki jagah JSON fields (`level`, `service`, `trace_id`, `status`, `latency_ms`) — machines filter/count kar sakti hain. Jawab: "is call mein kya hua?" Volume mehenga hai; sab kuch hamesha nahi rakh sakte.
+
+**Traces** ek request ke spans (timed operations) services-paar jodte hain: "kaunsa hop slow/fail hua?" Kaam tabhi karte hain jab har service wahi trace id aage badhaye (aam taur par W3C `traceparent`) aur logs mein stamp kare. Wahi **correlation id** log line se poore safar tak le jaata hai.
+
+**Exemplars** metrics ko traces se jodte hain: histogram bucket usmein gira ek example trace id store karta hai. p99 spike par exemplar asli slow trace par le jaata hai, andhi search ki jagah. Metrics detect, exemplars ishara, traces/logs samjhate hain.
+
+### Cardinality: woh label jo metrics system kha jaata hai
+
+Metric series label values ka ek unique combination hai. `endpoint`, `method`, `status` jaise labels bounded hain: 20 endpoints × 4 methods × 5 status classes = 400 series. Unbounded values wala label jodo — `user_id` 100,000 users ke saath — aur wahi metric 400 × 100,000 = 40,000,000 series ban jaata hai. Har series metrics system mein memory aur indexing khaati hai, instances aur histogram buckets se aur guna hokar. Yeh **cardinality explosion** hai, aur monitoring system ko usi incident mein gira sakta hai jab uski sabse zyada zaroorat hai.
+
+Rule: labels bounded dimensions; per-user detail logs/traces mein. Label se pehle series count guna karke bolo.
+
+### RED vs USE
+
+Do checklists dashboards ko imaandaar rakhti hain. **RED**, request-driven services ke liye: **Rate** (requests per second), **Errors** (failed requests per second ya ratio), **Duration** (latency distribution, percentiles mein). Service requests serve karti hai toh yeh teen uske vital signs hain.
+
+**USE**, CPU, memory, disk, connection pools jaise resources ke liye: **Utilization** (kitna busy), **Saturation** (kitna kaam queue mein intezaar kar raha hai), **Errors** (failed operations). Saturation log bhool jaate hain: 100% utilization par badhti queue wala thread pool errors aane se pehle hi users ko takleef de raha hai. RED batata hai users takleef mein hain; USE kaunsa resource wajah hai dhoondhne mein madad karta hai.
+
+Percentiles, averages nahi: 99 requests 20 ms aur 1 request 2,000 ms average lagbhag 40 ms deta hai; p99 tail dikhata hai.
+
+### Sampling: head vs tail
+
+Har trace store karna zyada volume par mehenga hai, toh sampling hoti hai. **Head sampling** shuruaat mein, outcome jaane bina tay karta hai: random 1% rakho. Simple/sasta, par andha — rare failures bhi wahi 1% par sample hote hain jo healthy traffic.
+
+**Tail sampling** request ke baad, outcome jaankar tay karta hai: saare error/slow traces, healthy ka chhota baseline. Decision tak spans buffer karne padte hain — collector memory/complexity ki keemat.
+
+Hisaab dikhata hai kyun farq padta hai. 20,000 requests per second aur 0.1% error rate par 20 error traces per second hain. 1% head sampling 200 traces per second rakhta hai par sirf lagbhag 0.2 error traces per second — takreeban har paanch second mein ek rakha error, aur jis failure ko debug kar rahe ho woh shayad gaya. Tail sampling saare 20 errors aur 19,980 healthy requests ka 1% rakhkar lagbhag 20 + 200 = 220 traces per second store karta hai: lagbhag wahi volume, par har failure maujood. Sampling budget ka faisla hai; budget interesting traces par kharch karo.
+
+### SLOs, error budgets, aur burn-rate alerts
+
+**SLI** measured ratio hai (successful/total). **SLO** target hai (30 din mein 99.9% success). **Error budget** allowed failure: 99.95% par 2,000,000 requests mein 0.05% × 2,000,000 = 1,000 failures. **SLA** bahari contract hai; tootne se pehle internal SLO par alert karo.
+
+**Burn rate** budget kitni tezi se kharch ho raha hai, allowed pace ke muqable. Burn 1, 30-din ka budget exactly 30 din mein kharch karta hai. Burn 14.4 ek ghante ke liye 14.4 × 1 ÷ (30 × 24) = 2% mahine ka budget us ghante mein kharch karta hai — yeh page hai. Burn 6 chhe ghante ke liye 6 × 6 ÷ 720 = 5% — yeh bhi page hai, dheeme fuse par. Multi-window alerts lambi window (burn asli hai?) aur chhoti window (ab bhi ho raha hai?) dono dekhte hain, toh incident rukte hi paging rukti hai.
+
+Yahi **alert fatigue** ka jawab hai. Har error line/manmaani CPU line par page on-call ko pages ignore karna sikhata hai, asli wala bhi. Budget jalaane wale symptoms par page, wajahen ticket. Har page actionable ho — "ruk kar dekho" kisi ko jagaye nahi.
+
+### Structured logging aur correlation, surakshit tareeke se
+
+Har log line structured event hai: timestamp, level, service, trace/span id, chhota message, debug fields. Trace id har hop/async kaam (queue messages) mein badhao, warna trace wahi tootta hai jahan system interesting hai.
+
+Do savdhaaniyan: logs data store hain — passwords/tokens/sensitive data kabhi log mat karo. Volume keemat hai: debug logging ya har layer wahi error storage guna karta hai. Ek baar log karo, context/trace id ke saath.
+
+### Trade-offs
+
+| Row | Metrics | Logs | Traces |
+| --- | --- | --- | --- |
+| Kaunsa sawaal | Galat hai kya, kitna bura, kab se? | Is event mein kya hua? | Kaunsa hop slow ya fail hua? |
+| Keemat ka shape | Per series sasta; cardinality risk hai | Volume par mehenga; retention lever hai | Bina sample mehenga; sampling lever hai |
+| Alerting fit | Metrics se burn rate par page | Log line par kabhi page nahi | Debugging ka clue, alert source nahi |
+| Kamzori | Aggregation individuals chhupata hai | Akele services ke paar safar nahi | Ids aage na badhein toh bekaar |
+| Common pitfall | `user_id` label bana diya | Free-text logs, logs mein secrets | 100% sampling, ya head-sampling se errors gayab |
+
+Chunein teenon, har ek apne sawaal ke liye: metrics detect/page, exemplars spike-request jodte hain, traces hop dhoondhte hain, logs event samjhate hain.
+
+### Failure modes aur unke ilaaj
+
+**Cardinality explosion.** `user_id` ya `order_id` label series ko karodon mein guna kar de aur metrics system gir jaaye. Ilaaj: sirf bounded labels; label jodne se pehle series guna karo; identifiers logs aur traces mein rakho.
+
+**Alert fatigue.** Log lines aur manmaane thresholds par pages, jab tak on-call bharosa chhod de. Ilaaj: multi-window error-budget burn par page, wajahen ticket, aur jin alerts par koi action nahi leta unhe hatao ya neeche karo.
+
+**Head sampling incident phenk de.** 1% head sample rare failure ka lagbhag kuch nahi rakhta. Ilaaj: tail sampling jo errors aur slow traces rakhe, ya kam se kam error paths par zyada sample.
+
+**Toota correlation.** Ek service `traceparent` aage nahi badhati, traces beech safar khatam, logs jud nahi sakte. Ilaaj: ids HTTP headers aur message metadata se badhao, poora safar test karo, ek service nahi.
+
+**Logs secrets leak karein ya signal dubo dein.** Log lines mein tokens, ya wahi error paanch layers par. Ilaaj: redaction rule ke saath structured fields, context ke saath ek baar log, log access ko sensitive-data access samjho.
+
+**Bina SLO ke dashboards.** Pachaas charts, "bura" ki paribhasha nahi, kisi ko nahi pata page karein ya nahi. Ilaaj: user-facing SLI chuno, SLO rakho, burn rate ko paging tay karne do.
 
 ## Example
 
-Brute tarika hai har `ERROR` log line pe on-call engineer ko page bhejna: `1,000,000` calls mein chhote transient errors roz aate hain, jisse alert fatigue hota hai aur asli outage chhoot jaata hai.
+### Estimation: series aur budget
 
-Better tarika hai 50 metric charts aur 100% full-request tracing rakhna, par bina SLO aur error budget ke: trace storage bill badh jaata hai aur engineer ko pata nahi hota ki kaunsa chart page-worthy hai.
+20 × 4 × 5 = 400 series; 10 buckets ~4,000 per instance. 100,000 users ka `user_id` base metric ko ek label se 40,000,000 series le jaata hai. Budget: 99.95% par 2,000,000 requests = 1,000 failures; burn 14.4 ek ghante 30-din budget ka 2% kharch karta hai. Chhote guna-bhaag tay karte hain paging kaam karegi ya system girega.
 
-Optimal tarika hai structured JSON logs (`trace_id` ke saath), `99.9%` SLO (`1,000` error budget / `999,000` good calls per `1,000,000` requests), burn-rate alerts, aur sampled distributed traces (`5%` baseline + error-triggered).
+Pehla program: high-cardinality label ke saath aur bina series counts.
 
-:::diagram
-title: Signals to error-budget alert
-caption: Structured logs, metrics, and traces capture request behavior, while only SLO error-budget burn wakes the on-call engineer.
-lane: request (trace_id) | metrics & logs | SLO error budget | on-call page
-:::
+```java CardinalityDemo.java run
+// One unbounded label multiplies series by its value count.
+public class CardinalityDemo {
+    public static void main(String[] args) {
+        int endpoints = 20;
+        int methods = 4;
+        int statusClasses = 5;
+        int buckets = 10;
+        int users = 100_000;
 
-SLO aur error-budget alerting contract YAML mein aise define hota hai:
-
-```yaml
-observability_policy:
-  service: checkout-api
-  slo_target_percent: 99.9
-  window_requests: 1000000
-  error_budget_failures: 1000
-  good_calls_floor: 999000
-  trace_sampling_rate: 0.05
-  alert_rule:
-    name: FastBudgetBurn
-    trigger: "burn_rate > 14.4x over 1h"
-```
-
-Request failure pe emit hone wala structured JSON log event:
-
-```json
-{
-  "ts": "2026-04-01T11:22:05Z",
-  "level": "ERROR",
-  "service": "checkout-api",
-  "trace_id": "tr_991a",
-  "span_id": "sp_db_04",
-  "status": 500,
-  "latency_ms": 420,
-  "msg": "payment_gateway_timeout"
+        long base = (long) endpoints * methods * statusClasses;
+        System.out.println("base series=" + base);
+        System.out.println("with histogram buckets=" + base * buckets);
+        System.out.println("adding user_id label=" + base * users);
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Error budget (1M calls) | `1,000,000 × 0.1%` (`1/1000`) | `1,000` allowed failures |
-| Good calls floor | `1,000,000 - 1,000` | `999,000` required passes (`99.9%`) |
-| Scaled window (100K calls) | `100,000 × 0.1%` | `100` allowed failures |
-| Trace storage (5% sample) | `1,000,000 × 5%` | `50,000` traces stored |
-| Alert threshold | Error burn exceeds fast threshold | Wakes on-call (no log-line spam) |
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+base series=400
+with histogram buckets=4000
+adding user_id label=40000000
+```
+
+Doosra program: ek ghante ke traffic se burn rate, aur paging ka faisla.
+
+```java BurnRateDemo.java run
+// Burn rate: observed error ratio over the SLO's allowed ratio.
+public class BurnRateDemo {
+    public static void main(String[] args) {
+        double slo = 0.999;              // 99.9% success target
+        long requests = 360_000;         // one hour of traffic
+        long errors = 5_184;
+        double errorRatio = (double) errors / requests;
+        double allowedRatio = 1.0 - slo; // 0.001
+        double burnRate = errorRatio / allowedRatio;
+        double budgetPercentInHour = burnRate * 1.0 / (30 * 24) * 100;
+
+        System.out.printf("error ratio=%.4f%%%n", errorRatio * 100);
+        System.out.printf("burn rate=%.1fx%n", burnRate);
+        System.out.printf("30-day budget spent in 1h=%.1f%%%n",
+            budgetPercentInHour);
+        System.out.println("page=" + (burnRate >= 14.4));
+    }
+}
+```
+
+**Expected output** (hand-traced; the build runs this program)
+
+```output
+error ratio=1.4400%
+burn rate=14.4x
+30-day budget spent in 1h=2.0%
+page=true
+```
 
 ## Dry run
 
-Maan lo `checkout-api` `1,000,000` requests ke window mein `99.9%` SLO pe chal rahi hai, yani error budget `1,000` failures aur good calls floor `999,000` hai. Ek ghante mein downstream payment gateway slow hone se `500` errors aate hain (budget ka `50%` burn). Burn-rate alert on-call engineer ko page karta hai. Engineer pehle metrics mein 5xx spike aur p99 latency dekhta hai, phir structured logs mein `trace_id: tr_991a` filter karta hai, aur distributed trace khol kar dekhta hai ki `sp_db_04` span `420 ms` le raha hai. Is tarah bina 50 dashboards khole root cause mil jaata hai.
+Pehla: 20 × 4 × 5 = 400 base series; das buckets 4,000 kar dete hain. `user_id` 100,000 users se guna — ek label se 40,000,000 series, baaki labels nahi badle.
+
+Doosra program: 360,000 requests mein 5,184 errors 1.44% error ratio hai. SLO 0.1% deta hai, toh burn rate 1.44 ÷ 0.1 = 14.4 guna sustainable pace. 30-din (720 ghante) budget ke khilaf ek ghanta, woh 14.4 ÷ 720 = 2.0% mahine ka budget ek ghante mein kharch karta hai, fast-burn paging threshold paar. Dhyaan do kisne page nahi kiya: 5,184 alag error log lines ne nahi. Ratio aur uski raftaar ne kiya.
 
 ## Common mistakes
 
-- Har error log line pe phone baja dena, jisse noise mein asli budget burn chhoot jaaye.
-- `1,000` aur `999,000` ko kisi company ka live error rate kehna; yeh `0.1%` SLO ki math hai.
-- Log, metric, trace, aur SLO sabko ek hi naam "monitoring" keh kar alag na karna.
-- 100% requests ke traces store karna bina sampling ke, jisse telemetry bill explode ho jaaye.
-- SLI (measured ratio) aur SLO (promised target) ko ek hi cheez samajhna.
+- `user_id`, `order_id` ya poore URLs metric labels banana aur cardinality phodna.
+- Har error log line ya manmaane CPU threshold par page karke alert fatigue banana.
+- Traces 1% head-sample karke phir sochna rare failure ka trace kyun nahi hai.
+- Average latency batana jabki p99 woh tail chhupata hai jo users jhelte hain.
+- Bina trace id ke free-text logs, toh incident mein logs, metrics, traces jud nahi sakte.
+- Tokens, passwords ya personal data log karna, log store ko breach ka intezaar banana.
 
 ## Summary
 
-- **Logs.** Structured events (`trace_id` ke saath) ek call ki failure detail batate hain, par alert nahi bante.
-- **Metrics.** Time-series counts (`1,000` failures) rate aur budget burn dikhate hain.
-- **Traces.** Request ke hops/spans dikhate hain ki kaunsa downstream service slow hai.
-- **SLO & Budget.** `99.9%` SLO pe `1,000,000` calls mein `1,000` failures ka budget aur `999,000` good calls ka floor hota hai.
-- **Actionable paging.** On-call page sirf error budget burn pe bajta hai, vendor tools ki list pe nahi.
+- **Teen pillars, teen sawaal.** Metrics kitna bura, logs kya hua, traces kaunsa hop; exemplars aur trace ids inhe jodte hain.
+- **Cardinality guna hai.** 20 × 4 × 5 = 400 series; ek `user_id` label use 40,000,000 kar deta hai. Identifiers logs aur traces mein rehte hain.
+- **Services ke liye RED, resources ke liye USE.** Rate, errors, duration requests ke liye; utilization, saturation, errors unke neeche ke resources ke liye.
+- **Interesting traces sample karo.** Tail sampling lagbhag 220 traces per second rakhta hai har error ke saath, jahan 1% head sampling 200 rakhta hai aur lagbhag koi error nahi.
+- **Noise par nahi, burn par page karo.** Burn 14.4× ek ghante ke liye 30-din budget ka 2% kharch karta hai; woh page karta hai, alag error lines nahi.
+
+Agla, CI/CD rollouts: badlaav ka asar dikhne lage toh use surakshit bhejna.
 
 ## Practice
 
-1. `1,000,000` requests aur `99.9%` SLO pe error budget kitna hai, aur agar requests `100,000` hon to budget kya hoga?
+1. Metric mein 12 endpoints, 3 methods, 6 status values hain. Saathi 50,000 customers wala `customer_id` label jodta hai. Pehle aur baad mein kitni series?
 
 :::answer
-`1,000,000 × 0.1% = 1,000` failures ka error budget hai (`999,000` good calls). Agar window `100,000` requests ki ho to `100,000 / 1,000 = 100` failures ka budget hoga.
+Pehle: 12 × 3 × 6 = 216 series. Baad mein: 216 × 50,000 = 10,800,000 series. Label ne explosion kiya, traffic ne nahi; customer-level detail logs aur traces mein jaati hai.
 :::
 
-2. Jab on-call engineer ko error-budget page milta hai, to logs aur traces ko kis order mein dekhna chahiye?
+2. SLO 99.95% hai, window 4,000,000 requests ka. Error budget kya hai, aur kitni requests succeed honi chahiye?
 
 :::answer
-Pehle metric dashboard se confirm karo ki kaunsa endpoint/status fail ho raha hai, phir structured logs se `trace_id` nikaalo, aur phir trace khol kar dekho kaunsa hop (`span_id`) slow ya failing hai.
+Allowed failure ratio 0.05% hai, toh budget 4,000,000 × 0.0005 = 2,000 failures. Kam se kam 4,000,000 − 2,000 = 3,998,000 requests succeed honi chahiye.
 :::
 
-3. Har request ka full distributed trace store karne ke bajaye sampling kyun use karte hain?
+3. Traffic 5,000 requests per second hai, error rate 0.2%. Head sampling 2% traces rakhta hai. Lagbhag kitne error traces per second bachte hain, aur tail sampling saare errors aur 2% healthy rakhkar kya rakhega?
 
 :::answer
-High-throughput systems mein 100% traces store karne se network aur storage cost bahut badh jaati hai. 1%–5% baseline sampling (plus tail-based error sampling) kam cost mein debugging signal deti hai.
+Errors 5,000 × 0.002 = 10 per second hain; head sampling unka 2% rakhta hai, lagbhag 0.2 per second. Tail sampling saare 10 errors aur 4,990 healthy ka 2%, lagbhag 100, kul takreeban 110 traces per second rakhta hai har failure ke saath.
+:::
+
+4. Burn rate 3× hai aur wahi rehta hai. 30-din error budget lagbhag kab khatam hoga, aur kya yeh turant page kare ya urgent-par-jagaye-nahi kaam hai?
+
+:::answer
+Sustainable pace ke 3× par budget 30 ÷ 3 = 10 din chalta hai. Gambhir hai par akela raat 3 baje ka page nahi; prompt ticket aur jaanch maangta hai, jabki 14.4× ek ghante jaise fast-burn thresholds paging rule hain.
 :::
 
 ## Interview Q&A
 
 :::qa
-Log, metric, trace, aur SLO mein kya farq hai?
+Metrics, logs aur traces mein farq kya hai?
 ---
-Log ek single event ki detail hai (`trace_id` ke saath). Metric ek numeric aggregation hai (error count, p99 latency). Trace ek request ke across-service hops (spans) dikhata hai. SLO reliability promise hai (`99.9%` success = `1,000` error budget per `1M` calls).
+Say: "Metrics samay ke saath aggregated numbers hain aur batate hain kitna bura hai; main unhi par alert karta hoon. Logs per-event records hain jo ek call mein kya hua samjhate hain. Traces ek request ko services ke paar follow karke dikhate hain kaunsa hop slow tha. Exemplars aur trace ids metric spike ko asli trace aur uske logs se jodte hain."
 :::
 
 :::qa
-Har error log line pe alert kyun nahi bhejna chahiye?
+Cardinality kya hai, aur kyun mayne rakhti hai?
 ---
-`1,000,000` requests mein kuch transient errors normal hain aur `1,000`-failure error budget ke andar aate hain. Har log line pe page karne se alert fatigue hota hai; alert sirf SLO burn rate pe hona chahiye.
+Say: "Series label values ka ek combination hai, toh series count guna hai. Bees endpoints, chaar methods, paanch status classes 400 series hain; ek lakh users wala user_id jodna chaar crore kar deta hai aur metrics system maar sakta hai. Labels bounded rehte hain; identifiers logs aur traces mein jaate hain."
 :::
 
 :::qa
-SLI, SLO, aur SLA mein kya antar hai?
+Head sampling ya tail sampling?
 ---
-SLI measured indicator hai (jaise 99.95% successful HTTP responses). SLO internal target promise hai (99.9%). SLA external customer contract hai jismein target tootne par penalty ya credits lagte hain.
+Say: "Head sampling outcome se pehle tay karta hai, toh 1% sample rare errors ka bhi ~1% rakhta hai. Tail baad mein saare errors/slow traces healthy baseline ke saath rakhta hai. 20,000 requests/second par volume milta-julta — ~200 banaam 220/second — par tail har failure rakhta hai; keemat collector buffering."
 :::
 
 :::qa
-Error budget khatam hone par engineering team kya karti hai?
+Alert kab insaan ko page kare?
 ---
-Jab `1,000` failures ka budget burn ho jaaye, to naye feature rollouts pause karke reliability fixes, retries/timeouts tuning, aur rollback stability pe focus kiya jaata hai jab tak budget recover na ho.
+Say: "Jab user-facing error budget tezi se jal raha ho — jaise sustainable rate ka 14.4 guna ek ghante ke liye, jo 30-din budget ka 2% kharch karta hai. Main SLO par multi-window burn-rate alerts use karta hoon, wajahen ticket karta hoon. Log lines ya manmaane thresholds par paging alert fatigue banata hai aur asli page ignore hota hai."
 :::
 
 :::qa
-Trace correlation ke liye `trace_id` kyun zaroori hai?
+RED ya USE — kaunsa dashboard banaoge?
 ---
-Microservices mein ek request 5 services se guzarti hai. Jab har service apne structured JSON logs aur HTTP headers (`traceparent`) mein wahi `trace_id` propagate karti hai, tab saari logs aur spans ek saath jud paati hain.
-:::
-
-:::qa
-Tail-based sampling head-based sampling se kaise alag hai?
----
-Head-based sampling request ke shuru mein hi 5% decide kar leti hai, jisse kuch rare 500 errors miss ho sakte hain. Tail-based sampling poori trace complete hone ke baad decide karti hai aur 100% errors aur slow p99 traces ko retain karti hai.
-:::
-
-:::qa
-Average latency ke bajaye p95 aur p99 latency kyun track karte hain?
----
-Average latency fast requests ke peeche slow outliers ko chhupa deti hai. Agar 99% requests 20 ms aur 1% requests 2,000 ms lein, to average phir bhi ~40 ms dikhega, jabki p99 turant `2,000 ms` ka tail degradation pakad leta hai.
+Say: "Dono, alag layers ke liye. RED — rate, errors, duration — request-driven services ke liye, latency percentiles mein, averages mein nahi. USE — utilization, saturation, errors — CPU aur connection pools jaise resources ke liye. RED users ki takleef dikhata hai; USE, khaas kar saturation, wajah wala resource dhoondhne mein madad karta hai."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke pages hain jin pe yeh course khada hai.
+Docs:
 
-1. [Amazon CloudWatch metrics and alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
-2. [AWS X-Ray distributed tracing](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html)
-3. [W3C Trace Context / HTTP headers](https://www.rfc-editor.org/rfc/rfc9110.html)
-4. [PostgreSQL logging and monitoring](https://www.postgresql.org/docs/current/runtime-config-logging.html)
-5. [Redis SLOWLOG and latency monitoring](https://redis.io/docs/latest/commands/slowlog-get/)
-6. [MDN Performance and Server-Timing](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server-Timing)
+1. [OpenTelemetry documentation](https://opentelemetry.io/docs/)
+2. [Google SRE Workbook: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
+3. [W3C Trace Context](https://www.w3.org/TR/trace-context/)
+4. [CloudWatch metrics (AWS)](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/working_with_metrics.html)
+5. [CloudWatch Logs (AWS)](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html)
+6. [AWS X-Ray tracing](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html)
+7. [PostgreSQL pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html)
+8. [Redis latency monitoring](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/)

@@ -2,153 +2,241 @@
 title: "Object and blob storage"
 slug: object-storage
 section: system-design
-description: "25,000,000 bytes aur 8,000,000 byte part size 4 parts maangta hai, aur second 100 pe 60s TTL ke saath second 150 pe presign ke 10 second bachte hain."
-tags: ["object","blob","presign"]
-code: none
+description: "Erasure coding banaam replication overhead, eleven-nines durability ki sachchai, consistency, multipart upload, presigned URLs, aur lifecycle tiering."
+tags: ["object", "blob", "presign"]
+code: java
 ---
 
 ## Why it matters
 
-User fee receipt ya PDF upload karta hai: file badi hai, aur storage account key browser mein nahi rakhni. Object store poori file ko ek immutable blob + metadata ki tarah rakhta hai, isliye block disk ki tarah beech ka ek byte edit nahi hota. Presigned URL browser ko bina account key ke short-lived upload permission deti hai (`issued = 100s, TTL = 60s` -> second `150` pe `10s` bache hain), aur multipart upload `25,000,000` bytes ko `8,000,000`-byte parts mein tod kar `4` parts mein bhejta hai.
+Godown ke locker par label laga samjho. Poora band dabba andar rakho ya poora bahar nikalo; andar kholkar ek cheez nahi badalte. Object storage wahi locker hai: label key hai, dabba blob hai, aur badalna matlab usi label par naya dabba rakhna.
+
+Isi simple model se object storage photos, videos, backups aur receipts bade scale par saste mein rakhta hai. Interviewer durability ka hisaab, consistency ki sachchai, aur bina account key diye upload ka tareeka chahta hai. Asli job mein yeh user uploads, media libraries, backups aur data lakes par dikhta hai.
 
 ## Definition
 
-Object ek raw blob (bytes) aur uske metadata (`key`, `size`, `content-type`, `etag`) ka joda hai. ETag bytes ka fingerprint hai jo badalne par naya banta hai. Object store mein in-place byte edit nahi hota; same key pe naya `PUT` poora purana object replace karta hai.
+Object matlab raw bytes (blob) aur metadata: key, size, content-type, aur ETag fingerprint jo object badalne par badal jaata hai. Beech ke bytes in-place edit nahi hote; usi key par naya PUT poora object badal deta hai, aur purane versions tabhi bachte hain jab versioning on ho. Presigned URL ek signed, short-lived permission hai, ek key aur ek action ke liye, taaki browser account key rakhe bina seedha upload kar sake.
 
-Presigned URL ek cryptographic signature wali temporary permission hai jo sirf ek key, action (`PUT`/`GET`), aur expiry (`issued + ttl`) ke liye valid rehti hai. Agar upload fail ho aur expiry (`160s`) nikal jaaye, to naya presign lena padta hai. Multipart upload badi file ko parts mein todta hai taaki ek part fail hone par sirf wahi part dubara jaaye. Lifecycle rules purane objects ko saste colder tiers mein move karti hain, aur CDN popular blobs ko edge pe cache karta hai jabki searchable metadata SQL DB mein rehta hai.
+Chhota example: 8,000,000-byte parts ke saath 25,000,000-byte file ko 4 parts chahiye. Second 100 par 60-second TTL ke saath di gayi presigned URL second 160 par expire hoti hai, isliye second 150 par uske 10 second bache hain.
 
-| | Block disk | File share | Object store |
+### Pehle requirements
+
+Functional: key se poore objects put, get aur delete karo; badi files resumable parts mein upload karo; temporary upload ya download permission do; purane objects apne aap saste tiers mein bhejo.
+
+Non-functional: objects disk aur machine failures se bachein (durability), store lagbhag hamesha jawab de (availability), aur data purana hone par per-GB kharcha ghate. Attributes se query ("500 se badi saari receipts") iska kaam nahi hai; woh database ka hai jo keys rakhta hai.
+
+### Kaise kaam karta hai
+
+Durability redundancy se aati hai, machines aur aam taur par availability zones mein faili hui. Replication poori copies rakhta hai: 3 copies ka kharcha 3x storage, aur 2 khone tak chal jaata hai. Erasure coding object ko data shards aur parity shards mein baantta hai; 10+4 scheme 14 shards rakhta hai, kharcha 1.4x, aur kisi bhi 10 se dobara ban jaata hai, isliye koi bhi 4 shard losses chal jaate hain. Sauda rebuild ka hai: ek khoya shard dobara banane mein 10 shards padhne aur compute karna padta hai, jabki replica rebuild seedhi copy hai. Erasure coding bade, cold objects ke liye hai; replication chhote ya hot objects ke liye, jahan rebuild speed aur read latency matter karti hai. Chhote objects par per-object metadata overhead bhi padta hai, isliye tiny files ko jodkar rakhna alag-alag rakhne se behtar ho sakta hai.
+
+Eleven nines (99.999999999% saalana durability) ek model hai, naap nahi. Yeh kehta hai ek object ke ek saal mein khone ka chance lagbhag 100 billion mein 1 hai, yeh maankar ki failures independent hain, repair tez hai, aur shards alag failure domains mein hain. 100 billion objects rakhe hon toh yeh model phir bhi saal mein lagbhag ek object khona expect karta hai. Correlated failures (software bug, galat delete script, poora region event) independence wali baat tod dete hain, isiliye versioning, object lock aur cross-region copies hote hain. Durability availability bhi nahi hai: 99.99% availability par bhi saal mein lagbhag 52.6 minute downtime chal sakta hai, jab objects hain lekin mil nahi rahe.
+
+Consistency par imaandaari chahiye kyunki yeh samay ke saath badli hai. Purane object stores aksar eventually consistent the: write ke turant baad read purana version de sakta tha. Aaj ke bade stores, S3 samet, puts aur deletes par strong read-after-write consistency dete hain. Ek slogan yaad mat karo; jo store use kar rahe ho use check karo, aur jahan do writers ek doosre ko overwrite kar sakte hon wahan ETag conditions (If-Match) ya versioned keys use karo, taaki lost update chupke na ho, zor se fail ho.
+
+Multipart upload badi file ko parts mein baantta hai jo parallel jaate hain, har part fail hone par akela retry hota hai, phir ek call object jod deti hai. Upload hue lekin complete na hue parts storage gherte hain aur bill bhi ho sakte hain, isliye lifecycle rule ko kuch din baad incomplete uploads abort karna chahiye. Presigned URLs permission kas kar baandhti hain: ek key, ek action, chhoti expiry. Leak hui presigned URL expiry tak kisi ke liye bhi kaam karti hai, isliye TTL chhota aur scope tang rakho.
+
+Lifecycle tiering objects ko umar ya access se ghumaati hai: baar-baar padhne ke liye hot tier, kabhi-kabhi ke liye infrequent-access, lagbhag kabhi nahi ke liye archive. Archive per-GB sabse sasta hai lekin retrieval mein minutes se ghante lag sakte hain, per-request kharcha pad sakta hai, aur kuch tiers minimum storage duration lete hain. Laakhon tiny objects ghumaane ka transition kharcha bachat se zyada ho sakta hai; tiering hisaab ka faisla hai, aadat nahi. Saamne CDN hot objects edge par cache karta hai; versioned ya content-hashed keys use karo taaki updated object cache se purana na mile.
+
+### Trade-offs
+
+| Chunav | Fayda | Kharcha | Kab chunein |
 | --- | --- | --- | --- |
-| Kya hai | Sectors, byte offset se | Path aur byte range | Key se poora blob + metadata |
-| Bytes edit | Beech ka byte in-place badalta hai | Range likh sakte ho | Poora naya object `PUT` hota hai |
-| Metadata | Filesystem alag rakhta hai | Naam aur size path pe | Key, size, content-type, ETag |
-| Kab use karo | Database ki apni disk | Shared office folder | Receipt photo, PDF, video, backups |
+| 3x replication | Tez simple rebuild, kam read latency | 3x storage | Chhote, hot objects |
+| Erasure coding 10+4 | 1.4x storage, 4 losses chal jaate hain | Rebuild 10 shards padhta hai, zyada CPU | Bade, cold objects |
+| Versioning on | Delete aur overwrite wapas mil sakte hain | Purane versions storage khaate rehte hain | User data, backups |
+| Archive tier | Per-GB sabse sasta | Dheema, paid retrieval; minimum duration | Kam padha jaane wala, saalo rakhna ho |
+| Usi key par overwrite | Simple URLs | CDN purana de sakta hai; lost updates | Kabhi-kabhi; versioned keys behtar |
+
+Kaunsa chunein? User data ke liye erasure-coded storage aur versioning default rakho, uploads ke liye presigned multipart, aur lifecycle rules retrieval pattern dekhne ke baad hi lagao.
+
+### Failure modes aur bachaav
+
+Galti se ya jaan-bujhkar delete asal data loss ki sabse aam wajah hai, aur durability ka hisaab use cover nahi karta. Bachaav: versioning, backups ke liye object lock ya retention, aur delete permission ko write permission se alag rakhna.
+
+Incomplete multipart uploads chupke se billed parts jama karte rehte hain. Bachaav: kuch din baad lifecycle abort rule, aur incomplete upload count par alerts.
+
+Leak hui presigned URL expiry tak apna ek action kisi ko bhi de deti hai. Bachaav: chhota TTL, ek key aur ek action, aur ek object kaafi ho toh poora prefix kabhi presign mat karo.
+
+Erasure coding mein rebuild kamzor samay hai: repair poora hone se pehle aur shards fail hon toh data ja sakta hai, khaas kar failures correlated hon toh. Bachaav: shards zones mein failao, tez repair karo, aur utni parity rakho jitne failure se asal mein dar hai.
+
+CDN cache kar raha ho aur usi key par overwrite karo toh purana content milta hai. Bachaav: versioned ya content-hashed keys, ya update par saaf invalidation.
+
+Bahut tez lifecycle rules woh data archive kar deti hain jo log abhi padhte hain, aur retrieval fees bachat kha jaati hai. Bachaav: pehle access naapo, aur sirf per-GB daam nahi, transition aur retrieval kharcha bhi gino.
 
 ## Example
 
-Brute tarika hai browser ko storage account key de dena ya 25 MB ki file ko single non-resumable `PUT` mein bhejna: key leak hone par poora bucket khul jaata hai aur 90% upload ke baad drop hone par poori 25 MB dubara bhejni padti hai.
+### Estimation: overhead, durability, egress
 
-Better tarika hai 25 MB file ko app server ke through proxy karna: account key server pe safe rehti hai, par app servers ki memory aur network bandwidth waste hoti hai.
+1 PB logical data par 3x replication 3 PB store karta hai. Erasure coding 10+4 1.4 PB store karta hai, 1.6 PB bachaata hai, aur 2 copy losses ki jagah 4 shard losses jhelta hai. 6+3 scheme 1.5 PB store karke 3 losses jhelta hai. Zyada parity har jhele gaye loss par overhead ghataati hai lekin rebuild reads badhaati hai.
 
-Optimal tarika hai short-lived presigned URL (`TTL = 60s`) ke saath multipart upload (`ceil(25,000,000 / 8,000,000) = 4` parts) taaki browser seedhe object store pe upload kare aur failed part akele retry ho sake.
+Durability ka hisaab: eleven nines matlab har object par saalana loss probability lagbhag 10^-11. 10 billion objects par expected loss 10,000,000,000 × 10^-11 = 0.1 objects per year hai, model ke andar. Yeh independence assumptions ke saath ek expectation hai, vaada nahi ki kabhi kuch nahi khoyega.
 
-:::diagram
-title: Browser presign se blob rakhta hai
-caption: Browser ko short-lived presigned URL milti hai aur woh account key ke bina multipart blob seedhe object store mein put karta hai.
-lane: browser | presign | object store | blob
-:::
+Egress: 25 MB object ke 1 million downloads 25 TB ghumaate hain. 90% CDN hit ratio par origin 10% deta hai, matlab 2.5 TB. Multipart size: (25,000,000 + 8,000,000 − 1) / 8,000,000 = 4 parts, teen 8 MB ke aur ek 1 MB ka.
 
-Browser seedhe object store ko presigned multipart part `PUT` karta hai:
+### Code mein erasure coding overhead
 
-```http
-PUT /receipts/stu_17/fee.pdf?partNumber=4&uploadId=up_99&X-Amz-Expires=60 HTTP/1.1
-Host: s3.example.amazonaws.com
-Content-Length: 1000000
-Content-Type: application/pdf
-```
+Pehle andaaza lagao: 1,000 TB par kaunsi scheme sabse kam store karegi, aur kitne losses jhelegi?
 
-Server ki presign metadata aur lifecycle contract JSON mein:
-
-```json
-{
-  "key": "receipts/stu_17/fee.pdf",
-  "size_bytes": 25000000,
-  "part_size_bytes": 8000000,
-  "total_parts": 4,
-  "presign_issued_sec": 100,
-  "presign_ttl_sec": 60,
-  "checked_at_sec": 150,
-  "seconds_remaining": 10
+```java ErasureDemo.java run
+// Storage overhead: replication versus erasure coding.
+public class ErasureDemo {
+    public static void main(String[] args) {
+        double logicalTb = 1000;
+        String[] names = {"replication 3x", "erasure 6+3", "erasure 10+4", "erasure 16+4"};
+        double[] overhead = {3.0, 9.0 / 6, 14.0 / 10, 20.0 / 16};
+        int[] tolerates = {2, 3, 4, 4};
+        for (int i = 0; i < names.length; i++) {
+            System.out.printf("%s: %.2fx overhead, %.0f TB stored, tolerates %d losses%n",
+                    names[i], overhead[i], logicalTb * overhead[i], tolerates[i]);
+        }
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Multipart count | `ceil(25,000,000 / 8,000,000)` B | `4` parts (3 × 8 MB + 1 × 1 MB) |
-| Exact 2-part file | `16,000,000 / 8,000,000` B | `2` parts (0 remainder) |
-| Presign expiry time | Issued at `100s` + TTL `60s` | Expires at `160s` |
-| Remaining TTL at 150s | `160s - 150s` | `10s` remaining (`161s` -> rejected) |
-| App bandwidth saved | Direct browser-to-store upload | `25 MB` offloaded from app tier |
+**Expected output**
+
+```output
+replication 3x: 3.00x overhead, 3000 TB stored, tolerates 2 losses
+erasure 6+3: 1.50x overhead, 1500 TB stored, tolerates 3 losses
+erasure 10+4: 1.40x overhead, 1400 TB stored, tolerates 4 losses
+erasure 16+4: 1.25x overhead, 1250 TB stored, tolerates 4 losses
+```
+
+### Code mein multipart aur presign ka samay
+
+Doosra program 25 MB file baantta hai aur presigned URL ki ghadi check karta hai.
+
+```java MultipartPresignDemo.java run
+// Multipart part sizes and presigned URL expiry.
+public class MultipartPresignDemo {
+    public static void main(String[] args) {
+        long size = 25_000_000;
+        long part = 8_000_000;
+        long parts = (size + part - 1) / part;
+        System.out.println("parts: " + parts);
+        for (int i = 0; i < parts; i++) {
+            long partSize = Math.min(part, size - i * part);
+            System.out.println("part " + (i + 1) + " size " + partSize);
+        }
+        int issued = 100;
+        int ttl = 60;
+        for (int now : new int[]{150, 161}) {
+            int left = issued + ttl - now;
+            System.out.println("at " + now + "s: " + left + "s left, "
+                    + (left > 0 ? "accepted" : "rejected"));
+        }
+    }
+}
+```
+
+**Expected output**
+
+```output
+parts: 4
+part 1 size 8000000
+part 2 size 8000000
+part 3 size 8000000
+part 4 size 1000000
+at 150s: 10s left, accepted
+at 161s: -1s left, rejected
+```
 
 ## Dry run
 
-Maan lo student `stu_17` `25,000,000` bytes ki PDF upload karta hai. Server `t = 100s` pe `60s` TTL wali presigned URL deta hai (expiry `t = 160s`). Client file ko `8,000,000`-byte parts mein todta hai: `3` parts `24,000,000` bytes rakhte hain, isliye bache `1,000,000` bytes ke liye `4th` part banta hai. Second `150` pe client `4th` part `PUT` karta hai — abhi `160 - 150 = 10s` bache hain, isliye store upload accept karke multipart object complete karta hai aur naya ETag return karta hai.
+ErasureDemo mein overhead kul shards bante data shards hai: 6+3 par 9/6 = 1.50, 10+4 par 14/10 = 1.40, 16+4 par 20/16 = 1.25, teen copies ke 3.00 ke mukable. 1,000 TB logical se guna karne par stored sizes 3,000, 1,500, 1,400 aur 1,250 TB hain. Jhele gaye losses erasure coding mein parity ke barabar hain (3, 4, 4) aur replication mein copies minus ek (2). Chaudi stripes kam store karti hain lekin rebuild mein zyada shards padhti hain.
+
+MultipartPresignDemo mein ceiling formula 4 parts deta hai: teen poore 8,000,000-byte parts aur aakhri 1,000,000-byte part. Presigned URL 100 + 60 = 160 par expire hoti hai, isliye second 150 par 10 second bache hain aur upload accept hota hai; second 161 par bacha samay −1 hai aur reject hota hai.
 
 ## Common mistakes
 
-- Object ke beech ka ek byte edit karne ki koshish karna; object store poora naya object `PUT` karta hai.
-- Storage account key browser JS mein rakh dena instead of short-lived presigned URLs.
-- Second `150` pe presigned URL ko expired maan lena; `100 + 60 = 160s` pe expire hoti hai.
-- `25,000,000` bytes ke liye `3` parts bolna; `3 × 8,000,000 = 24,000,000` hi hote hain.
-- CDN ko metadata query ka source maan lena; searchable metadata database mein rehta hai.
+- Beech ke bytes in-place edit karne ki koshish; PUT poora object badal deta hai.
+- Eleven nines ko guarantee bolna, correlated failures aur galti wale deletes bhoolkar.
+- Har object store ko eventually consistent maan lena, ya bina check kiye strong consistency maan lena.
+- Incomplete multipart uploads abort karna bhoolna, phir orphan parts ka bill dena.
+- Lambe samay wali, bade scope wali presigned URLs, ya account key browser ko bhej dena.
+- Sirf umar dekhkar archive karna, phir logon ke padhe jaane wale data par retrieval fees dena.
 
 ## Summary
 
-- **Object model.** Object = raw blob bytes + metadata (`key`, `size`, `content-type`, `etag`).
-- **Full replace.** Beech ka byte nahi badalta; same key pe naya `PUT` poora object replace karta hai.
-- **Presigned URLs.** Second `100` pe `60s` TTL wali URL second `160` pe expire hoti hai, isliye `150s` pe `10s` bachte hain.
-- **Multipart math.** `(25,000,000 + 8,000,000 - 1) / 8,000,000 = 4` parts, taaki fail part akele retry ho.
-- **Storage + DB.** CDN blob cache karta hai, lifecycle older blobs ko cold tier bhejta hai, aur queries SQL DB mein rehti hain.
+- **Key se poore objects.** Bytes aur metadata, ek unit mein badle jaate hain; searchable attributes database mein rehte hain, store mein nahi.
+- **Erasure coding storage bachaata hai.** 10+4 ka kharcha 1.4x hai aur 4 losses jhelta hai, 3x replication ke 2 ke mukable, badle mein bhaari rebuilds milte hain.
+- **Eleven nines ek model hai.** Yeh independent failures aur tez repair maanta hai; versioning aur object lock un deletes ko sambhalte hain jinhe yeh chhod deta hai.
+- **Consistency check karo, slogan mat bolo.** Bade stores ab strong read-after-write dete hain, lekin ETag conditions lost updates se ab bhi bachaati hain.
+- **Uploads seedha jaate hain.** Multipart parts aur chhoti presigned URLs bytes ko app servers se door rakhte hain; incomplete uploads abort karo aur naape gaye access se tier karo.
+
+Agla chapter sql-vs-nosql hai, jahan tay hoga ki in objects ka searchable metadata kahan rahe.
 
 ## Practice
 
-1. `25,000,000` bytes aur `8,000,000` byte part size pe `3` ke bajaye `4` parts kyun chahiye, aur `16,000,000` bytes pe kitne lagenge?
+1. 8+2 erasure scheme 2 PB logical data bachaati hai. Kitna store hoga, aur 3x replication se kaisa mukabla hai?
 
 :::answer
-3 parts sirf `24,000,000` bytes rakhte hain, isliye bache `1,000,000` bytes ke liye `4th` part chahiye (`ceil = 4`). `16,000,000` bytes `8,000,000` se poori tarah divide hota hai, isliye theek `2` parts lagenge.
+Overhead 10/8 = 1.25x hai, isliye stored data 2 × 1.25 = 2.5 PB hai, 2 shard losses jhelkar. Replication 2 × 3 = 6 PB store karta hai aur woh bhi 2 copy losses jhelta hai, isliye erasure coding yahan 3.5 PB bachaata hai.
 :::
 
-2. Agar presigned URL second `100` pe `60s` TTL ke saath issue hui hai, to second `150` aur `161` pe kya hoga?
+2. 40,000,000-byte file 6,000,000-byte parts mein jaati hai. Kitne parts, aur aakhri kitna bada?
 
 :::answer
-URL `100 + 60 = 160s` pe expire hoti hai. Second `150` pe `10` seconds bache hain isliye upload chalega; second `161` pe `left = -1` hoga aur object store request `403 Forbidden` se reject kar dega.
+40,000,000 / 6,000,000 ka ceiling 7 parts hai. Chhe poore parts 36,000,000 bytes rakhte hain, isliye saatvaan part bache 4,000,000 bytes rakhta hai.
 :::
 
-3. Object store mein "student 17 ki 500 se badi saari receipts" query kyun nahi chalani chahiye?
+3. Ek store mein eleven-nines durability par 10 billion objects hain. Model saal mein kya expect karta hai, aur kya cover nahi karta?
 
 :::answer
-Object store sirf `key` se lookup ke liye bana hai. Rich filtering aur range queries ke liye metadata SQL/NoSQL database mein rakhte hain aur wahan se mili `key` se object store fetch karte hain.
+Expected loss 10,000,000,000 × 10^-11 = 0.1 objects per year hai, independent-failure aur tez-repair assumptions ke saath. Yeh galti wale deletes, bugs ya correlated failures cover nahi karta, jinhe versioning aur object lock chahiye.
+:::
+
+4. Presigned URL second 200 par 90-second TTL ke saath di gayi. Second 260 par kya hoga?
+
+:::answer
+Woh 200 + 90 = 290 par expire hoti hai. Second 260 par 30 second bache hain, isliye request ab bhi accept hogi; 290 ke baad reject hogi.
 :::
 
 ## Interview Q&A
 
 :::qa
-Object store mein beech ka ek byte in-place edit kyun nahi hota?
+Erasure coding ya replication: kaunsa chuneinge?
 ---
-Object store immutable blobs ko key ke under rakhta hai aur erasure coding/replication ke saath poora object write karta hai. Partial edit API dene pe bhi store ko poora blob rewrite karna padta, isliye same key pe naya `PUT` poora object replace karta hai aur naya `ETag` deta hai.
+Bolo: "Replication simple hai aur copy karke rebuild hota hai, lekin 3 copies ka kharcha 3x storage hai. 10+4 jaisi erasure coding 1.4x kharch karke 4 losses jhelti hai, lekin rebuild 10 shards padhta hai. Main bade cold objects par erasure coding aur chhote hot objects par replication use karta hoon."
 :::
 
 :::qa
-Presigned URLs security aur scalability dono kaise improve karti hain?
+Eleven-nines durability ka asal matlab kya hai?
 ---
-Browser ko kabhi master account key nahi milti; use sirf ek scoped, short-lived signed URL (`TTL = 60s`) milti hai. Saath hi bytes app servers se bypass hokar seedhe object store pe jaate hain, jisse app tier bandwidth bachti hai.
+Bolo: "Yeh ek model hai jo kehta hai ek object ke khone ka chance saal mein lagbhag 100 billion mein 1 hai, independent failures aur tez repair maankar. Yeh galti wale deletes ya correlated failures cover nahi karta. Isiliye versioning aur object lock ab bhi matter karte hain."
 :::
 
 :::qa
-Multipart upload badi files ke liye kyun zaroori hai?
+Kya object stores eventually consistent hote hain?
 ---
-25 MB ya 5 GB ki file ko `8 MB` parts mein todne se parts parallel upload ho sakte hain, aur agar 1 part network drop pe fail ho to poori file ke bajaye sirf wahi part retry hota hai.
+Bolo: "Purane stores aksar the, isliye reads purane versions de sakte the. Aaj ke bade stores, S3 samet, puts aur deletes par strong read-after-write dete hain. Main slogan dohrane ki jagah asal store check karta hoon, aur lost updates ke khilaf ETag conditions use karta hoon."
 :::
 
 :::qa
-CDN ke saath object update karne par stale cache kaise rokte hain?
+Badi files ke liye multipart upload kyun?
 ---
-Purane object ko same key pe overwrite karne ke bajaye versioned keys (jaise `receipt-v2.pdf`) ya content hash keys use karte hain, ya ETag change pe CDN cache invalidation trigger karte hain.
+Bolo: "Parts parallel jaate hain aur akele retry hote hain, isliye aakhir ke paas network girne se poori file restart nahi hoti. 8 MB parts mein 25 MB file 4 parts hai, aur sirf fail hua part dohrata hai. Main incomplete uploads abort bhi karta hoon taaki orphan parts hamesha bill na karein."
 :::
 
 :::qa
-Lifecycle policies object storage cost kaise kam karti hain?
+Presigned URLs security aur scale mein kaise madad karti hain?
 ---
-30 ya 90 din purane receipts aur logs jo rarely open hote hain, unhe automatic rule se S3 Glacier jaise colder tier pe move kar diya jaata hai, jisse per-GB cost kaafi ghat jaati hai aur key wahi rehti hai.
+Bolo: "Browser ko ek key, ek action aur chhoti expiry wali signed permission milti hai, account key kabhi nahi. Bytes seedha store jaate hain, isliye app servers unhe proxy nahi karte. Leak hui URL expiry tak kaam karti hai, isliye TTL chhota rakha jaata hai."
+:::
+
+:::qa
+Lifecycle tiers users ko nuksaan kiye bina paisa kaise bachaate hain?
+---
+Bolo: "Rules access girne par objects ko hot se infrequent se archive tiers mein ghumaati hain, aur archive per-GB sabse sasta hai. Lekin wahan retrieval dheema aur paid hai, minimum durations ke saath. Main pehle access naapta hoon aur sirf storage daam nahi, transition aur retrieval kharcha bhi ginta hoon."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke pages hain jin pe yeh course khada hai.
+Is chapter ke peeche ke official docs:
 
 1. [Amazon S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 2. [Amazon S3 multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
 3. [Amazon S3 lifecycle management](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
-4. [HTTP ETag header (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-etag)
-5. [MDN HTTP conditional requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests)
-6. [PostgreSQL metadata indexing](https://www.postgresql.org/docs/current/indexes-intro.html)
+4. [Amazon S3 consistency](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
+5. [HTTP ETag header (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-etag)
+6. [PostgreSQL indexes](https://www.postgresql.org/docs/current/indexes-intro.html)

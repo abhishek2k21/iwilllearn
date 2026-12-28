@@ -2,164 +2,246 @@
 title: "Multi-region and active-active"
 slug: multi-region
 section: system-design
-description: "Distances 20, 80, aur 150 ms mein geo-router nearest index 0 (20 ms) chunta hai, aur dono regions ke concurrent writes conflict flag 1 banate hain."
-tags: ["multi-region", "active-active", "conflict"]
-code: none
+description: "Active-passive banam active-active, write conflicts, RPO aur RTO ka hisaab, DNS failover ki limits, split-brain, data residency, aur doosre region ki imaandaar keemat."
+tags: ["multi-region", "active-active", "rpo", "rto"]
+code: java
 ---
 
 ## Why it matters
 
-Do shehron mein machines ke alag clusters hon to user paas wale region ko chunta hai, lekin dono jagah writes lene pe ek hi sach banana mushkil ho jaata hai. Interviewer poochta hai ki dono regions likhein to kaun si value rehti hai. Asli job mein door wala user active-passive writer tak ka `150 ms` distance bharta hai, jabki paas wala standby region sirf `20 ms` door khada rehta hai.
+Ek sheher mein ek dukaan simple hai, jab tak sheher mein baadh na aaye ya customer duniya ke doosre kone jaaye aur har kharid lamba safar kare. Do dukaanen, har customer ke paas ek, doori aur aapda theek karti hain, lekin ab dono dukaanen aakhri cheez ek hi pal bech sakti hain.
+
+Multi-region kam latency aur region failure se bachaav deta hai; keemat replication lag, write conflicts aur lagbhag double bill hai. Asli job mein yeh global products aur disaster-recovery plans mein dikhta hai.
 
 ## Definition
 
-Region ek alag geographic location pe chalne wala independent infrastructure cluster hai. Active-passive mein sirf ek primary region writes leta hai aur doosra standby bankar replication copy rakhta hai; writer girne par failover standby ko promote karta hai, par promotion tak writes rukti hain aur conflict kabhi nahi banta.
+Region ek geographic area mein independent cluster hai, apni power aur network ke saath, doosre regions se itna door ki ek aapda dono ko na le jaaye. Multi-region matlab do ya zyada regions mein chalana aur unke beech data replicate karna.
 
-Active-active mein dono regions writes lete hain aur geo-routing user ko sabse kam latency wale region (`20 ms` vs `80 ms` vs `150 ms`) pe bhejti hai. Cross-region replication single-region se dheemi hoti hai, isliye Region A ki nayi likhai ko Region B mein turant local read ka wada nahi karna chahiye. Jab replication pahunchne se pehle dono regions ek hi key likh dein, to write conflict (`1`) banta hai, jise Last-Write-Wins (HLC/clock ke saath) ya CRDT merge se resolve karna padta hai.
+Active-passive: ek primary region writes leta hai; standby replicated copy lekar intezaar karta hai, aur primary gire toh failover use promote karta hai. Active-active: har region local writes leta hai aur doosron ko replicate karta hai. Geo-routing har user ko ek region bhejti hai, aam taur par measured latency aur health se.
 
-| | Active-passive | Active-active |
-| --- | --- | --- |
-| Kya hai | Ek region likhta hai, doosra standby | Dono regions writes lete hain |
-| Write latency | Door wala user `150 ms` bharta hai | User nearest region (`20 ms`) pe likhta hai |
-| Conflict | Zero, kyunki ek hi writer hai | Concurrent writes pe conflict (`1`) banta hai |
-| Kab use karo | Strict single-writer order chahiye | Low-latency local writes aur conflict rule ho |
+Do recovery numbers vaada tay karte hain. RPO (recovery point objective) batata hai kitna data kho sakte ho, time mein: RPO 2 seconds matlab failure se pehle ke aakhri 2 seconds ki writes ja sakti hain. RTO (recovery time objective) batata hai service kitni der mein wapas aayegi. RPO data hai, RTO time; dono ko uljhaana classic interview galti hai.
+
+### Requirements pehle
+
+Functional: users sabse paas ke healthy region se padhein-likhein; region gire toh traffic hate aur service chale; user ko apni write turant dikhe, kam se kam apne session mein (read-your-own-writes). Non-functional, is chapter ke liye: ek user ki region latencies 20, 80 aur 150 ms round-trip hain; kul writes 10,000 per second; replication asynchronous hai, lag aam taur par lagbhag 80 ms aur tail par lagbhag 2 seconds tak; law ya contract se geography mein bandha data wahin rahe.
+
+### Estimation, hisaab ke saath
+
+Latency: active-active 20 ms wale region mein likhne deta hai, 150 ms primary ki jagah. Synchronous confirmation jawab ko lagbhag 80 ms inter-region trip tak rokegi; tez local ack aur zero data loss ulta kheench te hain.
+
+RPO writes mein: 10,000 writes per second par 2 seconds lag matlab 20,000 tak writes sirf gire hue region mein hain. "RPO 2 seconds" aur "lagbhag 20,000 writes khatre mein" ek hi baat hai do units mein; dono bolo.
+
+RTO hisso mein: detection 30 seconds (teen failed health checks, 10-10 seconds par), promotion 20 seconds, DNS jawab unke 60-second TTL tak cached. Kul lagbhag 110 seconds, tab zyadatar clients naye region pahunchenge; kuch resolvers aur connection pools zyada der pakde rehte hain. Apne hisso ke jod se chhota RTO kalpana hai.
+
+Conflict window: 10 baar per second update hone wali hot key 80 ms window mein 10 × 0.08 = 0.8 takraati writes dekhti hai; conflicts aam hain. Roz wali key lagbhag kabhi nahi takraati.
+
+Keemat: 10,000 writes per second, 1 KB replication payload har ek par, matlab 10 MB per second, ek disha mein lagbhag 864 GB per day. 5 TB dataset do regions mein backups se pehle 10 TB hai; replicated tier lagbhag double ho jaata hai. Availability imaandaari: do independent 99.9% regions 99.9999% combined tabhi dete hain jab failures sach mein independent hon aur failover perfect ho; dono par gaya kharab deploy yeh tod deta hai.
+
+### Active-active write conflicts
+
+Jab dono regions replication aane se pehle ek hi key likh dein, kisi ne doosre ko nahi dekha: yeh write conflict hai, aur kuch tay karega aakhri value kya hogi. Last-write-wins (LWW) baad wala timestamp rakhta hai aur doosri write gira deta hai. Yeh chupchaap updates khota hai, aur clock skew se "baad wala" timestamp asal mein pehle wali write ka ho sakta hai. Hybrid logical clocks order ki galtiyan kam karte hain lekin phir bhi ek winner chunte hain.
+
+Counters, sets aur carts merge ho sakte hain: quantity 1, ek region 2 jode, doosra 3, merged jawab 6. CRDTs aise merges ke liye bane hain. Username ya do baar kharch balance merge nahi hota; use home region se baandho.
+
+Read-your-own-writes: A mein likhne ke baad B mein read purani value dekh sakta hai. Session ko thodi der A par pin karo, ya version token rakho jise B jawab se pehle paa le.
+
+### Failover, DNS TTL aur split-brain
+
+Failover ek chain hai: detect, decide, promote, redirect. DNS aam redirect hai, aur TTL jaal hai. 300-second TTL par clients mare hue region ka address 5 minute tak cache kar sakte hain, aur incident ke dauraan TTL ghataana pehle se cached copies ko madad nahi karta. Kam TTL, 30 se 60 seconds, incident se pehle rakho, extra DNS load maano, aur yaad rakho kuch resolvers TTL ignore karte ya connections pin karte hain, isliye akela DNS chhota RTO kam hi deta hai.
+
+Split-brain: partition har region ko samjhaata hai doosra mar gaya; dono primary bankar likhte hain aur itihaas alag ho jaate hain. Bachaav: quorum witness, leases, aur fencing tokens jo purane primary ki writes reject karein.
+
+### Data residency aur GDPR
+
+Kuch data aazaadi se nahi ghoom sakta. GDPR personal data ke EEA se bahar transfers ko rokta hai jab tak lawful transfer mechanism na ho, aur contracts ya sector rules named geography maang sakte hain jahan GDPR transfer ki ijazat deta bhi ho. "GDPR matlab EU data EU mein hi rahe" ko absolute mat bolo; residency legal aur contractual bandish hai, har data type aur customer par check hoti hai.
+
+Tenants ko home region se baandho: data, backups, logs aur analytics allowed geography mein rahein, chahe doosra region paas ho. Sab kuch globally replicate karna pinning ko backups aur log shipping se tod sakta hai, sirf main database se nahi, aur deletions har jagah pahunchni chahiye.
+
+### Trade-offs ek table mein
+
+| Row | Single region | Active-passive | Active-active |
+| --- | --- | --- | --- |
+| Write latency | Door wale users yahan 150 ms tak dein | Door wale primary ki doori dein, 150 ms tak | Sabse paas region, yahan 20 ms, ack local ho toh |
+| Region failure | Recovery tak outage | Failover pause; yahan RTO lagbhag 110 s | Bache regions chalte rahein; capacity gire |
+| Data loss | Backups jo dein | Async lag: RPO lagbhag 2 s, 20,000 tak writes | Wahi lag khatra, upar se conflicts |
+| Write conflicts | Koi nahi | Koi nahi, primary sahi fence ho toh | Asli; merge rules ya home-region pinning chahiye |
+| Keemat | Baseline | Standby compute aur storage | Replicated tier lagbhag double, yahan lagbhag 864 GB/day extra |
+
+Kaunsa chunein? Single region, jab tak latency ya recovery majboor na kare; active-passive jab ek writer aur simple correctness important ho; active-active tabhi jab har jagah local writes conflict handling aur double bill ke layak hon.
+
+### Failure modes aur bachaav
+
+Region khone par async lag window jaata hai: RPO bolo; synchronous replication sirf us data ke liye jo kho hi nahi sakta. Partition split-brain karta hai: quorum, leases, fencing. Failover aur standby capacity rehearsed rakho; 20% traffic ke liye bana standby 100% nahi sambhaal sakta. Deploys region-dar-region stagger karo. Replication lag par alert rakho; RPO average lag se kabhi mat bolo jab failure tail ko sample karta hai.
 
 ## Example
 
-Brute tarika hai active-passive setup mein saari writes ek hi door wale region (`150 ms`) pe bhejna, jabki user se `20 ms` door standby cluster idle baitha ho. Order safe rehta hai, par door wale users ko har write slow lagti hai.
+Ek user ki latencies 20, 80 aur 150 ms hain, isliye geo-routing 20 ms wala region chunti hai. Woh wahan cart update karta hai; write local acknowledge hokar asynchronously replicate hoti hai. Lagbhag usi pal uska phone, kahin aur routed, wahi cart update karta hai. Kisi write ne doosri nahi dekhi, isliye replication ko merge ya chunna padega. Mergeable counter dono jod rakhta hai; payment ke paas home-region authority hoti jo doosre writer ko rok ti.
 
-Better tarika hai active-active geo-routing lagana taaki user `index 0` (`20 ms`) pe likhe, par conflict resolution rule na likhna — jisse concurrent writes mein ek user ki update chupke overwrite ho jaati hai.
+Pehla program health aur residency ke saath geo-routing hai. Pehle har pick ka andaaza lagao.
 
-Optimal tarika hai geo-routing ke saath hybrid logical clock (HLC) ya CRDT-based conflict resolution aur session pinning taaki user ko apni hi write turant dikhe (read-your-own-writes).
+```java GeoRouterDemo.java run
+// Geo-routing: nearest healthy region, unless residency pins the tenant.
+public class GeoRouterDemo {
+    static int pick(int[] rttMs, boolean[] healthy, int pinnedRegion) {
+        if (pinnedRegion >= 0) {
+            return pinnedRegion; // residency beats latency
+        }
+        int best = -1;
+        for (int i = 0; i < rttMs.length; i++) {
+            if (healthy[i] && (best < 0 || rttMs[i] < rttMs[best])) {
+                best = i;
+            }
+        }
+        return best;
+    }
 
-:::diagram
-title: User paas wale region pe jaata hai
-caption: Geo router user ko nearest region pe bhejta hai, dono regions writes lete hain, aur replication baad mein doosre region tak pahunchti hai.
-lane: user | geo router | region A | region B
-:::
-
-Geo-routing aur multi-region conflict policy ka YAML contract aisa dikhta hai:
-
-```yaml
-multi_region_policy:
-  mode: active_active
-  regions:
-    - id: ap-south-1
-      rtt_ms: 20
-    - id: eu-west-1
-      rtt_ms: 80
-    - id: us-east-1
-      rtt_ms: 150
-  conflict_resolution: last_write_wins_hlc
-  read_consistency: session_pin_after_write
-```
-
-Replication se pehle dono regions mein same key likhne par conflict detection ka JSON payload:
-
-```json
-{
-  "key": "cart:usr_42",
-  "nearest_region_index": 0,
-  "nearest_rtt_ms": 20,
-  "wrote_region_a": true,
-  "wrote_region_b": true,
-  "conflict_detected": true
+    public static void main(String[] args) {
+        int[] rtt = {20, 80, 150};
+        boolean[] allHealthy = {true, true, true};
+        boolean[] nearestDown = {false, true, true};
+        System.out.println("nearest healthy: region " + pick(rtt, allHealthy, -1));
+        System.out.println("nearest down:    region " + pick(rtt, nearestDown, -1));
+        System.out.println("pinned tenant:   region " + pick(rtt, allHealthy, 1));
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Nearest region RTT | Distances `[20, 80, 150]` ms | `20 ms` (region index `0`) |
-| Active-passive far RTT | Writer at index `2` | `150 ms` per write |
-| Cross-region replication lag | Region A <-> Region B | `80–150 ms` async window |
-| Concurrent write conflict | Both `wroteA` and `wroteB` in 80 ms | Conflict flag `1` (resolution needed) |
-| Active-passive failover RTO | Health check + DNS promotion | ~30 seconds write pause |
+**Expected output**
+
+```output
+nearest healthy: region 0
+nearest down:    region 1
+pinned tenant:   region 1
+```
+
+Doosra program dikhaata hai last-write-wins data khota hai jahan mergeable counter nahi khota. Quantity 1 se shuru hai; region A 2 jodta hai, region B 3, ek saath, aur B ka timestamp baad ka hai. Dono aakhri values ka andaaza lagao.
+
+```java ConflictMergeDemo.java run
+// Same concurrent writes: last-write-wins drops one, merge keeps both.
+public class ConflictMergeDemo {
+    public static void main(String[] args) {
+        int base = 1;
+        int regionAValue = base + 2; // A adds 2 -> 3, timestamp 100
+        int regionBValue = base + 3; // B adds 3 -> 4, timestamp 101
+        int timestampA = 100;
+        int timestampB = 101;
+
+        int lww = timestampB > timestampA ? regionBValue : regionAValue;
+        int merged = base + (regionAValue - base) + (regionBValue - base);
+
+        System.out.println("region A wrote " + regionAValue + " at t=" + timestampA);
+        System.out.println("region B wrote " + regionBValue + " at t=" + timestampB);
+        System.out.println("last-write-wins keeps: " + lww);
+        System.out.println("merged counter keeps:  " + merged);
+    }
+}
+```
+
+**Expected output**
+
+```output
+region A wrote 3 at t=100
+region B wrote 4 at t=101
+last-write-wins keeps: 4
+merged counter keeps: 6
+```
 
 ## Dry run
 
-Maan lo regions ki distances `[20, 80, 150]` ms hain. Geo-router `best = 0` se compare karke `20 ms` wale Region A (`index 0`) ko chunta hai. User `cart:usr_42` Region A pe update karta hai, aur `80 ms` replication window ke andar ek doosra device Region B pe wahi key update kar deta hai. Dono flags `wroteA = 1` aur `wroteB = 1` hone se conflict flag `1` raise hota hai. System HLC timestamp ya CRDT merge rule se dono updates ko reconcile karta hai, aur user ke session ko kuch seconds Region A pe pin rakhta hai taaki stale read na mile. Agar sirf ek region ne likha hota (`wroteB = 0`), to conflict flag `0` rehta aur async replication binā merge ke copy complete kar deti.
+Latencies 20, 80, 150 ms, sab healthy: scan region 0 rakhta hai, kyunki na 80 na 150, 20 se chhota hai. Region 0 unhealthy: sabse paas hone par bhi chhoot jaata hai, aur 80 ms wala region 1, 150 ms wale region 2 ko haraata hai. Region 1 par pinned: pin turant laut ta hai aur latency compare hi nahi hoti, isliye user 20 ms ki jagah 80 ms deta hai kyunki data region 0 mein reh hi nahi sakta.
+
+Dono regions quantity 1 se shuru karte hain. A 2 jodkar time 100 par 3 likhta hai; B, A ko dekhe bina, 3 jodkar time 101 par 4 likhta hai. Last-write-wins B ka 4 rakhta hai aur A ka jod chupchaap gayab ho jaata hai; asli kul 1 + 2 + 3 = 6 hai. Merged counter dono deltas base mein jodkar 6 rakhta hai. Jod merge hota hai; liya gaya username ya kharch balance ek authority maangta hai.
 
 ## Common mistakes
 
-- Dono regions pe concurrent write hone ke baad bhi conflict ko zero maan lena.
-- Region A mein abhi hui write ko Region B pe bina replication lag ke local read ka wada kar dena.
-- Active-passive ke standby region ko active writer samajh lena.
-- Wall-clock Last-Write-Wins ko bina NTP/HLC clock skew check ke safe maan lena.
-- Lesson ki `[20, 80, 150]` ms list ko kisi cloud provider ka fixed map samajh lena.
+- Async replication par zero data loss ka vaada; lag window hi RPO hai, yahan lagbhag 2 seconds aur 20,000 writes tak.
+- RTO detection, promotion aur DNS TTL ke jod se chhota bolna, ya beech incident TTL ghataakar cached jawab badalne ki ummeed.
+- Har jagah wall-clock last-write-wins, ek-saath updates chupchaap giraana, clock skew par aur bura.
+- Purane primary ko fence kiye bina standby promote karna, split-brain banaana.
+- Sab kuch globally replicate karke residency pinning backups, logs ya analytics se todna.
+- Saare regions par ek saath deploy, jisse ek kharab release kharidi hui geography ko hara de.
 
 ## Summary
 
-- **Nearest region.** Distances `20, 80, 150` ms mein geo-router `index 0` (`20 ms`) chunta hai.
-- **Active-passive.** Ek region likhta hai aur standby wait karta hai; conflict zero rehta hai par failover pe writes rukti hain.
-- **Active-active.** Dono regions local writes lete hain aur user ko kam latency milti hai.
-- **Write conflict.** Replication se pehle dono regions same key likhein to conflict `1` banta hai, jise LWW/HLC ya CRDT se resolve karna hota hai.
-- **Replication lag.** Cross-region copy dheemi hoti hai, isliye session pinning se read-your-own-writes bachate hain.
+- **Latency banam nuksaan.** Local active-active writes yahan lagbhag 20 ms mein ack hote hain, lekin async replication lag window gira sakti hai; synchronous confirmation lagbhag 80 ms ka inter-region safar leti hai.
+- **RPO data hai, RTO time.** 10,000 writes per second par RPO 2 seconds matlab lagbhag 20,000 writes khatre mein; yahan RTO 30 + 20 + 60 = 110 seconds hai, DNS TTL ke saath.
+- **Conflicts ko har data type ka rule chahiye.** Mergeable counters 6 rakhte hain jahan last-write-wins 4 rakhta hai; usernames aur balances home-region authority maangte hain.
+- **Failover fenced aur rehearsed ho.** Quorum, leases aur fencing tokens split-brain rokte hain; bina test kiya chhota standby recovery plan nahi hai.
+- **Residency aur keemat bandishen hain.** Pinning sabse paas region ko hara sakti hai, aur replicated tier lagbhag double hota hai, yahan lagbhag 864 GB per day replication ke saath.
+
+Agla chapter retries-and-backoff hai, isi dikkat ka chhota roop: ek client call fail hone par kya kare.
 
 ## Practice
 
-1. Agar teen regions ki distances `[90, 40, 150]` ms hon, to geo-router kaun sa region index chunega?
+1. System 25,000 writes per second leta hai; failure par replication lag 4 seconds hai. RPO kitna, aur lagbhag kitni writes khatre mein?
 
 :::answer
-Index `1` (`40 ms`), kyunki `40` sabse chhoti latency hai. Lesson ke `[20, 80, 150]` array mein sabse chhota `20` tha isliye wahan index `0` aaya.
+RPO 4 seconds ka data hai. Lagbhag 25,000 × 4 = 100,000 writes sirf gire hue region mein ho sakti hain.
 :::
 
-2. Active-passive setup mein write conflict kyun nahi banta, aur uski keemat kya hai?
+2. Detection 45 seconds, promotion 30, DNS TTL 120. Kaunsa RTO bologe, aur incident se pehle kya badalna chahiye?
 
 :::answer
-Kyunki sirf ek primary region writes accept karta hai aur standby sirf replication copy rakhta hai. Iski keemat yeh hai ki door wale users ko writer tak ki poori latency (`150 ms`) bharni padti hai aur failover ke dauran writes rukti hain.
+Zyadatar clients ke liye lagbhag 45 + 30 + 120 = 195 seconds, kuch ke liye zyada. DNS TTL pehle se ghatao, kyunki incident ke dauraan ghataana cached jawab nahi badalta, aur detection-promotion rehearsed rakho.
 :::
 
-3. Active-active mein `wroteA = 1` aur `wroteB = 1` hone par sirf `Last-Write-Wins` pe bharosa karna risky kyun hai?
+3. Ek key globally 50 baar per second update hoti hai; lag 100 ms hai. Ek replication window mein kitni takraati writes, aur kaunsa design sahi hai?
 
 :::answer
-Do regions ki physical clocks thodi aage-peeche (clock skew) ho sakti hain, jisse purani write ka timestamp naya dikh sakta hai aur nayi write overwrite ho sakti hai. Isliye HLC ya CRDT merge use karte hain.
+50 × 0.1 = 5 takraati writes per window, conflicts lagataar hain. Data ijazat de toh mergeable type use karo, ya key ko ek writer wale home region se baandho; last-write-wins zyadatar updates gira dega.
+:::
+
+4. EU tenant 80 ms wale region se bandha hai; paas wala region 20 ms mein jawab deta hai. Saathi wahan replicate karne ko kehta hai, nightly backups ke saath. Pehle kya check karoge?
+
+:::answer
+Kya law, contract ya sector rules us data ko, backups aur logs ke saath, bandhi geography se bahar jaane dete hain, aur kis transfer mechanism se. Pinning lagu ho toh tenant 80 ms par rahega; latency use nahi haraati.
 :::
 
 ## Interview Q&A
 
 :::qa
-Geo-routing active-active architecture mein latency kaise kam karti hai?
+Active-passive ya active-active: kaise chunte ho?
 ---
-Geo-routing DNS ya anycast se user ki latency check karke sabse paas wale healthy region (`index 0`, `20 ms`) pe bhejti hai, taaki user ko door wale `150 ms` region tak round-trip na karna pade.
+Bolo: "Active-passive ek writer rakhta hai, isliye conflicts nahi, lekin door wale users primary ki doori dete hain aur failover writes rokta hai. Active-active local writes deta hai, yahan 150 ms ki jagah lagbhag 20 ms, lekin saajhi keys ko conflict rule chahiye. Main latency ki zaroorat aur data merge ho sakta hai ya nahi, isse chunta hoon."
 :::
 
 :::qa
-Active-passive aur active-active mein kab kaun sa chunein?
+RPO aur RTO ka matlab kya hai, numbers ke saath?
 ---
-Jab financial ledger ya strict single-writer ordering chahiye aur failover wait chal sakta ho, tab active-passive chuno. Jab global users ko low-latency local writes chahiye aur conflict resolution rule (LWW/CRDT) tay ho, tab active-active chuno.
+Bolo: "RPO time mein data loss hai: 10,000 writes per second par 2 seconds lag lagbhag 20,000 writes khatre mein daalta hai. RTO recovery ka time hai: detection 30, promotion 20 aur DNS TTL 60 milakar lagbhag 110 seconds. RPO data hai, RTO time."
 :::
 
 :::qa
-Cross-region replication lag se stale reads kaise rokte hain?
+Active-active write conflicts kaise suljhaate ho?
 ---
-Write ke baad user ke session ko kuch seconds ke liye usi region pe pin kar dete hain (read-your-own-writes), ya critical reads ko primary/quorum pe route karte hain jab tak replication complete na ho.
+Bolo: "Data type ke hisaab se. Counters aur carts dono deltas merge karte hain, 6 rakhte hain jahan last-write-wins 4 rakhta hai. Usernames aur balances merge nahi hote, isliye unhe home region se baandhta hoon. Saada timestamp last-write-wins updates chupchaap giraata hai aur clock skew se pareshaan hota hai."
 :::
 
 :::qa
-Write conflict kab banta hai aur isse kaise resolve karte hain?
+DNS failover ki raftaar kyun rokta hai?
 ---
-Jab replication poori hone se pehle do regions ek hi key pe write accept kar lein. Ise Last-Write-Wins (Hybrid Logical Clocks ke saath), CRDTs (jaise shopping cart set merge), ya application-level conflict UI se resolve karte hain.
+Bolo: "Clients jawab TTL tak cache karte hain, isliye 60 seconds par woh mare region ko ek minute tak bula sakte hain, aur kuch resolvers zyada der pakde rehte hain. Incident ke dauraan TTL ghataana cached copies theek nahi karta, isliye main use pehle se kam rakhta hoon aur RTO mein gin ta hoon."
 :::
 
 :::qa
-Active-passive failover ke dauran split-brain kaise rokte hain?
+Split-brain kya hai aur use kaise rokte ho?
 ---
-Fencing tokens ya lease-based consensus use karke purane primary ko step down karwaya jaata hai before standby ko naya writer promote kiya jaaye, taaki dono ek saath writes na lein.
+Bolo: "Partition dono regions ko samjhaata hai doosra mar gaya, isliye dono primary bankar likhte hain aur itihaas alag ho jaate hain. Quorum witness sirf majority taraf ko promote karne deta hai, leases alag pade primary ko hataati hain, aur fencing tokens purane primary ki writes reject karte hain."
 :::
 
 :::qa
-Multi-region setup mein data residency aur compliance kaise handle karte hain?
+Data residency aur keemat design kaise badalte hain?
 ---
-Kai countries user data ko apni geographic boundary ke andar rakhna mandatory karti hain. Iske liye geo-routing ko tenant shard mapping ke saath jodte hain, taaki EU users ka data sirf `eu-west-1` mein store aur replicate ho, jabki global metadata hi cross-region sync ho.
+Bolo: "Bandhe tenants home region mein rehte hain, backups aur logs ke saath, 20 ms ki jagah 80 ms par bhi, aur GDPR transfer rules har data type par check hote hain, maane nahi jaate. Replicated tier ki keemat lagbhag double hoti hai, replication traffic ke saath, mere example mein lagbhag 864 GB per day."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke pages hain jin pe yeh course khada hai.
+Official references:
 
 1. [Amazon DynamoDB Global Tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
 2. [Amazon Route 53 latency-based routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html)
-3. [PostgreSQL high availability and failover](https://www.postgresql.org/docs/current/high-availability.html)
-4. [PostgreSQL replication](https://www.postgresql.org/docs/current/warm-standby.html)
-5. [Redis Active-Active Geo-Distribution](https://redis.io/docs/latest/operate/rs/databases/active-active/)
-6. [HTTP Cache-Control and stale responses (RFC 9111)](https://www.rfc-editor.org/rfc/rfc9111.html)
+3. [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html)
+4. [PostgreSQL warm standby and replication](https://www.postgresql.org/docs/current/warm-standby.html)
+5. [Redis Active-Active geo-distribution](https://redis.io/docs/latest/operate/rs/databases/active-active/)
+6. [HTTP caching (RFC 9111)](https://www.rfc-editor.org/rfc/rfc9111.html)

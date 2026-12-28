@@ -1,220 +1,336 @@
 ---
-title: File storage
+title: "File storage"
 slug: file-storage
 section: system-design
-description: 10 MB file aur 4 MB chunk 3 chunks maangta hai. Delta sync 4 mein se sirf 1 badla chunk upload karta hai.
-tags: [chunks, blob, delta]
-code: none
+description: "Chunking, content-hash dedup, delta sync, resumable upload, metadata banaam blob store, aur conflict handling, 10 MB file aur 4 MB chunks ke saath."
+tags: ["chunks", "blob", "delta"]
+code: java
 ---
 
 ## Why it matters
 
-Chhota edit poori file dubara bhej de to shared drive dheemi ho jaati hai, jabki badla sirf ek tukda hota hai. Interviewer ek drive ka design poochta hai. Asli job mein naam wali metadata row aur bade bytes alag jagah rehte hain, kyunki row baar-baar badalti hai aur bytes bade hote hain. Is lesson mein file `10,000,000` bytes (10 MB) hai aur chunk `4,000,000` bytes (4 MB) hai, isliye ceiling formula `3` chunks deta hai.
+File ko godown mein rakhe numbered pages samjho, aur office mein ek index card. Card par naam, owner aur page list hai; pages mein asli content hai. Ek page badlo toh sirf wahi page badlo, phir card update karo. Cloud drive bilkul aise hi kaam karta hai.
+
+Chhote edit par poori file dubara bhejna sync todta hai; bytes database mein rakhna backup dheema karta hai. Interviewer chunking, delta sync aur safe order chahta hai. Asli job mein yeh drive apps aur backup tools par dikhta hai.
 
 ## Definition
 
-File storage ek shared drive hai jismein file fixed-size chunks mein banti hai, taaki chhota edit poori file dubara upload na kare. Metadata row owner, naam, chunk IDs, aur version database mein rakhti hai. Raw bytes blob storage mein rehte hain. Delta sync local aur remote chunk hashes compare karta hai aur sirf badla hua chunk bhejta hai.
+File storage har file ko chunks mein kaatata hai (yahan har chunk 4 MB), chunk bytes blob/object storage mein rakhta hai, aur database mein chhoti metadata row rakhta hai: owner, naam, version, aur chunk hashes ki ordered list. Delta sync local hashes ko server ki list se compare karke sirf badle chunks upload karta hai. Deduplication matlab ek jaise chunks, content hash se pehchane jaakar, ek hi baar store hote hain.
 
-Metadata aur blob likhai alag calls hain. Chunk ID tab tak metadata mein publish mat karo jab tak blob `PUT` safal na ho chuka ho — warna reader missing bytes pe toot jaata hai. Do clients offline edit karein aur dono nayi version le aayein, to ek ko chupke mat girao; dono versions rakho ya conflict copy banao.
+Chhota example: 4 MB chunks ke saath 10 MB file ko 3 chunks chahiye, 4, 4 aur 2 MB ke. Sirf beech wala chunk badle toh delta sync 4 MB bhejta hai, 10 MB nahi.
 
-| | Metadata row | Blob chunk |
-| --- | --- | --- |
-| Kya hai | Owner, naam, chunk IDs, version | File ke raw bytes ka tukda |
-| Size | Chhoti DB row (~500 B) | Is lesson mein 4,000,000 bytes tak |
-| Kaise badalta hai | Ek chunk ID aur version update | Sirf badla chunk dubara upload |
-| Common pitfall | Put se pehle ID publish karna | Ek edit pe poori file bhejna |
+### Pehle requirements
+
+Functional: upload, download, rename, delete, share, aur wahi file sab devices par sync ho, offline edits ke saath. Version history aam hai: kal wala version bhi khulna chahiye.
+
+Non-functional: network girne par upload resume ho, restart na ho; chhota edit poori file na bheje; aur do devices ek saath edit karein toh ek edit chupke se na kho jaaye. Metadata chhota aur baar-baar badalta hai; chunk bytes bade hain aur likhe jaane ke baad badalte nahi.
+
+### Kaise kaam karta hai
+
+Pehle chunking. Fixed-size har 4 MB par kaatata hai, lekin shuru mein ek byte jodne se har boundary khisak jaati hai aur lagbhag har hash badal jaata hai. Content-defined chunking boundaries rolling hash se chunta hai, isliye insertion ke baad woh phir mil jaati hain aur zyadaatar chunks wahi rehte hain. Badle mein CPU aur alag sizes milte hain.
+
+Har chunk ka naam uska content hash hai (jaise SHA-256). Isse dedup milta hai: ek jaise chunks ek hi blob ko point karte hain, reference count ke saath. Pakad yeh hai: users ke beech dedup se pata chal sakta hai ki chunk maujood hai, aur per-user encryption dedup khatam kar deta hai, kyunki ek jaisa plaintext alag encrypt hota hai.
+
+Upload chunk-by-chunk hai, isliye resumable hai. Client poochta hai kaun se hashes hain, sirf missing chunks presigned URLs se seedha blob storage bhejta hai, aur phir poochkar resume kar sakta hai. Ek hash dubara bhejna idempotent hai.
+
+Order hi safety rule hai: pehle blobs, phir metadata commit. Commit optimistic locking use karta hai: update tabhi ho jab version base version hi ho. Doosra device pehle commit kar chuka ho toh zero rows milte hain aur conflict hota hai. Safe default dono rakhna hai: local edit conflict copy ban jaaye. Last-write-wins ek edit chupke se mita deta hai; real-time documents ko CRDT chahiye.
+
+Download chunks ko order mein stream karta hai, isliye 5 GB file RAM mein nahi aati. Rename sirf metadata chhoota hai. Delete reference counts ghataata hai; blob sirf zero par hat-ta hai, background collector se grace period ke baad, jo orphan blobs bhi saaf karta hai.
+
+### Trade-offs
+
+| Chunav | Fayda | Kharcha | Kab chunein |
+| --- | --- | --- | --- |
+| Chhote chunks (64 KB) | Chhota edit kam bhejta hai | Zyada requests aur metadata rows | Text-heavy, edit-heavy sync |
+| Bade chunks (16 MB) | Kam requests, chhota manifest | Chhota edit zyada bhejta hai | Zyadaatar poori-file uploads |
+| Content-defined chunking | Insertion sab nahi khiskaata | CPU kharcha, alag sizes | Delta sync ki quality matter kare |
+| Global dedup | Sabse zyada storage bachat | Maujoodgi ka pata, per-user encryption nahi | Public ya shared content |
+| Conflict copy | Koi edit nahi khota | User ko haath se merge karna padta hai | Binary files, offline edits |
+
+Kaunsa chunein? 4 MB chunks aur conflict copies se shuru karo; insertion-heavy edits dikhein toh content-defined chunking lo.
+
+### Failure modes aur bachaav
+
+Blob upload poora hone se pehle metadata publish ho jaaye toh readers missing bytes par jaate hain: corrupt file. Bachaav upar wala order hai; ulta fail sirf orphan blob chhodta hai jo collector saaf kar deta hai.
+
+Reference-count race shared chunk ko tab mita sakta hai jab doosri file use point kar rahi ho. Bachaav: counts metadata transaction ke andar ghatao, aur collector grace period ke baad recheck karke hi mitaye.
+
+Client ki galat ghadi conflict tay nahi karni chahiye. Bachaav: server ke diye versions aur base-version check tay karein ki pehle kaun commit hua, client timestamps kabhi nahi.
+
+Aadha upload hamesha ke liye chhod diya jaaye toh storage waste hota hai. Bachaav: upload sessions expire karo, aur bina reference wale chunks grace period, jaise 24 ghante, ke baad saaf karo.
+
+Metadata database hot spot banta hai kyunki har sync use chhoota hai. Bachaav: metadata ko owner se shard karo, manifests cache karo, aur chunk bytes usmein rakho hi mat.
 
 ## Example
 
-Brute tarika hai har chhote edit pe poori 10 MB file dubara upload karna, ya bytes ko seedhe database BLOB column mein rakhna. Network bandwidth waste hoti hai aur DB backup slow ho jaata hai.
+### Estimation: chunks, metadata, dedup
 
-Better tarika hai file ko 4 MB chunks mein todna (`ceil(10M / 4M) = 3` chunks) aur blob store mein rakhna, par bina hash check ke saare chunks dubara bhejna ya blob upload se pehle metadata commit kar dena.
+Chunk count ceiling formula se: (10,000,000 + 4,000,000 − 1) / 4,000,000 = 3. Do chunks sirf 8 MB rakhte hain, aakhri 2 MB ko teesra chahiye. 64 KB chunks se 157 chunks bante hain: lagbhag 15.7 KB manifest, 300 bytes ke mukable, aur 157 requests.
 
-Optimal tarika hai 4 MB chunking ke saath delta sync (hash comparison), pre-signed blob upload pehle, aur versioned metadata commit baad mein.
+Delta bachat: ek badla 4 MB chunk 10 MB ki jagah jaata hai, 60% bachat. 40 Mbps link par 4 MB lagbhag 0.8 second leta hai (32 megabits / 40), poori file ke lagbhag 2 second ke mukable.
 
-:::diagram
-title: Ek badla chunk upar jaata hai
-caption: Client sirf badla hua chunk blob store pe bhejta hai, aur put safal hone ke baad hi metadata row naya version publish karti hai.
-lane: client | metadata row | blob store
-:::
+Scale: 10 million users × 200 files = 2 billion files. Har file ke lagbhag 500 bytes metadata se metadata lagbhag 1 TB hai: shard ho sakta hai, aur bytes ke saamne chhota hai. Har user 5 GB rakhe toh logical data 50 PB; 30% dedup bachat se 35 PB unique bachta hai, replication overhead se pehle.
 
-Metadata schema file aur uske ordered chunks ko alag tables mein rakhta hai:
+Metadata schema files aur unke ordered chunks ko alag rakhta hai:
 
 ```sql illustrative
 CREATE TABLE files (
-  file_id     UUID PRIMARY KEY,
-  owner_id    UUID NOT NULL,
-  name        TEXT NOT NULL,
-  version     INT NOT NULL,
-  updated_at  TIMESTAMPTZ NOT NULL
+  file_id UUID PRIMARY KEY,
+  owner_id UUID NOT NULL,
+  name TEXT NOT NULL,
+  version INT NOT NULL
 );
-
 CREATE TABLE file_chunks (
-  file_id     UUID REFERENCES files(file_id),
+  file_id UUID REFERENCES files(file_id),
   chunk_index INT NOT NULL,
-  chunk_hash  TEXT NOT NULL,
-  blob_key    TEXT NOT NULL,
+  chunk_hash TEXT NOT NULL,
   PRIMARY KEY (file_id, chunk_index)
 );
 ```
 
-Client aur metadata service ke beech delta sync manifest contract aisa dikhta hai:
+### Code mein chunking aur delta sync
 
-```json
-{
-  "file_id": "f_101",
-  "base_version": 3,
-  "local_hashes": ["h1", "h9", "h3", "h4"],
-  "remote_hashes": ["h1", "h2", "h3", "h4"],
-  "upload_required_indexes": [1]
+Pehle andaaza lagao: kaun se chunk indexes upload honge, aur kitne bytes?
+
+```java ChunkDeltaDemo.java run
+// Chunk a 10 MB file and upload only the changed chunk.
+public class ChunkDeltaDemo {
+    public static void main(String[] args) {
+        long fileBytes = 10_000_000;
+        long chunkBytes = 4_000_000;
+        long count = (fileBytes + chunkBytes - 1) / chunkBytes;
+        System.out.println("chunks: " + count);
+        String[] remote = {"h1", "h2", "h3"};
+        String[] local = {"h1", "h9", "h3"};
+        long uploaded = 0;
+        for (int i = 0; i < count; i++) {
+            long size = Math.min(chunkBytes, fileBytes - i * chunkBytes);
+            System.out.println("chunk " + i + " size " + size);
+            if (!local[i].equals(remote[i])) {
+                System.out.println("upload chunk " + i + " (" + local[i] + ")");
+                uploaded += size;
+            }
+        }
+        System.out.println("uploaded " + uploaded + " of " + fileBytes + " bytes");
+        System.out.println("saved " + (fileBytes - uploaded) * 100 / fileBytes + "%");
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Chunk count | 10,000,000 B file / 4,000,000 B chunk | 3 chunks (2 full + 1 partial 2 MB) |
-| Delta upload | 4 chunks, 1 hash differs (`h9 != h2`) | 1 chunk uploaded (75% bandwidth saved) |
-| Metadata row size | 500 B per file | 5 GB for 10M files |
-| Upload latency (1 chunk) | 4 MB over 40 Mbps link | ~800 ms vs ~2,000 ms full file |
+**Expected output**
+
+```output
+chunks: 3
+chunk 0 size 4000000
+chunk 1 size 4000000
+upload chunk 1 (h9)
+chunk 2 size 2000000
+uploaded 4000000 of 10000000 bytes
+saved 60%
+```
+
+### Code mein dedup aur reference counts
+
+File A ke chunks h1, h2, h3 hain (4, 4, 2 MB). File B h1 aur h2 share karti hai aur h7 (4 MB) jodti hai. A delete karne se pehle aur baad ka stored size andaaza lagao.
+
+```java DedupDemo.java run
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+// Identical chunks are stored once; refcounts protect sharing.
+public class DedupDemo {
+    public static void main(String[] args) {
+        Map<String, Integer> sizeMb = new LinkedHashMap<>();
+        Map<String, Integer> refs = new LinkedHashMap<>();
+        String[][] files = {{"h1", "h2", "h3"}, {"h1", "h2", "h7"}};
+        int[] sizes = {4, 4, 2, 4, 4, 4};
+        int logical = 0;
+        int s = 0;
+        for (String[] file : files) {
+            for (String hash : file) {
+                logical += sizes[s];
+                sizeMb.putIfAbsent(hash, sizes[s]);
+                refs.merge(hash, 1, Integer::sum);
+                s++;
+            }
+        }
+        int stored = sizeMb.values().stream().mapToInt(Integer::intValue).sum();
+        System.out.println("logical MB: " + logical);
+        System.out.println("unique stored MB: " + stored);
+        System.out.println("refcounts: " + refs);
+        for (String hash : files[0]) {
+            int left = refs.merge(hash, -1, Integer::sum);
+            if (left == 0) System.out.println("delete A -> removed chunk " + hash);
+        }
+        int after = 0;
+        for (String hash : sizeMb.keySet()) {
+            if (refs.get(hash) > 0) after += sizeMb.get(hash);
+        }
+        System.out.println("stored after delete MB: " + after);
+    }
+}
+```
+
+**Expected output**
+
+```output
+logical MB: 22
+unique stored MB: 14
+refcounts: {h1=2, h2=2, h3=1, h7=1}
+delete A -> removed chunk h3
+stored after delete MB: 12
+```
 
 ## Dry run
 
-Maan lo user 10 MB ki file edit karta hai jisse chunk index 1 ka hash `h2` se `h9` badalta hai. Client metadata service ko `local_hashes` bhejta hai. Server `remote_hashes` se compare karke sirf index `1` upload karne ko kehta hai. Client pehle `h9` blob store mein `PUT` karta hai. Put `200 OK` aane par client metadata service ko `base_version: 3` ke saath commit bhejta hai; `files.version` `4` ho jaata hai aur `file_chunks` index `1` update ho jaata hai.
+ChunkDeltaDemo mein ceiling formula 3 chunks deta hai: 4,000,000, 4,000,000 aur 2,000,000 bytes. Local hashes h1, h9, h3 ko remote h1, h2, h3 se compare karne par sirf index 1 alag hai, isliye sirf wahi 4 MB chunk jaata hai. Upload 10,000,000 mein se 4,000,000 bytes, 60% bachat.
+
+DedupDemo mein A 10 MB aur B 12 MB hai, logical size 22 MB. Unique chunks 4 + 4 + 2 + 4 = 14 MB store karte hain. A delete karne se sirf h3 hat-ta hai; shared h1 aur h2 bache rehte hain, 12 MB bachta hai, theek B ka size.
 
 ## Common mistakes
 
-- Ek chunk badalne par poori 10 MB file dubara upload kar dena.
-- Blob `PUT` safal hone se pehle chunk ID metadata mein publish kar dena.
-- Do offline clients ke conflict mein ek edit ko chupke overwrite kar dena.
-- 10,000,000 bytes ke liye 2 chunks kaafi maan lena (2 chunks sirf 8,000,000 bytes rakhte hain).
+- Blob upload safal hone se pehle chunk hash metadata mein publish karna, dangling pointers banana.
+- Chupke se last-write-wins use karna, jisse ek offline edit doosre ko mita de.
+- Insertion se boundaries khisakne ki soche bina fixed-size chunking rakhna.
+- Ek file delete hone par deduplicated chunk mita dena, use share karne wali har file todna.
+- Presigned direct upload ki jagah chunk bytes app servers se proxy karna.
+- Conflict ke liye server versions ki jagah client timestamps par bharosa karna.
 
 ## Summary
 
-- **Chunking.** Ceiling formula `(bytes + chunk - 1) / chunk` se 10 MB file ko 4 MB chunks mein 3 tukde chahiye.
-- **Delta sync.** Local aur remote chunk hashes compare karke sirf badle hue chunks upload hote hain.
-- **Dual storage.** Chhoti metadata rows SQL DB mein aur bade raw bytes blob storage mein rehte hain.
-- **Put before publish.** Pehle blob upload karo, phir metadata row mein chunk ID aur naya version commit karo.
-- **Offline conflicts.** Offline edits queue hoti hain aur version mismatch par conflict copy rakhi jaati hai.
+- **Chunk karo, phir hash.** 4 MB chunks mein 10 MB file 3 chunks hai; content hashes unke naam hain aur dedup dete hain.
+- **Delta sync farq bhejta hai.** Ek badla chunk 10 MB ki jagah 4 MB bhejta hai, 60% bachat, aur upload chunk-by-chunk resume hota hai.
+- **Metadata aur bytes alag rehte hain.** Chhoti badalti rows database mein, bade na-badalne wale chunks blob storage mein; 2 billion files par lagbhag 1 TB metadata.
+- **Pehle blobs, aakhir mein metadata.** Chunks upload karo, phir base-version check ke saath commit karo; fail hone par orphan blob bachta hai, corrupt file nahi.
+- **Conflict mein dono edits bachte hain.** Version mismatch par conflict copy banti hai, chupke overwrite nahi, aur reference counts shared chunks ko zinda rakhte hain.
+
+Agla chapter video-streaming hai, jahan media ko waise hi segments mein kaat-te hain jaise yahan file ko chunks mein kaata.
 
 ## Practice
 
-1. 10,000,000 bytes aur 4,000,000 byte chunk size pe 2 ke bajaye 3 chunks kyun chahiye?
+1. 26 MB file 8 MB chunks use karti hai. Kitne chunks, aur unke sizes kya hain?
 
 :::answer
-Do chunks sirf 8,000,000 bytes rakhte hain. Bache hue 2,000,000 bytes ke liye teesra partial chunk zaroori hai, jo `(bytes + chunk - 1) / chunk` formula deta hai.
+26 / 8 ka ceiling 4 chunks hai: 8, 8, 8 aur 2 MB. Teen chunks sirf 24 MB rakhte hain, isliye aakhri 2 MB ko chautha chahiye.
 :::
 
-2. Agar local hashes `[1, 9, 8, 4]` aur remote `[1, 2, 3, 4]` hon, to kitne chunks upload honge?
+2. Local hashes [a, b, x, d, y] aur remote [a, b, c, d, e] hain. Har chunk 4 MB hai. Kitna upload hoga?
 
 :::answer
-2 chunks (index 1 aur index 2), kyunki sirf unhi dono positions ke hashes remote se alag hain.
+Index 2 aur 4 alag hain, isliye 2 chunks jaayenge: 2 × 4 MB = 8 MB. Baaki teen chunks waise ke waise reuse honge.
 :::
 
-3. Metadata row commit karne se pehle blob `PUT` kyun zaroori hai?
+3. Ek service mein 3 million files hain, har ek ka metadata lagbhag 600 bytes. Metadata kitna bada hai?
 
 :::answer
-Agar metadata pehle commit ho aur blob `PUT` fail ho jaaye, to reader missing chunk maangega aur file corrupt dikhegi. Ulta order sirf orphan blob chhodta hai jo GC se saaf ho sakta hai.
+3,000,000 × 600 bytes = 1,800,000,000 bytes, lagbhag 1.8 GB. File bytes ke saamne chhota hai, isiliye metadata aur blobs alag scale hote hain.
+:::
+
+4. File ke bilkul shuru mein ek byte jod diya jaaye. Fixed-size chunking mein kya hoga, aur theek kya karega?
+
+:::answer
+Har boundary ek byte khisak jaayegi, lagbhag har hash badal jaayega, aur delta sync lagbhag poori file dubara bhejega. Content-defined chunking theek karta hai: boundaries content ke peeche chalti hain, insertion ke baad phir mil jaati hain, aur zyadaatar chunks wahi rehte hain.
 :::
 
 ## Interview Q&A
 
 :::qa
-Chunk count 3 kaise nikalta hai?
+Chunk count kaise nikaalte hain?
 ---
-File 10,000,000 bytes hai aur chunk 4,000,000 bytes. Integer division 2 deta hai jo 2,000,000 bytes chhod deta hai. Ceiling formula `(bytes + chunk - 1) / chunk` se `13,999,999 / 4,000,000 = 3` chunks milte hain.
+Bolo: "Main ceiling formula use karta hoon, (bytes + chunk − 1) / chunk. 4 MB chunks ke saath 10 MB par yeh 3 deta hai, kyunki do chunks sirf 8 MB rakhte hain aur aakhri 2 MB ko apna chunk chahiye."
 :::
 
 :::qa
 Delta sync poori file kyun nahi bhejta?
 ---
-Har chunk ka cryptographic hash uske bytes ka fingerprint hota hai. Client sirf wahi chunk upload karta hai jiska local hash remote manifest se alag ho, baaki unchanged chunks reuse hote hain.
+Bolo: "Har chunk ka content hash hota hai, isliye client aur server pehle hash lists compare karte hain. Sirf alag hash wale chunks jaate hain; baaki reuse hote hain. 10 MB file mein ek badla 4 MB chunk 60 percent upload bachaata hai."
 :::
 
 :::qa
-Metadata aur blob bytes alag stores mein kyun rakhte hain?
+Metadata aur blob storage alag kyun rakhte hain?
 ---
-Metadata chhota hai aur naam, owner, aur version pe baar-baar query aur update hota hai, jo SQL DB ke liye fit hai. Blob bytes bade aur immutable hote hain, jo S3 jaise object store mein saste padte hain.
+Bolo: "Metadata chhota, badalne wala aur query hone wala hai, isliye database mein fit hai. Chunk bytes bade aur na-badalne wale hain, isliye object storage mein. Dono mila do toh backup woh gigabytes uthayega jo kabhi query nahi hote."
 :::
 
 :::qa
-Put-before-publish order kyun zaroori hai?
+Metadata commit se pehle blobs kyun upload karte hain?
 ---
-Blob upload aur metadata commit alag network calls hain. Pehle blob upload karne se kabhi dangling pointer nahi banta; agar baad mein DB commit fail ho to orphan blob background garbage collection se delete ho jaata hai.
+Bolo: "Metadata pehle commit ho aur blob upload fail ho jaaye toh readers missing bytes par jaakar corrupt file dekhte hain. Blobs pehle bhejne se sabse bura fail orphan blob hota hai, jise garbage collection surakshit saaf kar deta hai."
 :::
 
 :::qa
-Offline edits aur conflict kaise handle karte ho?
+Offline edits aur conflict kaise sambhalte hain?
 ---
-Offline client badle hue chunks local queue mein rakhta hai aur reconnect pe upload karta hai. Agar server pe `base_version` aage badh chuka ho, to overwrite karne ke bajaye conflict copy banai jaati hai.
+Bolo: "Client badle chunks queue karke base version par commit karta hai. Server version aage badh chuka ho toh check fail hota hai aur dono edits conflict copy mein rehte hain. Chupke overwrite kaam mita deta hai."
 :::
 
 :::qa
-Pre-signed URLs upload path ko kaise scale karti hain?
+Presigned URLs upload ko scale kaise karti hain?
 ---
-App server ke through 4 MB chunks proxy karne ke bajaye metadata service ek short-lived pre-signed URL deti hai, jisse client bytes seedhe object storage pe upload karta hai.
+Bolo: "Metadata service permission check karke har chunk ke liye short-lived signed URL deti hai. Bytes phir client se seedha blob storage jaate hain, app servers gigabytes proxy nahi karte. Resume bhi aasan hota hai: poochho kaun se hashes missing hain, sirf wahi bhejo."
 :::
 
 :::qa
-Content-addressable storage (CAS) ka fayda kya hai?
+Content-hash deduplication kya deta hai, aur kharcha kya hai?
 ---
-Jab blob key chunk ke SHA-256 hash pe banti hai, to do alag users ya versions ke identical chunks ek hi blob share kar sakte hain (deduplication), jisse storage bachta hai.
+Bolo: "Files ya users ke beech ek jaise chunks ek baar store hote hain, reference counts ke saath; mere example mein 22 MB logical 14 MB stored bana. Kharcha privacy hai: global dedup bata sakta hai ki chunk maujood hai, aur per-user encryption dedup khatam kar deta hai."
 :::
 
 :::qa
-Orphan blobs ko clean kaise karte hain?
+Orphan blobs saaf kaise hote hain?
 ---
-Ek periodic garbage-collection job un blobs ko mark karti hai jinhe koi active metadata version reference nahi karta, aur grace period (jaise 24 hours) ke baad delete kar deti hai.
+Bolo: "Collector bina reference wale blobs grace period, jaise 24 ghante, ke baad mita deta hai. Grace period raaste mein hue commits ko bachaata hai. Wahi job chhode hue sessions bhi saaf karta hai."
 :::
 
 :::qa
-Chunk size bahut chhota ya bahut bada rakhne ka trade-off kya hai?
+Chunk size kaise chunte hain?
 ---
-Bahut chhota chunk (e.g. 64 KB) metadata rows aur HTTP requests badha deta hai. Bahut bada chunk (e.g. 64 MB) chhote edit pe zyada bytes upload karwata hai. 4 MB ek balanced default hai.
+Bolo: "Chhote chunks delta sync ko bareek karte hain lekin requests aur manifest rows badha dete hain; 64 KB chunks 10 MB file ko 157 chunks bana dete hain. Bade chunks ulta karte hain. Main 4 MB ke aas-paas shuru karke edit aur upload stats se badalta hoon."
 :::
 
 :::qa
-Compression aur encryption kahan hone chahiye?
+Pehle compress ya encrypt?
 ---
-Client pehle chunk ko compress karta hai (bandwidth bachane ke liye) aur phir encrypt karta hai, kyunki encrypted bytes random dikhte hain aur compress nahi hote.
+Bolo: "Pehle compress, phir encrypt. Encrypted bytes random dikhte hain aur lagbhag compress nahi hote, isliye pehle encrypt karna bachat waste karta hai. Download par order ulta hota hai: decrypt, phir decompress."
 :::
 
 :::qa
-Badi file download karte waqt memory kaise bachate hain?
+Badi file memory khatam kiye bina kaise download karte hain?
 ---
-Reader metadata se chunk IDs ki list leta hai aur chunks ko sequential order mein stream karta hai instead of poori file RAM mein load karne ke.
+Bolo: "Metadata se ordered chunk list padho aur chunks ek-ek karke client ko stream karo. File kitni bhi badi ho, memory ek chunk ke aas-paas rehti hai. Range requests seek ke liye sirf zaroori chunks la sakti hain."
 :::
 
 :::qa
-Optimistic locking metadata update mein kaise kaam karti hai?
+Optimistic locking lost updates kaise rokta hai?
 ---
-SQL update `WHERE file_id = $1 AND version = $2` check karta hai. Agar do clients saath version 3 se commit karein, to ek jeetega aur doosre ko `0 rows updated` conflict milega.
+Bolo: "Update mein expected version hota hai: update tabhi ho jab version base version ke barabar ho. Do clients version 3 se race karein toh ek safal hota hai aur doosra zero rows se milta hai. Zero rows hi conflict ka signal hai, chhupane wali error nahi."
 :::
 
 :::qa
 File rename karne par chunks dubara upload hote hain kya?
 ---
-Nahi. Rename sirf metadata row mein `name` column aur `version` badalta hai; `file_chunks` aur blob storage bilkul untouched rehte hain.
+Bolo: "Nahi. Rename sirf metadata row mein naam aur version badalta hai. Chunk hashes aur blobs chhue nahi jaate, aur yahi wajah hai ki metadata aur bytes alag store hote hain."
 :::
 
 :::qa
-Real-time sync notification clients tak kaise pahunchti hai?
+Doosre devices ko badlaav ka pata kaise chalta hai?
 ---
-Metadata commit ke baad server ek event publish karta hai aur connected clients ko WebSocket ya long-polling se notify karta hai, jisse woh naya manifest pull kar lein.
+Bolo: "Commit ke baad server event publish karta hai; clients ko WebSocket ya long-polling se khabar milti hai. Woh naya manifest laakar sirf badle chunks sync karte hain. Offline devices version se catch up karte hain."
 :::
 
 :::qa
-Chunk deduplication ke saath delete kaise safe rehta hai?
+Deduplication ke saath delete surakshit kaise rehta hai?
 ---
-Reference counting ya mark-and-sweep GC use hota hai taaki ek user ke delete karne par shared chunk tab tak na mite jab tak kisi aur file ka version use point kar raha ho.
+Bolo: "File delete karna blobs seedha mitane ki jagah reference counts ghataata hai. Chunk tabhi hat-ta hai jab count zero ho jaaye, grace period aur recheck ke baad. Mere demo mein file A delete karne se sirf h3 hata; shared chunks file B ke liye bache rahe."
 :::
 
 ## Problems
 
-Ab yeh padho. Yeh AWS, PostgreSQL, HTTP, MDN, aur Redis ke pages hain jin pe yeh course khada hai.
+Is chapter ke peeche ke official docs:
 
 1. [Amazon S3 multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
 2. [Amazon S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html)
 3. [PostgreSQL transactions and locking](https://www.postgresql.org/docs/current/mvcc-intro.html)
-4. [HTTP Range requests (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-range-requests)
+4. [HTTP range requests (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-range-requests)
 5. [MDN HTTP conditional requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests)
-6. [Redis Pub/Sub notifications](https://redis.io/docs/latest/develop/pubsub/)
+6. [Redis Pub/Sub](https://redis.io/docs/latest/develop/pubsub/)
