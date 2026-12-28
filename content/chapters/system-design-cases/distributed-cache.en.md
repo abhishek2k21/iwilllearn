@@ -5,6 +5,10 @@ section: system-design-cases
 description: "Fifty thousand gets of 1000 bytes are 50 MB/s. Key 42 with 4 nodes lands on node 2."
 tags: ["distributed-cache","hash","replica"]
 code: none
+interview:
+  prompt: "Design a distributed cache in 90 seconds: 50,000 gets per second of 1 KB values across 4 nodes. How are keys placed, what happens when a node dies, and what bandwidth are you moving?"
+  junior: "We use hash of key modulo number of nodes to decide server. If node dies, keys move to other nodes. Cache is in memory so it will handle load easily without database."
+  senior: "50,000 gets of 1000 bytes is 50 MB per second, so bandwidth, not just CPU, sizes the nodes. Consistent hashing places keys so losing one of four nodes remaps roughly a quarter of keys, not all of them like modulo would; key 42 landing on node 2 is the kind of example I would trace. Misses fall back to the database with stampede protection."
 ---
 
 ## Why it matters

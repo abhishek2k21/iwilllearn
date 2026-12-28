@@ -6,6 +6,10 @@ description: Ek payment key ek hi baar likhi jaati hai, aur dues us student ki u
 tags: [project, fee-ledger]
 template: guide
 code: none
+interview:
+  prompt: "Explain your fee ledger project in 90 seconds: a payment callback retries three times with the same key. How many ledger entries appear, and how do you compute what a student still owes?"
+  junior: "Payment is saved in database and if callback comes again we check amount and student. Dues we calculate by adding all fees and subtracting payments whenever student opens the page."
+  senior: "The payment key is unique in the ledger, so three retries with the same key write exactly one entry and the retries return the original result. Dues are not a stored balance I keep updating; they are the sum of that student's unpaid rows, so the number can always be re-derived and audited row by row."
 ---
 
 ## Why it matters

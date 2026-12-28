@@ -5,6 +5,10 @@ section: system-design-cases
 description: "Drivers report location on a grid. A match reads nearby cells, then one conditional assign."
 tags: ["ride-hailing","geo","match"]
 code: none
+interview:
+  prompt: "Design ride hailing matching in 90 seconds: drivers report location every few seconds, a rider requests, and two riders want the same nearest driver. Cover the grid, the match and the assignment."
+  junior: "Driver location is saved in database and we query nearest driver using distance formula. Then assign driver to rider and send notification, other rider will get next nearest driver."
+  senior: "Drivers update location into a geospatial grid, so matching reads only nearby cells instead of scanning every driver. Candidates are ranked by distance or ETA, then assignment is a conditional update on the driver row: one rider wins, the other immediately rematches to the next driver instead of waiting on a lock."
 ---
 
 ## Why it matters

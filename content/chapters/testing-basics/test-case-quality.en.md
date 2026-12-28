@@ -6,6 +6,10 @@ description: "A useful case has a title that names the behaviour, short steps, a
 tags: ["test-case", "expected", "atomic"]
 code: none
 template: concept
+interview:
+  prompt: "Your test cases pass review but new joiners cannot execute them. In 90 seconds: what makes a case useful, from title to expected result?"
+  junior: "Test case should have steps and expected result. If title is Test login and steps are written, anyone can execute it."
+  senior: "The title states behaviour, e.g. login with expired password shows reset link, steps are short and ordered, and the expected result is judgeable by another person without asking me. One case checks one behaviour, so a failure names one defect instead of three. I include the exact data and preconditions; the trade-off is writing time up front, repaid when execution, automation, and audits reuse the case without tribal knowledge."
 ---
 
 ## Why it matters

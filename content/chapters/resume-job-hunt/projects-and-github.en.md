@@ -5,6 +5,10 @@ section: resume-job-hunt
 code: none
 description: "The README says what it does, how to run it, and what I would not do again The README says what it does, how to run it, and what you would not do again. One project you can run in fifteen minutes. Do not keep a tutorial clone. Put run steps in the README."
 tags: [job-hunt, career, english]
+interview:
+  prompt: "In 90 seconds, pitch one GitHub project you would show an interviewer: what it does, how they can run it, and one thing you would not do again. Say why a tutorial clone fails this test."
+  junior: "I have many projects on GitHub from tutorials like todo app and weather app. Interviewer can see my repositories and code. I learned many technologies from these projects during my practice."
+  senior: "I show one project I can run live in fifteen minutes, with a README that says what it does, how to run it, and what I would not do again. A tutorial clone collapses under the first why question; one owned project with a stated mistake proves I made real decisions."
 ---
 
 ## Introduction

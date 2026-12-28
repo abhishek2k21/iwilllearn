@@ -5,6 +5,10 @@ section: system-design-cases
 description: "Accept the message, queue the inbox write, and count unread as latest minus cursor."
 tags: ["chat","inbox","cursor"]
 code: none
+interview:
+  prompt: "Design a chat system in 90 seconds: a message is sent to an offline user, then they open the app on two devices. Cover delivery, ordering and how unread count is computed."
+  junior: "Message is saved in database and pushed through websocket. If user offline, when he comes online we send pending messages. Unread count we maintain as counter and increase on each message."
+  senior: "I accept the message, persist it, then queue the inbox write so send stays fast. Each conversation has a per-user read cursor, and unread is latest sequence minus cursor, not a counter that drifts across two devices. Offline users pull from their cursor on reconnect, which also gives ordering per conversation."
 ---
 
 ## Why it matters

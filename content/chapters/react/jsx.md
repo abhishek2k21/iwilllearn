@@ -5,6 +5,10 @@ section: react
 code: js
 description: "JSX JavaScript ke andar tags hain. Compiler unhe element call banata hai. Curly braces expression ke liye hain. Yeh lesson call ko Node mein dikhata hai."
 tags: [react, jsx, create-element, expression]
+interview:
+  prompt: "A new hire asks why JSX needs one root element, className instead of class, and braces for expressions. In 90 seconds: what does JSX compile to, and which mistakes does that explain?"
+  junior: "JSX lets us write HTML inside JavaScript. We use className because class is reserved, and curly braces for variables inside the markup."
+  senior: "JSX compiles to element-creation calls, so a component returns one tree; fragments group siblings without adding DOM nodes. Attributes follow JavaScript naming, hence className and htmlFor, and braces embed expressions, not statements, so if and for do not belong inside. Trade-off: JSX mixes markup with logic, which is productive once you see it as function calls, and confusing if you treat it as HTML strings."
 ---
 
 ## Introduction

@@ -6,6 +6,10 @@ description: "WebDriverWait tab tak rukta hai jab tak fee dikhe. Thread.sleep fi
 tags: ["wait", "timeout", "selenium"]
 code: none
 template: concept
+interview:
+  prompt: "A fee label appears after an API call and the test reads it too early. In 90 seconds: why is WebDriverWait the right tool and Thread.sleep the wrong one?"
+  junior: "We will add Thread.sleep of five seconds before reading fee. It is simple and gives enough time for page to load fully."
+  senior: "Sleep waits a fixed gap regardless of the page: too short on a slow runner, wasted seconds on a fast one, and it proves nothing about readiness. WebDriverWait polls a condition, fee visible not merely present in the DOM, and proceeds as soon as it holds, failing with a clear timeout if it never does. I keep timeouts bounded, around 10 seconds, because a 60-second wait hides a genuinely broken page behind a slow test."
 ---
 
 ## Why it matters

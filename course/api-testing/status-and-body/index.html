@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=status">status</a> <a class="tag" href="../../../search/?tag=body">body</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">An order endpoint returns 200 with state draft when the test expected paid. In 90 seconds: why is asserting status alone dangerous, and how do you structure the two checks?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Status 200 means API is working fine. If state is draft, that is backend logic issue, we will check manually and raise bug if needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Status answers whether the call was accepted; body answers whether the business result is right, so I assert both on every response with a matcher per path. A 200 carrying draft fails the paid assertion, which is exactly the silent-corruption case status-only suites miss. I keep expected values from the test's own setup data, not copied from a previous response, otherwise the test just agrees with whatever the server said.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-do-sawal-ek-response">Do sawal, ek response</a></li><li><a href="#hi-har-path-apna-matcher-rakhta-hai">Har path apna matcher rakhta hai</a></li><li><a href="#hi-draft-paid-ke-assert-ko-fail-karta-hai">Draft, paid ke assert ko fail karta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Status 200 akela green dikhta hai, aur body ka state draft reh sakta hai. Server ne request accept kar li, par card abhi paid nahi hua. Sirf number assert karoge to galat state pass ban jaati hai. Name Meera aur fee 40 bhi usi response ke facts hain. Asli job mein 200 ke peeche galat state chhup jaati hai, isliye ticket pehle number likhta hai aur phir field. Interviewer poochta hai ki 200 poora pass kyun nahi hai.</p>
@@ -216,10 +236,30 @@ Expected: paid
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=status">status</a> <a class="tag" href="../../../search/?tag=body">body</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">An order endpoint returns 200 with state draft when the test expected paid. In 90 seconds: why is asserting status alone dangerous, and how do you structure the two checks?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Status 200 means API is working fine. If state is draft, that is backend logic issue, we will check manually and raise bug if needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Status answers whether the call was accepted; body answers whether the business result is right, so I assert both on every response with a matcher per path. A 200 carrying draft fails the paid assertion, which is exactly the silent-corruption case status-only suites miss. I keep expected values from the test's own setup data, not copied from a previous response, otherwise the test just agrees with whatever the server said.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-two-questions-one-response">Two questions, one response</a></li><li><a href="#en-each-path-keeps-its-own-matcher">Each path keeps its own matcher</a></li><li><a href="#en-draft-fails-the-assert-that-expects-paid">Draft fails the assert that expects paid</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Status 200 looks green on its own, and the body state can still be draft. The server accepted the request, but the card is not paid yet. If you assert only the number, the wrong state becomes a pass. The name Meera and the fee 40 are facts in that same response. Where you'll see this in a real job, a wrong state hides behind a 200, so the ticket writes the number first and then the field. An interviewer asks why 200 is not the whole pass.</p>

@@ -6,6 +6,10 @@ description: "Decision table conditions aur har combination ka action likhti hai
 tags: ["decision-table", "conditions", "actions"]
 code: none
 template: concept
+interview:
+  prompt: "Discount logic depends on member status and coupon validity, and cases keep being missed. In 90 seconds: how does a decision table guarantee coverage?"
+  junior: "I will write test cases for member with coupon and non-member without coupon. These are main scenarios users will mostly use."
+  senior: "Two yes-no conditions make four combinations, and the table forces a row and an expected action for each, so member-without-coupon cannot hide inside a paragraph. Rows with identical actions can merge, and impossible combinations are marked, not silently dropped. I add a third condition only when it changes the action, since each condition doubles rows; the table is the coverage proof a reviewer can audit in one glance."
 ---
 
 ## Why it matters

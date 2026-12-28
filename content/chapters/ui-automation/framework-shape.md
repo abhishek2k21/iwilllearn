@@ -6,6 +6,10 @@ description: "Chhota framework char folders hai: pages, tests, data, aur config.
 tags: ["framework", "folders", "config"]
 code: none
 template: concept
+interview:
+  prompt: "UI tests are scattered with locators, data, and tokens copied into every class. In 90 seconds: how do you shape a small framework so one change touches one place?"
+  junior: "We will create folders for tests and keep everything in test classes. Framework is only needed for big projects with many testers."
+  senior: "Four folders answer four questions: pages hold locators and actions, tests hold assertions, data holds inputs, config holds environment values, and secrets come from environment variables, never git. A locator change then edits one page class, not twenty tests. I keep it deliberately small; page objects only for screens actually reused, because an over-built framework costs more to maintain than the tests it serves."
 ---
 
 ## Why it matters

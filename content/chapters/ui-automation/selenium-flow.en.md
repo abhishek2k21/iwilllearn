@@ -6,6 +6,10 @@ description: "One class opens a session, loads a URL, clicks a button, checks th
 tags: ["selenium", "flow", "assert"]
 code: none
 template: concept
+interview:
+  prompt: "Walk me through one Selenium test from session open to close. In 90 seconds: what order do steps run in, and how do you guarantee cleanup on failure?"
+  junior: "We open browser, do actions, check text and close browser at end. If test fails in middle, browser stays open for debugging."
+  senior: "The order is fixed: open session, load URL, find and click, read visible text with getText, assert, then quit. quit sits in finally so a failed assertion still closes the session instead of leaking browser processes on the CI agent. Pass is one assertion holding; fail is an exception with the expected and actual text. Leaving browsers open for debugging is a local choice, never the CI default."
 ---
 
 ## Why it matters

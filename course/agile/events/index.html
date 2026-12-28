@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=scrum">scrum</a> <a class="tag" href="../../../search/?tag=standup">standup</a> <a class="tag" href="../../../search/?tag=retro">retro</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Standups run 45 minutes as status reporting to a manager. In 90 seconds: walk the scrum events and fix the standup.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Events are sprint planning, daily standup, sprint review and retrospective. Standup is 15 minutes, team shares progress and blockers. It is for team coordination, not status report to manager.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Planning sets the sprint goal, the daily standup is a 15-minute team sync on progress toward that goal and blockers, the review inspects the working slice with stakeholders, and the retro changes one habit. A 45-minute status novel means people report upward instead of helping each other, so blockers surface a day late.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-planning-sprint-set-karti-hai">Planning sprint set karti hai</a></li><li><a href="#hi-standup-blocker-hai-novel-nahi">Standup blocker hai, novel nahi</a></li><li><a href="#hi-review-slice-dikhati-hai">Review slice dikhati hai</a></li><li><a href="#hi-retro-ek-habit-badalta-hai">Retro ek habit badalta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Char meetings ek jaisi lagti hain jab har ek ka kaam likha na ho. Planning status ban jati hai, standup novel ban jata hai, aur retro shikayaton ki list ban jati hai. Interviewer poochta hai ki standup mein kya bolna hai aur retro mein kitne changes nikalne hain. Asli job mein planning refund status ko is sprint ka goal banati hai, standup atke hue test account ko naam deti hai, review page dikhati hai, aur retro agle sprint ke liye ek habit likhti hai.</p>
@@ -177,10 +197,30 @@ retro: ten minutes</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=scrum">scrum</a> <a class="tag" href="../../../search/?tag=standup">standup</a> <a class="tag" href="../../../search/?tag=retro">retro</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Standups run 45 minutes as status reporting to a manager. In 90 seconds: walk the scrum events and fix the standup.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Events are sprint planning, daily standup, sprint review and retrospective. Standup is 15 minutes, team shares progress and blockers. It is for team coordination, not status report to manager.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Planning sets the sprint goal, the daily standup is a 15-minute team sync on progress toward that goal and blockers, the review inspects the working slice with stakeholders, and the retro changes one habit. A 45-minute status novel means people report upward instead of helping each other, so blockers surface a day late.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-planning-sets-the-sprint">Planning sets the sprint</a></li><li><a href="#en-the-standup-is-the-blocker-not-a-novel">The standup is the blocker, not a novel</a></li><li><a href="#en-the-review-shows-the-slice">The review shows the slice</a></li><li><a href="#en-the-retro-changes-one-habit">The retro changes one habit</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Four meetings feel the same when none of them has a written job. Planning turns into status, the standup turns into a novel, and the retro turns into a list of complaints. An interviewer asks what to say in the standup and how many changes a retro should pick. Where you'll see this in a real job: planning makes refund status the sprint goal, the standup names a stuck test account, the review shows the page, and the retro writes one habit for the next sprint.</p>

@@ -6,6 +6,10 @@ description: Chhote hostel mein notice har member ki list mein copy hota hai, au
 tags: [project, notice-feed]
 template: guide
 code: none
+interview:
+  prompt: "Explain your notice feed project in 90 seconds: a small hostel and a very large hostel post notices. When do you copy a notice into every member's list, and when do you store it once and pull?"
+  junior: "Notice is saved and shown to all students when they open app. For large hostel also same method works, we just query latest notices from database and display in feed."
+  senior: "It is fan-out on write versus pull. In a small hostel I copy the notice into each member's list at post time, so reads are trivial. In a large hostel that copy explodes, so the notice is stored once and members pull it on read. The crossover is member count times post rate, and I would state my threshold."
 ---
 
 ## Why it matters

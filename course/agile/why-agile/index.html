@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=agile">agile</a> <a class="tag" href="../../../search/?tag=slice">slice</a> <a class="tag" href="../../../search/?tag=release">release</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A client wants a fixed plan for a full year of features. In 90 seconds: explain why small slices beat a year-long drop, without saying agile means no plan.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Agile means we ship small working slice every sprint and take feedback. If we build full year then show, mistakes are found very late and costly. Plan is there, but plan changes with learning.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A year-long drop hides wrong assumptions until fixing them is most expensive; shipping a small working slice each sprint tests value with real users while change is still cheap. Agile keeps a plan, a roadmap and sprint goals, but re-plans from evidence; the trade-off is less predictability on distant scope, more on delivered value.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-saal-ka-drop-galti-chhupata-hai">Saal ka drop galti chhupata hai</a></li><li><a href="#hi-ek-hafte-ka-slice">Ek hafte ka slice</a></li><li><a href="#hi-plan-likha-rehta-hai">Plan likha rehta hai</a></li><li><a href="#hi-date-tikti-hai-scope-hilta-hai">Date tikti hai, scope hilta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Saal ke end wala ek bada release tax bug, galat words, aur missing button ko aakhri hafte tak chhupa deta hai. Is hafte ka chhota slice unhi galtiyon ko usi hafte dikha deta hai, jab sudharna abhi sasta hota hai. Bina likhe hue plan ke team yeh faisla nahi kar paati ki is hafte kaun sa tukda ship hoga. Interviewer yeh poochta hai ki Agile ek release ko chhota kyun rakhta hai aur plan ko kaise likhta hai. Asli job mein refund status is hafte users ke paas jata hai, aur receipt agle hafte ke slice mein rehti hai.</p>
@@ -175,10 +195,30 @@ year plan: checkout waits until December</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=agile">agile</a> <a class="tag" href="../../../search/?tag=slice">slice</a> <a class="tag" href="../../../search/?tag=release">release</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A client wants a fixed plan for a full year of features. In 90 seconds: explain why small slices beat a year-long drop, without saying agile means no plan.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Agile means we ship small working slice every sprint and take feedback. If we build full year then show, mistakes are found very late and costly. Plan is there, but plan changes with learning.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A year-long drop hides wrong assumptions until fixing them is most expensive; shipping a small working slice each sprint tests value with real users while change is still cheap. Agile keeps a plan, a roadmap and sprint goals, but re-plans from evidence; the trade-off is less predictability on distant scope, more on delivered value.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-year-long-drop-hides-the-mistake">A year-long drop hides the mistake</a></li><li><a href="#en-a-one-week-slice">A one-week slice</a></li><li><a href="#en-the-plan-stays-written">The plan stays written</a></li><li><a href="#en-the-date-stays-the-scope-moves">The date stays, the scope moves</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A single release at the end of the year hides a tax bug, unclear words, and a missing button until the last week. A small slice this week shows those same mistakes while a fix is still cheap. Without a written plan the team cannot decide which piece ships this week. An interviewer asks why Agile keeps a release small, and how the plan is written. Where you'll see this in a real job: refund status reaches users this week, and the receipt stays in next week's slice.</p>

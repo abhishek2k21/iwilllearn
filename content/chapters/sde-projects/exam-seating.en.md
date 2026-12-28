@@ -6,6 +6,10 @@ description: One seat takes one student, with a short hold that then becomes con
 tags: [project, exam-seating]
 template: guide
 code: none
+interview:
+  prompt: "Explain your exam seating project in 90 seconds: two students pick the same seat, and one abandons checkout midway. How do holds, confirm and release stop a seat being sold twice or blocked forever?"
+  junior: "Student selects seat and we mark it booked in database. If two students select same seat, first one gets it. If student leaves in middle, seat remains booked and admin can free it."
+  senior: "Selecting a seat creates a short-lived hold, not a booking: a conditional update claims the seat only if it is still free, so the second student gets a conflict, not the seat. Confirm converts the hold before it expires; an abandoned hold releases automatically at expiry, so no seat is sold twice or blocked forever."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: react
 code: js
 description: "Hook use se shuru hone wala function hai. useState value aur setter deta hai. React setter ke baad render dobara chalati hai. Order of hooks top level pe rehta hai."
 tags: [react, state, useState, hook]
+interview:
+  prompt: "A counter increments by one instead of three when setState is called three times, and an object state update wipes other fields. In 90 seconds: explain batching, functional updates, and immutability."
+  junior: "useState gives value and setter. Calling setter three times with count plus one uses same old value, so we should use previous value form."
+  senior: "State updates are queued and batched, and the value in the current render is a snapshot, so setCount(count + 1) three times still adds one. Functional updates receive the latest queued value and compose correctly. Objects and arrays are replaced, not mutated, because React compares references to decide re-render; spreading keeps untouched fields. Guard: never derive state you can compute during render, it only goes stale."
 ---
 
 ## Introduction

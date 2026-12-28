@@ -6,6 +6,10 @@ description: One bill becomes equal shares across many students, and the balance
 tags: [project, mess-split]
 template: guide
 code: none
+interview:
+  prompt: "Explain your mess bill split project in 90 seconds: one bill split equally among several students, amounts that do not divide evenly, and how balances show who owes whom."
+  junior: "We divide total bill by number of students and each student pays equal share. Balance is stored for each student and updated whenever new bill is added by mess manager."
+  senior: "The bill is split into equal shares as individual rows, with the indivisible remainder assigned by a fixed rule so shares always sum back to the bill total, to the paisa. Balances are derived from those rows, who paid minus who owes, so anyone can recompute a balance instead of trusting a stored number."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: The board says how many hops sit between two stops, and when the ne
 tags: [project, shuttle-board]
 template: guide
 code: none
+interview:
+  prompt: "Explain your shuttle board project in 90 seconds: a rider asks how many hops between two stops and when the next shuttle leaves. How do you model stops and timetable to answer both?"
+  junior: "We store shuttle timings in table and stops list. For hops we count stops between two names in list, and next shuttle we find timing greater than current time from table."
+  senior: "Stops are nodes with edges between neighbours, so hops between two stops is a shortest-path count, which still works when a route branches, unlike counting positions in one list. Next departure is the first timetable entry after now for that route and direction, and I would say how I handle the last shuttle of the day."
 ---
 
 ## Why it matters

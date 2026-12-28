@@ -5,6 +5,10 @@ section: resume-job-hunt
 code: none
 description: "Nightly checkout run 40 se 18 minute, flaky cases alag karke. Verb, kaam, result. Responsible for mat likho. Verb se shuru: cut, built, found, reduced. Ek bullet, ek kaam."
 tags: [job-hunt, career, english]
+interview:
+  prompt: "In 90 seconds, turn this weak bullet into a strong one and explain the formula: responsible for nightly checkout testing. Use the result that the run went from 40 to 18 minutes."
+  junior: "Responsible for nightly checkout testing and ensuring quality of the application. Worked on test cases and reported bugs to developers and helped team in releasing product on time."
+  senior: "Verb, work, result: cut the nightly checkout run from 40 to 18 minutes by isolating flaky cases. Responsible for says nothing measurable; a strong verb plus a number I can defend in the interview shows the work and invites a question I am ready to answer."
 ---
 
 ## Introduction

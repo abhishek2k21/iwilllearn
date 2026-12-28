@@ -5,6 +5,10 @@ section: typescript
 code: js
 description: "A result union, a type guard, a copy, optional chaining, and a literal list. A normal decline is not a throw."
 tags: [typescript, result, type-guard, readonly]
+interview:
+  prompt: "Payment code throws exceptions for normal card declines and copy-pastes type checks everywhere. In 90 seconds: how do result unions, type guards, and literal lists model everyday outcomes cleanly?"
+  junior: "We can return object with ok true or false instead of throwing. Type guard function checks value, and optional chaining avoids null errors."
+  senior: "A discriminated result union, ok with value or error with reason, makes decline a normal typed outcome the caller must handle, while throw stays for truly exceptional failures. Reusable type guards centralize narrowing, and a literal list with as const gives one source for both runtime values and the union type. Trade-off: callers write a branch every time, which is exactly the point; ignored errors become compile errors."
 ---
 
 ## Introduction

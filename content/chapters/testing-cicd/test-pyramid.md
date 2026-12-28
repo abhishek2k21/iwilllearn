@@ -6,6 +6,10 @@ description: "Pyramid kehta hai zyada checks chhote aur tez hon, kam API se guzr
 tags: ["pyramid", "unit", "ui"]
 code: none
 template: concept
+interview:
+  prompt: "Your suite is mostly slow UI tests and CI takes two hours. In 90 seconds: how does the test pyramid rebalance it, and why are 70-20-10 not quotas?"
+  junior: "Pyramid says 70 percent unit, 20 percent API and 10 percent UI tests. We should delete UI tests until ratio matches exactly."
+  senior: "The pyramid pushes checks to the cheapest level that can catch the defect: many fast unit tests, fewer API tests across services, fewest UI tests for true user journeys, because UI tests are slow and flake-prone. 70-20-10 is a lesson shape, not a quota; a thin CRUD app may need more API weight. I migrate one UI check at a time to the API or unit level where its rule actually lives, and keep UI for wiring only."
 ---
 
 ## Why it matters

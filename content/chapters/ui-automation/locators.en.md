@@ -6,6 +6,10 @@ description: "A locator is the By that finds one element. Start with By.id, then
 tags: ["locator", "css", "xpath"]
 code: none
 template: concept
+interview:
+  prompt: "Tests break whenever a designer adds a wrapper div. In 90 seconds: how do you choose locators that survive layout changes?"
+  junior: "XPath is most powerful because it can find any element. I will use full XPath from browser inspect so it matches exactly."
+  senior: "findElement returns the first match, so the locator must be unique and stable: By.id first, then a data-test attribute via cssSelector, because those name intent, not position. An absolute XPath encodes every wrapper div, so one inserted div breaks the test though the button never changed. I agree data-test hooks with developers for key actions; the small markup cost buys tests that fail for behaviour, not cosmetics."
 ---
 
 ## Why it matters

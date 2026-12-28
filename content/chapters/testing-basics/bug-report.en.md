@@ -6,6 +6,10 @@ description: "A bug report is a note another person can reproduce. It fills ever
 tags: ["bug-report", "severity", "priority"]
 code: none
 template: concept
+interview:
+  prompt: "A developer replies cannot reproduce to your bug report. In 90 seconds: what does a report need so another person can rerun the exact failure?"
+  junior: "I will write title and attach screenshot of error. Developer can check the code and find issue, screenshot shows what went wrong."
+  senior: "The report lets a stranger replay it: clear title naming behaviour, environment and build, numbered steps with exact data, expected versus actual, and evidence like screenshot or log line. It is broken is not a report. I state severity and priority separately and note frequency, e.g. fails 3 of 3 on the same cart. The cost is five extra minutes per bug; the saving is no ping-pong thread while the release waits."
 ---
 
 ## Why it matters

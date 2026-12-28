@@ -6,6 +6,10 @@ description: "A Playwright flow clicks a locator and asks assertThat for the tex
 tags: ["playwright", "locator", "auto-wait"]
 code: none
 template: concept
+interview:
+  prompt: "You are choosing Playwright for a new UI suite. In 90 seconds: how does a flow read, and what waiting does it do for you?"
+  junior: "Playwright is newer than Selenium so it is faster. We still need to add waits before every click like we do in Selenium."
+  senior: "A flow opens the session in try-with-resources, clicks via a locator, and asserts with assertThat hasText, and both click and assertion auto-wait and retry until the element is actionable or the timeout hits. That removes most explicit wait code and the sleep-race class of flake. I do not mix Selenium waits into a Playwright flow; the trade-off is a new API to learn, repaid by fewer timing hacks to maintain."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: typescript
 code: js
 description: "Function type parameters aur return likhti hai. Optional tip ka default hota hai. this call style se banta hai, annotation se nahi."
 tags: [typescript, functions, this, optional]
+interview:
+  prompt: "A callback loses its this binding, optional parameters confuse callers, and function types are copy-pasted. In 90 seconds: how do you type function shapes, defaults, and this correctly?"
+  junior: "We write parameter and return types in function signature. Optional parameter has question mark, and arrow function keeps this from outer scope."
+  senior: "I name function types once so callbacks share one contract, use default values instead of optional-plus-checks where sensible, and prefer arrow functions or explicit binding where this matters, since method extraction loses the receiver. A this parameter annotation documents the expected receiver but does not bind it at runtime. Guard: overloads and optional flags multiply call shapes; a single options object usually ages better past 3 parameters."
 ---
 
 ## Introduction

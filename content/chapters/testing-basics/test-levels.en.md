@@ -6,6 +6,10 @@ description: "A test level is how wide the check is. Unit is one method, integra
 tags: ["unit", "integration", "system", "acceptance"]
 code: none
 template: concept
+interview:
+  prompt: "A bug escapes because unit tests were green but the payment provider call was never exercised. In 90 seconds: how do test levels differ in width, and where does that bug belong?"
+  junior: "Unit testing is done by developers and system testing by testers. If unit tests pass, mostly integration will also work fine."
+  senior: "Levels are width: unit checks one method, integration checks two parts talking, system checks the whole product, acceptance checks the user's job end to end. The provider bug lives at integration level, where request shape, timeout, and error mapping meet a stubbed or sandbox provider. I push checks to the narrowest level that can catch them, because system tests are slower and blame vaguer; each level answers a question the others cannot."
 ---
 
 ## Why it matters

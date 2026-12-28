@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=schema">schema</a> <a class="tag" href="../../../search/?tag=json">json</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A response gains a null fee and a string where a number belonged, yet status tests stay green. In 90 seconds: how does JSON Schema help, and what does it not prove?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will write a schema with all fields and validate the response against it. If schema passes, the API response is correct and we can release.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I keep a versioned schema on the classpath listing required fields and types, and validate the body against it, so a missing fee or a string amount fails even with status 200. Schema proves shape, not values: paid state and correct totals still need value assertions. The trade-off is maintenance, so I schema only fields consumers depend on, and a deliberate API change updates schema and contract in the same pull request.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-schema-response-se-pehle-likhi-jaati-hai">Schema response se pehle likhi jaati hai</a></li><li><a href="#hi-classpath-ki-file-loop-nahi">Classpath ki file, loop nahi</a></li><li><a href="#hi-status-schema-ki-jagah-nahi-leta">Status schema ki jagah nahi leta</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Status 200 aur name Meera dikh sakte hain, phir bhi fee gayab ho sakti hai. Client fee ko number samajh kar padhega aur null pe ruk jaayega. Ek-ek path ka <code>equalTo</code> type bhool sakta hai, kyunki aap sirf value likhte ho. Schema pehle list likhti hai: name string hai, fee integer hai. Asli job mein 200 ke peeche toota hua shape chhup jaata hai, isliye checker fields aur types dekhta hai. Interviewer poochta hai ki extra field fail kyun nahi hota.</p>
@@ -204,10 +224,30 @@ missing: [&quot;fee&quot;]</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=schema">schema</a> <a class="tag" href="../../../search/?tag=json">json</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A response gains a null fee and a string where a number belonged, yet status tests stay green. In 90 seconds: how does JSON Schema help, and what does it not prove?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will write a schema with all fields and validate the response against it. If schema passes, the API response is correct and we can release.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I keep a versioned schema on the classpath listing required fields and types, and validate the body against it, so a missing fee or a string amount fails even with status 200. Schema proves shape, not values: paid state and correct totals still need value assertions. The trade-off is maintenance, so I schema only fields consumers depend on, and a deliberate API change updates schema and contract in the same pull request.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-schema-is-written-before-the-response">The schema is written before the response</a></li><li><a href="#en-a-classpath-file-not-a-loop">A classpath file, not a loop</a></li><li><a href="#en-status-does-not-take-the-place-of-the-schema">Status does not take the place of the schema</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Status 200 and the name Meera can both show up, and the fee can still be missing. The client will read the fee as a number and stop on null. An <code>equalTo</code> on one path can forget the type, because you wrote only the value. A schema writes the list first: name is a string, and fee is an integer. Where you'll see this in a real job, a broken shape hides behind a 200, so the checker reads fields and types. An interviewer asks why an extra field does not fail.</p>

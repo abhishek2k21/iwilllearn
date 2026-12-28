@@ -6,6 +6,10 @@ description: "A bug moves through new, open, fixed, retest, and closed. Fixed is
 tags: ["bug", "severity", "priority"]
 code: none
 template: concept
+interview:
+  prompt: "A developer marks a bug fixed and closes it the same day; it reappears in production. In 90 seconds: walk the bug life cycle and separate severity from priority."
+  junior: "Bug goes new, open, fixed and closed. Severity and priority are same thing, high severity bug should be fixed first always."
+  senior: "The bug moves new to open to fixed, then retest, and only the tester closes it after verifying on the fixed build; fixed is a claim, closed is evidence. If retest fails it reopens with the build number noted. Severity is technical impact, priority is business urgency: a crash on a hidden admin page is high severity but maybe low priority, while a wrong price on checkout is both. Mixing them misorders the fix queue."
 ---
 
 ## Why it matters

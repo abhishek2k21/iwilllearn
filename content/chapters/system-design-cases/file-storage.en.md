@@ -5,6 +5,10 @@ section: system-design-cases
 description: "Twenty uploads of 50 MB are 1000 MB/s. A 50 MB file in 8 MB chunks is 7 chunks."
 tags: ["file-storage","chunks","cdn"]
 code: none
+interview:
+  prompt: "Design file storage in 90 seconds: twenty users upload 50 MB files at once, and one upload drops at 90 percent. Cover chunking, resume and where the bytes actually live."
+  junior: "File is uploaded to server and saved in object storage, metadata in database. If upload fails user can retry uploading full file again, for 50 MB it is not very big."
+  senior: "Twenty 50 MB uploads is 1000 MB per second of ingress, so bytes go straight to object storage, not through app servers. I split into 8 MB chunks, seven chunks for 50 MB, each uploaded and checksummed separately, so a drop at 90 percent resumes the missing chunk instead of restarting, and identical chunks can be deduplicated."
 ---
 
 ## Why it matters

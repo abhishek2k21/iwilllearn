@@ -6,6 +6,10 @@ description: "Workflow file .github/workflows/tests.yml push pe mvn -B test chal
 tags: ["github-actions", "workflow", "maven"]
 code: none
 template: concept
+interview:
+  prompt: "Tests pass on your laptop but nobody runs them on pull requests. In 90 seconds: how does a GitHub Actions workflow run the Maven suite on every push?"
+  junior: "We will create a workflow file and GitHub will run tests automatically. It needs Java and Maven installed on the runner machine."
+  senior: "The workflow at .github/workflows/tests.yml triggers on push, checks out the code, sets up Temurin 21 with setup-java, then runs mvn -B test in batch mode so logs stay clean. Two-space YAML indentation matters; a misaligned step silently drops from the job. I cache Maven dependencies to cut minutes, but the gate is the test exit code: red job, no merge, regardless of whose laptop was green."
 ---
 
 ## Why it matters

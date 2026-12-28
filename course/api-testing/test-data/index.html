@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=test-data">test-data</a> <a class="tag" href="../../../search/?tag=csvsource">csvsource</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">API tests pass alone but fail when run together because they share one card id. In 90 seconds: how do you give each test its own data and clean up safely?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will use one test card for all tests and run them in sequence. If data changes, I will update the id in the test code.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Each test creates its own row through the API or a fixture and passes the id as an argument, so no test reads another test's leftovers and order stops mattering. Unique names or amounts per run avoid collisions when CI runs in parallel. Cleanup deletes what the test created, but assertions never depend on cleanup succeeding; the trade-off is more setup calls, bought back by tests that can run in any order, twice in a row.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-row-method-ke-argument-mein-aati-hai">Row method ke argument mein aati hai</a></li><li><a href="#hi-doosra-test-pehle-test-ka-id-kyun-nahi-padhta">Doosra test pehle test ka id kyun nahi padhta</a></li><li><a href="#hi-static-id-wala-shape-mat-chalao">Static id wala shape mat chalao</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek shared id pe pehla test card banata hai aur doosra test wahi id padh leta hai. Pehla test skip ho to doosre ke paas id 0 ya purana number reh jaata hai. Phir GET galat card maangta hai, aur naam Asha ki jagah Meera aa jaati hai. Har row apna id, apna name, aur apna fee laati hai. Asli job mein shared id suite ko flaky bana deti hai, isliye doosra test pehle test ka id nahi padhta. Interviewer poochta hai ki order badalne se result kyun nahi badalna chahiye.</p>
@@ -214,10 +234,30 @@ row 2 name Asha fee 50</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=test-data">test-data</a> <a class="tag" href="../../../search/?tag=csvsource">csvsource</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">API tests pass alone but fail when run together because they share one card id. In 90 seconds: how do you give each test its own data and clean up safely?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will use one test card for all tests and run them in sequence. If data changes, I will update the id in the test code.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Each test creates its own row through the API or a fixture and passes the id as an argument, so no test reads another test's leftovers and order stops mattering. Unique names or amounts per run avoid collisions when CI runs in parallel. Cleanup deletes what the test created, but assertions never depend on cleanup succeeding; the trade-off is more setup calls, bought back by tests that can run in any order, twice in a row.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-row-arrives-as-method-arguments">The row arrives as method arguments</a></li><li><a href="#en-why-the-second-test-must-not-read-the-first-tests-id">Why the second test must not read the first test's id</a></li><li><a href="#en-do-not-run-the-static-id-shape">Do not run the static-id shape</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>On one shared id the first test creates a card and the second test reads that same id. If the first test is skipped, the second test is left with id 0 or an old number. The GET then asks for the wrong card, and Meera arrives where Asha was required. Each row brings its own id, its own name, and its own fee. Where you'll see this in a real job, a shared id makes the suite flaky, so the second test does not read the first test's id. An interviewer asks why a change in order should not change the result.</p>

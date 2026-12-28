@@ -5,6 +5,10 @@ section: react
 code: js
 description: "Props are the input a parent passes to a child. The child reads them and does not change them. A default for a missing field is written on purpose."
 tags: [react, props, parent, default]
+interview:
+  prompt: "A child component mutates its props object to fix a price, and missing optional fields crash the page. In 90 seconds: what is the props contract, and how do defaults and callbacks keep it clean?"
+  junior: "Props are data passed from parent to child. Child should not change props; parent passes updated value, and defaults handle missing fields."
+  senior: "Props are read-only input: the parent owns the data, the child renders it and reports events upward through callbacks. Mutating props breaks the one-way flow and makes renders unpredictable. Optional fields get explicit defaults at destructuring so undefined never reaches the UI, and children prop handles composition instead of config-object sprawl. Guard: if a child needs to change a value, that value is state and belongs to an owner."
 ---
 
 ## Introduction

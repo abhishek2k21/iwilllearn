@@ -5,6 +5,10 @@ section: resume-job-hunt
 code: none
 description: "SDET, Pune, thirty days. Yeh role chahiye. Seedha message. Recruiter ko role, notice, city, aur resume. Referral maangte waqt unka time ek paragraph mein rakho. Unse likhwao mat."
 tags: [job-hunt, career, english]
+interview:
+  prompt: "In 90 seconds, say the exact message you would send a recruiter or a person you want a referral from, as an SDET in Pune with thirty days notice. Cover how much of their time you take."
+  junior: "Hi sir, I am looking for job change, please refer me in your company for any suitable opening. I have attached my resume, please help me get an interview, I will be very thankful."
+  senior: "One short paragraph: I am an SDET in Pune, thirty days notice, checkout and API testing, and this specific role fits because of that work; resume attached. A referral ask must cost the person under a minute to forward, so role, city, notice and fit go in the first lines, not a life story."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: system-design-cases
 description: "One event becomes one job per channel. A repeated event id sends once."
 tags: ["notifications","queue","dedupe"]
 code: none
+interview:
+  prompt: "Design notifications in 90 seconds: one order event must reach email, SMS and push, and the event is delivered twice by the queue. How does the user get exactly one of each?"
+  junior: "On event we call email, SMS and push APIs one by one. If event comes twice, user may get duplicate notification, but queue normally delivers only once so it is fine."
+  senior: "One event becomes one job per channel, each with a deduplication key from the event id plus channel, stored before sending. A redelivered event finds the key already present and sends nothing twice. Channels retry independently, so a failing SMS provider never blocks email, and per-user preferences are checked at job creation."
 ---
 
 ## Why it matters

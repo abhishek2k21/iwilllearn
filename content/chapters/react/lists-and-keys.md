@@ -5,6 +5,10 @@ section: react
 code: js
 description: "map har item ka element banata hai. key stable id honi chahiye, index nahi, jab list reorder ho. Random key state mita deti hai."
 tags: [react, list, key, map]
+interview:
+  prompt: "A reorderable todo list loses checkbox state and input text when items move, because keys are array indexes. In 90 seconds: how do keys drive reconciliation, and when is index acceptable?"
+  junior: "We map over array and give key as index or id. Key helps React identify items, so list updates correctly when items are added or removed."
+  senior: "Keys tell React which item is which across renders, so state follows the item, not the position. Index keys break that identity on reorder or delete: state sticks to the slot and lands on the wrong row. I use stable server ids, never random values, which remount everything each render. Index is acceptable only for a static list that never reorders, filters, or holds per-row state."
 ---
 
 ## Introduction

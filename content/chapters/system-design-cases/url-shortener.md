@@ -5,6 +5,10 @@ section: system-design-cases
 description: "Short code banao, 302 se redirect karo, aur mapping cache aur sharded store mein rakho."
 tags: ["url-shortener","redirect","cache"]
 code: none
+interview:
+  prompt: "Design a URL shortener in 90 seconds: creating short codes without collisions, redirecting with the right status code, and scaling reads far beyond writes."
+  junior: "We generate random six character code and save mapping in database. On click we search code and redirect user to original URL. Database index will make it fast enough."
+  senior: "Codes come from a counter encoded in base62 or a hash with collision check, stored once in a sharded mapping store. Redirects use 302 so analytics and later changes still work, and reads, which dwarf writes, are served from cache in front of the store, so a viral link never hammers the database."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Page object ek class hai jisme locators fields hain aur signIn fin
 tags: ["page-object", "locator", "selenium"]
 code: none
 template: concept
+interview:
+  prompt: "Every test repeats findElement, sendKeys, and click for login. In 90 seconds: what belongs in a page object, and what must stay in the test?"
+  junior: "Page object contains all login steps and also assertions to verify login success, so tests become one line and very clean."
+  senior: "The page class holds locators as fields and actions like signIn that find, type, and click; its constructor receives the driver, never creates one, so lifecycle stays with the test setup. Assertions and expected values stay in the test, because a page object that asserts hides what each test actually verifies. When the login screen changes, one class changes; tests keep reading as intent: page.signIn, then assert heading."
 ---
 
 ## Why it matters

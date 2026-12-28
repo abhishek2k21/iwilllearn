@@ -5,6 +5,10 @@ section: typescript
 code: js
 description: "Compile time and runtime are different moments. TypeScript checks first, and the browser later runs plain JavaScript."
 tags: [typescript, compile-time, runtime, narrowing]
+interview:
+  prompt: "A price arrives as the string 499 and totals come out as 499100 instead of 599, found by a customer. In 90 seconds: what does TypeScript actually guarantee, and what must still be checked at runtime?"
+  junior: "TypeScript checks types at compile time so string plus number mistake is caught early. But API data still needs checking because types are removed."
+  senior: "TypeScript checks the program you wrote, then erases types; the browser runs plain JavaScript, so a lying API can still send a string price. The guarantee is internal consistency: once data is validated at the boundary into typed shapes, the compiler tracks it everywhere. Trade-off: types cost annotation effort up front and buy refactor safety; they never replace runtime validation of external input."
 ---
 
 ## Introduction

@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=keyboard">keyboard</a> <a class="tag" href="../../../search/?tag=focus">focus</a> <a class="tag" href="../../../search/?tag=dialog">dialog</a> <a class="tag" href="../../../search/?tag=tabindex">tabindex</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A modal opens and keyboard users are lost behind it. In 90 seconds: explain Tab order, focus trapping and returning focus on close.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Tab moves to next control, Enter activates, Escape closes dialog. When dialog opens focus should go inside it, and on close focus returns to button that opened it. Focus ring must stay visible.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Tab follows DOM order, Enter and Space activate, Escape closes; a modal must move focus inside on open, trap Tab within while open, and return focus to the opener on close, or keyboard users land at the page top. I never remove the focus outline without a visible replacement, and positive tabindex values break natural order.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-keys">1. Keys</a><ol><li><a href="#hi-11-actions">1.1 Actions</a></li><li><a href="#hi-12-ring">1.2 Ring</a></li></ol></li><li><a href="#hi-2-dialog">2. Dialog</a><ol><li><a href="#hi-21-return">2.1 Return</a></li><li><a href="#hi-22-skip">2.2 Skip</a></li></ol></li><li><a href="#hi-3-order">3. Order</a><ol><li><a href="#hi-31-source">3.1 Source</a></li><li><a href="#hi-32-lost">3.2 Lost</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Keyboard focus woh idea hai jiska naam pehle lena chahiye. Keyboard focus woh control hai jo agli key lega. Tab use hilata hai, Enter activate karta hai, aur Escape layer band karta hai. Ola booking screen tab ke liye next, enter ke liye activate, aur click ke liye rejected print karti hai. Dialog band hone pe focus book pe laut ta hai. Khula dialog inside rehta hai. Gayab opener rejected hai. Focus ring rakho. Order banane ke liye positive tabIndex mat use karo. Skip link lamba header kood sakti hai. Bolte waqt tab ko enter se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -251,10 +271,30 @@ rejected</code></pre></figure>
       <ul class="meta">
         <li>15 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=keyboard">keyboard</a> <a class="tag" href="../../../search/?tag=focus">focus</a> <a class="tag" href="../../../search/?tag=dialog">dialog</a> <a class="tag" href="../../../search/?tag=tabindex">tabindex</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A modal opens and keyboard users are lost behind it. In 90 seconds: explain Tab order, focus trapping and returning focus on close.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Tab moves to next control, Enter activates, Escape closes dialog. When dialog opens focus should go inside it, and on close focus returns to button that opened it. Focus ring must stay visible.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Tab follows DOM order, Enter and Space activate, Escape closes; a modal must move focus inside on open, trap Tab within while open, and return focus to the opener on close, or keyboard users land at the page top. I never remove the focus outline without a visible replacement, and positive tabindex values break natural order.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-keys">1. Keys</a><ol><li><a href="#en-11-actions">1.1 Actions</a></li><li><a href="#en-12-the-ring">1.2 The ring</a></li></ol></li><li><a href="#en-2-a-dialog">2. A dialog</a><ol><li><a href="#en-21-return">2.1 Return</a></li><li><a href="#en-22-skip">2.2 Skip</a></li></ol></li><li><a href="#en-3-order">3. Order</a><ol><li><a href="#en-31-source">3.1 Source</a></li><li><a href="#en-32-lost-focus">3.2 Lost focus</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Keyboard focus is the idea to name first. Keyboard focus is the control that will receive the next key. Tab moves it, Enter activates it, and Escape closes a layer. An Ola booking screen prints next for tab, activate for enter, and rejected for click. When the dialog closes, focus returns to book. An open dialog stays inside. A missing opener is rejected. Keep the focus ring. Do not use a positive tabIndex to invent an order. A skip link can jump a long header. When you speak, keep tab separate from enter.</p>

@@ -5,6 +5,10 @@ section: system-design-cases
 description: "Fan out a normal post. Pull a celebrity who has more followers than the cutoff."
 tags: ["news-feed","fanout","cache"]
 code: none
+interview:
+  prompt: "Design a news feed in 90 seconds: a normal user posts, then a celebrity with ten million followers posts. Why do you treat them differently, and what does each choice cost?"
+  junior: "When user posts, we push post into followers feed table. For celebrity also same, but with more followers it will take time, so we can process it in background queue slowly."
+  senior: "Normal posts fan out on write into followers' feeds, making reads one lookup. A celebrity with ten million followers would write ten million rows per post, so above a follower cutoff I store the post once and pull it into feeds at read time, merging with the precomputed feed. Write cost versus read cost decides the threshold."
 ---
 
 ## Why it matters

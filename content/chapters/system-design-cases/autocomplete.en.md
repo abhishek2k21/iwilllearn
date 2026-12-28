@@ -5,6 +5,10 @@ section: system-design-cases
 description: "Two thousand queries a second times five suggestions is ten thousand slots. Hot prefixes sit in memory."
 tags: ["autocomplete","prefix","cache"]
 code: none
+interview:
+  prompt: "Design autocomplete in 90 seconds: 2000 queries per second, five suggestions each. Where do suggestions come from, what stays in memory, and how do you keep results fresh as searches change?"
+  junior: "We can query database with LIKE prefix percent and limit five, and add cache for speed. With indexing it will be fast enough for users typing in search box."
+  senior: "2000 queries a second times five suggestions is 10,000 suggestion slots a second, far too hot for a database LIKE per keystroke. I precompute top suggestions per prefix in a trie or prefix table, keep hot prefixes in memory at the edge, and rebuild rankings periodically from search logs so freshness is minutes, not per-query."
 ---
 
 ## Why it matters

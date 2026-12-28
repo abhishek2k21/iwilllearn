@@ -5,6 +5,10 @@ section: react
 code: js
 description: "A component test asserts that props produce the right text and that a click makes the expected call. The empty branch is a separate assert. The sample prints pass."
 tags: [react, testing, assert, props]
+interview:
+  prompt: "Your component tests break on every CSS class rename but missed a broken submit button. In 90 seconds: what do you assert, how do you query elements, and what do you mock?"
+  junior: "We render component, check text is present, simulate click, and verify handler is called. We mock API calls so tests run fast and stable."
+  senior: "I query by role and label, the way users and assistive tech find elements, and assert visible text and callback calls, not class names or internal state. Empty, error, and loading branches each get a case, and network is mocked at the boundary so tests stay deterministic. Trade-off: user-level tests are slower than unit tests, so I keep many small logic tests and a few high-value component flows."
 ---
 
 ## Introduction

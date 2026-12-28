@@ -6,6 +6,10 @@ description: "A TestNG method carries @Test(priority = 1, groups = \"smoke\"). P
 tags: ["testng", "priority", "groups"]
 code: none
 template: concept
+interview:
+  prompt: "A legacy suite uses TestNG priorities and groups while new tests use JUnit 5. In 90 seconds: what do priority and groups actually control, and what is the trap?"
+  junior: "Priority means important tests run first and groups means related tests. JUnit also has priority, we just need to find the annotation."
+  senior: "In TestNG, priority is only an execution order number and groups is a selectable name, so a smoke group can run alone in CI. The trap is encoding dependencies in priority: a test that needs another test's data breaks when run singly or in parallel. JUnit 5 tags select like groups but deliberately do not order tests. I keep order for reporting convenience only, and every test still sets up its own data."
 ---
 
 ## Why it matters

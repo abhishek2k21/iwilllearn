@@ -6,6 +6,10 @@ description: "A quality gate is a rule that blocks the merge when a chosen check
 tags: ["quality-gate", "merge", "not-run"]
 code: none
 template: concept
+interview:
+  prompt: "A pull request merges with the API suite skipped and breaks production. In 90 seconds: how does a quality gate work, and why is not-run not a pass?"
+  junior: "Quality gate checks test coverage and code quality. If tests are skipped due to some issue, we can merge and run them later."
+  senior: "A gate is a chosen check wired to block merge: the required status must report success on the exact commit. Skipped or never-started is not pass, because the evidence the gate exists for was never produced. I keep gates few and fast, unit plus contract suites on every PR, heavier suites nightly, since a 40-minute gate teaches developers to bypass it. One failing required check blocks; overrides need a named approver and a follow-up ticket."
 ---
 
 ## Why it matters

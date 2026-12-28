@@ -6,6 +6,10 @@ description: "The test stage in a Jenkinsfile runs mvn -B test. Surefire writes 
 tags: ["jenkins", "stage", "surefire"]
 code: none
 template: concept
+interview:
+  prompt: "Jenkins runs Maven but the job page shows no test results. In 90 seconds: how do Surefire XML and the junit step connect in a pipeline stage?"
+  junior: "Jenkins will automatically show test results if Maven runs. We just need to add a test stage with mvn test command in Jenkinsfile."
+  senior: "The test stage runs mvn -B test; Surefire writes XML reports under target/surefire-reports, and the junit step publishes that XML into the job's test report, even when tests fail, so trends and failure names are visible. Publishing must run in a post or always block, otherwise a failing build hides its own evidence. I archive the XML per build; without it, a red job is just a console log nobody reads."
 ---
 
 ## Why it matters

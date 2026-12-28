@@ -5,6 +5,10 @@ section: typescript
 code: js
 description: "Ek value kai shapes rakh sakti hai. typeof, equality, aur in operator usme se ek shape chhodte hain. Yeh narrowing hai."
 tags: [typescript, union, narrowing, discriminant]
+interview:
+  prompt: "An order status can be pending, paid, or shipped, each with different fields, and the UI keeps reading fields that may not exist. In 90 seconds: how do discriminated unions and narrowing make this safe?"
+  junior: "Union type allows multiple possible types. We use typeof or check status value to narrow, then TypeScript knows which fields are available."
+  senior: "Each variant carries a literal discriminant like status, so a switch narrows to exactly one shape and its fields. An exhaustive check with never in the default branch turns a new status into a compile error everywhere it is unhandled, which is the real payoff. Trade-off: unions demand disciplined construction; casting around them reintroduces the runtime crashes they exist to prevent."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: resume-job-hunt
 code: none
 description: "Das dhyan se bhari applications, pachaas clicks se behtar. Role padho. Resume ki ek line us role se milao. Sheet mein company, date, status."
 tags: [job-hunt, career, english]
+interview:
+  prompt: "In 90 seconds, describe how you apply for jobs in a week: how many applications, how you tailor each one, and how you track company, date and status. Say why volume alone fails."
+  junior: "I apply to as many jobs as possible daily on all portals so that chances increase. I use same resume everywhere and wait for calls, whichever company responds first I attend interview."
+  senior: "Ten careful applications beat fifty blind clicks. I read the role, match one resume line to what they asked for, then log company, date and status in a sheet so follow-ups are deliberate. Volume with the same resume just produces faster rejections and no data on what is working."
 ---
 
 ## Introduction

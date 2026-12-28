@@ -6,6 +6,10 @@ description: "ParameterizedTest gives one method three CsvSource rows: 2,2,4 and
 tags: ["parameterized", "rows", "junit"]
 code: none
 template: concept
+interview:
+  prompt: "The same add logic needs checking for many input pairs. In 90 seconds: how do parameterized tests help, and how do you keep a failing row identifiable?"
+  junior: "I will copy the test method for each input and change values. It is simple and if one fails we know which method failed."
+  senior: "One @ParameterizedTest method fed by @CsvSource rows like 2,2,4 and 0,5,5 runs each row as its own invocation, so coverage grows by adding a line, not a method. I name invocations with the inputs so a red row says which pair broke. Rows stay independent with no shared state; the trade-off is debugging inside a loop-like report, which the named rows and one-behaviour-per-method rule keep manageable."
 ---
 
 ## Why it matters

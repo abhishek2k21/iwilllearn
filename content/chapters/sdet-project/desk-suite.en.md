@@ -6,6 +6,10 @@ description: "The Desk suite is a project you can copy: LoginPage, a headless Lo
 tags: ["sdet", "selenium", "rest-assured"]
 code: none
 template: concept
+interview:
+  prompt: "Show me a small automation project you built end to end. In 90 seconds: what does your suite contain, and how does it prove itself on every push?"
+  junior: "I made Selenium and API tests in one project. Tests run on my laptop and I can show screenshots of passing tests."
+  senior: "The desk suite is a copyable project: a LoginPage page object that receives the driver, a headless LoginTest asserting the heading, and a CardApiTest asserting status and name, so UI and API layers each check what they own. A GitHub Actions workflow runs mvn -B test on every push, making the proof repeatable by anyone, not a screenshot. I keep it small on purpose; every class earns its place, and secrets stay in environment variables."
 ---
 
 ## Why it matters

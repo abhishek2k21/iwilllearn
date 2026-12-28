@@ -5,6 +5,10 @@ section: resume-job-hunt
 code: none
 description: "Name, role, city. Then skills, experience, education Name, the role you want, city. Then skills, experience, education. No photo and no personal detail. One page if you have fewer than ten years. Phone and email in the header. Remove a long objective paragraph."
 tags: [job-hunt, career, english]
+interview:
+  prompt: "In 90 seconds, walk through your one-page resume top to bottom: header, order of sections, and what personal details you leave out and why."
+  junior: "My resume starts with career objective, then personal details like date of birth and address, then education and skills. It is three pages because I have included all projects and trainings in detail."
+  senior: "Name, role and city first, with phone and email in the header, then skills, experience, education. Under ten years of experience it stays one page, no photo and no personal details like date of birth, and no objective paragraph; the top third must prove fit before a recruiter stops reading."
 ---
 
 ## Introduction

@@ -5,6 +5,10 @@ section: system-design-cases
 description: "Two hundred orders times three items is six hundred item rows. The last unit is a conditional update."
 tags: ["checkout","inventory","outbox"]
 code: none
+interview:
+  prompt: "Design checkout in 90 seconds: 200 orders with three items each, and the last unit of a product is in two carts at once. How do you stop overselling without locking the whole catalogue?"
+  junior: "We check stock before order and reduce quantity after payment. If two users buy last item, one order may fail later and we refund him, which is acceptable in rare cases."
+  senior: "200 orders times three items is 600 item rows, small; the hard part is the last unit. I claim stock with a conditional update, decrement only where quantity is still positive, inside the order transaction, so exactly one cart wins and the other gets a clean out-of-stock. No catalogue-wide lock, no refund-after-oversell."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: typescript
 code: js
 description: "A type parameter remembers the caller's type. It is different from any. A constraint asks for a minimum shape, and the type is erased at runtime."
 tags: [typescript, generics, constraint, erasure]
+interview:
+  prompt: "Your fetch helper returns any, so every caller casts and mistakes slip through. In 90 seconds: how do generics with constraints preserve types, and where do they stop helping?"
+  junior: "Generics use type parameter like T so function returns same type it receives. We can add constraint with extends for minimum shape required."
+  senior: "A generic ties input and output types together, so fetch of User returns User without casts, and constraints like extends { id: string } state the minimum shape the implementation relies on. Types are erased at runtime, so generics give zero protection against a lying API; validation still happens at the boundary. Trade-off: over-generic code becomes unreadable, so I add a type parameter only when two positions must agree."
 ---
 
 ## Introduction

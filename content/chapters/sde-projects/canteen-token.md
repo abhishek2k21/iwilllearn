@@ -6,6 +6,10 @@ description: Ek student ka ek khula token hota hai, aur counter sabse purana tok
 tags: [project, canteen-token]
 template: guide
 code: none
+interview:
+  prompt: "Explain your canteen token project in 90 seconds: a student double-taps issue, then tries to take a second token while one is open. What does your system return each time, and in what order are tokens served?"
+  junior: "Student gets token number and counter serves in order. If button pressed twice, two tokens may generate but counter will manage manually. We store tokens in list and serve first one."
+  senior: "One student has at most one open token, enforced by a unique constraint, so a double-tap returns the same open token id instead of creating a second one; that is idempotent issue. Serve closes the oldest open token first, FIFO, and cancel only closes an open token, after which the student can take a fresh one."
 ---
 
 ## Why it matters

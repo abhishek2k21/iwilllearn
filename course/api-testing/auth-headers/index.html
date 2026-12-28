@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=auth">auth</a> <a class="tag" href="../../../search/?tag=header">header</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A protected cards endpoint returns 401 for some clients but works in Postman. In 90 seconds: how do you test the Authorization header, and how do you separate a missing header from an expired token?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will send the token in the header and check it works. If it gives 401, the token is wrong, so I will generate a new token and try again.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I test three rows: no header, malformed or expired Bearer token, and a valid token, expecting 401, 401, and 200 with the body asserted, because status alone cannot prove auth passed. I also check a valid token with the wrong role gives 403, not 401. Tokens come from a setup call or env variable, never hard-coded, so expiry does not flake the suite in CI.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-header-pehle-body-baad-mein">Header pehle, body baad mein</a></li><li><a href="#hi-missing-header-401-hai">Missing header 401 hai</a></li><li><a href="#hi-galat-token-bhi-401-hai-alag-row">Galat token bhi 401 hai, alag row</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Bina header ke request card tak pahunchti hai aur aap use 200 samajh lete ho. Server us caller ko pehchaan hi nahi paata, isliye jawab 401 hona chahiye. Galat token bhi 401 hai, kyunki trust us value pe hai jo pehle se thi. Sirf number likhoge to developer yeh nahi jaanta ki header jodna hai ya value badalni hai. Asli job mein report mein token ki copy reh jaati hai, isliye test status print karta hai aur token ki value nahi print karta. Interviewer poochta hai ki missing header 500 kyun nahi hai.</p>
@@ -210,10 +230,30 @@ wrong token -&gt; 401</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=auth">auth</a> <a class="tag" href="../../../search/?tag=header">header</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A protected cards endpoint returns 401 for some clients but works in Postman. In 90 seconds: how do you test the Authorization header, and how do you separate a missing header from an expired token?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will send the token in the header and check it works. If it gives 401, the token is wrong, so I will generate a new token and try again.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I test three rows: no header, malformed or expired Bearer token, and a valid token, expecting 401, 401, and 200 with the body asserted, because status alone cannot prove auth passed. I also check a valid token with the wrong role gives 403, not 401. Tokens come from a setup call or env variable, never hard-coded, so expiry does not flake the suite in CI.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-header-first-the-body-after">The header first, the body after</a></li><li><a href="#en-a-missing-header-is-401">A missing header is 401</a></li><li><a href="#en-a-wrong-token-is-also-401-on-a-different-row">A wrong token is also 401, on a different row</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Without the header the request still reaches the card, and you can treat it as a 200. The server cannot tell who the caller is, so the answer should be 401. A wrong token is 401 too, because the trust sits on the value that was already accepted. If you write only the number, the developer does not know whether to add the header or to change the value. Where you'll see this in a real job, a copy of the token stays in the report, so the test prints the status and not the token value. An interviewer asks why a missing header is not a 500.</p>

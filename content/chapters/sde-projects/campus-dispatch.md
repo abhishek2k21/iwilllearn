@@ -6,6 +6,10 @@ description: Ek shuttle seat ek request leti hai, aur doosri request ko wahi sea
 tags: [project, campus-dispatch]
 template: guide
 code: none
+interview:
+  prompt: "Explain your campus dispatch project in 90 seconds: one shuttle seat, two riders request it at the same time. How do you guarantee only one gets it, and what does the other request receive?"
+  junior: "We check free seats and assign seat to rider. If two requests come together, we use synchronized block so one will get seat and other will wait or get error message."
+  senior: "Free count is a query over seats in free state, not a number kept in memory. Assign locks the seat row inside a transaction and marks it locked, so the second request for the same seat gets a 409 conflict. A memory lock dies on restart; the database row lock is what makes one seat go to exactly one rider."
 ---
 
 ## Why it matters

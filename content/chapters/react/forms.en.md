@@ -5,6 +5,10 @@ section: react
 code: js
 description: "A controlled input keeps its value in state and onChange updates it. Submit trims and checks empty. preventDefault stops the reload."
 tags: [react, forms, controlled, submit]
+interview:
+  prompt: "A signup form must validate as the user types, disable submit while saving, and show server errors against fields. In 90 seconds: controlled or uncontrolled inputs, and where does validation live?"
+  junior: "We keep input values in state with onChange, check empty fields on submit, and show error message below form if validation fails."
+  senior: "Controlled inputs keep value in state so validation, formatting, and disabling submit react on every keystroke; the cost is a re-render per keystroke, fine for normal forms. I trim and validate on submit and on blur, keep a submitting flag to block double submits, and map server field errors back to inputs. Uncontrolled inputs with refs suit huge or simple forms, but then live validation is awkward."
 ---
 
 ## Introduction

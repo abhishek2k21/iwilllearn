@@ -6,6 +6,10 @@ description: "One @ParameterizedTest runs many @CsvSource rows. Meera and Asha p
 tags: ["data-driven", "junit", "csv"]
 code: none
 template: concept
+interview:
+  prompt: "A login form must be checked for several names including an empty one. In 90 seconds: how do parameterized UI tests handle rows, and why is empty a failure not a skip?"
+  junior: "I will write separate tests for Meera and Asha login. Empty name case we can skip because user will not submit empty form."
+  senior: "One @ParameterizedTest runs @CsvSource rows, Meera and Asha pass, and the empty-name row is a real row expecting a validation message, so it fails if the form silently accepts it. Skipping it would delete exactly the negative evidence we need. Each row gets a fresh page state so rows cannot leak into each other; I keep UI rows few and push bulk data combinations down to API tests where they run in milliseconds."
 ---
 
 ## Why it matters

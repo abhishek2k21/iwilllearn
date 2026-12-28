@@ -6,6 +6,10 @@ description: "assertEquals compares expected and actual. assertThrows requires t
 tags: ["assert", "junit", "expected"]
 code: none
 template: concept
+interview:
+  prompt: "A pricing method should reject zero cards but silently returns 0. In 90 seconds: which assertions pin the value and the exception, and why keep them in separate tests?"
+  junior: "I will use assertEquals to check the price and try-catch for exception. If no exception comes, test will still pass but we will see in logs."
+  senior: "assertEquals(expected, actual) pins the computed price with expected first, so failure messages read correctly. assertThrows(IllegalArgumentException.class, ...) fails if nothing is thrown, unlike a try-catch that can pass silently. Separate methods keep blame apart: a wrong price and a missing guard are two defects. I also assert the exception message names the field when callers depend on it, but avoid over-pinning wording that changes often."
 ---
 
 ## Why it matters

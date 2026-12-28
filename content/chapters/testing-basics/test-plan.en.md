@@ -6,6 +6,10 @@ description: "A test plan is one page. It says what you will check, what you wil
 tags: ["test-plan", "scope", "exit"]
 code: none
 template: concept
+interview:
+  prompt: "Management asks what testing will cover for the release and nobody can answer in one page. In 90 seconds: what belongs in a test plan, including what you will not test?"
+  junior: "Test plan contains scope, test cases and schedule. We will test all features of the application before release to ensure quality."
+  senior: "One page states scope in and out, top risks, environment and data, entry and exit criteria, and who owns what. Naming out-of-scope items, like an unchanged legacy report, is as important as scope, because silent gaps become surprise escapes. I tie depth to risk: payment gets boundary and negative coverage, a static page gets a smoke check. The plan is a decision record, so when time shrinks, cuts are explicit, not accidental."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: Each entry and each exit is its own row, and who is inside comes fr
 tags: [project, gate-log]
 template: guide
 code: none
+interview:
+  prompt: "Explain your gate log project in 90 seconds: how do you answer who is inside the hostel right now, and what happens when someone enters twice without an exit in between?"
+  junior: "We save entry and exit time in table and maintain a list of students inside. When student enters we add name, when exits we remove, so list shows who is inside currently."
+  senior: "Every entry and exit is its own row, and who is inside is derived from open rows: an entry with no matching exit. A second entry without an exit is rejected or flagged rather than silently overwriting, because the log is the audit trail. Deriving state from rows means a restart loses nothing."
 ---
 
 ## Why it matters

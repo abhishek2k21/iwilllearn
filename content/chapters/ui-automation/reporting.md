@@ -6,6 +6,10 @@ description: "Surefire report test ka naam, fail, aur message likhti hai. Screen
 tags: ["report", "surefire", "failure"]
 code: none
 template: concept
+interview:
+  prompt: "A nightly UI run fails and nobody can tell which test or why. In 90 seconds: what must the report contain to make the failure actionable?"
+  junior: "Screenshot of failure is enough proof. Team can see screenshot and understand what went wrong in the application."
+  senior: "The report names the test, the failure message, and where it broke; Surefire XML is Maven's record that CI publishes and trends. A screenshot is a clue, not proof, until someone opens it beside the assertion message and page state. I attach screenshot plus URL and browser to the failing test only, keeping artefacts small; a green bar alone is not a report, since skips and retries hide inside it."
 ---
 
 ## Why it matters

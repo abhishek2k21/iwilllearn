@@ -6,6 +6,10 @@ description: "A test type is the question you ask. Functional asks if the rule h
 tags: ["functional", "smoke", "sanity", "regression"]
 code: none
 template: concept
+interview:
+  prompt: "After a hotfix, the team argues whether to run smoke, sanity, or full regression. In 90 seconds: what question does each type answer, and which do you pick?"
+  junior: "Smoke, sanity and regression are similar, all check application is working. Running full regression is safest, we should always run everything."
+  senior: "Type is the question asked: smoke asks is the build alive, sanity asks does this specific fix work, regression asks did old rules break. After a narrow hotfix I run sanity on the fix plus smoke on the critical path, and regression scoped to touched modules, because full regression on every hotfix delays the fix users wait for. Functional checks verify rules; the wider suite runs nightly where its hours cost nobody a release."
 ---
 
 ## Why it matters

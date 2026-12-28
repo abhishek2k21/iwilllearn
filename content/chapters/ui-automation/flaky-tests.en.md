@@ -6,6 +6,10 @@ description: "A flaky test passes and fails with no product change. Thread.sleep
 tags: ["flaky", "sleep", "wait"]
 code: none
 template: concept
+interview:
+  prompt: "A UI test passes locally and fails one run in five in CI with no code change. In 90 seconds: how do you diagnose flake, and why is rerun not the fix?"
+  junior: "Flaky tests happen due to slow network. We will add Thread.sleep and retry failed tests two times so CI becomes green."
+  senior: "Flake means same code, different verdict, so I read the failing line first: usually the test clicked before the element was ready. Thread.sleep guesses a duration and still races on a slow runner; WebDriverWait polls a condition like visible or clickable with a timeout, so it proceeds the moment the page is ready. Reruns hide the race and train the team to ignore red; I quarantine with a ticket, fix the wait or locator, then require repeated green runs before unquarantining."
 ---
 
 ## Why it matters

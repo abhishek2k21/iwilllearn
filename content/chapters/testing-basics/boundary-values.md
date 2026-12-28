@@ -6,6 +6,10 @@ description: "Bug range ke edge pe baithta hai. Fee 1 se 100 tak hai, dono ends 
 tags: ["boundary", "off-by-one", "inclusive"]
 code: none
 template: concept
+interview:
+  prompt: "A fee field accepts 1 to 100 inclusive and users report 100 is rejected. In 90 seconds: which boundary values do you test, and why those exact numbers?"
+  junior: "I will test some values like 10, 50 and 90 to check fee is accepted. For invalid, I will try 200 and check error message."
+  senior: "Bugs sit on edges where comparisons flip, so I test 0 and 101 as just-outside rejects and 1 and 100 as just-inside accepts, plus one mid value. That set catches off-by-one errors like fee < 100 rejecting the legal maximum. Each value gets its own case with the expected accept or reject stated, because a combined case hides which edge broke. If the range changes, only these four numbers move."
 ---
 
 ## Why it matters

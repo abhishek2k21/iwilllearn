@@ -5,6 +5,10 @@ section: system-design-cases
 description: "One atomic check in a shared store. Ten million keys at 64 bytes are 640000000 bytes."
 tags: ["rate-limiter","redis","token"]
 code: none
+interview:
+  prompt: "Design a rate limiter in 90 seconds for an API across many servers: where does the counter live, how is the check atomic, and how much memory do ten million keys take at 64 bytes each?"
+  junior: "Each server maintains counter in memory for users and blocks after limit. If load balancer sends user to different server, count resets, but approximately limit will still work for abuse."
+  senior: "Counters live in a shared store like Redis, and check-and-increment is one atomic operation, a Lua script or INCR with expiry, so two servers cannot both pass the same request. Ten million keys at 64 bytes is 640 million bytes, about 640 MB, which sizes the cluster and argues for expiring idle keys."
 ---
 
 ## Why it matters

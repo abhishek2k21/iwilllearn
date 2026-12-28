@@ -6,6 +6,10 @@ description: "A cross-browser check runs the same case with separate Chrome and 
 tags: ["browser", "firefox", "chrome"]
 code: none
 template: concept
+interview:
+  prompt: "Checkout works in Chrome but the pay button overlaps text in Firefox. In 90 seconds: how do you run the same case across browsers and report it usefully?"
+  junior: "We will run tests in Chrome only because most users use Chrome. Firefox issue can be checked manually once before release."
+  senior: "The same case runs under ChromeOptions and FirefoxOptions as separate matrix entries, with the browser name attached to every result, so a failure says Firefox layout, not just red. I stabilise the case on one browser first, then widen, otherwise I debug flake and browser differences together. Full matrix runs nightly; PRs run Chrome plus the one browser with recent escapes, balancing signal against CI minutes."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: resume-job-hunt
 code: none
 description: "Headline: SDET, checkout and API tests, Pune Headline: SDET, checkout and API tests, Pune. Seeking opportunities is empty. Headline is role and scope. About is four lines you can defend from the resume. A simple photo, the way you look at work."
 tags: [job-hunt, career, english]
+interview:
+  prompt: "In 90 seconds, give your LinkedIn headline and the first lines of your About section as an SDET working on checkout and API tests in Pune. Say what you would never put there."
+  junior: "My headline is seeking new opportunities, open to work. In about section I have written I am passionate and hardworking professional looking for challenging role to grow my career in IT industry."
+  senior: "Headline states role and scope: SDET, checkout and API tests, Pune. Seeking opportunities says nothing searchable. My About is four lines that match my resume exactly, because anything on LinkedIn I cannot defend in an interview becomes a trap, so no borrowed skills or inflated titles."
 ---
 
 ## Introduction

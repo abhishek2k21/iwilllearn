@@ -5,6 +5,10 @@ section: react
 code: js
 description: "An event handler runs on the user's click or submit. Pass a function to onClick. Do not call it there. preventDefault on a form stops the reload."
 tags: [react, events, onClick, preventDefault]
+interview:
+  prompt: "A form reloads the page on submit, a button fires during render, and a delete click also triggers the row click. In 90 seconds: explain handler references, preventDefault, and event bubbling fixes."
+  junior: "We use onClick for button and onSubmit for form. In submit we call preventDefault so page does not reload, and handler runs on click."
+  senior: "onClick takes a function reference; onClick={save()} calls it during render, which is the classic bug. Submit handlers call preventDefault to stop the browser navigation, then validate and send. Clicks bubble from child to parent, so the delete button stops propagation when the row also has a handler. Trade-off: stopping propagation everywhere breaks analytics and menus, so I stop it only where two actions truly conflict."
 ---
 
 ## Introduction

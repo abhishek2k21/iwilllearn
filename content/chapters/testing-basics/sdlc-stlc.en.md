@@ -6,6 +6,10 @@ description: "SDLC is how the product is built. STLC is how that build is checke
 tags: ["sdlc", "stlc", "entry", "exit"]
 code: none
 template: concept
+interview:
+  prompt: "Testing starts only after development finishes and the release slips every time. In 90 seconds: how do SDLC and STLC relate, and what do entry and exit criteria do?"
+  junior: "SDLC is development cycle and STLC is testing cycle after development. Testing should start when build is ready and end when bugs are fixed."
+  senior: "SDLC builds the product; STLC is the checking cycle inside it, starting at requirements review, not at first build, so test design overlaps development. Entry criteria gate each phase, e.g. testable build and data ready before execution; exit criteria define done, e.g. no open severity-1 bugs and planned cases run. Without exit criteria, release becomes an opinion argument; with them, a slip is a visible trade-off someone signs."
 ---
 
 ## Why it matters

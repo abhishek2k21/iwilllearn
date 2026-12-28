@@ -6,6 +6,10 @@ description: One student can hold one slot at a time, and a second overlapping b
 tags: [project, placement-slots]
 template: guide
 code: none
+interview:
+  prompt: "Explain your placement slots project in 90 seconds: a student tries to book two interview slots that overlap, and two students grab the last seat in one slot. What conflicts does your system return?"
+  junior: "Student books slot if seats are available. If slot is full we show error. Overlapping slots student should check himself before booking, system only checks seat availability in that slot."
+  senior: "Two separate conflicts: one student cannot hold two overlapping bookings, checked against their existing slots, and a slot's last seat is claimed with a conditional update so only one of two students wins it. Both return a clear conflict response, because letting the student self-check overlaps guarantees double-booked interviews."
 ---
 
 ## Why it matters

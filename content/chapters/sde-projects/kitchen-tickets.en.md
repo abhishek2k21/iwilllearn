@@ -6,6 +6,10 @@ description: The counter creates a ticket, the kitchen changes its state, and on
 tags: [project, kitchen-tickets]
 template: guide
 code: none
+interview:
+  prompt: "Explain your kitchen tickets project in 90 seconds: counter creates a ticket, kitchen moves it through states, and someone double-clicks ready. How do you stop one ticket being cooked or completed twice?"
+  junior: "Counter creates order ticket and kitchen updates status from pending to ready. If ready clicked twice, status updates again but it is same ticket so no big problem happens in system."
+  senior: "The ticket is a state machine: created, preparing, ready, served, and each transition is a conditional update from the expected previous state. A double-click on ready finds the ticket already ready, so the second update matches zero rows and changes nothing. One ticket, one path, no double-cooking from a repeated click."
 ---
 
 ## Why it matters

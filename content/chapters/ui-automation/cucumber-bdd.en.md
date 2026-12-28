@@ -6,6 +6,10 @@ description: "Each feature line matches a Java method. @Given, @When, and @Then 
 tags: ["cucumber", "gherkin", "scenario"]
 code: none
 template: concept
+interview:
+  prompt: "Business wants readable scenarios but step definitions keep duplicating logic. In 90 seconds: how does Cucumber map feature lines to Java, and where do assertions live?"
+  junior: "Cucumber lets us write tests in English like Given When Then. Non-technical people can write scenarios and they will run automatically."
+  senior: "Each feature line matches a Java method by its @Given, @When, or @Then annotation text, and the step object holds scenario state like the Cart between lines. Assertions live in Then steps, e.g. assertEquals on size, calling the same page or service code as plain tests. Readability is the gain; the cost is a mapping layer to maintain, so I keep steps thin and reusable, and never let a scenario become a script of clicks."
 ---
 
 ## Why it matters

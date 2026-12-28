@@ -5,6 +5,10 @@ section: system-design-cases
 description: "Three retries of one idempotency key still post one ledger line."
 tags: ["payments","ledger","idempotency"]
 code: none
+interview:
+  prompt: "Design payments in 90 seconds: a client retries a charge three times with the same idempotency key while the first attempt is still processing. How many ledger lines exist at the end, and why?"
+  junior: "We check if payment already exists for order before charging. If retry comes, we return previous status. Mostly duplicate charge will not happen because of this check in code."
+  senior: "Exactly one ledger line. The idempotency key is stored with a unique constraint before calling the gateway, so concurrent retries collide on that row instead of racing a check-then-charge. Retries return the stored outcome, including still-processing, and the ledger is append-only so the charge can be audited and reconciled."
 ---
 
 ## Why it matters

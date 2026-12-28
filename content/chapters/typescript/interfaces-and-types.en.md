@@ -5,6 +5,10 @@ section: typescript
 code: js
 description: "An interface names an object shape. A type alias can name a union. An optional field still needs a narrow."
 tags: [typescript, interface, type-alias, optional]
+interview:
+  prompt: "A team argues interface versus type alias while optional fields crash rendering. In 90 seconds: when do you use each, and how do optional and readonly fields shape the contract?"
+  junior: "Interface defines object shape and type alias can define union also. Optional field has question mark and we check it before using value."
+  senior: "Interfaces suit object shapes that may be extended or implemented; type aliases cover unions, tuples, and computed types, and in practice consistency matters more than the choice. Optional means possibly undefined, so readers must narrow, and readonly prevents reassignment of the reference, not deep mutation. Guard: making everything optional to silence errors destroys the contract; model required versus optional from the domain, not from convenience."
 ---
 
 ## Introduction

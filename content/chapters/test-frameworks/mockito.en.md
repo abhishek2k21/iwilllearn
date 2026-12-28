@@ -6,6 +6,10 @@ description: "MockitoExtension builds a @Mock Mailer. when(mailer.fee()).thenRet
 tags: ["mockito", "mock", "verify"]
 code: none
 template: concept
+interview:
+  prompt: "A service sends mail through a Mailer you cannot call in tests. In 90 seconds: how do stubbing and verification differ, and what should you not mock?"
+  junior: "Mockito creates fake objects. We mock Mailer and check send is called. We can mock everything including the class we are testing to make it easy."
+  senior: "MockitoExtension creates the @Mock so it is never null. when(mailer.fee()).thenReturn(40) stubs an answer the code consumes; verify(mailer).send(...) checks an interaction the code produced. I mock collaborators at boundaries, never the class under test or simple value objects, because over-mocking tests the mock setup instead of behaviour. One verify per behaviour keeps a failure pointing at the missing call, not a pile of interactions."
 ---
 
 ## Why it matters

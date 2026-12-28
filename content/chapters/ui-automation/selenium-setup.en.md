@@ -6,6 +6,10 @@ description: "Setup builds a session from ChromeOptions, opens a URL with driver
 tags: ["selenium", "chrome", "session"]
 code: none
 template: concept
+interview:
+  prompt: "A fresh machine cannot run your Selenium tests because of driver path errors. In 90 seconds: how does modern setup create a headless session cleanly?"
+  junior: "We download ChromeDriver matching Chrome version and set system property path in code. Every machine needs same setup steps."
+  senior: "ChromeOptions is built first, including --headless=new for CI, then the driver is created from those options; Selenium Manager resolves the matching driver binary, so no hard-coded path lives in code. The session is closed with quit in finally. Pinning browser and driver versions in CI keeps runs reproducible; the failure mode to guard is a silent version drift that turns setup into the flake source."
 ---
 
 ## Why it matters

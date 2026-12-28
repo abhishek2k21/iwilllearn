@@ -5,6 +5,10 @@ section: react
 code: js
 description: "URL path component chunta hai. place id path param hai, search query filter hai. not-found alag hai. Back history entry se chalta hai."
 tags: [react, routing, url, history]
+interview:
+  prompt: "Design client routing for a shop: product pages, filtered lists, a not-found page, and back-button behavior. In 90 seconds: what goes in the path, what in the query, and how do you guard private routes?"
+  junior: "We define routes for home, product, and cart pages. Product id comes from URL params, and filters can be stored in state or query string."
+  senior: "Identity goes in the path, like /products/42, while shareable view state like search and sort goes in the query so links reproduce the screen. Unknown paths render a real not-found route, and private routes check auth and redirect with a return URL. Trade-off: putting filters only in component state is simpler but breaks sharing and back-button expectations, which users notice immediately."
 ---
 
 ## Introduction

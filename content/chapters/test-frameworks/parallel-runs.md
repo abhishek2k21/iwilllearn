@@ -6,6 +6,10 @@ description: "junit.jupiter.execution.parallel.enabled=true tests ko saath chala
 tags: ["parallel", "junit", "result"]
 code: none
 template: concept
+interview:
+  prompt: "Enabling parallel tests makes the suite flaky overnight. In 90 seconds: what shared state races, and how do you make tests parallel-safe?"
+  junior: "Parallel runs make tests fast. Flakiness is because system is slow, so we will increase timeout and rerun failed tests in CI."
+  senior: "With parallel execution on, a shared static counter or one database row races: two tests increment or overwrite each other and verdicts flip without code changes. Each test keeps its own result store, data, and temp files, and anything truly shared gets isolated by unique keys. I enable parallelism only after the suite passes repeatedly in random order; speed bought with reruns hides real races that later bite in production code too."
 ---
 
 ## Why it matters

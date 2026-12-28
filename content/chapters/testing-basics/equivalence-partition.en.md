@@ -6,6 +6,10 @@ description: "An equivalence class is a set of inputs the rule treats the same. 
 tags: ["equivalence", "partition", "representative"]
 code: none
 template: concept
+interview:
+  prompt: "An age field accepts 18 to 60 and you cannot test every number. In 90 seconds: how does equivalence partitioning choose representatives, and when does a class split?"
+  junior: "I will test many ages like 20, 25, 30, 40 and 50 to be safe. More values means more confidence that age validation works."
+  senior: "Inputs the rule treats alike form one class: below 18, 18 to 60, above 60, so one representative per class, say 10, 30, and 70, gives the same signal as fifty values. I still add boundary values 17, 18, 60, 61 because edges are where treatment changes. A class splits when behaviour differs inside it, e.g. a senior discount at 50; testing every value wastes the budget that edge and negative cases need."
 ---
 
 ## Why it matters

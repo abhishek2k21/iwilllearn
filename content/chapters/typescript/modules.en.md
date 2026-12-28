@@ -5,6 +5,10 @@ section: typescript
 code: js
 description: "One file is one module. The export surface is what the outside sees. A type import is erased, and a value function remains at runtime."
 tags: [typescript, modules, export, import-type]
+interview:
+  prompt: "Circular imports make values undefined at startup, and type-only imports pull heavy code into the bundle. In 90 seconds: how do module boundaries, named exports, and import type keep this sane?"
+  junior: "Each file is a module and we export functions other files need. import type is only for types, so it is removed after compilation."
+  senior: "Modules hide internals behind a small named-export surface, which makes dependencies visible and refactoring safe. import type is erased, so types never drag runtime code along. Circular imports produce partially initialized modules, so I break cycles by moving shared code down a layer rather than adding lazy hacks. Trade-off: many small modules add file overhead, but one giant barrel file re-creates the coupling modules exist to prevent."
 ---
 
 ## Introduction

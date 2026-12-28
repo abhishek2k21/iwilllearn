@@ -6,6 +6,10 @@ description: "Report pass, fail, aur skip ginta hai. Fail ka matlab check chala 
 tags: ["report", "fail", "skip"]
 code: none
 template: concept
+interview:
+  prompt: "CI shows green but 30 tests were skipped and a real failure hides in the counts. In 90 seconds: how do you read a test report beyond the green bar?"
+  junior: "Green bar means all tests passed. Skipped tests are fine because they will run in next build when environment is ready."
+  senior: "I read pass, fail, and skip as three separate facts: fail means ran and was wrong, skip means never ran, so a green bar with 30 skips is missing evidence, not success. I check skip reasons, usually a disabled annotation or missing environment, and trend them, because growing skips quietly shrink coverage. The report order I give is failures first with names, then skips, then pass count; a clean row still states all three numbers."
 ---
 
 ## Why it matters

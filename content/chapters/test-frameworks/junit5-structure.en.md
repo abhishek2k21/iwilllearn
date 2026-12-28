@@ -6,6 +6,10 @@ description: "In JUnit 5 each fact is one @Test method. addsToFour and addsZero 
 tags: ["junit", "test", "method"]
 code: none
 template: concept
+interview:
+  prompt: "A new Java service needs its first unit tests. In 90 seconds: how is a JUnit 5 test class structured, and why must tests not depend on each other?"
+  junior: "We add JUnit dependency and write @Test methods. Tests run in order we write them, so second test can use result of first test."
+  senior: "Each fact is one @Test method the runner discovers, with junit-jupiter on the test classpath via the pom. Methods like addsToFour and addsZero share no state, because JUnit does not guarantee order and a dependency makes failures cascade misleadingly. Setup goes in @BeforeEach so every test starts clean; the small duplication cost buys tests that run alone, in parallel, and in any order with the same verdict."
 ---
 
 ## Why it matters

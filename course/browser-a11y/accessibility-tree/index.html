@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=a11y">a11y</a> <a class="tag" href="../../../search/?tag=tree">tree</a> <a class="tag" href="../../../search/?tag=role">role</a> <a class="tag" href="../../../search/?tag=name">name</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A screen reader announces a clickable div as just text. In 90 seconds: explain the accessibility tree, role, name and state, and the fix.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Browser builds accessibility tree from DOM for screen readers. Each node has role, name and state. Div has no button role, so screen reader does not announce it as button. Use real button element.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Alongside the render tree for pixels, the browser builds an accessibility tree where each node exposes role, accessible name and state; a plain div is generic, so assistive tech cannot announce or operate it as a button. The fix is a native button element, which brings role, focus and keyboard behaviour for free.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-teen-hisson">1. Teen hisson</a><ol><li><a href="#hi-11-node">1.1 Node</a></li><li><a href="#hi-12-native">1.2 Native</a></li></ol></li><li><a href="#hi-2-kaun-tree-mein-hai">2. Kaun tree mein hai</a><ol><li><a href="#hi-21-present">2.1 Present</a></li><li><a href="#hi-22-generic">2.2 Generic</a></li></ol></li><li><a href="#hi-3-do-trees">3. Do trees</a><ol><li><a href="#hi-31-pixels-ya-naam">3.1 Pixels ya naam</a></li><li><a href="#hi-32-state">3.2 State</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-teen-points">4.1 Teen points</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>The accessibility tree woh idea hai jiska naam pehle lena chahiye. Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Har node ka role, name, aur state hota hai. WhatsApp send control button:Send:enabled print karta hai, khaali naam pe nameless, aur div pe rejected. Hidden node absent hai. Bina role ka visible node generic hai. Render tree alag tree hai jo pixels ke liye hai. Native button prefer karo taaki role element ke saath aaye. Icon ko phir bhi naam chahiye. Bolte waqt role ko name se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -249,10 +269,30 @@ generic</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=a11y">a11y</a> <a class="tag" href="../../../search/?tag=tree">tree</a> <a class="tag" href="../../../search/?tag=role">role</a> <a class="tag" href="../../../search/?tag=name">name</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A screen reader announces a clickable div as just text. In 90 seconds: explain the accessibility tree, role, name and state, and the fix.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Browser builds accessibility tree from DOM for screen readers. Each node has role, name and state. Div has no button role, so screen reader does not announce it as button. Use real button element.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Alongside the render tree for pixels, the browser builds an accessibility tree where each node exposes role, accessible name and state; a plain div is generic, so assistive tech cannot announce or operate it as a button. The fix is a native button element, which brings role, focus and keyboard behaviour for free.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-three-parts">1. Three parts</a><ol><li><a href="#en-11-the-node">1.1 The node</a></li><li><a href="#en-12-native">1.2 Native</a></li></ol></li><li><a href="#en-2-who-is-in-the-tree">2. Who is in the tree</a><ol><li><a href="#en-21-present">2.1 Present</a></li><li><a href="#en-22-generic">2.2 Generic</a></li></ol></li><li><a href="#en-3-two-trees">3. Two trees</a><ol><li><a href="#en-31-pixels-or-the-name">3.1 Pixels or the name</a></li><li><a href="#en-32-state">3.2 State</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-three-points">4.1 Three points</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>The accessibility tree is the idea to name first. The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Each node has a role, a name, and a state. A WhatsApp send control prints button:Send:enabled, nameless when the name is empty, and rejected for a div. A hidden node is absent. A visible node with no role is generic. The render tree is a different tree used for pixels. Prefer a native button so the role arrives with the element. An icon still needs a name. When you speak, keep the role separate from the name.</p>

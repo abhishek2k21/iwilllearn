@@ -5,6 +5,10 @@ section: typescript
 code: js
 description: "string, number, boolean, null, undefined, array, aur object. any check band karta hai, unknown pehle narrow maangta hai."
 tags: [typescript, string, number, unknown]
+interview:
+  prompt: "An API returns prices sometimes as strings, and any has spread through the codebase hiding bugs. In 90 seconds: how do basic types, null handling, and unknown versus any fix this at the boundary?"
+  junior: "We define types like string, number, and boolean for variables. any allows anything, unknown is safer because we must check type before use."
+  senior: "I type the boundary once: parse unknown JSON into a known shape with checks, so inside the app price is always number and null is explicit, not a surprise. any disables checking and spreads silently, so it is banned outside migrations; unknown forces narrowing before use. Trade-off: strict null checks add branches, but each branch is a crash that now happens at compile time instead of in production."
 ---
 
 ## Introduction

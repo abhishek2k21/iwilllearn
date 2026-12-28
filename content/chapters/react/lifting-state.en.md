@@ -5,6 +5,10 @@ section: react
 code: js
 description: "A shared value lives in the parent's state. The child receives the value and the setter as props. Do not store again what you can calculate."
 tags: [react, lifting-state, props, shared]
+interview:
+  prompt: "A temperature input in Celsius and one in Fahrenheit must stay in sync, and a sibling shows a boiling warning. In 90 seconds: where does state live, and what do you store versus derive?"
+  junior: "We keep state in parent component and pass value and setter to both children as props, so both inputs show same updated value always."
+  senior: "The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source, say Celsius text, and derive Fahrenheit and the warning during render instead of storing three copies that can disagree. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further."
 ---
 
 ## Introduction

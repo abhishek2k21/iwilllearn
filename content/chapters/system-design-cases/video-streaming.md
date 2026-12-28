@@ -5,6 +5,10 @@ section: system-design-cases
 description: "4 Mbps ki das hazaar plays 40 Gbps hain, transcoding ke baad CDN se."
 tags: ["video","cdn","bitrate"]
 code: none
+interview:
+  prompt: "Design video streaming in 90 seconds: 10,000 viewers watch at 4 Mbps and half drop to a slower network mid-video. Cover transcoding, adaptive bitrate and why the CDN, not your origin, carries the load."
+  junior: "Video is uploaded and stored, then streamed to users from server using HTTP. If network slow, video buffers sometimes, user can manually select lower quality from settings menu."
+  senior: "Uploads land in object storage and a transcoding pipeline produces multiple renditions, cut into segments. 10,000 viewers at 4 Mbps is 40 Gbps, which only CDN edges can serve; origin just fills caches. Adaptive bitrate lets the player drop to 1.5 Mbps segments when bandwidth falls, so playback continues instead of buffering."
 ---
 
 ## Why it matters
