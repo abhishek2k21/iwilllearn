@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="hi-Latn" data-title-hi="URL shortener — System Design" data-title-en="URL shortener — System Design" data-desc-hi="Mahine ke 100M naye links matlab lagbhag 40 writes/s, aur 100 reads per write par lagbhag 3,900 reads/s; 7 base-62 characters se lagbhag 3.5 trillion codes bante hain, 5 saal ke 6B links ke liye." data-desc-en="100M new links a month is about 40 writes/s and, at 100 reads per write, about 3,900 reads/s; 7 base-62 characters give about 3.5 trillion codes for 6B links in 5 years." data-chapter="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("learn-theme"); } catch (error) { saved = null; }
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      var lang = null;
+      try { lang = localStorage.getItem("learn-lang"); } catch (error) { lang = null; }
+      var english = lang === "en";
+      if (english) document.documentElement.setAttribute("data-lang", "en");
+      document.documentElement.lang = english ? "en" : "hi-Latn";
+      if (document.documentElement.getAttribute("data-chapter") === "true") {
+        var side = null;
+        try { side = localStorage.getItem("learn-sidebar"); } catch (error) { side = null; }
+        if (side === "hidden") document.documentElement.classList.add("sidebar-hidden");
+      }
+    })();
+  </script>
+  <title>URL shortener — System Design</title>
+  <meta name="description" content="Mahine ke 100M naye links matlab lagbhag 40 writes/s, aur 100 reads per write par lagbhag 3,900 reads/s; 7 base-62 characters se lagbhag 3.5 trillion codes bante hain, 5 saal ke 6B links ke liye.">
+  <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/system-design/url-shortener/">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="URL shortener — System Design">
+  <meta property="og:description" content="Mahine ke 100M naye links matlab lagbhag 40 writes/s, aur 100 reads per write par lagbhag 3,900 reads/s; 7 base-62 characters se lagbhag 3.5 trillion codes bante hain, 5 saal ke 6B links ke liye.">
+  <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/system-design/url-shortener/">
+  <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <meta property="og:site_name" content="Learn · Abhishek Kumar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="URL shortener — System Design">
+  <meta name="twitter:description" content="Mahine ke 100M naye links matlab lagbhag 40 writes/s, aur 100 reads per write par lagbhag 3,900 reads/s; 7 base-62 characters se lagbhag 3.5 trillion codes bante hain, 5 saal ke 6B links ke liye.">
+  <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"URL shortener — System Design","description":"Mahine ke 100M naye links matlab lagbhag 40 writes/s, aur 100 reads per write par lagbhag 3,900 reads/s; 7 base-62 characters se lagbhag 3.5 trillion codes bante hain, 5 saal ke 6B links ke liye.","url":"https://abhishek2k21.github.io/iwilllearn/course/system-design/url-shortener/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script>
+    (function () {
+      var english = document.documentElement.getAttribute("data-lang") === "en";
+      var title = document.documentElement.getAttribute(english ? "data-title-en" : "data-title-hi");
+      if (title) document.title = title;
+      var desc = document.querySelector('meta[name="description"]');
+      var descText = document.documentElement.getAttribute(english ? "data-desc-en" : "data-desc-hi");
+      if (desc && descText) desc.setAttribute("content", descText);
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node && value) node.setAttribute("content", value);
+      }
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', descText);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', descText);
+    })();
+  </script>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/site.css?v=470f1084">
+  
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-hi">Seedha content pe</span><span class="lang-en">Skip to content</span></a>
+  <div class="backdrop" data-backdrop hidden></div>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="../../../">
+        <span class="brand__mark">AK</span>
+        <span>
+          <span class="brand__name">Learn</span>
+          <span class="brand__sub">Abhishek Kumar</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a></nav>
+      <div class="top__tools">
+        <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <span class="header-search__field">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
+          </span>
+          <div class="header-results" data-header-results hidden></div>
+        </form>
+        <a class="tool portfolio-link" href="../../../../">Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="hi">Hinglish</button>
+          <button type="button" data-lang-set="en">English</button>
+        </div>
+        <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <p class="side-label">Site</p>
+      <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li></ul>
+      <p class="side-label">SDE</p><ol class="chapter-nav"><li><a href="../../../course/java-core/">Java Core</a></li><li><a href="../../../course/dsa/">DSA in Java</a></li><li><a href="../../../course/sql/">SQL &amp; Databases</a></li><li><a href="../../../course/spring/">Spring Boot</a></li><li><a href="../../../course/system-design/">System Design</a><ol class="chapter-nav"><li><a href="../../../course/system-design/scalability/" data-chapter-link="system-design/scalability"><span class="num">01</span><span class="nav-title"><span class="lang-hi">Scalability</span><span class="lang-en">Scalability</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/latency-throughput/" data-chapter-link="system-design/latency-throughput"><span class="num">02</span><span class="nav-title"><span class="lang-hi">Latency aur throughput</span><span class="lang-en">Latency and throughput</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/networking-http-tls/" data-chapter-link="system-design/networking-http-tls"><span class="num">03</span><span class="nav-title"><span class="lang-hi">DNS, TCP/UDP, HTTP and TLS</span><span class="lang-en">DNS, TCP/UDP, HTTP and TLS</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/estimation/" data-chapter-link="system-design/estimation"><span class="num">04</span><span class="nav-title"><span class="lang-hi">Back-of-the-envelope estimation</span><span class="lang-en">Back-of-the-envelope estimation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/trade-offs/" data-chapter-link="system-design/trade-offs"><span class="num">05</span><span class="nav-title"><span class="lang-hi">Trade-offs</span><span class="lang-en">Trade-offs</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/api-design/" data-chapter-link="system-design/api-design"><span class="num">06</span><span class="nav-title"><span class="lang-hi">API design</span><span class="lang-en">API design</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/api-styles/" data-chapter-link="system-design/api-styles"><span class="num">07</span><span class="nav-title"><span class="lang-hi">gRPC aur GraphQL</span><span class="lang-en">gRPC and GraphQL</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/pagination/" data-chapter-link="system-design/pagination"><span class="num">08</span><span class="nav-title"><span class="lang-hi">Pagination</span><span class="lang-en">Pagination</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/realtime-transports/" data-chapter-link="system-design/realtime-transports"><span class="num">09</span><span class="nav-title"><span class="lang-hi">WebSockets, SSE and long polling</span><span class="lang-en">WebSockets, SSE and long polling</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/idempotency/" data-chapter-link="system-design/idempotency"><span class="num">10</span><span class="nav-title"><span class="lang-hi">Idempotency</span><span class="lang-en">Idempotency</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/schema-design/" data-chapter-link="system-design/schema-design"><span class="num">11</span><span class="nav-title"><span class="lang-hi">Schema design</span><span class="lang-en">Schema design</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/url-shortener/" aria-current="page" data-chapter-link="system-design/url-shortener"><span class="num">12</span><span class="nav-title"><span class="lang-hi">URL shortener</span><span class="lang-en">URL shortener</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/caching/" data-chapter-link="system-design/caching"><span class="num">13</span><span class="nav-title"><span class="lang-hi">Caching</span><span class="lang-en">Caching</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cdn/" data-chapter-link="system-design/cdn"><span class="num">14</span><span class="nav-title"><span class="lang-hi">Content delivery network</span><span class="lang-en">Content delivery network</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cache-patterns/" data-chapter-link="system-design/cache-patterns"><span class="num">15</span><span class="nav-title"><span class="lang-hi">Cache patterns</span><span class="lang-en">Cache patterns</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/object-storage/" data-chapter-link="system-design/object-storage"><span class="num">16</span><span class="nav-title"><span class="lang-hi">Object and blob storage</span><span class="lang-en">Object and blob storage</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/sql-vs-nosql/" data-chapter-link="system-design/sql-vs-nosql"><span class="num">17</span><span class="nav-title"><span class="lang-hi">SQL aur NoSQL</span><span class="lang-en">SQL and NoSQL</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/indexing/" data-chapter-link="system-design/indexing"><span class="num">18</span><span class="nav-title"><span class="lang-hi">Indexing</span><span class="lang-en">Indexing</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/databases-replication/" data-chapter-link="system-design/databases-replication"><span class="num">19</span><span class="nav-title"><span class="lang-hi">Database replication</span><span class="lang-en">Database replication</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/sharding/" data-chapter-link="system-design/sharding"><span class="num">20</span><span class="nav-title"><span class="lang-hi">Sharding</span><span class="lang-en">Sharding</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/consistent-hashing/" data-chapter-link="system-design/consistent-hashing"><span class="num">21</span><span class="nav-title"><span class="lang-hi">Consistent hashing</span><span class="lang-en">Consistent hashing</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/load-balancers/" data-chapter-link="system-design/load-balancers"><span class="num">22</span><span class="nav-title"><span class="lang-hi">Load balancers</span><span class="lang-en">Load balancers</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/edge-and-gateway/" data-chapter-link="system-design/edge-and-gateway"><span class="num">23</span><span class="nav-title"><span class="lang-hi">Proxy aur gateway</span><span class="lang-en">Proxy and gateway</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/rate-limiting/" data-chapter-link="system-design/rate-limiting"><span class="num">24</span><span class="nav-title"><span class="lang-hi">Rate limiting</span><span class="lang-en">Rate limiting</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/rate-limiter-design/" data-chapter-link="system-design/rate-limiter-design"><span class="num">25</span><span class="nav-title"><span class="lang-hi">Rate limiter design</span><span class="lang-en">Rate limiter design</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/authn-authz/" data-chapter-link="system-design/authn-authz"><span class="num">26</span><span class="nav-title"><span class="lang-hi">AuthN and AuthZ</span><span class="lang-en">AuthN and AuthZ</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/monolith-and-services/" data-chapter-link="system-design/monolith-and-services"><span class="num">27</span><span class="nav-title"><span class="lang-hi">Monolith aur services</span><span class="lang-en">Monolith and services</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/service-discovery/" data-chapter-link="system-design/service-discovery"><span class="num">28</span><span class="nav-title"><span class="lang-hi">Service discovery</span><span class="lang-en">Service discovery</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cap/" data-chapter-link="system-design/cap"><span class="num">29</span><span class="nav-title"><span class="lang-hi">CAP</span><span class="lang-en">CAP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/consistency/" data-chapter-link="system-design/consistency"><span class="num">30</span><span class="nav-title"><span class="lang-hi">Consistency models</span><span class="lang-en">Consistency models</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/acid-base-pacelc/" data-chapter-link="system-design/acid-base-pacelc"><span class="num">31</span><span class="nav-title"><span class="lang-hi">ACID, BASE, PACELC</span><span class="lang-en">ACID, BASE, and PACELC</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/consensus-quorum/" data-chapter-link="system-design/consensus-quorum"><span class="num">32</span><span class="nav-title"><span class="lang-hi">Consensus and quorum</span><span class="lang-en">Consensus and quorum</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/queues/" data-chapter-link="system-design/queues"><span class="num">33</span><span class="nav-title"><span class="lang-hi">Queues</span><span class="lang-en">Queues</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/delivery-guarantees/" data-chapter-link="system-design/delivery-guarantees"><span class="num">34</span><span class="nav-title"><span class="lang-hi">Delivery guarantees</span><span class="lang-en">Delivery guarantees</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/kafka-streams/" data-chapter-link="system-design/kafka-streams"><span class="num">35</span><span class="nav-title"><span class="lang-hi">Kafka and event streams</span><span class="lang-en">Kafka and event streams</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/backpressure-dlq/" data-chapter-link="system-design/backpressure-dlq"><span class="num">36</span><span class="nav-title"><span class="lang-hi">Backpressure and dead-letter queues</span><span class="lang-en">Backpressure and dead-letter queues</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/event-driven/" data-chapter-link="system-design/event-driven"><span class="num">37</span><span class="nav-title"><span class="lang-hi">Event-driven architecture</span><span class="lang-en">Event-driven architecture</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cqrs-event-sourcing/" data-chapter-link="system-design/cqrs-event-sourcing"><span class="num">38</span><span class="nav-title"><span class="lang-hi">CQRS and event sourcing</span><span class="lang-en">CQRS and event sourcing</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/chat/" data-chapter-link="system-design/chat"><span class="num">39</span><span class="nav-title"><span class="lang-hi">Chat</span><span class="lang-en">Chat</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/stateless-and-autoscale/" data-chapter-link="system-design/stateless-and-autoscale"><span class="num">40</span><span class="nav-title"><span class="lang-hi">Stateless services and autoscaling</span><span class="lang-en">Stateless services and autoscaling</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/multi-region/" data-chapter-link="system-design/multi-region"><span class="num">41</span><span class="nav-title"><span class="lang-hi">Multi-region and active-active</span><span class="lang-en">Multi-region and active-active</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/retries-and-backoff/" data-chapter-link="system-design/retries-and-backoff"><span class="num">42</span><span class="nav-title"><span class="lang-hi">Retries and backoff</span><span class="lang-en">Retries and backoff</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/circuit-breaker/" data-chapter-link="system-design/circuit-breaker"><span class="num">43</span><span class="nav-title"><span class="lang-hi">Circuit breaker</span><span class="lang-en">Circuit breaker</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/bulkheads/" data-chapter-link="system-design/bulkheads"><span class="num">44</span><span class="nav-title"><span class="lang-hi">Bulkheads</span><span class="lang-en">Bulkheads</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/observability/" data-chapter-link="system-design/observability"><span class="num">45</span><span class="nav-title"><span class="lang-hi">Observability</span><span class="lang-en">Observability</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/cicd-rollouts/" data-chapter-link="system-design/cicd-rollouts"><span class="num">46</span><span class="nav-title"><span class="lang-hi">CI/CD rollouts and production security</span><span class="lang-en">CI/CD rollouts and production security</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/news-feed/" data-chapter-link="system-design/news-feed"><span class="num">47</span><span class="nav-title"><span class="lang-hi">News feed</span><span class="lang-en">News feed</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/two-phase-and-saga/" data-chapter-link="system-design/two-phase-and-saga"><span class="num">48</span><span class="nav-title"><span class="lang-hi">2PC aur saga</span><span class="lang-en">2PC and saga</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/id-generation/" data-chapter-link="system-design/id-generation"><span class="num">49</span><span class="nav-title"><span class="lang-hi">ID generation</span><span class="lang-en">ID generation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/leader-election/" data-chapter-link="system-design/leader-election"><span class="num">50</span><span class="nav-title"><span class="lang-hi">Leader election</span><span class="lang-en">Leader election</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/bloom-filters/" data-chapter-link="system-design/bloom-filters"><span class="num">51</span><span class="nav-title"><span class="lang-hi">Bloom filters</span><span class="lang-en">Bloom filters</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/crdts/" data-chapter-link="system-design/crdts"><span class="num">52</span><span class="nav-title"><span class="lang-hi">CRDTs</span><span class="lang-en">CRDTs</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/interview-framework/" data-chapter-link="system-design/interview-framework"><span class="num">53</span><span class="nav-title"><span class="lang-hi">Interview framework</span><span class="lang-en">Interview framework</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/ride-hailing/" data-chapter-link="system-design/ride-hailing"><span class="num">54</span><span class="nav-title"><span class="lang-hi">Ride dispatch</span><span class="lang-en">Ride dispatch</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/ticket-booking/" data-chapter-link="system-design/ticket-booking"><span class="num">55</span><span class="nav-title"><span class="lang-hi">Ticket booking</span><span class="lang-en">Ticket booking</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/notification-system/" data-chapter-link="system-design/notification-system"><span class="num">56</span><span class="nav-title"><span class="lang-hi">Notification system</span><span class="lang-en">Notification system</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/file-storage/" data-chapter-link="system-design/file-storage"><span class="num">57</span><span class="nav-title"><span class="lang-hi">File storage</span><span class="lang-en">File storage</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/video-streaming/" data-chapter-link="system-design/video-streaming"><span class="num">58</span><span class="nav-title"><span class="lang-hi">Video streaming</span><span class="lang-en">Video streaming</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/search-crawler/" data-chapter-link="system-design/search-crawler"><span class="num">59</span><span class="nav-title"><span class="lang-hi">Search and web crawler</span><span class="lang-en">Search and web crawler</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/system-design/payment-system/" data-chapter-link="system-design/payment-system"><span class="num">60</span><span class="nav-title"><span class="lang-hi">Payment system</span><span class="lang-en">Payment system</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><span class="soon"><span class="nav-title">System Design Case Studies</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/lld/">Low Level Design &amp; Design Patterns</a></li><li><a href="../../../course/java-concurrency/">Java Concurrency &amp; Multithreading</a></li><li><a href="../../../course/nosql-kafka/">NoSQL, Redis &amp; Kafka</a></li><li><a href="../../../course/cs-fundamentals/">CS Fundamentals for Interviews</a></li><li><a href="../../../course/sde-projects/">SDE Projects</a></li></ol>
+    </aside>
+    <main id="main">
+      <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
+      <article class="doc">
+      <div class="read-tools" role="toolbar" aria-label="Reading tools">
+      <p class="done-status" data-done-status data-chapter="system-design/url-shortener">
+      <span class="done-off"><span class="lang-hi">Abhi baaki</span><span class="lang-en">Not done yet</span></span>
+      <span class="done-on"><span class="lang-hi">Ho gaya ✓</span><span class="lang-en">Done ✓</span></span>
+      <button type="button" class="done-link done-mark" data-done-mark><span class="lang-hi">Ho gaya mark karo</span><span class="lang-en">Mark as done</span></button>
+      <button type="button" class="done-link done-undo" data-done-undo><span class="lang-hi">Wapas: ho gaya hatao</span><span class="lang-en">Undo / mark as not done</span></button>
+    </p>
+      <button type="button" class="tool" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true" data-hi-hide="Sidebar chhupao" data-en-hide="Hide sidebar" data-hi-show="Sidebar dikhao" data-en-show="Show sidebar" aria-label="Hide chapter sidebar"><span class="lang-hi">Sidebar chhupao</span><span class="lang-en">Hide sidebar</span></button>
+      <button type="button" class="tool" data-focus-toggle aria-pressed="false" data-hi-enter="Focus mein padho" data-en-enter="Focus reading" data-hi-exit="Focus band karo" data-en-exit="Exit focus reading" aria-label="Enter focus reading"><span class="lang-hi">Focus mein padho</span><span class="lang-en">Focus reading</span></button>
+    </div>
+      <h1><span class="lang-hi">URL shortener</span><span class="lang-en">URL shortener</span></h1>
+      <div class="lang-hi">
+      <p class="kicker"><a href="../">System Design</a> · Chapter 12 of 60</p>
+      <p class="lede">Mahine ke 100M naye links matlab lagbhag 40 writes/s, aur 100 reads per write par lagbhag 3,900 reads/s; 7 base-62 characters se lagbhag 3.5 trillion codes bante hain, 5 saal ke 6B links ke liye.</p>
+      <ul class="meta">
+        <li>12 min read</li>
+        <li><a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=redirect">redirect</a> <a class="tag" href="../../../search/?tag=base62">base62</a></li>
+      </ul>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-estimation-math-ke-saath">Estimation, math ke saath</a></li><li><a href="#hi-api-design">API design</a></li><li><a href="#hi-code-banana-teen-options">Code banana: teen options</a></li><li><a href="#hi-storage">Storage</a></li><li><a href="#hi-redirect-301-ya-302">Redirect: 301 ya 302</a></li><li><a href="#hi-cache-abuse-alias-expiry-analytics">Cache, abuse, alias, expiry, analytics</a></li><li><a href="#hi-bottlenecks-scaling-failure-modes">Bottlenecks, scaling, failure modes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
+      <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>URL shortener chhota lagta hai: lamba URL save karo, chhota code do, redirect karo. Phir bhi code generation, storage, caching, aur abuse par asli faisle padte hain, isliye interviewer ise pasand karte hain. Link banana aasaan hai; viral link par redirect tez dena mushkil hai. Asli job mein: SMS ya QR code wala campaign link, jahan lamba tracking URL fit nahi hota aur click counts bhi chahiye.</p>
+<h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Phone contact jaisa socho: chhote naam par tap karo, phone peeche save lamba number dial kar deta hai. URL shortener web address ke liye wahi karta hai: chhote code, jaise <code>4c92xYz</code>, se lambe URL ki mapping save karta hai. Browser <code>https://sho.rt/4c92xYz</code> khole to service code lookup karke redirect deti hai: &quot;is lambe URL par jao.&quot; Phir browser use kholta hai. Yeh mappings store karti hai, destination page serve nahi karti.</p>
+<h3 id="hi-pehle-requirements"><a href="#hi-pehle-requirements" tabindex="-1">Pehle requirements</a></h3>
+<p>Functional: lambe URL ka chhota code banao, chaaho to alias aur expiry ke saath; <code>GET /{code}</code> redirect karo, unknown ya expired par <code>404</code> do; clicks gino, lagbhag sahi.</p>
+<p>Non-functional: redirects tez, highly available hon; ek code ek hi URL ko point kare; abuse handling ho, kyunki koi bhi phishing URL shorten kar sakta hai. System read-heavy hai: har write par lagbhag 100 reads maano.</p>
+<h3 id="hi-estimation-math-ke-saath"><a href="#hi-estimation-math-ke-saath" tabindex="-1">Estimation, math ke saath</a></h3>
+<p>Maan lo mahine mein 100 million naye URLs bante hain. Ek mahina lagbhag 30 din, matlab lagbhag 2.6 million seconds.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Math</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Writes</th><td>100,000,000 / 2,600,000 s</td><td>lagbhag 39, maan lo 40 writes/s</td></tr><tr><th scope="row">Reads</th><td>100 per write × 39</td><td>lagbhag 3,900 reads/s</td></tr><tr><th scope="row">5 saal ke records</th><td>100M × 12 × 5</td><td>6 billion</td></tr><tr><th scope="row">Storage</th><td>6B × lagbhag 500 bytes</td><td>lagbhag 3 TB</td></tr><tr><th scope="row">Read bandwidth</th><td>3,900/s × lagbhag 500 bytes</td><td>lagbhag 2 MB/s</td></tr></tbody></table></div>
+<p>500 bytes mein code, URL, timestamps, owner, expiry, index overhead hai; teen copies matlab lagbhag 9 TB. Bandwidth chhoti hai; dabav request rate aur hot links ka hai. Peak average ka paanch guna maano: lagbhag 200 writes/s, 20,000 reads/s.</p>
+<h3 id="hi-api-design"><a href="#hi-api-design" tabindex="-1">API design</a></h3>
+<ul><li><code>POST /urls</code>, body <code>{&quot;longUrl&quot;: &quot;...&quot;, &quot;customAlias&quot;: &quot;java-notes&quot;, &quot;expiresAt&quot;: &quot;...&quot;}</code> ke saath, <code>201</code> aur short URL deta hai. Alias aur expiry optional hain.</li><li><code>GET /{code}</code> <code>Location</code> header ke saath redirect deta hai, ya <code>404</code> deta hai.</li></ul>
+<p>Dono alag rakho: creation checks utha sakti hai; redirect hot read path hai, isliye halka rakho.</p>
+<h3 id="hi-code-banana-teen-options"><a href="#hi-code-banana-teen-options" tabindex="-1">Code banana: teen options</a></h3>
+<p>Base 62 matlab 62 symbols: digits, lowercase, uppercase. Saat characters se 62^7 = 3,521,614,606,208, matlab lagbhag 3.5 trillion codes. Chhe se lagbhag 56.8 billion, jo 6 billion records ke liye kagaz par kaafi hain, par space lagbhag 11% bhar jaayegi aur random tries aksar takraayengi. 7 characters par 5 saal baad space sirf lagbhag 0.17% bhari hogi.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Point</th><th scope="col">Counter + base 62</th><th scope="col">URL ka hash</th><th scope="col">Random + check</th></tr></thead><tbody><tr><th scope="row">Kaise</th><td>Agla number encode karke, 7 tak pad</td><td>URL hash karke hissa encode karo</td><td>7 random symbols, free check karo</td></tr><tr><th scope="row">Collisions</th><td>Nahi, agar number ek baar use ho</td><td>Haan; salt ke saath retry</td><td>Haan; check aur retry</td></tr><tr><th scope="row">Wahi URL dobara</th><td>Do codes, check na karo to</td><td>Wahi code: dedupe natural</td><td>Do codes, check na karo to</td></tr><tr><th scope="row">Guess karna</th><td>Aasaan, codes sequence mein hain</td><td>URL jaane bina mushkil</td><td>Mushkil</td></tr><tr><th scope="row">Main cost</th><td>Shared counter bottleneck</td><td>Salt retries; dedupe URL shorten hona leak karta hai</td><td>Har try par database check</td></tr></tbody></table></div>
+<p>Sahi picks: counter blocks (neeche), ya uniqueness check ke saath random codes; hashing dedupe ke liye hai. Har option mein <code>code</code> par unique constraint rehta hai: do writers ek code claim karein to wahi aakhri guard hai.</p>
+<h3 id="hi-storage"><a href="#hi-storage" tabindex="-1">Storage</a></h3>
+<p>Ek table: <code>code</code> primary key, saath mein <code>long_url</code>, <code>created_at</code>, <code>expires_at</code>, <code>owner_id</code>. SQL defend ho sakta hai: writes lagbhag 40/s hain, unique constraint built-in hai. Key-value store bhi: main access ek lookup hai, <code>code -&gt; long_url</code>, bina join ke. Dono mein <code>code</code> par index sabse zaroori hai, comparison case-sensitive rakho: <code>aB</code> aur <code>Ab</code> alag codes hain; case-insensitive collation inhe mila degi. Indexing aur SQL banam NoSQL ke chapters aage hain.</p>
+<h3 id="hi-redirect-301-ya-302"><a href="#hi-redirect-301-ya-302" tabindex="-1">Redirect: 301 ya 302</a></h3>
+<p><code>301</code> matlab hamesha ke liye move. Browser use cache karke baad mein server ko chhod sakta hai: tez, sasta, par click counts girte hain aur destination badalna ya band karna mushkil hota hai. <code>302</code> matlab abhi ke liye yahan jao; default mein browser agli baar phir poochta hai, isliye analytics aur control aapke paas rehta hai, badle mein requests zyada aati hain. Click analytics bechne wale shortener ke liye yahan <code>302</code> default hai.</p>
+<h3 id="hi-cache-abuse-alias-expiry-analytics"><a href="#hi-cache-abuse-alias-expiry-analytics" tabindex="-1">Cache, abuse, alias, expiry, analytics</a></h3>
+<p>Zyadaatar clicks hot links par aate hain, isliye hot <code>code -&gt; long_url</code> pairs cache karo: 10 million mappings × lagbhag 500 bytes = lagbhag 5 GB. Miss par database padho, cache bharo, redirect karo. Caching chapter iske baad hai.</p>
+<p>Creation par rate-limit lagao (user, IP), spam ya phishing URLs reject karo, URL shape validate karo. Rate limiting ka chapter aage hai. Custom alias ko wahi uniqueness check aur reserved-word list (<code>login</code>, <code>admin</code>) chahiye. Expiry read par check karo: <code>expires_at</code> ke baad <code>404</code> ya <code>410</code>; row cleanup job delete karegi.</p>
+<p>Har click par counter column update mat karo: viral link hazaaron writers ko ek row par ladwa dega. Click event queue karo, worker counts jodega. Counts lagbhag sahi, kuch seconds late chalenge; redirect intezaar nahi kar sakta. Queues ka chapter aage hai.</p>
+<h3 id="hi-bottlenecks-scaling-failure-modes"><a href="#hi-bottlenecks-scaling-failure-modes" tabindex="-1">Bottlenecks, scaling, failure modes</a></h3>
+<p>App tier stateless hai, isliye reads badhne par load balancer ke peeche servers jod do; stateless design ka chapter aage hai. Database reads read replicas par bhejo, kyunki reads writes se lagbhag 100 guna zyada hain. Ek database kaafi na ho to code ke hash se shard karo, taaki codes barabar bantein; sharding aur consistent hashing ke chapters aage hain. Counter ke liye har creation ko ek service se agla number mat mangwao: woh bottleneck aur failure ka ek point hai. Blocks baanto: coordinator, jaise ZooKeeper ya etcd, ya database transaction, har server ko maan lo 10,000 numbers ka block deta hai, jo woh local kharch karta hai. Crash hua server bacha block barbaad kar deta hai; yeh theek hai: codes unique hone chahiye, bina gap ke nahi. ID generation ka chapter aage hai.</p>
+<p>Yeh failure modes naam lekar bolo:</p>
+<ul><li>Counter service down hai: servers current blocks khatm hone tak banate rehte hain; redirects par asar nahi.</li><li>Cache stampede: viral link cache se nikalte hi hazaaron requests database par girti hain. Stale entry kuch der serve karo, ya ek request refill kare aur baaki stale use karein.</li><li>Hot partition: ek code ko sabse zyada clicks milte hain. Cache zyadaatar reads sambhalti hai, isliye shard ko zyadaatar misses dikhte hain.</li><li>Malicious URLs: creation checks inhe kam karte hain; takedown code ko jaldi disable kare, cache se hatane ke saath.</li></ul>
+<h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
+<p>Create ek row likhta hai. Redirect cache check karta hai, miss par database jaata hai, click event queue karta hai, aur <code>Location</code> ke saath <code>302</code> deta hai.</p>
+<figure class="fig"><figcaption><strong>Create likhta hai, redirect cache se padhta hai</strong><span>POST /urls code se long URL ki mapping save karta hai. GET /{code} pehle cache, miss par database padhta hai, click event queue karta hai, aur Location ke saath 302 lautata hai.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 326 238" role="img" aria-label="Create likhta hai, redirect cache se padhta hai"><title>Create likhta hai, redirect cache se padhta hai</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="204.0" y1="21.0" x2="229.0" y2="21.0" /><polygon class="fig__head" points="236.0,21.0 229.0,25.0 229.0,17.0" /><line class="fig__edge" x1="146.0" y1="111.0" x2="171.0" y2="111.0" /><polygon class="fig__head" points="178.0,111.0 171.0,115.0 171.0,107.0" /><line class="fig__edge" x1="135.5" y1="201.0" x2="160.5" y2="201.0" /><polygon class="fig__head" points="167.5,201.0 160.5,205.0 160.5,197.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">client</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="155.0" y="21.0">app server</tspan></text><rect class="fig__box" x="238.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="274.0" y="21.0">cache</tspan></text><rect class="fig__box" x="50.0" y="90.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="97.0" y="111.0">app server</tspan></text><rect class="fig__box" x="180.0" y="90.0" width="80.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="220.0" y="111.0">database</tspan></text><rect class="fig__box" x="39.5" y="180.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="86.5" y="201.0">app server</tspan></text><rect class="fig__box" x="169.5" y="180.0" width="101.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="220.0" y="201.0">click queue</tspan></text></svg></figure>
+<figure class="code"><figcaption><span>http</span><button type="button" data-copy>Copy</button></figcaption><pre><code>POST /urls HTTP/1.1
+Host: sho.rt
+Content-Type: application/json
+
+{ &quot;longUrl&quot;: &quot;https://example.com/courses/system-design/url-shortener&quot; }</code></pre></figure>
+<figure class="code"><figcaption><span>http</span><button type="button" data-copy>Copy</button></figcaption><pre><code>HTTP/1.1 302 Found
+Location: https://example.com/courses/system-design/url-shortener</code></pre></figure>
+<figure class="code"><figcaption><span>illustrative</span><span class="code__lang">SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE short_links (
+  code       VARCHAR(32) PRIMARY KEY,
+  long_url   TEXT NOT NULL,
+  owner_id   BIGINT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  expires_at TIMESTAMPTZ
+);</code></pre></figure>
+<p>Yeh program counter value ko base 62 mein encode karke decode karta hai. Alphabet order digits, lowercase, uppercase hai; dono methods ko is par agree karna padta hai. Negative value aur alphabet se bahar ka character reject hota hai.</p>
+<figure class="code"><figcaption><span>Base62Codec.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Base62Codec {
+    <span class="tok-c">// Alphabet order is part of the format: digits, lowercase, uppercase</span>
+    <span class="tok-k">static</span> <span class="tok-k">final</span> String ALPHABET =
+        <span class="tok-s">&quot;0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;</span>;
+
+    <span class="tok-k">static</span> String encode(<span class="tok-k">long</span> value) {
+        <span class="tok-k">if</span> (value &lt; <span class="tok-n">0</span>) {
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;value must not be negative&quot;</span>);
+        }
+        <span class="tok-k">if</span> (value == <span class="tok-n">0</span>) {
+            <span class="tok-k">return</span> <span class="tok-s">&quot;0&quot;</span>;
+        }
+        StringBuilder out = <span class="tok-k">new</span> StringBuilder();
+        <span class="tok-k">while</span> (value &gt; <span class="tok-n">0</span>) {
+            <span class="tok-k">int</span> digit = (<span class="tok-k">int</span>) (value % <span class="tok-n">62</span>);
+            out.append(ALPHABET.charAt(digit));
+            value = value / <span class="tok-n">62</span>;
+        }
+        <span class="tok-k">return</span> out.reverse().toString();
+    }
+
+    <span class="tok-k">static</span> String encodePadded(<span class="tok-k">long</span> value, <span class="tok-k">int</span> length) {
+        String code = encode(value);
+        <span class="tok-k">while</span> (code.length() &lt; length) {
+            code = <span class="tok-s">&quot;0&quot;</span> + code;
+        }
+        <span class="tok-k">return</span> code;
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">long</span> decode(String code) {
+        <span class="tok-k">long</span> value = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; code.length(); i++) {
+            <span class="tok-k">int</span> digit = ALPHABET.indexOf(code.charAt(i));
+            <span class="tok-k">if</span> (digit &lt; <span class="tok-n">0</span>) {
+                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;bad character: &quot;</span> + code.charAt(i));
+            }
+            value = value * <span class="tok-n">62</span> + digit;
+        }
+        <span class="tok-k">return</span> value;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        System.out.println(<span class="tok-s">&quot;0 -&gt; &quot;</span> + encode(<span class="tok-n">0</span>));
+        System.out.println(<span class="tok-s">&quot;61 -&gt; &quot;</span> + encode(<span class="tok-n">61</span>));
+        System.out.println(<span class="tok-s">&quot;62 -&gt; &quot;</span> + encode(<span class="tok-n">62</span>));
+        System.out.println(<span class="tok-s">&quot;1000000 -&gt; &quot;</span> + encode(<span class="tok-n">1000000</span>));
+        System.out.println(<span class="tok-s">&quot;padded -&gt; &quot;</span> + encodePadded(<span class="tok-n">1000000</span>, <span class="tok-n">7</span>));
+        System.out.println(<span class="tok-s">&quot;4c92 -&gt; &quot;</span> + decode(<span class="tok-s">&quot;4c92&quot;</span>));
+        <span class="tok-k">try</span> {
+            decode(<span class="tok-s">&quot;a-b&quot;</span>);
+        } <span class="tok-k">catch</span> (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 -&gt; 0
+61 -&gt; Z
+62 -&gt; 10
+1000000 -&gt; 4c92
+padded -&gt; 0004c92
+4c92 -&gt; 1000000
+bad character: -</code></pre></figure>
+<p>Index 61 par <code>Z</code> hai, aakhri symbol; 62 do digits par jaata hai, <code>10</code>, jaise decimal mein 9 ke baad 10.</p>
+<p>Doosra program hash codes collision retry ke saath dikhata hai, sirf 2 characters (62^2 = 3,844 codes) mein taaki takraav aasaani se dikhe; yeh URLs wahan takraate hain. Asli system 7 characters aur mazboot hash use karta hai, par shape wahi hai: code doosre URL ke paas ho to salt jodkar dobara hash karo; wahi URL ke paas ho to reuse karo.</p>
+<figure class="code"><figcaption><span>CollisionRetry.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> CollisionRetry {
+    <span class="tok-k">static</span> <span class="tok-k">final</span> String ALPHABET =
+        <span class="tok-s">&quot;0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;</span>;
+
+    <span class="tok-c">// Small teaching hash; a real system uses a stronger hash function</span>
+    <span class="tok-k">static</span> <span class="tok-k">long</span> hash(String text) {
+        <span class="tok-k">long</span> value = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; text.length(); i++) {
+            value = value * <span class="tok-n">31</span> + text.charAt(i);
+        }
+        <span class="tok-k">return</span> value;
+    }
+
+    <span class="tok-k">static</span> String codeFor(String text) {
+        <span class="tok-k">long</span> slot = Math.floorMod(hash(text), <span class="tok-n">62</span>L * <span class="tok-n">62</span>L);
+        <span class="tok-k">char</span> first = ALPHABET.charAt((<span class="tok-k">int</span>) (slot / <span class="tok-n">62</span>));
+        <span class="tok-k">char</span> second = ALPHABET.charAt((<span class="tok-k">int</span>) (slot % <span class="tok-n">62</span>));
+        <span class="tok-k">return</span> <span class="tok-s">&quot;&quot;</span> + first + second;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        HashMap&lt;String, String&gt; store = <span class="tok-k">new</span> HashMap&lt;&gt;();
+        String[] urls = {
+            <span class="tok-s">&quot;https://example.com/redis&quot;</span>,
+            <span class="tok-s">&quot;https://example.com/hadoop&quot;</span>,
+            <span class="tok-s">&quot;https://example.com/redis&quot;</span>
+        };
+        <span class="tok-k">for</span> (String url : urls) {
+            <span class="tok-k">int</span> salt = <span class="tok-n">0</span>;
+            <span class="tok-k">while</span> (<span class="tok-l">true</span>) {
+                String input = (salt == <span class="tok-n">0</span>) ? url : url + <span class="tok-s">&quot;#&quot;</span> + salt;
+                String code = codeFor(input);
+                String existing = store.get(code);
+                <span class="tok-k">if</span> (existing == <span class="tok-l">null</span>) {
+                    store.put(code, url);
+                    System.out.println(url + <span class="tok-s">&quot; -&gt; &quot;</span> + code + <span class="tok-s">&quot; (salt &quot;</span> + salt + <span class="tok-s">&quot;)&quot;</span>);
+                    <span class="tok-k">break</span>;
+                }
+                <span class="tok-k">if</span> (existing.equals(url)) {
+                    System.out.println(url + <span class="tok-s">&quot; -&gt; &quot;</span> + code + <span class="tok-s">&quot; (already stored)&quot;</span>);
+                    <span class="tok-k">break</span>;
+                }
+                System.out.println(<span class="tok-s">&quot;collision: &quot;</span> + code + <span class="tok-s">&quot; taken, retry with salt &quot;</span> + (salt + <span class="tok-n">1</span>));
+                salt++;
+            }
+        }
+        System.out.println(<span class="tok-s">&quot;size: &quot;</span> + store.size());
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>https://example.com/redis -&gt; D0 (salt 0)
+collision: D0 taken, retry with salt 1
+https://example.com/hadoop -&gt; FS (salt 1)
+https://example.com/redis -&gt; D0 (already stored)
+size: 2</code></pre></figure>
+<h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
+<p><code>encode(1000000)</code> trace karo: 62 se divide karne par remainders 2 (quotient 16,129), 9 (260), 12, matlab <code>c</code> (4), phir 4 (0) aate hain. 2, 9, c, 4 ko ulta karne par <code>4c92</code> banta hai; 7 tak pad karne par <code>0004c92</code>. Decoding: 4, phir 4 × 62 + 12 = 260, phir 260 × 62 + 9 = 16,129, phir 16,129 × 62 + 2 = 1,000,000.</p>
+<p>Redis URL ka hash 3,844 se modulo par slot 2,418 = 39 × 62 + 0 par girta hai; index 39 par <code>D</code>, code <code>D0</code>. Hadoop URL bhi wahi slot par girta hai, par <code>D0</code> kahin aur point karta hai, isliye retry <code>https://example.com/hadoop#1</code> se hota hai: slot 2,596 = 41 × 62 + 54, indexes <code>F</code> aur <code>S</code>, code <code>FS</code>. Redis dobara jodne par <code>D0</code> reuse hota hai; store mein 2 entries rehti hain.</p>
+<h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Bina math code length chun lena, jaise billions of links ke liye 4 characters. Pehle 62^L record count ke saamne rakho.</li><li>Har redirect par link row ka click counter update karna. Viral link reads ko ek row par write ki ladai bana deta hai; click events queue par bhejo.</li><li><code>301</code> lautakar hairaan hona ki analytics kam kyun ginta hai. Cached redirects server tak dobara pahunch hi nahi sakte.</li><li>Sirf generator par bharosa karke <code>code</code> par unique constraint chhod dena. Do servers phir bhi race kar sakte hain; database constraint hi aakhri guard hai.</li><li>Ek counter service se ek-ek karke numbers baantna. Woh bottleneck aur failure point hai; blocks baanto.</li><li>Creation par abuse checks bhoolna: shortener spam aur phishing links ke liye muft redirect service ban jaata hai.</li></ul>
+<h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
+<ul><li>Mahine ke 100M naye links, 100 reads per write par lagbhag 40 writes/s, 3,900 reads/s, 5 saal mein 6 billion records, copies se pehle lagbhag 3 TB storage maano.</li><li>Saat base-62 characters se lagbhag 3.5 trillion codes bante hain; 6 billion links space ka sirf lagbhag 0.17% bharte hain.</li><li>Counter, hash, random generation collisions, dedupe, guessability alag-alag trade karte hain; <code>code</code> par unique constraint har design mein rehta hai.</li><li>Jab click analytics aur control zaroori ho to <code>302</code> use karo, aur <code>301</code> tabhi jab browser caching zyada zaroori ho.</li><li>Reads stateless app tier, hot-link cache, read replicas se scale karo; ek node kaafi na ho to code hash se shard karo, counter blocks baanto.</li></ul>
+<p>Agla chapter caching hai: wahi layer hot redirects ko database se door rakhti hai.</p>
+<h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Service mahine mein 240M naye URLs banati hai, 100 reads per write, lagbhag 600 bytes per record. Writes/s, reads/s, copies se pehle 5 saal ki storage ka andaza lagao. Ek campaign link viral hoga aur marketing ko bharosemand click counts chahiye; saathi <code>301</code> redirects ke saath har click par counter column update karne ko kehta hai. Aap kya badloge, kyun?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Writes: 240,000,000 / 2,600,000 s lagbhag 92 writes/s. Reads uske 100 guna, lagbhag 9,200 reads/s. 5 saal ke records: 240M × 12 × 5 = 14.4 billion. Storage: 14.4B × 600 bytes = 8.64 TB, matlab copies se pehle lagbhag 8.6 TB. <code>302</code> use karo taaki clicks dikhte rahein, har click par counter column update mat karo: viral link hazaaron writes ek row par khada kar dega. Click events queue karo, worker mein jodo, lagbhag sahi counts thode late maano, hot mapping cache karo.</p></div></details>
+<ol start="2"><li>Service poori life mein 20 billion links ki ummeed rakhti hai. Saathi links chhote rakhne ke liye random 6-character base-62 codes ka sujhaav deta hai. Code space ka lagbhag kitna hissa bharega, random tries ke liye matlab kya hai, aur aap kaunsi length chunoge?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Chhe characters se 62^6, lagbhag 56.8 billion codes bante hain; 20 billion links space ka lagbhag 35% bhar denge. Uniform random try ke paas phir lagbhag 35% chance hai ki woh liye hue code par gire, isliye retries aam hongi aur har try par database check phir bhi chahiye. Saat characters se lagbhag 3.5 trillion codes bante hain; 20 billion sirf lagbhag 0.57% bharta hai, isliye collisions kam rehte hain. 7 chuno; unique constraint ke saath retry loop aakhri guard rakho.</p></div></details>
+<ol start="3"><li>Counter 3,844 par pahunchta hai. Is chapter ke alphabet se use base 62 mein encode karo, 7 characters tak pad karo, wapas decode karo. Crash hua server apne counter block ka bacha hissa bhi barbaad kar deta hai; kya gap se decoding toot ti hai?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>3,844 = 62^2 hai, isliye encode hokar <code>100</code>, pad karke <code>0000100</code>. Decoding mein aage ke zeros se farak nahi padta: 1 × 62^2 + 0 × 62 + 0 = 3,844. Gap se kuch nahi tootta: codes unique hone chahiye, bina gap ke nahi; har code apne aap decode hota hai.</p></div></details>
+<h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="hi-q1"><summary>URL shortener ke load ka andaza kaise lagate hain?</summary><div class="qa__a prose"><p>Mahine ke 100M naye links se writes lagbhag 40 per second; 100 reads per write par reads lagbhag 3,900 per second. 5 saal matlab 6 billion records, copies se pehle lagbhag 3 TB, isliye design ko reads aur hot links chalate hain.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Counter, hash, ya random codes: aap kya chunte hain?</summary><div class="qa__a prose"><p>Har number ek hi baar baanta jaaye to counter codes takraate nahi, par guess ho sakte hain, isliye main app servers ko counter blocks baantta hoon. Hashing se dedupe natural hai, par salt retry chahiye. Random codes sequence chhupate hain, uniqueness check ke saath retry maangte hain; teeno mein <code>code</code> par unique constraint rehta hai.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Code ke liye 7 characters kyun?</summary><div class="qa__a prose"><p>Saat base-62 characters se lagbhag 3.5 trillion codes bante hain; 6 billion links sirf lagbhag 0.17% bharte hain, isliye collisions kam rehte hain. Chhe characters count cover kar lete, par space lagbhag 11% bhar jaati.</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Redirect ke liye 301 ya 302?</summary><div class="qa__a prose"><p>Analytics aur control zaroori ho to main <code>302</code> use karta hoon, kyunki default mein browser phir mere server se poochta hai. <code>301</code> cache ho sakta hai: tez, sasta, par clicks kam ginta hai, destination badalna mushkil hota hai.</p></div></details>
+<details class="note qa" id="hi-q5"><summary>Traffic badhne par pehle kya tootta hai, aur aap scale kaise karte hain?</summary><div class="qa__a prose"><p>Redirect reads pehle tootti hain, khaas taur par viral link par. Main app tier stateless rakhta hoon, hot mappings cache karta hoon, read replicas use karta hoon. Storage ke liye code hash se shard karta hoon; counter blocks counter bottleneck hata dete hain.</p></div></details>
+<h2 id="hi-problems"><a href="#hi-problems" tabindex="-1">Problems</a></h2>
+<p>Redirects, unique constraints, caching par official references:</p>
+<ol><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/302" rel="noopener noreferrer" target="_blank">HTTP 302 Found (MDN)</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301" rel="noopener noreferrer" target="_blank">HTTP 301 Moved Permanently (MDN)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-redirection-3xx" rel="noopener noreferrer" target="_blank">HTTP Semantics — Redirection 3xx (RFC 9110)</a></li><li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS" rel="noopener noreferrer" target="_blank">PostgreSQL Unique Constraints</a></li><li><a href="https://redis.io/docs/latest/develop/use/client-side-caching/" rel="noopener noreferrer" target="_blank">Redis Caching Patterns</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html" rel="noopener noreferrer" target="_blank">DynamoDB Key Design</a></li></ol></div>
+      <div class="read-end" data-read-end aria-hidden="true"></div>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../schema-design/"><span>Pichla</span><strong>Schema design</strong></a><a class="pager__next" href="../caching/"><span>Agla</span><strong>Caching</strong></a></nav>
+    </div>
+      <div class="lang-en">
+      <p class="kicker"><a href="../">System Design</a> · Chapter 12 of 60</p>
+      <p class="lede">100M new links a month is about 40 writes/s and, at 100 reads per write, about 3,900 reads/s; 7 base-62 characters give about 3.5 trillion codes for 6B links in 5 years.</p>
+      <ul class="meta">
+        <li>12 min read</li>
+        <li><a class="tag" href="../../../search/?tag=url">url</a> <a class="tag" href="../../../search/?tag=redirect">redirect</a> <a class="tag" href="../../../search/?tag=base62">base62</a></li>
+      </ul>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-estimation-with-the-math-shown">Estimation, with the math shown</a></li><li><a href="#en-api-design">API design</a></li><li><a href="#en-making-the-code-three-options">Making the code: three options</a></li><li><a href="#en-storage">Storage</a></li><li><a href="#en-redirect-301-or-302">Redirect: 301 or 302</a></li><li><a href="#en-cache-abuse-alias-expiry-analytics">Cache, abuse, alias, expiry, analytics</a></li><li><a href="#en-bottlenecks-scaling-failure-modes">Bottlenecks, scaling, failure modes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
+      <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>A URL shortener looks small: save a long URL, give back a short code, redirect anyone who opens it. Yet it forces choices about code generation, storage, caching, and abuse, so interviewers like it. Creating links is easy; answering redirects fast when one link goes viral is hard. Where you'll see this in a real job: a campaign link in an SMS or QR code, where a long tracking URL will not fit and the team wants click counts.</p>
+<h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>Think of a phone contact: you tap a short name, and the phone dials the long number saved under it. A URL shortener does the same for web addresses: it saves a mapping from a short code, like <code>4c92xYz</code>, to a long URL. When a browser opens <code>https://sho.rt/4c92xYz</code>, the service looks up the code and replies with a redirect: &quot;go to this long URL instead.&quot; The browser then opens it itself. It stores mappings; it does not serve the destination page.</p>
+<h3 id="en-requirements-first"><a href="#en-requirements-first" tabindex="-1">Requirements first</a></h3>
+<p>Functional: create a short code for a long URL, with optional custom alias and expiry; redirect <code>GET /{code}</code>, or return <code>404</code> for an unknown or expired code; count clicks per code, at least approximately.</p>
+<p>Non-functional: redirects fast, highly available, since every shared link depends on them; one code points to one long URL, never two; abuse handling, because anyone can try to shorten a phishing URL. The system is read-heavy: assume about 100 reads per write.</p>
+<h3 id="en-estimation-with-the-math-shown"><a href="#en-estimation-with-the-math-shown" tabindex="-1">Estimation, with the math shown</a></h3>
+<p>Assume 100 million new URLs per month. One month is about 30 days, about 2.6 million seconds.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Math</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Writes</th><td>100,000,000 / 2,600,000 s</td><td>about 39, say 40 writes/s</td></tr><tr><th scope="row">Reads</th><td>100 per write × 39</td><td>about 3,900 reads/s</td></tr><tr><th scope="row">Records in 5 years</th><td>100M × 12 × 5</td><td>6 billion</td></tr><tr><th scope="row">Storage</th><td>6B × about 500 bytes</td><td>about 3 TB</td></tr><tr><th scope="row">Read bandwidth</th><td>3,900/s × about 500 bytes</td><td>about 2 MB/s</td></tr></tbody></table></div>
+<p>The 500 bytes covers code, long URL, timestamps, owner, expiry, and index overhead. Three copies of the data would be about 9 TB. Bandwidth is small; request rate and hot links are the real pressure. These are averages, so plan for peaks: five times average is about 200 writes/s and 20,000 reads/s.</p>
+<h3 id="en-api-design"><a href="#en-api-design" tabindex="-1">API design</a></h3>
+<ul><li><code>POST /urls</code> with <code>{&quot;longUrl&quot;: &quot;...&quot;, &quot;customAlias&quot;: &quot;java-notes&quot;, &quot;expiresAt&quot;: &quot;...&quot;}</code> returns <code>201</code> and the short URL. Alias and expiry are optional.</li><li><code>GET /{code}</code> returns a redirect with a <code>Location</code> header, or <code>404</code>.</li></ul>
+<p>Keep them separate: creation can afford checks; redirect is the hot read path and should stay light.</p>
+<h3 id="en-making-the-code-three-options"><a href="#en-making-the-code-three-options" tabindex="-1">Making the code: three options</a></h3>
+<p>Base 62 means 62 symbols: digits, lowercase, uppercase. Seven characters give 62^7 = 3,521,614,606,208, about 3.5 trillion codes. Six give about 56.8 billion, enough for 6 billion records on paper, but the space would be about 11% full, so random tries clash often. At 7 characters it is only about 0.17% full after 5 years.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Point</th><th scope="col">Counter + base 62</th><th scope="col">Hash of the URL</th><th scope="col">Random + check</th></tr></thead><tbody><tr><th scope="row">How</th><td>Next number encoded, padded to 7</td><td>Hash URL, encode part of it</td><td>7 random symbols, check free</td></tr><tr><th scope="row">Collisions</th><td>None if numbers are used once</td><td>Yes; retry with a salt</td><td>Yes; check and retry</td></tr><tr><th scope="row">Same URL twice</th><td>Two codes unless checked</td><td>Same code: dedupe is natural</td><td>Two codes unless checked</td></tr><tr><th scope="row">Guessing</th><td>Easy, codes are sequential</td><td>Hard without the URL</td><td>Hard</td></tr><tr><th scope="row">Main cost</th><td>Shared counter bottleneck</td><td>Salt retries; dedupe can leak that a URL was shortened</td><td>Database check per try</td></tr></tbody></table></div>
+<p>Fair picks here: counter blocks handed to app servers (below), or random codes with a uniqueness check. Hashing suits dedupe. In every option the database keeps a unique constraint on <code>code</code>: that is the final guard when two writers claim one code at the same time.</p>
+<h3 id="en-storage"><a href="#en-storage" tabindex="-1">Storage</a></h3>
+<p>One table to start: <code>code</code> as primary key, plus <code>long_url</code>, <code>created_at</code>, <code>expires_at</code>, <code>owner_id</code>. SQL is defensible: writes are only about 40/s and the unique constraint is built in. A key-value store is also defensible: the main access is one lookup, <code>code -&gt; long_url</code>, with no joins. Either way the index on <code>code</code> matters most, since every redirect is a point lookup by code. Keep its comparison case-sensitive: <code>aB</code> and <code>Ab</code> are different codes, and a case-insensitive collation would merge them. Indexing and SQL versus NoSQL have later chapters in this section.</p>
+<h3 id="en-redirect-301-or-302"><a href="#en-redirect-301-or-302" tabindex="-1">Redirect: 301 or 302</a></h3>
+<p><code>301</code> means moved permanently. Browsers may cache it and skip your server later: faster and cheaper, but click counts drop and the destination is hard to change or disable. <code>302</code> means go here for now; by default the browser asks again next time, so analytics and control stay yours, at the cost of more requests. For a shortener selling click analytics, <code>302</code> is the default here.</p>
+<h3 id="en-cache-abuse-alias-expiry-analytics"><a href="#en-cache-abuse-alias-expiry-analytics" tabindex="-1">Cache, abuse, alias, expiry, analytics</a></h3>
+<p>Most clicks land on a few hot links, so cache hot <code>code -&gt; long_url</code> pairs in front of the database: 10 million hot mappings at about 500 bytes is about 5 GB. On a miss, read the database, fill the cache, then redirect. The caching chapter comes next.</p>
+<p>Guard creation: rate-limit per user and per IP, reject known spam or phishing URLs, validate URL shape first. Rate limiting has a later chapter. A custom alias is a user-picked code, so it needs the same uniqueness check plus a reserved-word list (<code>login</code>, <code>admin</code>). Expiry is checked on read: after <code>expires_at</code>, return <code>404</code> or <code>410</code>; delete the row later in a cleanup job.</p>
+<p>Do not update a click counter on the link row per click: one viral link makes thousands of writers fight over one row. Send a click event to a queue and let a worker aggregate counts. Counts can be approximate and seconds late; the redirect cannot wait. Queues have a later chapter.</p>
+<h3 id="en-bottlenecks-scaling-failure-modes"><a href="#en-bottlenecks-scaling-failure-modes" tabindex="-1">Bottlenecks, scaling, failure modes</a></h3>
+<p>The app tier is stateless, so add servers behind a load balancer as reads grow; stateless design has a later chapter. Send database reads to read replicas, since reads outnumber writes about 100 to 1. When one database is not enough, shard by a hash of the code so codes spread evenly; sharding and consistent hashing have later chapters. For the counter, do not let every creation ask one service for the next number: that is a bottleneck and a single failure point. Hand out blocks instead: a coordinator such as ZooKeeper or etcd, or one database transaction, gives each server a block of, say, 10,000 numbers to spend locally. A crashed server wastes its remaining block, which is fine: codes must be unique, not gapless. ID generation has a later chapter.</p>
+<p>Failure modes to name:</p>
+<ul><li>Counter service down: servers create from current blocks until they run out; redirects are unaffected.</li><li>Cache stampede: a viral link leaves cache and thousands of requests hit the database together. Serve the stale entry briefly, or let one request refill while others use stale.</li><li>Hot partition: one code takes most clicks. Cache absorbs most reads, so its shard sees mainly misses.</li><li>Malicious URLs: creation checks reduce them, and takedown must disable a code fast, including cache removal.</li></ul>
+<h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
+<p>Create writes one row. Redirect checks cache, falls back to the database on a miss, queues a click event, and returns <code>302</code> with <code>Location</code>.</p>
+<figure class="fig"><figcaption><strong>Create writes, redirect reads through cache</strong><span>POST /urls saves a code to long URL mapping. GET /{code} checks cache first, reads the database only on a miss, queues a click event, and returns 302 with Location.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 326 238" role="img" aria-label="Create writes, redirect reads through cache"><title>Create writes, redirect reads through cache</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="204.0" y1="21.0" x2="229.0" y2="21.0" /><polygon class="fig__head" points="236.0,21.0 229.0,25.0 229.0,17.0" /><line class="fig__edge" x1="146.0" y1="111.0" x2="171.0" y2="111.0" /><polygon class="fig__head" points="178.0,111.0 171.0,115.0 171.0,107.0" /><line class="fig__edge" x1="135.5" y1="201.0" x2="160.5" y2="201.0" /><polygon class="fig__head" points="167.5,201.0 160.5,205.0 160.5,197.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">client</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="155.0" y="21.0">app server</tspan></text><rect class="fig__box" x="238.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="274.0" y="21.0">cache</tspan></text><rect class="fig__box" x="50.0" y="90.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="97.0" y="111.0">app server</tspan></text><rect class="fig__box" x="180.0" y="90.0" width="80.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="220.0" y="111.0">database</tspan></text><rect class="fig__box" x="39.5" y="180.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="86.5" y="201.0">app server</tspan></text><rect class="fig__box" x="169.5" y="180.0" width="101.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="220.0" y="201.0">click queue</tspan></text></svg></figure>
+<figure class="code"><figcaption><span>http</span><button type="button" data-copy>Copy</button></figcaption><pre><code>POST /urls HTTP/1.1
+Host: sho.rt
+Content-Type: application/json
+
+{ &quot;longUrl&quot;: &quot;https://example.com/courses/system-design/url-shortener&quot; }</code></pre></figure>
+<figure class="code"><figcaption><span>http</span><button type="button" data-copy>Copy</button></figcaption><pre><code>HTTP/1.1 302 Found
+Location: https://example.com/courses/system-design/url-shortener</code></pre></figure>
+<figure class="code"><figcaption><span>illustrative</span><span class="code__lang">SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE short_links (
+  code       VARCHAR(32) PRIMARY KEY,
+  long_url   TEXT NOT NULL,
+  owner_id   BIGINT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  expires_at TIMESTAMPTZ
+);</code></pre></figure>
+<p>This program encodes a counter value in base 62 and decodes it back. Alphabet order is digits, lowercase, uppercase; both methods must agree on it. Negative values and characters outside the alphabet are rejected.</p>
+<figure class="code"><figcaption><span>Base62Codec.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Base62Codec {
+    <span class="tok-c">// Alphabet order is part of the format: digits, lowercase, uppercase</span>
+    <span class="tok-k">static</span> <span class="tok-k">final</span> String ALPHABET =
+        <span class="tok-s">&quot;0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;</span>;
+
+    <span class="tok-k">static</span> String encode(<span class="tok-k">long</span> value) {
+        <span class="tok-k">if</span> (value &lt; <span class="tok-n">0</span>) {
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;value must not be negative&quot;</span>);
+        }
+        <span class="tok-k">if</span> (value == <span class="tok-n">0</span>) {
+            <span class="tok-k">return</span> <span class="tok-s">&quot;0&quot;</span>;
+        }
+        StringBuilder out = <span class="tok-k">new</span> StringBuilder();
+        <span class="tok-k">while</span> (value &gt; <span class="tok-n">0</span>) {
+            <span class="tok-k">int</span> digit = (<span class="tok-k">int</span>) (value % <span class="tok-n">62</span>);
+            out.append(ALPHABET.charAt(digit));
+            value = value / <span class="tok-n">62</span>;
+        }
+        <span class="tok-k">return</span> out.reverse().toString();
+    }
+
+    <span class="tok-k">static</span> String encodePadded(<span class="tok-k">long</span> value, <span class="tok-k">int</span> length) {
+        String code = encode(value);
+        <span class="tok-k">while</span> (code.length() &lt; length) {
+            code = <span class="tok-s">&quot;0&quot;</span> + code;
+        }
+        <span class="tok-k">return</span> code;
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">long</span> decode(String code) {
+        <span class="tok-k">long</span> value = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; code.length(); i++) {
+            <span class="tok-k">int</span> digit = ALPHABET.indexOf(code.charAt(i));
+            <span class="tok-k">if</span> (digit &lt; <span class="tok-n">0</span>) {
+                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;bad character: &quot;</span> + code.charAt(i));
+            }
+            value = value * <span class="tok-n">62</span> + digit;
+        }
+        <span class="tok-k">return</span> value;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        System.out.println(<span class="tok-s">&quot;0 -&gt; &quot;</span> + encode(<span class="tok-n">0</span>));
+        System.out.println(<span class="tok-s">&quot;61 -&gt; &quot;</span> + encode(<span class="tok-n">61</span>));
+        System.out.println(<span class="tok-s">&quot;62 -&gt; &quot;</span> + encode(<span class="tok-n">62</span>));
+        System.out.println(<span class="tok-s">&quot;1000000 -&gt; &quot;</span> + encode(<span class="tok-n">1000000</span>));
+        System.out.println(<span class="tok-s">&quot;padded -&gt; &quot;</span> + encodePadded(<span class="tok-n">1000000</span>, <span class="tok-n">7</span>));
+        System.out.println(<span class="tok-s">&quot;4c92 -&gt; &quot;</span> + decode(<span class="tok-s">&quot;4c92&quot;</span>));
+        <span class="tok-k">try</span> {
+            decode(<span class="tok-s">&quot;a-b&quot;</span>);
+        } <span class="tok-k">catch</span> (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 -&gt; 0
+61 -&gt; Z
+62 -&gt; 10
+1000000 -&gt; 4c92
+padded -&gt; 0004c92
+4c92 -&gt; 1000000
+bad character: -</code></pre></figure>
+<p>Index 61 is <code>Z</code>, the last symbol; 62 rolls over to <code>10</code>, like 10 after 9 in decimal.</p>
+<p>The second program shows hash codes with collision retry, using only 2 characters (62^2 = 3,844 codes) so a clash is easy to see; these URLs were picked because they clash there. A real system uses 7 characters and a stronger hash, but the shape is the same: code taken by another URL, add a salt and rehash; taken by the same URL, reuse it.</p>
+<figure class="code"><figcaption><span>CollisionRetry.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> CollisionRetry {
+    <span class="tok-k">static</span> <span class="tok-k">final</span> String ALPHABET =
+        <span class="tok-s">&quot;0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;</span>;
+
+    <span class="tok-c">// Small teaching hash; a real system uses a stronger hash function</span>
+    <span class="tok-k">static</span> <span class="tok-k">long</span> hash(String text) {
+        <span class="tok-k">long</span> value = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; text.length(); i++) {
+            value = value * <span class="tok-n">31</span> + text.charAt(i);
+        }
+        <span class="tok-k">return</span> value;
+    }
+
+    <span class="tok-k">static</span> String codeFor(String text) {
+        <span class="tok-k">long</span> slot = Math.floorMod(hash(text), <span class="tok-n">62</span>L * <span class="tok-n">62</span>L);
+        <span class="tok-k">char</span> first = ALPHABET.charAt((<span class="tok-k">int</span>) (slot / <span class="tok-n">62</span>));
+        <span class="tok-k">char</span> second = ALPHABET.charAt((<span class="tok-k">int</span>) (slot % <span class="tok-n">62</span>));
+        <span class="tok-k">return</span> <span class="tok-s">&quot;&quot;</span> + first + second;
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        HashMap&lt;String, String&gt; store = <span class="tok-k">new</span> HashMap&lt;&gt;();
+        String[] urls = {
+            <span class="tok-s">&quot;https://example.com/redis&quot;</span>,
+            <span class="tok-s">&quot;https://example.com/hadoop&quot;</span>,
+            <span class="tok-s">&quot;https://example.com/redis&quot;</span>
+        };
+        <span class="tok-k">for</span> (String url : urls) {
+            <span class="tok-k">int</span> salt = <span class="tok-n">0</span>;
+            <span class="tok-k">while</span> (<span class="tok-l">true</span>) {
+                String input = (salt == <span class="tok-n">0</span>) ? url : url + <span class="tok-s">&quot;#&quot;</span> + salt;
+                String code = codeFor(input);
+                String existing = store.get(code);
+                <span class="tok-k">if</span> (existing == <span class="tok-l">null</span>) {
+                    store.put(code, url);
+                    System.out.println(url + <span class="tok-s">&quot; -&gt; &quot;</span> + code + <span class="tok-s">&quot; (salt &quot;</span> + salt + <span class="tok-s">&quot;)&quot;</span>);
+                    <span class="tok-k">break</span>;
+                }
+                <span class="tok-k">if</span> (existing.equals(url)) {
+                    System.out.println(url + <span class="tok-s">&quot; -&gt; &quot;</span> + code + <span class="tok-s">&quot; (already stored)&quot;</span>);
+                    <span class="tok-k">break</span>;
+                }
+                System.out.println(<span class="tok-s">&quot;collision: &quot;</span> + code + <span class="tok-s">&quot; taken, retry with salt &quot;</span> + (salt + <span class="tok-n">1</span>));
+                salt++;
+            }
+        }
+        System.out.println(<span class="tok-s">&quot;size: &quot;</span> + store.size());
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong></p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>https://example.com/redis -&gt; D0 (salt 0)
+collision: D0 taken, retry with salt 1
+https://example.com/hadoop -&gt; FS (salt 1)
+https://example.com/redis -&gt; D0 (already stored)
+size: 2</code></pre></figure>
+<h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
+<p>Trace <code>encode(1000000)</code>: remainders on dividing by 62 are 2 (quotient 16,129), 9 (260), 12, which is <code>c</code> (4), then 4 (0). Reversing 2, 9, c, 4 gives <code>4c92</code>; padding to 7 gives <code>0004c92</code>. Decoding: 4, then 4 × 62 + 12 = 260, then 260 × 62 + 9 = 16,129, then 16,129 × 62 + 2 = 1,000,000.</p>
+<p>The redis URL hashes modulo 3,844 to slot 2,418 = 39 × 62 + 0; index 39 is <code>D</code>, so the code is <code>D0</code>. The hadoop URL hits the same slot, but <code>D0</code> points elsewhere, so it retries as <code>https://example.com/hadoop#1</code>: slot 2,596 = 41 × 62 + 54, indexes <code>F</code> and <code>S</code>, code <code>FS</code>. Adding redis again reuses <code>D0</code>; the store holds 2 entries.</p>
+<h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Picking the code length without the math, for example 4 characters for billions of links. Show 62^L against the record count first.</li><li>Updating a click counter on the link row every redirect. One viral link turns reads into a write fight on one row; queue click events instead.</li><li>Returning <code>301</code>, then wondering why analytics undercounts. Cached redirects may never reach your server again.</li><li>Trusting the code generator alone and skipping the unique constraint on <code>code</code>. Two servers can still race; the database constraint is the final guard.</li><li>Letting one counter service hand out numbers one at a time. It becomes a bottleneck and a failure point; hand out blocks instead.</li><li>Forgetting abuse checks on creation, so the shortener becomes a free redirect service for spam and phishing links.</li></ul>
+<h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
+<ul><li>At 100M new links a month and 100 reads per write, expect about 40 writes/s, about 3,900 reads/s, 6 billion records in 5 years, and about 3 TB of storage before copies.</li><li>Seven base-62 characters give about 3.5 trillion codes, so 6 billion links fill only about 0.17% of the space.</li><li>Counter, hash, and random generation each trade collisions, dedupe, and guessability differently; the unique constraint on <code>code</code> stays in every design.</li><li>Use <code>302</code> when click analytics and control matter, and <code>301</code> only when browser caching matters more.</li><li>Scale reads with a stateless app tier, a hot-link cache, and read replicas; shard by code hash and hand out counter blocks when one node is not enough.</li></ul>
+<p>Next chapter is caching, which is exactly the layer that keeps hot redirects off the database.</p>
+<h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
+<ol><li>A service creates 240M new URLs per month, with 100 reads per write and about 600 bytes per record. Estimate writes/s, reads/s, and storage for 5 years before copies. One campaign link is expected to go viral and marketing wants reliable click counts; a teammate suggests <code>301</code> redirects plus a counter column updated on each click. What do you change, and why?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Writes: 240,000,000 / 2,600,000 s is about 92 writes/s. Reads are 100 times that, about 9,200 reads/s. Records in 5 years: 240M × 12 × 5 = 14.4 billion. Storage: 14.4B × 600 bytes = 8.64 TB, about 8.6 TB before copies. Use <code>302</code> so clicks stay visible, and do not update a counter column per click: the viral link would serialize thousands of writes on one row. Queue click events, aggregate in a worker, accept near-exact counts slightly delayed, and cache the hot mapping.</p></div></details>
+<ol start="2"><li>A service expects 20 billion links over its life. A teammate proposes random 6-character base-62 codes to keep links shorter. What share of the code space would be filled, what does that mean for random tries, and what length do you pick instead?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Six characters give 62^6, about 56.8 billion codes, so 20 billion links fill about 35% of the space. A uniform random try then has roughly a 35% chance of hitting a taken code, so retries become routine and every try still needs a database check. Seven characters give about 3.5 trillion codes; 20 billion fills only about 0.57%, so collisions stay rare. Pick 7, and keep the unique constraint plus retry loop as the final guard.</p></div></details>
+<ol start="3"><li>A counter reaches 3,844. Encode it in base 62 with this chapter's alphabet, pad it to 7 characters, and decode it back. A crashed server also wastes the unused part of its counter block; does that gap break decoding?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>3,844 = 62^2, so it encodes as <code>100</code>, padded to <code>0000100</code>. Decoding ignores the leading zeros: 1 × 62^2 + 0 × 62 + 0 = 3,844. The gap breaks nothing: codes must be unique, not gapless, and each code decodes on its own.</p></div></details>
+<h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="en-q1"><summary>How do you estimate load for a URL shortener?</summary><div class="qa__a prose"><p>From 100M new links a month, writes are about 40 per second; at 100 reads per write, reads are about 3,900 per second. Five years means 6 billion records and about 3 TB before copies, so reads and hot links drive the design.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Counter, hash, or random codes: which do you pick?</summary><div class="qa__a prose"><p>Counter codes do not collide when each number is handed out once, but they are guessable, so I hand out counter blocks to app servers. Hashing dedupes naturally but needs salt retries. Random codes hide sequence and need a uniqueness check with retry; all three keep a unique constraint on the code.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why 7 characters for the code?</summary><div class="qa__a prose"><p>Seven base-62 characters give about 3.5 trillion codes, and 6 billion links fill only about 0.17%, so collisions stay rare. Six characters cover the count but leave the space about 11% full.</p></div></details>
+<details class="note qa" id="en-q4"><summary>301 or 302 for the redirect?</summary><div class="qa__a prose"><p>I use 302 when analytics and control matter, because by default the browser asks my server again. A 301 may be cached: faster and cheaper, but it undercounts clicks and the destination is hard to change.</p></div></details>
+<details class="note qa" id="en-q5"><summary>What breaks first as traffic grows, and how do you scale?</summary><div class="qa__a prose"><p>Redirect reads break first, especially on a viral link. I keep the app tier stateless, cache hot mappings, and use read replicas. Storage growth is handled by sharding on code hash, and counter blocks remove the counter bottleneck.</p></div></details>
+<h2 id="en-problems"><a href="#en-problems" tabindex="-1">Problems</a></h2>
+<p>Official references on redirects, unique constraints, and caching:</p>
+<ol><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/302" rel="noopener noreferrer" target="_blank">HTTP 302 Found (MDN)</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301" rel="noopener noreferrer" target="_blank">HTTP 301 Moved Permanently (MDN)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-redirection-3xx" rel="noopener noreferrer" target="_blank">HTTP Semantics — Redirection 3xx (RFC 9110)</a></li><li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS" rel="noopener noreferrer" target="_blank">PostgreSQL Unique Constraints</a></li><li><a href="https://redis.io/docs/latest/develop/use/client-side-caching/" rel="noopener noreferrer" target="_blank">Redis Caching Patterns</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html" rel="noopener noreferrer" target="_blank">DynamoDB Key Design</a></li></ol></div>
+      <div class="read-end" data-read-end aria-hidden="true"></div>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../schema-design/"><span>Previous</span><strong>Schema design</strong></a><a class="pager__next" href="../caching/"><span>Next</span><strong>Caching</strong></a></nav>
+    </div>
+      <section class="quiz-box" data-chapter-quiz data-chapter-id="system-design/url-shortener" aria-label="Chapter quick quiz" hidden></section>
+      <aside class="capture-box capture-box--compact" data-capture-box>
+      <div class="capture-box__copy">
+        <p class="kicker"><span class="lang-hi">Free Study Group & Cheat Sheets</span><span class="lang-en">Free Study Group & Cheat Sheets</span></p>
+        <h3><span class="lang-hi">Roz ke Java, System Design, aur Interview notes ek jagah</span><span class="lang-en">Daily Java, System Design, and Interview notes in one place</span></h3>
+        <p class="muted"><span class="lang-hi">Doubts poochho, weekly cheat sheets pao, aur peer group ke saath streak banao.</span><span class="lang-en">Ask doubts, grab weekly cheat sheets, and keep your study streak going with peers.</span></p>
+      </div>
+      <div class="capture-box__actions">
+        <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/discussions" target="_blank" rel="noopener"><span class="lang-hi">Study group join karo</span><span class="lang-en">Join study group</span></a>
+      </div>
+    </aside>
+      
+    </article>
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot__inner">
+      <div>
+        <p>Abhishek Kumar · Learn</p>
+        <p><span class="lang-hi">Roz ka blog aur Java backend notes simple Hinglish mein.</span><span class="lang-en">Daily blog and Java backend notes in plain English.</span></p>
+      </div>
+      <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+</body>
+</html>
