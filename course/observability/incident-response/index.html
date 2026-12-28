@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="Incident response — Observability &amp; Incident Handling" data-title-en="Incident response — Observability &amp; Incident Handling" data-desc-hi="Incident detect, mitigate, resolve, communicate hai. Impact number tab likho jab measure ho." data-desc-en="An incident is detect, mitigate, resolve, and communicate. Write an impact number only when you measured it." data-chapter="true" data-noindex="true">
+<html lang="hi-Latn" data-title-hi="Incident response — Observability &amp; Incident Handling" data-title-en="Incident response — Observability &amp; Incident Handling" data-desc-hi="Severity levels, incident command roles, pehle mitigate karne ki discipline, aur communication cadence." data-desc-en="Severity levels, incident command roles, mitigate-first discipline, and communication cadence." data-chapter="true" data-noindex="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,22 +24,22 @@
     })();
   </script>
   <title>Incident response — Observability &amp; Incident Handling</title>
-  <meta name="description" content="Incident detect, mitigate, resolve, communicate hai. Impact number tab likho jab measure ho.">
+  <meta name="description" content="Severity levels, incident command roles, pehle mitigate karne ki discipline, aur communication cadence.">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/observability/incident-response/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Incident response — Observability &amp; Incident Handling">
-  <meta property="og:description" content="Incident detect, mitigate, resolve, communicate hai. Impact number tab likho jab measure ho.">
+  <meta property="og:description" content="Severity levels, incident command roles, pehle mitigate karne ki discipline, aur communication cadence.">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/observability/incident-response/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Incident response — Observability &amp; Incident Handling">
-  <meta name="twitter:description" content="Incident detect, mitigate, resolve, communicate hai. Impact number tab likho jab measure ho.">
+  <meta name="twitter:description" content="Severity levels, incident command roles, pehle mitigate karne ki discipline, aur communication cadence.">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta name="robots" content="noindex, follow">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Incident response — Observability & Incident Handling","description":"Incident detect, mitigate, resolve, communicate hai. Impact number tab likho jab measure ho.","url":"https://abhishek2k21.github.io/iwilllearn/course/observability/incident-response/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Incident response — Observability & Incident Handling","description":"Severity levels, incident command roles, pehle mitigate karne ki discipline, aur communication cadence.","url":"https://abhishek2k21.github.io/iwilllearn/course/observability/incident-response/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -116,229 +116,195 @@
       <h1><span class="lang-hi">Incident response</span><span class="lang-en">Incident response</span></h1>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 5 of 6</p>
-      <p class="lede">Incident detect, mitigate, resolve, communicate hai. Impact number tab likho jab measure ho.</p>
+      <p class="lede">Severity levels, incident command roles, pehle mitigate karne ki discipline, aur communication cadence.</p>
       <ul class="meta">
         <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=severity">severity</a> <a class="tag" href="../../../search/?tag=mitigate">mitigate</a> <a class="tag" href="../../../search/?tag=comms">comms</a></li>
+        <li><a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=severity">severity</a> <a class="tag" href="../../../search/?tag=command">command</a> <a class="tag" href="../../../search/?tag=mitigate">mitigate</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-four-jobs">1. Four jobs</a><ol><li><a href="#hi-11-detect-and-mitigate">1.1 Detect and mitigate</a></li><li><a href="#hi-12-communicate">1.2 Communicate</a></li></ol></li><li><a href="#hi-2-severity">2. Severity</a><ol><li><a href="#hi-21-label">2.1 Label</a></li><li><a href="#hi-22-timeline">2.2 Timeline</a></li></ol></li><li><a href="#hi-3-during">3. During</a><ol><li><a href="#hi-31-one-channel">3.1 One channel</a></li><li><a href="#hi-32-mitigation-ideas">3.2 Mitigation ideas</a></li></ol></li><li><a href="#hi-4-read-the-template">4. Read the template</a><ol><li><a href="#hi-41-fields">4.1 Fields</a></li><li><a href="#hi-42-after">4.2 After</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
-      <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
-<p>Incident woh waqt hota hai jab users ko service mein dikkat aati hai aur engineering team use theek karne mein lagti hai. Ismein char main kaam hote hain: detect, mitigate, resolve, aur communicate. Mitigate ka matlab hai user ko turant raahat dena, jabki poora root cause baad mein dhoonda jata hai. Yahan Ola ka koi live outage nahi hai, aur is page par Jaeger ya collector start nahi hota.</p>
-<p>Sample template mein incident ka naam <code>demo-checkout-slow</code> hai, status <code>template</code> hai, aur <code>impact</code> field yaad dilata hai ki sirf wahi likho jo aapne sach mein measure kiya ho. Yahan koi customer count, rupee loss, ya downtime minutes nahi diye gaye hain, aur <code>sev2</code> sirf runbook se match karne wala ek lesson label hai.</p>
-<h2 id="hi-1-four-jobs"><a href="#hi-1-four-jobs" tabindex="-1">1. Four jobs</a></h2>
-<h3 id="hi-11-detect-and-mitigate"><a href="#hi-11-detect-and-mitigate" tabindex="-1">1.1 Detect and mitigate</a></h3>
-<p>Detection alert, user report, ya dashboard par anomaly se hoti hai, jabki mitigation rollback, feature flag toggle, ya traffic shift ho sakti hai. Hamara sample runbook se rollback leta hai taaki root cause dhoondte waqt users ko intezar na karna pade. Yaad rakho ki on-call ek role hai, kisi ka private phone number nahi.</p>
-<p>Resolve ka matlab hai ki mitigation stable ho chuki hai aur system normal par wapas aa gaya hai. Mitigate aur resolve alag steps hain: mitigate turant lagaya gaya bandage hai, aur resolve is baat ki confirmation hai ki bandage kaam kar raha hai. Iske baad postmortem seekhne ke liye likha jata hai, blame ke liye nahi.</p>
-<h3 id="hi-12-communicate"><a href="#hi-12-communicate" tabindex="-1">1.2 Communicate</a></h3>
-<p>Incident ke teen common roles hain: <code>incident-lead</code>, <code>comms</code>, aur <code>operator</code>. Lead priority set karta hai, comms bina andaze lagaye status update likhta hai, aur operator runbook chalata hai. Sample mein sirf yeh roles diye gaye hain, kisi insaan ka naam nahi.</p>
-<p>Har status update mein saaf likho ki aapko kya pata hai aur kya abhi check ho raha hai. Bina measure kiye &quot;10,000 users affected&quot; mat likhna—template ka <code>impact</code> field yahi yaad dilata hai.</p>
-<h2 id="hi-2-severity"><a href="#hi-2-severity" tabindex="-1">2. Severity</a></h2>
-<h3 id="hi-21-label"><a href="#hi-21-label" tabindex="-1">2.1 Label</a></h3>
-<p><code>sev2</code> shuruat ka severity label hai, aur incident ke dauran agar user impact badle to aap ise update kar sakte ho—bas badlav ko openly note karo, chupke se nahi. Kyunki sample status <code>template</code> hai, isliye yeh koi active incident nahi hai, aur spans ya notes mein secrets, phone numbers, ya customer data kabhi mat daalna.</p>
-<p>Apna severity level Ola ke trip count jaisi kisi aur company ke data se mat banao; use hamesha apne measured user impact par base karo.</p>
-<h3 id="hi-22-timeline"><a href="#hi-22-timeline" tabindex="-1">2.2 Timeline</a></h3>
-<p>Timeline mein exact time ke saath verified facts likho—jaise alert kab aaya ya rollback kab shuru hua—kisi andaze ko fact mat banao. Kyunki yahan koi real incident nahi hua, sample mein timeline nahi di gayi hai.</p>
-<p>Hamesha clock ka timezone (jaise UTC) zaroor likho taaki alag-alag jagah ke log timestamps se confuse na hon.</p>
-<h2 id="hi-3-during"><a href="#hi-3-during" tabindex="-1">3. During</a></h2>
-<h3 id="hi-31-one-channel"><a href="#hi-31-one-channel" tabindex="-1">3.1 One channel</a></h3>
-<p>Poori coordination ek dedicated incident channel mein rakho, kyunki private DMs mein liye gaye faisle kho jaate hain. Sample mein channel ka naam nahi diya gaya hai kyunki woh aapka apna workspace hota hai.</p>
-<p>Incident notes mein command output chhota rakho aur kabhi bhi poora customer dump ya PII incident log mein paste mat karo.</p>
-<h3 id="hi-32-mitigation-ideas"><a href="#hi-32-mitigation-ideas" tabindex="-1">3.2 Mitigation ideas</a></h3>
-<p>Agar pehle se feature flag maujood ho, to use band karna sabse kam risk wali mitigation hoti hai; warna rollback kiya jata hai ya dusra region hone par traffic shift karte hain. Is sample mein koi dusra region nahi hai, isliye rollback likha gaya hai.</p>
-<p>Mitigation apply karte hi turant <code>resolve</code> mat likho; pehle kuch minute dashboards aur logs watch karo taaki confirm ho jaye ki sab stable hai.</p>
-<h2 id="hi-4-read-the-template"><a href="#hi-4-read-the-template" tabindex="-1">4. Read the template</a></h2>
-<h3 id="hi-41-fields"><a href="#hi-41-fields" tabindex="-1">4.1 Fields</a></h3>
-<p>JSON template mein <code>name</code>, <code>severity</code>, <code>status: &quot;template&quot;</code>, <code>impact</code> instruction, aur teen <code>roles</code> diye gaye hain. Example output confirm karta hai ki yeh active incident nahi hai aur koi impact ya rupee loss measure nahi hua.</p>
-<p><code>demo-checkout-slow</code> ko ek placeholder samjho, Ola ki slow trip ya asli incident nahi—jab aapka asli incident ho tab apna naam daalein.</p>
-<h3 id="hi-42-after"><a href="#hi-42-after" tabindex="-1">4.2 After</a></h3>
-<p>Incident close hone ke baad blameless postmortem likha jata hai, aur isliye template mein <code>impact</code> field tab tak khali chhoda jata hai jab tak aap numbers verify na kar lein.</p>
-<p>Incident ke baad on-call engineer ko rest dena bhi zaroori hai; agli hi subah unpar naya project mat daal dena.</p>
-<h2 id="hi-5-commands-aur-config"><a href="#hi-5-commands-aur-config" tabindex="-1">5. Commands aur config</a></h2>
-<p>Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.</p>
-<h3 id="hi-51-file"><a href="#hi-51-file" tabindex="-1">5.1 File</a></h3>
-<p>Yeh incident template asli shape hai. Koi trace count, outage cost, ya private phone number yahan nahi hai. Yeh site Jaeger ya collector start nahi karti.</p>
-<figure class="code"><figcaption><span>incident.json</span><span class="code__lang">JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{
-  &quot;name&quot;: &quot;demo-checkout-slow&quot;,
-  &quot;severity&quot;: &quot;sev2&quot;,
-  &quot;status&quot;: &quot;template&quot;,
-  &quot;impact&quot;: &quot;write what you measured, do not invent a number&quot;,
-  &quot;roles&quot;: [&quot;incident-lead&quot;, &quot;comms&quot;, &quot;operator&quot;]
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-jaldi-declare-karo-severity-impact-se-set-karo">Jaldi declare karo, severity impact se set karo</a></li><li><a href="#hi-command-roles">Command roles</a></li><li><a href="#hi-pehle-mitigate-root-cause-dusra">Pehle mitigate, root cause dusra</a></li><li><a href="#hi-communication-cadence">Communication cadence</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Jab checkout down ho toh ek chat mein paanch samajhdar logon ka paanch theories debug karna ek insaan ke coordinate karne se slow hota hai. Incident response woh discipline hai jo chaos ko roles, timeline aur pehle user recovery mein badalti hai. Asli job mein: aapka pehla SEV2, jahan jaldi declare karna aur root cause se pehle mitigate karna hi woh hai jo senior engineers asal mein judge karte hain.</p>
+<h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p><strong>Incident</strong> users ke liye ek unplanned disruption hai jise coordinated response chahiye. <strong>Incident response</strong> wahi coordination hai: declare karo, severity aur roles tay karo, mitigate karo, communicate karo, resolve karo, aur seekho. Example: checkout par error ratio 8% ho jata hai, aap SEV2 declare karte ho, deploy rollback karte ho, aur users recover ho jate hain isse pehle ki koi exact bug jaane.</p>
+<h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
+<h3 id="hi-jaldi-declare-karo-severity-impact-se-set-karo"><a href="#hi-jaldi-declare-karo-severity-impact-se-set-karo" tabindex="-1">Jaldi declare karo, severity impact se set karo</a></h3>
+<p>Declare karna sasta hai; der se declare karna mehnga hai. Severity user impact aur scope se set hoti hai, isse nahi ki bug kitna interesting hai, aur facts aane par use badhaya ya ghataaya ja sakta hai. Burn-rate page ek natural trigger hai: 99.9% SLO ke liye ek ghante tak 14.4× burn 30 din budget ka 2% kharch karta hai, jo incident ki jagah hai, jabki slow 3× burn impact badhne tak ticket hai. Jab do severities ke beech unsure ho toh zyada wali chuno; baad mein downgrade karne ki koi keemat nahi, lekin responders miss karne ki keemat minutes hai.</p>
+<h3 id="hi-command-roles"><a href="#hi-command-roles" tabindex="-1">Command roles</a></h3>
+<p><strong>Incident commander (IC)</strong> coordination ka owner hota hai: severity, priorities, kaun kya karega, kab escalate karna hai, kab resolved declare karna hai. IC haathon se debug nahi karta; yahi alagav point hai. <strong>Operations</strong> responders technical kaam karte hain: mitigation, diagnosis, fixes. <strong>Communications</strong> users, support aur leadership ko fixed cadence par updates deta hai, taaki responders ko &quot;koi update?&quot; se roka na jaye. <strong>Scribe</strong> timeline rakhta hai: detection, declaration, har action aur har decision ke timestamps. Chhote incidents mein roles merge ho jate hain, lekin IC role phir bhi zor se named hona chahiye, aur lambe incidents mein IC ka handover summary ke saath explicit hota hai, chup-chaap gayab hona nahi.</p>
+<h3 id="hi-pehle-mitigate-root-cause-dusra"><a href="#hi-pehle-mitigate-root-cause-dusra" tabindex="-1">Pehle mitigate, root cause dusra</a></h3>
+<p>Goal ka order fixed hai: user harm roko, phir samjho. Rollback, traffic shift, feature-flag off, load shedding aur failover woh mitigations hain jinhe root cause nahi chahiye. Users ke budget jalte rehte hue debug karna samajhdar teams ki aam failure hai. Har action incident channel mein pehle ya hote hue announce hota hai, uske expected effect ke saath, taaki do log ulte fixes na lagayein. Resolution matlab user-facing metric recover hua aur tay window tak healthy raha, yeh nahi ki kisi ko lagta hai fix kaam kar gaya.</p>
+<h3 id="hi-communication-cadence"><a href="#hi-communication-cadence" tabindex="-1">Communication cadence</a></h3>
+<p>Updates clock par jate hain, achhi khabar hone par nahi. SEV1 har 30 minute mein internally aur status page par update kar sakta hai, SEV2 har ghante; exact cadence team policy hai, lekin chuppi kabhi policy nahi hai. Har update impact batata hai, kya kiya ja raha hai, aur agla update kab aayega. Jo pata hai woh kaho, jo nahi pata woh bhi, aur fix ka woh time promise mat karo jo tumhare control mein nahi hai. Resolution ke baad timeline aur decisions postmortem mein jate hain, isiliye scribe role matter karta hai.</p>
+<h3 id="hi-trade-offs"><a href="#hi-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">SEV1</th><th scope="col">SEV2</th><th scope="col">SEV3</th><th scope="col">SEV4</th></tr></thead><tbody><tr><th scope="row">User impact</th><td>Core flow zyada users ke liye down</td><td>Major flow degraded ya partial outage</td><td>Minor flow ya chhota user group</td><td>Sirf cosmetic ya internal</td></tr><tr><th scope="row">Response</th><td>IC aur responders ko abhi page karo</td><td>Primary ko page karo, IC named</td><td>Working-hours response</td><td>Ticket queue</td></tr><tr><th scope="row">Comms</th><td>Status page, baar-baar updates</td><td>Internal updates, support ko pata ho</td><td>Team channel note</td><td>Ticket comment</td></tr><tr><th scope="row">Example</th><td>Checkout errors 40% par</td><td>Checkout errors 8% par</td><td>Ek report export fail ho raha hai</td><td>Admin page par galat label</td></tr><tr><th scope="row">Aam galti</th><td>Dhyaan se bachne ke liye der se declare karna</td><td>Chhota lagne par koi IC nahi</td><td>Use incident hi na samajhna</td><td>Chhoti baat par logon ko page karna</td></tr></tbody></table></div>
+<p>Severity naape hue user impact se chuno; jab do levels ke beech atke ho toh zyada wala declare karo aur evidence se downgrade karo.</p>
+<h3 id="hi-failure-modes-aur-mitigations"><a href="#hi-failure-modes-aur-mitigations" tabindex="-1">Failure modes aur mitigations</a></h3>
+<p><strong>Koi declare nahi karta.</strong> Har koi samajhta hai koi aur handle kar raha hai jabki impact badh raha hai. Mitigation: koi bhi declare kar sakta hai, declare karne ki tareef hoti hai, aur burn-rate pages khud incident channel kholte hain.</p>
+<p><strong>IC haathon se debug karta hai.</strong> Coordination ruk jata hai kyunki coordinator terminal mein hai. Mitigation: IC technical kaam delegate karta hai aur timeline, priorities aur comms chalata rehta hai.</p>
+<p><strong>Root-cause ka khargosh-bil.</strong> Ek ghante ki diagnosis jabki rollback minutes mein mitigate kar deta. Mitigation: runbook mein mitigation options pehle list hote hain, aur IC &quot;harm kya rokega?&quot; pehle poochta hai, &quot;kyun toota?&quot; baad mein.</p>
+<p><strong>Chup comms.</strong> Support aur users ko kuch sunai nahi deta aur woh responders ko bhar dete hain. Mitigation: named comms role, fixed update cadence, har message mein agle update ka time.</p>
+<p><strong>Jaldi all-clear.</strong> Metric ek baar girta hai aur incident band ho jata hai, phir errors wapas aa jate hain. Mitigation: resolution ke liye metric tay window tak healthy chahiye, saath mein watch period.</p>
+<p><strong>Ulte fixes.</strong> Do responders ek hi system ko ulti dishaon mein badalte hain. Mitigation: actions channel mein announce karo, IC wide-blast-radius changes approve karta hai.</p>
+<h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
+<p>Pehle outputs guess karo. Pehla program impact se severity classify karta hai; dusra incident clock padhta hai.</p>
+<figure class="code"><figcaption><span>SeverityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Severity from error ratio and share of users affected.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> SeverityDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">double</span> errorPercent = <span class="tok-n">8.0</span>;
+        <span class="tok-k">double</span> usersAffectedPercent = <span class="tok-n">60</span>;
+        String severity;
+        <span class="tok-k">if</span> (errorPercent &gt;= <span class="tok-n">25</span> &amp;&amp; usersAffectedPercent &gt;= <span class="tok-n">50</span>) {
+            severity = <span class="tok-s">&quot;SEV1&quot;</span>;
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (errorPercent &gt;= <span class="tok-n">5</span>) {
+            severity = <span class="tok-s">&quot;SEV2&quot;</span>;
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (errorPercent &gt;= <span class="tok-n">1</span>) {
+            severity = <span class="tok-s">&quot;SEV3&quot;</span>;
+        } <span class="tok-k">else</span> {
+            severity = <span class="tok-s">&quot;SEV4&quot;</span>;
+        }
+        System.out.printf(<span class="tok-s">&quot;errors=%.1f%% users=%.0f%%%n&quot;</span>,
+            errorPercent, usersAffectedPercent);
+        System.out.println(<span class="tok-s">&quot;severity=&quot;</span> + severity);
+        System.out.println(<span class="tok-s">&quot;action=declare, name IC, mitigate first&quot;</span>);
+    }
 }</code></pre></figure>
-<p>Example output, CI mein nahi chalta:</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>status template
-severity sev2 lesson label
-impact not measured
-not an active incident</code></pre></figure>
-<h3 id="hi-52-aap-agla-kya-type-karte-ho"><a href="#hi-52-aap-agla-kya-type-karte-ho" tabindex="-1">5.2 Aap agla kya type karte ho</a></h3>
-<p>Jab tool install ho, command khud chalao aur compare karo. Example mein naam demo ho to apna resource naam laga dena. Secret ko file mein copy mat karna.</p>
-<h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
-<p>Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.</p>
-<div class="note speak" data-speak-box>
-    <div class="speak__bar">
-      <span class="speak__label"><span class="lang-hi">Suno</span><span class="lang-en">Listen</span></span>
-      <button type="button" class="speak__rate" data-speak-rate="0.75" aria-pressed="false">0.75×</button>
-      <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
-      <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
-    </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Mitigate first. Find the root cause after the user is safe." aria-label="Play: Mitigate first. Find the root cause after the user is safe.">🔊</button><span class="speak__say">Mitigate first. Find the root cause after the user is safe.</span><span class="speak__gloss">Pehle mitigate. Root cause tab jab user safe ho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write an impact number only after you measure it." aria-label="Play: Write an impact number only after you measure it.">🔊</button><span class="speak__say">Write an impact number only after you measure it.</span><span class="speak__gloss">Impact ka number tab likho jab measure kar lo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="sev2 here is a label, not a customer count." aria-label="Play: sev2 here is a label, not a customer count.">🔊</button><span class="speak__say">sev2 here is a label, not a customer count.</span><span class="speak__gloss">sev2 yahan label hai, customer count nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This template is not an active incident." aria-label="Play: This template is not an active incident.">🔊</button><span class="speak__say">This template is not an active incident.</span><span class="speak__gloss">Yeh template active incident nahi hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Keep one incident channel, not a private DM." aria-label="Play: Keep one incident channel, not a private DM.">🔊</button><span class="speak__say">Keep one incident channel, not a private DM.</span><span class="speak__gloss">Ek incident channel rakho, private DM nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This is not a live Ola outage." aria-label="Play: This is not a live Ola outage.">🔊</button><span class="speak__say">This is not a live Ola outage.</span><span class="speak__gloss">Yeh Ola ka live outage nahi hai.</span></li></ul>
-  </div>
-<p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
+<p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>errors=8.0% users=60%
+severity=SEV2
+action=declare, name IC, mitigate first</code></pre></figure>
+<figure class="code"><figcaption><span>IncidentClockDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Detection, declaration, mitigation, resolution in minutes.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> IncidentClockDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">int</span> detectedAt = <span class="tok-n">12</span>;    <span class="tok-c">// minutes after impact began</span>
+        <span class="tok-k">int</span> declaredAt = <span class="tok-n">15</span>;
+        <span class="tok-k">int</span> mitigatedAt = <span class="tok-n">38</span>;
+        <span class="tok-k">int</span> resolvedAt = <span class="tok-n">55</span>;
+        System.out.println(<span class="tok-s">&quot;time to detect=&quot;</span> + detectedAt + <span class="tok-s">&quot; min&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;detect to declare=&quot;</span>
+            + (declaredAt - detectedAt) + <span class="tok-s">&quot; min&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;declare to mitigate=&quot;</span>
+            + (mitigatedAt - declaredAt) + <span class="tok-s">&quot; min&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;total impact=&quot;</span> + resolvedAt + <span class="tok-s">&quot; min&quot;</span>);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>time to detect=12 min
+detect to declare=3 min
+declare to mitigate=23 min
+total impact=55 min</code></pre></figure>
+<p>Dry run: 8% errors 25% SEV1 line se neeche hai lekin 5% SEV2 line se upar hai, isliye 60% users affected hone par bhi yeh SEV2 hai; level impact tay karta hai, mehnat nahi. Clock par detection mein 12 minute lage, declaration mein 3 aur, aur mitigation declaration ke 23 minute baad aaya, kul 55 minute impact ke saath. Sudhaar ke targets khud likh jate hain: tez detection, aur ek runbook jo declare-to-mitigate ko chhota kare.</p>
+<h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Pakka hone ka intezaar karke declare karna, jabki user impact aur budget burn badh raha hai.</li><li>Severity bug kitna mushkil dikhta hai isse set karna, naape hue user impact se nahi.</li><li>Incident commander ka haathon se debug karna jabki coordination aur comms ruke hain.</li><li>Rollback ya traffic shift jaise mitigation se pehle root cause ke peeche bhaagna.</li><li>Koi fixed comms cadence nahi, isliye stakeholders updates ke liye responders ko rokte hain.</li><li>Healthy window ki jagah ek achhe data point par resolved declare karna.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. Four jobs.</strong> Detect alert, user report, ya dashboard se hota hai. Mitigate rollback, feature flag, ya traffic shift ho sakta hai. Sample rollback runbook se aata hai. Root cause dhoondte hue user ko wait mat karao. On-call role hai, kisi insaan ka private number nahi. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.</li><li><strong>2. Severity.</strong> sev2 shuruat ka label hai. Incident ke dauran use badal sakte ho agar impact badle. Badlav likho, chupke se mat badlo. Sample status template hai, active incident nahi. Secret, phone number, ya customer body span mein mat daalna.</li><li><strong>3. During.</strong> Ek incident channel rakho. Private DM se faisla kho jaata hai. Sample channel name nahi deta. Aapka workspace hai. Aage badhne se pehle placeholder aur asli value ka farak yaad rakho.</li><li><strong>4. Read the template.</strong> JSON name, severity, status template, impact instruction, aur teen roles. Example output kehta hai not an active incident, impact not measured. Koi rupee nahi.</li><li><strong>5. Edge.</strong> Flag sabse kam nuksan ho sakta hai.</li></ul>
-<h2 id="hi-practice-questions"><a href="#hi-practice-questions" tabindex="-1">Practice Questions</a></h2>
-<ol><li>Mitigate aur resolve?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Mitigate jaldi raahat. Resolve confirm ki kaafi hai.</p>
-<ol><li>Root cause baad mein.</li><li>User wait na kare.</li><li>Rollback ek mitigate hai.</li></ol>
-<p><strong>Edges:</strong> Flag sabse kam nuksan ho sakta hai.</p></div></details>
-<ol start="2"><li>Impact field kyun blank instruction?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Number tab jab measure ho.</p>
-<ol><li>10000 mat likho.</li><li>Rupee nahi hai.</li><li>Ola trip count nahi.</li></ol>
-<p><strong>Edges:</strong> Status template hai.</p></div></details>
-<ol start="3"><li>Teen roles kaun?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Lead, comms, operator.</p>
-<ol><li>Naam nahi.</li><li>Comms andaza nahi likhta.</li><li>Operator runbook chalata hai.</li></ol>
-<p><strong>Edges:</strong> Ek channel rakho.</p></div></details>
-<ol start="4"><li>sev2 change ho sakta hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Haan, agar impact badle, likh kar.</p>
-<ol><li>Chupke se nahi.</li><li>Active incident nahi hai.</li><li>Label routing hai.</li></ol>
-<p><strong>Edges:</strong> User count yahan nahi.</p></div></details>
-<ol start="5"><li>Timeline mein guess?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Alag, fact ke saath mix nahi.</p>
-<ol><li>Time aur fact likho.</li><li>UTC theek hai.</li><li>Exact stamp yahan nahi.</li></ol>
-<p><strong>Edges:</strong> Koi incident hua nahi.</p></div></details>
-<ol start="6"><li>DM kyun nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Faisla kho jaata hai.</p>
-<ol><li>Ek channel.</li><li>PII mat paste karo.</li><li>Chhota output.</li></ol>
-<p><strong>Edges:</strong> Customer dump nahi.</p></div></details>
-<h2 id="hi-assignment"><a href="#hi-assignment" tabindex="-1">Assignment</a></h2>
-<p>Paper pe incident template likho: name demo-login-slow, severity sev3, status template, impact write what you measured. Teen roles likho. Koi user count ya rupee mat likhna. Ek line likho mitigate pehle, root cause baad.</p>
-<h2 id="hi-q-and-a"><a href="#hi-q-and-a" tabindex="-1">Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Incident ke char kaam?</summary><div class="qa__a prose"><p>Detect, mitigate, resolve, communicate. Mitigate user ko jaldi raahat deta hai. Root cause baad mein.</p>
-<p>Ola ka live outage nahi hai. Template hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Impact number kab likhein?</summary><div class="qa__a prose"><p>Jab measure kar lo. Template kehta hai write what you measured. 10000 users ya rupee loss invent mat karo.</p>
-<p>sev2 label hai, count nahi.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Comms kya nahi likhta?</summary><div class="qa__a prose"><p>Andaza. Jo pata hai aur jo nahi, woh likho. Operator runbook chalata hai. Lead priority kehta hai.</p>
-<p>Naam nahi, roles hain.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Rollback hi mitigate kyun nahi hamesha?</summary><div class="qa__a prose"><p>Feature flag kam nuksan ho sakta hai agar pehle se ho. Traffic shift doosra region maangta hai. Sample mein region nahi, isliye rollback likha hai.</p>
-<p>Database rollback alag hai.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>Timeline guess ko fact kyun nahi banate?</summary><div class="qa__a prose"><p>Baad mein postmortem galat seekhega. Guess alag likho. Exact timestamp yahan nahi hai kyunki incident hua nahi.</p>
-<p>UTC timezone likh dena apni run mein.</p></div></details>
-<details class="note qa" id="hi-q6"><summary>Resolve turant kyun nahi?</summary><div class="qa__a prose"><p>Mitigate ke baad kuch minute dekho. Kitne minute aap choose karo. Yahan number nahi. Resolve confirm hai, bandaaz nahi.</p>
-<p>Phir postmortem aur rest.</p></div></details></div>
+<ul><li><strong>Jaldi declare karo.</strong> Koi bhi declare kar sakta hai; severities ke beech atke ho toh zyada wali chuno aur evidence se downgrade karo.</li><li><strong>Severity impact hai.</strong> Is policy mein aath percent checkout errors SEV2 hai; zyada users ke liye chaalis percent SEV1 hai.</li><li><strong>Roles karne ko coordinate karne se alag rakhte hain.</strong> IC coordinate karta hai, operations mitigate karta hai, comms clock par update karta hai, scribe timeline rakhta hai.</li><li><strong>Root cause se pehle mitigate karo.</strong> Rollback aur traffic shift pehle harm rokte hain; samajh baad mein aati hai.</li><li><strong>Clock naapo.</strong> Detect karne ke baarah minute aur declare se mitigate tak 23 woh numbers hain jinhe postmortem sudhaarta hai.</li></ul>
+<p>Aage postmortems chapter is timeline ko un fixes mein badlega jo repeat rokte hain.</p>
+<h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Checkout errors 30% ho jate hain aur 80% users affected hain. Example program ke severity rules se yeh kaunsi severity hai, aur pehle teen actions kya hain?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Errors 30% par 25% line paar karte hain aur 80% users affected hain, isliye yeh SEV1 hai. Pehle actions: declare karo aur incident commander named karo, rollback ya traffic shift jaise mitigation shuru karo, aur impact aur agle update ke time ke saath pehla status update bhejo.</p></div></details>
+<ol start="2"><li>Impact minute 0 par shuru hota hai, detection minute 20 par, declaration minute 35 par, mitigation minute 50 par. Time to detect, detect-to-declare aur declare-to-mitigate kitna hai, aur kaunsa gap sabse chinta wala hai?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Time to detect 20 minute hai, detect-to-declare 15 minute hai, aur declare-to-mitigate 15 minute hai. 15 minute ka declaration gap sabse chinta wala hai kyunki team ko pata tha phir bhi coordinate nahi kiya; declare karne mein minutes lagne chahiye, pandrah minute nahi.</p></div></details>
+<h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="hi-q1"><summary>Apna incident response samjhao.</summary><div class="qa__a prose"><p>Say: &quot;Main jaldi declare karta hoon, severity user impact se set karta hoon, aur ek incident commander named karta hoon jo debug karne ki jagah coordinate karta hai. Operations pehle mitigate karta hai, jaise rollback, jabki comms stakeholders ko fixed cadence par update karta hai aur scribe timeline rakhta hai. Resolution ke liye metric tay window tak healthy chahiye.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Severity kaise set karte ho?</summary><div class="qa__a prose"><p>Say: &quot;Naape hue user impact aur scope se, bug ki mushkil se nahi. Hamari policy mein aath percent checkout errors SEV2 tha aur zyada users ke liye chaalis percent SEV1. Jab do levels ke beech atka hoon toh zyada wala declare karta hoon aur evidence se downgrade karta hoon, kyunki responders miss karna extra responders se mehnga hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Root cause dhoondhne se pehle mitigate kyun?</summary><div class="qa__a prose"><p>Say: &quot;Kyunki jab hum debug karte hain tab users aur error budget jalte rehte hain. Rollback, traffic shift ya feature flag bina poori wajah jaane harm rok deta hai. Jab metric recover ho jaye aur healthy rahe, tab hum logs aur traces se diagnose karte hain aur timeline ko postmortem mein daalte hain.&quot;</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Incident commander asal mein karta kya hai?</summary><div class="qa__a prose"><p>Say: &quot;IC severity, priorities, role assignment, escalation aur resolved declare karne ke decision ka owner hota hai. Woh haathon se debug nahi karta, kyunki jab coordinator terminal mein hota hai toh coordination ruk jata hai. Lambe incidents mein IC summary ke saath saaf taur par handover karta hai.&quot;</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../runbooks/"><span>Pichla</span><strong>Runbooks</strong></a><a class="pager__next" href="../postmortems/"><span>Agla</span><strong>Postmortems</strong></a></nav>
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 5 of 6</p>
-      <p class="lede">An incident is detect, mitigate, resolve, and communicate. Write an impact number only when you measured it.</p>
+      <p class="lede">Severity levels, incident command roles, mitigate-first discipline, and communication cadence.</p>
       <ul class="meta">
-        <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=severity">severity</a> <a class="tag" href="../../../search/?tag=mitigate">mitigate</a> <a class="tag" href="../../../search/?tag=comms">comms</a></li>
+        <li>7 min read</li>
+        <li><a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=severity">severity</a> <a class="tag" href="../../../search/?tag=command">command</a> <a class="tag" href="../../../search/?tag=mitigate">mitigate</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-four-jobs">1. Four jobs</a><ol><li><a href="#en-11-detect-and-mitigate">1.1 Detect and mitigate</a></li><li><a href="#en-12-communicate">1.2 Communicate</a></li></ol></li><li><a href="#en-2-severity">2. Severity</a><ol><li><a href="#en-21-label">2.1 Label</a></li><li><a href="#en-22-timeline">2.2 Timeline</a></li></ol></li><li><a href="#en-3-during">3. During</a><ol><li><a href="#en-31-one-channel">3.1 One channel</a></li><li><a href="#en-32-mitigation-ideas">3.2 Mitigation ideas</a></li></ol></li><li><a href="#en-4-read-the-template">4. Read the template</a><ol><li><a href="#en-41-fields">4.1 Fields</a></li><li><a href="#en-42-after">4.2 After</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
-      <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
-<p>An incident is any period when a service degrades for users and the engineering team steps in to restore it. Incident response revolves around four core jobs: detect, mitigate, resolve, and communicate. Mitigating means giving users quick relief right away, while investigating the full root cause comes later. This chapter uses static templates rather than a live Ola outage, and neither Jaeger nor a collector runs on this page.</p>
-<p>In our sample template, the incident name is <code>demo-checkout-slow</code>, the status is <code>template</code>, and the <code>impact</code> field reminds you to write only what you actually measured. No customer count, rupee loss, or downtime duration is included here, and <code>sev2</code> is simply a lesson label matching the runbook.</p>
-<h2 id="en-1-four-jobs"><a href="#en-1-four-jobs" tabindex="-1">1. Four jobs</a></h2>
-<h3 id="en-11-detect-and-mitigate"><a href="#en-11-detect-and-mitigate" tabindex="-1">1.1 Detect and mitigate</a></h3>
-<p>Detection starts from an alert, a user report, or a dashboard anomaly, whereas mitigation can be a rollback, a feature flag toggle, or a traffic shift. Our sample uses a rollback from the runbook so users are not left waiting while engineers hunt for the root cause. Remember that on-call is a rotating role rather than a specific person's private phone number.</p>
-<p>Resolution means the mitigation is holding steady and the system has returned to normal. Mitigation and resolution are distinct steps: mitigation is the immediate bandage, while resolution confirms that the bandage is working. Afterward, a postmortem captures lessons without blame, and you should never invent an impact number.</p>
-<h3 id="en-12-communicate"><a href="#en-12-communicate" tabindex="-1">1.2 Communicate</a></h3>
-<p>Typical incident roles include <code>incident-lead</code>, <code>comms</code>, and <code>operator</code>: the lead sets priorities, comms writes status updates without guessing numbers, and the operator executes the runbook. Our sample lists those three role names rather than real people, and every value remains an illustrative example rather than a live outage.</p>
-<p>In every status update, state clearly what you know and what you do not know yet. Never write &quot;10,000 users affected&quot; until you have measured it—which is exactly what the template's <code>impact</code> instruction reinforces.</p>
-<h2 id="en-2-severity"><a href="#en-2-severity" tabindex="-1">2. Severity</a></h2>
-<h3 id="en-21-label"><a href="#en-21-label" tabindex="-1">2.1 Label</a></h3>
-<p><code>sev2</code> serves as the starting severity label, and you can upgrade or downgrade it during the incident if user impact changes—just document the change openly rather than altering it silently. Because the sample status is <code>template</code>, it does not represent an active incident, and you should never put secrets, phone numbers, or customer payloads into spans or incident notes.</p>
-<p>Do not derive severity from another company's metrics like Ola trip counts; base your severity on your own measured user impact.</p>
-<h3 id="en-22-timeline"><a href="#en-22-timeline" tabindex="-1">2.2 Timeline</a></h3>
-<p>In an incident timeline, record timestamps alongside verified facts—such as when the alert fired or when the rollback started—without turning guesses into facts. Because no real incident occurred here, the sample omits a timeline, which you will fill in during your own run.</p>
-<p>Always include the timezone (such as UTC for consistency) so engineers across locations do not misread log timestamps.</p>
-<h2 id="en-3-during"><a href="#en-3-during" tabindex="-1">3. During</a></h2>
-<h3 id="en-31-one-channel"><a href="#en-31-one-channel" tabindex="-1">3.1 One channel</a></h3>
-<p>Keep all incident coordination in a single dedicated incident channel, because decisions made in private DMs get lost and confuse responders. The sample omits a channel name since that belongs to your team's workspace.</p>
-<p>Keep pasted command output brief in your incident notes, and never dump full customer records or PII into the incident log.</p>
-<h3 id="en-32-mitigation-ideas"><a href="#en-32-mitigation-ideas" tabindex="-1">3.2 Mitigation ideas</a></h3>
-<p>Toggling an existing feature flag is often the lowest-risk mitigation, whereas a rollback works when no flag exists and a traffic shift helps when you have a healthy secondary region. Since this sample has no secondary region, it uses a rollback.</p>
-<p>Do not mark an incident as resolved the second you apply a mitigation; keep watching your dashboards and logs for several minutes to confirm stability before closing.</p>
-<h2 id="en-4-read-the-template"><a href="#en-4-read-the-template" tabindex="-1">4. Read the template</a></h2>
-<h3 id="en-41-fields"><a href="#en-41-fields" tabindex="-1">4.1 Fields</a></h3>
-<p>The JSON template defines <code>name</code>, <code>severity</code>, <code>status: &quot;template&quot;</code>, an <code>impact</code> reminder, and the three <code>roles</code>. The example output confirms this is not an active incident and that no impact or rupee loss was measured.</p>
-<p>Treat <code>demo-checkout-slow</code> purely as a placeholder rather than a real incident or a slow Ola trip, and substitute your own incident name when an actual event occurs.</p>
-<h3 id="en-42-after"><a href="#en-42-after" tabindex="-1">4.2 After</a></h3>
-<p>Once the incident is closed, the team writes a blameless postmortem—which is why the template leaves <code>impact</code> empty until you have verified numbers.</p>
-<p>Just as importantly, give the on-call engineer time to rest after a stressful page instead of piling new project work onto them the next morning.</p>
-<h2 id="en-5-commands-and-config"><a href="#en-5-commands-and-config" tabindex="-1">5. Commands and config</a></h2>
-<p>These samples are real commands and real config shapes. The output under them is example output. This site does not start Docker, Kubernetes, Jenkins, or AWS while it builds.</p>
-<h3 id="en-51-the-file"><a href="#en-51-the-file" tabindex="-1">5.1 The file</a></h3>
-<p>This incident template is a real shape. There is no trace count, outage cost, or private phone number here. This site does not start Jaeger or a collector.</p>
-<figure class="code"><figcaption><span>incident.json</span><span class="code__lang">JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{
-  &quot;name&quot;: &quot;demo-checkout-slow&quot;,
-  &quot;severity&quot;: &quot;sev2&quot;,
-  &quot;status&quot;: &quot;template&quot;,
-  &quot;impact&quot;: &quot;write what you measured, do not invent a number&quot;,
-  &quot;roles&quot;: [&quot;incident-lead&quot;, &quot;comms&quot;, &quot;operator&quot;]
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-declare-early-set-severity-by-impact">Declare early, set severity by impact</a></li><li><a href="#en-command-roles">Command roles</a></li><li><a href="#en-mitigate-first-root-cause-second">Mitigate first, root cause second</a></li><li><a href="#en-communication-cadence">Communication cadence</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>When checkout is down, five smart people debugging five theories in one chat is slower than one person coordinating. Incident response is the discipline that turns chaos into roles, a timeline, and user recovery first. Where you'll see this in a real job: your first SEV2, where declaring early and mitigating before root-causing is what senior engineers actually judge.</p>
+<h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>An <strong>incident</strong> is an unplanned disruption to users that needs a coordinated response. <strong>Incident response</strong> is that coordination: declare, assign severity and roles, mitigate, communicate, resolve, and learn. Example: error ratio hits 8% on checkout, you declare a SEV2, roll back the deploy, and users recover before anyone knows the exact bug.</p>
+<h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
+<h3 id="en-declare-early-set-severity-by-impact"><a href="#en-declare-early-set-severity-by-impact" tabindex="-1">Declare early, set severity by impact</a></h3>
+<p>Declaring is cheap; late declaring is expensive. Severity is set by user impact and scope, not by how interesting the bug is, and it can be raised or lowered as facts arrive. A burn-rate page is a natural trigger: for a 99.9% SLO, burning at 14.4× for an hour spends 2% of the 30-day budget, which is incident territory, while a slow 3× burn is a ticket until impact grows. When unsure between two severities, pick the higher one; downgrading later costs nothing, but missing responders costs minutes.</p>
+<h3 id="en-command-roles"><a href="#en-command-roles" tabindex="-1">Command roles</a></h3>
+<p>The <strong>incident commander (IC)</strong> owns coordination: severity, priorities, who does what, when to escalate, when to declare resolved. The IC does not debug hands-on; that separation is the point. <strong>Operations</strong> responders do the technical work: mitigation, diagnosis, fixes. <strong>Communications</strong> owns updates to users, support, and leadership on a fixed cadence, so responders are not interrupted by &quot;any update?&quot; The <strong>scribe</strong> keeps the timeline: timestamps of detection, declaration, each action, and each decision. Small incidents merge roles, but the IC role should still be named out loud, and handover of IC on long incidents is explicit, with a summary, not a silent disappearance.</p>
+<h3 id="en-mitigate-first-root-cause-second"><a href="#en-mitigate-first-root-cause-second" tabindex="-1">Mitigate first, root cause second</a></h3>
+<p>The goal order is fixed: stop user harm, then understand. Rollback, traffic shift, feature-flag off, load shedding, and failover are mitigations that need no root cause. Debugging while users burn budget is a common failure of smart teams. Every action is announced in the incident channel before or as it happens, with its expected effect, so two people do not apply opposite fixes. Resolution means the user-facing metric recovered and stayed healthy for a defined window, not that someone believes the fix worked.</p>
+<h3 id="en-communication-cadence"><a href="#en-communication-cadence" tabindex="-1">Communication cadence</a></h3>
+<p>Updates go out on a clock, not when there is good news. A SEV1 might update every 30 minutes internally and on a status page, a SEV2 hourly; the exact cadence is a team policy, but silence is never the policy. Each update states impact, what is being done, and when the next update comes. Say what is known, what is unknown, and do not promise a fix time you do not control. After resolution, the timeline and decisions feed the postmortem, which is why the scribe role matters.</p>
+<h3 id="en-trade-offs"><a href="#en-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">SEV1</th><th scope="col">SEV2</th><th scope="col">SEV3</th><th scope="col">SEV4</th></tr></thead><tbody><tr><th scope="row">User impact</th><td>Core flow down for most users</td><td>Major flow degraded or partial outage</td><td>Minor flow or small user group</td><td>Cosmetic or internal only</td></tr><tr><th scope="row">Response</th><td>Page IC and responders now</td><td>Page primary, IC named</td><td>Working-hours response</td><td>Ticket queue</td></tr><tr><th scope="row">Comms</th><td>Status page, frequent updates</td><td>Internal updates, support informed</td><td>Team channel note</td><td>Ticket comment</td></tr><tr><th scope="row">Example</th><td>Checkout errors at 40%</td><td>Checkout errors at 8%</td><td>One report export failing</td><td>Wrong label on admin page</td></tr><tr><th scope="row">Common pitfall</th><td>Declaring late to avoid attention</td><td>No IC because it feels small</td><td>Treating it as no incident at all</td><td>Paging people for trivia</td></tr></tbody></table></div>
+<p>Pick severity by measured user impact; when torn between two levels, declare the higher and downgrade with evidence.</p>
+<h3 id="en-failure-modes-and-mitigations"><a href="#en-failure-modes-and-mitigations" tabindex="-1">Failure modes and mitigations</a></h3>
+<p><strong>Nobody declares.</strong> Everyone assumes someone else is handling it while impact grows. Mitigation: anyone can declare, declaring is praised, and burn-rate pages auto-open an incident channel.</p>
+<p><strong>IC debugging hands-on.</strong> Coordination stops because the coordinator is in a terminal. Mitigation: IC delegates technical work and keeps the timeline, priorities, and comms moving.</p>
+<p><strong>Root-cause rabbit hole.</strong> An hour of diagnosis while a rollback would mitigate in minutes. Mitigation: mitigation options are listed first in the runbook, and the IC asks &quot;what stops the harm?&quot; before &quot;why did it break?&quot;</p>
+<p><strong>Silent comms.</strong> Support and users hear nothing and flood responders. Mitigation: named comms role, fixed update cadence, next-update time in every message.</p>
+<p><strong>Premature all-clear.</strong> The metric dips once and the incident closes, then errors return. Mitigation: resolution requires the metric healthy for a defined window, plus a watch period.</p>
+<p><strong>Conflicting fixes.</strong> Two responders change the same system in opposite directions. Mitigation: announce actions in the channel, IC approves wide-blast-radius changes.</p>
+<h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
+<p>Guess the outputs first. The first program classifies severity from impact; the second reads an incident clock.</p>
+<figure class="code"><figcaption><span>SeverityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Severity from error ratio and share of users affected.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> SeverityDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">double</span> errorPercent = <span class="tok-n">8.0</span>;
+        <span class="tok-k">double</span> usersAffectedPercent = <span class="tok-n">60</span>;
+        String severity;
+        <span class="tok-k">if</span> (errorPercent &gt;= <span class="tok-n">25</span> &amp;&amp; usersAffectedPercent &gt;= <span class="tok-n">50</span>) {
+            severity = <span class="tok-s">&quot;SEV1&quot;</span>;
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (errorPercent &gt;= <span class="tok-n">5</span>) {
+            severity = <span class="tok-s">&quot;SEV2&quot;</span>;
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (errorPercent &gt;= <span class="tok-n">1</span>) {
+            severity = <span class="tok-s">&quot;SEV3&quot;</span>;
+        } <span class="tok-k">else</span> {
+            severity = <span class="tok-s">&quot;SEV4&quot;</span>;
+        }
+        System.out.printf(<span class="tok-s">&quot;errors=%.1f%% users=%.0f%%%n&quot;</span>,
+            errorPercent, usersAffectedPercent);
+        System.out.println(<span class="tok-s">&quot;severity=&quot;</span> + severity);
+        System.out.println(<span class="tok-s">&quot;action=declare, name IC, mitigate first&quot;</span>);
+    }
 }</code></pre></figure>
-<p>Example output, not run in CI:</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>status template
-severity sev2 lesson label
-impact not measured
-not an active incident</code></pre></figure>
-<h3 id="en-52-what-you-type-next"><a href="#en-52-what-you-type-next" tabindex="-1">5.2 What you type next</a></h3>
-<p>When you have the tool installed, run the command yourself and compare. If a name in the example is demo, replace it with your own resource name. Do not copy a secret into the file.</p>
-<h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
-<p>Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.</p>
-<div class="note speak" data-speak-box>
-    <div class="speak__bar">
-      <span class="speak__label"><span class="lang-hi">Suno</span><span class="lang-en">Listen</span></span>
-      <button type="button" class="speak__rate" data-speak-rate="0.75" aria-pressed="false">0.75×</button>
-      <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
-      <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
-    </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Mitigate first. Find the root cause after the user is safe." aria-label="Play: Mitigate first. Find the root cause after the user is safe.">🔊</button><span class="speak__say">Mitigate first. Find the root cause after the user is safe.</span><span class="speak__gloss">Use this at the start of an incident.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write an impact number only after you measure it." aria-label="Play: Write an impact number only after you measure it.">🔊</button><span class="speak__say">Write an impact number only after you measure it.</span><span class="speak__gloss">Use this in status updates.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="sev2 here is a label, not a customer count." aria-label="Play: sev2 here is a label, not a customer count.">🔊</button><span class="speak__say">sev2 here is a label, not a customer count.</span><span class="speak__gloss">Use this about severity.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This template is not an active incident." aria-label="Play: This template is not an active incident.">🔊</button><span class="speak__say">This template is not an active incident.</span><span class="speak__gloss">Use this about the sample.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Keep one incident channel, not a private DM." aria-label="Play: Keep one incident channel, not a private DM.">🔊</button><span class="speak__say">Keep one incident channel, not a private DM.</span><span class="speak__gloss">Use this about comms.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This is not a live Ola outage." aria-label="Play: This is not a live Ola outage.">🔊</button><span class="speak__say">This is not a live Ola outage.</span><span class="speak__gloss">Use this about the company box.</span></li></ul>
-  </div>
-<p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
+<p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>errors=8.0% users=60%
+severity=SEV2
+action=declare, name IC, mitigate first</code></pre></figure>
+<figure class="code"><figcaption><span>IncidentClockDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Detection, declaration, mitigation, resolution in minutes.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> IncidentClockDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">int</span> detectedAt = <span class="tok-n">12</span>;    <span class="tok-c">// minutes after impact began</span>
+        <span class="tok-k">int</span> declaredAt = <span class="tok-n">15</span>;
+        <span class="tok-k">int</span> mitigatedAt = <span class="tok-n">38</span>;
+        <span class="tok-k">int</span> resolvedAt = <span class="tok-n">55</span>;
+        System.out.println(<span class="tok-s">&quot;time to detect=&quot;</span> + detectedAt + <span class="tok-s">&quot; min&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;detect to declare=&quot;</span>
+            + (declaredAt - detectedAt) + <span class="tok-s">&quot; min&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;declare to mitigate=&quot;</span>
+            + (mitigatedAt - declaredAt) + <span class="tok-s">&quot; min&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;total impact=&quot;</span> + resolvedAt + <span class="tok-s">&quot; min&quot;</span>);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>time to detect=12 min
+detect to declare=3 min
+declare to mitigate=23 min
+total impact=55 min</code></pre></figure>
+<p>Dry run: 8% errors is below the 25% SEV1 line but above the 5% SEV2 line, so this is a SEV2 even with 60% of users affected; impact, not effort, sets the level. On the clock, detection took 12 minutes, declaration 3 more, and mitigation landed 23 minutes after declaration, for 55 minutes of total impact. The improvement targets write themselves: faster detection, and a runbook that shortens declare-to-mitigate.</p>
+<h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Waiting for certainty before declaring, while user impact and budget burn grow.</li><li>Setting severity by how hard the bug looks instead of measured user impact.</li><li>The incident commander debugging hands-on while coordination and comms stall.</li><li>Chasing root cause before mitigation such as rollback or traffic shift.</li><li>No fixed comms cadence, so stakeholders interrupt responders for updates.</li><li>Declaring resolved on one good data point instead of a healthy window.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. Four jobs.</strong> Detect comes from an alert, a user report, or a dashboard. Mitigate can be a rollback, a feature flag, or a traffic shift. The sample rollback comes from the runbook. Do not make the user wait while you hunt the root cause. On-call is a role, not a person's private number. This remains only a learning example, not a number from a live system, so do not treat the copy as production.</li><li><strong>2. Severity.</strong> sev2 is the starting label. During the incident you can change it if impact changes. Write the change. Do not change it quietly. The sample status is template, not an active incident. Do not put a secret, a phone number, or a customer body in a span.</li><li><strong>3. During.</strong> Keep one incident channel. A decision gets lost in a private DM. The sample does not give a channel name. That is your workspace. On-call is a role, not a person's private number.</li><li><strong>4. Read the template.</strong> The JSON has a name, a severity, status template, an impact instruction, and three roles. The example output says it is not an active incident and impact was not measured. There are no rupees.</li><li><strong>5. Edge.</strong> A flag can be the lowest harm.</li></ul>
-<h2 id="en-practice-questions"><a href="#en-practice-questions" tabindex="-1">Practice Questions</a></h2>
-<ol><li>What is the difference between mitigate and resolve?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Mitigate is quick relief. Resolve is confirmation that it is enough.</p>
-<ol><li>Root cause comes later.</li><li>The user should not wait.</li><li>Rollback is one mitigation.</li></ol>
-<p><strong>Edges:</strong> A flag can be the lowest harm.</p></div></details>
-<ol start="2"><li>Why is the impact field a blank instruction?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A number only when you measured it.</p>
-<ol><li>Do not write 10000.</li><li>There are no rupees.</li><li>There is no Ola trip count.</li></ol>
-<p><strong>Edges:</strong> The status is template.</p></div></details>
-<ol start="3"><li>What are the three roles?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Lead, comms, and operator.</p>
-<ol><li>No names.</li><li>Comms does not write a guess.</li><li>The operator runs the runbook.</li></ol>
-<p><strong>Edges:</strong> Keep one channel.</p></div></details>
-<ol start="4"><li>Can sev2 change?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Yes, if impact changes, and you write it.</p>
-<ol><li>Not quietly.</li><li>This is not an active incident.</li><li>The label is routing.</li></ol>
-<p><strong>Edges:</strong> There is no user count here.</p></div></details>
-<ol start="5"><li>Where does a guess go in the timeline?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Separate, not mixed with facts.</p>
-<ol><li>Write time and fact.</li><li>UTC is fine.</li><li>There is no exact stamp here.</li></ol>
-<p><strong>Edges:</strong> No incident happened.</p></div></details>
-<ol start="6"><li>Why not a DM?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The decision gets lost.</p>
-<ol><li>One channel.</li><li>Do not paste PII.</li><li>Keep output short.</li></ol>
-<p><strong>Edges:</strong> No customer dump.</p></div></details>
-<h2 id="en-assignment"><a href="#en-assignment" tabindex="-1">Assignment</a></h2>
-<p>On paper, write an incident template: name demo-login-slow, severity sev3, status template, impact write what you measured. Write the three roles. Do not write a user count or a rupee amount. Write one line that mitigation comes first and root cause later.</p>
-<h2 id="en-q-and-a"><a href="#en-q-and-a" tabindex="-1">Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What are the four jobs in an incident?</summary><div class="qa__a prose"><p>Detect, mitigate, resolve, and communicate. Mitigate gives the user quick relief. The root cause comes later.</p>
-<p>This is not a live Ola outage. It is a template.</p></div></details>
-<details class="note qa" id="en-q2"><summary>When do you write an impact number?</summary><div class="qa__a prose"><p>When you have measured it. The template says write what you measured. Do not invent 10000 users or a rupee loss.</p>
-<p>sev2 is a label, not a count.</p></div></details>
-<details class="note qa" id="en-q3"><summary>What does comms not write?</summary><div class="qa__a prose"><p>A guess. Write what is known and what is not. The operator runs the runbook. The lead sets priority.</p>
-<p>There are roles, not names.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why is rollback not always the mitigation?</summary><div class="qa__a prose"><p>A feature flag can do less harm if it already exists. A traffic shift needs another region. The sample has no region, so it writes rollback.</p>
-<p>A database rollback is different.</p></div></details>
-<details class="note qa" id="en-q5"><summary>Why not turn a timeline guess into a fact?</summary><div class="qa__a prose"><p>The postmortem would learn the wrong thing later. Write the guess separately. There is no exact timestamp here because no incident happened.</p>
-<p>Write UTC on your own run.</p></div></details>
-<details class="note qa" id="en-q6"><summary>Why not resolve immediately?</summary><div class="qa__a prose"><p>After mitigation, watch for some minutes. You choose how many. There is no number here. Resolve is confirmation, not the bandage.</p>
-<p>Then the postmortem and rest.</p></div></details></div>
+<ul><li><strong>Declare early.</strong> Anyone can declare; when torn between severities, pick the higher and downgrade with evidence.</li><li><strong>Severity is impact.</strong> Eight percent checkout errors is a SEV2 in this policy; forty percent for most users is a SEV1.</li><li><strong>Roles separate doing from coordinating.</strong> IC coordinates, operations mitigates, comms updates on a clock, scribe keeps the timeline.</li><li><strong>Mitigate before root cause.</strong> Rollback and traffic shift stop harm first; understanding follows.</li><li><strong>Measure the clock.</strong> Twelve minutes to detect and 23 from declare to mitigate are the numbers a postmortem improves.</li></ul>
+<p>Next, the postmortems chapter turns this timeline into fixes that prevent a repeat.</p>
+<h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Checkout errors reach 30% and 80% of users are affected. Using the severity rules in the example program, what severity is this, and what are the first three actions?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Errors at 30% cross the 25% line with 80% of users affected, so it is a SEV1. First actions: declare and name an incident commander, start mitigation such as rollback or traffic shift, and send the first status update with impact and next-update time.</p></div></details>
+<ol start="2"><li>Impact begins at minute 0, detection at minute 20, declaration at minute 35, mitigation at minute 50. What are time to detect, detect-to-declare, and declare-to-mitigate, and which gap is most concerning?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Time to detect is 20 minutes, detect-to-declare is 15 minutes, and declare-to-mitigate is 15 minutes. The 15-minute declaration gap is most concerning because the team already knew and still did not coordinate; declaring should take minutes, not a quarter hour.</p></div></details>
+<h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="en-q1"><summary>Walk me through your incident response.</summary><div class="qa__a prose"><p>Say: &quot;I declare early, set severity by user impact, and name an incident commander who coordinates rather than debugs. Operations mitigates first, such as rollback, while comms updates stakeholders on a fixed cadence and a scribe keeps the timeline. Resolution needs the metric healthy for a defined window.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>How do you set severity?</summary><div class="qa__a prose"><p>Say: &quot;By measured user impact and scope, not by bug difficulty. In our policy eight percent checkout errors was a SEV2 and forty percent for most users a SEV1. When torn between two levels I declare the higher and downgrade with evidence, since missing responders costs more than extra ones.&quot;</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why mitigate before finding root cause?</summary><div class="qa__a prose"><p>Say: &quot;Because users and error budget keep burning while we debug. Rollback, traffic shift, or a feature flag stops harm without needing the full explanation. Once the metric recovers and stays healthy, we diagnose with logs and traces and feed the timeline into a postmortem.&quot;</p></div></details>
+<details class="note qa" id="en-q4"><summary>What does the incident commander actually do?</summary><div class="qa__a prose"><p>Say: &quot;The IC owns severity, priorities, role assignment, escalation, and the decision to declare resolved. They do not debug hands-on, because coordination stops when the coordinator is in a terminal. On long incidents the IC hands over explicitly with a summary.&quot;</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../runbooks/"><span>Previous</span><strong>Runbooks</strong></a><a class="pager__next" href="../postmortems/"><span>Next</span><strong>Postmortems</strong></a></nav>
     </div>

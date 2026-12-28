@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="LRU cache — Low Level Design &amp; Design Patterns" data-title-en="LRU cache — Low Level Design &amp; Design Patterns" data-desc-hi="Capacity 2 pe get 1 key ko recent banata hai, isliye put 3 key 2 nikalta hai. Miss nayi key insert nahi karta." data-desc-en="At capacity 2, get makes key 1 recent, so put 3 evicts key 2. A miss does not insert a new key." data-chapter="true">
+<html lang="hi-Latn" data-title-hi="LRU cache — Low Level Design &amp; Design Patterns" data-title-en="LRU cache — Low Level Design &amp; Design Patterns" data-desc-hi="O(1) get aur put ke liye HashMap plus doubly linked list, exact eviction trace, aur existing key update karne pe koi evict kyun nahi hona chahiye." data-desc-en="HashMap plus doubly linked list for O(1) get and put, an exact eviction trace, and why updating an existing key must not evict anyone." data-chapter="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,21 +24,21 @@
     })();
   </script>
   <title>LRU cache — Low Level Design &amp; Design Patterns</title>
-  <meta name="description" content="Capacity 2 pe get 1 key ko recent banata hai, isliye put 3 key 2 nikalta hai. Miss nayi key insert nahi karta.">
+  <meta name="description" content="O(1) get aur put ke liye HashMap plus doubly linked list, exact eviction trace, aur existing key update karne pe koi evict kyun nahi hona chahiye.">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/lld/lru-cache/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:title" content="LRU cache — Low Level Design &amp; Design Patterns">
-  <meta property="og:description" content="Capacity 2 pe get 1 key ko recent banata hai, isliye put 3 key 2 nikalta hai. Miss nayi key insert nahi karta.">
+  <meta property="og:description" content="O(1) get aur put ke liye HashMap plus doubly linked list, exact eviction trace, aur existing key update karne pe koi evict kyun nahi hona chahiye.">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/lld/lru-cache/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LRU cache — Low Level Design &amp; Design Patterns">
-  <meta name="twitter:description" content="Capacity 2 pe get 1 key ko recent banata hai, isliye put 3 key 2 nikalta hai. Miss nayi key insert nahi karta.">
+  <meta name="twitter:description" content="O(1) get aur put ke liye HashMap plus doubly linked list, exact eviction trace, aur existing key update karne pe koi evict kyun nahi hona chahiye.">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LRU cache — Low Level Design & Design Patterns","description":"Capacity 2 pe get 1 key ko recent banata hai, isliye put 3 key 2 nikalta hai. Miss nayi key insert nahi karta.","url":"https://abhishek2k21.github.io/iwilllearn/course/lld/lru-cache/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LRU cache — Low Level Design & Design Patterns","description":"O(1) get aur put ke liye HashMap plus doubly linked list, exact eviction trace, aur existing key update karne pe koi evict kyun nahi hona chahiye.","url":"https://abhishek2k21.github.io/iwilllearn/course/lld/lru-cache/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -97,7 +97,7 @@
     <aside class="sidebar" id="sidebar">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li></ul>
-      <p class="side-label">SDE</p><ol class="chapter-nav"><li><a href="../../../course/java-core/">Java Core</a></li><li><a href="../../../course/dsa/">DSA in Java</a></li><li><a href="../../../course/sql/">SQL &amp; Databases</a></li><li><a href="../../../course/spring/">Spring Boot</a></li><li><a href="../../../course/system-design/">System Design</a></li><li><span class="soon"><span class="nav-title">System Design Case Studies</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/lld/">Low Level Design &amp; Design Patterns</a><ol class="chapter-nav"><li><a href="../../../course/lld/oop-recap/" data-chapter-link="lld/oop-recap"><span class="num">01</span><span class="nav-title"><span class="lang-hi">Class, object, aur encapsulation</span><span class="lang-en">Class, object, and encapsulation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/srp-ocp/" data-chapter-link="lld/srp-ocp"><span class="num">02</span><span class="nav-title"><span class="lang-hi">SRP aur OCP</span><span class="lang-en">SRP and OCP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lsp/" data-chapter-link="lld/lsp"><span class="num">03</span><span class="nav-title"><span class="lang-hi">LSP</span><span class="lang-en">LSP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/isp-dip/" data-chapter-link="lld/isp-dip"><span class="num">04</span><span class="nav-title"><span class="lang-hi">ISP aur DIP</span><span class="lang-en">ISP and DIP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/uml-basics/" data-chapter-link="lld/uml-basics"><span class="num">05</span><span class="nav-title"><span class="lang-hi">Class box aur multiplicity</span><span class="lang-en">Class boxes and multiplicity</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/creational-patterns/" data-chapter-link="lld/creational-patterns"><span class="num">06</span><span class="nav-title"><span class="lang-hi">Factory aur builder</span><span class="lang-en">Factory and builder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/structural-patterns/" data-chapter-link="lld/structural-patterns"><span class="num">07</span><span class="nav-title"><span class="lang-hi">Adapter aur decorator</span><span class="lang-en">Adapter and decorator</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/behavioral-patterns/" data-chapter-link="lld/behavioral-patterns"><span class="num">08</span><span class="nav-title"><span class="lang-hi">Strategy aur observer</span><span class="lang-en">Strategy and observer</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/requirements-to-classes/" data-chapter-link="lld/requirements-to-classes"><span class="num">09</span><span class="nav-title"><span class="lang-hi">Requirement se classes</span><span class="lang-en">From a requirement to classes</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/parking-lot/" data-chapter-link="lld/parking-lot"><span class="num">10</span><span class="nav-title"><span class="lang-hi">Parking lot</span><span class="lang-en">Parking lot</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/bookmyshow/" data-chapter-link="lld/bookmyshow"><span class="num">11</span><span class="nav-title"><span class="lang-hi">Ek seat book karna</span><span class="lang-en">Booking one seat</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/elevator/" data-chapter-link="lld/elevator"><span class="num">12</span><span class="nav-title"><span class="lang-hi">Ek lift</span><span class="lang-en">One lift</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/splitwise/" data-chapter-link="lld/splitwise"><span class="num">13</span><span class="nav-title"><span class="lang-hi">Bill baantna</span><span class="lang-en">Splitting a bill</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lru-cache/" aria-current="page" data-chapter-link="lld/lru-cache"><span class="num">14</span><span class="nav-title"><span class="lang-hi">LRU cache</span><span class="lang-en">LRU cache</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/snake-ladder/" data-chapter-link="lld/snake-ladder"><span class="num">15</span><span class="nav-title"><span class="lang-hi">Saanp aur seedhi</span><span class="lang-en">Snake and ladder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/vending-machine/" data-chapter-link="lld/vending-machine"><span class="num">16</span><span class="nav-title"><span class="lang-hi">Vending machine</span><span class="lang-en">Vending machine</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><a href="../../../course/java-concurrency/">Java Concurrency &amp; Multithreading</a></li><li><a href="../../../course/nosql-kafka/">NoSQL, Redis &amp; Kafka</a></li><li><a href="../../../course/cs-fundamentals/">CS Fundamentals for Interviews</a></li><li><a href="../../../course/sde-projects/">SDE Projects</a></li></ol>
+      <p class="side-label">SDE</p><ol class="chapter-nav"><li><a href="../../../course/java-core/">Java Core</a></li><li><a href="../../../course/dsa/">DSA in Java</a></li><li><a href="../../../course/sql/">SQL &amp; Databases</a></li><li><a href="../../../course/spring/">Spring Boot</a></li><li><a href="../../../course/system-design/">System Design</a></li><li><span class="soon"><span class="nav-title">System Design Case Studies</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/lld/">Low Level Design &amp; Design Patterns</a><ol class="chapter-nav"><li><a href="../../../course/lld/oop-recap/" data-chapter-link="lld/oop-recap"><span class="num">01</span><span class="nav-title"><span class="lang-hi">Class, object, aur encapsulation</span><span class="lang-en">Class, object, and encapsulation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/srp-ocp/" data-chapter-link="lld/srp-ocp"><span class="num">02</span><span class="nav-title"><span class="lang-hi">SRP aur OCP</span><span class="lang-en">SRP and OCP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lsp/" data-chapter-link="lld/lsp"><span class="num">03</span><span class="nav-title"><span class="lang-hi">LSP</span><span class="lang-en">LSP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/isp-dip/" data-chapter-link="lld/isp-dip"><span class="num">04</span><span class="nav-title"><span class="lang-hi">ISP aur DIP</span><span class="lang-en">ISP and DIP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/uml-basics/" data-chapter-link="lld/uml-basics"><span class="num">05</span><span class="nav-title"><span class="lang-hi">Class box aur multiplicity</span><span class="lang-en">Class boxes and multiplicity</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/creational-patterns/" data-chapter-link="lld/creational-patterns"><span class="num">06</span><span class="nav-title"><span class="lang-hi">Factory aur builder</span><span class="lang-en">Factory and builder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/structural-patterns/" data-chapter-link="lld/structural-patterns"><span class="num">07</span><span class="nav-title"><span class="lang-hi">Adapter aur decorator</span><span class="lang-en">Adapter and decorator</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/behavioral-patterns/" data-chapter-link="lld/behavioral-patterns"><span class="num">08</span><span class="nav-title"><span class="lang-hi">Strategy aur observer</span><span class="lang-en">Strategy and observer</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/requirements-to-classes/" data-chapter-link="lld/requirements-to-classes"><span class="num">09</span><span class="nav-title"><span class="lang-hi">Requirement se classes</span><span class="lang-en">From a requirement to classes</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/parking-lot/" data-chapter-link="lld/parking-lot"><span class="num">10</span><span class="nav-title"><span class="lang-hi">Parking lot</span><span class="lang-en">Parking lot</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/bookmyshow/" data-chapter-link="lld/bookmyshow"><span class="num">11</span><span class="nav-title"><span class="lang-hi">BookMyShow seat booking</span><span class="lang-en">BookMyShow seat booking</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/elevator/" data-chapter-link="lld/elevator"><span class="num">12</span><span class="nav-title"><span class="lang-hi">Elevator system</span><span class="lang-en">Elevator system</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/splitwise/" data-chapter-link="lld/splitwise"><span class="num">13</span><span class="nav-title"><span class="lang-hi">Splitwise expense splitting</span><span class="lang-en">Splitwise expense splitting</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lru-cache/" aria-current="page" data-chapter-link="lld/lru-cache"><span class="num">14</span><span class="nav-title"><span class="lang-hi">LRU cache</span><span class="lang-en">LRU cache</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/snake-ladder/" data-chapter-link="lld/snake-ladder"><span class="num">15</span><span class="nav-title"><span class="lang-hi">Snake and ladder</span><span class="lang-en">Snake and ladder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/vending-machine/" data-chapter-link="lld/vending-machine"><span class="num">16</span><span class="nav-title"><span class="lang-hi">Vending machine</span><span class="lang-en">Vending machine</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><a href="../../../course/java-concurrency/">Java Concurrency &amp; Multithreading</a></li><li><a href="../../../course/nosql-kafka/">NoSQL, Redis &amp; Kafka</a></li><li><a href="../../../course/cs-fundamentals/">CS Fundamentals for Interviews</a></li><li><a href="../../../course/sde-projects/">SDE Projects</a></li></ol>
     </aside>
     <main id="main">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
@@ -115,291 +115,401 @@
       <h1><span class="lang-hi">LRU cache</span><span class="lang-en">LRU cache</span></h1>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Low Level Design &amp; Design Patterns</a> · Chapter 14 of 16</p>
-      <p class="lede">Capacity 2 pe get 1 key ko recent banata hai, isliye put 3 key 2 nikalta hai. Miss nayi key insert nahi karta.</p>
+      <p class="lede">O(1) get aur put ke liye HashMap plus doubly linked list, exact eviction trace, aur existing key update karne pe koi evict kyun nahi hona chahiye.</p>
       <ul class="meta">
-        <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=lru">lru</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=evict">evict</a></li>
+        <li>10 min read</li>
+        <li><a class="tag" href="../../../search/?tag=lru">lru</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=evict">evict</a> <a class="tag" href="../../../search/?tag=linked-list">linked-list</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-access-order-get-ko-use-maanta-hai">Access order get ko use maanta hai</a></li><li><a href="#hi-miss-insert-nahi-karta">Miss insert nahi karta</a></li><li><a href="#hi-update-size-nahi-badhata">Update size nahi badhata</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-classes-do-structure-kyun">Classes: do structure kyun</a></li><li><a href="#hi-design-flow-get-aur-put">Design flow: get aur put</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Agar koi cache bina soche-samjhe kisi bhi key ko nikaal de, to woh us key ko bhi hata sakta hai jise caller ne abhi-abhi padha hai. Least Recently Used (LRU) ka matlab hai ki <code>get</code> bhi utna hi use hai jitna <code>put</code>, isliye cache ko insertion order ke bajaye access order yaad rakhna padta hai. Interviewer aksar poochta hai ki <code>get</code> ke baad kaun si key evict hogi. Asli systems mein bhara hua cache sabse purani unused key ko hataata hai, aur missing <code>get</code> par cache ka size nahi badhta.</p>
+<p>Cache kuch garam item paas rakhta hai taaki slow store kam chhua jaaye. Woh full ho aur naya item aaye to kuch jaana hoga. Galat item nikala to agli request miss hogi, slow store pe jaayegi, aur cache kuch nahi kamayega. LRU — least recently used — shart lagata hai ki jo haal mein use hua woh jald phir use hoga. Yeh sabse zyada poochhe jaane wale design sawalon mein se hai kyunki naive version slow hai aur tez version ko do structure ek saath kaam karte chahiye.</p>
+<p>Asli job mein: database buffer pool, CDN edge, aur CPU cache, sab recency ya uske kareebi rishtedaar se evict karte hain.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p>LRU cache ek fixed-capacity store hai jo bhar jaane par sabse kam recently use hui key ko hata deta hai. Jo <code>get</code> kisi key ko dhoondh leta hai woh use most-recent end par le jaata hai, jabki missing key par <code>get</code> bina kuch insert kiye <code>miss</code> return karta hai.</p>
-<p>Chhota example: capacity <code>2</code> par <code>put 1</code>, <code>put 2</code>, <code>get 1</code>, aur <code>put 3</code> key <code>2</code> ko evict karta hai; capacity <code>1</code> par <code>get 9</code> <code>miss</code> deta hai aur size <code>0</code> hi rehta hai.</p>
+<p>Ek chhoti desk samjho jisme teen kitaabein aati hain. Jab bhi aap kitaab padhte ho, use pile ke upar wapas rakh dete ho. Chauthi kitaab aaye aur desk full ho to sabse neeche wali kitaab — jo sabse der se chhui nahi gayi — shelf pe wapas jaati hai. Wahi neeche wali kitaab <strong>least recently used</strong> entry hai. <strong>Get</strong> use gina jaata hai, bilkul <strong>put</strong> ki tarah, kyunki kitaab padhna hi use garam banata hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-access-order-get-ko-use-maanta-hai"><a href="#hi-access-order-get-ko-use-maanta-hai" tabindex="-1">Access order get ko use maanta hai</a></h3>
-<p><code>RecentBox</code> <code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code> banata hai. Yahan <code>16</code> sirf shuru ki internal bucket capacity hai (cache ki limit nahi), <code>0.75f</code> resize ka load factor hai, aur teesra argument <code>true</code> default insertion order (<code>false</code>) ke bajaye access order enable karta hai. Access order mein har <code>get</code> aur <code>put</code> entry ko most-recent end par bhej deta hai, jisse iteration ki pehli key hamesha least-recent (eldest) rehti hai.</p>
-<p><code>put</code> pehle <code>map.put</code> chalata hai: agar <code>map.size() &lt;= cap</code> ho to woh <code>&quot;put &quot; + key</code> return karta hai; agar size <code>cap</code> se bada ho jaaye, to <code>keySet().iterator().next()</code> se sabse purani key nikaal kar <code>remove</code> karta hai aur <code>&quot;put &quot; + key + &quot; evict &quot; + eldest</code> return karta hai. Size check <code>put</code> ke baad rakhne se nayi key pehle recent end par safe ho jaati hai aur purani key bahar jaati hai—agar pehle evict karte, to galti se wahi key nikal sakti thi jise aap refresh kar rahe the.</p>
-<p><code>LruTrace</code> ko capacity <code>2</code> par trace karein: <code>put(1, &quot;A&quot;)</code> aur <code>put(2, &quot;B&quot;)</code> se order <code>1, 2</code> banta hai. Phir <code>get(1)</code> <code>&quot;A&quot;</code> return karke key <code>1</code> ko recent end par le jaata hai, jisse order <code>2, 1</code> ho jaata hai. Jab <code>put(3, &quot;C&quot;)</code> size ko <code>3</code> karta hai, to eldest key <code>2</code> evict hoti hai (<code>put 3 evict 2</code>), isliye <code>get(2)</code> <code>miss</code> aur <code>get(3)</code> <code>C</code> deta hai. Agar access order <code>false</code> hota, to <code>get(1)</code> order nahi badalta aur <code>put(3, &quot;C&quot;)</code> hot key <code>1</code> ko hi nikaal deta.</p>
-<h3 id="hi-miss-insert-nahi-karta"><a href="#hi-miss-insert-nahi-karta" tabindex="-1">Miss insert nahi karta</a></h3>
-<p><code>get</code> mein agar <code>map.get(key)</code> <code>null</code> de, to method bina <code>map.put</code> kiye turant <code>&quot;miss&quot;</code> return kar deta hai. Kyunki is sample ki values <code>&quot;A&quot;</code> se <code>&quot;E&quot;</code> hain (kabhi <code>null</code> nahi), <code>null</code> ka matlab saaf hai ki key maujood nahi hai. <code>LruMiss</code> (capacity <code>1</code>) mein khaali map par <code>get(9)</code> <code>miss</code> deta hai aur size <code>0</code> hi rehta hai, taaki galat ya missing keys cache ko na bharein.</p>
-<p>Uske baad <code>put(4, &quot;D&quot;)</code> size <code>1</code> karta hai (jo <code>cap</code> ke barabar hai, isliye koi eviction nahi), aur <code>put(5, &quot;E&quot;)</code> size <code>2</code> hone par <code>4</code> ko evict kar deta hai (<code>put 5 evict 4</code>). Capacity <code>1</code> hone se sirf ek recent key zinda rehti hai, isliye <code>get(4)</code> <code>miss</code> aur <code>get(5)</code> <code>E</code> deta hai.</p>
-<p>Java ka <code>LinkedHashMap</code> <code>removeEldestEntry</code> naam ka hook bhi deta hai jo <code>true</code> return karne par eldest entry khud delete kar deta hai, lekin yeh code use override nahi karta taaki <code>put</code> khud <code>oldest</code> nikaal kar <code>&quot;put &quot; + key + &quot; evict &quot; + oldest</code> string mein evicted key ka number dikha sake.</p>
-<h3 id="hi-update-size-nahi-badhata"><a href="#hi-update-size-nahi-badhata" tabindex="-1">Update size nahi badhata</a></h3>
-<p>Pehle se maujood key par <code>put</code> karne se uski value update hoti hai aur access order mein woh recent end par chali jaati hai, par <code>map.size()</code> nahi badhta—eviction sirf tab chalta hai jab koi nayi key size ko <code>cap</code> se paar le jaaye. Interview mein yeh farq saaf batao: full cache mein nayi key purani key ko evict karti hai, jabki purani key par dubara <code>put</code> sirf uski recency refresh karta hai.</p>
-<p>Dhyan rahe ki <code>16</code> aur <code>0.75f</code> sirf <code>LinkedHashMap</code> ki internal growth settings hain; cache ki asli limit sirf <code>cap</code> field (<code>2</code> ya <code>1</code>) hai jise <code>put</code> check karta hai.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Access order</th><th scope="col">Insertion order</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td><code>get</code> key ko recent end pe le jaata hai</td><td><code>get</code> order nahi badalta</td></tr><tr><th scope="row">Syntax</th><td><code>LinkedHashMap&lt;&gt;(16, 0.75f, true)</code></td><td><code>new LinkedHashMap&lt;&gt;()</code> default</td></tr><tr><th scope="row">Kab use karo</th><td>Padhi hui key bachani ho</td><td>Sirf insert ka order chahiye</td></tr><tr><th scope="row">Speed ya memory</th><td><code>get</code> expected constant, plus ek relink</td><td><code>get</code> relink nahi karta</td></tr><tr><th scope="row">Common pitfall</th><td>Sirf <code>put</code> ko use maan lena</td><td>Hot key evict ho jaaye kyunki woh pehle insert hui</td></tr></tbody></table></div>
-<p>LRU ke liye access order chuno, kyunki <code>get(1)</code> key <code>1</code> bachata hai aur <code>put 3</code> key <code>2</code> nikalta hai. Insertion order us hot key ko hi gira deta.</p>
+<h3 id="hi-pehle-requirements"><a href="#hi-pehle-requirements" tabindex="-1">Pehle requirements</a></h3>
+<ul><li>Fixed capacity, banate waqt chuni hui. Capacity 0 mana hai; jo cache kuch nahi rakhta woh bug hai, design nahi.</li><li><code>get(key)</code> value ya saaf miss lautata hai, aur key ko most recent banata hai.</li><li><code>put(key, value)</code> insert ya update karta hai, key ko promote karta hai, aur size capacity se badhe to least recent key evict karta hai.</li><li>Dono operation O(1) average time mein chalte hain. Victim dhoondhne ke liye poora cache scan nahi hota.</li><li>Existing key update karne pe kabhi koi evict nahi hota, cache full ho tab bhi nahi.</li></ul>
+<p>Scope se bahar: time se expiry (TTL), byte mein size, aur thread safety. Har ek neeche naam wali extension hai, chupchaap chhodi hui cheez nahi.</p>
+<h3 id="hi-classes-do-structure-kyun"><a href="#hi-classes-do-structure-kyun" tabindex="-1">Classes: do structure kyun</a></h3>
+<figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>LruCache  capacity, map (key -&gt; node), head, tail
+Node      key, value, prev, next
+          head = least recent end, tail = most recent end
+get       map lookup, move node to tail
+put       map lookup or new node, move to tail, evict head if over capacity</code></pre></figure>
+<p>Koi ek structure kaafi nahi hai. <code>HashMap</code> key O(1) mein dhoondhta hai lekin order ke baare mein kuch nahi jaanta, isliye least recent key dhoondhna matlab sab scan karna: O(n). Linked list perfect order rakhti hai aur jaane hue node ko O(1) mein hata sakti hai, lekin key dhoondhna matlab list pe chalna: O(n). Saath mein woh ek doosre ki kamzori dhakte hain: map aapko node seedha deta hai, aur doubly linked list us node ko unlink karke chaar pointer theek karke tail pe dobara link karne deti hai, sab O(1). List doubly linked honi chahiye, kyunki unlink ko previous node chahiye; sirf <code>next</code> pointer hon to use dhoondhne ke liye scan karoge. Dummy head aur tail node dono sire ke special case hatate hain, isliye insert aur remove code ka teen ki jagah ek raasta hota hai.</p>
+<h3 id="hi-design-flow-get-aur-put"><a href="#hi-design-flow-get-aur-put" tabindex="-1">Design flow: get aur put</a></h3>
+<p><code>get</code>: node map mein dekho. Na mile matlab miss value lautao aur kuch mat badlo — miss ko insert nahi karna chahiye, warna fail hue lookup cache ko kachre se bhar denge. Mile matlab node unlink karo, tail pe most recent banke link karo, value lautao. <code>put</code>: key hai to uski value update karo aur tail pe le jao; size nahi badalta, koi evict nahi hota. Key nayi hai to tail pe node banao, map mein jodo, aur size ab capacity se badhe to head node evict karo: use list se hatao aur, khaaskar, map se bhi. Map se hatana bhoolna ghost key chhod deta hai jise <code>get</code> ab bhi dhoondh leta hai. Insert ke baad evict karo, pehle nahi, taaki naya node surakshit recent sire pe baithe aur victim sach mein least recent ho.</p>
+<p>Java yeh idea pehle se deta hai: access-order <code>true</code> wala <code>LinkedHashMap</code> aur override kiya <code>removeEldestEntry</code>. Asli code mein jab fit ho to wahi use karo. Interview mein haath se bana version banao jab poochha jaaye, kyunki sawal yahi test karta hai ki aap jaante ho woh kaam kyun karta hai. Imaandaari ki baat bhi note karo: HashMap operation O(1) average hain, guaranteed nahi; buri hash collision unhe gira sakti hai, aur &quot;average&quot; bolna hi sahi daava hai.</p>
+<h3 id="hi-trade-offs"><a href="#hi-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">HashMap + doubly linked list</th><th scope="col">LinkedHashMap access-order</th><th scope="col">Keys ki ArrayList</th><th scope="col">LFU (least frequently used)</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Haath se bana LRU</td><td>Library LRU</td><td>Victim ke liye scan hoti list</td><td>Sabse kam use count evict</td></tr><tr><th scope="row">Syntax</th><td>Prev/next wala Node + map</td><td><code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code></td><td><code>list.remove(0)</code></td><td>Har key ka count + bucket</td></tr><tr><th scope="row">Kab use karein</th><td>Interview, custom rule</td><td>Asli Java code, plain LRU</td><td>Bahut chhoti capacity, sirf sikhana</td><td>Stable garam set, scan se bachav</td></tr><tr><th scope="row">Speed ya memory</th><td>O(1) average get/put</td><td>O(1) average get/put</td><td>O(n) move aur search</td><td>Dhyaan se O(1), zyada memory</td></tr><tr><th scope="row">Aam galti</th><td>Evict pe map se hatana bhoolna</td><td>Access-order flag false reh jaana</td><td>Promote mein poora shift</td><td>Purani popular item kabhi nahi jaati</td></tr></tbody></table></div>
+<p>Production code mein <code>LinkedHashMap</code> chuno aur jab design khud sawal ho to haath se bana version. LFU tab chuno jab ek baar ka scan kai key chhuke cache khaali kar de — LRU ki jaani kamzori, jise scan pollution kehte hain.</p>
+<h3 id="hi-failure-modes"><a href="#hi-failure-modes" tabindex="-1">Failure modes</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">Kya toot-ta hai</th><th scope="col">Bachav</th></tr></thead><tbody><tr><th scope="row">List se evict, map se nahi</th><td>Ghost key <code>get</code> se ab bhi milti hai</td><td>Dono structure se ek evict step mein hatao</td></tr><tr><th scope="row"><code>get</code> promote nahi karta</th><td>Garam key agle mein evict</td><td>Har hit pe node tail pe le jao</td></tr><tr><th scope="row">Existing key ka update evict karta hai</th><td>Full cache ek bekasoor key khota hai</td><td>Pehle existence check karo; update raasta kabhi evict nahi karta</td></tr><tr><th scope="row">Miss placeholder insert karta hai</th><td>Kachra key cache bhar deti hain</td><td>Miss lautata hai aur kuch nahi badalta</td></tr><tr><th scope="row">Capacity 0 ya negative</th><td>Har put khud ko evict karta hai ya crash</td><td>Constructor mein mana karo</td></tr><tr><th scope="row">Do thread list aur map badalte hain</th><td>Bigde pointer, khoi entry</td><td>Synchronize karo, ya concurrent cache design; plain LRU yahan single-threaded hai</td></tr></tbody></table></div>
+<h3 id="hi-extensibility-bina-over-engineering-ke"><a href="#hi-extensibility-bina-over-engineering-ke" tabindex="-1">Extensibility, bina over-engineering ke</a></h3>
+<p>Har entry pe TTL: node pe expiry rakho, expired ko miss maano aur lazily hatao. Byte-size capacity: kul size ginno, budget ke neeche aane tak evict karo. Thread safety: pehle get/put ke aas-paas ek lock; striped lock tab jab contention naapa gaya ho. Abhi kya nahi banana: distributed cache. Woh hashing aur replication wala system-design sawal hai; yeh chapter woh single-machine core hai jispe woh banta hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Capacity <code>2</code>. <code>put 1</code>, <code>put 2</code>, <code>get 1</code>, <code>put 3</code>. Kaun si key niklegi? Lines output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>LruTrace.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> RecentBox {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> cap;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> java.util.LinkedHashMap&lt;Integer, String&gt; map;
+<p>Capacity 3. Put 1, 2, 3. Get 1. Put 4. Get 2. Get 3. Put 5. Output se pehle har eviction aur least se most recent tak final order guess karo.</p>
+<figure class="code"><figcaption><span>LruCacheDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.Map;
 
-    RecentBox(<span class="tok-k">int</span> cap) {
-        <span class="tok-k">this</span>.cap = cap;
-        <span class="tok-k">this</span>.map = <span class="tok-k">new</span> java.util.LinkedHashMap&lt;&gt;(<span class="tok-n">16</span>, <span class="tok-n">0.75f</span>, <span class="tok-l">true</span>);
+<span class="tok-k">class</span> LruCache {
+    <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
+        <span class="tok-k">int</span> key;
+        String value;
+        Node prev;
+        Node next;
+
+        Node(<span class="tok-k">int</span> key, String value) {
+            <span class="tok-k">this</span>.key = key;
+            <span class="tok-k">this</span>.value = value;
+        }
+    }
+
+    <span class="tok-k">final</span> <span class="tok-k">int</span> capacity;
+    <span class="tok-k">final</span> Map&lt;Integer, Node&gt; map = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">final</span> Node head = <span class="tok-k">new</span> Node(-<span class="tok-n">1</span>, <span class="tok-l">null</span>); <span class="tok-c">// dummy, least-recent side</span>
+    <span class="tok-k">final</span> Node tail = <span class="tok-k">new</span> Node(-<span class="tok-n">1</span>, <span class="tok-l">null</span>); <span class="tok-c">// dummy, most-recent side</span>
+
+    LruCache(<span class="tok-k">int</span> capacity) {
+        <span class="tok-k">if</span> (capacity &lt;= <span class="tok-n">0</span>) {
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;capacity must be positive&quot;</span>);
+        }
+        <span class="tok-k">this</span>.capacity = capacity;
+        head.next = tail;
+        tail.prev = head;
+    }
+
+    <span class="tok-k">private</span> <span class="tok-k">void</span> unlink(Node node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    <span class="tok-k">private</span> <span class="tok-k">void</span> linkAtTail(Node node) {
+        node.prev = tail.prev;
+        node.next = tail;
+        tail.prev.next = node;
+        tail.prev = node;
     }
 
     String get(<span class="tok-k">int</span> key) {
-        String value = map.get(key);
-        <span class="tok-k">if</span> (value == <span class="tok-l">null</span>) {
+        Node node = map.get(key);
+        <span class="tok-k">if</span> (node == <span class="tok-l">null</span>) {
             <span class="tok-k">return</span> <span class="tok-s">&quot;miss&quot;</span>;
         }
-        <span class="tok-k">return</span> value;
+        unlink(node);
+        linkAtTail(node);
+        <span class="tok-k">return</span> node.value;
     }
 
     String put(<span class="tok-k">int</span> key, String value) {
-        map.put(key, value);
-        <span class="tok-k">if</span> (map.size() &lt;= cap) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key;
+        Node node = map.get(key);
+        <span class="tok-k">if</span> (node != <span class="tok-l">null</span>) {
+            node.value = value;
+            unlink(node);
+            linkAtTail(node);
+            <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key + <span class="tok-s">&quot; updated&quot;</span>;
         }
-        Integer oldest = map.keySet().iterator().next();
-        map.remove(oldest);
-        <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key + <span class="tok-s">&quot; evict &quot;</span> + oldest;
+        node = <span class="tok-k">new</span> Node(key, value);
+        map.put(key, node);
+        linkAtTail(node);
+        <span class="tok-k">if</span> (map.size() &gt; capacity) {
+            Node victim = head.next;
+            unlink(victim);
+            map.remove(victim.key);
+            <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key + <span class="tok-s">&quot; evict &quot;</span> + victim.key;
+        }
+        <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key;
+    }
+
+    String order() {
+        StringBuilder out = <span class="tok-k">new</span> StringBuilder(<span class="tok-s">&quot;order LRU-&gt;MRU:&quot;</span>);
+        <span class="tok-k">for</span> (Node n = head.next; n != tail; n = n.next) {
+            out.append(<span class="tok-s">&quot; &quot;</span>).append(n.key);
+        }
+        <span class="tok-k">return</span> out.toString();
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> LruTrace {
+<span class="tok-k">public</span> <span class="tok-k">class</span> LruCacheDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Capacity 2. get(1) makes key 1 recent, so put(3) evicts key 2.</span>
-        RecentBox cache = <span class="tok-k">new</span> RecentBox(<span class="tok-n">2</span>);
+        LruCache cache = <span class="tok-k">new</span> LruCache(<span class="tok-n">3</span>);
         System.out.println(cache.put(<span class="tok-n">1</span>, <span class="tok-s">&quot;A&quot;</span>));
         System.out.println(cache.put(<span class="tok-n">2</span>, <span class="tok-s">&quot;B&quot;</span>));
-        System.out.println(<span class="tok-s">&quot;get 1 &quot;</span> + cache.get(<span class="tok-n">1</span>));
         System.out.println(cache.put(<span class="tok-n">3</span>, <span class="tok-s">&quot;C&quot;</span>));
-        System.out.println(<span class="tok-s">&quot;get 2 &quot;</span> + cache.get(<span class="tok-n">2</span>));
-        System.out.println(<span class="tok-s">&quot;get 3 &quot;</span> + cache.get(<span class="tok-n">3</span>));
+        System.out.println(<span class="tok-s">&quot;get 1 -&gt; &quot;</span> + cache.get(<span class="tok-n">1</span>));
+        System.out.println(cache.put(<span class="tok-n">4</span>, <span class="tok-s">&quot;D&quot;</span>));
+        System.out.println(<span class="tok-s">&quot;get 2 -&gt; &quot;</span> + cache.get(<span class="tok-n">2</span>));
+        System.out.println(<span class="tok-s">&quot;get 3 -&gt; &quot;</span> + cache.get(<span class="tok-n">3</span>));
+        System.out.println(cache.put(<span class="tok-n">5</span>, <span class="tok-s">&quot;E&quot;</span>));
+        System.out.println(cache.order());
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>put 1
 put 2
-get 1 A
-put 3 evict 2
-get 2 miss
-get 3 C</code></pre></figure>
-<p><code>get 1</code> value <code>A</code> hai aur key <code>1</code> recent ho gayi. Eldest ab <code>2</code> hai. <code>put 3</code> use nikalta hai. <code>get 2</code> <code>miss</code> hai, kyunki key gayi. <code>get 3</code> <code>C</code> hai. <code>1</code> is run mein nahi nikli.</p>
-<p>Ab capacity <code>1</code>. Pehle missing get, phir do puts. Lines output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>LruMiss.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> TinyRecent {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> cap;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> java.util.LinkedHashMap&lt;Integer, String&gt; map;
+put 3
+get 1 -&gt; A
+put 4 evict 2
+get 2 -&gt; miss
+get 3 -&gt; C
+put 5 evict 1
+order LRU-&gt;MRU: 4 3 5</code></pre></figure>
+<p>Order trace karo, least se most recent. Teen put ke baad: 1, 2, 3. <code>get 1</code> 1 ko tail pe promote karta hai: 2, 3, 1. <code>put 4</code> size 4 ko capacity 3 se upar le jaata hai, isliye head victim 2 hai — 1 nahi, kyunki get ne use bacha liya. Order: 3, 1, 4. <code>get 2</code> miss hota hai aur kuch nahi badalta. <code>get 3</code> 3 ko promote karta hai: 1, 4, 3. <code>put 5</code> head evict karta hai, jo ab 1 hai. Final order 4, 3, 5. Har eviction ne woh key hatayi jo sabse der se chhui nahi gayi thi, get ko chhuna ginte hue.</p>
+<p>Ab update raasta. Capacity 2: put 1, put 2, nayi value ke saath phir put 1, phir put 3, phir get 1 aur get 2. Guess karo kaun evict hota hai aur get 1 kya lautata hai.</p>
+<figure class="code"><figcaption><span>LruUpdate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<span class="tok-k">import</span> java.util.Map;
 
-    TinyRecent(<span class="tok-k">int</span> cap) {
-        <span class="tok-k">this</span>.cap = cap;
-        <span class="tok-k">this</span>.map = <span class="tok-k">new</span> java.util.LinkedHashMap&lt;&gt;(<span class="tok-n">16</span>, <span class="tok-n">0.75f</span>, <span class="tok-l">true</span>);
+<span class="tok-k">class</span> RecentCache <span class="tok-k">extends</span> LinkedHashMap&lt;Integer, String&gt; {
+    <span class="tok-k">final</span> <span class="tok-k">int</span> capacity;
+
+    RecentCache(<span class="tok-k">int</span> capacity) {
+        <span class="tok-k">super</span>(<span class="tok-n">16</span>, <span class="tok-n">0.75f</span>, <span class="tok-l">true</span>); <span class="tok-c">// true = access order</span>
+        <span class="tok-k">this</span>.capacity = capacity;
     }
 
-    String get(<span class="tok-k">int</span> key) {
-        String value = map.get(key);
-        <span class="tok-k">if</span> (value == <span class="tok-l">null</span>) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;miss&quot;</span>;
-        }
-        <span class="tok-k">return</span> value;
-    }
-
-    String put(<span class="tok-k">int</span> key, String value) {
-        map.put(key, value);
-        <span class="tok-k">if</span> (map.size() &lt;= cap) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key;
-        }
-        Integer oldest = map.keySet().iterator().next();
-        map.remove(oldest);
-        <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key + <span class="tok-s">&quot; evict &quot;</span> + oldest;
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">protected</span> <span class="tok-k">boolean</span> removeEldestEntry(Map.Entry&lt;Integer, String&gt; eldest) {
+        <span class="tok-k">return</span> size() &gt; capacity;
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> LruMiss {
+<span class="tok-k">public</span> <span class="tok-k">class</span> LruUpdate {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// A miss does not insert. Capacity 1 evicts the older key on the next put.</span>
-        TinyRecent cache = <span class="tok-k">new</span> TinyRecent(<span class="tok-n">1</span>);
-        System.out.println(<span class="tok-s">&quot;get 9 &quot;</span> + cache.get(<span class="tok-n">9</span>));
-        System.out.println(cache.put(<span class="tok-n">4</span>, <span class="tok-s">&quot;D&quot;</span>));
-        System.out.println(cache.put(<span class="tok-n">5</span>, <span class="tok-s">&quot;E&quot;</span>));
-        System.out.println(<span class="tok-s">&quot;get 4 &quot;</span> + cache.get(<span class="tok-n">4</span>));
-        System.out.println(<span class="tok-s">&quot;get 5 &quot;</span> + cache.get(<span class="tok-n">5</span>));
+        RecentCache cache = <span class="tok-k">new</span> RecentCache(<span class="tok-n">2</span>);
+        cache.put(<span class="tok-n">1</span>, <span class="tok-s">&quot;A&quot;</span>);
+        cache.put(<span class="tok-n">2</span>, <span class="tok-s">&quot;B&quot;</span>);
+        cache.put(<span class="tok-n">1</span>, <span class="tok-s">&quot;A2&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;after update size &quot;</span> + cache.size());
+        cache.put(<span class="tok-n">3</span>, <span class="tok-s">&quot;C&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;get 1 -&gt; &quot;</span> + cache.get(<span class="tok-n">1</span>));
+        System.out.println(<span class="tok-s">&quot;get 2 -&gt; &quot;</span> + cache.get(<span class="tok-n">2</span>));
+        System.out.println(<span class="tok-s">&quot;get 3 -&gt; &quot;</span> + cache.get(<span class="tok-n">3</span>));
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>get 9 miss
-put 4
-put 5 evict 4
-get 4 miss
-get 5 E</code></pre></figure>
-<p><code>get 9</code> <code>put</code> nahi karta. Size <code>0</code> rehta hai. <code>put 4</code> box bharta hai. <code>put 5</code> size <code>2</code> karta hai aur <code>4</code> nikalta hai. <code>get 4</code> <code>miss</code> hai. <code>get 5</code> <code>E</code> hai. Ek slot mein nayi key purani ko hataati hai.</p>
-<p>Khud try karo. Capacity <code>2</code> pe <code>put 1</code>, <code>put 2</code>, bina <code>get</code> ke <code>put 3</code>. Kaun evict hoga?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Key <code>1</code>. <code>get</code> nahi hua, isliye order insert ka hai: <code>1</code> phir <code>2</code>. <code>put 3</code> eldest <code>1</code> nikalta hai. Sample mein <code>get 1</code> isliye key <code>2</code> nikalti hai. Bina us get ke hot key nahi banti, aur pehli key jaati hai.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after update size 2
+get 1 -&gt; A2
+get 2 -&gt; null
+get 3 -&gt; C</code></pre></figure>
+<p>Key 1 update karna size 2 rakhta hai aur 1 ko promote karta hai, isliye order 2, 1 ho jaata hai. <code>put 3</code> phir eldest, 2, ko evict karta hai. <code>get 1</code> nayi value <code>A2</code> lautata hai, saabit karke update laga; <code>get 2</code> <code>null</code> lautata hai, yahan map ka miss signal. Yeh usi design ka library version hai: access-order <code>true</code> <code>get</code> ko promote karata hai, aur <code>removeEldestEntry</code> size capacity paar kare to evict karta hai. Woh <code>true</code> <code>false</code> hota to order insertion order hota, <code>get</code> promote nahi karta, aur garam key evict ho sakti thi — classic ek-flag bug.</p>
+<p>Khud try karo. Capacity 2: put 1, put 2, get 1, get 2, put 3. Kaun evict hota hai?</p>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Key 1. Put ke baad order 1, 2 hai. <code>get 1</code> 1 ko promote karta hai: order 2, 1. <code>get 2</code> 2 ko promote karta hai: order 1, 2. Ab 1 phir least recent hai, isliye <code>put 3</code> 1 ko evict karta hai. Aakhiri chhuna jeet-ta hai; ek baar bach jaana key ko hamesha nahi bachata.</p></div></details>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Access order <code>false</code> chhod dena, phir <code>get</code> ke baad bhi pehli insert hui key nikal jaati hai.</li><li><code>get</code> ke miss pe key insert kar dena. <code>get 9</code> size <code>0</code> chhodta hai.</li><li><code>16</code> ko capacity samajh lena. Haddi <code>cap</code> hai, <code>2</code> ya <code>1</code>.</li><li>Put se pehle eldest nikalna, taaki refresh ho rahi key khud bahar ja sake.</li><li><code>null</code> value ko miss se alag na rakhna. Is sample ki values <code>A</code> se <code>E</code> hain, <code>null</code> nahi.</li></ul>
+<ul><li>Sirf HashMap use karke victim ke liye scan karna, eviction ko O(n) banana.</li><li>Singly linked list, taaki node unlink karne ke liye uske previous node ka scan lage.</li><li>Bhoolna ki <code>get</code> ek use hai; garam key evict ho jaati hai.</li><li>Full cache mein existing key ke update pe evict karna.</li><li>Victim ko list se hatana lekin map se nahi, ghost key chhodna.</li><li>Guaranteed O(1) bolna; HashMap O(1) average deta hai, aur average shabd matter karta hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Access order.</strong> <code>LinkedHashMap</code> ka teesra argument <code>true</code> hai. <code>get</code> key ko recent end pe le jaata hai.</li><li><strong>Capacity 2.</strong> <code>get 1</code> ke baad <code>put 3</code> key <code>2</code> nikalta hai. <code>get 2</code> <code>miss</code> hai. <code>get 3</code> <code>C</code> hai.</li><li><strong>Miss.</strong> <code>get 9</code> insert nahi karta. Size <code>0</code> rehta hai jab tak <code>put</code> na ho.</li><li><strong>Capacity 1.</strong> <code>put 5</code> key <code>4</code> nikalta hai. <code>get 4</code> <code>miss</code> hai. <code>get 5</code> <code>E</code> hai.</li><li><strong>Eldest.</strong> Put ke baad size <code>cap</code> se bada ho to iterator ki pehli key hata di jaati hai.</li></ul>
-<p>Agla chapter Snake and ladder hai, jahan square ya to jump karta hai ya wahi rehta hai.</p>
+<ul><li><strong>Do structure.</strong> HashMap node dhoondhta hai, doubly linked list use order deti hai; har ek doosre ke O(n) chhed ko dhakta hai.</li><li><strong>Get ek use hai.</strong> Hit most recent pe promote hota hai; miss kuch nahi badalta.</li><li><strong>Update kabhi evict nahi karta.</strong> Existing key: nayi value, promote, size bina badlaav.</li><li><strong>Dono se evict karo.</strong> Head node ek hi step mein list aur map chhodta hai.</li><li><strong>Library hai.</strong> <code>LinkedHashMap</code> access-order yahi design hai; jab design khud sawal ho to haath se banao.</li></ul>
+<p>Agla chapter Snake and Ladder hai, jahan board jump ka map hai aur design sawal validation aur extensibility hain.</p>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Capacity <code>2</code> pe order <code>put 1</code>, <code>get 1</code>, <code>put 2</code>, <code>put 3</code> ho. <code>put 3</code> kise nikalega?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Key <code>1</code>. <code>put 1</code> ke baad <code>get 1</code> use recent banata hai, phir <code>put 2</code> key <code>2</code> ko end pe lata hai. Order <code>1</code> phir <code>2</code> hai. <code>put 3</code> eldest <code>1</code> nikalta hai. Sample wala order alag tha: wahan <code>get 1</code> <code>put 2</code> ke baad tha, isliye <code>2</code> nikli. Order calls ka order hai.</p></div></details>
-<ol start="2"><li><code>get</code> missing key pe <code>put</code> kar de to <code>get 9</code> ke baad size kya hoga, aur yeh file kya karti hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Agar miss insert kare, size <code>1</code> ho jaayega aur key <code>9</code> box mein aa jaayegi, bina value ke faisle ke. Yeh <code>get</code> <code>&quot;miss&quot;</code> return karta hai aur <code>map.put</code> nahi karta. Size <code>0</code> rehta hai. <code>put 4</code> pehli asli entry hai. Typo key cache nahi bharta.</p></div></details>
+<ol><li>Capacity 3: put 1, put 2, put 3, nayi value ke saath put 2, put 4. Put 4 kisey evict karta hai, aur final order kya hai?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Key 1 evict hoti hai; final order LRU se MRU 3, 2, 4 hai. Teen put ke baad order 1, 2, 3 hai. 2 update karna use promote karta hai: 1, 3, 2, size ab bhi 3, koi evict nahi. <code>put 4</code> capacity paar karta hai aur head, 1, ko evict karta hai, 3, 2, 4 chhod ke.</p></div></details>
+<ol start="2"><li>Capacity 1: put 7, get 7, put 8, get 7. Aakhiri get kya lautata hai, aur kyun?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Miss (ya map version mein <code>null</code>). Capacity 1 ek entry rakhti hai; <code>put 8</code> 7 ko evict karta hai, ekmatra aur isliye least recent key. Pehle wala <code>get 7</code> 7 ko promote karta tha, lekin ek slot ke saath evict karne ke liye doosri key hai hi nahi.</p></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>put 3 key 2 kyun nikalta hai, key 1 kyun nahi?</summary><div class="qa__a prose"><p>Map access order <code>true</code> se banta hai. <code>put 1</code> aur <code>put 2</code> ke baad eldest <code>1</code> hai. <code>get(1)</code> value <code>A</code> deta hai aur key <code>1</code> ko recent end pe le jaata hai, isliye order <code>2</code> phir <code>1</code> hai. <code>put(3, &quot;C&quot;)</code> size <code>3</code> karta hai, aur <code>iterator().next()</code> <code>2</code> hai. Line <code>put 3 evict 2</code> hai. Access order false hota to woh get key <code>1</code> ko nahi hilata, aur key <code>1</code> nikalti.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Miss insert kyun nahi karta?</summary><div class="qa__a prose"><p><code>get</code> <code>&quot;miss&quot;</code> tab return karta hai jab <code>map.get</code> <code>null</code> ho. Us branch pe <code>put</code> nahi hai. Khaali box pe <code>get 9</code> size <code>0</code> chhodta hai. Typo key cache nahi bharni chahiye. <code>put 4</code> pehli entry hai. Is sample ki values letters hain, <code>null</code> nahi, isliye map ka null ka matlab key gayab hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Constructor mein 16 kyun hai jab capacity 2 hai?</summary><div class="qa__a prose"><p><code>16</code> map ki shuru ki inner capacity hai, aur <code>0.75f</code> load factor hai jab map grow kare. Dono LRU ki hadd nahi hain. Hadd <code>cap</code> field hai. <code>put</code> <code>map.size()</code> ko <code>cap</code> se compare karta hai aur size bada ho to eldest hataata hai. Inner capacity <code>16</code> solah keys nahi rakhti. Pehli file ka box do keys rakhta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Eldest ko put ke andar kyun nikalte ho, sirf removeEldestEntry se kyun nahi?</summary><div class="qa__a prose"><p><code>removeEldestEntry</code> boolean return karta hai aur library eldest hataati hai. Is <code>put</code> ko string mein number chahiye, <code>&quot;evict &quot;</code> ke saath. <code>iterator().next()</code> ko <code>oldest</code> mein rakhna, phir <code>remove</code>, woh number deta hai. Nayi key abhi put hui hai, isliye recent end pe hai aur woh nahi nikalti. Check <code>put</code> ke baad chalta hai, jab size <code>cap + 1</code> ho sakta hai.</p></div></details></div>
+<details class="note qa" id="hi-q1"><summary>HashMap plus doubly linked list kyun? Ek structure kyun nahi?</summary><div class="qa__a prose"><p>Map akela key O(1) average mein dhoondhta hai lekin least recent ko bina scan nahi dhoondh sakta. List akeli order rakhti hai lekin key dhoondhna chalna hai. Saath mein, map node seedha deta hai aur doubly linked list use unlink karke tail pe O(1) mein dobara link karti hai, kyunki prev aur next dono jaane hue hain. Ek line mein bolo: &quot;Dhoondhne ke liye map, order ke liye list.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Time complexity exactly kya hai?</summary><div class="qa__a prose"><p>Get aur put ke liye O(1) average, kyunki HashMap lookup average O(1) hai aur list pointer ka kaam constant hai. Worst case hash collision se girta hai. Main average bolta hoon, guaranteed nahi, aur dummy head aur tail ka zikr karta hoon jo sire ke case hatate hain.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>LRU aur LFU — LRU kab haarta hai?</summary><div class="qa__a prose"><p>Jab ek baar ka scan kai key ek baar chhuta hai, LRU scan kachre se bhar jaata hai aur sach mein garam set evict kar deta hai; yahi scan pollution hai. LFU use count se evict karta hai aur scan se bachta hai, lekin purani popular item thandi hone ke baad bhi tiki reh sakti hai. LRU simple hai aur tez adapt karta hai; scan traffic jaana na ho to main wahi chunta hoon.</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Is cache ko thread-safe kaise banaoge?</summary><div class="qa__a prose"><p>Pehla version: get aur put ke aas-paas ek lock, kyunki list aur map ek saath badalne chahiye. Yeh access ko serial karta hai, jo theek ho sakta hai. Contention naapa jaaye aur chubhe to striped lock ya dhyaan wale order ke saath concurrent design pe jao. Interview mein main haath se lock-free pointer surgery nahi banaunga.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
-      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../splitwise/"><span>Pichla</span><strong>Bill baantna</strong></a><a class="pager__next" href="../snake-ladder/"><span>Agla</span><strong>Saanp aur seedhi</strong></a></nav>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../splitwise/"><span>Pichla</span><strong>Splitwise expense splitting</strong></a><a class="pager__next" href="../snake-ladder/"><span>Agla</span><strong>Snake and ladder</strong></a></nav>
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">Low Level Design &amp; Design Patterns</a> · Chapter 14 of 16</p>
-      <p class="lede">At capacity 2, get makes key 1 recent, so put 3 evicts key 2. A miss does not insert a new key.</p>
+      <p class="lede">HashMap plus doubly linked list for O(1) get and put, an exact eviction trace, and why updating an existing key must not evict anyone.</p>
       <ul class="meta">
-        <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=lru">lru</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=evict">evict</a></li>
+        <li>9 min read</li>
+        <li><a class="tag" href="../../../search/?tag=lru">lru</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=evict">evict</a> <a class="tag" href="../../../search/?tag=linked-list">linked-list</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-access-order-treats-get-as-a-use">Access order treats get as a use</a></li><li><a href="#en-a-miss-does-not-insert">A miss does not insert</a></li><li><a href="#en-an-update-does-not-grow-the-size">An update does not grow the size</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-why-two-structures">Classes: why two structures</a></li><li><a href="#en-design-flow-get-and-put">Design flow: get and put</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>A cache that evicts an arbitrary key can easily drop the exact item a caller just read. Least Recently Used (LRU) means a <code>get</code> counts as a use just as much as a <code>put</code>, so the cache must maintain access order rather than insertion order. Interviewers often ask which key gets evicted after a <code>get</code>. In real systems, a full cache drops the least recently used key while a cache miss never allocates or grows the map.</p>
+<p>A cache holds a few hot items close so the slow store is touched less. When it is full and a new item arrives, something must leave. Evict the wrong item and the next request misses, goes to the slow store, and the cache earns nothing. LRU — least recently used — bets that what was used recently will be used again soon. It is one of the most asked design questions because the naive version is slow and the fast version needs two structures working together.</p>
+<p>Where you'll see this in a real job: database buffer pools, CDN edges, and CPU caches all evict by recency or a close cousin.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>An LRU cache is a fixed-capacity store that evicts the least recently used key when full. A <code>get</code> that finds a key promotes it to the most-recent end, whereas a <code>get</code> on an absent key returns <code>miss</code> without inserting anything.</p>
-<p>As a quick example, at capacity <code>2</code>, <code>put 1</code>, <code>put 2</code>, <code>get 1</code>, and <code>put 3</code> evicts key <code>2</code>; at capacity <code>1</code>, <code>get 9</code> returns <code>miss</code> and leaves the size at <code>0</code>.</p>
+<p>Think of a small desk that holds three books. Every time you read a book, you put it back on top of the pile. When a fourth book arrives and the desk is full, the book at the bottom — the one untouched for longest — goes back to the shelf. That bottom book is the <strong>least recently used</strong> entry. A <strong>get</strong> counts as use, exactly like a <strong>put</strong>, because reading a book is what makes it hot.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-access-order-treats-get-as-a-use"><a href="#en-access-order-treats-get-as-a-use" tabindex="-1">Access order treats get as a use</a></h3>
-<p><code>RecentBox</code> constructs a <code>LinkedHashMap</code> with <code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code>. The <code>16</code> is only the initial hash-table bucket capacity (not the cache limit), <code>0.75f</code> is the load factor for resizing, and <code>true</code> enables access order instead of the default insertion order (<code>false</code>). Under access order, every <code>get</code> and <code>put</code> moves the touched entry to the most-recent tail, leaving the least-recent entry at the head of iteration.</p>
-<p>Inside <code>put</code>, the entry is inserted via <code>map.put</code> first: if <code>map.size() &lt;= cap</code>, it simply returns <code>&quot;put &quot; + key</code>; if <code>map.size()</code> exceeds <code>cap</code>, it grabs the eldest key via <code>keySet().iterator().next()</code>, removes it, and returns <code>&quot;put &quot; + key + &quot; evict &quot; + eldest</code>. Checking size after <code>put</code> guarantees the newly inserted key sits safely at the recent end instead of being evicted before it enters—evicting before <code>put</code> could accidentally drop a key you were refreshing.</p>
-<p>Tracing <code>LruTrace</code> at capacity <code>2</code>: <code>put(1, &quot;A&quot;)</code> and <code>put(2, &quot;B&quot;)</code> put the map in order <code>1, 2</code>. Calling <code>get(1)</code> returns <code>&quot;A&quot;</code> and promotes <code>1</code> to the recent end, flipping the order to <code>2, 1</code>. When <code>put(3, &quot;C&quot;)</code> pushes the size to <code>3</code>, the eldest key <code>2</code> is evicted (<code>put 3 evict 2</code>), so <code>get(2)</code> returns <code>miss</code> while <code>get(3)</code> returns <code>C</code>. If access order were <code>false</code>, <code>get(1)</code> would not have moved <code>1</code> and <code>put(3, &quot;C&quot;)</code> would have evicted the hot key <code>1</code> instead.</p>
-<h3 id="en-a-miss-does-not-insert"><a href="#en-a-miss-does-not-insert" tabindex="-1">A miss does not insert</a></h3>
-<p>Inside <code>get</code>, if <code>map.get(key)</code> returns <code>null</code>, the method immediately returns <code>&quot;miss&quot;</code> without calling <code>map.put</code>. Because the sample values are <code>&quot;A&quot;</code> through <code>&quot;E&quot;</code> (never <code>null</code>), a <code>null</code> lookup unambiguously means the key is absent. In <code>LruMiss</code> (capacity <code>1</code>), calling <code>get(9)</code> on an empty cache returns <code>miss</code> and keeps the size at <code>0</code>, preventing typos or missing lookups from polluting the cache.</p>
-<p>Next, <code>put(4, &quot;D&quot;)</code> brings the size to <code>1</code> (within <code>cap</code>, so no eviction), and <code>put(5, &quot;E&quot;)</code> pushes the size to <code>2</code>, evicting <code>4</code> (<code>put 5 evict 4</code>). With capacity <code>1</code>, only the most recent key survives, so <code>get(4)</code> returns <code>miss</code> and <code>get(5)</code> returns <code>E</code>.</p>
-<p>Notice that Java's <code>LinkedHashMap</code> also offers a <code>removeEldestEntry</code> hook that automatically deletes the oldest entry when it returns <code>true</code>. This implementation avoids overriding that hook and removes <code>oldest</code> explicitly inside <code>put</code> so the method can include the evicted key id directly in <code>&quot;put &quot; + key + &quot; evict &quot; + oldest</code>.</p>
-<h3 id="en-an-update-does-not-grow-the-size"><a href="#en-an-update-does-not-grow-the-size" tabindex="-1">An update does not grow the size</a></h3>
-<p>Calling <code>put</code> with a key that already exists updates its value and promotes it to the recent end without increasing <code>map.size()</code>, so eviction only triggers when a brand-new key pushes the size past <code>cap</code>. In an interview, state that distinction clearly: inserting a new key into a full cache evicts the eldest key, whereas updating an existing key only refreshes its recency.</p>
-<p>Remember that <code>16</code> and <code>0.75f</code> are merely <code>LinkedHashMap</code> sizing parameters—the actual cache limit is enforced solely by <code>cap</code> (<code>2</code> or <code>1</code>) inside <code>put</code>.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Access order</th><th scope="col">Insertion order</th></tr></thead><tbody><tr><th scope="row">What it is</th><td><code>get</code> moves the key to the recent end</td><td><code>get</code> does not change the order</td></tr><tr><th scope="row">Syntax</th><td><code>LinkedHashMap&lt;&gt;(16, 0.75f, true)</code></td><td><code>new LinkedHashMap&lt;&gt;()</code> by default</td></tr><tr><th scope="row">When to use</th><td>A key that was read should survive</td><td>You only want insertion order</td></tr><tr><th scope="row">Speed or memory</th><td><code>get</code> is expected constant time, plus one relink</td><td><code>get</code> does not relink</td></tr><tr><th scope="row">Common pitfall</th><td>Thinking only <code>put</code> counts as use</td><td>A hot key is evicted because it was inserted first</td></tr></tbody></table></div>
-<p>Pick access order for LRU, because <code>get(1)</code> saves key <code>1</code> and <code>put 3</code> drops key <code>2</code>. Insertion order drops that hot key instead.</p>
+<h3 id="en-requirements-first"><a href="#en-requirements-first" tabindex="-1">Requirements first</a></h3>
+<ul><li>Fixed capacity, chosen at creation. Capacity 0 is rejected; a cache that holds nothing is a bug, not a design.</li><li><code>get(key)</code> returns the value or a clear miss, and promotes the key to most recent.</li><li><code>put(key, value)</code> inserts or updates, promotes the key, and evicts the least recent key when size exceeds capacity.</li><li>Both operations run in O(1) average time. No scanning the whole cache to find the victim.</li><li>Updating an existing key never evicts anyone, even when the cache is full.</li></ul>
+<p>Out of scope: expiry by time (TTL), size in bytes, and thread safety. Each is a named extension below, not a silent omission.</p>
+<h3 id="en-classes-why-two-structures"><a href="#en-classes-why-two-structures" tabindex="-1">Classes: why two structures</a></h3>
+<figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>LruCache  capacity, map (key -&gt; node), head, tail
+Node      key, value, prev, next
+          head = least recent end, tail = most recent end
+get       map lookup, move node to tail
+put       map lookup or new node, move to tail, evict head if over capacity</code></pre></figure>
+<p>Neither structure alone is enough. A <code>HashMap</code> finds a key in O(1) but knows nothing about order, so finding the least recent key means scanning everything: O(n). A linked list keeps perfect order and can remove a known node in O(1), but finding a key means walking the list: O(n). Together they cover each other's weakness: the map hands you the node directly, and the doubly linked list lets you unlink that node and re-link it at the tail by fixing four pointers, all O(1). The list must be doubly linked, because unlinking needs the previous node; with only <code>next</code> pointers you would scan to find it. Dummy head and tail nodes remove the special cases at both ends, so insert and remove code has one path instead of three.</p>
+<h3 id="en-design-flow-get-and-put"><a href="#en-design-flow-get-and-put" tabindex="-1">Design flow: get and put</a></h3>
+<p><code>get</code>: look up the node in the map. Missing means return the miss value and change nothing — a miss must not insert, or failed lookups would fill the cache with junk. Found means unlink the node, link it at the tail as most recent, return its value. <code>put</code>: if the key exists, update its value and move it to the tail; size does not change, nobody is evicted. If the key is new, create a node at the tail, add it to the map, and if size now exceeds capacity, evict the head node: remove it from the list and, critically, from the map too. Forgetting the map removal leaves a ghost key that <code>get</code> still finds. Evict after inserting, not before, so the new node sits safely at the recent end and the victim is truly the least recent.</p>
+<p>Java already ships this idea: <code>LinkedHashMap</code> with access-order <code>true</code> and an overridden <code>removeEldestEntry</code>. Use it in real code when it fits. Build the hand-rolled version in the interview when asked, because the question is testing whether you know why it works. Also note the honesty point: HashMap operations are O(1) average, not guaranteed; pathological hash collisions can degrade them, and saying &quot;average&quot; is the correct claim.</p>
+<h3 id="en-trade-offs"><a href="#en-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">HashMap + doubly linked list</th><th scope="col">LinkedHashMap access-order</th><th scope="col">ArrayList of keys</th><th scope="col">LFU (least frequently used)</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Hand-rolled LRU</td><td>Library LRU</td><td>List scanned for victim</td><td>Evict lowest use count</td></tr><tr><th scope="row">Syntax</th><td>Node with prev/next + map</td><td><code>new LinkedHashMap&lt;&gt;(16, 0.75f, true)</code></td><td><code>list.remove(0)</code></td><td>Count per key + buckets</td></tr><tr><th scope="row">When to use</th><td>Interview, custom rules</td><td>Real Java code, plain LRU</td><td>Tiny capacity, teaching only</td><td>Stable hot set, scan resistance</td></tr><tr><th scope="row">Speed or memory</th><td>O(1) average get/put</td><td>O(1) average get/put</td><td>O(n) move and search</td><td>O(1) with care, more memory</td></tr><tr><th scope="row">Common pitfall</th><td>Forgetting map removal on evict</td><td>Access-order flag left false</td><td>Promoting costs a full shift</td><td>Old popular items never leave</td></tr></tbody></table></div>
+<p>Pick <code>LinkedHashMap</code> in production code and the hand-rolled version when the design itself is the question. Pick LFU only when a one-time scan of many keys would flush the cache — LRU's known weakness, called scan pollution.</p>
+<h3 id="en-failure-modes"><a href="#en-failure-modes" tabindex="-1">Failure modes</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">What breaks</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Evict from list but not map</th><td>Ghost key still returned by <code>get</code></td><td>Remove from both structures in one evict step</td></tr><tr><th scope="row"><code>get</code> does not promote</th><td>Hot key evicted next</td><td>Move node to tail on every hit</td></tr><tr><th scope="row">Update of existing key evicts</th><td>Full cache loses an innocent key</td><td>Check existence first; update path never evicts</td></tr><tr><th scope="row">Miss inserts a placeholder</th><td>Junk keys fill the cache</td><td>Miss returns and changes nothing</td></tr><tr><th scope="row">Capacity 0 or negative</th><td>Every put evicts itself or crashes</td><td>Reject in constructor</td></tr><tr><th scope="row">Two threads mutate list and map</th><td>Corrupted pointers, lost entries</td><td>Synchronize, or use a concurrent cache design; plain LRU here is single-threaded</td></tr></tbody></table></div>
+<h3 id="en-extensibility-without-over-engineering"><a href="#en-extensibility-without-over-engineering" tabindex="-1">Extensibility, without over-engineering</a></h3>
+<p>TTL per entry: store expiry on the node, treat expired as miss and remove lazily. Byte-size capacity: track total size, evict until under budget. Thread safety: one lock around get/put first; striped locks only when contention is measured. What not to build yet: a distributed cache. That is a system-design question with hashing and replication; this chapter is the single-machine core it builds on.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>Capacity <code>2</code>. <code>put 1</code>, <code>put 2</code>, <code>get 1</code>, <code>put 3</code>. Which key leaves? Guess the lines before the output.</p>
-<figure class="code"><figcaption><span>LruTrace.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> RecentBox {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> cap;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> java.util.LinkedHashMap&lt;Integer, String&gt; map;
+<p>Capacity 3. Put 1, 2, 3. Get 1. Put 4. Get 2. Get 3. Put 5. Guess each eviction and the final order from least to most recent before the output.</p>
+<figure class="code"><figcaption><span>LruCacheDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.Map;
 
-    RecentBox(<span class="tok-k">int</span> cap) {
-        <span class="tok-k">this</span>.cap = cap;
-        <span class="tok-k">this</span>.map = <span class="tok-k">new</span> java.util.LinkedHashMap&lt;&gt;(<span class="tok-n">16</span>, <span class="tok-n">0.75f</span>, <span class="tok-l">true</span>);
+<span class="tok-k">class</span> LruCache {
+    <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
+        <span class="tok-k">int</span> key;
+        String value;
+        Node prev;
+        Node next;
+
+        Node(<span class="tok-k">int</span> key, String value) {
+            <span class="tok-k">this</span>.key = key;
+            <span class="tok-k">this</span>.value = value;
+        }
+    }
+
+    <span class="tok-k">final</span> <span class="tok-k">int</span> capacity;
+    <span class="tok-k">final</span> Map&lt;Integer, Node&gt; map = <span class="tok-k">new</span> HashMap&lt;&gt;();
+    <span class="tok-k">final</span> Node head = <span class="tok-k">new</span> Node(-<span class="tok-n">1</span>, <span class="tok-l">null</span>); <span class="tok-c">// dummy, least-recent side</span>
+    <span class="tok-k">final</span> Node tail = <span class="tok-k">new</span> Node(-<span class="tok-n">1</span>, <span class="tok-l">null</span>); <span class="tok-c">// dummy, most-recent side</span>
+
+    LruCache(<span class="tok-k">int</span> capacity) {
+        <span class="tok-k">if</span> (capacity &lt;= <span class="tok-n">0</span>) {
+            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;capacity must be positive&quot;</span>);
+        }
+        <span class="tok-k">this</span>.capacity = capacity;
+        head.next = tail;
+        tail.prev = head;
+    }
+
+    <span class="tok-k">private</span> <span class="tok-k">void</span> unlink(Node node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    <span class="tok-k">private</span> <span class="tok-k">void</span> linkAtTail(Node node) {
+        node.prev = tail.prev;
+        node.next = tail;
+        tail.prev.next = node;
+        tail.prev = node;
     }
 
     String get(<span class="tok-k">int</span> key) {
-        String value = map.get(key);
-        <span class="tok-k">if</span> (value == <span class="tok-l">null</span>) {
+        Node node = map.get(key);
+        <span class="tok-k">if</span> (node == <span class="tok-l">null</span>) {
             <span class="tok-k">return</span> <span class="tok-s">&quot;miss&quot;</span>;
         }
-        <span class="tok-k">return</span> value;
+        unlink(node);
+        linkAtTail(node);
+        <span class="tok-k">return</span> node.value;
     }
 
     String put(<span class="tok-k">int</span> key, String value) {
-        map.put(key, value);
-        <span class="tok-k">if</span> (map.size() &lt;= cap) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key;
+        Node node = map.get(key);
+        <span class="tok-k">if</span> (node != <span class="tok-l">null</span>) {
+            node.value = value;
+            unlink(node);
+            linkAtTail(node);
+            <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key + <span class="tok-s">&quot; updated&quot;</span>;
         }
-        Integer oldest = map.keySet().iterator().next();
-        map.remove(oldest);
-        <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key + <span class="tok-s">&quot; evict &quot;</span> + oldest;
+        node = <span class="tok-k">new</span> Node(key, value);
+        map.put(key, node);
+        linkAtTail(node);
+        <span class="tok-k">if</span> (map.size() &gt; capacity) {
+            Node victim = head.next;
+            unlink(victim);
+            map.remove(victim.key);
+            <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key + <span class="tok-s">&quot; evict &quot;</span> + victim.key;
+        }
+        <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key;
+    }
+
+    String order() {
+        StringBuilder out = <span class="tok-k">new</span> StringBuilder(<span class="tok-s">&quot;order LRU-&gt;MRU:&quot;</span>);
+        <span class="tok-k">for</span> (Node n = head.next; n != tail; n = n.next) {
+            out.append(<span class="tok-s">&quot; &quot;</span>).append(n.key);
+        }
+        <span class="tok-k">return</span> out.toString();
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> LruTrace {
+<span class="tok-k">public</span> <span class="tok-k">class</span> LruCacheDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Capacity 2. get(1) makes key 1 recent, so put(3) evicts key 2.</span>
-        RecentBox cache = <span class="tok-k">new</span> RecentBox(<span class="tok-n">2</span>);
+        LruCache cache = <span class="tok-k">new</span> LruCache(<span class="tok-n">3</span>);
         System.out.println(cache.put(<span class="tok-n">1</span>, <span class="tok-s">&quot;A&quot;</span>));
         System.out.println(cache.put(<span class="tok-n">2</span>, <span class="tok-s">&quot;B&quot;</span>));
-        System.out.println(<span class="tok-s">&quot;get 1 &quot;</span> + cache.get(<span class="tok-n">1</span>));
         System.out.println(cache.put(<span class="tok-n">3</span>, <span class="tok-s">&quot;C&quot;</span>));
-        System.out.println(<span class="tok-s">&quot;get 2 &quot;</span> + cache.get(<span class="tok-n">2</span>));
-        System.out.println(<span class="tok-s">&quot;get 3 &quot;</span> + cache.get(<span class="tok-n">3</span>));
+        System.out.println(<span class="tok-s">&quot;get 1 -&gt; &quot;</span> + cache.get(<span class="tok-n">1</span>));
+        System.out.println(cache.put(<span class="tok-n">4</span>, <span class="tok-s">&quot;D&quot;</span>));
+        System.out.println(<span class="tok-s">&quot;get 2 -&gt; &quot;</span> + cache.get(<span class="tok-n">2</span>));
+        System.out.println(<span class="tok-s">&quot;get 3 -&gt; &quot;</span> + cache.get(<span class="tok-n">3</span>));
+        System.out.println(cache.put(<span class="tok-n">5</span>, <span class="tok-s">&quot;E&quot;</span>));
+        System.out.println(cache.order());
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>put 1
 put 2
-get 1 A
-put 3 evict 2
-get 2 miss
-get 3 C</code></pre></figure>
-<p><code>get 1</code> is the value <code>A</code>, and key <code>1</code> became recent. The eldest is now <code>2</code>. <code>put 3</code> drops it. <code>get 2</code> is <code>miss</code>, because the key is gone. <code>get 3</code> is <code>C</code>. Key <code>1</code> was not evicted in this run.</p>
-<p>Now capacity <code>1</code>. A missing get first, then two puts. Guess the lines before the output.</p>
-<figure class="code"><figcaption><span>LruMiss.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> TinyRecent {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> cap;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> java.util.LinkedHashMap&lt;Integer, String&gt; map;
+put 3
+get 1 -&gt; A
+put 4 evict 2
+get 2 -&gt; miss
+get 3 -&gt; C
+put 5 evict 1
+order LRU-&gt;MRU: 4 3 5</code></pre></figure>
+<p>Trace the order, least to most recent. After three puts: 1, 2, 3. <code>get 1</code> promotes 1 to the tail: 2, 3, 1. <code>put 4</code> makes size 4 over capacity 3, so the head victim is 2 — not 1, because the get rescued it. Order: 3, 1, 4. <code>get 2</code> misses and changes nothing. <code>get 3</code> promotes 3: 1, 4, 3. <code>put 5</code> evicts the head, which is now 1. Final order 4, 3, 5. Every eviction removed the key untouched for longest, counting gets as touches.</p>
+<p>Now the update path. Capacity 2: put 1, put 2, put 1 again with a new value, then put 3, then get 1 and get 2. Guess who is evicted and what get 1 returns.</p>
+<figure class="code"><figcaption><span>LruUpdate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<span class="tok-k">import</span> java.util.Map;
 
-    TinyRecent(<span class="tok-k">int</span> cap) {
-        <span class="tok-k">this</span>.cap = cap;
-        <span class="tok-k">this</span>.map = <span class="tok-k">new</span> java.util.LinkedHashMap&lt;&gt;(<span class="tok-n">16</span>, <span class="tok-n">0.75f</span>, <span class="tok-l">true</span>);
+<span class="tok-k">class</span> RecentCache <span class="tok-k">extends</span> LinkedHashMap&lt;Integer, String&gt; {
+    <span class="tok-k">final</span> <span class="tok-k">int</span> capacity;
+
+    RecentCache(<span class="tok-k">int</span> capacity) {
+        <span class="tok-k">super</span>(<span class="tok-n">16</span>, <span class="tok-n">0.75f</span>, <span class="tok-l">true</span>); <span class="tok-c">// true = access order</span>
+        <span class="tok-k">this</span>.capacity = capacity;
     }
 
-    String get(<span class="tok-k">int</span> key) {
-        String value = map.get(key);
-        <span class="tok-k">if</span> (value == <span class="tok-l">null</span>) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;miss&quot;</span>;
-        }
-        <span class="tok-k">return</span> value;
-    }
-
-    String put(<span class="tok-k">int</span> key, String value) {
-        map.put(key, value);
-        <span class="tok-k">if</span> (map.size() &lt;= cap) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key;
-        }
-        Integer oldest = map.keySet().iterator().next();
-        map.remove(oldest);
-        <span class="tok-k">return</span> <span class="tok-s">&quot;put &quot;</span> + key + <span class="tok-s">&quot; evict &quot;</span> + oldest;
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">protected</span> <span class="tok-k">boolean</span> removeEldestEntry(Map.Entry&lt;Integer, String&gt; eldest) {
+        <span class="tok-k">return</span> size() &gt; capacity;
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> LruMiss {
+<span class="tok-k">public</span> <span class="tok-k">class</span> LruUpdate {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// A miss does not insert. Capacity 1 evicts the older key on the next put.</span>
-        TinyRecent cache = <span class="tok-k">new</span> TinyRecent(<span class="tok-n">1</span>);
-        System.out.println(<span class="tok-s">&quot;get 9 &quot;</span> + cache.get(<span class="tok-n">9</span>));
-        System.out.println(cache.put(<span class="tok-n">4</span>, <span class="tok-s">&quot;D&quot;</span>));
-        System.out.println(cache.put(<span class="tok-n">5</span>, <span class="tok-s">&quot;E&quot;</span>));
-        System.out.println(<span class="tok-s">&quot;get 4 &quot;</span> + cache.get(<span class="tok-n">4</span>));
-        System.out.println(<span class="tok-s">&quot;get 5 &quot;</span> + cache.get(<span class="tok-n">5</span>));
+        RecentCache cache = <span class="tok-k">new</span> RecentCache(<span class="tok-n">2</span>);
+        cache.put(<span class="tok-n">1</span>, <span class="tok-s">&quot;A&quot;</span>);
+        cache.put(<span class="tok-n">2</span>, <span class="tok-s">&quot;B&quot;</span>);
+        cache.put(<span class="tok-n">1</span>, <span class="tok-s">&quot;A2&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;after update size &quot;</span> + cache.size());
+        cache.put(<span class="tok-n">3</span>, <span class="tok-s">&quot;C&quot;</span>);
+        System.out.println(<span class="tok-s">&quot;get 1 -&gt; &quot;</span> + cache.get(<span class="tok-n">1</span>));
+        System.out.println(<span class="tok-s">&quot;get 2 -&gt; &quot;</span> + cache.get(<span class="tok-n">2</span>));
+        System.out.println(<span class="tok-s">&quot;get 3 -&gt; &quot;</span> + cache.get(<span class="tok-n">3</span>));
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>get 9 miss
-put 4
-put 5 evict 4
-get 4 miss
-get 5 E</code></pre></figure>
-<p><code>get 9</code> does not call <code>put</code>. The size stays <code>0</code>. <code>put 4</code> fills the box. <code>put 5</code> makes size <code>2</code> and drops <code>4</code>. <code>get 4</code> is <code>miss</code>. <code>get 5</code> is <code>E</code>. In one slot the new key removes the old one.</p>
-<p>Try it yourself. At capacity <code>2</code>, <code>put 1</code>, <code>put 2</code>, then <code>put 3</code> with no <code>get</code>. Which key is evicted?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Key <code>1</code>. There was no <code>get</code>, so the order is the insert order: <code>1</code> then <code>2</code>. <code>put 3</code> drops the eldest, key <code>1</code>. In the sample, <code>get 1</code> is why key <code>2</code> leaves. Without that get there is no hot key, and the first key goes.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after update size 2
+get 1 -&gt; A2
+get 2 -&gt; null
+get 3 -&gt; C</code></pre></figure>
+<p>Updating key 1 keeps size at 2 and promotes 1, so order becomes 2, 1. <code>put 3</code> then evicts the eldest, 2. <code>get 1</code> returns the new value <code>A2</code>, proving the update landed; <code>get 2</code> returns <code>null</code>, the map's miss signal here. This is the library version of the same design: access-order <code>true</code> makes <code>get</code> promote, and <code>removeEldestEntry</code> evicts when size passes capacity. If that <code>true</code> were <code>false</code>, order would be insertion order, <code>get</code> would not promote, and a hot key could be evicted — the classic one-flag bug.</p>
+<p>Try it yourself. Capacity 2: put 1, put 2, get 1, get 2, put 3. Who is evicted?</p>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Key 1. Order after puts is 1, 2. <code>get 1</code> promotes 1: order 2, 1. <code>get 2</code> promotes 2: order 1, 2. Now 1 is least recent again, so <code>put 3</code> evicts 1. The last touch wins; being rescued once does not protect a key forever.</p></div></details>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Leaving access order <code>false</code>, so the first inserted key still leaves after a <code>get</code>.</li><li>Inserting a key on a <code>get</code> miss. <code>get 9</code> leaves the size at <code>0</code>.</li><li>Treating <code>16</code> as the capacity. The limit is <code>cap</code>, which is <code>2</code> or <code>1</code>.</li><li>Evicting the eldest before put, so the key you are refreshing can be the one that leaves.</li><li>Failing to keep a <code>null</code> value apart from a miss. The values in this sample are <code>A</code> through <code>E</code>, not <code>null</code>.</li></ul>
+<ul><li>Using only a HashMap and scanning for the victim, making eviction O(n).</li><li>Singly linked list, so unlinking a node needs a scan for its previous node.</li><li>Forgetting that <code>get</code> is a use; the hot key gets evicted.</li><li>Evicting on update of an existing key in a full cache.</li><li>Removing the victim from the list but not the map, leaving a ghost key.</li><li>Claiming guaranteed O(1); HashMap gives O(1) average, and the word average matters.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Access order.</strong> The third argument of <code>LinkedHashMap</code> is <code>true</code>. <code>get</code> moves the key to the recent end.</li><li><strong>Capacity 2.</strong> After <code>get 1</code>, <code>put 3</code> drops key <code>2</code>. <code>get 2</code> is <code>miss</code>. <code>get 3</code> is <code>C</code>.</li><li><strong>Miss.</strong> <code>get 9</code> does not insert. The size stays <code>0</code> until a <code>put</code>.</li><li><strong>Capacity 1.</strong> <code>put 5</code> drops key <code>4</code>. <code>get 4</code> is <code>miss</code>. <code>get 5</code> is <code>E</code>.</li><li><strong>Eldest.</strong> After put, when the size is past <code>cap</code>, the first key from the iterator is removed.</li></ul>
-<p>The next chapter is Snake and ladder, where a square either jumps or stays where it is.</p>
+<ul><li><strong>Two structures.</strong> HashMap finds the node, doubly linked list orders it; each covers the other's O(n) hole.</li><li><strong>Get is a use.</strong> Hits promote to most recent; misses change nothing.</li><li><strong>Update never evicts.</strong> Existing key: new value, promote, size unchanged.</li><li><strong>Evict from both.</strong> Head node leaves list and map in the same step.</li><li><strong>Library exists.</strong> <code>LinkedHashMap</code> access-order is this design; hand-roll when the design is the question.</li></ul>
+<p>The next chapter is Snake and Ladder, where the board is a map of jumps and the design questions are validation and extensibility.</p>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>At capacity <code>2</code> the calls are <code>put 1</code>, <code>get 1</code>, <code>put 2</code>, <code>put 3</code>. Which key does <code>put 3</code> evict?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Key <code>1</code>. After <code>put 1</code>, <code>get 1</code> makes it recent, then <code>put 2</code> brings key <code>2</code> to the end. The order is <code>1</code> then <code>2</code>. <code>put 3</code> drops the eldest, key <code>1</code>. The sample order was different: there <code>get 1</code> came after <code>put 2</code>, so key <code>2</code> left. The order is the order of the calls.</p></div></details>
-<ol start="2"><li>If <code>get</code> called <code>put</code> on a missing key, what would the size be after <code>get 9</code>, and what does this file do?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>If a miss inserted, the size would become <code>1</code> and key <code>9</code> would enter the box without a decided value. This <code>get</code> returns <code>&quot;miss&quot;</code> and does not call <code>map.put</code>. The size stays <code>0</code>. <code>put 4</code> is the first real entry. A typo key does not fill the cache.</p></div></details>
+<ol><li>Capacity 3: put 1, put 2, put 3, put 2 with a new value, put 4. Who is evicted by put 4, and what is the final order?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Key 1 is evicted; final order LRU to MRU is 3, 2, 4. After three puts order is 1, 2, 3. Updating 2 promotes it: 1, 3, 2, size still 3, nobody evicted. <code>put 4</code> exceeds capacity and evicts the head, 1, leaving 3, 2, 4.</p></div></details>
+<ol start="2"><li>Capacity 1: put 7, get 7, put 8, get 7. What does the last get return, and why?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Miss (or <code>null</code> in the map version). Capacity 1 holds one entry; <code>put 8</code> evicts 7, the only and therefore least recent key. The earlier <code>get 7</code> promoted 7, but with one slot there is no other key to evict instead.</p></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why does put 3 evict key 2 and not key 1?</summary><div class="qa__a prose"><p>The map is built with access order <code>true</code>. After <code>put 1</code> and <code>put 2</code> the eldest is <code>1</code>. <code>get(1)</code> returns <code>A</code> and moves key <code>1</code> to the recent end, so the order is <code>2</code> then <code>1</code>. <code>put(3, &quot;C&quot;)</code> makes the size <code>3</code>, and <code>iterator().next()</code> is <code>2</code>. The line is <code>put 3 evict 2</code>. If access order were false, that get would not move key <code>1</code>, and key <code>1</code> would be the one evicted.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why does a miss not insert?</summary><div class="qa__a prose"><p><code>get</code> returns <code>&quot;miss&quot;</code> when <code>map.get</code> is <code>null</code>. There is no <code>put</code> on that branch. <code>get 9</code> on an empty box leaves the size at <code>0</code>. A typo key must not fill the cache. <code>put 4</code> is the first entry. The values in this sample are letters, not <code>null</code>, so a null from the map means the key is absent.</p></div></details>
-<details class="note qa" id="en-q3"><summary>What is 16 doing in the constructor if the capacity is 2?</summary><div class="qa__a prose"><p><code>16</code> is the map's starting inner capacity, and <code>0.75f</code> is the load factor for growth. Neither number is the LRU limit. The limit is the <code>cap</code> field. <code>put</code> checks <code>map.size()</code> against <code>cap</code> and removes the eldest when the size is greater. An inner capacity of <code>16</code> does not keep sixteen keys. The box in the first file keeps two.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why remove the eldest inside put instead of only using removeEldestEntry?</summary><div class="qa__a prose"><p><code>removeEldestEntry</code> returns a boolean and the library deletes the eldest. This <code>put</code> needs the key number in the string <code>&quot;evict &quot;</code> plus that number. Reading <code>iterator().next()</code> into <code>oldest</code>, then <code>remove</code>, makes that number available. The new key was just put, so it sits at the recent end and is not the one removed. The check runs after <code>put</code>, when the size can be <code>cap + 1</code>.</p></div></details></div>
+<details class="note qa" id="en-q1"><summary>Why HashMap plus doubly linked list? Why not one structure?</summary><div class="qa__a prose"><p>The map alone finds keys in O(1) average but cannot find the least recent without scanning. The list alone keeps order but finding a key is a walk. Together, the map gives the node directly and the doubly linked list unlinks and re-links it at the tail in O(1), because prev and next are both known. Say it in one line: &quot;Map for finding, list for ordering.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>What is the time complexity, exactly?</summary><div class="qa__a prose"><p>O(1) average for get and put, because HashMap lookup is average O(1) and the list pointer work is constant. Worst case degrades with hash collisions. I say average, not guaranteed, and I mention dummy head and tail removing end-case branches.</p></div></details>
+<details class="note qa" id="en-q3"><summary>LRU versus LFU — when does LRU lose?</summary><div class="qa__a prose"><p>When a one-time scan touches many keys once, LRU fills with scan junk and evicts the truly hot set; that is scan pollution. LFU evicts by use count and resists scans, but old popular items can linger after they cool. LRU is simpler and adapts faster; I pick it unless scan traffic is known.</p></div></details>
+<details class="note qa" id="en-q4"><summary>How would you make this cache thread-safe?</summary><div class="qa__a prose"><p>First version: one lock around get and put, because list and map must change together. That serializes access, which may be fine. If contention is measured and hurts, move to striped locks or a concurrent design with careful ordering. I would not hand-roll lock-free pointer surgery in an interview.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
-      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../splitwise/"><span>Previous</span><strong>Splitting a bill</strong></a><a class="pager__next" href="../snake-ladder/"><span>Next</span><strong>Snake and ladder</strong></a></nav>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../splitwise/"><span>Previous</span><strong>Splitwise expense splitting</strong></a><a class="pager__next" href="../snake-ladder/"><span>Next</span><strong>Snake and ladder</strong></a></nav>
     </div>
       <section class="quiz-box" data-chapter-quiz data-chapter-id="lld/lru-cache" aria-label="Chapter quick quiz" hidden></section>
       <aside class="capture-box capture-box--compact" data-capture-box>

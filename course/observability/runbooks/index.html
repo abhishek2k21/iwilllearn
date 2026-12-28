@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="Runbooks — Observability &amp; Incident Handling" data-title-en="Runbooks — Observability &amp; Incident Handling" data-desc-hi="Runbook pehla check aur next step hai. Owner role hai, insaan ka naam nahi." data-desc-en="A runbook is a first check and a next step. The owner is a role, not a person's name." data-chapter="true" data-noindex="true">
+<html lang="hi-Latn" data-title-hi="Runbooks — Observability &amp; Incident Handling" data-title-en="Runbooks — Observability &amp; Incident Handling" data-desc-hi="Runbook structure, RED aur USE first checks, rollback decisions, aur automation kahan rukna chahiye." data-desc-en="Runbook structure, RED and USE first checks, rollback decisions, and where automation must stop." data-chapter="true" data-noindex="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,22 +24,22 @@
     })();
   </script>
   <title>Runbooks — Observability &amp; Incident Handling</title>
-  <meta name="description" content="Runbook pehla check aur next step hai. Owner role hai, insaan ka naam nahi.">
+  <meta name="description" content="Runbook structure, RED aur USE first checks, rollback decisions, aur automation kahan rukna chahiye.">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/observability/runbooks/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Runbooks — Observability &amp; Incident Handling">
-  <meta property="og:description" content="Runbook pehla check aur next step hai. Owner role hai, insaan ka naam nahi.">
+  <meta property="og:description" content="Runbook structure, RED aur USE first checks, rollback decisions, aur automation kahan rukna chahiye.">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/observability/runbooks/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Runbooks — Observability &amp; Incident Handling">
-  <meta name="twitter:description" content="Runbook pehla check aur next step hai. Owner role hai, insaan ka naam nahi.">
+  <meta name="twitter:description" content="Runbook structure, RED aur USE first checks, rollback decisions, aur automation kahan rukna chahiye.">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta name="robots" content="noindex, follow">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Runbooks — Observability & Incident Handling","description":"Runbook pehla check aur next step hai. Owner role hai, insaan ka naam nahi.","url":"https://abhishek2k21.github.io/iwilllearn/course/observability/runbooks/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Runbooks — Observability & Incident Handling","description":"Runbook structure, RED aur USE first checks, rollback decisions, aur automation kahan rukna chahiye.","url":"https://abhishek2k21.github.io/iwilllearn/course/observability/runbooks/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -116,223 +116,183 @@
       <h1><span class="lang-hi">Runbooks</span><span class="lang-en">Runbooks</span></h1>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 4 of 6</p>
-      <p class="lede">Runbook pehla check aur next step hai. Owner role hai, insaan ka naam nahi.</p>
+      <p class="lede">Runbook structure, RED aur USE first checks, rollback decisions, aur automation kahan rukna chahiye.</p>
       <ul class="meta">
         <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=runbook">runbook</a> <a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=rollback">rollback</a> <a class="tag" href="../../../search/?tag=on-call">on-call</a></li>
+        <li><a class="tag" href="../../../search/?tag=runbook">runbook</a> <a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=rollback">rollback</a> <a class="tag" href="../../../search/?tag=automation">automation</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-first-check-then-next">1. First check then next</a><ol><li><a href="#hi-11-order">1.1 Order</a></li><li><a href="#hi-12-rollback">1.2 Rollback</a></li></ol></li><li><a href="#hi-2-owner-is-a-role">2. Owner is a role</a><ol><li><a href="#hi-21-role">2.1 Role</a></li><li><a href="#hi-22-severity-label">2.2 Severity label</a></li></ol></li><li><a href="#hi-3-keep-it-short">3. Keep it short</a><ol><li><a href="#hi-31-length">3.1 Length</a></li><li><a href="#hi-32-no-secrets">3.2 No secrets</a></li></ol></li><li><a href="#hi-4-read-the-yaml">4. Read the YAML</a><ol><li><a href="#hi-41-keys">4.1 Keys</a></li><li><a href="#hi-42-use-it">4.2 Use it</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
-      <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
-<p>Runbook woh chhoti guide hoti hai jise on-call engineer page aate hi kholta hai, aur ismein ek clear first check aur ek next step hota hai. Hamare sample mein <code>first_check</code> ek trace ka error log dekhna hai aur <code>next</code> last demo change ko rollback karna hai. Yeh IRCTC ka koi internal runbook nahi hai, aur yahan Jaeger ya collector start nahi hota.</p>
-<p><code>owner</code> field mein kisi insaan ke naam ke bajaye <code>checkout-primary</code> role rakha gaya hai (jo on-call chapter se match karta hai), aur <code>severity: sev2</code> sirf ek lesson label hai, koi measured impact nahi. Is file mein koi secret, password, ya production host nahi hai.</p>
-<h2 id="hi-1-first-check-then-next"><a href="#hi-1-first-check-then-next" tabindex="-1">1. First check then next</a></h2>
-<h3 id="hi-11-order"><a href="#hi-11-order" tabindex="-1">1.1 Order</a></h3>
-<p>Pehla check trace ya error log par rakhne se aap bina soche-samjhe blind rollback karne se bachte ho, aur sirf ek next step rakhne se responder raat ko 3 baje bhi turant kaam kar pata hai—das steps ki lambi file page ke waqt koi nahi padhta.</p>
-<p>Agar pehle check mein kuch aur hi dikhe to next step mat chalao; wahin ruk jao aur incident lead ko batao. Runbook ek guide hai, blind automation script nahi.</p>
-<h3 id="hi-12-rollback"><a href="#hi-12-rollback" tabindex="-1">1.2 Rollback</a></h3>
-<p>Rollback ka matlab hai aakhiri known-good change par wapas jaana, aur sample mein <code>rollback_the_last_demo_change</code> isliye likha hai taaki koi ise asli release na samjhe. Production mein hamesha usi artifact par rollback karo jo tests pass kar chuka ho.</p>
-<p>Database migration rollbacks kaafi risky hote hain isliye sample mein unhe chhod diya gaya hai; pehle app change rollback seekho aur kabhi bhi data-loss wala step bina warning ke runbook mein mat likho.</p>
-<h2 id="hi-2-owner-is-a-role"><a href="#hi-2-owner-is-a-role" tabindex="-1">2. Owner is a role</a></h2>
-<h3 id="hi-21-role"><a href="#hi-21-role" tabindex="-1">2.1 Role</a></h3>
-<p>Agar runbook ka owner kisi ek insaan ka naam ho, to uske chhutti par jaane par runbook update hona band ho jati hai. <code>checkout-primary</code> jaisa role rakhne se koi bhi current primary use maintain kar sakta hai.</p>
-<p>Runbook ko Git mein rakho taaki har change ka review ho sake, aur uska link seedha alert message mein daalo taaki page aane par kisi wiki mein na dhoondhna pade. Runbooks ya spans mein kabhi secrets, phone numbers, ya customer data mat daalna.</p>
-<h3 id="hi-22-severity-label"><a href="#hi-22-severity-label" tabindex="-1">2.2 Severity label</a></h3>
-<p>Is lesson mein <code>sev2</code> ka matlab hai ki users ko dikkat ho rahi hai lekin poori site down nahi hai, halanki aapki team ka scale alag ho sakta hai. Sample mein user counts nahi hain kyunki yeh label sirf routing ke liye hai.</p>
-<p>Apni severity ko IRCTC ke passenger count jaisi kisi aur company ke data se mat jodo; use hamesha apne service impact par rakho.</p>
-<h2 id="hi-3-keep-it-short"><a href="#hi-3-keep-it-short" tabindex="-1">3. Keep it short</a></h2>
-<h3 id="hi-31-length"><a href="#hi-31-length" tabindex="-1">3.1 Length</a></h3>
-<p>Lambi runbooks jaldi purani aur bekaar ho jati hain, isliye owning role ko har quarter ek baar runbook review karni chahiye. Sample mein koi date nahi hai—jab aap apni runbook banayein tab apni date daalein.</p>
-<p>Runbook mein static screenshots ke bajaye live dashboards ya trace search ka link lagao, kyunki screenshots purane numbers chipka dete hain.</p>
-<h3 id="hi-32-no-secrets"><a href="#hi-32-no-secrets" tabindex="-1">3.2 No secrets</a></h3>
-<p>Git mein rakhi runbook mein kabhi production hostnames, API tokens, ya passwords mat likho. Yahan sirf safe action names rakho, aur agar koi sensitive command zaroori ho to use ek secure vault mein rakh kar runbook mein sirf uska naam likho.</p>
-<h2 id="hi-4-read-the-yaml"><a href="#hi-4-read-the-yaml" tabindex="-1">4. Read the YAML</a></h2>
-<h3 id="hi-41-keys"><a href="#hi-41-keys" tabindex="-1">4.1 Keys</a></h3>
-<p>YAML mein do spaces ki indentation aur paanch keys hain: <code>title</code>, <code>owner</code>, <code>first_check</code>, <code>next</code>, aur <code>severity</code>, jise example output confirm karta hai aur batata hai ki yahan koi secret ya user count nahi hai.</p>
-<p>Yahan <code>checkout-5xx</code> sirf ek lesson title hai, IRCTC ke 5xx responses ka count nahi; practice karte waqt apna title <code>demo-</code> se shuru karo.</p>
-<h3 id="hi-42-use-it"><a href="#hi-42-use-it" tabindex="-1">4.2 Use it</a></h3>
-<p>Drill ke dauran bina kisi real page ke runbook padh kar pehla check verify karo—isse broken dashboard links pehle hi pakad mein aa jaate hain.</p>
-<p>Aage incident-response chapter is runbook pattern ko severity ke saath jodta hai, lekin abhi ke liye is YAML ka structure samajhna kaafi hai.</p>
-<h2 id="hi-5-commands-aur-config"><a href="#hi-5-commands-aur-config" tabindex="-1">5. Commands aur config</a></h2>
-<p>Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.</p>
-<h3 id="hi-51-file"><a href="#hi-51-file" tabindex="-1">5.1 File</a></h3>
-<p>Yeh runbook YAML asli shape hai. Koi trace count, outage cost, ya private phone number yahan nahi hai. Yeh site Jaeger ya collector start nahi karti.</p>
-<figure class="code"><figcaption><span>runbook.yml</span><span class="code__lang">YAML</span><button type="button" data-copy>Copy</button></figcaption><pre><code>title: checkout-5xx
-owner: checkout-primary
-first_check: error_log_for_one_trace
-next: rollback_the_last_demo_change
-severity: sev2</code></pre></figure>
-<p>Example output, CI mein nahi chalta:</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>owner checkout-primary
-first check error log
-next rollback demo change
-no secret and no user count</code></pre></figure>
-<h3 id="hi-52-aap-agla-kya-type-karte-ho"><a href="#hi-52-aap-agla-kya-type-karte-ho" tabindex="-1">5.2 Aap agla kya type karte ho</a></h3>
-<p>Jab tool install ho, command khud chalao aur compare karo. Example mein naam demo ho to apna resource naam laga dena. Secret ko file mein copy mat karna.</p>
-<h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
-<p>Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.</p>
-<div class="note speak" data-speak-box>
-    <div class="speak__bar">
-      <span class="speak__label"><span class="lang-hi">Suno</span><span class="lang-en">Listen</span></span>
-      <button type="button" class="speak__rate" data-speak-rate="0.75" aria-pressed="false">0.75×</button>
-      <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
-      <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
-    </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A runbook has a first check and one next step." aria-label="Play: A runbook has a first check and one next step.">🔊</button><span class="speak__say">A runbook has a first check and one next step.</span><span class="speak__gloss">Runbook mein pehla check aur ek next step hota hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The owner is a role, not a person's name." aria-label="Play: The owner is a role, not a person's name.">🔊</button><span class="speak__say">The owner is a role, not a person's name.</span><span class="speak__gloss">Owner role hai, insaan ka naam nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="sev2 here is a label, not a user count." aria-label="Play: sev2 here is a label, not a user count.">🔊</button><span class="speak__say">sev2 here is a label, not a user count.</span><span class="speak__gloss">sev2 yahan label hai, user count nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not put a token in the runbook." aria-label="Play: Do not put a token in the runbook.">🔊</button><span class="speak__say">Do not put a token in the runbook.</span><span class="speak__gloss">Token runbook mein mat daalo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This is not an IRCTC internal document." aria-label="Play: This is not an IRCTC internal document.">🔊</button><span class="speak__say">This is not an IRCTC internal document.</span><span class="speak__gloss">Yeh IRCTC ka internal document nahi hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="If the check does not match, stop." aria-label="Play: If the check does not match, stop.">🔊</button><span class="speak__say">If the check does not match, stop.</span><span class="speak__gloss">Agar check match na kare to ruk jao.</span></li></ul>
-  </div>
-<p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-structure-jo-stress-mein-kaam-kare">Structure jo stress mein kaam kare</a></li><li><a href="#hi-pehle-checks-red-phir-use">Pehle checks: RED, phir USE</a></li><li><a href="#hi-mitigation-aur-rollback-decision">Mitigation aur rollback decision</a></li><li><a href="#hi-automation-ki-limits">Automation ki limits</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Raat 3 baje kisi ko yaad se debugging plan nahi banana chahiye. Runbook page ko checklist mein badal deta hai: pehle checks, sambhav causes, mitigation steps, aur kab escalate karna hai. Asli job mein: aapke har alert ke saath runbook link hota hai, aur ek runbook likhna aksar naye engineer ka pehla production contribution hota hai.</p>
+<h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p><strong>Runbook</strong> ek jaane hue failure ke liye chhoti, tested procedure hai: use kisne trigger kiya, pehle kya check karna hai, mitigate kaise karna hai, recovery verify kaise karni hai, aur kab escalate karna hai. Example: &quot;checkout error burn&quot; runbook RED checks se shuru hota hai, phir rollback decision aata hai agar errors deploy ke turant baad shuru hue hon.</p>
+<h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
+<h3 id="hi-structure-jo-stress-mein-kaam-kare"><a href="#hi-structure-jo-stress-mein-kaam-kare" tabindex="-1">Structure jo stress mein kaam kare</a></h3>
+<p>Thake hue reader ke liye likho. Title symptom se rakho, component se nahi. Trigger batao, kaunsa alert aur kaunsa threshold, confirm karne wala user impact, aur exact commands ya dashboard links ke saath pehle teen checks. Phir mitigation steps order mein, har ek ke expected result aur undo ke saath. Aakhir mein verification, kaunsa metric kitni der recover rehna chahiye, role se escalation contacts, aur owner role ke saath last-tested date. Jo runbook kabhi test nahi hua woh draft hai; game days aur asal incidents mein hi use bharosa milta hai, aur har use ke baad jo galat tha use fix karna chahiye.</p>
+<h3 id="hi-pehle-checks-red-phir-use"><a href="#hi-pehle-checks-red-phir-use" tabindex="-1">Pehle checks: RED, phir USE</a></h3>
+<p>User impact se shuru karo <strong>RED</strong> se: <strong>Rate</strong> (requests per second), <strong>Errors</strong> (error ratio), <strong>Duration</strong> (p99 latency, average nahi). Agar 1,200 requests per second par 36 errors per second hain toh error ratio 3% hai, aur 500 ms threshold ke against p99 850 ms confirm karta hai ki users use mehsoos kar rahe hain. Phir resource dhoondho <strong>USE</strong> se: CPU, memory, disk aur connection pools ke liye <strong>Utilization</strong>, <strong>Saturation</strong> (queue depth, thread-pool waiters), <strong>Errors</strong>. Saturation aam taur par chhupa cause hota hai: full utilization wala pool jisme 240 requests queue mein hain, woh koi error aane se pehle hi latency samjha deta hai. RED batata hai ki action lena hai ya nahi; USE batata hai kahan.</p>
+<h3 id="hi-mitigation-aur-rollback-decision"><a href="#hi-mitigation-aur-rollback-decision" tabindex="-1">Mitigation aur rollback decision</a></h3>
+<p>Root cause diagnose karne se pehle mitigate karo. Agar error ratio deploy ke kuch minutes ke andar 0.2% se 2.4% ho gaya toh rollback sabse tez mitigation hai aur ek test bhi hai: agar rollback ke baad errors gir jayein toh deploy implicated tha. Dusri standard mitigations: kharab zone se traffic hatana, non-critical load shed karna, saturate ho rahi limit badhana, ya fail over karna. Har step ko blast-radius note chahiye: woh kya tod sakta hai, aur use undo kaise karna hai. Verification mitigation ka hissa hai, baad ki soch nahi: wahi RED numbers dekho jinhone page trigger kiya, jab tak woh tay window tak healthy na rahein.</p>
+<h3 id="hi-automation-ki-limits"><a href="#hi-automation-ki-limits" tabindex="-1">Automation ki limits</a></h3>
+<p>Mechanical ko automate karo, judgement humans par rakho. Automate karna safe hai: diagnostics ikattha karna, ek atke instance ko restart karna, preset bounds ke andar scale karna, links ke saath incident channel kholna. Approval ke saath automate karo: rollback, traffic shifts, limit changes, wide blast radius wala kuch bhi; runbook propose karta hai, human confirm karta hai. Kabhi poori tarah automate mat karo: data deletion, irreversible migrations, security controls band karna, ya woh decisions jo user harm ko cost se taulte hain. Automation ko apne guardrails bhi chahiye: dry-run mode, rate limits, usne kya kiya iska audit log, aur kill switch. Jo automation false alert par human ke rokne se tez action leta hai woh false alarm ko asal incident mein badal deta hai.</p>
+<h3 id="hi-trade-offs"><a href="#hi-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Manual runbook</th><th scope="col">Approval ke saath automated</th><th scope="col">Poori tarah automated</th></tr></thead><tbody><tr><th scope="row">Speed</th><td>Minutes, human par nirbhar</td><td>Ek confirmation ke baad seconds</td><td>Seconds, koi human nahi</td></tr><tr><th scope="row">Kis ke liye best hai</th><td>Rare, judgement-bhaari failures</td><td>Rollback, traffic shift, failover</td><td>Diagnostics, single-instance restart</td></tr><tr><th scope="row">Risk</th><td>Slow, thakaan mein steps chhoot jate hain</td><td>Approver rubber-stamp kar deta hai</td><td>False trigger asal nuksaan karta hai</td></tr><tr><th scope="row">Guardrail chahiye</th><td>Checklists, expected results</td><td>Blast-radius note, undo step</td><td>Rate limit, audit log, kill switch</td></tr><tr><th scope="row">Aam galti</th><td>Stale steps jo kisi ne test nahi kiye</td><td>Bina context dikhaye approval</td><td>Irreversible actions automate karna</td></tr></tbody></table></div>
+<p>Level blast radius aur reversibility se chuno: reversible aur narrow automate ho sakta hai, wide ya irreversible human decision rakhta hai.</p>
+<h3 id="hi-failure-modes-aur-mitigations"><a href="#hi-failure-modes-aur-mitigations" tabindex="-1">Failure modes aur mitigations</a></h3>
+<p><strong>Stale runbook.</strong> Commands delete hue dashboard ya purane flag ki taraf ishara karte hain, aur yeh incident ke beech mein pata chalta hai. Mitigation: owner role, last-tested date, game-day drills, aur har use ke baad fix-it step.</p>
+<p><strong>Galat symptom ka runbook.</strong> Alert naye cause se fire hota hai aur steps gumrah karte hain. Mitigation: impact checks se shuru karo jo symptom confirm karein, aur saaf branch rakho ki checks match na hon toh escalate karo.</p>
+<p><strong>Automation false alert ko badha deta hai.</strong> Auto-rollback kharab metric par trigger hota hai aur healthy deploy ko baar-baar rollback karta hai. Mitigation: wide actions ke liye approval, rate limits, aur drills mein test kiya kill switch.</p>
+<p><strong>Bina verification ke mitigation.</strong> Team rollback karti hai, jeet ghoshit karti hai, aur miss kar deti hai ki errors abhi bhi zyada hain. Mitigation: recovery metric aur window runbook mein tay karo, aur band karne se pehle use dekho.</p>
+<p><strong>Runbook mein secret.</strong> Paste kiya token ya password git history mein hamesha rehta hai. Mitigation: secret store ko naam se reference karo, value kabhi nahi, aur jo paste hua use rotate karo.</p>
+<h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
+<p>Pehle outputs guess karo. Pehla program RED check chalata hai; dusra rollback decision leta hai.</p>
+<figure class="code"><figcaption><span>RedCheckDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// RED first check: rate, errors, duration against thresholds.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> RedCheckDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">double</span> ratePerSec = <span class="tok-n">1200</span>;
+        <span class="tok-k">double</span> errorsPerSec = <span class="tok-n">36</span>;
+        <span class="tok-k">double</span> p99Ms = <span class="tok-n">850</span>;
+        <span class="tok-k">double</span> errorRatioPercent = <span class="tok-n">100.0</span> * errorsPerSec / ratePerSec;
+        <span class="tok-k">boolean</span> usersHurt = errorRatioPercent &gt; <span class="tok-n">1.0</span> || p99Ms &gt; <span class="tok-n">500</span>;
+
+        System.out.printf(<span class="tok-s">&quot;error ratio=%.1f%%%n&quot;</span>, errorRatioPercent);
+        System.out.printf(<span class="tok-s">&quot;p99=%.0f ms%n&quot;</span>, p99Ms);
+        System.out.println(<span class="tok-s">&quot;users hurt=&quot;</span> + usersHurt);
+        System.out.println(<span class="tok-s">&quot;next=check USE saturation&quot;</span>);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error ratio=3.0%
+p99=850 ms
+users hurt=true
+next=check USE saturation</code></pre></figure>
+<figure class="code"><figcaption><span>RollbackDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Errors jumped right after a deploy: roll back or dig deeper?</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> RollbackDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">double</span> errorBeforePercent = <span class="tok-n">0.2</span>;
+        <span class="tok-k">double</span> errorAfterPercent = <span class="tok-n">2.4</span>;
+        <span class="tok-k">int</span> minutesSinceDeploy = <span class="tok-n">8</span>;
+        <span class="tok-k">double</span> jump = errorAfterPercent / errorBeforePercent;
+        <span class="tok-k">boolean</span> rollback = jump &gt;= <span class="tok-n">5</span> &amp;&amp; minutesSinceDeploy &lt;= <span class="tok-n">30</span>;
+
+        System.out.printf(<span class="tok-s">&quot;error jump=%.1fx%n&quot;</span>, jump);
+        System.out.println(<span class="tok-s">&quot;minutes since deploy=&quot;</span> + minutesSinceDeploy);
+        System.out.println(<span class="tok-s">&quot;rollback=&quot;</span> + rollback);
+        System.out.println(<span class="tok-s">&quot;verify=error ratio back under 0.5% for 10 min&quot;</span>);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error jump=12.0x
+minutes since deploy=8
+rollback=true
+verify=error ratio back under 0.5% for 10 min</code></pre></figure>
+<p>Dry run: 1,200 requests per second par 36 errors matlab 3.0% error ratio hai, aur p99 850 ms 500 ms threshold ko paar karta hai, isliye users hurt ho rahe hain aur runbook USE saturation checks par jata hai. Alag se, deploy ke 8 minute ke andar errors 2.4 ÷ 0.2 = 12 guna badh gaye, isliye runbook kehta hai pehle rollback karo, phir verify karo ki ratio 10 minute tak 0.5% se neeche rahe. Deploy kyun toota iski diagnosis users ke recover hone ke baad aati hai.</p>
+<h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Runbook component se likhna symptom se nahi, jisse paged human use dhoondh nahi pata.</li><li>Bina expected result ke steps, jisse thaka reader bata nahi pata ki step kaam kiya ya nahi.</li><li>Ek ghante root cause debug karna jabki rollback minutes mein mitigate kar deta.</li><li>Bina approval ya kill switch ke irreversible ya wide-blast-radius actions automate karna.</li><li>Koi verification step nahi, isliye recovery ghoshit ho jati hai jabki errors abhi bhi zyada hain.</li><li>Secret store ko reference karne ki jagah secrets runbook mein paste karna.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. First check then next.</strong> Pehla check trace ya error log hai, taaki andhe rollback se bacho. Next step ek hi rakho. Das steps wali file page pe nahi padhi jaati. Sample do actions tak hai. Docs link isliye hai taaki aap naam khud check kar sako. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.</li><li><strong>2. Owner is a role.</strong> Agar owner ek insaan ka naam ho to woh chhutti pe ho to runbook marr jaati hai. Role se koi bhi primary update kar sakti hai. Sample checkout-primary rakhta hai. Placeholder id ko real trace id mat samajhna. Is page ne koi collector start nahi kiya.</li><li><strong>3. Keep it short.</strong> Lambi runbook purani ho jaati hai. Har quarter role se ek baar padhwao. Sample mein date nahi hai. Aap apni date lagana, yahan se copy mat karna.</li><li><strong>4. Read the YAML.</strong> Paanch keys: title, owner, first_check, next, severity. Example output yahi padhta hai aur kehta hai no secret, no user count. YAML do spaces. Placeholder id ko real trace id mat samajhna. Is page ne koi collector start nahi kiya.</li><li><strong>5. Edge.</strong> Production tab jab artifact ho.</li></ul>
-<h2 id="hi-practice-questions"><a href="#hi-practice-questions" tabindex="-1">Practice Questions</a></h2>
-<ol><li>Runbook mein pehli cheez?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Ek check, phir ek next step.</p>
-<ol><li>Das steps nahi.</li><li>Check fail ho to ruk jao.</li><li>Script nahi hai.</li></ol>
-<p><strong>Edges:</strong> Blind rollback mat karo.</p></div></details>
-<ol start="2"><li>Owner naam kyun nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Chhutti pe runbook marr jaati hai.</p>
-<ol><li>Role checkout-primary hai.</li><li>Git mein rakho.</li><li>Link alert mein ho.</li></ol>
-<p><strong>Edges:</strong> Wiki chhupi hoti hai.</p></div></details>
-<ol start="3"><li>sev2 users ka number hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Nahi. Lesson label hai.</p>
-<ol><li>IRCTC count nahi.</li><li>Scale aapka ho sakta hai.</li><li>Routing ke liye hai.</li></ol>
-<p><strong>Edges:</strong> Impact measure alag hai.</p></div></details>
-<ol start="4"><li>Rollback database kyun nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Data loss alag hai. Pehle app change.</p>
-<ol><li>Last demo change likha hai.</li><li>Artifact wahi ho jo test ho.</li><li>Warning ke bina data step nahi.</li></ol>
-<p><strong>Edges:</strong> Production tab jab artifact ho.</p></div></details>
-<ol start="5"><li>Screenshot kyun nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Purana number chipak jaata hai.</p>
-<ol><li>Link rakho.</li><li>Quarter mein padho.</li><li>Date aap lagao.</li></ol>
-<p><strong>Edges:</strong> Sample mein date nahi.</p></div></details>
-<ol start="6"><li>Token runbook mein kyun nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Git mein chala jaayega.</p>
-<ol><li>Action name kaafi hai.</li><li>Command private store mein.</li><li>Hostname bhi nahi.</li></ol>
-<p><strong>Edges:</strong> Drill se link test karo.</p></div></details>
-<h2 id="hi-assignment"><a href="#hi-assignment" tabindex="-1">Assignment</a></h2>
-<p>Paper pe runbook likho: title demo-slow, owner demo-primary, first_check one trace, next rollback last demo change, severity sev3. Likho ki sev3 lesson label hai aur user count mat likhna. Token mat likhna.</p>
-<h2 id="hi-q-and-a"><a href="#hi-q-and-a" tabindex="-1">Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Runbook kya hai?</summary><div class="qa__a prose"><p>Page pe padhne ki chhoti file: pehla check aur ek next step. Owner role hai. Sample IRCTC ka internal doc nahi hai.</p>
-<p>Secret aur user count nahi hain.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Pehle check kyun?</summary><div class="qa__a prose"><p>Andha rollback galat change hata sakta hai. Check trace ya log dekhta hai. Agar check match na kare to ruko.</p>
-<p>Das steps page pe nahi padhe jaate.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>sev2 impact kyun nahi?</summary><div class="qa__a prose"><p>Label routing ke liye hai. Users ka number measure hota hai, yahan nahi hua. IRCTC passenger count nahi hai.</p>
-<p>Aapka scale alag ho sakta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Owner role kyun?</summary><div class="qa__a prose"><p>Naam chhutti pe file ko marr deta hai. checkout-primary on-call se milta hai. Git review deta hai.</p>
-<p>Wiki page ke waqt nahi milti.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>Command file mein kyun nahi?</summary><div class="qa__a prose"><p>Token aur hostname git mein chale jayenge. Action name kaafi hai. Command private store mein ho sakti hai.</p>
-<p>Database rollback alag hai aur sample mein nahi.</p></div></details>
-<details class="note qa" id="hi-q6"><summary>Drill kya check karta hai?</summary><div class="qa__a prose"><p>Link tutta hai ya nahi, aur first check bol sakte ho ya nahi. Time yahan nahi diya. Real page ki zaroorat nahi drill ke liye.</p>
-<p>Screenshot ki jagah link rakho.</p></div></details></div>
+<ul><li><strong>Symptom-first structure.</strong> Trigger, impact check, pehle checks, undo ke saath mitigation, verification, escalation, owner, last-tested date.</li><li><strong>RED phir USE.</strong> Rate, errors, duration user impact confirm karte hain; utilization, saturation, errors resource dhoondhte hain.</li><li><strong>Diagnose se pehle mitigate karo.</strong> Deploy ke 8 minute baad 12× error jump matlab pehle rollback, 10 minute tak 0.5% se neeche verify karo.</li><li><strong>Automation judgement par rukta hai.</strong> Diagnostics aur narrow restarts automatic ho sakte hain; rollback ko approval chahiye; irreversible actions manual rehte hain.</li><li><strong>Runbooks tested hain ya draft hain.</strong> Game days aur post-incident fixes unhe sach rakhte hain.</li></ul>
+<p>Aage incident response chapter mein incident ko declare aur command karna dekhenge.</p>
+<h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Ek service 900 requests per second, 9 errors per second aur p99 420 ms dikhati hai. Thresholds 1% errors aur 500 ms p99 hain. Kya in checks se users hurt ho rahe hain, aur aage kya check karoge?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Error ratio 9 ÷ 900 = 1.0% hai, bilkul threshold par, aur p99 420 ms 500 ms se neeche hai. Users borderline hain, saaf hurt nahi ho rahe; trend dekho, badhti queue ke liye USE saturation check karo, aur mitigate karne se pehle dekho ki deploy abhi land hua hai ya nahi.</p></div></details>
+<ol start="2"><li>Deploy se pehle errors 0.4% the aur bees minute baad 1.2% hain. Rollback rule hai 30 minute ke andar kam se kam 5× jump. Kya rollback karoge, aur aur kya check karoge?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Jump 1.2 ÷ 0.4 = 3× hai, 5× rule se neeche, isliye rule abhi rollback trigger nahi karta. Check karo ki rise abhi bhi badh raha hai ya nahi, woh deploy ke changes se match karta hai ya nahi, aur USE saturation dekho; agar burn rate page kare ya ratio badhta rahe toh phir bhi mitigate karo aur escalate karo.</p></div></details>
+<h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="hi-q1"><summary>Achha runbook kya banata hai?</summary><div class="qa__a prose"><p>Say: &quot;Woh symptom se titled hota hai aur thake reader ke liye likha hota hai: trigger, impact check, exact commands ke saath pehle checks, expected results aur undo ke saath mitigation steps, verification metric, aur role se escalation. Uska owner aur last-tested date hota hai, aur woh har use ke baad fix hota hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Runbook mein RED aur USE kaise use karte ho?</summary><div class="qa__a prose"><p>Say: &quot;RED user impact confirm karta hai: rate, error ratio, aur p99 duration. Baarah sau requests per second par chhattis errors matlab teen percent, isliye users hurt ho rahe hain. Phir USE resource dhoondhta hai: utilization, queue depth jaisi saturation, aur errors, jisme saturation aam taur par latency pehle samjhati hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Runbook automation kahan rukta hai?</summary><div class="qa__a prose"><p>Say: &quot;Main diagnostics aur narrow, reversible actions automate karta hoon jaise ek instance restart karna. Rollback ya traffic shift jaise wide actions ko blast radius dikha kar human approval chahiye. Irreversible actions manual rehte hain, aur saari automation ko rate limits, audit log aur kill switch milta hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Debug karne ki jagah rollback kab karte ho?</summary><div class="qa__a prose"><p>Say: &quot;Jab deploy ke turant baad errors tez badhein, jaise aath minute mein baarah guna, toh rollback sabse tez mitigation hai aur cause ka test bhi hai. Main verify karta hoon ki error ratio recover ho aur healthy rahe, phir users ke safe hone ke baad deploy debug karta hoon.&quot;</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../on-call/"><span>Pichla</span><strong>On-call</strong></a><a class="pager__next" href="../incident-response/"><span>Agla</span><strong>Incident response</strong></a></nav>
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 4 of 6</p>
-      <p class="lede">A runbook is a first check and a next step. The owner is a role, not a person's name.</p>
+      <p class="lede">Runbook structure, RED and USE first checks, rollback decisions, and where automation must stop.</p>
       <ul class="meta">
-        <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=runbook">runbook</a> <a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=rollback">rollback</a> <a class="tag" href="../../../search/?tag=on-call">on-call</a></li>
+        <li>7 min read</li>
+        <li><a class="tag" href="../../../search/?tag=runbook">runbook</a> <a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=rollback">rollback</a> <a class="tag" href="../../../search/?tag=automation">automation</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-first-check-then-next">1. First check then next</a><ol><li><a href="#en-11-order">1.1 Order</a></li><li><a href="#en-12-rollback">1.2 Rollback</a></li></ol></li><li><a href="#en-2-owner-is-a-role">2. Owner is a role</a><ol><li><a href="#en-21-role">2.1 Role</a></li><li><a href="#en-22-severity-label">2.2 Severity label</a></li></ol></li><li><a href="#en-3-keep-it-short">3. Keep it short</a><ol><li><a href="#en-31-length">3.1 Length</a></li><li><a href="#en-32-no-secrets">3.2 No secrets</a></li></ol></li><li><a href="#en-4-read-the-yaml">4. Read the YAML</a><ol><li><a href="#en-41-keys">4.1 Keys</a></li><li><a href="#en-42-use-it">4.2 Use it</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
-      <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
-<p>A runbook is the concise guide an on-call responder opens as soon as a page arrives, giving a clear first check and one concrete next step. In our sample, <code>first_check</code> looks at the error log for a single trace and <code>next</code> rolls back the last demo change. This is a generic learning example rather than an internal IRCTC runbook, and neither Jaeger nor a collector runs here.</p>
-<p>The <code>owner</code> field uses the <code>checkout-primary</code> role (matching the on-call chapter) rather than an individual's name, and <code>severity: sev2</code> is simply a lesson label rather than a measured impact. No secrets, passwords, or production hosts appear in this file.</p>
-<h2 id="en-1-first-check-then-next"><a href="#en-1-first-check-then-next" tabindex="-1">1. First check then next</a></h2>
-<h3 id="en-11-order"><a href="#en-11-order" tabindex="-1">1.1 Order</a></h3>
-<p>Starting with a trace or error log check prevents blind rollbacks when something else is broken, and keeping only one next step ensures the responder can act quickly—nobody reads a ten-step novel at 3 a.m.</p>
-<p>If the first check shows an unexpected symptom, stop instead of blindly running the next step and notify the incident lead. A runbook is a structured guide, not a blind automation script.</p>
-<h3 id="en-12-rollback"><a href="#en-12-rollback" tabindex="-1">1.2 Rollback</a></h3>
-<p>Rolling back means reverting to the last known good change, and our sample says <code>rollback_the_last_demo_change</code> so nobody mistakes it for a live release. In production, only roll back to an artifact that has already passed your test suite.</p>
-<p>Database migration rollbacks are far riskier and are intentionally omitted here; master application rollbacks first, and never include a potentially data-destructive step without an explicit warning.</p>
-<h2 id="en-2-owner-is-a-role"><a href="#en-2-owner-is-a-role" tabindex="-1">2. Owner is a role</a></h2>
-<h3 id="en-21-role"><a href="#en-21-role" tabindex="-1">2.1 Role</a></h3>
-<p>If a runbook's owner is a single person's name, it goes unmaintained whenever that person is away. Assigning a role like <code>checkout-primary</code> means any current primary can keep it up to date.</p>
-<p>Store runbooks in Git so changes go through peer review, and link the runbook directly inside the alert message rather than burying it in an obscure wiki page. Never put secrets, phone numbers, or customer payloads into runbooks or spans.</p>
-<h3 id="en-22-severity-label"><a href="#en-22-severity-label" tabindex="-1">2.2 Severity label</a></h3>
-<p>In this lesson, <code>sev2</code> indicates noticeable user impact without a full-site outage, though your team's severity scale may differ. The sample omits user counts because the label is purely for routing.</p>
-<p>Never tie your severity labels to another company's metrics like IRCTC passenger counts; keep them grounded in your own service's impact.</p>
-<h2 id="en-3-keep-it-short"><a href="#en-3-keep-it-short" tabindex="-1">3. Keep it short</a></h2>
-<h3 id="en-31-length"><a href="#en-31-length" tabindex="-1">3.1 Length</a></h3>
-<p>Long runbooks quickly rot and become unreliable, so have the owning role review each runbook once a quarter. Our sample omits a review date—add your own date when you create real runbooks.</p>
-<p>Link to live dashboards or trace searches rather than pasting static screenshots, which freeze outdated numbers on the page.</p>
-<h3 id="en-32-no-secrets"><a href="#en-32-no-secrets" tabindex="-1">3.2 No secrets</a></h3>
-<p>Never commit production hostnames, API tokens, or credentials into a runbook stored in Git. Keep only safe action names here, and if a sensitive command is required, store it in a secure vault and reference its name in the runbook.</p>
-<h2 id="en-4-read-the-yaml"><a href="#en-4-read-the-yaml" tabindex="-1">4. Read the YAML</a></h2>
-<h3 id="en-41-keys"><a href="#en-41-keys" tabindex="-1">4.1 Keys</a></h3>
-<p>The YAML uses two-space indentation and five keys: <code>title</code>, <code>owner</code>, <code>first_check</code>, <code>next</code>, and <code>severity</code>, which the example output echoes while confirming there are no secrets or user counts.</p>
-<p>Here, <code>checkout-5xx</code> is simply a lesson title rather than an IRCTC error count; prefix your own practice titles with <code>demo-</code>.</p>
-<h3 id="en-42-use-it"><a href="#en-42-use-it" tabindex="-1">4.2 Use it</a></h3>
-<p>During a game-day drill, walk through the runbook without an active page and verify the first check to catch broken dashboard links early.</p>
-<p>Later, the incident-response chapter pairs this runbook pattern with severity handling, though the YAML shape itself is all you need for now.</p>
-<h2 id="en-5-commands-and-config"><a href="#en-5-commands-and-config" tabindex="-1">5. Commands and config</a></h2>
-<p>These samples are real commands and real config shapes. The output under them is example output. This site does not start Docker, Kubernetes, Jenkins, or AWS while it builds.</p>
-<h3 id="en-51-the-file"><a href="#en-51-the-file" tabindex="-1">5.1 The file</a></h3>
-<p>This runbook YAML is a real shape. There is no trace count, outage cost, or private phone number here. This site does not start Jaeger or a collector.</p>
-<figure class="code"><figcaption><span>runbook.yml</span><span class="code__lang">YAML</span><button type="button" data-copy>Copy</button></figcaption><pre><code>title: checkout-5xx
-owner: checkout-primary
-first_check: error_log_for_one_trace
-next: rollback_the_last_demo_change
-severity: sev2</code></pre></figure>
-<p>Example output, not run in CI:</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>owner checkout-primary
-first check error log
-next rollback demo change
-no secret and no user count</code></pre></figure>
-<h3 id="en-52-what-you-type-next"><a href="#en-52-what-you-type-next" tabindex="-1">5.2 What you type next</a></h3>
-<p>When you have the tool installed, run the command yourself and compare. If a name in the example is demo, replace it with your own resource name. Do not copy a secret into the file.</p>
-<h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
-<p>Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.</p>
-<div class="note speak" data-speak-box>
-    <div class="speak__bar">
-      <span class="speak__label"><span class="lang-hi">Suno</span><span class="lang-en">Listen</span></span>
-      <button type="button" class="speak__rate" data-speak-rate="0.75" aria-pressed="false">0.75×</button>
-      <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
-      <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
-    </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A runbook has a first check and one next step." aria-label="Play: A runbook has a first check and one next step.">🔊</button><span class="speak__say">A runbook has a first check and one next step.</span><span class="speak__gloss">Use this as the definition.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The owner is a role, not a person's name." aria-label="Play: The owner is a role, not a person's name.">🔊</button><span class="speak__say">The owner is a role, not a person's name.</span><span class="speak__gloss">Use this about checkout-primary.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="sev2 here is a label, not a user count." aria-label="Play: sev2 here is a label, not a user count.">🔊</button><span class="speak__say">sev2 here is a label, not a user count.</span><span class="speak__gloss">Use this about severity.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not put a token in the runbook." aria-label="Play: Do not put a token in the runbook.">🔊</button><span class="speak__say">Do not put a token in the runbook.</span><span class="speak__gloss">Use this about secrets.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This is not an IRCTC internal document." aria-label="Play: This is not an IRCTC internal document.">🔊</button><span class="speak__say">This is not an IRCTC internal document.</span><span class="speak__gloss">Use this about the company box.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="If the check does not match, stop." aria-label="Play: If the check does not match, stop.">🔊</button><span class="speak__say">If the check does not match, stop.</span><span class="speak__gloss">Use this on a page.</span></li></ul>
-  </div>
-<p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-structure-that-works-under-stress">Structure that works under stress</a></li><li><a href="#en-first-checks-red-then-use">First checks: RED, then USE</a></li><li><a href="#en-mitigation-and-the-rollback-decision">Mitigation and the rollback decision</a></li><li><a href="#en-automation-limits">Automation limits</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>At 3 a.m., nobody should invent a debugging plan from memory. A runbook turns the page into a checklist: first checks, likely causes, mitigation steps, and when to escalate. Where you'll see this in a real job: every alert you own links a runbook, and writing one is often a new engineer's first production contribution.</p>
+<h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>A <strong>runbook</strong> is a short, tested procedure for one known failure: what triggered it, what to check first, how to mitigate, how to verify recovery, and when to escalate. Example: the &quot;checkout error burn&quot; runbook starts with RED checks, then a rollback decision if errors began right after a deploy.</p>
+<h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
+<h3 id="en-structure-that-works-under-stress"><a href="#en-structure-that-works-under-stress" tabindex="-1">Structure that works under stress</a></h3>
+<p>Write for a tired reader. Title it by symptom, not by component. State the trigger (which alert, which threshold), the user impact to confirm, and the first three checks with exact commands or dashboard links. Then mitigation steps in order, each with its expected result and its undo. End with verification (which metric must recover, for how long), escalation contacts by role, and an owner role plus last-tested date. A runbook that has never been tested is a draft; game days and real incidents are where it earns trust, and every use should end with fixing whatever was wrong in it.</p>
+<h3 id="en-first-checks-red-then-use"><a href="#en-first-checks-red-then-use" tabindex="-1">First checks: RED, then USE</a></h3>
+<p>Start with user impact using <strong>RED</strong>: <strong>Rate</strong> (requests per second), <strong>Errors</strong> (error ratio), <strong>Duration</strong> (p99 latency, not the average). If errors are 36 per second on 1,200 requests per second, the error ratio is 3%, and p99 of 850 ms against a 500 ms threshold confirms users feel it. Then find the resource with <strong>USE</strong>: <strong>Utilization</strong>, <strong>Saturation</strong> (queue depth, thread-pool waiters), <strong>Errors</strong> for CPU, memory, disk, and connection pools. Saturation is the usual hidden cause: a pool at full utilization with 240 queued requests explains latency before any error appears. RED says whether to act; USE says where.</p>
+<h3 id="en-mitigation-and-the-rollback-decision"><a href="#en-mitigation-and-the-rollback-decision" tabindex="-1">Mitigation and the rollback decision</a></h3>
+<p>Mitigate before diagnosing root cause. If the error ratio jumped from 0.2% to 2.4% within minutes of a deploy, rollback is the fastest mitigation and also a test: if errors fall after rollback, the deploy was implicated. Other standard mitigations: shift traffic away from a bad zone, shed non-critical load, raise a limit that is saturating, or fail over. Each step needs a blast-radius note: what it can break, and how to undo it. Verification is part of mitigation, not an afterthought: watch the same RED numbers that triggered the page until they stay healthy for a defined window.</p>
+<h3 id="en-automation-limits"><a href="#en-automation-limits" tabindex="-1">Automation limits</a></h3>
+<p>Automate the mechanical, keep humans on judgement. Safe to automate: collecting diagnostics, restarting a single stuck instance, scaling within preset bounds, opening the incident channel with links. Automate with approval: rollback, traffic shifts, limit changes, anything with wide blast radius; the runbook proposes, a human confirms. Never fully automate: data deletion, irreversible migrations, disabling security controls, or decisions that trade user harm against cost. Automation also needs its own guardrails: dry-run mode, rate limits, an audit log of what it did, and a kill switch. An automation that acts on a false alert faster than a human can stop it converts a false alarm into a real incident.</p>
+<h3 id="en-trade-offs"><a href="#en-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Manual runbook</th><th scope="col">Automated with approval</th><th scope="col">Fully automated</th></tr></thead><tbody><tr><th scope="row">Speed</th><td>Minutes, depends on the human</td><td>Seconds after one confirmation</td><td>Seconds, no human</td></tr><tr><th scope="row">Best for</th><td>Rare, judgement-heavy failures</td><td>Rollback, traffic shift, failover</td><td>Diagnostics, single-instance restart</td></tr><tr><th scope="row">Risk</th><td>Slow, steps skipped when tired</td><td>Approver rubber-stamps</td><td>False trigger causes real harm</td></tr><tr><th scope="row">Guardrail needed</th><td>Checklists, expected results</td><td>Blast-radius note, undo step</td><td>Rate limit, audit log, kill switch</td></tr><tr><th scope="row">Common pitfall</th><td>Stale steps nobody tested</td><td>Approval with no context shown</td><td>Automating irreversible actions</td></tr></tbody></table></div>
+<p>Pick the level by blast radius and reversibility: reversible and narrow can be automated, wide or irreversible keeps a human decision.</p>
+<h3 id="en-failure-modes-and-mitigations"><a href="#en-failure-modes-and-mitigations" tabindex="-1">Failure modes and mitigations</a></h3>
+<p><strong>Stale runbook.</strong> Commands reference a deleted dashboard or old flag, discovered mid-incident. Mitigation: owner role, last-tested date, game-day drills, and a fix-it step after every use.</p>
+<p><strong>Runbook for the wrong symptom.</strong> The alert fires for a new cause and the steps mislead. Mitigation: start with impact checks that confirm the symptom, and an explicit &quot;if checks do not match, escalate&quot; branch.</p>
+<p><strong>Automation amplifies a false alert.</strong> Auto-rollback triggers on a bad metric and rolls back a healthy deploy repeatedly. Mitigation: approval for wide actions, rate limits, and a kill switch tested in drills.</p>
+<p><strong>Mitigation without verification.</strong> The team rolls back, declares victory, and misses that errors stayed high. Mitigation: define the recovery metric and window in the runbook, and watch it before closing.</p>
+<p><strong>Secret in the runbook.</strong> A pasted token or password lives forever in git history. Mitigation: reference the secret store by name, never the value, and rotate anything that was pasted.</p>
+<h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
+<p>Guess the outputs first. The first program runs the RED check; the second makes the rollback decision.</p>
+<figure class="code"><figcaption><span>RedCheckDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// RED first check: rate, errors, duration against thresholds.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> RedCheckDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">double</span> ratePerSec = <span class="tok-n">1200</span>;
+        <span class="tok-k">double</span> errorsPerSec = <span class="tok-n">36</span>;
+        <span class="tok-k">double</span> p99Ms = <span class="tok-n">850</span>;
+        <span class="tok-k">double</span> errorRatioPercent = <span class="tok-n">100.0</span> * errorsPerSec / ratePerSec;
+        <span class="tok-k">boolean</span> usersHurt = errorRatioPercent &gt; <span class="tok-n">1.0</span> || p99Ms &gt; <span class="tok-n">500</span>;
+
+        System.out.printf(<span class="tok-s">&quot;error ratio=%.1f%%%n&quot;</span>, errorRatioPercent);
+        System.out.printf(<span class="tok-s">&quot;p99=%.0f ms%n&quot;</span>, p99Ms);
+        System.out.println(<span class="tok-s">&quot;users hurt=&quot;</span> + usersHurt);
+        System.out.println(<span class="tok-s">&quot;next=check USE saturation&quot;</span>);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error ratio=3.0%
+p99=850 ms
+users hurt=true
+next=check USE saturation</code></pre></figure>
+<figure class="code"><figcaption><span>RollbackDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Errors jumped right after a deploy: roll back or dig deeper?</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> RollbackDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">double</span> errorBeforePercent = <span class="tok-n">0.2</span>;
+        <span class="tok-k">double</span> errorAfterPercent = <span class="tok-n">2.4</span>;
+        <span class="tok-k">int</span> minutesSinceDeploy = <span class="tok-n">8</span>;
+        <span class="tok-k">double</span> jump = errorAfterPercent / errorBeforePercent;
+        <span class="tok-k">boolean</span> rollback = jump &gt;= <span class="tok-n">5</span> &amp;&amp; minutesSinceDeploy &lt;= <span class="tok-n">30</span>;
+
+        System.out.printf(<span class="tok-s">&quot;error jump=%.1fx%n&quot;</span>, jump);
+        System.out.println(<span class="tok-s">&quot;minutes since deploy=&quot;</span> + minutesSinceDeploy);
+        System.out.println(<span class="tok-s">&quot;rollback=&quot;</span> + rollback);
+        System.out.println(<span class="tok-s">&quot;verify=error ratio back under 0.5% for 10 min&quot;</span>);
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error jump=12.0x
+minutes since deploy=8
+rollback=true
+verify=error ratio back under 0.5% for 10 min</code></pre></figure>
+<p>Dry run: 36 errors on 1,200 requests per second is a 3.0% error ratio, and p99 850 ms crosses the 500 ms threshold, so users are hurt and the runbook moves to USE saturation checks. Separately, errors jumped 2.4 ÷ 0.2 = 12 times within 8 minutes of a deploy, so the runbook says roll back first, then verify the ratio stays under 0.5% for 10 minutes. Diagnosis of why the deploy broke comes after users recover.</p>
+<h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Writing the runbook by component instead of symptom, so the paged human cannot find it.</li><li>Steps with no expected result, so a tired reader cannot tell if a step worked.</li><li>Debugging root cause for an hour while a rollback would have mitigated in minutes.</li><li>Automating irreversible or wide-blast-radius actions with no approval or kill switch.</li><li>No verification step, so recovery is declared while errors are still high.</li><li>Pasting secrets into the runbook instead of referencing the secret store.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. First check then next.</strong> The first check is a trace or an error log, so you avoid a blind rollback. Keep one next step. A file with ten steps is not read on a page. The sample stops at two actions. The docs link is there so you can check the name yourself. This remains only a learning example, not a number from a live system, so do not treat the copy as production.</li><li><strong>2. Owner is a role.</strong> If the owner is one person's name, the runbook dies when they are away. With a role, any primary can update it. The sample keeps checkout-primary. Do not treat a placeholder id as a real trace id. This page did not start a collector.</li><li><strong>3. Keep it short.</strong> A long runbook goes stale. Have the role read it once a quarter. The sample has no date. Put your own date on. Do not copy one from here.</li><li><strong>4. Read the YAML.</strong> Five keys: title, owner, first_check, next, and severity. The example output reads those and says no secret and no user count. YAML uses two spaces. Do not treat a placeholder id as a real trace id. This page did not start a collector.</li><li><strong>5. Edge.</strong> Production only when you have the artifact.</li></ul>
-<h2 id="en-practice-questions"><a href="#en-practice-questions" tabindex="-1">Practice Questions</a></h2>
-<ol><li>What is first in a runbook?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> One check, then one next step.</p>
-<ol><li>Not ten steps.</li><li>If the check disagrees, stop.</li><li>It is not a script.</li></ol>
-<p><strong>Edges:</strong> Do not roll back blindly.</p></div></details>
-<ol start="2"><li>Why is the owner not a name?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The runbook dies when they are away.</p>
-<ol><li>The role is checkout-primary.</li><li>Keep it in git.</li><li>The link belongs in the alert.</li></ol>
-<p><strong>Edges:</strong> A wiki gets hidden.</p></div></details>
-<ol start="3"><li>Is sev2 a number of users?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> No. It is a lesson label.</p>
-<ol><li>It is not an IRCTC count.</li><li>Your scale can differ.</li><li>It is for routing.</li></ol>
-<p><strong>Edges:</strong> Measuring impact is separate.</p></div></details>
-<ol start="4"><li>Why is rollback not a database step?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Data loss is different. App change first.</p>
-<ol><li>It says last demo change.</li><li>The artifact should be the tested one.</li><li>No data step without a warning.</li></ol>
-<p><strong>Edges:</strong> Production only when you have the artifact.</p></div></details>
-<ol start="5"><li>Why not a screenshot?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> An old number gets stuck.</p>
-<ol><li>Keep a link.</li><li>Read it once a quarter.</li><li>You put the date on.</li></ol>
-<p><strong>Edges:</strong> The sample has no date.</p></div></details>
-<ol start="6"><li>Why is the token not in the runbook?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> It would enter git.</p>
-<ol><li>An action name is enough.</li><li>The command stays in a private store.</li><li>No hostname either.</li></ol>
-<p><strong>Edges:</strong> Test the link with a drill.</p></div></details>
-<h2 id="en-assignment"><a href="#en-assignment" tabindex="-1">Assignment</a></h2>
-<p>On paper, write a runbook: title demo-slow, owner demo-primary, first_check one trace, next rollback last demo change, severity sev3. Write that sev3 is a lesson label and do not write a user count. Do not write a token.</p>
-<h2 id="en-q-and-a"><a href="#en-q-and-a" tabindex="-1">Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What is a runbook?</summary><div class="qa__a prose"><p>A short file to read on a page: a first check and one next step. The owner is a role. The sample is not an internal IRCTC doc.</p>
-<p>There is no secret and no user count.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why the check first?</summary><div class="qa__a prose"><p>A blind rollback can remove the wrong change. The check looks at a trace or a log. If the check does not match, stop.</p>
-<p>Ten steps are not read on a page.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why is sev2 not impact?</summary><div class="qa__a prose"><p>The label is for routing. A user count is measured, and it was not measured here. There is no IRCTC passenger count.</p>
-<p>Your scale can differ.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why is the owner a role?</summary><div class="qa__a prose"><p>A name kills the file when that person is away. checkout-primary matches on-call. Git gives review.</p>
-<p>A wiki is not found during the page.</p></div></details>
-<details class="note qa" id="en-q5"><summary>Why is the command not in the file?</summary><div class="qa__a prose"><p>A token and a hostname would enter git. An action name is enough. The command can live in a private store.</p>
-<p>A database rollback is different and is not in the sample.</p></div></details>
-<details class="note qa" id="en-q6"><summary>What does a drill check?</summary><div class="qa__a prose"><p>Whether a link is broken, and whether you can say the first check. No time is given here. A drill does not need a real page.</p>
-<p>Keep a link instead of a screenshot.</p></div></details></div>
+<ul><li><strong>Symptom-first structure.</strong> Trigger, impact check, first checks, mitigation with undo, verification, escalation, owner, last-tested date.</li><li><strong>RED then USE.</strong> Rate, errors, duration confirm user impact; utilization, saturation, errors find the resource.</li><li><strong>Mitigate before diagnosing.</strong> A 12× error jump 8 minutes after a deploy means rollback first, verify under 0.5% for 10 minutes.</li><li><strong>Automation stops at judgement.</strong> Diagnostics and narrow restarts can be automatic; rollback needs approval; irreversible actions stay manual.</li><li><strong>Runbooks are tested or they are drafts.</strong> Game days and post-incident fixes keep them true.</li></ul>
+<p>Next, the incident response chapter covers declaring and commanding the incident itself.</p>
+<h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
+<ol><li>A service shows 900 requests per second, 9 errors per second, and p99 of 420 ms. Thresholds are 1% errors and 500 ms p99. Are users hurt by these checks, and what do you check next?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Error ratio is 9 ÷ 900 = 1.0%, exactly at the threshold, and p99 420 ms is under 500 ms. Users are borderline, not clearly hurt; watch the trend, check USE saturation for a growing queue, and look at whether a deploy just landed before mitigating.</p></div></details>
+<ol start="2"><li>Errors were 0.4% before a deploy and 1.2% twenty minutes after. Using a rollback rule of jump at least 5× within 30 minutes, do you roll back, and what else do you check?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The jump is 1.2 ÷ 0.4 = 3×, below the 5× rule, so the rule does not trigger rollback yet. Check whether the rise is still climbing, whether it matches the deploy's changes, and USE saturation; if burn rate pages or the ratio keeps rising, mitigate anyway and escalate.</p></div></details>
+<h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="en-q1"><summary>What makes a good runbook?</summary><div class="qa__a prose"><p>Say: &quot;It is titled by symptom and written for a tired reader: trigger, impact check, first checks with exact commands, mitigation steps with expected results and undo, verification metric, and escalation by role. It has an owner and a last-tested date, and it gets fixed after every use.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>How do you use RED and USE in a runbook?</summary><div class="qa__a prose"><p>Say: &quot;RED confirms user impact: rate, error ratio, and p99 duration. Thirty-six errors on twelve hundred requests a second is three percent, so users are hurt. Then USE finds the resource: utilization, saturation like queue depth, and errors, with saturation usually explaining latency first.&quot;</p></div></details>
+<details class="note qa" id="en-q3"><summary>Where does runbook automation stop?</summary><div class="qa__a prose"><p>Say: &quot;I automate diagnostics and narrow, reversible actions like restarting one instance. Wide actions such as rollback or traffic shift need human approval with the blast radius shown. Irreversible actions stay manual, and all automation gets rate limits, an audit log, and a kill switch.&quot;</p></div></details>
+<details class="note qa" id="en-q4"><summary>When do you roll back instead of debugging?</summary><div class="qa__a prose"><p>Say: &quot;When errors jump sharply right after a deploy, such as twelve times within eight minutes, rollback is the fastest mitigation and also a test of the cause. I verify the error ratio recovers and stays healthy, then debug the deploy with users already safe.&quot;</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../on-call/"><span>Previous</span><strong>On-call</strong></a><a class="pager__next" href="../incident-response/"><span>Next</span><strong>Incident response</strong></a></nav>
     </div>

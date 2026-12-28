@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="Ek seat book karna — Low Level Design &amp; Design Patterns" data-title-en="Booking one seat — Low Level Design &amp; Design Patterns" data-desc-hi="A1 Neha ke naam pe booked hai. Ravi ko taken milta hai. A2 free rehta hai, aur B9 seat hai hi nahi." data-desc-en="A1 is booked in Neha's name. Ravi hears taken. A2 stays free, and B9 is not a seat at all." data-chapter="true">
+<html lang="hi-Latn" data-title-hi="BookMyShow seat booking — Low Level Design &amp; Design Patterns" data-title-en="BookMyShow seat booking — Low Level Design &amp; Design Patterns" data-desc-hi="Seat states AVAILABLE, HELD, BOOKED: TTL wala hold, expiry se seat free, aur kai seat ek saath all-or-nothing hold bina oversell ke." data-desc-en="Seat states AVAILABLE, HELD, BOOKED: a hold with a TTL, expiry that frees the seat, and all-or-nothing holding of many seats without overselling." data-chapter="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,22 +23,22 @@
       }
     })();
   </script>
-  <title>Ek seat book karna — Low Level Design &amp; Design Patterns</title>
-  <meta name="description" content="A1 Neha ke naam pe booked hai. Ravi ko taken milta hai. A2 free rehta hai, aur B9 seat hai hi nahi.">
+  <title>BookMyShow seat booking — Low Level Design &amp; Design Patterns</title>
+  <meta name="description" content="Seat states AVAILABLE, HELD, BOOKED: TTL wala hold, expiry se seat free, aur kai seat ek saath all-or-nothing hold bina oversell ke.">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/lld/bookmyshow/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Ek seat book karna — Low Level Design &amp; Design Patterns">
-  <meta property="og:description" content="A1 Neha ke naam pe booked hai. Ravi ko taken milta hai. A2 free rehta hai, aur B9 seat hai hi nahi.">
+  <meta property="og:title" content="BookMyShow seat booking — Low Level Design &amp; Design Patterns">
+  <meta property="og:description" content="Seat states AVAILABLE, HELD, BOOKED: TTL wala hold, expiry se seat free, aur kai seat ek saath all-or-nothing hold bina oversell ke.">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/lld/bookmyshow/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ek seat book karna — Low Level Design &amp; Design Patterns">
-  <meta name="twitter:description" content="A1 Neha ke naam pe booked hai. Ravi ko taken milta hai. A2 free rehta hai, aur B9 seat hai hi nahi.">
+  <meta name="twitter:title" content="BookMyShow seat booking — Low Level Design &amp; Design Patterns">
+  <meta name="twitter:description" content="Seat states AVAILABLE, HELD, BOOKED: TTL wala hold, expiry se seat free, aur kai seat ek saath all-or-nothing hold bina oversell ke.">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ek seat book karna — Low Level Design & Design Patterns","description":"A1 Neha ke naam pe booked hai. Ravi ko taken milta hai. A2 free rehta hai, aur B9 seat hai hi nahi.","url":"https://abhishek2k21.github.io/iwilllearn/course/lld/bookmyshow/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"BookMyShow seat booking — Low Level Design & Design Patterns","description":"Seat states AVAILABLE, HELD, BOOKED: TTL wala hold, expiry se seat free, aur kai seat ek saath all-or-nothing hold bina oversell ke.","url":"https://abhishek2k21.github.io/iwilllearn/course/lld/bookmyshow/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -97,7 +97,7 @@
     <aside class="sidebar" id="sidebar">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li></ul>
-      <p class="side-label">SDE</p><ol class="chapter-nav"><li><a href="../../../course/java-core/">Java Core</a></li><li><a href="../../../course/dsa/">DSA in Java</a></li><li><a href="../../../course/sql/">SQL &amp; Databases</a></li><li><a href="../../../course/spring/">Spring Boot</a></li><li><a href="../../../course/system-design/">System Design</a></li><li><span class="soon"><span class="nav-title">System Design Case Studies</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/lld/">Low Level Design &amp; Design Patterns</a><ol class="chapter-nav"><li><a href="../../../course/lld/oop-recap/" data-chapter-link="lld/oop-recap"><span class="num">01</span><span class="nav-title"><span class="lang-hi">Class, object, aur encapsulation</span><span class="lang-en">Class, object, and encapsulation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/srp-ocp/" data-chapter-link="lld/srp-ocp"><span class="num">02</span><span class="nav-title"><span class="lang-hi">SRP aur OCP</span><span class="lang-en">SRP and OCP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lsp/" data-chapter-link="lld/lsp"><span class="num">03</span><span class="nav-title"><span class="lang-hi">LSP</span><span class="lang-en">LSP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/isp-dip/" data-chapter-link="lld/isp-dip"><span class="num">04</span><span class="nav-title"><span class="lang-hi">ISP aur DIP</span><span class="lang-en">ISP and DIP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/uml-basics/" data-chapter-link="lld/uml-basics"><span class="num">05</span><span class="nav-title"><span class="lang-hi">Class box aur multiplicity</span><span class="lang-en">Class boxes and multiplicity</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/creational-patterns/" data-chapter-link="lld/creational-patterns"><span class="num">06</span><span class="nav-title"><span class="lang-hi">Factory aur builder</span><span class="lang-en">Factory and builder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/structural-patterns/" data-chapter-link="lld/structural-patterns"><span class="num">07</span><span class="nav-title"><span class="lang-hi">Adapter aur decorator</span><span class="lang-en">Adapter and decorator</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/behavioral-patterns/" data-chapter-link="lld/behavioral-patterns"><span class="num">08</span><span class="nav-title"><span class="lang-hi">Strategy aur observer</span><span class="lang-en">Strategy and observer</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/requirements-to-classes/" data-chapter-link="lld/requirements-to-classes"><span class="num">09</span><span class="nav-title"><span class="lang-hi">Requirement se classes</span><span class="lang-en">From a requirement to classes</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/parking-lot/" data-chapter-link="lld/parking-lot"><span class="num">10</span><span class="nav-title"><span class="lang-hi">Parking lot</span><span class="lang-en">Parking lot</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/bookmyshow/" aria-current="page" data-chapter-link="lld/bookmyshow"><span class="num">11</span><span class="nav-title"><span class="lang-hi">Ek seat book karna</span><span class="lang-en">Booking one seat</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/elevator/" data-chapter-link="lld/elevator"><span class="num">12</span><span class="nav-title"><span class="lang-hi">Ek lift</span><span class="lang-en">One lift</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/splitwise/" data-chapter-link="lld/splitwise"><span class="num">13</span><span class="nav-title"><span class="lang-hi">Bill baantna</span><span class="lang-en">Splitting a bill</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lru-cache/" data-chapter-link="lld/lru-cache"><span class="num">14</span><span class="nav-title"><span class="lang-hi">LRU cache</span><span class="lang-en">LRU cache</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/snake-ladder/" data-chapter-link="lld/snake-ladder"><span class="num">15</span><span class="nav-title"><span class="lang-hi">Saanp aur seedhi</span><span class="lang-en">Snake and ladder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/vending-machine/" data-chapter-link="lld/vending-machine"><span class="num">16</span><span class="nav-title"><span class="lang-hi">Vending machine</span><span class="lang-en">Vending machine</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><a href="../../../course/java-concurrency/">Java Concurrency &amp; Multithreading</a></li><li><a href="../../../course/nosql-kafka/">NoSQL, Redis &amp; Kafka</a></li><li><a href="../../../course/cs-fundamentals/">CS Fundamentals for Interviews</a></li><li><a href="../../../course/sde-projects/">SDE Projects</a></li></ol>
+      <p class="side-label">SDE</p><ol class="chapter-nav"><li><a href="../../../course/java-core/">Java Core</a></li><li><a href="../../../course/dsa/">DSA in Java</a></li><li><a href="../../../course/sql/">SQL &amp; Databases</a></li><li><a href="../../../course/spring/">Spring Boot</a></li><li><a href="../../../course/system-design/">System Design</a></li><li><span class="soon"><span class="nav-title">System Design Case Studies</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/lld/">Low Level Design &amp; Design Patterns</a><ol class="chapter-nav"><li><a href="../../../course/lld/oop-recap/" data-chapter-link="lld/oop-recap"><span class="num">01</span><span class="nav-title"><span class="lang-hi">Class, object, aur encapsulation</span><span class="lang-en">Class, object, and encapsulation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/srp-ocp/" data-chapter-link="lld/srp-ocp"><span class="num">02</span><span class="nav-title"><span class="lang-hi">SRP aur OCP</span><span class="lang-en">SRP and OCP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lsp/" data-chapter-link="lld/lsp"><span class="num">03</span><span class="nav-title"><span class="lang-hi">LSP</span><span class="lang-en">LSP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/isp-dip/" data-chapter-link="lld/isp-dip"><span class="num">04</span><span class="nav-title"><span class="lang-hi">ISP aur DIP</span><span class="lang-en">ISP and DIP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/uml-basics/" data-chapter-link="lld/uml-basics"><span class="num">05</span><span class="nav-title"><span class="lang-hi">Class box aur multiplicity</span><span class="lang-en">Class boxes and multiplicity</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/creational-patterns/" data-chapter-link="lld/creational-patterns"><span class="num">06</span><span class="nav-title"><span class="lang-hi">Factory aur builder</span><span class="lang-en">Factory and builder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/structural-patterns/" data-chapter-link="lld/structural-patterns"><span class="num">07</span><span class="nav-title"><span class="lang-hi">Adapter aur decorator</span><span class="lang-en">Adapter and decorator</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/behavioral-patterns/" data-chapter-link="lld/behavioral-patterns"><span class="num">08</span><span class="nav-title"><span class="lang-hi">Strategy aur observer</span><span class="lang-en">Strategy and observer</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/requirements-to-classes/" data-chapter-link="lld/requirements-to-classes"><span class="num">09</span><span class="nav-title"><span class="lang-hi">Requirement se classes</span><span class="lang-en">From a requirement to classes</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/parking-lot/" data-chapter-link="lld/parking-lot"><span class="num">10</span><span class="nav-title"><span class="lang-hi">Parking lot</span><span class="lang-en">Parking lot</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/bookmyshow/" aria-current="page" data-chapter-link="lld/bookmyshow"><span class="num">11</span><span class="nav-title"><span class="lang-hi">BookMyShow seat booking</span><span class="lang-en">BookMyShow seat booking</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/elevator/" data-chapter-link="lld/elevator"><span class="num">12</span><span class="nav-title"><span class="lang-hi">Elevator system</span><span class="lang-en">Elevator system</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/splitwise/" data-chapter-link="lld/splitwise"><span class="num">13</span><span class="nav-title"><span class="lang-hi">Splitwise expense splitting</span><span class="lang-en">Splitwise expense splitting</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lru-cache/" data-chapter-link="lld/lru-cache"><span class="num">14</span><span class="nav-title"><span class="lang-hi">LRU cache</span><span class="lang-en">LRU cache</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/snake-ladder/" data-chapter-link="lld/snake-ladder"><span class="num">15</span><span class="nav-title"><span class="lang-hi">Snake and ladder</span><span class="lang-en">Snake and ladder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/vending-machine/" data-chapter-link="lld/vending-machine"><span class="num">16</span><span class="nav-title"><span class="lang-hi">Vending machine</span><span class="lang-en">Vending machine</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><a href="../../../course/java-concurrency/">Java Concurrency &amp; Multithreading</a></li><li><a href="../../../course/nosql-kafka/">NoSQL, Redis &amp; Kafka</a></li><li><a href="../../../course/cs-fundamentals/">CS Fundamentals for Interviews</a></li><li><a href="../../../course/sde-projects/">SDE Projects</a></li></ol>
     </aside>
     <main id="main">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
@@ -112,238 +112,350 @@
       <button type="button" class="tool" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true" data-hi-hide="Sidebar chhupao" data-en-hide="Hide sidebar" data-hi-show="Sidebar dikhao" data-en-show="Show sidebar" aria-label="Hide chapter sidebar"><span class="lang-hi">Sidebar chhupao</span><span class="lang-en">Hide sidebar</span></button>
       <button type="button" class="tool" data-focus-toggle aria-pressed="false" data-hi-enter="Focus mein padho" data-en-enter="Focus reading" data-hi-exit="Focus band karo" data-en-exit="Exit focus reading" aria-label="Enter focus reading"><span class="lang-hi">Focus mein padho</span><span class="lang-en">Focus reading</span></button>
     </div>
-      <h1><span class="lang-hi">Ek seat book karna</span><span class="lang-en">Booking one seat</span></h1>
+      <h1><span class="lang-hi">BookMyShow seat booking</span><span class="lang-en">BookMyShow seat booking</span></h1>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Low Level Design &amp; Design Patterns</a> · Chapter 11 of 16</p>
-      <p class="lede">A1 Neha ke naam pe booked hai. Ravi ko taken milta hai. A2 free rehta hai, aur B9 seat hai hi nahi.</p>
+      <p class="lede">Seat states AVAILABLE, HELD, BOOKED: TTL wala hold, expiry se seat free, aur kai seat ek saath all-or-nothing hold bina oversell ke.</p>
       <ul class="meta">
-        <li>7 min read</li>
-        <li><a class="tag" href="../../../search/?tag=booking">booking</a> <a class="tag" href="../../../search/?tag=seat">seat</a> <a class="tag" href="../../../search/?tag=hall">hall</a></li>
+        <li>11 min read</li>
+        <li><a class="tag" href="../../../search/?tag=booking">booking</a> <a class="tag" href="../../../search/?tag=seat">seat</a> <a class="tag" href="../../../search/?tag=hold">hold</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a> <a class="tag" href="../../../search/?tag=oversell">oversell</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-boolean-sirf-mana-karta-hai-naam-nahi-rakhta">Boolean sirf mana karta hai, naam nahi rakhta</a></li><li><a href="#hi-map-ek-value-mein-free-ya-naam-rakhta-hai">Map ek value mein free ya naam rakhta hai</a></li><li><a href="#hi-unknown-code-nayi-seat-nahi-hai">Unknown code nayi seat nahi hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-classes-aur-seat-state-machine">Classes aur seat state machine</a></li><li><a href="#hi-design-flow-hold-pay-confirm">Design flow: hold, pay, confirm</a></li><li><a href="#hi-oversell-trap">Oversell trap</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Seat ka rule bilkul parking spot jaisa hai: ya to woh free hoti hai, ya ek booking rakhti hai. Extra rule yeh hai ki jo code kabhi seat tha hi nahi, use book karne ki koshish se nayi seat nahi banni chahiye. Interviewer aksar poochta hai ki doosre user ko <code>taken</code> kyun mila, padosi seat kyun nahi badli, aur <code>B9</code> par <code>no seat</code> kyun aaya. Asli systems mein hall seat map ka maalik hota hai aur unknown code kabhi nayi seat insert nahi karta.</p>
+<p>Friday ki shaam ko hazaron log ek hi minute mein ek hi seat tap karte hain. System ko woh seat exactly ek ko deni hai, us insaan ko kuch minute shaanti se payment karne dena hai, aur payment na aaye to seat wapas leni hai. Do baar bech di to do parivaar ek chair ke liye aayenge. Hamesha ke liye hold kar di to hall full dikhega jabki seat khaali padi hain. Interviewer check karta hai ki aapka design dono failure sambhalta hai ya nahi, sirf happy booking nahi.</p>
+<p>Asli job mein: ticket, hotel room, aur appointment slot, sab isi hold-then-confirm pattern ko use karte hain.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p>Ek seat ya to free hoti hai, ya ek insaan ke naam par booked hoti hai—English mein ise seat invariant kehte hain. Usi seat par doosri booking <code>taken</code> return karti hai aur purana naam nahi badalti, jabki map mein maujood na hone wala code <code>no seat</code> deta hai.</p>
-<p>Chhota example: Neha <code>A1</code> book karti hai, Ravi ko <code>A1 taken</code> milta hai, hall mein <code>A2</code> <code>free</code> rehta hai, aur <code>B9</code> par <code>no seat B9</code> print hota hai.</p>
+<p>Seat ko ek chair samjho jispay naam ki card lagi hai. Khaali chair: koi card nahi. Aap seat tap karte ho to aapki card das minute ke liye lag jaati hai — yahi <strong>hold</strong> hai, aur das minute uski <strong>TTL</strong> (time to live) hai. Time pe payment kar diya to card permanent ho jaati hai: <strong>booked</strong>. Time khatm ho gaya to card hat jaati hai: seat agle insaan ke liye phir khaali hai. Ek seat, ek card, aur jab tak payment pending hai card pe hamesha expiry time hota hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-boolean-sirf-mana-karta-hai-naam-nahi-rakhta"><a href="#hi-boolean-sirf-mana-karta-hai-naam-nahi-rakhta" tabindex="-1">Boolean sirf mana karta hai, naam nahi rakhta</a></h3>
-<p><code>MovieSeat</code> mein ek <code>code</code> aur ek <code>booked</code> boolean hai jo <code>false</code> se shuru hota hai. <code>book(user)</code> pehle <code>booked</code> check karta hai: agar <code>true</code> ho to <code>code + &quot; taken&quot;</code> return hota hai; agar <code>false</code> ho to <code>booked = true</code> set karke <code>code + &quot; booked for &quot; + user</code> return hota hai. Dhyan dein ki user ka naam kisi field mein store nahi hota—woh sirf pehli return string mein dikhta hai.</p>
-<p><code>main</code> pehle <code>book(&quot;Neha&quot;)</code> call karta hai jisse <code>A1 booked for Neha</code> print hota hai, aur phir <code>book(&quot;Ravi&quot;)</code> call karne par <code>booked == true</code> milne se <code>A1 taken</code> print hota hai. Na Ravi ka naam store hua aur na hi Neha ka naam baad mein padha ja sakta hai, kyunki boolean sirf itna batata hai ki doosri booking mana hai—yeh nahi ki pehli booking kiski thi. Kyunki is class mein flag ko wapas <code>false</code> karne ka koi unbook method nahi hai, isliye <code>A1</code> par aage ki har booking mana hoti rahegi.</p>
-<h3 id="hi-map-ek-value-mein-free-ya-naam-rakhta-hai"><a href="#hi-map-ek-value-mein-free-ya-naam-rakhta-hai" tabindex="-1">Map ek value mein free ya naam rakhta hai</a></h3>
-<p><code>SmallHall</code> seats ko <code>LinkedHashMap</code> mein rakhta hai aur constructor mein <code>&quot;A1&quot;</code> aur <code>&quot;A2&quot;</code> ko <code>&quot;free&quot;</code> set karta hai (par <code>&quot;B9&quot;</code> nahi daalta). <code>book(code, user)</code> pehle <code>containsKey(code)</code> check karta hai: agar key nahi hai to map ko chhue bina <code>&quot;no seat &quot; + code</code> return hota hai; agar key hai aur value <code>&quot;free&quot;</code> nahi hai to <code>code + &quot; taken&quot;</code> return hota hai; warna <code>seats.put(code, user)</code> karke <code>code + &quot; &quot; + user</code> return hota hai.</p>
-<p><code>main</code> ko trace karein: <code>book(&quot;A1&quot;, &quot;Neha&quot;)</code> <code>A1</code> ko <code>&quot;Neha&quot;</code> set karke <code>A1 Neha</code> print karta hai, aur <code>row()</code> <code>A1=Neha A2=free</code> print karta hai. Phir <code>book(&quot;B9&quot;, &quot;Ravi&quot;)</code> missing key par <code>no seat B9</code> print karta hai bina map mein <code>B9</code> banaye, aur <code>A2</code> ab bhi <code>free</code> rehta hai.</p>
-<p>Ek hi string value (<code>&quot;free&quot;</code> ya insaan ka naam) rakhne se state split hone ka khatra nahi rehta: agar boolean aur naam alag fields hon, to flag <code>true</code> aur naam <code>null</code> ho sakta hai, jabki map mein value hamesha ya to <code>&quot;free&quot;</code> hoti hai ya kisi ka naam. <code>LinkedHashMap</code> insertion order rakhta hai aur <code>row()</code> dono keys ko seedhe naam se padhta hai taaki output order fixed rahe.</p>
-<h3 id="hi-unknown-code-nayi-seat-nahi-hai"><a href="#hi-unknown-code-nayi-seat-nahi-hai" tabindex="-1">Unknown code nayi seat nahi hai</a></h3>
-<p><code>containsKey</code> pehle check karne se <code>no seat</code> aur <code>taken</code> bilkul alag rehte hain. <code>B9</code> <code>taken</code> nahi hai—<code>taken</code> ka matlab hai seat pehle se exist karti hai aur kisi ne book kar li hai, jabki <code>B9</code> hall mein thi hi nahi. Missing key par <code>put</code> karne se galat code asli seat ban jaayega, jo is invariant ko tod dega ki hall ki seats constructor se fixed hain.</p>
-<p><code>SmallHall</code> par <code>A1</code> ko dubara book karne par <code>A1 taken</code> milega kyunki <code>&quot;free&quot;.equals(&quot;Neha&quot;)</code> false hai. Pehli file boolean refusal dikhati hai aur doosri file padosi seat aur missing code—interview mein dono baatein saaf bolo: same seat <code>taken</code> aur unknown code <code>no seat</code>.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Boolean flag</th><th scope="col">Map value</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Booked hai ya nahi, naam store nahi</td><td><code>free</code> ya insaan ka naam</td></tr><tr><th scope="row">Syntax</th><td><code>booked = true</code></td><td><code>seats.put(code, user)</code></td></tr><tr><th scope="row">Kab use karo</th><td>Ek seat sirf doosri book roke</td><td>Hall naam aur padosi dikhaye</td></tr><tr><th scope="row">Speed ya memory</th><td>Ek boolean</td><td>Ek lookup, ek string</td></tr><tr><th scope="row">Common pitfall</th><td>Baad mein naam print na ho</td><td>Missing key pe nayi seat <code>put</code> ho</td></tr></tbody></table></div>
-<p>Ek seat ka sirf refusal ho to boolean chuno. Hall ko naam, padosi, aur <code>no seat</code> chahiye to map chuno. <code>B9</code> ko <code>put</code> mat karo.</p>
+<h3 id="hi-pehle-requirements"><a href="#hi-pehle-requirements" tabindex="-1">Pehle requirements</a></h3>
+<ul><li>Show mein <code>A1</code>, <code>A2</code> jaise code wali seats hain. <code>B9</code> jaisa unknown code mana hota hai; woh kabhi seat nahi banata.</li><li>User ek ya kai seat hold karta hai, payment karta hai, phir confirm karta hai. Kai seat hold karna all-or-nothing hai: ya har seat held hai, ya koi nahi.</li><li>Hold fixed TTL ke baad expire hota hai, maan lo 10 minute. Expiry ke baad seat koi aur hold kar sakta hai.</li><li>Ek seat kabhi do user ko nahi bikti, chahe dono ek hi moment pe tap karein.</li><li>Sirf holder hi hold confirm kar sakta hai, aur sirf expiry se pehle.</li></ul>
+<p>Scope se bahar: payment gateway ke andar ki baatein, refund, aur seat recommendation. Payment ka result success ya failure banke aata hai; yeh design uspe react karta hai.</p>
+<h3 id="hi-classes-aur-seat-state-machine"><a href="#hi-classes-aur-seat-state-machine" tabindex="-1">Classes aur seat state machine</a></h3>
+<figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Show     1 ---- * Seat
+Seat     code, state, holder, holdExpiryMinute
+Booking  user, seats, state (held / confirmed / expired)
+Show     hold(user, codes, now) -&gt; held or refused
+         confirm(user, codes, now) -&gt; booked or expired</code></pre></figure>
+<p>Dil seat ki state machine hai. Code likhne se pehle use table mein likho:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Current state</th><th scope="col">Event</th><th scope="col">Next state</th><th scope="col">Kaun kar sakta hai</th></tr></thead><tbody><tr><th scope="row">AVAILABLE</th><td>hold</td><td>HELD</td><td>Koi bhi user</td></tr><tr><th scope="row">HELD</th><td>expiry se pehle confirm</td><td>BOOKED</td><td>Sirf holder</td></tr><tr><th scope="row">HELD</th><td>clock expiry ke paar</td><td>AVAILABLE</td><td>System, lazily ya sweeper se</td></tr><tr><th scope="row">HELD</th><td>doosre user ka hold</td><td>HELD (bina badlaav)</td><td>Koi nahi; mana</td></tr><tr><th scope="row">BOOKED</th><td>hold ya confirm</td><td>BOOKED (bina badlaav)</td><td>Koi nahi; mana</td></tr></tbody></table></div>
+<p>Dhyan do is design mein AVAILABLE → BOOKED ka seedha jump nahi hai. Har booking HELD se guzarti hai, kyunki payment mein time lagta hai aur us time seat surakshit rehni chahiye. Yeh bhi dekho ki expiry bhi ek event hai: HELD seat jiska expiry guzar gaya, woh AVAILABLE maani jaati hai, chahe background job ne saaf kiya ho ya agli request ne pehle notice kiya ho. Doosre style ko lazy expiry kehte hain, aur pehla program wahi use karta hai: <code>now &gt;= expiry</code> wala check <code>hold</code> aur <code>confirm</code> ke andar chalta hai.</p>
+<h3 id="hi-design-flow-hold-pay-confirm"><a href="#hi-design-flow-hold-pay-confirm" tabindex="-1">Design flow: hold, pay, confirm</a></h3>
+<p>Hold pehle har maangi seat check karta hai: hai ya nahi, aur AVAILABLE hai ya expired HELD hai. Jab saare check pass ho jaate hain tabhi woh saari seats pe holder aur expiry likhta hai. Koi bhi likhne se pehle sab check karna hi hold ko ek program mein atomic banata hai; <code>synchronized</code> keyword pakka karta hai ki do user apne check aur write aapas mein na ghusa dein. Confirm phir holder aur expiry dobara check karta hai, kyunki payment ke dauraan time khatm ho sakta hai. Confirm der se aaye to woh fail hota hai aur seats chhoot jaati hain — user ne kisi cheez ke liye payment kiya hi nahi, isliye payment side ko refund karna hoga; yeh zimmedaari bolna design ka hissa hai.</p>
+<h3 id="hi-oversell-trap"><a href="#hi-oversell-trap" tabindex="-1">Oversell trap</a></h3>
+<p>Classic bug: seat ko free padho, phir booked likho, do alag step mein. Dono user free padhte hain, dono likhte hain, dono ko confirmation milta hai. Ilaaj parking lot wala hi hai: check-and-claim ek atomic step. Ek Java program mein woh <code>synchronized</code> hai. Kai server pe woh database mein ek conditional update hai — seat ko sirf wahan update karo jahan uski state abhi bhi AVAILABLE hai (ya HELD hai aur expiry beet chuki hai) — aur phir verify karo ki badli hui rows ki ginti maangi seats ke barabar hai. Kam rows badli to koi aur seat jeet gaya; baaki rollback kar do.</p>
+<h3 id="hi-trade-offs"><a href="#hi-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">TTL wala hold</th><th scope="col">Turant book, failure pe refund</th><th scope="col">Pessimistic lock</th><th scope="col">Optimistic version check</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Reserve, pay, confirm</td><td>Pehle becho, baad mein undo</td><td>Faisla karte waqt seat rows lock</td><td>Version na badla ho tabhi likho</td></tr><tr><th scope="row">Syntax</th><td>state + expiry fields</td><td>booked flag + refund flow</td><td><code>synchronized</code> / row lock</td><td><code>WHERE version = ?</code></td></tr><tr><th scope="row">Kab use karein</th><td>Payment mein minute lagte hain</td><td>Free ya turant payment</td><td>Ek program, chhota critical section</td><td>Kai server, takraav kam</td></tr><tr><th scope="row">Speed ya memory</th><td>TTL ke dauraan seat blocked</td><td>Takraav pe refund aur gussa</td><td>Doosre rukte hain</td><td>Takraav pe retry</td></tr><tr><th scope="row">Aam galti</th><td>TTL bahut lambi, hall full dikhta hai</td><td>Do baar biki seat hall tak pahunchti hai</td><td>Payment ke dauraan lock pakde rehna</td><td>Rows changed check karna bhoolna</td></tr></tbody></table></div>
+<p>TTL wala hold aur atomic claim chuno. Lock sirf check-and-write ke aas-paas rakho, payment call ke aas-paas kabhi nahi; minute tak pakda lock sabko rok deta hai.</p>
+<h3 id="hi-failure-modes"><a href="#hi-failure-modes" tabindex="-1">Failure modes</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">Kya toot-ta hai</th><th scope="col">Bachav</th></tr></thead><tbody><tr><th scope="row">Do user ek seat hold karte hain</th><td>Oversell, do confirmation</td><td>Atomic check-and-claim; rows changed verify karo</td></tr><tr><th scope="row">Hold kabhi expire nahi hota</th><td>Seat hamesha blocked, hall full dikhta hai</td><td>Har hold pe TTL; lazy expiry aur ek sweeper job</td></tr><tr><th scope="row">Expiry ke baad confirm</th><td>Payment kiye user ke paas seat nahi</td><td>Confirm expiry check karta hai; payment side apne aap refund karta hai</td></tr><tr><th scope="row">Group hold ka aadha hissa safal</th><td>Parivaar hall mein bikhra</td><td>Koi bhi likhne se pehle saari seat check karo; koi fail ho to rollback</td></tr><tr><th scope="row">Unknown seat code <code>B9</code></th><td>Bhoot seat ban jaati hai</td><td>Show ke seat map mein dekho; na mile matlab mana</td></tr><tr><th scope="row">Server ke clock alag-alag</th><td>Hold jaldi ya der se expire</td><td>Expiry check ke liye ek time source (database clock)</td></tr></tbody></table></div>
+<h3 id="hi-extensibility-bina-over-engineering-ke"><a href="#hi-extensibility-bina-over-engineering-ke" tabindex="-1">Extensibility, bina over-engineering ke</a></h3>
+<p>Premium show ke liye alag TTL: TTL ko parameter bana ke bhejo, nayi class mat banao. Price wali seat category: <code>Seat</code> pe price field jod do. Cancellation: BOOKED → AVAILABLE, refund rule ek method mein. Abhi kya nahi banana: recommendation engine, dynamic pricing, ya intezaar karne walon ki queue. Waitlist tab jodo jab product sach mein woh deta ho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Neha <code>A1</code> book karti hai. Ravi usi seat pe kya sunega? Dono lines output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>BookSeat.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> MovieSeat {
+<p>Seat <code>A1</code>: Neha minute 0 pe 10 minute TTL ke saath hold karti hai, Ravi minute 2 pe koshish karta hai, Neha minute 5 pe confirm karti hai, Ravi minute 6 pe phir koshish karta hai. Seat <code>A2</code>: Ravi minute 0 pe hold karta hai lekin minute 11 pe confirm karta hai, phir Neha minute 11 pe hold karti hai. Output se pehle saari chhah line guess karo.</p>
+<figure class="code"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Seat {
     <span class="tok-k">final</span> String code;
-    <span class="tok-k">boolean</span> booked;
+    String state = <span class="tok-s">&quot;AVAILABLE&quot;</span>; <span class="tok-c">// AVAILABLE, HELD, BOOKED</span>
+    String holder;
+    <span class="tok-k">int</span> expiryMinute;
 
-    MovieSeat(String code) {
+    Seat(String code) {
         <span class="tok-k">this</span>.code = code;
     }
 
-    String book(String user) {
-        <span class="tok-k">if</span> (booked) {
+    <span class="tok-k">synchronized</span> String hold(String user, <span class="tok-k">int</span> now) {
+        <span class="tok-k">if</span> (state.equals(<span class="tok-s">&quot;BOOKED&quot;</span>)) {
             <span class="tok-k">return</span> code + <span class="tok-s">&quot; taken&quot;</span>;
         }
-        booked = <span class="tok-l">true</span>;
-        <span class="tok-k">return</span> code + <span class="tok-s">&quot; booked for &quot;</span> + user;
+        <span class="tok-k">if</span> (state.equals(<span class="tok-s">&quot;HELD&quot;</span>) &amp;&amp; now &lt; expiryMinute) {
+            <span class="tok-k">return</span> code + <span class="tok-s">&quot; held by &quot;</span> + holder;
+        }
+        <span class="tok-c">// AVAILABLE, or HELD but expired: claim it.</span>
+        state = <span class="tok-s">&quot;HELD&quot;</span>;
+        holder = user;
+        expiryMinute = now + <span class="tok-n">10</span>;
+        <span class="tok-k">return</span> code + <span class="tok-s">&quot; held for &quot;</span> + user + <span class="tok-s">&quot; till &quot;</span> + expiryMinute;
+    }
+
+    <span class="tok-k">synchronized</span> String confirm(String user, <span class="tok-k">int</span> now) {
+        <span class="tok-k">if</span> (state.equals(<span class="tok-s">&quot;HELD&quot;</span>) &amp;&amp; holder.equals(user) &amp;&amp; now &lt; expiryMinute) {
+            state = <span class="tok-s">&quot;BOOKED&quot;</span>;
+            <span class="tok-k">return</span> code + <span class="tok-s">&quot; booked for &quot;</span> + user;
+        }
+        <span class="tok-k">if</span> (state.equals(<span class="tok-s">&quot;HELD&quot;</span>) &amp;&amp; now &gt;= expiryMinute) {
+            state = <span class="tok-s">&quot;AVAILABLE&quot;</span>;
+            holder = <span class="tok-l">null</span>;
+            <span class="tok-k">return</span> code + <span class="tok-s">&quot; expired for &quot;</span> + user;
+        }
+        <span class="tok-k">return</span> code + <span class="tok-s">&quot; cannot confirm for &quot;</span> + user;
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> BookSeat {
+<span class="tok-k">public</span> <span class="tok-k">class</span> SeatHold {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Book seat A1 for Neha. A second book on A1 is refused.</span>
-        MovieSeat seat = <span class="tok-k">new</span> MovieSeat(<span class="tok-s">&quot;A1&quot;</span>);
-        System.out.println(seat.book(<span class="tok-s">&quot;Neha&quot;</span>));
-        System.out.println(seat.book(<span class="tok-s">&quot;Ravi&quot;</span>));
+        Seat a1 = <span class="tok-k">new</span> Seat(<span class="tok-s">&quot;A1&quot;</span>);
+        System.out.println(a1.hold(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-n">0</span>));
+        System.out.println(a1.hold(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">2</span>));
+        System.out.println(a1.confirm(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-n">5</span>));
+        System.out.println(a1.hold(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">6</span>));
+        Seat a2 = <span class="tok-k">new</span> Seat(<span class="tok-s">&quot;A2&quot;</span>);
+        System.out.println(a2.hold(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">0</span>));
+        System.out.println(a2.confirm(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">11</span>));
+        System.out.println(a2.hold(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-n">11</span>));
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A1 booked for Neha
-A1 taken</code></pre></figure>
-<p>Pehli call flag false paati hai, use true karti hai, aur Neha ka naam sirf is string mein hai. Doosri call flag true paati hai. Line <code>A1 taken</code> hai. Ravi store nahi hota. Flag wapas false nahi hota.</p>
-<p>Hall mein <code>A1</code> aur <code>A2</code> hain. <code>B9</code> nahi hai. Teen lines kya hongi? Output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>OneSeat.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> SmallHall {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> java.util.Map&lt;String, String&gt; seats = <span class="tok-k">new</span> java.util.LinkedHashMap&lt;&gt;();
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A1 held for Neha till 10
+A1 held by Neha
+A1 booked for Neha
+A1 taken
+A2 held for Ravi till 10
+A2 expired for Ravi
+A2 held for Neha till 21</code></pre></figure>
+<p>Line by line: Neha ka hold expiry 0 + 10 = 10 set karta hai. Ravi minute 2 pe HELD paata hai aur 2 &lt; 10 hai, isliye woh mana sunta hai aur kuch nahi badalta. Neha minute 5 pe, expiry se pehle, confirm karti hai, isliye seat BOOKED ho jaati hai. Ravi minute 6 pe ab <code>taken</code> sunta hai, <code>held by</code> se alag mana, kyunki booked final hai. <code>A2</code> pe Ravi minute 11 pe confirm karta hai, lekin 11 &gt;= 10 hai, isliye hold expired hai, seat AVAILABLE pe wapas aati hai, aur Neha use turant 11 + 10 = 21 tak hold kar sakti hai.</p>
+<p>Ab kai seat ek saath. Neha <code>A1</code> aur <code>A2</code> hold karti hai. Ravi <code>A2</code> aur <code>A3</code> ek saath maangta hai. Phir Ravi <code>A3</code> akeli maangta hai, aur <code>B9</code> maangta hai. Chaar line guess karo, khaaskar yeh ki Ravi ki fail hui group request mein <code>A3</code> ka kya hota hai.</p>
+<figure class="code"><figcaption><span>HoldMany.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<span class="tok-k">import</span> java.util.Map;
 
-    SmallHall() {
-        seats.put(<span class="tok-s">&quot;A1&quot;</span>, <span class="tok-s">&quot;free&quot;</span>);
-        seats.put(<span class="tok-s">&quot;A2&quot;</span>, <span class="tok-s">&quot;free&quot;</span>);
+<span class="tok-k">class</span> Show {
+    <span class="tok-k">final</span> Map&lt;String, String&gt; holderBySeat = <span class="tok-k">new</span> LinkedHashMap&lt;&gt;();
+
+    <span class="tok-k">void</span> addSeat(String code) {
+        holderBySeat.put(code, <span class="tok-l">null</span>); <span class="tok-c">// null means free</span>
     }
 
-    String book(String code, String user) {
-        <span class="tok-k">if</span> (!seats.containsKey(code)) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;no seat &quot;</span> + code;
+    <span class="tok-c">// All-or-nothing: check every seat first, then write every seat.</span>
+    <span class="tok-k">synchronized</span> String holdAll(String user, String... codes) {
+        <span class="tok-k">for</span> (String code : codes) {
+            <span class="tok-k">if</span> (!holderBySeat.containsKey(code)) {
+                <span class="tok-k">return</span> <span class="tok-s">&quot;no seat &quot;</span> + code;
+            }
+            <span class="tok-k">if</span> (holderBySeat.get(code) != <span class="tok-l">null</span>) {
+                <span class="tok-k">return</span> code + <span class="tok-s">&quot; taken, nothing held for &quot;</span> + user;
+            }
         }
-        <span class="tok-k">if</span> (!<span class="tok-s">&quot;free&quot;</span>.equals(seats.get(code))) {
-            <span class="tok-k">return</span> code + <span class="tok-s">&quot; taken&quot;</span>;
+        <span class="tok-k">for</span> (String code : codes) {
+            holderBySeat.put(code, user);
         }
-        seats.put(code, user);
-        <span class="tok-k">return</span> code + <span class="tok-s">&quot; &quot;</span> + user;
+        <span class="tok-k">return</span> <span class="tok-s">&quot;held &quot;</span> + String.join(<span class="tok-s">&quot;,&quot;</span>, codes) + <span class="tok-s">&quot; for &quot;</span> + user;
     }
 
-    String row() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;A1=&quot;</span> + seats.get(<span class="tok-s">&quot;A1&quot;</span>) + <span class="tok-s">&quot; A2=&quot;</span> + seats.get(<span class="tok-s">&quot;A2&quot;</span>);
+    String status(String code) {
+        String holder = holderBySeat.get(code);
+        <span class="tok-k">return</span> code + <span class="tok-s">&quot; &quot;</span> + (holder == <span class="tok-l">null</span> ? <span class="tok-s">&quot;free&quot;</span> : <span class="tok-s">&quot;held by &quot;</span> + holder);
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> OneSeat {
+<span class="tok-k">public</span> <span class="tok-k">class</span> HoldMany {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// One seat is booked. The neighbour stays free. An unknown code is refused.</span>
-        SmallHall hall = <span class="tok-k">new</span> SmallHall();
-        System.out.println(hall.book(<span class="tok-s">&quot;A1&quot;</span>, <span class="tok-s">&quot;Neha&quot;</span>));
-        System.out.println(hall.row());
-        System.out.println(hall.book(<span class="tok-s">&quot;B9&quot;</span>, <span class="tok-s">&quot;Ravi&quot;</span>));
+        Show show = <span class="tok-k">new</span> Show();
+        show.addSeat(<span class="tok-s">&quot;A1&quot;</span>);
+        show.addSeat(<span class="tok-s">&quot;A2&quot;</span>);
+        show.addSeat(<span class="tok-s">&quot;A3&quot;</span>);
+        System.out.println(show.holdAll(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-s">&quot;A1&quot;</span>, <span class="tok-s">&quot;A2&quot;</span>));
+        System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;A2&quot;</span>, <span class="tok-s">&quot;A3&quot;</span>));
+        System.out.println(show.status(<span class="tok-s">&quot;A3&quot;</span>));
+        System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;A3&quot;</span>));
+        System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;B9&quot;</span>));
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A1 Neha
-A1=Neha A2=free
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>held A1,A2 for Neha
+A2 taken, nothing held for Ravi
+A3 free
+held A3 for Ravi
 no seat B9</code></pre></figure>
-<p><code>A1</code> ki value <code>free</code> thi, ab <code>Neha</code> hai. Return <code>A1 Neha</code> hai. <code>row</code> <code>A2</code> ko nahi chhuta, isliye <code>free</code> rehta hai. <code>B9</code> key nahi hai. Method put nahi karta. Line <code>no seat B9</code> hai. Map ka size ab bhi <code>2</code> hai.</p>
-<p>Khud try karo. Hall pe <code>A1</code> Neha ke paas hai. <code>book(&quot;A1&quot;, &quot;Ravi&quot;)</code> kya return karega?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>A1 taken</code>. Value <code>Neha</code> hai, <code>&quot;free&quot;</code> nahi. <code>put</code> nahi hota. Ravi <code>A1</code> ka holder nahi banta. <code>A2</code> is call se nahi badalta. <code>no seat</code> tab hota jab key missing ho. <code>A1</code> missing nahi hai.</p></div></details>
+<p>Doosri line poora sabak hai. Ravi ki group request <code>A2</code> pe fail hoti hai, aur kyunki check loop koi bhi write loop shuru hone se pehle khatm ho jaata hai, <code>A3</code> ko haath hi nahi laga — teesri line saabit karti hai ki woh abhi bhi free hai. Agar code har seat ko check karte-karte likhta jaata, to Ravi fail hui request se chupchaap <code>A3</code> ka maalik ban jaata. Aakhir mein <code>B9</code> ko <code>no seat</code> mana milta hai, kyunki map lookup fail hota hai; seat book karne ki koshish use kabhi banati nahi.</p>
+<p>Khud try karo. Seat Neha ke liye minute 10 tak HELD hai. Exactly minute 10 pe Ravi use hold karne ki koshish karta hai. Held ya mana, aur kaun sa comparison faisla karta hai?</p>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Ravi ko hold milta hai, minute 20 tak. Mana ki shart <code>now &lt; expiryMinute</code> hai, aur 10 &lt; 10 false hai, isliye purana hold apne expiry minute pe expired maana jaata hai. Boundary ka faisla likhna aur test karna chahiye, kyunki &quot;till 10&quot; do tareeke se padha ja sakta hai; yeh code use &quot;minute 10 se free&quot; padhta hai.</p></div></details>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Doosri book pe naam replace kar dena. <code>taken</code> purana holder chhodta hai.</li><li><code>B9</code> missing hone pe <code>put</code> kar dena. Galat code nayi seat ban jaata hai.</li><li>Boolean aur naam dono rakhna, jo alag ho sakein. Map ek value rakhta hai.</li><li><code>taken</code> aur <code>no seat</code> ko ek shabd bana dena. Ek seat thi, doosri thi hi nahi.</li><li><code>row</code> ko sirf booked seat dikhana. Sample <code>A2=free</code> bhi bolta hai.</li></ul>
+<ul><li>&quot;Free&quot; padhna aur &quot;booked&quot; likhna do step mein, taaki dono user read pass karke seat oversell kar dein.</li><li>Group request mein seat ek-ek karke hold karna, aur baad wali seat fail ho to aadha held group chhod dena.</li><li>Hold pe TTL na hona, taaki chhode hue payment seat hamesha ke liye rok dein.</li><li>Expiry aur holder dobara check kiye bina confirm karna, taaki der se aaya ya galat user seat book kar le.</li><li>Poore payment ke dauraan lock pakde rehna, har doosre user ko minute tak rokna.</li><li>Unknown code book ho to seat bana dena, use mana karne ki jagah.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Ek seat.</strong> <code>MovieSeat</code> pehli book pe flag true karta hai. Doosri <code>A1 taken</code> hai.</li><li><strong>Naam.</strong> Neha sirf pehli return string mein hai. Boolean use baad mein nahi rakhta.</li><li><strong>Hall.</strong> <code>A1</code> <code>Neha</code> banta hai. <code>A2</code> <code>free</code> rehta hai. Row <code>A1=Neha A2=free</code> hai.</li><li><strong>Missing.</strong> <code>B9</code> <code>no seat B9</code> hai. <code>book</code> nayi key insert nahi karta.</li><li><strong>Ek value.</strong> Map <code>free</code> ya naam rakhta hai, taaki flag aur naam alag na hon.</li></ul>
-<p>Agla chapter Ek lift hai, jahan floor range ke bahar ka press reject hota hai.</p>
+<ul><li><strong>Pehle state machine.</strong> AVAILABLE → HELD → BOOKED, expiry pe HELD → AVAILABLE. BOOKED pe seedha jump nahi.</li><li><strong>Har hold pe TTL.</strong> Yahan das minute; expiry hold aur confirm ke andar lazily check hoti hai.</li><li><strong>Atomic claim.</strong> Check-and-write ek step mein, ya ek conditional update jisme rows changed verify ho.</li><li><strong>All-or-nothing group.</strong> Koi bhi seat likhne se pehle har seat check karo.</li><li><strong>Mana bhi jawab hai.</strong> <code>held by</code>, <code>taken</code>, <code>expired</code>, aur <code>no seat</code> har ek user ko batata hai ki aage kya kare.</li></ul>
+<p>Agla chapter elevator hai, jahan hilne wali cheez seat nahi cabin hai, aur request ki queue tay karti hai ki woh kahan jaayegi.</p>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>MovieSeat</code> pe Neha ke baad aap object se naam kaise padhoge? Kyun nahi padh sakte?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Padh nahi sakte. <code>booked</code> sirf true hai. <code>Neha</code> field mein likha nahi gaya. Woh pehli return string mein tha, aur woh string store nahi hui. Doosri call <code>A1 taken</code> deti hai, bina kisi naam ke. Naam chahiye ho to hall wali map value use karo, jahan <code>A1</code> ki value <code>Neha</code> rehti hai.</p></div></details>
-<ol start="2"><li><code>SmallHall</code> pe <code>book(&quot;A2&quot;, &quot;Ravi&quot;)</code> <code>A1</code> Neha ke baad kya karega, aur <code>row</code> kya hogi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Return <code>A2 Ravi</code> hai. <code>A2</code> ki value <code>free</code> thi, isliye <code>put</code> use <code>Ravi</code> kar deta hai. <code>A1</code> <code>Neha</code> rehti hai. <code>row</code> <code>A1=Neha A2=Ravi</code> hogi. <code>B9</code> jaisa missing code yeh nahi hai. <code>A2</code> constructor mein thi.</p></div></details>
+<ol><li>Seat <code>C1</code> Asha ke liye minute 15 tak HELD hai. Asha minute 15 pe confirm karti hai. Booked ya expired? Minute 14 pe confirm kare to?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Minute 15 pe confirm expired banke fail hota hai, kyunki safalta ki shart ko <code>now &lt; expiryMinute</code> chahiye aur 15 &lt; 15 false hai. Minute 14 pe 14 &lt; 15 true hai aur Asha holder hai, isliye seat BOOKED ho jaati hai. Ek minute faisla karta hai, isliye boundary ka rule requirements mein hona chahiye, andaze mein nahi.</p></div></details>
+<ol start="2"><li>Show mein seats <code>A1</code>, <code>A2</code>, <code>A3</code> hain, sab free. Meera ek request mein <code>A1</code>, <code>A2</code>, <code>A3</code> hold karti hai. Kabir phir ek request mein <code>A3</code>, <code>A1</code> maangta hai. Kabir kya sunta hai, aur uske liye kya held hai?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Woh sunta hai ki <code>A3</code> taken hai aur uske liye kuch held nahi hai. Check loop pehle <code>A3</code> pe takraata hai, Meera ka hold paata hai, aur koi write se pehle laut jaata hai, isliye <code>A1</code> ko bhi haath nahi lagta. Kabir ke liye kuch held nahi hai; group request kabhi aadha hold peeche nahi chhodti.</p></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Doosri book taken kyun hai?</summary><div class="qa__a prose"><p><code>MovieSeat</code> ka <code>booked</code> pehli call pe true ho jaata hai. Doosri call, Ravi ki, flag true paati hai aur <code>A1 taken</code> return karti hai. <code>booked = true</code> us branch mein hai hi nahi. Naam replace nahi hota, kyunki naam field hai hi nahi. Hall pe bhi rule wahi hai: value <code>free</code> na ho to <code>taken</code>, aur <code>put</code> nahi hota.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>B9 taken kyun nahi hai?</summary><div class="qa__a prose"><p><code>taken</code> ka matlab seat maujood thi aur koi use le chuka hai. <code>B9</code> constructor mein put hi nahi hui. <code>containsKey</code> false hai, isliye line <code>no seat B9</code> hai. <code>book</code> us branch pe <code>put</code> nahi karta. Missing ko taken kehoge to galat code asli seat ban jaayegi. Dono refusals alag hain.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Boolean aur map value mein kya farak hai?</summary><div class="qa__a prose"><p>Boolean sirf booked ya nahi kehta. Neha ka naam pehli string ke baad gayab hai. Map ki value <code>free</code> se shuru hoti hai aur book pe insaan ka naam ban jaati hai. <code>row</code> <code>A1=Neha A2=free</code> print kar sakti hai. Boolean aur naam alag fields hon to ek true ho sakta hai jab naam null ho. Ek value woh split nahi karti.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>A2 free kyun rehti hai jab A1 book ho?</summary><div class="qa__a prose"><p><code>book</code> sirf us key ko <code>put</code> karta hai jo argument mein aayi. <code>A1</code> <code>Neha</code> banti hai. <code>A2</code> ki value <code>free</code> rehti hai, kyunki us key pe koi call nahi hui. <code>row</code> dono keys ko alag padhta hai. Ek seat ki booking padosi ko nahi chhuti. <code>B9</code> is row mein hai hi nahi, kyunki woh key bani nahi.</p></div></details></div>
+<details class="note qa" id="hi-q1"><summary>Ek seat do baar bikne se kaise rokoge?</summary><div class="qa__a prose"><p>Claim atomic hona chahiye. Ek program mein check-and-write ke aas-paas <code>synchronized</code>. Server ke paar, ek conditional update jo sirf un seats ko badle jo abhi bhi AVAILABLE hain ya expired-HELD hain, phir verify karo ki badli rows maangi seats ke barabar hain; warna rollback. Ek line mein bolo: &quot;Free padh ke booked likhna do step mein kabhi mat karo.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Seedha book karne ki jagah TTL wala hold kyun?</summary><div class="qa__a prose"><p>Payment mein minute lagte hain, aur un minute mein seat doosre khariddaaron se surakshit rehni chahiye lekin payment fail ho to hamesha ke liye kho bhi nahi jaani chahiye. Hold khariddaar ko sahi window deta hai, aur TTL chhodi hui seat ko bikri pe wapas laata hai. Bahut lambi TTL hall ko full dikhaati hai; bahut chhoti payment ko jaldi mein daalti hai. Das minute product ka faisla hai, aur main use waisa hi bolunga.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Group ko chaar seat ek saath chahiye. Ek taken hai. Kya hota hai?</summary><div class="qa__a prose"><p>Kuch held nahi hota. Main chaaron seat pehle check karta hoon aur tabhi likhta hoon jab chaaron pass hon, ek atomic step ke andar. Aadha hold group ko baant deta hai aur woh seat rok deta hai jo woh shayad use bhi na karein. User sunta hai kaun si seat fail hui aur phir chun sakta hai.</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Payment safal hua lekin confirm se pehle hold expire ho gaya. Ab kya?</summary><div class="qa__a prose"><p>Confirm fail hona chahiye, kyunki seat shayad pehle se kisi aur ki hai; phir bhi book karna oversell hoga. Design user ko automatic refund aur saaf message deta hai. Main is case ko design mein bolta hoon, yeh dikhawa karne ki jagah ki payment aur confirm ek hi pal hain.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
-      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../parking-lot/"><span>Pichla</span><strong>Parking lot</strong></a><a class="pager__next" href="../elevator/"><span>Agla</span><strong>Ek lift</strong></a></nav>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../parking-lot/"><span>Pichla</span><strong>Parking lot</strong></a><a class="pager__next" href="../elevator/"><span>Agla</span><strong>Elevator system</strong></a></nav>
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">Low Level Design &amp; Design Patterns</a> · Chapter 11 of 16</p>
-      <p class="lede">A1 is booked in Neha's name. Ravi hears taken. A2 stays free, and B9 is not a seat at all.</p>
+      <p class="lede">Seat states AVAILABLE, HELD, BOOKED: a hold with a TTL, expiry that frees the seat, and all-or-nothing holding of many seats without overselling.</p>
       <ul class="meta">
-        <li>7 min read</li>
-        <li><a class="tag" href="../../../search/?tag=booking">booking</a> <a class="tag" href="../../../search/?tag=seat">seat</a> <a class="tag" href="../../../search/?tag=hall">hall</a></li>
+        <li>10 min read</li>
+        <li><a class="tag" href="../../../search/?tag=booking">booking</a> <a class="tag" href="../../../search/?tag=seat">seat</a> <a class="tag" href="../../../search/?tag=hold">hold</a> <a class="tag" href="../../../search/?tag=ttl">ttl</a> <a class="tag" href="../../../search/?tag=oversell">oversell</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-boolean-only-refuses-it-does-not-store-the-name">A boolean only refuses, it does not store the name</a></li><li><a href="#en-the-map-keeps-free-or-a-name-in-one-value">The map keeps free or a name in one value</a></li><li><a href="#en-an-unknown-code-is-not-a-new-seat">An unknown code is not a new seat</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-and-the-seat-state-machine">Classes and the seat state machine</a></li><li><a href="#en-design-flow-hold-pay-confirm">Design flow: hold, pay, confirm</a></li><li><a href="#en-the-oversell-trap">The oversell trap</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>A theatre seat follows the same rule as a parking spot: it is either free or holds a single booking. The extra constraint here is that an invalid seat code must never be created on the fly just by trying to book it. Interviewers often ask why the second caller gets <code>taken</code>, why the neighboring seat stays unchanged, and why <code>B9</code> returns <code>no seat</code>. In real systems, the hall owns the seat map and an unknown code never inserts a new seat.</p>
+<p>On a Friday evening, thousands of people tap the same seat in the same minute. The system must give that seat to exactly one of them, let that person pay in peace for a few minutes, and take the seat back if payment never comes. Sell it twice and two families arrive for one chair. Hold it forever and the hall looks full while seats sit empty. Interviewers check whether your design handles both failures, not just the happy booking.</p>
+<p>Where you'll see this in a real job: tickets, hotel rooms, and appointment slots all use this hold-then-confirm pattern.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>Each seat is either free or booked under one person's name—the seat invariant. A second booking on the same seat returns <code>taken</code> without overwriting the existing holder, while any code missing from the hall map returns <code>no seat</code>.</p>
-<p>As a quick example, Neha books <code>A1</code>, Ravi receives <code>A1 taken</code>, <code>A2</code> stays <code>free</code>, and <code>B9</code> returns <code>no seat B9</code>.</p>
+<p>Think of a seat as a chair with a name card on it. Free chair: no card. When you tap the seat, your card goes on it for ten minutes — that is a <strong>hold</strong>, and the ten minutes are its <strong>TTL</strong> (time to live). Pay in time and the card becomes permanent: <strong>booked</strong>. Let the time run out and the card is removed: the seat is free again for the next person. One seat, one card, and the card always has an expiry time while payment is pending.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-a-boolean-only-refuses-it-does-not-store-the-name"><a href="#en-a-boolean-only-refuses-it-does-not-store-the-name" tabindex="-1">A boolean only refuses, it does not store the name</a></h3>
-<p><code>MovieSeat</code> holds a <code>code</code> and a <code>booked</code> boolean initialized to <code>false</code>. Calling <code>book(user)</code> checks <code>booked</code> first: if true, it returns <code>code + &quot; taken&quot;</code>; if false, it sets <code>booked = true</code> and returns <code>code + &quot; booked for &quot; + user</code>. Notice that the user's name is never stored as a field—it only appears in that first return string.</p>
-<p>In <code>main</code>, <code>book(&quot;Neha&quot;)</code> prints <code>A1 booked for Neha</code>, and the subsequent <code>book(&quot;Ravi&quot;)</code> sees <code>booked == true</code> and prints <code>A1 taken</code>. Neither Ravi's nor Neha's name is saved on the object, because <code>booked</code> only tracks whether a second booking must be refused, not who owns the seat. Because this class has no unbook method to reset <code>booked</code> to <code>false</code>, any later booking on <code>A1</code> will continue to be refused.</p>
-<h3 id="en-the-map-keeps-free-or-a-name-in-one-value"><a href="#en-the-map-keeps-free-or-a-name-in-one-value" tabindex="-1">The map keeps free or a name in one value</a></h3>
-<p><code>SmallHall</code> stores seats in a <code>LinkedHashMap</code> initialized with <code>&quot;A1&quot; -&gt; &quot;free&quot;</code> and <code>&quot;A2&quot; -&gt; &quot;free&quot;</code> (and no <code>&quot;B9&quot;</code>). Inside <code>book(code, user)</code>, it checks <code>containsKey(code)</code> first: if missing, it returns <code>&quot;no seat &quot; + code</code> without modifying the map; if present and the value is not <code>&quot;free&quot;</code>, it returns <code>code + &quot; taken&quot;</code>; otherwise it calls <code>seats.put(code, user)</code> and returns <code>code + &quot; &quot; + user</code>.</p>
-<p>Tracing <code>main</code>: <code>book(&quot;A1&quot;, &quot;Neha&quot;)</code> updates <code>A1</code> to <code>&quot;Neha&quot;</code> and prints <code>A1 Neha</code>, so <code>row()</code> prints <code>A1=Neha A2=free</code>. Next, <code>book(&quot;B9&quot;, &quot;Ravi&quot;)</code> hits the missing-key check and prints <code>no seat B9</code> without adding <code>B9</code> to the map, while <code>A2</code> remains <code>free</code>.</p>
-<p>Using a single string value (<code>&quot;free&quot;</code> or the holder's name) avoids split state: separate <code>booked</code> and <code>name</code> fields can drift out of sync (<code>booked == true</code> with <code>name == null</code>), whereas one map entry is always either <code>&quot;free&quot;</code> or a person's name. <code>LinkedHashMap</code> preserves insertion order, and <code>row()</code> reads <code>&quot;A1&quot;</code> and <code>&quot;A2&quot;</code> directly by key so the output order is deterministic.</p>
-<h3 id="en-an-unknown-code-is-not-a-new-seat"><a href="#en-an-unknown-code-is-not-a-new-seat" tabindex="-1">An unknown code is not a new seat</a></h3>
-<p>Checking <code>containsKey</code> first keeps <code>no seat</code> and <code>taken</code> cleanly separated. <code>B9</code> is not <code>taken</code>—<code>taken</code> means a valid seat already has a booking, whereas <code>B9</code> never existed in the hall. Calling <code>put</code> on an unknown code would silently invent new seats, violating the invariant that the hall's seat list is fixed by the constructor.</p>
-<p>Trying to book <code>A1</code> a second time on <code>SmallHall</code> would return <code>A1 taken</code> because <code>&quot;free&quot;.equals(&quot;Neha&quot;)</code> is false. Together, <code>MovieSeat</code> isolates the boolean refusal while <code>SmallHall</code> models the neighbor seat and unknown-code check—in an interview, state both clearly: an already-booked seat returns <code>taken</code>, and an unknown code returns <code>no seat</code>.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Boolean flag</th><th scope="col">Map value</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Booked or not, the name is not stored</td><td><code>free</code> or the person's name</td></tr><tr><th scope="row">Syntax</th><td><code>booked = true</code></td><td><code>seats.put(code, user)</code></td></tr><tr><th scope="row">When to use</th><td>One seat only refuses a second book</td><td>The hall must show the name and the neighbour</td></tr><tr><th scope="row">Speed or memory</th><td>One boolean</td><td>One lookup, one string</td></tr><tr><th scope="row">Common pitfall</th><td>You cannot print the name later</td><td>A missing key gets a new seat <code>put</code></td></tr></tbody></table></div>
-<p>Pick the boolean when one seat only needs a refusal. Pick the map when the hall needs the name, the neighbour, and <code>no seat</code>. Do not <code>put</code> <code>B9</code>.</p>
+<h3 id="en-requirements-first"><a href="#en-requirements-first" tabindex="-1">Requirements first</a></h3>
+<ul><li>A show has seats with codes like <code>A1</code>, <code>A2</code>. An unknown code like <code>B9</code> is refused; it never creates a seat.</li><li>A user holds one or more seats, pays, then confirms. Holding many seats is all-or-nothing: either every seat is held, or none is.</li><li>A hold expires after a fixed TTL, say 10 minutes. After expiry the seat can be held by someone else.</li><li>The same seat is never sold to two users, even when both tap at the same moment.</li><li>Only the holder can confirm the hold, and only before it expires.</li></ul>
+<p>Out of scope: payment gateway internals, refunds, and seat recommendations. The payment result arrives as success or failure; this design reacts to it.</p>
+<h3 id="en-classes-and-the-seat-state-machine"><a href="#en-classes-and-the-seat-state-machine" tabindex="-1">Classes and the seat state machine</a></h3>
+<figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Show     1 ---- * Seat
+Seat     code, state, holder, holdExpiryMinute
+Booking  user, seats, state (held / confirmed / expired)
+Show     hold(user, codes, now) -&gt; held or refused
+         confirm(user, codes, now) -&gt; booked or expired</code></pre></figure>
+<p>The heart is the seat's state machine. Write it as a table before you write code:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Current state</th><th scope="col">Event</th><th scope="col">Next state</th><th scope="col">Who may do it</th></tr></thead><tbody><tr><th scope="row">AVAILABLE</th><td>hold</td><td>HELD</td><td>Any user</td></tr><tr><th scope="row">HELD</th><td>confirm before expiry</td><td>BOOKED</td><td>Only the holder</td></tr><tr><th scope="row">HELD</th><td>clock passes expiry</td><td>AVAILABLE</td><td>The system, lazily or by a sweeper</td></tr><tr><th scope="row">HELD</th><td>hold by another user</td><td>HELD (unchanged)</td><td>Nobody; refused</td></tr><tr><th scope="row">BOOKED</th><td>hold or confirm</td><td>BOOKED (unchanged)</td><td>Nobody; refused</td></tr></tbody></table></div>
+<p>Notice there is no direct AVAILABLE → BOOKED jump in this design. Every booking passes through HELD, because payment takes time and the seat must be protected during that time. Also notice expiry is an event like any other: a HELD seat whose expiry has passed is treated as AVAILABLE, whether a background job cleaned it or the next request notices it first. That second style is called lazy expiry, and the first program uses it: the check <code>now &gt;= expiry</code> runs inside <code>hold</code> and <code>confirm</code>.</p>
+<h3 id="en-design-flow-hold-pay-confirm"><a href="#en-design-flow-hold-pay-confirm" tabindex="-1">Design flow: hold, pay, confirm</a></h3>
+<p>Hold first checks every requested seat: exists, and is AVAILABLE or an expired HELD. Only when all checks pass does it write the holder and expiry on all seats. Checking all before writing any is what makes the hold atomic in one program; the <code>synchronized</code> keyword makes sure two users do not interleave their checks and writes. Confirm then checks holder and expiry again, because time may have run out while payment was in progress. If confirm arrives late, it fails and the seats are released — the user paid for nothing, so the payment side must refund; naming that duty is part of the design.</p>
+<h3 id="en-the-oversell-trap"><a href="#en-the-oversell-trap" tabindex="-1">The oversell trap</a></h3>
+<p>The classic bug: read seat as free, then write booked, as two separate steps. Two users both read free, both write, both get confirmation. The cure is the same as the parking lot: check-and-claim as one atomic step. In one Java program that is <code>synchronized</code>. Across many servers it is one conditional update in the database — update the seat only where its state is still AVAILABLE (or HELD with expiry in the past) — and then verify the number of rows changed equals the number of seats requested. If fewer rows changed, someone else won a seat; roll back the rest.</p>
+<h3 id="en-trade-offs"><a href="#en-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Hold with TTL</th><th scope="col">Book immediately, refund on failure</th><th scope="col">Pessimistic lock</th><th scope="col">Optimistic version check</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Reserve, pay, confirm</td><td>Sell first, undo later</td><td>Lock seat rows while deciding</td><td>Write only if version unchanged</td></tr><tr><th scope="row">Syntax</th><td>state + expiry fields</td><td>booked flag + refund flow</td><td><code>synchronized</code> / row lock</td><td><code>WHERE version = ?</code></td></tr><tr><th scope="row">When to use</th><td>Payment takes minutes</td><td>Free or instant payment</td><td>One program, short critical section</td><td>Many servers, low clash rate</td></tr><tr><th scope="row">Speed or memory</th><td>Seats blocked during TTL</td><td>Refund and anger on clash</td><td>Others wait</td><td>Retry on clash</td></tr><tr><th scope="row">Common pitfall</th><td>TTL too long, hall looks full</td><td>Double-sold seat reaches the hall</td><td>Holding lock during payment</td><td>Forgetting to check rows changed</td></tr></tbody></table></div>
+<p>Pick hold-with-TTL and an atomic claim. Keep the lock only around check-and-write, never around the payment call; a lock held for minutes blocks everyone.</p>
+<h3 id="en-failure-modes"><a href="#en-failure-modes" tabindex="-1">Failure modes</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">What breaks</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Two users hold the same seat</th><td>Oversell, two confirmations</td><td>Atomic check-and-claim; verify rows changed</td></tr><tr><th scope="row">Hold never expires</th><td>Seat blocked forever, hall looks full</td><td>TTL on every hold; lazy expiry plus a sweeper job</td></tr><tr><th scope="row">Confirm after expiry</th><td>Paid user has no seat</td><td>Confirm checks expiry; payment side refunds automatically</td></tr><tr><th scope="row">Half of a group hold succeeds</th><td>Family split across the hall</td><td>Check all seats before writing any; roll back on any failure</td></tr><tr><th scope="row">Unknown seat code <code>B9</code></th><td>Phantom seat created</td><td>Look up in the show's seat map; missing means refuse</td></tr><tr><th scope="row">Clock differs between servers</th><td>Hold expires early or late</td><td>Use one time source (database clock) for expiry checks</td></tr></tbody></table></div>
+<h3 id="en-extensibility-without-over-engineering"><a href="#en-extensibility-without-over-engineering" tabindex="-1">Extensibility, without over-engineering</a></h3>
+<p>Different TTL for premium shows: pass TTL as a parameter, not a new class. Seat categories with prices: add a price field on <code>Seat</code>. Cancellation: BOOKED → AVAILABLE with a refund rule in one method. What not to build yet: a recommendation engine, dynamic pricing, or a queue of waiting users. Add a waitlist only when the product truly offers one.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>Neha books <code>A1</code>. What will Ravi hear on that same seat? Guess both lines before the output.</p>
-<figure class="code"><figcaption><span>BookSeat.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> MovieSeat {
+<p>Seat <code>A1</code>: Neha holds at minute 0 with a 10-minute TTL, Ravi tries at minute 2, Neha confirms at minute 5, Ravi tries again at minute 6. Seat <code>A2</code>: Ravi holds at minute 0 but confirms at minute 11, then Neha holds at minute 11. Guess all six lines before the output.</p>
+<figure class="code"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Seat {
     <span class="tok-k">final</span> String code;
-    <span class="tok-k">boolean</span> booked;
+    String state = <span class="tok-s">&quot;AVAILABLE&quot;</span>; <span class="tok-c">// AVAILABLE, HELD, BOOKED</span>
+    String holder;
+    <span class="tok-k">int</span> expiryMinute;
 
-    MovieSeat(String code) {
+    Seat(String code) {
         <span class="tok-k">this</span>.code = code;
     }
 
-    String book(String user) {
-        <span class="tok-k">if</span> (booked) {
+    <span class="tok-k">synchronized</span> String hold(String user, <span class="tok-k">int</span> now) {
+        <span class="tok-k">if</span> (state.equals(<span class="tok-s">&quot;BOOKED&quot;</span>)) {
             <span class="tok-k">return</span> code + <span class="tok-s">&quot; taken&quot;</span>;
         }
-        booked = <span class="tok-l">true</span>;
-        <span class="tok-k">return</span> code + <span class="tok-s">&quot; booked for &quot;</span> + user;
+        <span class="tok-k">if</span> (state.equals(<span class="tok-s">&quot;HELD&quot;</span>) &amp;&amp; now &lt; expiryMinute) {
+            <span class="tok-k">return</span> code + <span class="tok-s">&quot; held by &quot;</span> + holder;
+        }
+        <span class="tok-c">// AVAILABLE, or HELD but expired: claim it.</span>
+        state = <span class="tok-s">&quot;HELD&quot;</span>;
+        holder = user;
+        expiryMinute = now + <span class="tok-n">10</span>;
+        <span class="tok-k">return</span> code + <span class="tok-s">&quot; held for &quot;</span> + user + <span class="tok-s">&quot; till &quot;</span> + expiryMinute;
+    }
+
+    <span class="tok-k">synchronized</span> String confirm(String user, <span class="tok-k">int</span> now) {
+        <span class="tok-k">if</span> (state.equals(<span class="tok-s">&quot;HELD&quot;</span>) &amp;&amp; holder.equals(user) &amp;&amp; now &lt; expiryMinute) {
+            state = <span class="tok-s">&quot;BOOKED&quot;</span>;
+            <span class="tok-k">return</span> code + <span class="tok-s">&quot; booked for &quot;</span> + user;
+        }
+        <span class="tok-k">if</span> (state.equals(<span class="tok-s">&quot;HELD&quot;</span>) &amp;&amp; now &gt;= expiryMinute) {
+            state = <span class="tok-s">&quot;AVAILABLE&quot;</span>;
+            holder = <span class="tok-l">null</span>;
+            <span class="tok-k">return</span> code + <span class="tok-s">&quot; expired for &quot;</span> + user;
+        }
+        <span class="tok-k">return</span> code + <span class="tok-s">&quot; cannot confirm for &quot;</span> + user;
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> BookSeat {
+<span class="tok-k">public</span> <span class="tok-k">class</span> SeatHold {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Book seat A1 for Neha. A second book on A1 is refused.</span>
-        MovieSeat seat = <span class="tok-k">new</span> MovieSeat(<span class="tok-s">&quot;A1&quot;</span>);
-        System.out.println(seat.book(<span class="tok-s">&quot;Neha&quot;</span>));
-        System.out.println(seat.book(<span class="tok-s">&quot;Ravi&quot;</span>));
+        Seat a1 = <span class="tok-k">new</span> Seat(<span class="tok-s">&quot;A1&quot;</span>);
+        System.out.println(a1.hold(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-n">0</span>));
+        System.out.println(a1.hold(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">2</span>));
+        System.out.println(a1.confirm(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-n">5</span>));
+        System.out.println(a1.hold(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">6</span>));
+        Seat a2 = <span class="tok-k">new</span> Seat(<span class="tok-s">&quot;A2&quot;</span>);
+        System.out.println(a2.hold(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">0</span>));
+        System.out.println(a2.confirm(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">11</span>));
+        System.out.println(a2.hold(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-n">11</span>));
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A1 booked for Neha
-A1 taken</code></pre></figure>
-<p>The first call finds the flag false, sets it true, and the name Neha exists only in this string. The second call finds the flag true. The line is <code>A1 taken</code>. Ravi is not stored. The flag does not go back to false.</p>
-<p>The hall has <code>A1</code> and <code>A2</code>. It does not have <code>B9</code>. What are the three lines? Guess them before the output.</p>
-<figure class="code"><figcaption><span>OneSeat.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> SmallHall {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> java.util.Map&lt;String, String&gt; seats = <span class="tok-k">new</span> java.util.LinkedHashMap&lt;&gt;();
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A1 held for Neha till 10
+A1 held by Neha
+A1 booked for Neha
+A1 taken
+A2 held for Ravi till 10
+A2 expired for Ravi
+A2 held for Neha till 21</code></pre></figure>
+<p>Line by line: Neha's hold sets expiry 0 + 10 = 10. Ravi at minute 2 finds HELD and 2 &lt; 10, so he is refused and nothing changes. Neha confirms at minute 5, before expiry, so the seat becomes BOOKED. Ravi at minute 6 now hears <code>taken</code>, a different refusal from <code>held by</code>, because booked is final. On <code>A2</code>, Ravi confirms at minute 11, but 11 &gt;= 10, so the hold is expired, the seat returns to AVAILABLE, and Neha can hold it at once till 11 + 10 = 21.</p>
+<p>Now many seats at once. Neha holds <code>A1</code> and <code>A2</code>. Ravi asks for <code>A2</code> and <code>A3</code> together. Then Ravi asks for <code>A3</code> alone, and for <code>B9</code>. Guess the four lines, especially what happens to <code>A3</code> in Ravi's failed group request.</p>
+<figure class="code"><figcaption><span>HoldMany.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<span class="tok-k">import</span> java.util.Map;
 
-    SmallHall() {
-        seats.put(<span class="tok-s">&quot;A1&quot;</span>, <span class="tok-s">&quot;free&quot;</span>);
-        seats.put(<span class="tok-s">&quot;A2&quot;</span>, <span class="tok-s">&quot;free&quot;</span>);
+<span class="tok-k">class</span> Show {
+    <span class="tok-k">final</span> Map&lt;String, String&gt; holderBySeat = <span class="tok-k">new</span> LinkedHashMap&lt;&gt;();
+
+    <span class="tok-k">void</span> addSeat(String code) {
+        holderBySeat.put(code, <span class="tok-l">null</span>); <span class="tok-c">// null means free</span>
     }
 
-    String book(String code, String user) {
-        <span class="tok-k">if</span> (!seats.containsKey(code)) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;no seat &quot;</span> + code;
+    <span class="tok-c">// All-or-nothing: check every seat first, then write every seat.</span>
+    <span class="tok-k">synchronized</span> String holdAll(String user, String... codes) {
+        <span class="tok-k">for</span> (String code : codes) {
+            <span class="tok-k">if</span> (!holderBySeat.containsKey(code)) {
+                <span class="tok-k">return</span> <span class="tok-s">&quot;no seat &quot;</span> + code;
+            }
+            <span class="tok-k">if</span> (holderBySeat.get(code) != <span class="tok-l">null</span>) {
+                <span class="tok-k">return</span> code + <span class="tok-s">&quot; taken, nothing held for &quot;</span> + user;
+            }
         }
-        <span class="tok-k">if</span> (!<span class="tok-s">&quot;free&quot;</span>.equals(seats.get(code))) {
-            <span class="tok-k">return</span> code + <span class="tok-s">&quot; taken&quot;</span>;
+        <span class="tok-k">for</span> (String code : codes) {
+            holderBySeat.put(code, user);
         }
-        seats.put(code, user);
-        <span class="tok-k">return</span> code + <span class="tok-s">&quot; &quot;</span> + user;
+        <span class="tok-k">return</span> <span class="tok-s">&quot;held &quot;</span> + String.join(<span class="tok-s">&quot;,&quot;</span>, codes) + <span class="tok-s">&quot; for &quot;</span> + user;
     }
 
-    String row() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;A1=&quot;</span> + seats.get(<span class="tok-s">&quot;A1&quot;</span>) + <span class="tok-s">&quot; A2=&quot;</span> + seats.get(<span class="tok-s">&quot;A2&quot;</span>);
+    String status(String code) {
+        String holder = holderBySeat.get(code);
+        <span class="tok-k">return</span> code + <span class="tok-s">&quot; &quot;</span> + (holder == <span class="tok-l">null</span> ? <span class="tok-s">&quot;free&quot;</span> : <span class="tok-s">&quot;held by &quot;</span> + holder);
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> OneSeat {
+<span class="tok-k">public</span> <span class="tok-k">class</span> HoldMany {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// One seat is booked. The neighbour stays free. An unknown code is refused.</span>
-        SmallHall hall = <span class="tok-k">new</span> SmallHall();
-        System.out.println(hall.book(<span class="tok-s">&quot;A1&quot;</span>, <span class="tok-s">&quot;Neha&quot;</span>));
-        System.out.println(hall.row());
-        System.out.println(hall.book(<span class="tok-s">&quot;B9&quot;</span>, <span class="tok-s">&quot;Ravi&quot;</span>));
+        Show show = <span class="tok-k">new</span> Show();
+        show.addSeat(<span class="tok-s">&quot;A1&quot;</span>);
+        show.addSeat(<span class="tok-s">&quot;A2&quot;</span>);
+        show.addSeat(<span class="tok-s">&quot;A3&quot;</span>);
+        System.out.println(show.holdAll(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-s">&quot;A1&quot;</span>, <span class="tok-s">&quot;A2&quot;</span>));
+        System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;A2&quot;</span>, <span class="tok-s">&quot;A3&quot;</span>));
+        System.out.println(show.status(<span class="tok-s">&quot;A3&quot;</span>));
+        System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;A3&quot;</span>));
+        System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;B9&quot;</span>));
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A1 Neha
-A1=Neha A2=free
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>held A1,A2 for Neha
+A2 taken, nothing held for Ravi
+A3 free
+held A3 for Ravi
 no seat B9</code></pre></figure>
-<p>The value of <code>A1</code> was <code>free</code>, and now it is <code>Neha</code>. The return is <code>A1 Neha</code>. <code>row</code> does not touch <code>A2</code>, so it stays <code>free</code>. <code>B9</code> is not a key. The method does not put it. The line is <code>no seat B9</code>. The map size is still <code>2</code>.</p>
-<p>Try it yourself. On the hall, <code>A1</code> is already Neha's. What does <code>book(&quot;A1&quot;, &quot;Ravi&quot;)</code> return?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>A1 taken</code>. The value is <code>Neha</code>, not <code>&quot;free&quot;</code>. There is no <code>put</code>. Ravi does not become the holder of <code>A1</code>. <code>A2</code> does not change from this call. <code>no seat</code> happens when the key is missing. <code>A1</code> is not missing.</p></div></details>
+<p>The second line is the whole lesson. Ravi's group request fails on <code>A2</code>, and because the check loop finishes before any write loop starts, <code>A3</code> was never touched — the third line proves it is still free. If the code wrote each seat as it checked it, Ravi would silently own <code>A3</code> from a failed request. Finally <code>B9</code> is refused as <code>no seat</code>, because the map lookup fails; trying to book a seat never creates it.</p>
+<p>Try it yourself. A seat is HELD for Neha till minute 10. At minute 10 exactly, Ravi tries to hold it. Held or refused, and which comparison decides?</p>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Ravi gets the hold, till minute 20. The refusal condition is <code>now &lt; expiryMinute</code>, and 10 &lt; 10 is false, so the old hold counts as expired at its expiry minute. The boundary choice must be written down and tested, because &quot;till 10&quot; can be read two ways; this code reads it as &quot;free from minute 10&quot;.</p></div></details>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Replacing the name on the second book. <code>taken</code> leaves the old holder in place.</li><li>Calling <code>put</code> when <code>B9</code> is missing. A bad code becomes a new seat.</li><li>Keeping both a boolean and a name, which can drift apart. The map keeps one value.</li><li>Making <code>taken</code> and <code>no seat</code> the same word. One seat existed. The other never did.</li><li>Showing only the booked seat in <code>row</code>. The sample also says <code>A2=free</code>.</li></ul>
+<ul><li>Reading &quot;free&quot; and writing &quot;booked&quot; as two steps, so two users both pass the read and oversell the seat.</li><li>Holding seats one by one in a group request, leaving a half-held group when a later seat fails.</li><li>No TTL on holds, so abandoned payments block seats forever.</li><li>Confirming without re-checking expiry and holder, so a late or wrong user books the seat.</li><li>Keeping the lock during the whole payment, blocking every other user for minutes.</li><li>Creating a seat when an unknown code is booked, instead of refusing it.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>One seat.</strong> On <code>MovieSeat</code> the first book sets the flag true. The second line is <code>A1 taken</code>.</li><li><strong>Name.</strong> Neha exists only in the first return string. The boolean does not keep it later.</li><li><strong>Hall.</strong> <code>A1</code> becomes <code>Neha</code>. <code>A2</code> stays <code>free</code>. The row is <code>A1=Neha A2=free</code>.</li><li><strong>Missing.</strong> <code>B9</code> is <code>no seat B9</code>. <code>book</code> does not insert a new key.</li><li><strong>One value.</strong> The map holds <code>free</code> or a name, so a flag and a name cannot drift apart.</li></ul>
-<p>The next chapter is One lift, where a press outside the floor range is rejected.</p>
+<ul><li><strong>State machine first.</strong> AVAILABLE → HELD → BOOKED, with HELD → AVAILABLE on expiry. No direct jump to BOOKED.</li><li><strong>TTL on every hold.</strong> Ten minutes here; expiry is checked lazily inside hold and confirm.</li><li><strong>Atomic claim.</strong> Check-and-write in one step, or one conditional update with rows-changed verified.</li><li><strong>All-or-nothing groups.</strong> Check every seat before writing any seat.</li><li><strong>Refusals are answers.</strong> <code>held by</code>, <code>taken</code>, <code>expired</code>, and <code>no seat</code> each tell the user what to do next.</li></ul>
+<p>The next chapter is the elevator, where the moving part is not a seat but a cabin, and the queue of requests decides where it goes.</p>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>After Neha on a <code>MovieSeat</code>, how would you read the name back from the object? Why can you not?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>You cannot. <code>booked</code> is only true. <code>Neha</code> was never written into a field. It was in the first return string, and that string was not stored. The second call returns <code>A1 taken</code>, with no name. When you need the name, use the hall map, where the value of <code>A1</code> stays <code>Neha</code>.</p></div></details>
-<ol start="2"><li>On <code>SmallHall</code>, after <code>A1</code> is Neha, what does <code>book(&quot;A2&quot;, &quot;Ravi&quot;)</code> do, and what is <code>row</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The return is <code>A2 Ravi</code>. The value of <code>A2</code> was <code>free</code>, so <code>put</code> sets it to <code>Ravi</code>. <code>A1</code> stays <code>Neha</code>. <code>row</code> is <code>A1=Neha A2=Ravi</code>. This is not a missing code like <code>B9</code>. <code>A2</code> was in the constructor.</p></div></details>
+<ol><li>Seat <code>C1</code> is HELD for Asha till minute 15. Asha confirms at minute 15. Booked or expired? What if she confirms at minute 14?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>At minute 15 the confirm fails as expired, because the success condition needs <code>now &lt; expiryMinute</code> and 15 &lt; 15 is false. At minute 14, 14 &lt; 15 is true and Asha is the holder, so the seat becomes BOOKED. One minute decides, which is why the boundary rule belongs in the requirements, not in a guess.</p></div></details>
+<ol start="2"><li>A show has seats <code>A1</code>, <code>A2</code>, <code>A3</code>, all free. Meera holds <code>A1</code>, <code>A2</code>, <code>A3</code> in one request. Kabir then asks for <code>A3</code>, <code>A1</code> in one request. What does Kabir hear, and what is held for him?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>He hears that <code>A3</code> is taken and nothing is held for him. The check loop hits <code>A3</code> first, finds Meera's hold, and returns before any write, so <code>A1</code> is not touched either. Nothing is held for Kabir; a group request never leaves a partial hold behind.</p></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why is the second book taken?</summary><div class="qa__a prose"><p><code>MovieSeat</code>'s <code>booked</code> becomes true on the first call. The second call, Ravi's, finds the flag true and returns <code>A1 taken</code>. <code>booked = true</code> is not on that branch. The name is not replaced, because there is no name field. On the hall the rule is the same: if the value is not <code>free</code>, the result is <code>taken</code>, and there is no <code>put</code>.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why is B9 not taken?</summary><div class="qa__a prose"><p><code>taken</code> means the seat existed and someone already holds it. <code>B9</code> was never put in the constructor. <code>containsKey</code> is false, so the line is <code>no seat B9</code>. <code>book</code> does not <code>put</code> on that branch. Calling a missing code taken would turn a bad code into a real seat. The two refusals are different.</p></div></details>
-<details class="note qa" id="en-q3"><summary>What is the difference between a boolean and a map value?</summary><div class="qa__a prose"><p>A boolean only says booked or not. Neha's name is gone after the first string. The map value starts as <code>free</code> and becomes the person's name on book. <code>row</code> can print <code>A1=Neha A2=free</code>. Separate boolean and name fields can be true while the name is null. One value does not make that split.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why does A2 stay free when A1 is booked?</summary><div class="qa__a prose"><p><code>book</code> puts only the key that arrived as the argument. <code>A1</code> becomes <code>Neha</code>. The value of <code>A2</code> stays <code>free</code>, because no call used that key. <code>row</code> reads the two keys separately. Booking one seat does not touch the neighbour. <code>B9</code> is not on this row, because that key was never created.</p></div></details></div>
+<details class="note qa" id="en-q1"><summary>How do you stop the same seat being sold twice?</summary><div class="qa__a prose"><p>The claim must be atomic. In one program, <code>synchronized</code> around check-and-write. Across servers, one conditional update that only changes seats still AVAILABLE or expired-HELD, then verify the rows changed equals the seats requested; otherwise roll back. Say it in one line: &quot;Never read free and then write booked as two steps.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why hold with a TTL instead of booking directly?</summary><div class="qa__a prose"><p>Payment takes minutes, and during those minutes the seat must be protected from other buyers but not lost forever if payment fails. The hold gives the buyer a fair window, and the TTL returns abandoned seats to sale. Too long a TTL makes the hall look full; too short makes payment rushed. Ten minutes is a product choice, and I would state it as one.</p></div></details>
+<details class="note qa" id="en-q3"><summary>A group wants four seats together. One is taken. What happens?</summary><div class="qa__a prose"><p>Nothing is held. I check all four seats first and write only when all four pass, inside one atomic step. A partial hold splits the group and blocks seats they may not even use. The user hears which seat failed and can pick again.</p></div></details>
+<details class="note qa" id="en-q4"><summary>Payment succeeded but the hold expired before confirm. Now what?</summary><div class="qa__a prose"><p>Confirm must fail, because the seat may already belong to someone else; booking it anyway would oversell. The design owes the user an automatic refund and a clear message. I name this case in the design instead of pretending payment and confirm are one instant.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
-      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../parking-lot/"><span>Previous</span><strong>Parking lot</strong></a><a class="pager__next" href="../elevator/"><span>Next</span><strong>One lift</strong></a></nav>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../parking-lot/"><span>Previous</span><strong>Parking lot</strong></a><a class="pager__next" href="../elevator/"><span>Next</span><strong>Elevator system</strong></a></nav>
     </div>
       <section class="quiz-box" data-chapter-quiz data-chapter-id="lld/bookmyshow" aria-label="Chapter quick quiz" hidden></section>
       <aside class="capture-box capture-box--compact" data-capture-box>

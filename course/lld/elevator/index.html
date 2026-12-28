@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="Ek lift — Low Level Design &amp; Design Patterns" data-title-en="One lift — Low Level Design &amp; Design Patterns" data-desc-hi="Press 3 floor ko 0 se 3 le jaata hai. Press 9 reject hai aur floor nahi hilta. Direction up, down, ya stay hai." data-desc-en="Press 3 moves the floor from 0 to 3. Press 9 is a reject and the floor does not move. Direction is up, down, or stay." data-chapter="true">
+<html lang="hi-Latn" data-title-hi="Elevator system — Low Level Design &amp; Design Patterns" data-title-en="Elevator system — Low Level Design &amp; Design Patterns" data-desc-hi="Request set pe SCAN direction algorithm, cabin state machine, aur hall call ko do lift mein se sasti wali ko dena." data-desc-en="SCAN direction algorithm over a request set, a cabin state machine, and dispatching a hall call to the cheaper of two lifts." data-chapter="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,22 +23,22 @@
       }
     })();
   </script>
-  <title>Ek lift — Low Level Design &amp; Design Patterns</title>
-  <meta name="description" content="Press 3 floor ko 0 se 3 le jaata hai. Press 9 reject hai aur floor nahi hilta. Direction up, down, ya stay hai.">
+  <title>Elevator system — Low Level Design &amp; Design Patterns</title>
+  <meta name="description" content="Request set pe SCAN direction algorithm, cabin state machine, aur hall call ko do lift mein se sasti wali ko dena.">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/lld/elevator/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Ek lift — Low Level Design &amp; Design Patterns">
-  <meta property="og:description" content="Press 3 floor ko 0 se 3 le jaata hai. Press 9 reject hai aur floor nahi hilta. Direction up, down, ya stay hai.">
+  <meta property="og:title" content="Elevator system — Low Level Design &amp; Design Patterns">
+  <meta property="og:description" content="Request set pe SCAN direction algorithm, cabin state machine, aur hall call ko do lift mein se sasti wali ko dena.">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/lld/elevator/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ek lift — Low Level Design &amp; Design Patterns">
-  <meta name="twitter:description" content="Press 3 floor ko 0 se 3 le jaata hai. Press 9 reject hai aur floor nahi hilta. Direction up, down, ya stay hai.">
+  <meta name="twitter:title" content="Elevator system — Low Level Design &amp; Design Patterns">
+  <meta name="twitter:description" content="Request set pe SCAN direction algorithm, cabin state machine, aur hall call ko do lift mein se sasti wali ko dena.">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ek lift — Low Level Design & Design Patterns","description":"Press 3 floor ko 0 se 3 le jaata hai. Press 9 reject hai aur floor nahi hilta. Direction up, down, ya stay hai.","url":"https://abhishek2k21.github.io/iwilllearn/course/lld/elevator/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Elevator system — Low Level Design & Design Patterns","description":"Request set pe SCAN direction algorithm, cabin state machine, aur hall call ko do lift mein se sasti wali ko dena.","url":"https://abhishek2k21.github.io/iwilllearn/course/lld/elevator/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -97,7 +97,7 @@
     <aside class="sidebar" id="sidebar">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li></ul>
-      <p class="side-label">SDE</p><ol class="chapter-nav"><li><a href="../../../course/java-core/">Java Core</a></li><li><a href="../../../course/dsa/">DSA in Java</a></li><li><a href="../../../course/sql/">SQL &amp; Databases</a></li><li><a href="../../../course/spring/">Spring Boot</a></li><li><a href="../../../course/system-design/">System Design</a></li><li><span class="soon"><span class="nav-title">System Design Case Studies</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/lld/">Low Level Design &amp; Design Patterns</a><ol class="chapter-nav"><li><a href="../../../course/lld/oop-recap/" data-chapter-link="lld/oop-recap"><span class="num">01</span><span class="nav-title"><span class="lang-hi">Class, object, aur encapsulation</span><span class="lang-en">Class, object, and encapsulation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/srp-ocp/" data-chapter-link="lld/srp-ocp"><span class="num">02</span><span class="nav-title"><span class="lang-hi">SRP aur OCP</span><span class="lang-en">SRP and OCP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lsp/" data-chapter-link="lld/lsp"><span class="num">03</span><span class="nav-title"><span class="lang-hi">LSP</span><span class="lang-en">LSP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/isp-dip/" data-chapter-link="lld/isp-dip"><span class="num">04</span><span class="nav-title"><span class="lang-hi">ISP aur DIP</span><span class="lang-en">ISP and DIP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/uml-basics/" data-chapter-link="lld/uml-basics"><span class="num">05</span><span class="nav-title"><span class="lang-hi">Class box aur multiplicity</span><span class="lang-en">Class boxes and multiplicity</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/creational-patterns/" data-chapter-link="lld/creational-patterns"><span class="num">06</span><span class="nav-title"><span class="lang-hi">Factory aur builder</span><span class="lang-en">Factory and builder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/structural-patterns/" data-chapter-link="lld/structural-patterns"><span class="num">07</span><span class="nav-title"><span class="lang-hi">Adapter aur decorator</span><span class="lang-en">Adapter and decorator</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/behavioral-patterns/" data-chapter-link="lld/behavioral-patterns"><span class="num">08</span><span class="nav-title"><span class="lang-hi">Strategy aur observer</span><span class="lang-en">Strategy and observer</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/requirements-to-classes/" data-chapter-link="lld/requirements-to-classes"><span class="num">09</span><span class="nav-title"><span class="lang-hi">Requirement se classes</span><span class="lang-en">From a requirement to classes</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/parking-lot/" data-chapter-link="lld/parking-lot"><span class="num">10</span><span class="nav-title"><span class="lang-hi">Parking lot</span><span class="lang-en">Parking lot</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/bookmyshow/" data-chapter-link="lld/bookmyshow"><span class="num">11</span><span class="nav-title"><span class="lang-hi">Ek seat book karna</span><span class="lang-en">Booking one seat</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/elevator/" aria-current="page" data-chapter-link="lld/elevator"><span class="num">12</span><span class="nav-title"><span class="lang-hi">Ek lift</span><span class="lang-en">One lift</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/splitwise/" data-chapter-link="lld/splitwise"><span class="num">13</span><span class="nav-title"><span class="lang-hi">Bill baantna</span><span class="lang-en">Splitting a bill</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lru-cache/" data-chapter-link="lld/lru-cache"><span class="num">14</span><span class="nav-title"><span class="lang-hi">LRU cache</span><span class="lang-en">LRU cache</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/snake-ladder/" data-chapter-link="lld/snake-ladder"><span class="num">15</span><span class="nav-title"><span class="lang-hi">Saanp aur seedhi</span><span class="lang-en">Snake and ladder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/vending-machine/" data-chapter-link="lld/vending-machine"><span class="num">16</span><span class="nav-title"><span class="lang-hi">Vending machine</span><span class="lang-en">Vending machine</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><a href="../../../course/java-concurrency/">Java Concurrency &amp; Multithreading</a></li><li><a href="../../../course/nosql-kafka/">NoSQL, Redis &amp; Kafka</a></li><li><a href="../../../course/cs-fundamentals/">CS Fundamentals for Interviews</a></li><li><a href="../../../course/sde-projects/">SDE Projects</a></li></ol>
+      <p class="side-label">SDE</p><ol class="chapter-nav"><li><a href="../../../course/java-core/">Java Core</a></li><li><a href="../../../course/dsa/">DSA in Java</a></li><li><a href="../../../course/sql/">SQL &amp; Databases</a></li><li><a href="../../../course/spring/">Spring Boot</a></li><li><a href="../../../course/system-design/">System Design</a></li><li><span class="soon"><span class="nav-title">System Design Case Studies</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/lld/">Low Level Design &amp; Design Patterns</a><ol class="chapter-nav"><li><a href="../../../course/lld/oop-recap/" data-chapter-link="lld/oop-recap"><span class="num">01</span><span class="nav-title"><span class="lang-hi">Class, object, aur encapsulation</span><span class="lang-en">Class, object, and encapsulation</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/srp-ocp/" data-chapter-link="lld/srp-ocp"><span class="num">02</span><span class="nav-title"><span class="lang-hi">SRP aur OCP</span><span class="lang-en">SRP and OCP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lsp/" data-chapter-link="lld/lsp"><span class="num">03</span><span class="nav-title"><span class="lang-hi">LSP</span><span class="lang-en">LSP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/isp-dip/" data-chapter-link="lld/isp-dip"><span class="num">04</span><span class="nav-title"><span class="lang-hi">ISP aur DIP</span><span class="lang-en">ISP and DIP</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/uml-basics/" data-chapter-link="lld/uml-basics"><span class="num">05</span><span class="nav-title"><span class="lang-hi">Class box aur multiplicity</span><span class="lang-en">Class boxes and multiplicity</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/creational-patterns/" data-chapter-link="lld/creational-patterns"><span class="num">06</span><span class="nav-title"><span class="lang-hi">Factory aur builder</span><span class="lang-en">Factory and builder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/structural-patterns/" data-chapter-link="lld/structural-patterns"><span class="num">07</span><span class="nav-title"><span class="lang-hi">Adapter aur decorator</span><span class="lang-en">Adapter and decorator</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/behavioral-patterns/" data-chapter-link="lld/behavioral-patterns"><span class="num">08</span><span class="nav-title"><span class="lang-hi">Strategy aur observer</span><span class="lang-en">Strategy and observer</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/requirements-to-classes/" data-chapter-link="lld/requirements-to-classes"><span class="num">09</span><span class="nav-title"><span class="lang-hi">Requirement se classes</span><span class="lang-en">From a requirement to classes</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/parking-lot/" data-chapter-link="lld/parking-lot"><span class="num">10</span><span class="nav-title"><span class="lang-hi">Parking lot</span><span class="lang-en">Parking lot</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/bookmyshow/" data-chapter-link="lld/bookmyshow"><span class="num">11</span><span class="nav-title"><span class="lang-hi">BookMyShow seat booking</span><span class="lang-en">BookMyShow seat booking</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/elevator/" aria-current="page" data-chapter-link="lld/elevator"><span class="num">12</span><span class="nav-title"><span class="lang-hi">Elevator system</span><span class="lang-en">Elevator system</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/splitwise/" data-chapter-link="lld/splitwise"><span class="num">13</span><span class="nav-title"><span class="lang-hi">Splitwise expense splitting</span><span class="lang-en">Splitwise expense splitting</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/lru-cache/" data-chapter-link="lld/lru-cache"><span class="num">14</span><span class="nav-title"><span class="lang-hi">LRU cache</span><span class="lang-en">LRU cache</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/snake-ladder/" data-chapter-link="lld/snake-ladder"><span class="num">15</span><span class="nav-title"><span class="lang-hi">Snake and ladder</span><span class="lang-en">Snake and ladder</span></span><span class="tick" aria-hidden="true"></span></a></li><li><a href="../../../course/lld/vending-machine/" data-chapter-link="lld/vending-machine"><span class="num">16</span><span class="nav-title"><span class="lang-hi">Vending machine</span><span class="lang-en">Vending machine</span></span><span class="tick" aria-hidden="true"></span></a></li></ol></li><li><a href="../../../course/java-concurrency/">Java Concurrency &amp; Multithreading</a></li><li><a href="../../../course/nosql-kafka/">NoSQL, Redis &amp; Kafka</a></li><li><a href="../../../course/cs-fundamentals/">CS Fundamentals for Interviews</a></li><li><a href="../../../course/sde-projects/">SDE Projects</a></li></ol>
     </aside>
     <main id="main">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
@@ -112,212 +112,352 @@
       <button type="button" class="tool" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true" data-hi-hide="Sidebar chhupao" data-en-hide="Hide sidebar" data-hi-show="Sidebar dikhao" data-en-show="Show sidebar" aria-label="Hide chapter sidebar"><span class="lang-hi">Sidebar chhupao</span><span class="lang-en">Hide sidebar</span></button>
       <button type="button" class="tool" data-focus-toggle aria-pressed="false" data-hi-enter="Focus mein padho" data-en-enter="Focus reading" data-hi-exit="Focus band karo" data-en-exit="Exit focus reading" aria-label="Enter focus reading"><span class="lang-hi">Focus mein padho</span><span class="lang-en">Focus reading</span></button>
     </div>
-      <h1><span class="lang-hi">Ek lift</span><span class="lang-en">One lift</span></h1>
+      <h1><span class="lang-hi">Elevator system</span><span class="lang-en">Elevator system</span></h1>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Low Level Design &amp; Design Patterns</a> · Chapter 12 of 16</p>
-      <p class="lede">Press 3 floor ko 0 se 3 le jaata hai. Press 9 reject hai aur floor nahi hilta. Direction up, down, ya stay hai.</p>
+      <p class="lede">Request set pe SCAN direction algorithm, cabin state machine, aur hall call ko do lift mein se sasti wali ko dena.</p>
       <ul class="meta">
-        <li>7 min read</li>
-        <li><a class="tag" href="../../../search/?tag=elevator">elevator</a> <a class="tag" href="../../../search/?tag=shaft">shaft</a> <a class="tag" href="../../../search/?tag=direction">direction</a></li>
+        <li>11 min read</li>
+        <li><a class="tag" href="../../../search/?tag=elevator">elevator</a> <a class="tag" href="../../../search/?tag=scan">scan</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=dispatch">dispatch</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-default-floor-0-hai-aur-check-pehle-hai">Default floor 0 hai, aur check pehle hai</a></li><li><a href="#hi-direction-do-numbers-se-nikalta-hai">Direction do numbers se nikalta hai</a></li><li><a href="#hi-ek-shaft-pehle-scheduler-baad-mein">Ek shaft pehle, scheduler baad mein</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-classes-aur-cabin-state-machine">Classes aur cabin state machine</a></li><li><a href="#hi-design-flow-scan-sweep">Design flow: SCAN sweep</a></li><li><a href="#hi-dispatch-kaun-si-cabin-jawab-de">Dispatch: kaun si cabin jawab de?</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes">Failure modes</a></li><li><a href="#hi-extensibility-bina-over-engineering-ke">Extensibility, bina over-engineering ke</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Elevator interview aksar bahut jaldi multi-lift scheduler par chala jaata hai, jabki pehle ek single shaft ke paas apna floor, legal range, aur direction hona zaroori hai. Agar <code>5</code> floor wali building mein <code>press</code> floor ko <code>9</code> set kar de, to baad ka saara schedule galat state par chalega. Interviewer aksar poochta hai ki reject hone ke baad lift kis floor par hai. Asli systems mein range check hamesha assignment se pehle hota hai, aur direction ko alag field mein store karne ke bajaye har call par compute kiya jaata hai.</p>
+<p>Jo lift request ko aane ke order mein serve karti hai woh zigzag karegi: floor 2 se 9, wapas 1, upar 8, jabki passenger apna floor guzarta dekhte rahenge. Asli lift ek direction mein sweep karti hai, raaste mein rukti hai, aur tabhi mudti hai jab aage kuch bacha na ho. Interviewer yahan do cheezein check karta hai: ek cabin ke liye direction algorithm, aur jab kai cabin ek hall call ka jawab de sakti hain to dispatch rule. Sweep sahi kar lo, baaki bookkeeping hai.</p>
+<p>Asli job mein: disk scheduling, delivery route, aur printer queue, sab isi wajah se kaam ko ek direction mein sweep karte hain.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p>Ek lift shaft sirf apni valid range ke andar ke floors par hi move karta hai—English mein is limit ko shaft range kehte hain. Is program mein range <code>0</code> se <code>5</code> inclusive hai; iske bahar ka koi bhi target <code>reject</code> return karta hai aur <code>floor</code> ko bilkul nahi chhuta.</p>
-<p>Chhota example: <code>press(3)</code> <code>from 0 to 3</code> deta hai, <code>press(9)</code> <code>reject 9</code> deta hai aur floor <code>3</code> par hi rehta hai, aur jab floor pehle se <code>1</code> ho tab <code>call(1)</code> <code>stay 1 1</code> deta hai, error nahi.</p>
+<p>Cabin ko floors ki seedhi sadak pe chalne wali bus samjho. Bus apni current direction mein chalti rehti hai aur jahan koi us taraf intezaar kar raha ho wahan rukti hai. Jab aage koi stop bacha nahi hota, tabhi woh mudti hai. Yahi <strong>SCAN algorithm</strong> hai: current direction ki har request serve karo, phir reverse karo. Request bas ek set mein pada floor number hai; cabin ki state uska current floor aur direction hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-default-floor-0-hai-aur-check-pehle-hai"><a href="#hi-default-floor-0-hai-aur-check-pehle-hai" tabindex="-1">Default floor 0 hai, aur check pehle hai</a></h3>
-<p><code>ShaftLift.floor</code> ek <code>int</code> instance field hai jise constructor set nahi karta. Java mein instance <code>int</code> automatically <code>0</code> se shuru hota hai (local variable ki tarah explicitly assign karna zaroori nahi hota), isliye pehli call bina <code>floor = 0</code> likhe <code>0</code> se shuru hoti hai.</p>
-<p><code>press</code> ke andar sabse pehle <code>target &lt; 0 || target &gt; 5</code> check hota hai: agar true ho to yeh turant <code>&quot;reject &quot; + target</code> return kar deta hai aur <code>floor = target</code> nahi chalta; agar false ho to <code>from</code> purana floor save karta hai, <code>floor = target</code> update hota hai, aur <code>&quot;from &quot; + from + &quot; to &quot; + floor</code> return hota hai. Check pehle rakhne se illegal target kabhi <code>floor</code> ko kharab nahi kar sakta—agar aap pehle assign aur baad mein check karo, to <code>press(9)</code> floor ko <code>9</code> kar dega jabki line <code>reject</code> bolegi.</p>
-<p><code>main</code> mein <code>press(3)</code> range ke andar hai, isliye <code>from 0 to 3</code> print hota hai aur floor <code>3</code> ban jaata hai. Uske baad <code>press(9)</code> reject branch mein jaakar <code>reject 9</code> print karta hai aur <code>floor</code> <code>3</code> par hi rehta hai. Kyunki check <code>&lt; 0</code> aur <code>&gt; 5</code> hai, <code>0</code> aur <code>5</code> dono valid hain, jabki <code>-1</code>, <code>6</code>, aur <code>9</code> reject hote hain.</p>
-<h3 id="hi-direction-do-numbers-se-nikalta-hai"><a href="#hi-direction-do-numbers-se-nikalta-hai" tabindex="-1">Direction do numbers se nikalta hai</a></h3>
-<p><code>CallLift.call</code> bhi pehle wahi range check karta hai, phir direction ko field banane ke bajaye ek local string mein nikalta hai: <code>target &gt; floor</code> par <code>&quot;up&quot;</code>, <code>target &lt; floor</code> par <code>&quot;down&quot;</code>, aur barabar hone par <code>&quot;stay&quot;</code>. Phir <code>from</code> save karke <code>floor = target</code> set hota hai aur <code>dir + &quot; &quot; + from + &quot; &quot; + floor</code> return hota hai.</p>
-<p><code>main</code> ko trace karein: <code>0</code> se <code>call(4)</code> par <code>4 &gt; 0</code> hone se <code>up 0 4</code> milta hai; phir <code>call(1)</code> par <code>1 &lt; 4</code> hone se <code>down 4 1</code> milta hai; aur aakhir mein <code>call(1)</code> par dono barabar hone se <code>stay 1 1</code> milta hai. Jis floor par lift pehle se khadi hai wahi dabana koi error nahi hai—<code>stay</code> batata hai ki valid range ke andar zero movement hui, jabki <code>reject</code> ka matlab hai target <code>0..5</code> ke bahar tha.</p>
-<p>Direction ko field na banane se woh doosra conflicting fact nahi banta. Agar direction field hota aur reject path use update karna bhool jaata, to lift hile bina bhi <code>&quot;up&quot;</code> memory mein atka reh sakta tha. Har call par local string compute karne se sirf <code>floor</code> hi single source of truth rehta hai.</p>
-<h3 id="hi-ek-shaft-pehle-scheduler-baad-mein"><a href="#hi-ek-shaft-pehle-scheduler-baad-mein" tabindex="-1">Ek shaft pehle, scheduler baad mein</a></h3>
-<p>Do lifts, request queue, aur nearest-car logic tabhi kaam ke hain jab ek single shaft galat floor par na ja sake. Is chapter mein sirf ek object hai jiska state <code>floor</code> hai, valid range <code>0</code> se <code>5</code> hai, aur direction sirf output ke liye calculate hota hai.</p>
-<p><code>PressFloor</code> direction ke bajaye <code>from</code> aur <code>to</code> dikhata hai, jabki <code>LiftCall</code> <code>up</code>, <code>down</code>, aur <code>stay</code> jodta hai. Dono mein range check bilkul same hai aur floor <code>0</code> se shuru hota hai—dono ko alag classes mein isliye rakha gaya hai taaki pehli file sirf reject dikhaye aur doosri direction.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Range ke andar</th><th scope="col">Range ke bahar</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Floor naya target banta hai</td><td>Floor purana rehta hai</td></tr><tr><th scope="row">Syntax</th><td><code>floor = target</code>, phir from aur to</td><td><code>&quot;reject &quot;</code> + target</td></tr><tr><th scope="row">Kab use karo</th><td><code>0</code> se <code>5</code>, <code>3</code> aur <code>4</code> samet</td><td><code>9</code>, ya <code>0</code> se neeche</td></tr><tr><th scope="row">Speed ya memory</th><td>Ek compare, ek assign</td><td>Ek compare, assign nahi</td></tr><tr><th scope="row">Common pitfall</th><td><code>stay</code> ko error maan lena</td><td>Pehle assign, phir check, floor <code>9</code> ho</td></tr></tbody></table></div>
-<p>Check pass ho to assign karo. Check fail ho to <code>reject</code> do aur floor chhodo. Direction ko field mat banao.</p>
+<h3 id="hi-pehle-requirements"><a href="#hi-pehle-requirements" tabindex="-1">Pehle requirements</a></h3>
+<ul><li>Building mein floors <code>0</code> se <code>9</code> hain. Is range se bahar ki request mana hoti hai aur kuch nahi badalti.</li><li>Request do tarah ki: hall call (floor pe khada insaan upar ya neeche jaana chahta hai) aur cabin call (andar khada insaan floor dabata hai). Dono aakhir mein &quot;floor X pe ruko&quot; bante hain; hall call ke saath chahi hui direction bhi aati hai.</li><li>Ek cabin request ko sweep se serve karti hai, aane ke order se nahi.</li><li>Kai cabin hon to hall call us cabin ko jaati hai jo use sabse saste mein pahunch sake, direction gin ke, sirf distance nahi.</li><li>Cabin darwaze khule hone pe kabhi nahi hilti, aur maange floor ko paar karne se pehle wahan rukti hai.</li></ul>
+<p>Scope se bahar: weight limit, emergency mode, aur destination-dispatch panel. Naam lo, side mein rakho.</p>
+<h3 id="hi-classes-aur-cabin-state-machine"><a href="#hi-classes-aur-cabin-state-machine" tabindex="-1">Classes aur cabin state machine</a></h3>
+<figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Building  1 ---- * Elevator
+Elevator  floor, direction (UP / DOWN / IDLE), requests (set of floors)
+Request   floor, desired direction (for hall calls)
+Elevator  addRequest(floor), nextStop(), move()
+Dispatcher assign(hallCall) -&gt; elevator</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Current state</th><th scope="col">Event</th><th scope="col">Next state</th></tr></thead><tbody><tr><th scope="row">IDLE</th><td>Upar ki request</td><td>MOVING_UP</td></tr><tr><th scope="row">IDLE</th><td>Neeche ki request</td><td>MOVING_DOWN</td></tr><tr><th scope="row">MOVING_UP</th><td>Maange floor pe pahunche</td><td>DOORS_OPEN</td></tr><tr><th scope="row">MOVING_DOWN</th><td>Maange floor pe pahunche</td><td>DOORS_OPEN</td></tr><tr><th scope="row">DOORS_OPEN</th><td>Darwaze band, upar request bachi</td><td>MOVING_UP</td></tr><tr><th scope="row">DOORS_OPEN</th><td>Darwaze band, sirf neeche request</td><td>MOVING_DOWN</td></tr><tr><th scope="row">DOORS_OPEN</th><td>Darwaze band, koi request nahi</td><td>IDLE</td></tr><tr><th scope="row">MOVING_UP</th><td>Upar koi request nahi, kuch neeche</td><td>MOVING_DOWN (sabse upar wali request pe reverse)</td></tr></tbody></table></div>
+<p>Do baatein matter karti hain. Pehli, direction state aur request se niklti hai, alag string mein store nahi hoti jo movement se alag baat bol sake. Doosri, request ka collection set hai, list nahi: paanch log floor 4 dabayein to ek stop hai, paanch nahi. Sorted set &quot;upar ki sabse paas request&quot; ko scan ki jagah seedha lookup bhi bana deta hai.</p>
+<h3 id="hi-design-flow-scan-sweep"><a href="#hi-design-flow-scan-sweep" tabindex="-1">Design flow: SCAN sweep</a></h3>
+<p>Request ko sorted set mein rakho. Agla stop chunne ke liye: upar ja rahe ho to current floor ke upar ki sabse chhoti maangi floor lo; koi na ho to direction reverse karo aur neeche ki sabse badi lo. Neeche jaane pe iska ulta karo. Cabin jahan ruke, woh floor set se hata do. Yahi poora algorithm hai, aur yeh pakka karta hai ki har request zyada se zyada ek poori sweep upar aur ek neeche mein serve ho jaaye, isliye koi hamesha intezaar nahi karta jabki cabin nayi request pehle serve karti rahe. Is fairness ko starvation-freedom kehte hain. Aane ka order bhi starvation-free hai, lekin woh zigzag karta hai; naive nearest-first woh scheme hai jo door wale floor ko bhukha rakh sakti hai, kyunki nayi paas wali call ki lagataar dhaar usse aage kudti reh sakti hai.</p>
+<p>Iska kareebi rishtedaar LOOK hai: sabse upar wali request pe reverse karo, top floor tak jaane ki jagah. Textbook SCAN aakhir tak jaata hai; LOOK pehle mud jaata hai. Pehla program LOOK-style reversal implement karta hai, jo zyadatar building asal mein karti hain, aur kaun sa implement kiya yeh bolna number dilata hai.</p>
+<h3 id="hi-dispatch-kaun-si-cabin-jawab-de"><a href="#hi-dispatch-kaun-si-cabin-jawab-de" tabindex="-1">Dispatch: kaun si cabin jawab de?</a></h3>
+<p>Sirf distance ek trap hai. Ek floor neeche wali cabin jo neeche ja rahi hai aur stop se bhari hai, woh chaar floor door wali cabin se bahut der se pahunchegi jo aapki taraf aa rahi hai. Simple cost model: cost distance hai, aur penalty jab cabin call wale floor se door ja rahi ho, kyunki use apni sweep khatm karke wapas aana hoga. Doosra program 6 floor ki penalty use karta hai. Asli system ise planned stop samet estimated arrival time se tune karte hain; shape — distance plus direction penalty — wahi hai jo interviewer sunna chahta hai. Har hall call exactly ek cabin ko do, taaki do cabin ek insaan ki taraf na daudein jabki doosra floor intezaar kare.</p>
+<h3 id="hi-trade-offs"><a href="#hi-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">SCAN / LOOK sweep</th><th scope="col">Aane ka order (FIFO)</th><th scope="col">Sabse paas request pehle</th><th scope="col">Sirf distance dispatch</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Ek direction sweep, phir reverse</td><td>Dabane ke order mein serve</td><td>Hamesha sabse paas request pe jao</td><td>Sabse paas cabin call leti hai</td></tr><tr><th scope="row">Syntax</th><td>Sorted set + direction</td><td>Queue</td><td>Min distance scan</td><td>Min <code>abs(floor - call)</code></td></tr><tr><th scope="row">Kab use karein</th><td>Normal building traffic</td><td>Ek user, testing</td><td>Bahut halka traffic</td><td>Sirf idle cabin</td></tr><tr><th scope="row">Speed ya memory</th><td>Direction badlaav kam</td><td>Zigzag zyada</td><td>Door wale floor bhukhe reh sakte hain</td><td>Direction ignore karta hai</td></tr><tr><th scope="row">Aam galti</th><td>Aage khaali ho to reverse bhoolna</td><td>Intezaar wale floor ko paar karna</td><td>Door wali request hamesha rukti hai</td><td>Door jaati cabin galat jeet-ti hai</td></tr></tbody></table></div>
+<p>Ek cabin ke liye LOOK aur dispatch ke liye distance-plus-penalty chuno. Dono simple hain, samjhane layak hain, aur bhukha rakhna mushkil hai.</p>
+<h3 id="hi-failure-modes"><a href="#hi-failure-modes" tabindex="-1">Failure modes</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">Kya toot-ta hai</th><th scope="col">Bachav</th></tr></thead><tbody><tr><th scope="row">0–9 building mein floor 12 ki request</th><td>Cabin us floor ki taraf jaati hai jo hai hi nahi</td><td>Entry pe range validate karo; mana karo aur kuch mat badlo</td></tr><tr><th scope="row">List mein duplicate request</th><td>Cabin floor 4 pe paanch baar rukti hai</td><td>Request set mein rakho; ek floor, ek stop</td></tr><tr><th scope="row">Direction movement se alag store</th><td>Cabin UP bolti hai jabki neeche serve kar rahi hai</td><td>Direction state aur pending request se nikalo</td></tr><tr><th scope="row">Ek hall call do cabin ko</th><td>Ek floor intezaar karta hai jabki do cabin daudti hain</td><td>Dispatcher har call exactly ek cabin ko deta hai</td></tr><tr><th scope="row">Darwaze khule hone pe cabin hilti hai</th><td>Safety failure</td><td>State machine mein DOORS_OPEN se MOVING ka raasta sirf darwaze-band hoke hai</td></tr><tr><th scope="row">Lagataar load mein nearest-first</th><td>Door wala floor bhukha rehta hai</td><td>Sweep algorithm intezaar ko ek upar plus ek neeche pass mein baandhta hai</td></tr></tbody></table></div>
+<h3 id="hi-extensibility-bina-over-engineering-ke"><a href="#hi-extensibility-bina-over-engineering-ke" tabindex="-1">Extensibility, bina over-engineering ke</a></h3>
+<p>Floor chhodne wali express lift: har cabin ke allowed floor ka set, request ke time check ho. Hospital floor ke liye priority call: request pe ek flag jise sweep pehle check kare. Zyada cabin: dispatcher pehle se cabin pe loop karta hai; aur kuch nahi badalta. Abhi kya nahi banana: machine-learned traffic prediction. Tune ki hui penalty constant us model se behtar hai jise interview mein koi samjha na sake.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Shaft <code>0</code> se shuru hota hai. <code>press(3)</code> aur <code>press(9)</code> kya bolenge? Dono lines output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>PressFloor.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ShaftLift {
-    <span class="tok-k">int</span> floor;
+<p>Ek cabin floor 2 pe hai, upar ja rahi hai. Request floor 5, 1, 4, aur 9 pe intezaar kar rahi hain. Output se pehle stop ka order guess karo. Aane ka order 5, 1, 4, 9 hoga — sweep usse alag honi chahiye.</p>
+<figure class="code"><figcaption><span>ElevatorScan.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
 
-    String press(<span class="tok-k">int</span> target) {
-        <span class="tok-k">if</span> (target &lt; <span class="tok-n">0</span> || target &gt; <span class="tok-n">5</span>) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;reject &quot;</span> + target;
+<span class="tok-k">class</span> Elevator {
+    <span class="tok-k">int</span> floor;
+    <span class="tok-k">int</span> direction; <span class="tok-c">// 1 up, -1 down</span>
+    <span class="tok-k">final</span> TreeSet&lt;Integer&gt; requests = <span class="tok-k">new</span> TreeSet&lt;&gt;();
+
+    Elevator(<span class="tok-k">int</span> floor, <span class="tok-k">int</span> direction) {
+        <span class="tok-k">this</span>.floor = floor;
+        <span class="tok-k">this</span>.direction = direction;
+    }
+
+    <span class="tok-k">void</span> addRequest(<span class="tok-k">int</span> target) {
+        <span class="tok-k">if</span> (target &lt; <span class="tok-n">0</span> || target &gt; <span class="tok-n">9</span>) {
+            System.out.println(<span class="tok-s">&quot;reject &quot;</span> + target);
+            <span class="tok-k">return</span>;
         }
-        <span class="tok-k">int</span> from = floor;
-        floor = target;
-        <span class="tok-k">return</span> <span class="tok-s">&quot;from &quot;</span> + from + <span class="tok-s">&quot; to &quot;</span> + floor;
+        requests.add(target);
+    }
+
+    <span class="tok-c">// LOOK: serve in current direction; reverse only when</span>
+    <span class="tok-c">// nothing is left ahead.</span>
+    Integer nextStop() {
+        <span class="tok-k">if</span> (requests.isEmpty()) {
+            <span class="tok-k">return</span> <span class="tok-l">null</span>;
+        }
+        <span class="tok-k">if</span> (direction == <span class="tok-n">1</span>) {
+            Integer up = requests.higher(floor);
+            <span class="tok-k">if</span> (up != <span class="tok-l">null</span>) {
+                <span class="tok-k">return</span> up;
+            }
+            direction = -<span class="tok-n">1</span>;
+            <span class="tok-k">return</span> requests.lower(floor);
+        }
+        Integer down = requests.lower(floor);
+        <span class="tok-k">if</span> (down != <span class="tok-l">null</span>) {
+            <span class="tok-k">return</span> down;
+        }
+        direction = <span class="tok-n">1</span>;
+        <span class="tok-k">return</span> requests.higher(floor);
+    }
+
+    <span class="tok-k">void</span> run() {
+        Integer stop;
+        <span class="tok-k">while</span> ((stop = nextStop()) != <span class="tok-l">null</span>) {
+            floor = stop;
+            requests.remove(stop);
+            System.out.println(<span class="tok-s">&quot;stop at &quot;</span> + floor);
+        }
+        System.out.println(<span class="tok-s">&quot;idle at &quot;</span> + floor);
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> PressFloor {
+<span class="tok-k">public</span> <span class="tok-k">class</span> ElevatorScan {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Press floor 3 from the ground. Floor 9 is outside this shaft.</span>
-        ShaftLift lift = <span class="tok-k">new</span> ShaftLift();
-        System.out.println(lift.press(<span class="tok-n">3</span>));
-        System.out.println(lift.press(<span class="tok-n">9</span>));
+        Elevator lift = <span class="tok-k">new</span> Elevator(<span class="tok-n">2</span>, <span class="tok-n">1</span>);
+        lift.addRequest(<span class="tok-n">5</span>);
+        lift.addRequest(<span class="tok-n">1</span>);
+        lift.addRequest(<span class="tok-n">4</span>);
+        lift.addRequest(<span class="tok-n">9</span>);
+        lift.addRequest(<span class="tok-n">12</span>);
+        lift.run();
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>from 0 to 3
-reject 9</code></pre></figure>
-<p><code>3</code> range mein hai. <code>from</code> <code>0</code> hai, phir floor <code>3</code> hota hai. <code>9</code> <code>&gt; 5</code> hai. Method return kar deta hai. <code>floor = target</code> chalta hi nahi. Floor <code>3</code> rehta hai, chahe doosri line sirf <code>reject 9</code> bole.</p>
-<p>Ab direction. <code>4</code>, phir <code>1</code>, phir wahi <code>1</code>. Teen lines output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>LiftCall.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> CallLift {
-    <span class="tok-k">int</span> floor;
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reject 12
+stop at 4
+stop at 5
+stop at 9
+stop at 1
+idle at 1</code></pre></figure>
+<p>Padho: floor 12 kuch hilne se pehle mana hota hai, aur cabin 2 pe rehti hai. 2 se upar jaate hue upar ki sabse paas request 4 hai, phir 5, phir 9. 9 pe upar kuch bacha nahi, isliye direction reverse hoti hai aur cabin neeche 1 pe aati hai. Kul safar 2→4→5→9→1 hai, matlab 2 + 1 + 4 + 8 = 15 floor. Aane ka order 5, 1, 4, 9 is chhote case mein 3 + 4 + 3 + 5 = 15 floor hi chalega, lekin ek ki jagah teen direction badlaav ke saath — aur har badlaav matlab darwaze, intezaar, aur pareshan passenger. Sweep ki jeet traffic ke saath badhti hai.</p>
+<p>Ab dispatch. Lift A floor 1 pe upar ja rahi hai. Lift B floor 9 pe neeche ja rahi hai. Cost distance hai, aur 6 extra agar lift call se door ja rahi ho. Call floor 4, 8, aur 0 se aati hain. Output se pehle har baar jeetne wali guess karo.</p>
+<figure class="code"><figcaption><span>ElevatorDispatch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Lift {
+    <span class="tok-k">final</span> String name;
+    <span class="tok-k">final</span> <span class="tok-k">int</span> floor;
+    <span class="tok-k">final</span> <span class="tok-k">int</span> direction; <span class="tok-c">// 1 up, -1 down, 0 idle</span>
 
-    String call(<span class="tok-k">int</span> target) {
-        <span class="tok-k">if</span> (target &lt; <span class="tok-n">0</span> || target &gt; <span class="tok-n">5</span>) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;reject &quot;</span> + target;
-        }
-        String dir = target &gt; floor ? <span class="tok-s">&quot;up&quot;</span> : target &lt; floor ? <span class="tok-s">&quot;down&quot;</span> : <span class="tok-s">&quot;stay&quot;</span>;
-        <span class="tok-k">int</span> from = floor;
-        floor = target;
-        <span class="tok-k">return</span> dir + <span class="tok-s">&quot; &quot;</span> + from + <span class="tok-s">&quot; &quot;</span> + floor;
+    Lift(String name, <span class="tok-k">int</span> floor, <span class="tok-k">int</span> direction) {
+        <span class="tok-k">this</span>.name = name;
+        <span class="tok-k">this</span>.floor = floor;
+        <span class="tok-k">this</span>.direction = direction;
+    }
+
+    <span class="tok-k">int</span> cost(<span class="tok-k">int</span> callFloor) {
+        <span class="tok-k">int</span> distance = Math.abs(floor - callFloor);
+        <span class="tok-k">boolean</span> movingAway = direction != <span class="tok-n">0</span>
+                &amp;&amp; (callFloor - floor) * direction &lt; <span class="tok-n">0</span>;
+        <span class="tok-k">return</span> movingAway ? distance + <span class="tok-n">6</span> : distance;
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> LiftCall {
+<span class="tok-k">public</span> <span class="tok-k">class</span> ElevatorDispatch {
+    <span class="tok-k">static</span> <span class="tok-k">void</span> assign(Lift a, Lift b, <span class="tok-k">int</span> callFloor) {
+        <span class="tok-k">int</span> costA = a.cost(callFloor);
+        <span class="tok-k">int</span> costB = b.cost(callFloor);
+        String winner = costA &lt;= costB ? a.name : b.name;
+        System.out.println(<span class="tok-s">&quot;call &quot;</span> + callFloor + <span class="tok-s">&quot;: A cost &quot;</span> + costA
+                + <span class="tok-s">&quot;, B cost &quot;</span> + costB + <span class="tok-s">&quot; -&gt; &quot;</span> + winner);
+    }
+
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Up to 4, then down to 1. The same floor is a stay.</span>
-        CallLift lift = <span class="tok-k">new</span> CallLift();
-        System.out.println(lift.call(<span class="tok-n">4</span>));
-        System.out.println(lift.call(<span class="tok-n">1</span>));
-        System.out.println(lift.call(<span class="tok-n">1</span>));
+        Lift a = <span class="tok-k">new</span> Lift(<span class="tok-s">&quot;A&quot;</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>);  <span class="tok-c">// floor 1, moving up</span>
+        Lift b = <span class="tok-k">new</span> Lift(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">9</span>, -<span class="tok-n">1</span>); <span class="tok-c">// floor 9, moving down</span>
+        assign(a, b, <span class="tok-n">4</span>);
+        assign(a, b, <span class="tok-n">8</span>);
+        assign(a, b, <span class="tok-n">0</span>);
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>up 0 4
-down 4 1
-stay 1 1</code></pre></figure>
-<p><code>4 &gt; 0</code> hai, isliye <code>up</code>, phir floor <code>4</code>. <code>1 &lt; 4</code> hai, isliye <code>down</code>, phir floor <code>1</code>. Teesri call same number hai. Na up, na down. <code>stay 1 1</code> hai. Yeh reject nahi hai. <code>1</code> range mein hai.</p>
-<p>Khud try karo. Floor <code>3</code> hai aur <code>press(5)</code> ho. Line kya hogi, aur <code>press(9)</code> uske baad floor kya chhodega?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>from 3 to 5</code>. <code>5</code> <code>&gt; 5</code> nahi hai, isliye assign hota hai. Uske baad <code>press(9)</code> <code>reject 9</code> hai. Assignment nahi hoti. Floor <code>5</code> rehta hai, <code>9</code> nahi banta. <code>5</code> top hai aur legal hai. <code>6</code> reject hota.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>call 4: A cost 3, B cost 5 -&gt; A
+call 8: A cost 7, B cost 1 -&gt; B
+call 0: A cost 7, B cost 9 -&gt; A</code></pre></figure>
+<p>Har cost check karo. Call 4: A 3 door hai aur uski taraf ja rahi hai, cost 3. B 5 door hai aur neeche uski taraf ja rahi hai, cost 5. A jeet-ti hai. Call 8: A 7 door hai, B 1 door hai, B jeet-ti hai. Call 0 dilchasp hai: A sirf 1 floor door hai lekin upar ja rahi hai, floor 0 se door, isliye cost 1 + 6 = 7 hai. B 9 door hai aur uski taraf ja rahi hai, cost 9. A phir bhi jeet-ti hai, lekin mushkil se — sirf distance kehta A meelon se jeet-ti hai, jo galat hai kyunki A ko upar jaana khatm karke wapas aana hoga. Penalty 6 ki jagah 10 hoti to B yeh call jeet-ti. Penalty ek tuning knob hai, aur yeh bolna hi imaandaar jawab hai.</p>
+<p>Khud try karo. Cabin floor 6 pe neeche ja rahi hai, request 2, 8, aur 3 pe hain. Stop ka order kya hai?</p>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>3, 2, phir reverse aur 8. 6 se neeche jaate hue neeche ki sabse paas request 3 hai, phir 2. 2 pe neeche kuch bacha nahi, isliye direction upar reverse hoti hai aur cabin 8 ko sabse aakhir mein serve karti hai, chahe 8 reverse se pehle maanga gaya tha. Yahi sweep apna vaada nibhaati hai: pehle ek direction khatm karo.</p></div></details>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>floor = target</code> check se pehle likhna, taaki <code>9</code> reject ke bawajood floor ban jaaye.</li><li>Direction ko field rakhna aur reject path pe use update karna bhoolna.</li><li><code>stay</code> ko error maan lena. Same floor range ke andar hai.</li><li><code>5</code> ko bahar maan lena. Check <code>&gt; 5</code> hai, <code>&gt;= 5</code> nahi.</li><li>Do lifts ka scheduler likhna jab ek shaft abhi <code>9</code> ko rokta nahi.</li></ul>
+<ul><li>Request ko aane ke order mein serve karna, taaki cabin intezaar wale floor ke paar zigzag kare.</li><li>Request list mein rakhna, taaki floor 4 ke paanch press paanch stop ban jaayein.</li><li>Sirf distance se dispatch karna, yeh ignore karke ki paas wali cabin door ja rahi ho sakti hai.</li><li>Ek hall call har cabin ko deke unhe daudne dena.</li><li>Range se bahar ka floor le lena aur us floor ki taraf hilna jo hai hi nahi.</li><li>Direction alag string mein rakhna jo asal movement se alag baat bol sake.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Range.</strong> Floor <code>0</code> se <code>5</code> hai. Instance <code>int</code> <code>0</code> se shuru hota hai.</li><li><strong>Press 3.</strong> <code>from 0 to 3</code> floor ko <code>3</code> karta hai. <code>press(9)</code> <code>reject 9</code> hai aur floor <code>3</code> rehta hai.</li><li><strong>Check pehle.</strong> Illegal branch <code>floor = target</code> chalti hi nahi.</li><li><strong>Direction.</strong> <code>up</code>, <code>down</code>, aur <code>stay</code> do numbers se nikalte hain. Woh field nahi hain.</li><li><strong>Stay.</strong> <code>call(1)</code> jab floor <code>1</code> ho <code>stay 1 1</code> hai. Yeh reject nahi hai.</li></ul>
-<p>Agla chapter Splitwise hai, jahan bill ka share aur remainder dono print hote hain.</p>
+<ul><li><strong>Sweep karo, zigzag nahi.</strong> SCAN/LOOK ek direction poori serve karta hai, phir reverse karta hai.</li><li><strong>Request ka set.</strong> Ek floor, ek stop, aur upar ki sabse paas seedha lookup hai.</li><li><strong>State machine.</strong> IDLE, MOVING_UP, MOVING_DOWN, DOORS_OPEN; darwaze khule hone pe hilna nahi.</li><li><strong>Dispatch cost.</strong> Distance plus door jaane ki penalty; ek call, ek cabin.</li><li><strong>Pehle validate karo.</strong> Range se bahar ki request mana hoti hai aur kuch nahi badalti.</li></ul>
+<p>Agla chapter Splitwise hai, jahan hilne wali cheez paisa hai aur sweep is graph mein badal jaati hai ki kaun kiska kitna dena hai.</p>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Nayi <code>ShaftLift</code> pe <code>press(0)</code> kya return karega? Floor pehle se <code>0</code> hai.</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>from 0 to 0</code>. <code>0</code> <code>&lt; 0</code> nahi hai aur <code>&gt; 5</code> nahi hai, isliye reject nahi. <code>from</code> <code>0</code> hai aur assign <code>0</code> hi likhta hai. Yeh stay jaisa same floor hai, lekin <code>PressFloor</code> shabd <code>stay</code> nahi bolta. Woh from aur to bolta hai. <code>LiftCall</code> isi case pe <code>stay 0 0</code> kehta.</p></div></details>
-<ol start="2"><li><code>call(6)</code> floor <code>1</code> pe kya karega, aur direction kyun nahi niklega?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>reject 6</code>. <code>6 &gt; 5</code> hai, isliye method return kar deta hai. <code>dir</code> wali line uske baad hai, woh chalti hi nahi. Floor <code>1</code> rehta hai. Up, down, ya stay tab bante hain jab target range mein ho. Bahar ka number direction ka sawal hai hi nahi.</p></div></details>
+<ol><li>Cabin floor 0 pe upar ja rahi hai, request 3, 3, 7, aur 2 pe hain. Kitne stop, aur kis order mein?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Teen stop: 2, 3, 7. Duplicate 3 set mein ek entry hai, isliye floor 3 ek baar rukta hai. 0 se upar jaate hue sweep pehle 2 leti hai, phir 3, phir 7, bina reverse ke kyunki har request upar hai.</p></div></details>
+<ol start="2"><li>Lift A floor 5 pe upar ja rahi hai, lift B floor 5 pe idle hai. Call floor 4 se aati hai. Door jaane pe distance plus 6 use karke, kaun jeet-ti hai aur kitne se?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>B jeet-ti hai, cost 1, A ke 7 ke saamne. Dono 1 floor door hain, lekin A upar ja rahi hai, floor 4 se door, isliye A 1 + 6 = 7 deti hai. B idle hai, plain distance 1 deti hai, aur call le leti hai. Wahi distance, alag direction, alag jeetne wali.</p></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Reject ke baad floor 3 pe kyun rehta hai?</summary><div class="qa__a prose"><p><code>press(3)</code> floor ko <code>3</code> kar deta hai, kyunki <code>3</code> range mein hai. <code>press(9)</code> <code>target &gt; 5</code> paata hai aur <code>&quot;reject 9&quot;</code> return karta hai. <code>floor = target</code> us if ke andar nahi hai. Agar assign pehle hota, floor <code>9</code> ban jaata aur reject jhoot hota. Building <code>5</code> pe khatam hai. Illegal target field ko chhuta nahi.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Direction field kyun nahi hai?</summary><div class="qa__a prose"><p>Shabd is call ke do numbers se banta hai. <code>target &gt; floor</code> up hai, <code>target &lt; floor</code> down hai, warna stay. Woh local string hai. Method ke baad sirf <code>floor</code> bachta hai. Agar direction field ho, reject path use update karna bhool sakti hai aur shabd <code>up</code> reh jaata hai jab floor hila nahi. Ek fact, floor, do sources se behtar hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>stay aur reject mein kya farak hai?</summary><div class="qa__a prose"><p><code>stay 1 1</code> ka matlab target range mein hai aur floor ke barabar hai. Assign hota hai, number wahi rehta hai. Yeh error nahi hai. <code>reject 9</code> ka matlab target <code>0</code> se <code>5</code> ke bahar hai. Assign hota hi nahi. User ne wahi floor dabaya jahan cabin hai, to stay. User ne building ke bahar ka floor dabaya, to reject.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>0 aur 5 legal kyun hain, 9 kyun nahi?</summary><div class="qa__a prose"><p>Check <code>target &lt; 0 || target &gt; 5</code> hai. <code>0</code> aur <code>5</code> dono comparisons false hain, isliye andar jaate hain. <code>5</code> top floor hai, bahar nahi. <code>9</code> <code>&gt; 5</code> hai, isliye reject. <code>-1</code> bhi reject hota, kyunki woh <code>0</code> se chhota hai. Sample <code>9</code> dikhata hai. Barabar wala end shamil hai, kyunki operator <code>&gt;</code> hai, <code>&gt;=</code> nahi.</p></div></details></div>
+<details class="note qa" id="hi-q1"><summary>SCAN ek saans mein samjhao, aur LOOK kaise alag hai?</summary><div class="qa__a prose"><p>Current direction mein chalte raho, raaste ki har maangi floor pe ruko, aur tabhi reverse karo jab aage kuch bacha na ho. Textbook SCAN reverse se pehle building ke aakhir tak jaata hai; LOOK sabse upar wali request pe reverse karta hai. Main LOOK implement karta hoon aur bolta bhi hoon. Dono haal mein intezaar ek sweep upar plus ek neeche mein bandha hai, isliye koi floor bhukha nahi rehta.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Hall call aur cabin call — kya design dono ko alag rakhta hai?</summary><div class="qa__a prose"><p>Dono floor pe stop bante hain. Hall call ke saath woh direction bhi aati hai jo insaan chahta hai, jo dispatch ke liye aur yeh tay karne ke liye matter karti hai ki guzarti cabin ruke ya nahi. Insaan andar aa jaaye to uski cabin call set mein plain floor hai. Chahi direction main request pe rakhta hoon, cabin pe nahi.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Kai lift mein call kaise baantoge?</summary><div class="qa__a prose"><p>Estimated cost se, raw distance se nahi: distance plus penalty agar lift door ja rahi hai, aur bade model mein beech ke planned stop. Har call exactly ek lift ko jaati hai. Ek line mein bolo: &quot;Direction alag ho to sabse paas sabse sasta nahi hota.&quot;</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Cabin chal rahi ho tab request aaye to?</summary><div class="qa__a prose"><p>Woh set mein jud jaati hai, aur agla stop chunna updated set padhta hai. Naya floor current direction mein aage hai to cabin is sweep mein rukti hai; peeche hai to woh reverse ka intezaar karta hai. Na restart, na special case — yahi fayda hai har baar set se agla stop chunne ka, pehle se route fix karne ki jagah.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
-      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../bookmyshow/"><span>Pichla</span><strong>Ek seat book karna</strong></a><a class="pager__next" href="../splitwise/"><span>Agla</span><strong>Bill baantna</strong></a></nav>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../bookmyshow/"><span>Pichla</span><strong>BookMyShow seat booking</strong></a><a class="pager__next" href="../splitwise/"><span>Agla</span><strong>Splitwise expense splitting</strong></a></nav>
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">Low Level Design &amp; Design Patterns</a> · Chapter 12 of 16</p>
-      <p class="lede">Press 3 moves the floor from 0 to 3. Press 9 is a reject and the floor does not move. Direction is up, down, or stay.</p>
+      <p class="lede">SCAN direction algorithm over a request set, a cabin state machine, and dispatching a hall call to the cheaper of two lifts.</p>
       <ul class="meta">
-        <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=elevator">elevator</a> <a class="tag" href="../../../search/?tag=shaft">shaft</a> <a class="tag" href="../../../search/?tag=direction">direction</a></li>
+        <li>10 min read</li>
+        <li><a class="tag" href="../../../search/?tag=elevator">elevator</a> <a class="tag" href="../../../search/?tag=scan">scan</a> <a class="tag" href="../../../search/?tag=queue">queue</a> <a class="tag" href="../../../search/?tag=dispatch">dispatch</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-default-floor-is-0-and-the-check-comes-first">The default floor is 0, and the check comes first</a></li><li><a href="#en-direction-comes-from-the-two-numbers">Direction comes from the two numbers</a></li><li><a href="#en-one-shaft-first-a-scheduler-later">One shaft first, a scheduler later</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-classes-and-the-cabin-state-machine">Classes and the cabin state machine</a></li><li><a href="#en-design-flow-the-scan-sweep">Design flow: the SCAN sweep</a></li><li><a href="#en-dispatch-which-cabin-answers">Dispatch: which cabin answers?</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes">Failure modes</a></li><li><a href="#en-extensibility-without-over-engineering">Extensibility, without over-engineering</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Elevator interviews often jump straight into multi-lift scheduling before a single shaft even enforces its floor, legal range, and direction. If <code>press</code> sets the floor to <code>9</code> in a building that stops at <code>5</code>, every later scheduling decision runs on corrupted state. Interviewers specifically check where the floor sits after a rejected request. In real systems, the range check always runs before the assignment, and direction is derived on the fly rather than stored as a separate field that can go stale.</p>
+<p>A lift that serves requests in the order they arrived will zigzag: floor 2 to 9, back to 1, up to 8, while passengers watch their floor pass by. Real lifts sweep in one direction, stopping on the way, and only turn when nothing is left ahead. Interviewers check two things here: the direction algorithm for one cabin, and the dispatch rule when many cabins can answer one hall call. Get the sweep right and the rest is bookkeeping.</p>
+<p>Where you'll see this in a real job: disk scheduling, delivery routes, and printer queues all sweep work in one direction for the same reason.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A lift shaft only moves to floors within its valid bounds—known as the shaft range. In this program, the range is <code>0</code> through <code>5</code> inclusive; any target outside that range returns <code>reject</code> and leaves <code>floor</code> untouched.</p>
-<p>As a quick example, <code>press(3)</code> returns <code>from 0 to 3</code>, <code>press(9)</code> returns <code>reject 9</code> while leaving the floor at <code>3</code>, and <code>call(1)</code> when already on floor <code>1</code> returns <code>stay 1 1</code> rather than an error.</p>
+<p>Think of the cabin as a bus on a straight road of floors. The bus keeps driving in its current direction and stops wherever someone is waiting on that side. Only when no stop is left ahead does it turn around. This is the <strong>SCAN algorithm</strong>: serve every request in the current direction, then reverse. A request is just a floor number in a set; the cabin's state is its current floor and direction.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-the-default-floor-is-0-and-the-check-comes-first"><a href="#en-the-default-floor-is-0-and-the-check-comes-first" tabindex="-1">The default floor is 0, and the check comes first</a></h3>
-<p><code>ShaftLift.floor</code> is an <code>int</code> instance field that the constructor leaves unset. In Java, an instance <code>int</code> defaults to <code>0</code> (unlike a local variable, which must be assigned before use), so the first call starts from <code>0</code> without writing <code>floor = 0</code>.</p>
-<p>Inside <code>press</code>, the guard <code>target &lt; 0 || target &gt; 5</code> runs first: if true, it returns <code>&quot;reject &quot; + target</code> immediately without touching <code>floor</code>; if false, it saves the current floor in <code>from</code>, updates <code>floor = target</code>, and returns <code>&quot;from &quot; + from + &quot; to &quot; + floor</code>. Running the check before the assignment guarantees an out-of-range target never corrupts <code>floor</code>—if you assigned first and checked afterward, <code>press(9)</code> would move the cabin to a nonexistent floor <code>9</code> while claiming to reject it.</p>
-<p>In <code>main</code>, <code>press(3)</code> passes the range check and prints <code>from 0 to 3</code>, updating <code>floor</code> to <code>3</code>. Next, <code>press(9)</code> hits the reject branch and returns <code>reject 9</code> without modifying <code>floor</code>, so the cabin remains at <code>3</code>. Because the boundary check uses <code>&lt; 0</code> and <code>&gt; 5</code>, both <code>0</code> and <code>5</code> are legal, whereas <code>-1</code>, <code>6</code>, and <code>9</code> are rejected.</p>
-<h3 id="en-direction-comes-from-the-two-numbers"><a href="#en-direction-comes-from-the-two-numbers" tabindex="-1">Direction comes from the two numbers</a></h3>
-<p><code>CallLift.call</code> runs the exact same range check first, then computes <code>dir</code> as a local string rather than a field: <code>&quot;up&quot;</code> when <code>target &gt; floor</code>, <code>&quot;down&quot;</code> when <code>target &lt; floor</code>, and <code>&quot;stay&quot;</code> when they are equal. After saving <code>from</code> and setting <code>floor = target</code>, it returns <code>dir + &quot; &quot; + from + &quot; &quot; + floor</code>.</p>
-<p>Tracing <code>main</code>: starting at <code>0</code>, <code>call(4)</code> sees <code>4 &gt; 0</code> and returns <code>up 0 4</code>; next, <code>call(1)</code> sees <code>1 &lt; 4</code> and returns <code>down 4 1</code>; finally, <code>call(1)</code> sees <code>1 == 1</code> and returns <code>stay 1 1</code>. Pressing the floor the cabin is already on is not an error—<code>stay</code> simply reports a zero-floor move inside the legal range, whereas <code>reject</code> means the target is outside <code>0..5</code>.</p>
-<p>Keeping direction as a local variable prevents it from becoming a second source of truth. If direction were stored as a field, a reject branch that forgot to clear it could leave <code>&quot;up&quot;</code> sitting in memory even though the cabin never moved. Computing it from <code>target</code> and <code>floor</code> on each call guarantees it can never disagree with <code>floor</code>.</p>
-<h3 id="en-one-shaft-first-a-scheduler-later"><a href="#en-one-shaft-first-a-scheduler-later" tabindex="-1">One shaft first, a scheduler later</a></h3>
-<p>Adding multiple lifts, request queues, or nearest-car dispatch only makes sense once a single shaft cannot jump to an invalid floor. This chapter focuses on that single-shaft invariant: <code>floor</code> is the sole stored state, valid targets are <code>0</code> through <code>5</code>, and direction is computed strictly for output.</p>
-<p><code>PressFloor</code> omits direction and prints <code>from ... to ...</code>, while <code>LiftCall</code> adds <code>up</code>, <code>down</code>, and <code>stay</code>. Both share the exact same range check and start at floor <code>0</code>, separated into two classes so the first example isolates rejection and the second isolates direction.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Inside the range</th><th scope="col">Outside the shaft</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>The floor becomes the new target</td><td>The floor stays as it was</td></tr><tr><th scope="row">Syntax</th><td><code>floor = target</code>, then from and to</td><td><code>&quot;reject &quot;</code> plus the target</td></tr><tr><th scope="row">When to use</th><td><code>0</code> through <code>5</code>, including <code>3</code> and <code>4</code></td><td><code>9</code>, or below <code>0</code></td></tr><tr><th scope="row">Speed or memory</th><td>One compare, one assign</td><td>One compare, no assign</td></tr><tr><th scope="row">Common pitfall</th><td>Treating <code>stay</code> as an error</td><td>Assign first, then check, and the floor becomes <code>9</code></td></tr></tbody></table></div>
-<p>Assign when the check passes. Return <code>reject</code> and leave the floor when the check fails. Do not make direction a field.</p>
+<h3 id="en-requirements-first"><a href="#en-requirements-first" tabindex="-1">Requirements first</a></h3>
+<ul><li>The building has floors <code>0</code> to <code>9</code>. A request outside that range is rejected and changes nothing.</li><li>Two kinds of request: a hall call (a person on a floor wants to go up or down) and a cabin call (a person inside presses a floor). Both end as &quot;stop at floor X&quot;; the hall call also carries a desired direction.</li><li>One cabin serves requests by sweeping, not by arrival order.</li><li>With many cabins, a hall call goes to the cabin that can reach it cheapest, counting direction, not only distance.</li><li>The cabin never moves with doors open, and it stops at a requested floor before passing it.</li></ul>
+<p>Out of scope: weight limits, emergency mode, and destination-dispatch panels. Name them, park them.</p>
+<h3 id="en-classes-and-the-cabin-state-machine"><a href="#en-classes-and-the-cabin-state-machine" tabindex="-1">Classes and the cabin state machine</a></h3>
+<figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Building  1 ---- * Elevator
+Elevator  floor, direction (UP / DOWN / IDLE), requests (set of floors)
+Request   floor, desired direction (for hall calls)
+Elevator  addRequest(floor), nextStop(), move()
+Dispatcher assign(hallCall) -&gt; elevator</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Current state</th><th scope="col">Event</th><th scope="col">Next state</th></tr></thead><tbody><tr><th scope="row">IDLE</th><td>Request above</td><td>MOVING_UP</td></tr><tr><th scope="row">IDLE</th><td>Request below</td><td>MOVING_DOWN</td></tr><tr><th scope="row">MOVING_UP</th><td>Arrive at requested floor</td><td>DOORS_OPEN</td></tr><tr><th scope="row">MOVING_DOWN</th><td>Arrive at requested floor</td><td>DOORS_OPEN</td></tr><tr><th scope="row">DOORS_OPEN</th><td>Doors close, requests above remain</td><td>MOVING_UP</td></tr><tr><th scope="row">DOORS_OPEN</th><td>Doors close, only requests below</td><td>MOVING_DOWN</td></tr><tr><th scope="row">DOORS_OPEN</th><td>Doors close, no requests</td><td>IDLE</td></tr><tr><th scope="row">MOVING_UP</th><td>No request above, some below</td><td>MOVING_DOWN (reverse at the topmost request)</td></tr></tbody></table></div>
+<p>Two details matter. First, direction is derived from state and requests, not stored as a separate string that can disagree with movement. Second, the request collection is a set, not a list: five people pressing floor 4 is one stop, not five. A sorted set also makes &quot;nearest request above&quot; a direct lookup instead of a scan.</p>
+<h3 id="en-design-flow-the-scan-sweep"><a href="#en-design-flow-the-scan-sweep" tabindex="-1">Design flow: the SCAN sweep</a></h3>
+<p>Keep requests in a sorted set. To pick the next stop: if moving up, take the smallest requested floor above the current floor; if none, reverse direction and take the largest below. Mirror that for moving down. Remove each floor from the set when the cabin stops there. That is the whole algorithm, and it guarantees every request is served in at most one full sweep up plus one down, so nobody waits forever while the cabin serves newer requests first. That fairness property is called starvation-freedom. Arrival order is also starvation-free, but it zigzags; a naive nearest-first scheme is the one that can starve a far floor, because a steady stream of new nearby calls can keep jumping ahead of it.</p>
+<p>A close cousin is LOOK: reverse at the topmost request instead of travelling to the top floor. SCAN in textbooks goes to the end; LOOK turns earlier. The first program implements LOOK-style reversal, which is what most buildings effectively do, and saying which one you implemented earns marks.</p>
+<h3 id="en-dispatch-which-cabin-answers"><a href="#en-dispatch-which-cabin-answers" tabindex="-1">Dispatch: which cabin answers?</a></h3>
+<p>Distance alone is a trap. A cabin one floor below you but moving down, full of stops, may reach you much later than a cabin four floors away moving toward you. A simple cost model: cost is distance, plus a penalty when the cabin is moving away from the call floor, because it must finish its sweep and come back. The second program uses a penalty of 6 floors. Real systems tune this with estimated arrival time including planned stops; the shape — distance plus direction penalty — is what the interviewer wants to hear. Also assign each hall call to exactly one cabin, so two cabins do not race to the same person while another floor waits.</p>
+<h3 id="en-trade-offs"><a href="#en-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">SCAN / LOOK sweep</th><th scope="col">Arrival order (FIFO)</th><th scope="col">Nearest request first</th><th scope="col">Distance-only dispatch</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Sweep one direction, then reverse</td><td>Serve in press order</td><td>Always go to closest request</td><td>Closest cabin takes the call</td></tr><tr><th scope="row">Syntax</th><td>Sorted set + direction</td><td>Queue</td><td>Scan for min distance</td><td>Min <code>abs(floor - call)</code></td></tr><tr><th scope="row">When to use</th><td>Normal building traffic</td><td>One user, testing</td><td>Very light traffic</td><td>Idle cabins only</td></tr><tr><th scope="row">Speed or memory</th><td>Few direction changes</td><td>Many zigzags</td><td>Can starve far floors</td><td>Ignores direction</td></tr><tr><th scope="row">Common pitfall</th><td>Forgetting to reverse when empty ahead</td><td>Passing a waiting floor</td><td>Far request waits forever</td><td>Cabin moving away wins wrongly</td></tr></tbody></table></div>
+<p>Pick LOOK for one cabin and distance-plus-penalty for dispatch. Both are simple, explainable, and hard to starve.</p>
+<h3 id="en-failure-modes"><a href="#en-failure-modes" tabindex="-1">Failure modes</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">What breaks</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Request for floor 12 in a 0–9 building</th><td>Cabin targets a floor that does not exist</td><td>Validate range on entry; reject and change nothing</td></tr><tr><th scope="row">Duplicate requests in a list</th><td>Cabin stops five times at floor 4</td><td>Store requests in a set; one floor, one stop</td></tr><tr><th scope="row">Direction stored separately from movement</th><td>Cabin says UP while serving below</td><td>Derive direction from state and pending requests</td></tr><tr><th scope="row">Two cabins assigned one hall call</th><td>One floor waits while two cabins race</td><td>Dispatcher assigns each call to exactly one cabin</td></tr><tr><th scope="row">Cabin moves with doors open</th><td>Safety failure</td><td>State machine has no MOVING transition out of DOORS_OPEN except via doors-closed</td></tr><tr><th scope="row">Nearest-first under steady load</th><td>Far floor starves</td><td>Sweep algorithm bounds waiting to one up plus one down pass</td></tr></tbody></table></div>
+<h3 id="en-extensibility-without-over-engineering"><a href="#en-extensibility-without-over-engineering" tabindex="-1">Extensibility, without over-engineering</a></h3>
+<p>Express lift skipping floors: a per-cabin set of allowed floors checked at request time. Priority call for a hospital floor: a flag on the request that the sweep checks first. More cabins: the dispatcher already loops over cabins; nothing else changes. What not to build yet: machine-learned traffic prediction. A tuned penalty constant beats a model nobody can explain in the interview.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>The shaft starts at <code>0</code>. What will <code>press(3)</code> and <code>press(9)</code> say? Guess both lines before the output.</p>
-<figure class="code"><figcaption><span>PressFloor.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ShaftLift {
-    <span class="tok-k">int</span> floor;
+<p>One cabin at floor 2, moving up. Requests wait at floors 5, 1, 4, and 9. Guess the stop order before the output. Arrival order would be 5, 1, 4, 9 — the sweep should differ.</p>
+<figure class="code"><figcaption><span>ElevatorScan.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
 
-    String press(<span class="tok-k">int</span> target) {
-        <span class="tok-k">if</span> (target &lt; <span class="tok-n">0</span> || target &gt; <span class="tok-n">5</span>) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;reject &quot;</span> + target;
+<span class="tok-k">class</span> Elevator {
+    <span class="tok-k">int</span> floor;
+    <span class="tok-k">int</span> direction; <span class="tok-c">// 1 up, -1 down</span>
+    <span class="tok-k">final</span> TreeSet&lt;Integer&gt; requests = <span class="tok-k">new</span> TreeSet&lt;&gt;();
+
+    Elevator(<span class="tok-k">int</span> floor, <span class="tok-k">int</span> direction) {
+        <span class="tok-k">this</span>.floor = floor;
+        <span class="tok-k">this</span>.direction = direction;
+    }
+
+    <span class="tok-k">void</span> addRequest(<span class="tok-k">int</span> target) {
+        <span class="tok-k">if</span> (target &lt; <span class="tok-n">0</span> || target &gt; <span class="tok-n">9</span>) {
+            System.out.println(<span class="tok-s">&quot;reject &quot;</span> + target);
+            <span class="tok-k">return</span>;
         }
-        <span class="tok-k">int</span> from = floor;
-        floor = target;
-        <span class="tok-k">return</span> <span class="tok-s">&quot;from &quot;</span> + from + <span class="tok-s">&quot; to &quot;</span> + floor;
+        requests.add(target);
+    }
+
+    <span class="tok-c">// LOOK: serve in current direction; reverse only when</span>
+    <span class="tok-c">// nothing is left ahead.</span>
+    Integer nextStop() {
+        <span class="tok-k">if</span> (requests.isEmpty()) {
+            <span class="tok-k">return</span> <span class="tok-l">null</span>;
+        }
+        <span class="tok-k">if</span> (direction == <span class="tok-n">1</span>) {
+            Integer up = requests.higher(floor);
+            <span class="tok-k">if</span> (up != <span class="tok-l">null</span>) {
+                <span class="tok-k">return</span> up;
+            }
+            direction = -<span class="tok-n">1</span>;
+            <span class="tok-k">return</span> requests.lower(floor);
+        }
+        Integer down = requests.lower(floor);
+        <span class="tok-k">if</span> (down != <span class="tok-l">null</span>) {
+            <span class="tok-k">return</span> down;
+        }
+        direction = <span class="tok-n">1</span>;
+        <span class="tok-k">return</span> requests.higher(floor);
+    }
+
+    <span class="tok-k">void</span> run() {
+        Integer stop;
+        <span class="tok-k">while</span> ((stop = nextStop()) != <span class="tok-l">null</span>) {
+            floor = stop;
+            requests.remove(stop);
+            System.out.println(<span class="tok-s">&quot;stop at &quot;</span> + floor);
+        }
+        System.out.println(<span class="tok-s">&quot;idle at &quot;</span> + floor);
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> PressFloor {
+<span class="tok-k">public</span> <span class="tok-k">class</span> ElevatorScan {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Press floor 3 from the ground. Floor 9 is outside this shaft.</span>
-        ShaftLift lift = <span class="tok-k">new</span> ShaftLift();
-        System.out.println(lift.press(<span class="tok-n">3</span>));
-        System.out.println(lift.press(<span class="tok-n">9</span>));
+        Elevator lift = <span class="tok-k">new</span> Elevator(<span class="tok-n">2</span>, <span class="tok-n">1</span>);
+        lift.addRequest(<span class="tok-n">5</span>);
+        lift.addRequest(<span class="tok-n">1</span>);
+        lift.addRequest(<span class="tok-n">4</span>);
+        lift.addRequest(<span class="tok-n">9</span>);
+        lift.addRequest(<span class="tok-n">12</span>);
+        lift.run();
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>from 0 to 3
-reject 9</code></pre></figure>
-<p><code>3</code> is inside the range. <code>from</code> is <code>0</code>, then the floor becomes <code>3</code>. <code>9</code> is <code>&gt; 5</code>. The method returns. <code>floor = target</code> does not run. The floor stays <code>3</code>, even though the second line only says <code>reject 9</code>.</p>
-<p>Now direction. <code>4</code>, then <code>1</code>, then <code>1</code> again. Guess the three lines before the output.</p>
-<figure class="code"><figcaption><span>LiftCall.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> CallLift {
-    <span class="tok-k">int</span> floor;
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reject 12
+stop at 4
+stop at 5
+stop at 9
+stop at 1
+idle at 1</code></pre></figure>
+<p>Read it: floor 12 is rejected before anything moves, and the cabin stays at 2. Moving up from 2, the nearest request above is 4, then 5, then 9. At 9 nothing is left above, so direction reverses and the cabin comes down to 1. Total travel is 2→4→5→9→1, which is 2 + 1 + 4 + 8 = 15 floors. Arrival order 5, 1, 4, 9 would travel 3 + 4 + 3 + 5 = 15 floors too in this small case, but with three direction changes instead of one — and every change is doors, waiting, and annoyed passengers. The sweep's win grows with traffic.</p>
+<p>Now dispatch. Lift A is at floor 1 moving up. Lift B is at floor 9 moving down. Cost is distance plus 6 if the lift moves away from the call. Calls come from floors 4, 8, and 0. Guess the winner each time before the output.</p>
+<figure class="code"><figcaption><span>ElevatorDispatch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Lift {
+    <span class="tok-k">final</span> String name;
+    <span class="tok-k">final</span> <span class="tok-k">int</span> floor;
+    <span class="tok-k">final</span> <span class="tok-k">int</span> direction; <span class="tok-c">// 1 up, -1 down, 0 idle</span>
 
-    String call(<span class="tok-k">int</span> target) {
-        <span class="tok-k">if</span> (target &lt; <span class="tok-n">0</span> || target &gt; <span class="tok-n">5</span>) {
-            <span class="tok-k">return</span> <span class="tok-s">&quot;reject &quot;</span> + target;
-        }
-        String dir = target &gt; floor ? <span class="tok-s">&quot;up&quot;</span> : target &lt; floor ? <span class="tok-s">&quot;down&quot;</span> : <span class="tok-s">&quot;stay&quot;</span>;
-        <span class="tok-k">int</span> from = floor;
-        floor = target;
-        <span class="tok-k">return</span> dir + <span class="tok-s">&quot; &quot;</span> + from + <span class="tok-s">&quot; &quot;</span> + floor;
+    Lift(String name, <span class="tok-k">int</span> floor, <span class="tok-k">int</span> direction) {
+        <span class="tok-k">this</span>.name = name;
+        <span class="tok-k">this</span>.floor = floor;
+        <span class="tok-k">this</span>.direction = direction;
+    }
+
+    <span class="tok-k">int</span> cost(<span class="tok-k">int</span> callFloor) {
+        <span class="tok-k">int</span> distance = Math.abs(floor - callFloor);
+        <span class="tok-k">boolean</span> movingAway = direction != <span class="tok-n">0</span>
+                &amp;&amp; (callFloor - floor) * direction &lt; <span class="tok-n">0</span>;
+        <span class="tok-k">return</span> movingAway ? distance + <span class="tok-n">6</span> : distance;
     }
 }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> LiftCall {
+<span class="tok-k">public</span> <span class="tok-k">class</span> ElevatorDispatch {
+    <span class="tok-k">static</span> <span class="tok-k">void</span> assign(Lift a, Lift b, <span class="tok-k">int</span> callFloor) {
+        <span class="tok-k">int</span> costA = a.cost(callFloor);
+        <span class="tok-k">int</span> costB = b.cost(callFloor);
+        String winner = costA &lt;= costB ? a.name : b.name;
+        System.out.println(<span class="tok-s">&quot;call &quot;</span> + callFloor + <span class="tok-s">&quot;: A cost &quot;</span> + costA
+                + <span class="tok-s">&quot;, B cost &quot;</span> + costB + <span class="tok-s">&quot; -&gt; &quot;</span> + winner);
+    }
+
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Up to 4, then down to 1. The same floor is a stay.</span>
-        CallLift lift = <span class="tok-k">new</span> CallLift();
-        System.out.println(lift.call(<span class="tok-n">4</span>));
-        System.out.println(lift.call(<span class="tok-n">1</span>));
-        System.out.println(lift.call(<span class="tok-n">1</span>));
+        Lift a = <span class="tok-k">new</span> Lift(<span class="tok-s">&quot;A&quot;</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>);  <span class="tok-c">// floor 1, moving up</span>
+        Lift b = <span class="tok-k">new</span> Lift(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">9</span>, -<span class="tok-n">1</span>); <span class="tok-c">// floor 9, moving down</span>
+        assign(a, b, <span class="tok-n">4</span>);
+        assign(a, b, <span class="tok-n">8</span>);
+        assign(a, b, <span class="tok-n">0</span>);
     }
 }</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>up 0 4
-down 4 1
-stay 1 1</code></pre></figure>
-<p><code>4 &gt; 0</code>, so <code>up</code>, then the floor is <code>4</code>. <code>1 &lt; 4</code>, so <code>down</code>, then the floor is <code>1</code>. The third call is the same number. Neither up nor down. The line is <code>stay 1 1</code>. That is not a reject. <code>1</code> is inside the range.</p>
-<p>Try it yourself. The floor is <code>3</code> and you <code>press(5)</code>. What is the line, and what floor does a later <code>press(9)</code> leave behind?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>from 3 to 5</code>. <code>5</code> is not <code>&gt; 5</code>, so the assign runs. After that, <code>press(9)</code> is <code>reject 9</code>. The assignment does not run. The floor stays <code>5</code>. It does not become <code>9</code>. <code>5</code> is the top and it is legal. <code>6</code> would be a reject.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>call 4: A cost 3, B cost 5 -&gt; A
+call 8: A cost 7, B cost 1 -&gt; B
+call 0: A cost 7, B cost 9 -&gt; A</code></pre></figure>
+<p>Check each cost. Call 4: A is 3 away moving toward it, cost 3. B is 5 away moving down toward it, cost 5. A wins. Call 8: A is 7 away, B is 1 away, B wins. Call 0 is the interesting one: A is only 1 floor away but moving up, away from floor 0, so cost is 1 + 6 = 7. B is 9 away moving toward it, cost 9. A still wins, but barely — distance alone would have said A wins by a mile, which is wrong because A must finish going up and come back. If the penalty were 10 instead of 6, B would win this call. The penalty is a tuning knob, and saying so is the honest answer.</p>
+<p>Try it yourself. Cabin at floor 6 moving down, requests at 2, 8, and 3. What is the stop order?</p>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>3, 2, then reverse and 8. Moving down from 6, the nearest request below is 3, then 2. At 2 nothing is left below, so direction reverses to up and the cabin serves 8 last, even though 8 was requested before the reversal. That is the sweep keeping its promise: finish one direction first.</p></div></details>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Writing <code>floor = target</code> before the check, so <code>9</code> becomes the floor even though the line says reject.</li><li>Keeping direction as a field and forgetting to update it on the reject path.</li><li>Treating <code>stay</code> as an error. The same floor is inside the range.</li><li>Treating <code>5</code> as outside. The check is <code>&gt; 5</code>, not <code>&gt;= 5</code>.</li><li>Writing a scheduler for two lifts while one shaft still fails to stop <code>9</code>.</li></ul>
+<ul><li>Serving requests in arrival order, so the cabin zigzags past waiting floors.</li><li>Storing requests in a list, so five presses of floor 4 become five stops.</li><li>Dispatching by distance only, ignoring that a nearby cabin may be moving away.</li><li>Assigning one hall call to every cabin and letting them race.</li><li>Accepting an out-of-range floor and moving toward a floor that does not exist.</li><li>Storing direction as a separate string that can disagree with actual movement.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>Range.</strong> Floors are <code>0</code> through <code>5</code>. An instance <code>int</code> starts at <code>0</code>.</li><li><strong>Press 3.</strong> <code>from 0 to 3</code> sets the floor to <code>3</code>. <code>press(9)</code> is <code>reject 9</code> and the floor stays <code>3</code>.</li><li><strong>Check first.</strong> The illegal branch never runs <code>floor = target</code>.</li><li><strong>Direction.</strong> <code>up</code>, <code>down</code>, and <code>stay</code> come from the two numbers. They are not fields.</li><li><strong>Stay.</strong> <code>call(1)</code> when the floor is <code>1</code> is <code>stay 1 1</code>. That is not a reject.</li></ul>
-<p>The next chapter is Splitwise, where a bill prints both the share and the remainder.</p>
+<ul><li><strong>Sweep, do not zigzag.</strong> SCAN/LOOK serves one direction fully, then reverses.</li><li><strong>Set of requests.</strong> One floor, one stop, and nearest-above is a direct lookup.</li><li><strong>State machine.</strong> IDLE, MOVING_UP, MOVING_DOWN, DOORS_OPEN; no moving with doors open.</li><li><strong>Dispatch cost.</strong> Distance plus a penalty for moving away; one call, one cabin.</li><li><strong>Validate first.</strong> Out-of-range requests are rejected and change nothing.</li></ul>
+<p>The next chapter is Splitwise, where the moving thing is money and the sweep becomes a graph of who owes whom.</p>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>What does <code>press(0)</code> return on a new <code>ShaftLift</code>? The floor is already <code>0</code>.</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>from 0 to 0</code>. <code>0</code> is not <code>&lt; 0</code> and not <code>&gt; 5</code>, so this is not a reject. <code>from</code> is <code>0</code> and the assign writes <code>0</code> again. This is the same floor, like stay, but <code>PressFloor</code> does not say the word <code>stay</code>. It says from and to. <code>LiftCall</code> says <code>stay 0 0</code> for this same case.</p></div></details>
-<ol start="2"><li>What does <code>call(6)</code> do when the floor is <code>1</code>, and why is no direction computed?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>reject 6</code>. <code>6 &gt; 5</code>, so the method returns. The line that sets <code>dir</code> is after that, and it does not run. The floor stays <code>1</code>. Up, down, or stay are built only when the target is inside the range. A number outside is not a direction question.</p></div></details>
+<ol><li>Cabin at floor 0 moving up, requests at 3, 3, 7, and 2. How many stops, and in what order?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Three stops: 2, 3, 7. The duplicate 3 is one entry in the set, so floor 3 stops once. Moving up from 0, the sweep takes 2 first, then 3, then 7, with no reversal needed because every request is above.</p></div></details>
+<ol start="2"><li>Lift A at floor 5 moving up, lift B at floor 5 idle. A call comes from floor 4. Using distance plus 6 for moving away, who wins and by how much?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>B wins, cost 1 against A's 7. Both are 1 floor away, but A is moving up, away from floor 4, so A pays 1 + 6 = 7. B is idle, pays plain distance 1, and takes the call. Same distance, different direction, different winner.</p></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why does the floor stay at 3 after a reject?</summary><div class="qa__a prose"><p><code>press(3)</code> sets the floor to <code>3</code>, because <code>3</code> is inside the range. <code>press(9)</code> finds <code>target &gt; 5</code> and returns <code>&quot;reject 9&quot;</code>. <code>floor = target</code> is not inside that if. If the assign came first, the floor would become <code>9</code> and the reject would be a lie. The building ends at <code>5</code>. An illegal target does not touch the field.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why is direction not a field?</summary><div class="qa__a prose"><p>The word is built from the two numbers of this call. <code>target &gt; floor</code> is up, <code>target &lt; floor</code> is down, otherwise stay. That string is local. After the method, only <code>floor</code> remains. If direction were a field, the reject path could forget to update it and the word <code>up</code> could remain when the floor never moved. One fact, the floor, does not disagree with itself.</p></div></details>
-<details class="note qa" id="en-q3"><summary>What is the difference between stay and reject?</summary><div class="qa__a prose"><p><code>stay 1 1</code> means the target is inside the range and equal to the floor. The assign runs, and the number stays the same. That is not an error. <code>reject 9</code> means the target is outside <code>0</code> through <code>5</code>. The assign does not run at all. The user pressed the floor the cabin is already on, so stay. The user pressed a floor outside the building, so reject.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why are 0 and 5 legal, and 9 is not?</summary><div class="qa__a prose"><p>The check is <code>target &lt; 0 || target &gt; 5</code>. Both comparisons are false for <code>0</code> and for <code>5</code>, so those values go inside. <code>5</code> is the top floor, not outside. <code>9</code> is <code>&gt; 5</code>, so it is a reject. <code>-1</code> is also a reject, because it is less than <code>0</code>. The sample shows <code>9</code>. The end values are included because the operator is <code>&gt;</code>, not <code>&gt;=</code>.</p></div></details></div>
+<details class="note qa" id="en-q1"><summary>Explain SCAN in one breath, and how LOOK differs.</summary><div class="qa__a prose"><p>Keep moving in the current direction, stopping at every requested floor on the way, and reverse only when nothing is left ahead. Textbook SCAN travels to the building's end before reversing; LOOK reverses at the topmost request. I implement LOOK and say so. Either way, waiting is bounded by one sweep up plus one down, so no floor starves.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Hall call versus cabin call — does the design treat them differently?</summary><div class="qa__a prose"><p>Both become a stop at a floor. The hall call also carries the direction the person wants, which matters for dispatch and for deciding whether a passing cabin should stop. Once the person is inside, their cabin call is a plain floor in the set. I store the desired direction on the request, not on the cabin.</p></div></details>
+<details class="note qa" id="en-q3"><summary>How do you assign a call among many lifts?</summary><div class="qa__a prose"><p>By estimated cost, not raw distance: distance plus a penalty if the lift is moving away, and in a fuller model the planned stops in between. Each call goes to exactly one lift. Say it in one line: &quot;Closest is not cheapest when direction disagrees.&quot;</p></div></details>
+<details class="note qa" id="en-q4"><summary>What if a request arrives while the cabin is moving?</summary><div class="qa__a prose"><p>It joins the set, and the next-stop choice reads the updated set. If the new floor is ahead in the current direction, the cabin stops on this sweep; if behind, it waits for the reversal. No restart, no special case — that is the benefit of choosing the next stop from the set each time instead of fixing a route in advance.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
-      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../bookmyshow/"><span>Previous</span><strong>Booking one seat</strong></a><a class="pager__next" href="../splitwise/"><span>Next</span><strong>Splitting a bill</strong></a></nav>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../bookmyshow/"><span>Previous</span><strong>BookMyShow seat booking</strong></a><a class="pager__next" href="../splitwise/"><span>Next</span><strong>Splitwise expense splitting</strong></a></nav>
     </div>
       <section class="quiz-box" data-chapter-quiz data-chapter-id="lld/elevator" aria-label="Chapter quick quiz" hidden></section>
       <aside class="capture-box capture-box--compact" data-capture-box>

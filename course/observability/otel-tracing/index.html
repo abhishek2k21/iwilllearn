@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="OpenTelemetry tracing — Observability &amp; Incident Handling" data-title-en="OpenTelemetry tracing — Observability &amp; Incident Handling" data-desc-hi="Span ek timed operation hai. Trace us request ke saare spans ka set hai." data-desc-en="A span is one timed operation. A trace is the full set of spans for one request." data-chapter="true" data-noindex="true">
+<html lang="hi-Latn" data-title-hi="OpenTelemetry tracing — Observability &amp; Incident Handling" data-title-en="OpenTelemetry tracing — Observability &amp; Incident Handling" data-desc-hi="Span, trace, W3C traceparent propagation, baggage ki limits, aur head vs tail sampling ka hisaab." data-desc-en="Spans, traces, W3C traceparent propagation, baggage caveats, and head vs tail sampling with the math." data-chapter="true" data-noindex="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,22 +24,22 @@
     })();
   </script>
   <title>OpenTelemetry tracing — Observability &amp; Incident Handling</title>
-  <meta name="description" content="Span ek timed operation hai. Trace us request ke saare spans ka set hai.">
+  <meta name="description" content="Span, trace, W3C traceparent propagation, baggage ki limits, aur head vs tail sampling ka hisaab.">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/observability/otel-tracing/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:title" content="OpenTelemetry tracing — Observability &amp; Incident Handling">
-  <meta property="og:description" content="Span ek timed operation hai. Trace us request ke saare spans ka set hai.">
+  <meta property="og:description" content="Span, trace, W3C traceparent propagation, baggage ki limits, aur head vs tail sampling ka hisaab.">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/observability/otel-tracing/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OpenTelemetry tracing — Observability &amp; Incident Handling">
-  <meta name="twitter:description" content="Span ek timed operation hai. Trace us request ke saare spans ka set hai.">
+  <meta name="twitter:description" content="Span, trace, W3C traceparent propagation, baggage ki limits, aur head vs tail sampling ka hisaab.">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta name="robots" content="noindex, follow">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OpenTelemetry tracing — Observability & Incident Handling","description":"Span ek timed operation hai. Trace us request ke saare spans ka set hai.","url":"https://abhishek2k21.github.io/iwilllearn/course/observability/otel-tracing/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OpenTelemetry tracing — Observability & Incident Handling","description":"Span, trace, W3C traceparent propagation, baggage ki limits, aur head vs tail sampling ka hisaab.","url":"https://abhishek2k21.github.io/iwilllearn/course/observability/otel-tracing/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -116,245 +116,203 @@
       <h1><span class="lang-hi">OpenTelemetry tracing</span><span class="lang-en">OpenTelemetry tracing</span></h1>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 1 of 6</p>
-      <p class="lede">Span ek timed operation hai. Trace us request ke saare spans ka set hai.</p>
+      <p class="lede">Span, trace, W3C traceparent propagation, baggage ki limits, aur head vs tail sampling ka hisaab.</p>
       <ul class="meta">
-        <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=opentelemetry">opentelemetry</a> <a class="tag" href="../../../search/?tag=span">span</a> <a class="tag" href="../../../search/?tag=trace">trace</a> <a class="tag" href="../../../search/?tag=observability">observability</a></li>
+        <li>9 min read</li>
+        <li><a class="tag" href="../../../search/?tag=opentelemetry">opentelemetry</a> <a class="tag" href="../../../search/?tag=span">span</a> <a class="tag" href="../../../search/?tag=trace">trace</a> <a class="tag" href="../../../search/?tag=sampling">sampling</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-span-and-trace">1. Span and trace</a><ol><li><a href="#hi-11-span">1.1 Span</a></li><li><a href="#hi-12-trace">1.2 Trace</a></li></ol></li><li><a href="#hi-2-what-not-to-put-in-a-span">2. What not to put in a span</a><ol><li><a href="#hi-21-attributes">2.1 Attributes</a></li><li><a href="#hi-22-sampling-later">2.2 Sampling later</a></li></ol></li><li><a href="#hi-3-collector">3. Collector</a><ol><li><a href="#hi-31-receive-and-export">3.1 Receive and export</a></li><li><a href="#hi-32-not-started">3.2 Not started</a></li></ol></li><li><a href="#hi-4-read-the-file">4. Read the file</a><ol><li><a href="#hi-41-three-blocks">4.1 Three blocks</a></li><li><a href="#hi-42-next-ui">4.2 Next UI</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
-      <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
-<p>Span ek single timed operation hota hai jiska start aur end time hota hai—jaise ek HTTP call ya ek database query—jabki trace ek request ke dauran alag-alag services mein bane sabhi spans ka poora set hota hai. Details ke liye aap <a href="https://opentelemetry.io/docs/concepts/signals/traces/" rel="noopener noreferrer" target="_blank">traces</a> docs dekh sakte ho; yahan Uber ka koi live trace nahi hai, aur is page par collector ya Jaeger start nahi hota.</p>
-<p>Trace ID ka idea correlation ID jaisa hi hai, bas spans ke liye—aur agar aap logs mein bhi wahi ID rakho to log aur trace seedha jud jaate hain. Sample mein <code>trace-demo-1</code> sirf ek placeholder hai, kuch capture nahi hua hai, aur collector config <code>debug</code> exporter par khatam hoti hai.</p>
-<h2 id="hi-1-span-and-trace"><a href="#hi-1-span-and-trace" tabindex="-1">1. Span and trace</a></h2>
-<h3 id="hi-11-span"><a href="#hi-11-span" tabindex="-1">1.1 Span</a></h3>
-<p>Har span ka naam uske operation ke hisaab se rakho, jaise <code>GET /checkout</code> ya <code>db query</code>, jahan duration end time minus start time hoti hai. Sample mein millisecond duration nahi diya gaya hai kyunki koi span record nahi hua, aur spans mein kabhi secrets, phone numbers, ya customer payloads mat daalna.</p>
-<p>Ek parent span ke andar child spans ho sakte hain—jaise <code>checkout</code> span ke andar <code>payment</code> span—aur in sabka tree milkar ek trace banta hai. Yaad rakho ki ek akela span poori request ka safar nahi hota.</p>
-<h3 id="hi-12-trace"><a href="#hi-12-trace" tabindex="-1">1.2 Trace</a></h3>
-<p><code>trace-demo-1</code> ko kabhi asli W3C trace ID mat samajhna; asli IDs lambi hexadecimal strings hoti hain jo live capture se banti hain, jabki yahan chhota placeholder rakha gaya hai taaki koi ise production data na maane.</p>
-<p>Agar aapke log ki <code>cid</code> aur trace ID same hon, to ek hi log line se poora trace khul jata hai; agar alag hon to dono ko haath se milana padta hai.</p>
-<h2 id="hi-2-what-not-to-put-in-a-span"><a href="#hi-2-what-not-to-put-in-a-span" tabindex="-1">2. What not to put in a span</a></h2>
-<h3 id="hi-21-attributes"><a href="#hi-21-attributes" tabindex="-1">2.1 Attributes</a></h3>
-<p>Span attributes mein route aur HTTP status code rakhna safe hai, lekin customer body, card details, ya phone number kabhi mat rakho kyunki traces bhi logs ki tarah backups mein store hote hain.</p>
-<p>Har span par raw <code>user_id</code> jaise high-cardinality attributes rakhne se trace storage aur indexing mehengi ho jati hai; zaroorat ho to <code>user_id</code> logs mein rakho aur span ka primary attribute route rakho.</p>
-<h3 id="hi-22-sampling-later"><a href="#hi-22-sampling-later" tabindex="-1">2.2 Sampling later</a></h3>
-<p>Sampling ka matlab hai har request ka trace store karne ke bajaye sirf ek hissa store karna—head aur tail sampling aage ke topics hain. Hamara sample config <code>debug</code> exporter use karta hai, ismein koi <code>10%</code> sampling rate invent nahi kiya gaya hai.</p>
-<p><code>debug</code> exporter local seekhne ke liye traces ko sirf console par log karta hai, store nahi karta. Production mein aap Jaeger ya kisi aur tracing backend ko export karoge, jo agle chapter mein aayega.</p>
-<h2 id="hi-3-collector"><a href="#hi-3-collector" tabindex="-1">3. Collector</a></h2>
-<h3 id="hi-31-receive-and-export"><a href="#hi-31-receive-and-export" tabindex="-1">3.1 Receive and export</a></h3>
-<p>OpenTelemetry Collector mein receivers, exporters, aur pipelines hote hain. Hamara sample <code>0.0.0.0:4317</code> par OTLP gRPC sunta hai aur traces ko <code>debug</code> par bhejta hai, jahan <code>4317</code> standard OTLP port hai aur yahan koi live process bind nahi hua hai.</p>
-<p><code>0.0.0.0</code> ka matlab sabhi network interfaces par sunna hai—laptop par theek hai, lekin production mein dhyan se bind karo. Kyunki <code>debug</code> sirf local hai, isliye sample mein TLS ya secrets nahi hain.</p>
-<h3 id="hi-32-not-started"><a href="#hi-32-not-started" tabindex="-1">3.2 Not started</a></h3>
-<p>YAML mein do spaces ki indentation hai, koi tabs ya anchors nahi, aur example output confirm karta hai ki config ka shape valid hai lekin process start nahi hua. Binary install karne ke baad aap ise apni machine par chala sakte ho.</p>
-<p>Aapke app ko collector ka endpoint dena hota hai jo is file ke receiver se match kare, halanki yahan app code nahi diya gaya hai taaki aap pehle pipeline samajh sakein.</p>
-<h2 id="hi-4-read-the-file"><a href="#hi-4-read-the-file" tabindex="-1">4. Read the file</a></h2>
-<h3 id="hi-41-three-blocks"><a href="#hi-41-three-blocks" tabindex="-1">4.1 Three blocks</a></h3>
-<p>Teeno top-level blocks padhein to <code>traces</code> pipeline <code>otlp</code> receiver ko <code>debug</code> exporter se jodti hai. Yeh naam upar wale definitions se bilkul match hone chahiye; typo hone par real environment mein pipeline start nahi hogi.</p>
-<p>Metrics aur logs pipelines baad mein add ki ja sakti hain; yahan sirf <code>traces</code> rakha gaya hai taaki span aur trace ka concept saaf rahe, bina Uber ke kisi trace volume ka andaza lagaye.</p>
-<h3 id="hi-42-next-ui"><a href="#hi-42-next-ui" tabindex="-1">4.2 Next UI</a></h3>
-<p>Agle chapter mein hum Jaeger UI dekhenge jo traces ko visualize karta hai, bina kisi live trace count ke kyunki yahan UI start nahi hua hai.</p>
-<p>Jaeger mein <code>trace-demo-1</code> dhoondhne ki koshish mat karna kyunki woh capture hi nahi hua tha—aapke apne local run ki trace ID alag hogi.</p>
-<h2 id="hi-5-commands-aur-config"><a href="#hi-5-commands-aur-config" tabindex="-1">5. Commands aur config</a></h2>
-<p>Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.</p>
-<h3 id="hi-51-file"><a href="#hi-51-file" tabindex="-1">5.1 File</a></h3>
-<p>Yeh OpenTelemetry collector config asli shape hai. Koi trace count, outage cost, ya private phone number yahan nahi hai. Yeh site Jaeger ya collector start nahi karti.</p>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-span-log-ya-metric-sawaal-se-chuno">Span, log, ya metric: sawaal se chuno</a></li><li><a href="#hi-context-propagation-traceparent-aur-baggage">Context propagation: traceparent aur baggage</a></li><li><a href="#hi-sampling-head-vs-tail">Sampling: head vs tail</a></li><li><a href="#hi-cardinality-aur-span-attributes">Cardinality aur span attributes</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Ek checkout request paanch services se guzarta hai aur 900 ms leta hai. Metric sirf itna batata hai ki latency badh gayi hai, yeh nahi batata ki time kis hop mein gaya. Trace yeh bata sakta hai, lekin tabhi jab har service wahi trace id aage bhejti hai. Asli job mein: microservices incident mein pehla debugging step ek slow trace kholna hota hai aur lamba span dhoondhna hota hai.</p>
+<h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p><strong>OpenTelemetry (OTel)</strong> telemetry banane ka ek vendor-neutral standard aur toolkit hai. <strong>Span</strong> ek timed operation hota hai, jaise <code>POST /checkout</code> ya ek database query. <strong>Trace</strong> ek request ke spans ka tree hota hai, jo ek trace id se juda hota hai. Example: 900 ms ke <code>checkout</code> span ke andar 640 ms ka <code>payment</code> child span hai, matlab pehle payment mein dekho.</p>
+<h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
+<h3 id="hi-span-log-ya-metric-sawaal-se-chuno"><a href="#hi-span-log-ya-metric-sawaal-se-chuno" tabindex="-1">Span, log, ya metric: sawaal se chuno</a></h3>
+<p>Metric &quot;kitna bura hai, kab se hai?&quot; ka jawab saste aggregated numbers se deta hai. Log &quot;is ek event mein kya hua?&quot; ka jawab timestamp wale record se deta hai. Trace &quot;kaunsa hop slow ya fail hua?&quot; ka jawab ek request ke liye deta hai. Log ko metric ki tarah use karna, matlab error lines gin ke alert karna, slow aur kamzor hota hai. Trace ko metric ki tarah use karna fail hota hai kyunki sampling zyada traces gira deta hai. Structured log teeno ko jodta hai: har JSON log line mein <code>trace_id</code> aur <code>span_id</code> hota hai, isliye log se trace par aur span se uske logs par ja sakte ho. Yahi <strong>correlation id</strong> ka kaam hai, jo trace id khud kar deta hai.</p>
+<h3 id="hi-context-propagation-traceparent-aur-baggage"><a href="#hi-context-propagation-traceparent-aur-baggage" tabindex="-1">Context propagation: traceparent aur baggage</a></h3>
+<p>Services trace context W3C <code>traceparent</code> header mein bhejti hain:</p>
+<p><code>traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01</code></p>
+<p>Ise chaar hisso mein padho: version <code>00</code>, 32 hex digit ki trace id, 16 hex digit ki parent span id, aur flags <code>01</code>, jiska aakhri bit matlab hai &quot;sampled&quot;. Dusri service apna span us parent ka child banati hai, phir apni span id aage bhejti hai. Propagation queue se bhi guzarna chahiye: header ko message metadata mein daalo, warna trace queue par ruk jayega aur consumer par ek naya orphan trace shuru ho jayega.</p>
+<p><strong>Baggage</strong> dusra header hai jisme chhoti key-values request ke saath chalti hain, jaise tenant id. Teen baatein yaad rakho. Baggage secret nahi hai aur signed bhi nahi hai, isliye authorization ke liye is par kabhi bharosa mat karo aur isme token ya personal data mat daalo. Har baggage entry har downstream call mein bytes jodti hai, isliye ise bahut chhota rakho. Aur baggage span attributes mein khud copy nahi hota; jo dikhana hai woh jaan-boojh kar copy karna padta hai.</p>
+<h3 id="hi-sampling-head-vs-tail"><a href="#hi-sampling-head-vs-tail" tabindex="-1">Sampling: head vs tail</a></h3>
+<p>Har trace store karna aam taur par bahut mehnga padta hai, isliye sampling hoti hai. <strong>Head sampling</strong> pehli service par decide karta hai, result jaane bina: random 2% rakho. Yeh sasta aur simple hai, lekin andha hai: rare errors bhi wahi 2% par rehte hain jo healthy traffic ka hai. <strong>Tail sampling</strong> request khatam hone ke baad decide karta hai, aam taur par collector mein: saare error aur slow traces rakho, saath mein chhota healthy baseline. Yeh interesting traces rakhta hai, lekin decision tak spans buffer karne padte hain, jisme collector memory aur complexity lagti hai.</p>
+<p>Hisaab dekho: 8,000 requests per second aur 0.25% error rate par errors 8,000 × 0.0025 = 20 per second hote hain. Head sampling 2% par 160 traces per second store karta hai lekin sirf 20 × 0.02 = 0.4 error traces per second. Tail sampling saare 20 errors aur 7,980 healthy requests ka 1% rakhta hai, matlab lagbhag 20 + 80 = 100 traces per second: volume kam, aur har failure maujood hai.</p>
+<h3 id="hi-cardinality-aur-span-attributes"><a href="#hi-cardinality-aur-span-attributes" tabindex="-1">Cardinality aur span attributes</a></h3>
+<p>Metric series label values ka ek combination hota hai, isliye labels multiply hote hain: 20 endpoints × 4 methods × 5 status classes = 400 series, aur 100,000 users wala <code>user_id</code> label ise 40,000,000 bana deta hai. Yahi <strong>cardinality explosion</strong> hai, aur yeh metrics system ko gira sakta hai. Span attributes alag tareeke se index hote hain aur zyada variety jhel lete hain, lekin wahi discipline search mein kaam aati hai: span name mein route template <code>GET /orders/{id}</code> use karo, id wala raw URL kabhi nahi. Secret, card number aur request body attributes se bahar rakho; traces logs ki tarah store aur backup hote hain.</p>
+<h3 id="hi-trade-offs"><a href="#hi-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Head sampling</th><th scope="col">Tail sampling</th></tr></thead><tbody><tr><th scope="row">Decision kab hota hai</th><td>Request shuru mein, result pata nahi</td><td>Khatam hone ke baad, result pata hai</td></tr><tr><th scope="row">Error traces kitne rehte hain</th><td>Healthy jitna hi chhota percent</td><td>Policy se saare</td></tr><tr><th scope="row">Cost kaisi hai</th><td>Lagbhag free, SDK mein decide hota hai</td><td>Collector spans buffer karta hai; memory aur tuning</td></tr><tr><th scope="row">Failure ka risk</th><td>Incident wala trace store hi nahi hua</td><td>Load mein buffer overflow spans gira deta hai</td></tr><tr><th scope="row">Aam galti</th><td>1% head sample, phir bug ka trace nahi</td><td>Policy itni wide ki sab kuch reh jata hai</td></tr></tbody></table></div>
+<p>Jab volume zyada ho aur errors important hon toh collector mein tail sampling chuno; jab volume kam ho ya simplicity jeete toh head sampling chuno, aur SDK support kare toh error-prone paths par rate badha do.</p>
+<h3 id="hi-failure-modes-aur-mitigations"><a href="#hi-failure-modes-aur-mitigations" tabindex="-1">Failure modes aur mitigations</a></h3>
+<p><strong>Broken propagation.</strong> Ek service <code>traceparent</code> aage nahi bhejti, isliye trace do aadhe traces mein toot jata hai. Mitigation: auto-instrumentation agent ya framework middleware use karo, queue metadata se propagate karo, aur ek poori journey end to end test karo.</p>
+<p><strong>Async kaam context kho deta hai.</strong> Thread pool ya <code>CompletableFuture</code> parent context ke bina kaam chalata hai aur orphan spans bante hain. Mitigation: context capture karke async task mein dobara attach karo; OTel Java executors ke liye context wrapping helpers deta hai.</p>
+<p><strong>Sampling incident ko gira deta hai.</strong> 2% head sample 20 error traces per second mein se 0.4 rakhta hai. Mitigation: error aur latency policy par tail sampling, jaise upar hisaab kiya hai.</p>
+<p><strong>Baggage ka galat use.</strong> Ek team session token baggage mein daal deti hai; ab woh har downstream service aur log mein leak hota hai. Mitigation: baggage keys allow-list karo, values chhoti rakho, aur baggage ko untrusted input samjho.</p>
+<p><strong>Collector bottleneck ban jata hai.</strong> Chhoti memory ke saath tail buffering incident spike ke time hi spans girata hai. Mitigation: buffer peak rate ke hisaab se size karo, decision wait set karo, aur collector ke apne dropped-span metrics par nazar rakho.</p>
+<h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
+<p>Ek manual span ka real OTel Java API code. Yeh page collector nahi chalata; neeche ka output span ki shape ka sample hai, captured trace nahi hai.</p>
+<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Manual span around a payment call (OpenTelemetry Java API).</span>
+Span span = tracer.spanBuilder(<span class="tok-s">&quot;payment.charge&quot;</span>)
+        .setAttribute(<span class="tok-s">&quot;payment.method&quot;</span>, <span class="tok-s">&quot;card&quot;</span>)
+        .startSpan();
+<span class="tok-k">try</span> (Scope scope = span.makeCurrent()) {
+    chargeCard(orderId);
+    span.setStatus(StatusCode.OK);
+} <span class="tok-k">catch</span> (RuntimeException e) {
+    span.recordException(e);
+    span.setStatus(StatusCode.ERROR);
+    <span class="tok-k">throw</span> e;
+} <span class="tok-k">finally</span> {
+    span.end(); <span class="tok-c">// duration is end time minus start time</span>
+}</code></pre></figure>
+<p>Collector spans OTLP par leta hai, tail sampling lagata hai, aur export karta hai. Sample config:</p>
 <figure class="code"><figcaption><span>otel-collector.yaml</span><span class="code__lang">YAML</span><button type="button" data-copy>Copy</button></figcaption><pre><code>receivers:
   otlp:
     protocols:
       grpc:
         endpoint: &quot;0.0.0.0:4317&quot;
+processors:
+  tail_sampling:
+    decision_wait: 5s
+    policies:
+      - name: keep-errors
+        type: status_code
+        status_code: {status_codes: [ERROR]}
+      - name: keep-slow
+        type: latency
+        latency: {threshold_ms: 500}
+      - name: healthy-baseline
+        type: probabilistic
+        probabilistic: {sampling_percentage: 1}
 exporters:
-  debug:
-    verbosity: basic
+  otlp:
+    endpoint: &quot;jaeger:4317&quot;
+    tls: {insecure: true}
 service:
   pipelines:
     traces:
-      receivers:
-        - otlp
-      exporters:
-        - debug</code></pre></figure>
-<p>Example output, CI mein nahi chalta:</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>receiver otlp 4317
-exporter debug
-process not started
-trace-demo-1 is a placeholder</code></pre></figure>
-<h3 id="hi-52-aap-agla-kya-type-karte-ho"><a href="#hi-52-aap-agla-kya-type-karte-ho" tabindex="-1">5.2 Aap agla kya type karte ho</a></h3>
-<p>Jab tool install ho, command khud chalao aur compare karo. Example mein naam demo ho to apna resource naam laga dena. Secret ko file mein copy mat karna.</p>
-<h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
-<p>Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.</p>
-<div class="note speak" data-speak-box>
-    <div class="speak__bar">
-      <span class="speak__label"><span class="lang-hi">Suno</span><span class="lang-en">Listen</span></span>
-      <button type="button" class="speak__rate" data-speak-rate="0.75" aria-pressed="false">0.75×</button>
-      <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
-      <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
-    </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A span is one timed operation. A trace is all of its spans." aria-label="Play: A span is one timed operation. A trace is all of its spans.">🔊</button><span class="speak__say">A span is one timed operation. A trace is all of its spans.</span><span class="speak__gloss">Span ek timed operation hai. Trace uske saare spans hain.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="trace-demo-1 is a placeholder, not a captured id." aria-label="Play: trace-demo-1 is a placeholder, not a captured id.">🔊</button><span class="speak__say">trace-demo-1 is a placeholder, not a captured id.</span><span class="speak__gloss">trace-demo-1 placeholder hai, captured id nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not put a customer body in a span." aria-label="Play: Do not put a customer body in a span.">🔊</button><span class="speak__say">Do not put a customer body in a span.</span><span class="speak__gloss">Customer body span mein mat daalo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The debug exporter logs traces. It does not store them." aria-label="Play: The debug exporter logs traces. It does not store them.">🔊</button><span class="speak__say">The debug exporter logs traces. It does not store them.</span><span class="speak__gloss">Debug exporter traces log karta hai. Store nahi karta.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Port 4317 is a lesson port." aria-label="Play: Port 4317 is a lesson port.">🔊</button><span class="speak__say">Port 4317 is a lesson port.</span><span class="speak__gloss">Port 4317 lesson port hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This page did not start a collector." aria-label="Play: This page did not start a collector.">🔊</button><span class="speak__say">This page did not start a collector.</span><span class="speak__gloss">Is page ne collector start nahi kiya.</span></li></ul>
-  </div>
-<p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
+      receivers: [otlp]
+      processors: [tail_sampling]
+      exporters: [otlp]</code></pre></figure>
+<p>Ek exported span ka sample result, sirf shape:</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>trace_id=4bf92f3577b34da6a3ce929d0e0e4736 span=payment.charge
+duration_ms=640 status=OK payment.method=card</code></pre></figure>
+<p>Dry run: request flags <code>01</code> ke saath aata hai, matlab sampled hai. <code>checkout</code> span shuru hota hai, payment child span 900 ms ke parent ke andar 640 ms record karta hai, aur dono collector ko export hote hain. Duration 900 ms hai jo 500 ms latency policy ko paar karta hai, isliye tail sampling is trace ko rakhta hai chahe woh success tha. Ek fast healthy 40 ms trace sirf 1% baseline policy se match karta hai, isliye aam taur par gir jata hai. Yahi budget interesting traces par kharch hota hai.</p>
+<h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Span name mein raw id likhna, jaise <code>GET /orders/8841</code>, jisse har span name unique ho jata hai aur search bekaar ho jata hai.</li><li>Context ko queues aur async tasks mein propagate na karna, jisse ek journey orphan traces mein toot jati hai.</li><li>Token, personal data ya request body span attributes ya baggage mein daalna.</li><li>Chhote percent par head-sampling karke phir umeed karna ki rare failure ka trace milega.</li><li>Bina <code>trace_id</code> ke free-text logs, jisse incident mein logs aur traces jud nahi paate.</li><li>Baggage ko authorization decision ke liye trusted input samajhna.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. Span and trace.</strong> Span ka naam operation bataye, jaise GET /checkout ya db query. Duration end minus start hai. Sample mein duration number nahi hai, kyunki koi span record nahi hua. Naam seekho, millisecond baad mein. Secret, phone number, ya customer body span mein mat daalna. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.</li><li><strong>2. What not to put in a span.</strong> Span attribute mein route aur status code rakh sakte ho. Customer body, card, ya phone mat rakhna. Trace bhi log ki tarah backup mein rehti hai. Uber ke rider data ka sample nahi hai. On-call role hai, kisi insaan ka private number nahi.</li><li><strong>3. Collector.</strong> Collector receivers, exporters, aur pipelines rakhta hai. Sample OTLP grpc 0.0.0.0:4317 pe sunta hai aur debug pe bhejta hai. 4317 common OTLP port hai, lesson port. Koi process yahan bind nahi hui.</li><li><strong>4. Read the file.</strong> Teen blocks padho. Pipeline receivers list otlp aur exporters list debug. Naam match hone chahiye. Galat naam pe pipeline start nahi hoti, lekin yahan start hogi hi nahi.</li><li><strong>5. Edge.</strong> trace-demo-1 ko real W3C trace id mat samajhna.</li></ul>
-<h2 id="hi-practice-questions"><a href="#hi-practice-questions" tabindex="-1">Practice Questions</a></h2>
-<ol><li>Span aur trace ka farak?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Span ek operation hai. Trace us request ke saare spans hain.</p>
-<ol><li>Start aur end span ke hain.</li><li>Parent child rakhta hai.</li><li>Duration number yahan nahi.</li></ol>
-<p><strong>Edges:</strong> Ek span poora trace nahi.</p></div></details>
-<ol start="2"><li>trace-demo-1 kya hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Placeholder, captured id nahi.</p>
-<ol><li>W3C hex lamba hota hai.</li><li>Jaeger mein mat dhoondho.</li><li>Log cid same rakh sakte ho.</li></ol>
-<p><strong>Edges:</strong> Koi capture nahi hua.</p></div></details>
-<ol start="3"><li>Span mein phone kyun nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Trace backup mein rehti hai.</p>
-<ol><li>Route aur status kaafi hain.</li><li>User id cardinality badhati hai.</li><li>Uber rider data nahi hai.</li></ol>
-<p><strong>Edges:</strong> Card bhi mat daalo.</p></div></details>
-<ol start="4"><li>4317 kya hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Common OTLP port, lesson port.</p>
-<ol><li>Process bind nahi hua.</li><li>0.0.0.0 laptop pe sochna.</li><li>Secret nahi hai.</li></ol>
-<p><strong>Edges:</strong> Debug store nahi karta.</p></div></details>
-<ol start="5"><li>Sampling percent kyun nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Config debug exporter hai, rate nahi.</p>
-<ol><li>10 percent invent hota.</li><li>Head aur tail baad mein.</li><li>Production export alag hai.</li></ol>
-<p><strong>Edges:</strong> Pehle pipeline samjho.</p></div></details>
-<ol start="6"><li>Pipeline naam match kyun?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Receiver aur exporter ke naam same hone chahiye.</p>
-<ol><li>Galat naam start nahi karta.</li><li>Yahan start hoga hi nahi.</li><li>Sirf traces hain.</li></ol>
-<p><strong>Edges:</strong> Metrics pipeline baad mein.</p></div></details>
-<h2 id="hi-assignment"><a href="#hi-assignment" tabindex="-1">Assignment</a></h2>
-<p>Paper pe span aur trace ka farak do lines mein likho. Phir ek chhota collector socho: OTLP 4317 aur debug exporter. trace-demo-9 ko placeholder kaho. Duration ya trace count mat likhna. Customer body attribute mat likhna.</p>
-<h2 id="hi-q-and-a"><a href="#hi-q-and-a" tabindex="-1">Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Span aur trace ki definition?</summary><div class="qa__a prose"><p>Span ek timed operation hai, start aur end ke saath. Trace us request ke saare spans ka set hai jab woh services ke beech chalti hai.</p>
-<p>trace-demo-1 placeholder hai. Koi duration capture nahi hua. Uber ka trace nahi hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Correlation id aur trace id?</summary><div class="qa__a prose"><p>Dono request ka naam ho sakte hain. Same id se log aur trace milte hain. Alag id pe join haath se hota hai.</p>
-<p>Lesson mein same id better hai. Real hex id capture se aati hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Span attribute mein kya nahi?</summary><div class="qa__a prose"><p>Customer body, card, phone, aur raw user id har request pe. Route aur status theek hain. Trace backup mein rehti hai.</p>
-<p>High cardinality mehngi hoti hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Debug exporter kya nahi karta?</summary><div class="qa__a prose"><p>Woh store nahi karta, sirf log karta hai. Sampling percent nahi hai. Production mein Jaeger jaisa backend aayega.</p>
-<p>10 percent rate invent nahi kiya gaya.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>4317 aur 0.0.0.0?</summary><div class="qa__a prose"><p>4317 common OTLP port hai, lesson port. 0.0.0.0 saari interfaces hai, laptop pe sochna, production mein careful. Process bind nahi hui.</p>
-<p>Secret file mein nahi hai.</p></div></details>
-<details class="note qa" id="hi-q6"><summary>Pipeline sirf traces kyun?</summary><div class="qa__a prose"><p>Taaki span aur trace clear rahein. Metrics aur logs baad mein. Galat naam se pipeline nahi chalti, lekin yahan chalegi hi nahi.</p>
-<p>Uber ke volume ka number nahi hai.</p></div></details></div>
+<ul><li><strong>Span vs trace.</strong> Span ek timed operation hai; trace ek trace id share karne wale spans ka tree hai.</li><li><strong>Propagation services ko jodta hai.</strong> W3C <code>traceparent</code> header version, trace id, parent span id aur sampled flag HTTP aur queues ke paar le jata hai.</li><li><strong>Baggage chhota aur untrusted hai.</strong> Yeh har jagah chalta hai, isliye secret nahi, authorization decision nahi, aur bahut chhota rakho.</li><li><strong>Tail sampling failures rakhta hai.</strong> 8,000 requests per second par tail ne lagbhag 100 traces per second store kiye saare 20 errors ke saath; 2% head sampling ne 160 store kiye 0.4 errors ke saath.</li><li><strong>Signals ke kaam alag hain.</strong> Metrics detect karte hain, traces hop batate hain, <code>trace_id</code> wale structured logs event samjhate hain.</li></ul>
+<p>Aage Jaeger chapter mein dekhenge ki yeh stored traces search aur read kaise hote hain.</p>
+<h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Traffic 5,000 requests per second hai aur error rate 0.4% hai. Head sampling 5% rakhta hai. Kitne error traces per second store honge, aur tail sampling kitna store karega agar woh saare errors aur healthy traces ka 1% rakhta hai?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Errors 5,000 × 0.004 = 20 per second hain. Head sampling 20 × 0.05 = 1 error trace per second rakhta hai, kul 250 stored traces mein se. Tail sampling saare 20 errors aur 4,980 healthy requests ka 1%, lagbhag 50, rakhta hai, matlab takreeban 70 traces per second har failure ke saath.</p></div></details>
+<ol start="2"><li>Ek metric mein 15 endpoints, 3 methods aur 4 status classes hain. Ek teammate 200,000 orders per day wala <code>order_id</code> label jod deta hai. Pehle aur baad mein kitni series hongi, aur order-level detail kahan hona chahiye?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Pehle: 15 × 3 × 4 = 180 series. Baad mein: 180 × 200,000 = 36,000,000 series. Order detail logs aur span attributes mein hona chahiye, jahan ek order bina metric series multiply kiye dekha ja sakta hai.</p></div></details>
+<h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="hi-q1"><summary>Span, trace, log aur metric mein kya farak hai?</summary><div class="qa__a prose"><p>Say: &quot;Span ek timed operation hai aur trace ek request ke spans ka tree hai. Metrics aggregated numbers hain jo batate hain ki haal kitna bura hai aur alerts chalate hain. Logs per-event records hain, aur trace id wale structured logs mujhe ek event se poore trace par le jate hain.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Context propagation kaise kaam karta hai, aur baggage kya hai?</summary><div class="qa__a prose"><p>Say: &quot;Services W3C traceparent header bhejti hain jisme trace id, parent span id aur sampled flag hota hai, queue metadata ke through bhi. Baggage request ke saath chhoti extra key-values le jata hai, lekin woh unsigned hai aur downstream dikhta hai, isliye main isme secret nahi daalta aur authorization ke liye is par bharosa nahi karta.&quot;</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Head sampling ya tail sampling?</summary><div class="qa__a prose"><p>Say: &quot;Head sampling result se pehle decide karta hai, isliye 2% sample rare errors ka bhi sirf 2% rakhta hai. Tail sampling collector mein khatam hone ke baad decide karta hai aur saare error aur slow traces chhote baseline ke saath rakhta hai. Isme collector buffering lagti hai, lekin 8,000 requests per second par isne kam traces store kiye aur har failure maujood tha.&quot;</p></div></details>
+<details class="note qa" id="hi-q4"><summary>User_id har jagah kyun nahi daalte?</summary><div class="qa__a prose"><p>Say: &quot;Metric label ke roop mein yeh series multiply karta hai: 400 base series guna 100,000 users matlab chaar crore, jo metrics system ko gira sakta hai. Identifiers logs aur span attributes mein lookup ke liye hote hain, jabki metric labels endpoint, method aur status class jaise bounded dimensions rehte hain.&quot;</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><span></span><a class="pager__next" href="../jaeger/"><span>Agla</span><strong>Jaeger</strong></a></nav>
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 1 of 6</p>
-      <p class="lede">A span is one timed operation. A trace is the full set of spans for one request.</p>
+      <p class="lede">Spans, traces, W3C traceparent propagation, baggage caveats, and head vs tail sampling with the math.</p>
       <ul class="meta">
-        <li>9 min read</li>
-        <li><a class="tag" href="../../../search/?tag=opentelemetry">opentelemetry</a> <a class="tag" href="../../../search/?tag=span">span</a> <a class="tag" href="../../../search/?tag=trace">trace</a> <a class="tag" href="../../../search/?tag=observability">observability</a></li>
+        <li>8 min read</li>
+        <li><a class="tag" href="../../../search/?tag=opentelemetry">opentelemetry</a> <a class="tag" href="../../../search/?tag=span">span</a> <a class="tag" href="../../../search/?tag=trace">trace</a> <a class="tag" href="../../../search/?tag=sampling">sampling</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-span-and-trace">1. Span and trace</a><ol><li><a href="#en-11-span">1.1 Span</a></li><li><a href="#en-12-trace">1.2 Trace</a></li></ol></li><li><a href="#en-2-what-not-to-put-in-a-span">2. What not to put in a span</a><ol><li><a href="#en-21-attributes">2.1 Attributes</a></li><li><a href="#en-22-sampling-later">2.2 Sampling later</a></li></ol></li><li><a href="#en-3-collector">3. Collector</a><ol><li><a href="#en-31-receive-and-export">3.1 Receive and export</a></li><li><a href="#en-32-not-started">3.2 Not started</a></li></ol></li><li><a href="#en-4-read-the-file">4. Read the file</a><ol><li><a href="#en-41-three-blocks">4.1 Three blocks</a></li><li><a href="#en-42-next-ui">4.2 Next UI</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
-      <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
-<p>A span represents a single timed operation with a start and end timestamp—such as an HTTP call or a database query—while a trace is the complete set of spans for one request as it travels across services. You can read the official <a href="https://opentelemetry.io/docs/concepts/signals/traces/" rel="noopener noreferrer" target="_blank">traces</a> specification for details; note that no live Uber trace appears here, and this page does not run a collector or Jaeger.</p>
-<p>A trace ID serves a similar purpose to a correlation ID, linking spans together—and if you share the same ID in your logs, logs and traces connect directly. In our sample, <code>trace-demo-1</code> is purely a placeholder, nothing was captured, and the collector configuration ends at a <code>debug</code> exporter.</p>
-<h2 id="en-1-span-and-trace"><a href="#en-1-span-and-trace" tabindex="-1">1. Span and trace</a></h2>
-<h3 id="en-11-span"><a href="#en-11-span" tabindex="-1">1.1 Span</a></h3>
-<p>Name each span after the operation it performs, such as <code>GET /checkout</code> or <code>db query</code>, where duration is simply end time minus start time. Our sample omits millisecond durations because no span was actually recorded, and you should never store secrets, phone numbers, or customer payloads in a span.</p>
-<p>A parent span can contain one or more child spans—for example, a <code>checkout</code> span wrapping a <code>payment</code> span—and the trace is the full tree of all of them. Remember that a single span is only one step, not the entire request journey.</p>
-<h3 id="en-12-trace"><a href="#en-12-trace" tabindex="-1">1.2 Trace</a></h3>
-<p>Never mistake <code>trace-demo-1</code> for a real W3C trace ID; real IDs are long hexadecimal strings generated during live captures, whereas we use a short placeholder here so nobody treats it as production data.</p>
-<p>When your log's <code>cid</code> and your trace ID match, a single log line lets you jump straight to the trace; if they differ, you have to correlate them manually.</p>
-<h2 id="en-2-what-not-to-put-in-a-span"><a href="#en-2-what-not-to-put-in-a-span" tabindex="-1">2. What not to put in a span</a></h2>
-<h3 id="en-21-attributes"><a href="#en-21-attributes" tabindex="-1">2.1 Attributes</a></h3>
-<p>Safe span attributes include the route and HTTP status code, whereas customer request bodies, card numbers, and phone numbers do not belong there because traces are persisted in backups just like logs.</p>
-<p>High-cardinality attributes such as a raw <code>user_id</code> on every span also make trace storage and indexing expensive; keep user IDs in logs when needed and keep the span's primary attribute focused on the route.</p>
-<h3 id="en-22-sampling-later"><a href="#en-22-sampling-later" tabindex="-1">2.2 Sampling later</a></h3>
-<p>Sampling means storing only a subset of traces rather than every single request, with head and tail sampling covered in later topics. Our sample config uses a <code>debug</code> exporter with no sampling percentage—no <code>10%</code> rate is invented here.</p>
-<p>The <code>debug</code> exporter logs spans to standard output for local learning rather than persisting them. In production, you export to Jaeger or another tracing backend, which we cover next.</p>
-<h2 id="en-3-collector"><a href="#en-3-collector" tabindex="-1">3. Collector</a></h2>
-<h3 id="en-31-receive-and-export"><a href="#en-31-receive-and-export" tabindex="-1">3.1 Receive and export</a></h3>
-<p>An OpenTelemetry Collector consists of receivers, exporters, and pipelines. Our sample listens for OTLP over gRPC on <code>0.0.0.0:4317</code> and forwards traces to <code>debug</code>, where <code>4317</code> is the standard OTLP port used here as a lesson example without binding a real process.</p>
-<p>Binding to <code>0.0.0.0</code> listens on all network interfaces, which is convenient on a laptop but requires care in production. Because <code>debug</code> is local-only, the sample omits TLS settings and contains no secrets.</p>
-<h3 id="en-32-not-started"><a href="#en-32-not-started" tabindex="-1">3.2 Not started</a></h3>
-<p>The YAML uses two-space indentation with no tabs or anchors, and the example output confirms the configuration shape is valid while noting the process did not start. Run the collector locally once you have the binary installed.</p>
-<p>Your application must be configured with the collector's endpoint—which matches the receiver address in this file—though no application code is included here so you can focus on the pipeline first.</p>
-<h2 id="en-4-read-the-file"><a href="#en-4-read-the-file" tabindex="-1">4. Read the file</a></h2>
-<h3 id="en-41-three-blocks"><a href="#en-41-three-blocks" tabindex="-1">4.1 Three blocks</a></h3>
-<p>Reading the three top-level blocks, the <code>traces</code> pipeline connects the <code>otlp</code> receiver to the <code>debug</code> exporter. Those names must match the definitions above; a typo would prevent the collector from starting in a real environment.</p>
-<p>Metrics and logs pipelines can be added later, while this sample keeps only <code>traces</code> so the span-and-trace model stays clear, without inventing any Uber trace volume numbers.</p>
-<h3 id="en-42-next-ui"><a href="#en-42-next-ui" tabindex="-1">4.2 Next UI</a></h3>
-<p>The next chapter introduces the Jaeger UI for visualizing traces, without claiming any live trace counts since the UI does not run here.</p>
-<p>Do not try to search for <code>trace-demo-1</code> in Jaeger, as that placeholder was never captured—your own local runs will generate their own unique trace IDs.</p>
-<h2 id="en-5-commands-and-config"><a href="#en-5-commands-and-config" tabindex="-1">5. Commands and config</a></h2>
-<p>These samples are real commands and real config shapes. The output under them is example output. This site does not start Docker, Kubernetes, Jenkins, or AWS while it builds.</p>
-<h3 id="en-51-the-file"><a href="#en-51-the-file" tabindex="-1">5.1 The file</a></h3>
-<p>This OpenTelemetry collector config is a real shape. There is no trace count, outage cost, or private phone number here. This site does not start Jaeger or a collector.</p>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-span-log-or-metric-pick-by-question">Span, log, or metric: pick by question</a></li><li><a href="#en-context-propagation-traceparent-and-baggage">Context propagation: traceparent and baggage</a></li><li><a href="#en-sampling-head-vs-tail">Sampling: head vs tail</a></li><li><a href="#en-cardinality-and-span-attributes">Cardinality and span attributes</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>One checkout request crosses five services and takes 900 ms. A metric says latency rose; it cannot say which hop ate the time. A trace can, but only if every service passes the same trace id along. Where you'll see this in a real job: the first debugging step in any microservices incident is opening one slow trace and finding the long span.</p>
+<h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p><strong>OpenTelemetry (OTel)</strong> is a vendor-neutral standard and toolkit for producing telemetry. A <strong>span</strong> is one timed operation, such as <code>POST /checkout</code> or one database query. A <strong>trace</strong> is the tree of spans for one request, joined by one trace id. Example: a <code>checkout</code> span of 900 ms contains a <code>payment</code> child span of 640 ms, so payment is where you look first.</p>
+<h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
+<h3 id="en-span-log-or-metric-pick-by-question"><a href="#en-span-log-or-metric-pick-by-question" tabindex="-1">Span, log, or metric: pick by question</a></h3>
+<p>Metrics answer &quot;how bad, since when?&quot; with cheap aggregated numbers. Logs answer &quot;what happened in this one event?&quot; with a timestamped record. Traces answer &quot;which hop was slow or failed?&quot; for one request. Using logs as metrics (counting error lines to alert) is slow and brittle; using traces as metrics fails because sampling drops most traces. Structured logs close the loop: each JSON log line carries <code>trace_id</code> and <code>span_id</code>, so from a log you jump to the trace, and from a span you find its logs. That shared id is the <strong>correlation id</strong> job, done by the trace id itself.</p>
+<h3 id="en-context-propagation-traceparent-and-baggage"><a href="#en-context-propagation-traceparent-and-baggage" tabindex="-1">Context propagation: traceparent and baggage</a></h3>
+<p>Services pass trace context in the W3C <code>traceparent</code> header:</p>
+<p><code>traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01</code></p>
+<p>Read it as four parts: version <code>00</code>, a 32-hex-digit trace id, a 16-hex-digit parent span id, and flags <code>01</code>, where the last bit means &quot;sampled&quot;. The receiving service creates its span as a child of that parent, then sends its own span id onwards. Propagation must also cross queues: put the header into message metadata, or the trace ends at the queue and a new, orphan trace starts at the consumer.</p>
+<p><strong>Baggage</strong> is a second header for small key-values, such as a tenant id, that travel with the request. Three caveats. Baggage is not secret and not signed, so never trust it for authorization and never put tokens or personal data in it. Every baggage entry adds bytes to every downstream call, so keep it tiny. And baggage is not automatically copied into span attributes; you must copy what you want to see, deliberately.</p>
+<h3 id="en-sampling-head-vs-tail"><a href="#en-sampling-head-vs-tail" tabindex="-1">Sampling: head vs tail</a></h3>
+<p>Storing every trace is usually too expensive, so you sample. <strong>Head sampling</strong> decides at the first service, before the outcome is known: keep a random 2%. It is cheap and simple, but blind: rare errors are kept at the same 2% as healthy traffic. <strong>Tail sampling</strong> decides after the request finishes, usually in the collector: keep all error and slow traces, plus a small healthy baseline. It keeps the interesting traces, but spans must be buffered until the decision, which costs collector memory and adds complexity.</p>
+<p>The math: at 8,000 requests per second with a 0.25% error rate, errors are 8,000 × 0.0025 = 20 per second. Head sampling at 2% stores 160 traces per second but only 20 × 0.02 = 0.4 error traces per second. Tail sampling keeping all 20 errors plus 1% of the 7,980 healthy requests stores about 20 + 80 = 100 traces per second: less volume, and every failure present.</p>
+<h3 id="en-cardinality-and-span-attributes"><a href="#en-cardinality-and-span-attributes" tabindex="-1">Cardinality and span attributes</a></h3>
+<p>A metric series is one combination of label values, so labels multiply: 20 endpoints × 4 methods × 5 status classes = 400 series, and a <code>user_id</code> label with 100,000 users makes 40,000,000. That is <strong>cardinality explosion</strong>, and it can crash the metrics system. Span attributes are indexed differently and tolerate more variety, but the same discipline helps search: use the route template <code>GET /orders/{id}</code>, never the raw URL with the id inside, as the span name. Keep secrets, card numbers, and request bodies out of attributes; traces are stored and backed up like logs.</p>
+<h3 id="en-trade-offs"><a href="#en-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Head sampling</th><th scope="col">Tail sampling</th></tr></thead><tbody><tr><th scope="row">When decided</th><td>At request start, outcome unknown</td><td>After completion, outcome known</td></tr><tr><th scope="row">Error traces kept</th><td>Same small percent as healthy</td><td>All of them, by policy</td></tr><tr><th scope="row">Cost shape</th><td>Almost free, decided in the SDK</td><td>Collector buffers spans; memory and tuning</td></tr><tr><th scope="row">Failure risk</th><td>The incident trace was never stored</td><td>Buffer overflow drops spans under load</td></tr><tr><th scope="row">Common pitfall</th><td>1% head sample, then no trace for the bug</td><td>Policies so wide that everything is kept</td></tr></tbody></table></div>
+<p>Pick tail sampling in the collector when volume is high and errors matter; pick head sampling when volume is low or simplicity wins, and raise the rate on error-prone paths if your SDK supports it.</p>
+<h3 id="en-failure-modes-and-mitigations"><a href="#en-failure-modes-and-mitigations" tabindex="-1">Failure modes and mitigations</a></h3>
+<p><strong>Broken propagation.</strong> One service does not forward <code>traceparent</code>, so the trace splits into two half-traces. Mitigation: use the auto-instrumentation agent or framework middleware, propagate through queue metadata, and test one full journey end to end.</p>
+<p><strong>Async work loses context.</strong> A thread pool or <code>CompletableFuture</code> runs work without the parent context, producing orphan spans. Mitigation: capture the context and re-attach it in the async task; OTel Java offers context wrapping helpers for executors.</p>
+<p><strong>Sampling discards the incident.</strong> A 2% head sample keeps 0.4 of 20 error traces per second. Mitigation: tail sampling on error and latency policies, as computed above.</p>
+<p><strong>Baggage abuse.</strong> A team stuffs a session token into baggage; it now leaks to every downstream service and log. Mitigation: allow-list baggage keys, keep values small, and treat baggage as untrusted input.</p>
+<p><strong>Collector becomes the bottleneck.</strong> Tail buffering with too-small memory drops spans exactly during an incident spike. Mitigation: size the buffer for peak rate, set a decision wait, and monitor the collector's own dropped-span metrics.</p>
+<h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
+<p>Real OTel Java API code for one manual span. This page does not run a collector; the output below it is a sample of the span shape, not a captured trace.</p>
+<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Manual span around a payment call (OpenTelemetry Java API).</span>
+Span span = tracer.spanBuilder(<span class="tok-s">&quot;payment.charge&quot;</span>)
+        .setAttribute(<span class="tok-s">&quot;payment.method&quot;</span>, <span class="tok-s">&quot;card&quot;</span>)
+        .startSpan();
+<span class="tok-k">try</span> (Scope scope = span.makeCurrent()) {
+    chargeCard(orderId);
+    span.setStatus(StatusCode.OK);
+} <span class="tok-k">catch</span> (RuntimeException e) {
+    span.recordException(e);
+    span.setStatus(StatusCode.ERROR);
+    <span class="tok-k">throw</span> e;
+} <span class="tok-k">finally</span> {
+    span.end(); <span class="tok-c">// duration is end time minus start time</span>
+}</code></pre></figure>
+<p>The collector receives spans over OTLP, applies tail sampling, and exports. Sample config:</p>
 <figure class="code"><figcaption><span>otel-collector.yaml</span><span class="code__lang">YAML</span><button type="button" data-copy>Copy</button></figcaption><pre><code>receivers:
   otlp:
     protocols:
       grpc:
         endpoint: &quot;0.0.0.0:4317&quot;
+processors:
+  tail_sampling:
+    decision_wait: 5s
+    policies:
+      - name: keep-errors
+        type: status_code
+        status_code: {status_codes: [ERROR]}
+      - name: keep-slow
+        type: latency
+        latency: {threshold_ms: 500}
+      - name: healthy-baseline
+        type: probabilistic
+        probabilistic: {sampling_percentage: 1}
 exporters:
-  debug:
-    verbosity: basic
+  otlp:
+    endpoint: &quot;jaeger:4317&quot;
+    tls: {insecure: true}
 service:
   pipelines:
     traces:
-      receivers:
-        - otlp
-      exporters:
-        - debug</code></pre></figure>
-<p>Example output, not run in CI:</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>receiver otlp 4317
-exporter debug
-process not started
-trace-demo-1 is a placeholder</code></pre></figure>
-<h3 id="en-52-what-you-type-next"><a href="#en-52-what-you-type-next" tabindex="-1">5.2 What you type next</a></h3>
-<p>When you have the tool installed, run the command yourself and compare. If a name in the example is demo, replace it with your own resource name. Do not copy a secret into the file.</p>
-<h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
-<p>Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.</p>
-<div class="note speak" data-speak-box>
-    <div class="speak__bar">
-      <span class="speak__label"><span class="lang-hi">Suno</span><span class="lang-en">Listen</span></span>
-      <button type="button" class="speak__rate" data-speak-rate="0.75" aria-pressed="false">0.75×</button>
-      <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
-      <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
-    </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="A span is one timed operation. A trace is all of its spans." aria-label="Play: A span is one timed operation. A trace is all of its spans.">🔊</button><span class="speak__say">A span is one timed operation. A trace is all of its spans.</span><span class="speak__gloss">Use this as the definition.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="trace-demo-1 is a placeholder, not a captured id." aria-label="Play: trace-demo-1 is a placeholder, not a captured id.">🔊</button><span class="speak__say">trace-demo-1 is a placeholder, not a captured id.</span><span class="speak__gloss">Use this about the sample id.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not put a customer body in a span." aria-label="Play: Do not put a customer body in a span.">🔊</button><span class="speak__say">Do not put a customer body in a span.</span><span class="speak__gloss">Use this about attributes.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The debug exporter logs traces. It does not store them." aria-label="Play: The debug exporter logs traces. It does not store them.">🔊</button><span class="speak__say">The debug exporter logs traces. It does not store them.</span><span class="speak__gloss">Use this about the config.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Port 4317 is a lesson port." aria-label="Play: Port 4317 is a lesson port.">🔊</button><span class="speak__say">Port 4317 is a lesson port.</span><span class="speak__gloss">Use this about OTLP.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="This page did not start a collector." aria-label="Play: This page did not start a collector.">🔊</button><span class="speak__say">This page did not start a collector.</span><span class="speak__gloss">Use this about the example.</span></li></ul>
-  </div>
-<p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
+      receivers: [otlp]
+      processors: [tail_sampling]
+      exporters: [otlp]</code></pre></figure>
+<p>Sample result of one exported span (shape only):</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>trace_id=4bf92f3577b34da6a3ce929d0e0e4736 span=payment.charge
+duration_ms=640 status=OK payment.method=card</code></pre></figure>
+<p>Dry run: a request arrives with flags <code>01</code>, so it is sampled. The <code>checkout</code> span starts, the payment child span records 640 ms inside the 900 ms parent, and both export to the collector. Because duration 900 ms crosses the 500 ms latency policy, tail sampling keeps this trace even though it succeeded. A fast, healthy 40 ms trace matches only the 1% baseline policy, so it is usually dropped. That is the budget spent on interesting traces.</p>
+<h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Naming spans with raw ids, like <code>GET /orders/8841</code>, so every span name is unique and search becomes useless.</li><li>Not propagating context into queues and async tasks, splitting one journey into orphan traces.</li><li>Putting tokens, personal data, or request bodies in span attributes or baggage.</li><li>Head-sampling at a tiny percent and then expecting the rare failure to have a trace.</li><li>Free-text logs with no <code>trace_id</code>, so logs and traces cannot be joined during an incident.</li><li>Treating baggage as trusted input for authorization decisions.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. Span and trace.</strong> A span name should say the operation, such as GET /checkout or db query. Duration is end minus start. The sample has no duration number, because no span was recorded. Learn the name. Milliseconds come later. Do not put a secret, a phone number, or a customer body in a span. This remains only a learning example, not a number from a live system, so do not treat the copy as production.</li><li><strong>2. What not to put in a span.</strong> You can keep a route and a status code in a span attribute. Do not keep a customer body, a card, or a phone. A trace stays in backups the way a log does. There is no sample of Uber rider data. On-call is a role, not a person's private number.</li><li><strong>3. Collector.</strong> The collector has receivers, exporters, and pipelines. The sample listens for OTLP grpc on 0.0.0.0:4317 and sends to debug. 4317 is the common OTLP port, a lesson port. No process bound it here.</li><li><strong>4. Read the file.</strong> Read the three blocks. The pipeline lists receiver otlp and exporter debug. The names must match. A wrong name means the pipeline would not start, but it will not start here anyway. On-call is a role, not a person's private number.</li><li><strong>5. Edge.</strong> One span is not the whole trace.</li></ul>
-<h2 id="en-practice-questions"><a href="#en-practice-questions" tabindex="-1">Practice Questions</a></h2>
-<ol><li>What is the difference between a span and a trace?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A span is one operation. A trace is all the spans of that request.</p>
-<ol><li>Start and end belong to the span.</li><li>A parent holds a child.</li><li>There is no duration number here.</li></ol>
-<p><strong>Edges:</strong> One span is not the whole trace.</p></div></details>
-<ol start="2"><li>What is trace-demo-1?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A placeholder, not a captured id.</p>
-<ol><li>A W3C hex id is long.</li><li>Do not look for it in Jaeger.</li><li>You can keep the log cid the same.</li></ol>
-<p><strong>Edges:</strong> Nothing was captured.</p></div></details>
-<ol start="3"><li>Why not a phone number in a span?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A trace stays in backups.</p>
-<ol><li>Route and status are enough.</li><li>A user id raises cardinality.</li><li>There is no Uber rider data.</li></ol>
-<p><strong>Edges:</strong> Do not add a card either.</p></div></details>
-<ol start="4"><li>What is 4317?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The common OTLP port, a lesson port.</p>
-<ol><li>No process bound it.</li><li>Think about 0.0.0.0 on a laptop.</li><li>There is no secret.</li></ol>
-<p><strong>Edges:</strong> Debug does not store.</p></div></details>
-<ol start="5"><li>Why is there no sampling percent?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The config is a debug exporter, not a rate.</p>
-<ol><li>10 percent would be invented.</li><li>Head and tail come later.</li><li>Production export is different.</li></ol>
-<p><strong>Edges:</strong> Understand the pipeline first.</p></div></details>
-<ol start="6"><li>Why must pipeline names match?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The receiver and exporter names must be the same.</p>
-<ol><li>A wrong name does not start.</li><li>It will not start here anyway.</li><li>There are only traces.</li></ol>
-<p><strong>Edges:</strong> A metrics pipeline comes later.</p></div></details>
-<h2 id="en-assignment"><a href="#en-assignment" tabindex="-1">Assignment</a></h2>
-<p>On paper, write the difference between a span and a trace in two lines. Then sketch a small collector: OTLP 4317 and a debug exporter. Call trace-demo-9 a placeholder. Do not write a duration or a trace count. Do not write a customer body attribute.</p>
-<h2 id="en-q-and-a"><a href="#en-q-and-a" tabindex="-1">Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What are the definitions of span and trace?</summary><div class="qa__a prose"><p>A span is one timed operation, with a start and an end. A trace is the full set of spans for that request as it moves across services.</p>
-<p>trace-demo-1 is a placeholder. No duration was captured. It is not an Uber trace.</p></div></details>
-<details class="note qa" id="en-q2"><summary>How do a correlation id and a trace id relate?</summary><div class="qa__a prose"><p>Both can be the name of a request. The same id lets a log and a trace meet. A different id means you join them by hand.</p>
-<p>In the lesson the same id is better. A real hex id comes from a capture.</p></div></details>
-<details class="note qa" id="en-q3"><summary>What does not belong in a span attribute?</summary><div class="qa__a prose"><p>A customer body, a card, a phone, and a raw user id on every request. A route and a status are fine. A trace stays in backups.</p>
-<p>High cardinality gets expensive.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What does the debug exporter not do?</summary><div class="qa__a prose"><p>It does not store. It only logs. There is no sampling percent. In production a backend such as Jaeger comes next.</p>
-<p>No 10 percent rate was invented.</p></div></details>
-<details class="note qa" id="en-q5"><summary>What about 4317 and 0.0.0.0?</summary><div class="qa__a prose"><p>4317 is the common OTLP port, a lesson port. 0.0.0.0 is all interfaces. Think about it on a laptop, and be careful in production. No process bound it.</p>
-<p>There is no secret in the file.</p></div></details>
-<details class="note qa" id="en-q6"><summary>Why is the pipeline traces only?</summary><div class="qa__a prose"><p>So span and trace stay clear. Metrics and logs come later. A wrong name means the pipeline would not run, but it will not run here anyway.</p>
-<p>There is no number for Uber's volume.</p></div></details></div>
+<ul><li><strong>Span vs trace.</strong> A span is one timed operation; a trace is the tree of spans sharing one trace id.</li><li><strong>Propagation joins services.</strong> The W3C <code>traceparent</code> header carries version, trace id, parent span id, and the sampled flag across HTTP and queues.</li><li><strong>Baggage is small and untrusted.</strong> It travels everywhere, so no secrets, no authorization decisions, and keep it tiny.</li><li><strong>Tail sampling keeps failures.</strong> At 8,000 requests per second, tail stored about 100 traces per second with all 20 errors; 2% head sampling stored 160 with 0.4 errors.</li><li><strong>Signals have separate jobs.</strong> Metrics detect, traces locate the hop, structured logs with <code>trace_id</code> explain the event.</li></ul>
+<p>Next, the Jaeger chapter shows how these stored traces are searched and read.</p>
+<h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Traffic is 5,000 requests per second with a 0.4% error rate. Head sampling keeps 5%. How many error traces per second are stored, and what does tail sampling store if it keeps all errors plus 1% of healthy traces?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Errors are 5,000 × 0.004 = 20 per second. Head sampling keeps 20 × 0.05 = 1 error trace per second, out of 250 stored traces. Tail sampling keeps all 20 errors plus 1% of 4,980 healthy requests, about 50, so roughly 70 traces per second with every failure present.</p></div></details>
+<ol start="2"><li>A metric has 15 endpoints, 3 methods, and 4 status classes. A teammate adds an <code>order_id</code> label with 200,000 orders a day. How many series before and after, and where does order-level detail belong?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Before: 15 × 3 × 4 = 180 series. After: 180 × 200,000 = 36,000,000 series. Order detail belongs in logs and span attributes, where one order can be looked up without multiplying metric series.</p></div></details>
+<h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="en-q1"><summary>What is the difference between a span, a trace, a log, and a metric?</summary><div class="qa__a prose"><p>Say: &quot;A span is one timed operation and a trace is the tree of spans for one request. Metrics are aggregated numbers that tell me how bad it is and drive alerts. Logs are per-event records, and structured logs carrying the trace id let me jump from an event to the full trace.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>How does context propagation work, and what is baggage?</summary><div class="qa__a prose"><p>Say: &quot;Services pass the W3C traceparent header with the trace id, parent span id, and sampled flag, including through queue metadata. Baggage carries small extra key-values with the request, but it is unsigned and visible downstream, so I never put secrets in it or trust it for authorization.&quot;</p></div></details>
+<details class="note qa" id="en-q3"><summary>Head sampling or tail sampling?</summary><div class="qa__a prose"><p>Say: &quot;Head sampling decides before the outcome, so a 2% sample keeps only 2% of rare errors. Tail sampling decides in the collector after completion and keeps all error and slow traces plus a small baseline. It costs collector buffering, but at 8,000 requests per second it stored fewer traces with every failure present.&quot;</p></div></details>
+<details class="note qa" id="en-q4"><summary>Why not put user_id everywhere?</summary><div class="qa__a prose"><p>Say: &quot;As a metric label it multiplies series: 400 base series times 100,000 users is forty million, which can crash the metrics system. Identifiers belong in logs and span attributes for lookup, while metric labels stay bounded dimensions like endpoint, method, and status class.&quot;</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><span></span><a class="pager__next" href="../jaeger/"><span>Next</span><strong>Jaeger</strong></a></nav>
     </div>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="On-call — Observability &amp; Incident Handling" data-title-en="On-call — Observability &amp; Incident Handling" data-desc-hi="On-call role hai: primary aur secondary. Kisi ka private phone number yahan nahi hai." data-desc-en="On-call is a role: primary and secondary. Nobody's private phone number is here." data-chapter="true" data-noindex="true">
+<html lang="hi-Latn" data-title-hi="On-call — Observability &amp; Incident Handling" data-title-en="On-call — Observability &amp; Incident Handling" data-desc-hi="Primary aur secondary roles, alert fatigue, toil ki limit, aur noise ki jagah SLO burn rate par page karna." data-desc-en="Primary and secondary roles, alert fatigue, toil limits, and paging on SLO burn rate instead of noise." data-chapter="true" data-noindex="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,22 +24,22 @@
     })();
   </script>
   <title>On-call — Observability &amp; Incident Handling</title>
-  <meta name="description" content="On-call role hai: primary aur secondary. Kisi ka private phone number yahan nahi hai.">
+  <meta name="description" content="Primary aur secondary roles, alert fatigue, toil ki limit, aur noise ki jagah SLO burn rate par page karna.">
   <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/course/observability/on-call/">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:title" content="On-call — Observability &amp; Incident Handling">
-  <meta property="og:description" content="On-call role hai: primary aur secondary. Kisi ka private phone number yahan nahi hai.">
+  <meta property="og:description" content="Primary aur secondary roles, alert fatigue, toil ki limit, aur noise ki jagah SLO burn rate par page karna.">
   <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/course/observability/on-call/">
   <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta property="og:site_name" content="Learn · Abhishek Kumar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="On-call — Observability &amp; Incident Handling">
-  <meta name="twitter:description" content="On-call role hai: primary aur secondary. Kisi ka private phone number yahan nahi hai.">
+  <meta name="twitter:description" content="Primary aur secondary roles, alert fatigue, toil ki limit, aur noise ki jagah SLO burn rate par page karna.">
   <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
   <meta name="robots" content="noindex, follow">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"On-call — Observability & Incident Handling","description":"On-call role hai: primary aur secondary. Kisi ka private phone number yahan nahi hai.","url":"https://abhishek2k21.github.io/iwilllearn/course/observability/on-call/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"On-call — Observability & Incident Handling","description":"Primary aur secondary roles, alert fatigue, toil ki limit, aur noise ki jagah SLO burn rate par page karna.","url":"https://abhishek2k21.github.io/iwilllearn/course/observability/on-call/","author":{"@type":"Person","name":"Abhishek Kumar"}}</script>
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -116,221 +116,179 @@
       <h1><span class="lang-hi">On-call</span><span class="lang-en">On-call</span></h1>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 3 of 6</p>
-      <p class="lede">On-call role hai: primary aur secondary. Kisi ka private phone number yahan nahi hai.</p>
+      <p class="lede">Primary aur secondary roles, alert fatigue, toil ki limit, aur noise ki jagah SLO burn rate par page karna.</p>
       <ul class="meta">
         <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=on-call">on-call</a> <a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=roles">roles</a> <a class="tag" href="../../../search/?tag=handoff">handoff</a></li>
+        <li><a class="tag" href="../../../search/?tag=on-call">on-call</a> <a class="tag" href="../../../search/?tag=alert-fatigue">alert-fatigue</a> <a class="tag" href="../../../search/?tag=toil">toil</a> <a class="tag" href="../../../search/?tag=slo">slo</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-two-roles">1. Two roles</a><ol><li><a href="#hi-11-primary">1.1 Primary</a></li><li><a href="#hi-12-secondary">1.2 Secondary</a></li></ol></li><li><a href="#hi-2-handoff">2. Handoff</a><ol><li><a href="#hi-21-what-to-say">2.1 What to say</a></li><li><a href="#hi-22-tools">2.2 Tools</a></li></ol></li><li><a href="#hi-3-load">3. Load</a><ol><li><a href="#hi-31-fair-weeks">3.1 Fair weeks</a></li><li><a href="#hi-32-after-the-page">3.2 After the page</a></li></ol></li><li><a href="#hi-4-read-the-roles">4. Read the roles</a><ol><li><a href="#hi-41-sample">4.1 Sample</a></li><li><a href="#hi-42-next">4.2 Next</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
-      <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
-<p>On-call ka matlab hai ki is shift mein production pages kaun handle karega: primary responder pehli call leta hai, aur agar primary jawab na de to secondary responder step in karta hai. Yeh rotating roles hain, kisi ek insaan ka naam nahi—yahan Zerodha ke engineers ki koi list nahi hai, aur lessons ya spans mein kabhi secrets ya phone numbers nahi daalte.</p>
-<p>Shift badalte waqt handoff hota hai, jismein outgoing primary agle primary ko batata hai ki kaun se issues abhi open hain. Hamare sample mein koi phone number, personal email, ya live calendar nahi hai; bas ek saaf role template hai jise aap apni team ke hisaab se adapt kar sakte ho.</p>
-<h2 id="hi-1-two-roles"><a href="#hi-1-two-roles" tabindex="-1">1. Two roles</a></h2>
-<h3 id="hi-11-primary"><a href="#hi-11-primary" tabindex="-1">1.1 Primary</a></h3>
-<p>Primary responder alert aate hi page ko acknowledge karta hai taaki kisi doosre engineer ko usi alert par na jagaya jaye. Acknowledge (&quot;ack&quot;) karne ka matlab sirf itna hai ki aapne alert dekh liya hai—yeh nahi ki issue fix ho gaya.</p>
-<p>Agar primary 15 minute mein ack na kare, to alert secondary responder ko escalate ho jata hai. Yahan <code>15m</code> sirf seekhne ke liye ek choice hai, kisi company ka SLA nahi—apni team ke hisaab se sahi window choose karo.</p>
-<h3 id="hi-12-secondary"><a href="#hi-12-secondary" tabindex="-1">1.2 Secondary</a></h3>
-<p>Secondary responder ko bina poochhe parallel mein debugging shuru nahi karni chahiye, kyunki ek saath do log system chhedenge to outage aur badh sakta hai. Jab tak primary madad na maange, secondary ready rahe aur relevant docs ya runbooks padhe.</p>
-<p>Har hafte rotation (&quot;swap&quot;) karne se ek hi engineer ko har raat nahi jagna padta. Sample mein kisi specific calendar week ya holiday ka zikr nahi hai.</p>
-<h2 id="hi-2-handoff"><a href="#hi-2-handoff" tabindex="-1">2. Handoff</a></h2>
-<h3 id="hi-21-what-to-say"><a href="#hi-21-what-to-say" tabindex="-1">2.1 What to say</a></h3>
-<p>Ek achhe handoff note mein alert ka naam, uski severity, aur ek clear next step likho—kabhi customer ka phone number ya order list mat likho. Hamare sample mein <code>checkout-primary</code> role diya gaya hai, jo runbook ke owner field se match karta hai.</p>
-<p>Agar sab kuch shaant ho tab bhi <code>nothing open</code> zaroor likho, warna agla primary samajh sakta hai ki aap handoff note likhna bhool gaye. <code>nothing open</code> ek valid status line hai, koi count nahi.</p>
-<h3 id="hi-22-tools"><a href="#hi-22-tools" tabindex="-1">2.2 Tools</a></h3>
-<p>Paging channel ko normal team chat se alag rakho, aur kabhi bhi private DM mein incident mat chalao kyunki wahan liye gaye faisle kho jaate hain. Sample mein channel ka naam nahi hai kyunki woh aapke workspace par depend karta hai.</p>
-<p>Is lesson ya Git repository mein kisi ka mobile number paste mat karo; yahan sirf role likho aur asli phone numbers apni team ke private paging roster mein rakho.</p>
-<h2 id="hi-3-load"><a href="#hi-3-load" tabindex="-1">3. Load</a></h2>
-<h3 id="hi-31-fair-weeks"><a href="#hi-31-fair-weeks" tabindex="-1">3.1 Fair weeks</a></h3>
-<p>Ek hi engineer ko har hafte primary mat banao; fair rotation se on-call sustainable rehta hai. Rotation mein kitne log chahiye yeh team ki size par depend karta hai, aur yahan koi fixed headcount nahi diya gaya hai.</p>
-<p>Jab do alag timezones mein teams hon, to &quot;follow-the-sun&quot; model mein raat ki shift doosre timezone ki team sambhalti hai. Hamara sample ek hi team ke do roles tak seemit hai.</p>
-<h3 id="hi-32-after-the-page"><a href="#hi-32-after-the-page" tabindex="-1">3.2 After the page</a></h3>
-<p>Raat ko bada page handle karne ke baad primary ko rest chahiye—agli hi subah turant unpar naya heavy feature mat daal do. Yeh ek practical health principle hai, koi medical rule nahi.</p>
-<p>Jo kuch hua uska ek chhota note likh lo taaki postmortem mein sahi timeline mil sake, aur impacted users jaise numbers tabhi likho jab aapne unhe sach mein measure kiya ho.</p>
-<h2 id="hi-4-read-the-roles"><a href="#hi-4-read-the-roles" tabindex="-1">4. Read the roles</a></h2>
-<h3 id="hi-41-sample"><a href="#hi-41-sample" tabindex="-1">4.1 Sample</a></h3>
-<p>Example output sirf roles (<code>primary</code>, <code>secondary</code>) dikhata hai aur confirm karta hai ki yahan koi phone number stored nahi hai. Ise ek live roster ke bajaye apne paging tool mein configure karne ka pattern samjho.</p>
-<p>Yaad rakho ki <code>15m</code> escalation sirf ek lesson choice hai, kisi company ka SLA ya Zerodha ka response metric nahi.</p>
-<h3 id="hi-42-next"><a href="#hi-42-next" tabindex="-1">4.2 Next</a></h3>
-<p>Bina runbook ke on-call engineer page aane par andhere mein rehta hai. Agle chapter mein hum pehla check aur next mitigation step dekhenge, jahan wahi <code>checkout-primary</code> owner role use hoga.</p>
-<p>Uske baad incident-response chapter severity labels ko jodega taaki on-call responders ko pata rahe ki kitni tezi se react karna hai.</p>
-<h2 id="hi-5-commands-aur-config"><a href="#hi-5-commands-aur-config" tabindex="-1">5. Commands aur config</a></h2>
-<p>Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.</p>
-<h3 id="hi-51-file"><a href="#hi-51-file" tabindex="-1">5.1 File</a></h3>
-<p>Yeh on-call role note asli shape hai. Koi trace count, outage cost, ya private phone number yahan nahi hai. Yeh site Jaeger ya collector start nahi karti.</p>
-<figure class="code code--out"><figcaption><span>oncall.txt</span><span class="code__lang">Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>primary: checkout-primary
-secondary: checkout-secondary
-escalate_after: 15m lesson choice
-phone: not stored here</code></pre></figure>
-<p>Example output, CI mein nahi chalta:</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>roles only
-no phone number
-15m is a lesson choice</code></pre></figure>
-<h3 id="hi-52-aap-agla-kya-type-karte-ho"><a href="#hi-52-aap-agla-kya-type-karte-ho" tabindex="-1">5.2 Aap agla kya type karte ho</a></h3>
-<p>Jab tool install ho, command khud chalao aur compare karo. Example mein naam demo ho to apna resource naam laga dena. Secret ko file mein copy mat karna.</p>
-<h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
-<p>Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.</p>
-<div class="note speak" data-speak-box>
-    <div class="speak__bar">
-      <span class="speak__label"><span class="lang-hi">Suno</span><span class="lang-en">Listen</span></span>
-      <button type="button" class="speak__rate" data-speak-rate="0.75" aria-pressed="false">0.75×</button>
-      <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
-      <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
-    </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Primary takes the page. Secondary is the backup." aria-label="Play: Primary takes the page. Secondary is the backup.">🔊</button><span class="speak__say">Primary takes the page. Secondary is the backup.</span><span class="speak__gloss">Primary page leti hai. Secondary backup hai.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Ack means I saw it. It does not mean it is fixed." aria-label="Play: Ack means I saw it. It does not mean it is fixed.">🔊</button><span class="speak__say">Ack means I saw it. It does not mean it is fixed.</span><span class="speak__gloss">Ack matlab maine dekha. Fix nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Fifteen minutes here is a lesson choice, not an SLA." aria-label="Play: Fifteen minutes here is a lesson choice, not an SLA.">🔊</button><span class="speak__say">Fifteen minutes here is a lesson choice, not an SLA.</span><span class="speak__gloss">Pandrah minute yahan lesson choice hai, SLA nahi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write nothing open if nothing is open." aria-label="Play: Write nothing open if nothing is open.">🔊</button><span class="speak__say">Write nothing open if nothing is open.</span><span class="speak__gloss">Agar kuch open na ho to nothing open likho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not put a phone number in the lesson." aria-label="Play: Do not put a phone number in the lesson.">🔊</button><span class="speak__say">Do not put a phone number in the lesson.</span><span class="speak__gloss">Phone number lesson mein mat daalo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="There is no Zerodha engineer list here." aria-label="Play: There is no Zerodha engineer list here.">🔊</button><span class="speak__say">There is no Zerodha engineer list here.</span><span class="speak__gloss">Yahan Zerodha ki engineer list nahi hai.</span></li></ul>
-  </div>
-<p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-roles-acknowledgement-escalation">Roles, acknowledgement, escalation</a></li><li><a href="#hi-alert-fatigue-symptoms-par-page-causes-par-ticket">Alert fatigue: symptoms par page, causes par ticket</a></li><li><a href="#hi-toil-aur-uski-limit">Toil aur uski limit</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Jo monitoring system ek raat mein bees baar page karta hai woh apne humans ko use ignore karna sikha deta hai, us ek asal page ko bhi. On-call ki sehat system ki property hai, toughness ka contest nahi. Asli job mein: aapki pehli rotation, jahan achhe aur bure hafte ka farak yahi hota hai ki har page actionable tha ya nahi.</p>
+<h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p><strong>On-call</strong> ek rotation hai jisme ek named <strong>primary</strong> engineer ko production problems ke liye pehle page jata hai, aur <strong>secondary</strong> backup hota hai agar primary acknowledge na kare. Example: primary ko fast error-budget burn ka page milta hai, woh paanch minute mein acknowledge karta hai, aur incident badhne par secondary ko bulata hai.</p>
+<h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
+<h3 id="hi-roles-acknowledgement-escalation"><a href="#hi-roles-acknowledgement-escalation" tabindex="-1">Roles, acknowledgement, escalation</a></h3>
+<p>Primary pehle response ka owner hota hai: acknowledge karo, severity dekho, mitigate karo ya escalate karo. Secondary missed acknowledgements, gehre incidents aur breaks cover karta hai. Escalation automatic aur time-based hota hai: agar primary, maan lo, 10 minute mein acknowledge na kare toh page secondary ko jata hai, phir manager ya incident commander ko. Kisi ko yeh sochna nahi padna chahiye ki zimmedar kaun hai; rotation, escalation chain aur handoff notes likhe hote hain. Achha handoff open incidents, risky deploys, expiry ke saath silenced alerts, aur aadha-fixed kuch bhi list karta hai. Time zones ke paar follow-the-sun rotations raat ke pages kam karti hain, keemat zyada handoffs ki hai jahan context gir sakta hai.</p>
+<h3 id="hi-alert-fatigue-symptoms-par-page-causes-par-ticket"><a href="#hi-alert-fatigue-symptoms-par-page-causes-par-ticket" tabindex="-1">Alert fatigue: symptoms par page, causes par ticket</a></h3>
+<p><strong>Alert fatigue</strong> tab hota hai jab zyada pages par koi action nahi chahiye hota: humans dheere acknowledge karne lagte hain, phir ignore karne lagte hain. Ilaaj alert design hai, discipline nahi. Sirf un user-facing symptoms par page karo jinpar abhi action chahiye, sabse achha error-budget burn rate par: 30 din ke 99.9% SLO ke liye ek ghante tak 14.4× burn monthly budget ka 14.4 ÷ 720 = 2% kharch karta hai aur page deserve karta hai. Causes, jaise ek disk 80% par ya ek host ka CPU, working hours ke tickets bante hain jab tak woh users ko pehle se hurt na kar rahe hon. Har alert ko runbook link aur saaf pehla action chahiye; jis alert ka action &quot;wait and see&quot; hai use kisi ko page nahi karna chahiye.</p>
+<p>Load naapo. Agar ek hafte mein 14 pages aayein aur sirf 5 par action chahiye tha, toh actionable rate 5 ÷ 14 ≈ 35.7% hai. Yeh number, har hafte review karke, alert tuning chalata hai: baaki 9 ko delete karo, ticket par demote karo, ya unki wajah fix karo.</p>
+<h3 id="hi-toil-aur-uski-limit"><a href="#hi-toil-aur-uski-limit" tabindex="-1">Toil aur uski limit</a></h3>
+<p><strong>Toil</strong> manual, repetitive, automatable kaam hai jiska koi lasting value nahi hota: atki job ko haath se restart karna, numbers report mein copy karna, queue ko manually saaf karna. Kuch toil unavoidable hai, lekin is par cap hona chahiye, kyunki toil wahi time kha jata hai jo toil ko khatam karta. Ek aam SRE guideline toil ko engineer ke time ke lagbhag 50% par cap karti hai; healthy team on-call weeks ke liye isse bahut kam aim karti hai. Ise budget ki tarah track karo: 40 ghante ke hafte mein 9 toil ghante 22.5% hain, aur sabse bada toil item agle sprint ka automation candidate banta hai. Agar pages aur toil root causes fix karne ka time hi na chhodein toh rotation understaffed hai ya system under-engineered hai, aur numbers ke saath yeh kehna job ka hissa hai.</p>
+<h3 id="hi-trade-offs"><a href="#hi-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Page (human ko jagao)</th><th scope="col">Ticket (working hours)</th><th scope="col">Sirf log / dashboard</th></tr></thead><tbody><tr><th scope="row">Trigger</th><td>Fast SLO burn, users abhi hurt ho rahe hain</td><td>Slow burn, cause mila, capacity trend</td><td>Single errors, debug detail</td></tr><tr><th scope="row">Response time</th><td>Minutes</td><td>Ghante se din</td><td>Koi nahi, jab tak investigate na ho</td></tr><tr><th scope="row">False alarm ki keemat</th><td>Neend, bharosa, fatigue</td><td>Queue ka noise</td><td>Lagbhag kuch nahi</td></tr><tr><th scope="row">Example</th><td>1 ghante tak 14.4× burn</td><td>Burn 3×, budget 10 din mein khatam</td><td>Ek retried request success ho gaya</td></tr><tr><th scope="row">Aam galti</th><td>CPU ya log lines par page karna</td><td>Tickets jinhe koi triage nahi karta</td><td>Dashboard jise koi dekhta nahi</td></tr></tbody></table></div>
+<p>Sabse neeche wala level chuno jo phir bhi users ko bachaye: fast burn par page, slow burn aur causes par ticket, aur baaki logs mein rehne do.</p>
+<h3 id="hi-failure-modes-aur-mitigations"><a href="#hi-failure-modes-aur-mitigations" tabindex="-1">Failure modes aur mitigations</a></h3>
+<p><strong>Alert fatigue.</strong> Noise pages dheere acknowledgement sikhate hain. Mitigation: actionable rate ka weekly review, non-actionable alerts ko demote ya delete karo, burn rate par page karo.</p>
+<p><strong>Human ka single point of failure.</strong> Ek expert ko hamesha page jata hai kyunki system sirf wahi jaanta hai. Mitigation: secondary rotation, runbooks, aur pairing taaki woh insaan chhutti par jaane se pehle knowledge phail jaye.</p>
+<p><strong>Toil spiral.</strong> Manual fixes hafta kha jate hain, isliye kuch automate nahi hota, isliye agle hafte manual fixes aur badh jate hain. Mitigation: toil cap aur measure karo, aur sabse bade automation item ke liye time bachao.</p>
+<p><strong>Silent alert.</strong> Ek threshold incident mein silence hua aur kabhi re-enable nahi hua, isliye agla incident kisi ko page nahi karta. Mitigation: silences hamesha expire hon, aur handoff active silences list kare.</p>
+<p><strong>Hero culture.</strong> Wahi insaan poori raat jagta hai aur tareef paata hai, jo understaffed rotation ko chhupata hai. Mitigation: on-call ka compensation do, raat ke incidents ke baad rest enforce karo, aur page load ko staffing signal samjho.</p>
+<h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
+<p>Output padhne se pehle guess karo. Pehla program ek hafte ke pages score karta hai; dusra toil ko cap se check karta hai.</p>
+<figure class="code"><figcaption><span>PageLoadDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// How many pages actually needed a human action?</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> PageLoadDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">int</span> pages = <span class="tok-n">14</span>;
+        <span class="tok-k">int</span> actionable = <span class="tok-n">5</span>;
+        <span class="tok-k">double</span> actionablePercent = <span class="tok-n">100.0</span> * actionable / pages;
+        <span class="tok-k">double</span> pagesPerDay = pages / <span class="tok-n">7.0</span>;
+
+        System.out.printf(<span class="tok-s">&quot;pages per day=%.1f%n&quot;</span>, pagesPerDay);
+        System.out.printf(<span class="tok-s">&quot;actionable=%.1f%%%n&quot;</span>, actionablePercent);
+        System.out.println(<span class="tok-s">&quot;noise pages=&quot;</span> + (pages - actionable));
+        System.out.println(<span class="tok-s">&quot;tune alerts=&quot;</span> + (actionablePercent &lt; <span class="tok-n">50</span>));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pages per day=2.0
+actionable=35.7%
+noise pages=9
+tune alerts=true</code></pre></figure>
+<figure class="code"><figcaption><span>ToilDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Toil share of the week against a 50% cap.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> ToilDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">double</span> weekHours = <span class="tok-n">40</span>;
+        <span class="tok-k">double</span> toilHours = <span class="tok-n">9</span>;
+        <span class="tok-k">double</span> toilPercent = <span class="tok-n">100.0</span> * toilHours / weekHours;
+        <span class="tok-k">double</span> capHours = <span class="tok-n">0.50</span> * weekHours;
+
+        System.out.printf(<span class="tok-s">&quot;toil=%.1f%%%n&quot;</span>, toilPercent);
+        System.out.printf(<span class="tok-s">&quot;cap hours=%.1f%n&quot;</span>, capHours);
+        System.out.printf(<span class="tok-s">&quot;hours left for fixes=%.1f%n&quot;</span>,
+            weekHours - toilHours);
+        System.out.println(<span class="tok-s">&quot;over cap=&quot;</span> + (toilHours &gt; capHours));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>toil=22.5%
+cap hours=20.0
+hours left for fixes=31.0
+over cap=false</code></pre></figure>
+<p>Dry run: 7 din mein 14 pages matlab 2.0 pages per day, aur 14 mein se 5 actionable matlab 35.7%, jo 50% line se neeche hai, isliye alert tuning due hai: 9 noise pages delete honge, tickets par demote honge, ya cause par fix honge. Toil 40 ghante mein se 9 hai, 22.5%, jo 20 ghante cap se neeche hai, aur asal fixes ke liye 31 ghante bachte hain. Dono numbers weekly review mein jate hain; dono mein se koi engineer ka judgement nahi hai.</p>
+<h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>User-facing burn rate ki jagah CPU ya single log lines jaise causes par page karna.</li><li>Bina runbook aur bina pehle action ke alerts, jisse page guessing se shuru hota hai.</li><li>Bina expiry ke alert silence karna, phir agla asal incident miss karna.</li><li>Page load ko staffing aur alert-quality signal ki jagah toughness test samajhna.</li><li>Handoffs jo open incidents, risky deploys aur active silences chhod dein.</li><li>Toil ko bina cap ke badhne dena jab tak use automate karne ka time hi na bache.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. Two roles.</strong> Primary page ka acknowledgement deti hai taaki doosra insaan same page pe na jaage. Ack ka matlab fix nahi hai. Fix baad mein. Pehle bolo ki tumne dekha. Neeche ka output example hai. Jaeger ya collector yahan start nahi hota. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.</li><li><strong>2. Handoff.</strong> Handoff note mein alert ka naam, severity, aur ek next step likho. Customer ka phone ya order list mat likho. Sample note roles use karta hai: checkout-primary, jo runbook ke owner se milta hai. Yeh example hai, kisi company ki live trace ya outage nahi, isliye number ko measurement mat samajhna.</li><li><strong>3. Load.</strong> Ek insaan ko har hafte primary mat banao. Rotation fairness ka idea hai. Kitne log chahiye, yeh team size pe depend karta hai. Yahan headcount nahi diya gaya. Neeche ka output example hai. Jaeger ya collector yahan start nahi hota.</li><li><strong>4. Read the roles.</strong> Example output roles kehta hai: primary, secondary, no phone number. Yeh roster file nahi hai. Aap apne tool mein roles bharoge.</li><li><strong>5. Edge.</strong> Rest ka idea hai, medical claim nahi.</li></ul>
-<h2 id="hi-practice-questions"><a href="#hi-practice-questions" tabindex="-1">Practice Questions</a></h2>
-<ol><li>Primary aur secondary?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Primary pehli page. Secondary jab primary na uthaye.</p>
-<ol><li>Ack matlab dekha, fix nahi.</li><li>15m lesson hai.</li><li>Parallel debug mat karo.</li></ol>
-<p><strong>Edges:</strong> Naam nahi, role hai.</p></div></details>
-<ol start="2"><li>Handoff mein kya likhein?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Alert naam, severity, ek next step.</p>
-<ol><li>Nothing open valid hai.</li><li>Phone mat likho.</li><li>Order list mat likho.</li></ol>
-<p><strong>Edges:</strong> Private DM se incident nahi.</p></div></details>
-<ol start="3"><li>15 minute kya hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Lesson escalate choice, SLA nahi.</p>
-<ol><li>Zerodha time nahi.</li><li>Apna number choose karo.</li><li>Role roster private hai.</li></ol>
-<p><strong>Edges:</strong> Git mein number nahi.</p></div></details>
-<ol start="4"><li>Har hafte same insaan kyun nahi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Rotation fairness hai.</p>
-<ol><li>Headcount nahi diya.</li><li>Follow-the-sun do teams maangta hai.</li><li>Time zone invent nahi.</li></ol>
-<p><strong>Edges:</strong> Rest ka idea hai, medical claim nahi.</p></div></details>
-<ol start="5"><li>Page ke baad kya?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Chhota note, phir rest.</p>
-<ol><li>Users ka number tab jab measure ho.</li><li>Yahan measure nahi.</li><li>Postmortem baad mein.</li></ol>
-<p><strong>Edges:</strong> Feature turant assign mat karo.</p></div></details>
-<ol start="6"><li>checkout-primary kaun hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Role, insaan nahi.</p>
-<ol><li>Runbook owner se milta hai.</li><li>Phone yahan nahi.</li><li>Zerodha list nahi.</li></ol>
-<p><strong>Edges:</strong> Agla chapter runbook hai.</p></div></details>
-<h2 id="hi-assignment"><a href="#hi-assignment" tabindex="-1">Assignment</a></h2>
-<p>Paper pe do roles likho: primary aur secondary. Escalate 10 minute rakho aur likho ki 10 lesson choice hai. Handoff ki ek line likho: nothing open. Koi phone number ya asli naam mat likhna. Zerodha ka response time mat likhna.</p>
-<h2 id="hi-q-and-a"><a href="#hi-q-and-a" tabindex="-1">Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>On-call kya hai?</summary><div class="qa__a prose"><p>Is hafte page kaun uthayega, role ke roop mein. Primary pehli, secondary backup. Naam aur phone yahan nahi hain.</p>
-<p>Zerodha ki employee list nahi hai. Homepage example hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Ack aur fix?</summary><div class="qa__a prose"><p>Ack matlab page dekhi. Fix baad mein hota hai. Ack se doosra insaan same page pe nahi jaagta.</p>
-<p>15 minute escalate lesson choice hai, SLA nahi.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Handoff khali kyun nahi chhodte?</summary><div class="qa__a prose"><p>Next primary sochti hai note bhool gaya. Nothing open likho. Customer phone ya order list mat likho.</p>
-<p>Channel aapka hai. Private DM se incident mat chalao.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Rotation kyun?</summary><div class="qa__a prose"><p>Ek insaan har raat na jaage. Headcount yahan nahi diya. Follow-the-sun do teams maangta hai, sample ek team hai.</p>
-<p>Time zone invent nahi kiya.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>Page ke baad rest kyun?</summary><div class="qa__a prose"><p>Health ka idea hai, medical number nahi. Agli subah feature assign mat karo. Chhota note timeline ke liye likho.</p>
-<p>User count tab jab measure ho.</p></div></details>
-<details class="note qa" id="hi-q6"><summary>Role git mein, number nahi kyun?</summary><div class="qa__a prose"><p>Role public lesson ho sakta hai. Mobile number private roster mein rehta hai. Sample phone not stored kehta hai.</p>
-<p>checkout-primary runbook se milta hai.</p></div></details></div>
+<ul><li><strong>Primary, secondary, escalation.</strong> Primary acknowledge karke action leta hai, secondary backup hai, aur bina acknowledgement wale pages timer par escalate hote hain.</li><li><strong>Burn par page, causes par ticket.</strong> Ek ghante tak 14.4× burn 30 din budget ka 2% kharch karta hai aur page karta hai; slow burn aur causes tickets bante hain.</li><li><strong>Actionable rate naapo.</strong> 14 mein se paanch actionable pages 35.7% hai; 9 noise pages alert-tuning ka kaam hain.</li><li><strong>Toil par cap lagao.</strong> 40 mein 9 toil ghante 22.5% hai, 50% cap se neeche, aur sabse bada toil item automation candidate hai.</li><li><strong>Handoff system ka hissa hai.</strong> Open incidents, risky deploys aur expire hone wale silences har rotation mein likhe jate hain.</li></ul>
+<p>Aage runbooks chapter mein woh document dekhenge jo primary page aane par kholta hai.</p>
+<h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Ek rotation week mein 21 pages hain, jinme se 15 par action chahiye tha. Actionable rate aur pages per day kitna hai, aur kya tuning pehli priority hai?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Actionable rate 15 ÷ 21 ≈ 71.4% hai, aur pages per day 21 ÷ 7 = 3.0 hai. Alert quality theek hai, isliye pehli priority page volume khud hai: 3 pages per day bhaari load hai, isliye root causes aur staffing dekho, phir 6 noise pages tune karo.</p></div></details>
+<ol start="2"><li>Ek engineer 40 ghante ke hafte mein 26 toil ghante log karta hai. Toil kitna percent hai, aur 50% cap se kitne ghante upar hai?</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Toil 26 ÷ 40 = 65% hai. Cap 0.50 × 40 = 20 ghante hai, isliye hafta cap se 6 ghante upar hai, aur fixes ke liye sirf 14 ghante bachte hain. Sabse bada toil item protected automation kaam banna chahiye.</p></div></details>
+<h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="hi-q1"><summary>Alert fatigue se kaise ladte ho?</summary><div class="qa__a prose"><p>Say: &quot;Main sirf user-facing symptoms par page karta hoon, sabse achha multi-window SLO burn rate par, aur causes ko tickets bhejta hoon. Har alert pehle action wale runbook se link hota hai. Main actionable rate har hafte review karta hoon; chaudah mein se paanch actionable pages matlab nau alerts delete, demote ya fix honge.&quot;</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Toil kya hai, aur is par cap kyun?</summary><div class="qa__a prose"><p>Say: &quot;Toil manual, repetitive, automatable kaam hai jiska koi lasting value nahi hota. Bina cap ke yeh wahi time kha jata hai jo use automate karne ke liye chahiye, isliye load har hafte badhta hai. Main ise hafte ke share ke roop mein naapta hoon, zyada se zyada lagbhag pachaas percent par cap karta hoon, aur sabse bade item ko automation kaam banata hoon.&quot;</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Tumhari rotation mein escalation kaise kaam karta hai?</summary><div class="qa__a prose"><p>Say: &quot;Primary minutes mein acknowledge karta hai aur pehle response ka owner hota hai. Agar timeout ke andar acknowledgement na mile toh page khud secondary ko escalate ho jata hai, phir incident commander ko. Handoffs open incidents, risky deploys aur expiry wale silences list karte hain, isliye context rotation ke paar bacha rehta hai.&quot;</p></div></details>
+<details class="note qa" id="hi-q4"><summary>Alert ko ticket ki jagah page kab karna chahiye?</summary><div class="qa__a prose"><p>Say: &quot;Jab users abhi hurt ho rahe hon aur budget tez jal raha ho, jaise ek ghante tak sustainable rate ka chaudah guna. Slow burn, capacity trends aur jaane hue causes working hours ke tickets bante hain. CPU thresholds jaise causes par page karna fatigue banata hai aur asal page ignore ho jata hai.&quot;</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../jaeger/"><span>Pichla</span><strong>Jaeger</strong></a><a class="pager__next" href="../runbooks/"><span>Agla</span><strong>Runbooks</strong></a></nav>
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 3 of 6</p>
-      <p class="lede">On-call is a role: primary and secondary. Nobody's private phone number is here.</p>
+      <p class="lede">Primary and secondary roles, alert fatigue, toil limits, and paging on SLO burn rate instead of noise.</p>
       <ul class="meta">
-        <li>8 min read</li>
-        <li><a class="tag" href="../../../search/?tag=on-call">on-call</a> <a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=roles">roles</a> <a class="tag" href="../../../search/?tag=handoff">handoff</a></li>
+        <li>7 min read</li>
+        <li><a class="tag" href="../../../search/?tag=on-call">on-call</a> <a class="tag" href="../../../search/?tag=alert-fatigue">alert-fatigue</a> <a class="tag" href="../../../search/?tag=toil">toil</a> <a class="tag" href="../../../search/?tag=slo">slo</a></li>
       </ul>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-two-roles">1. Two roles</a><ol><li><a href="#en-11-primary">1.1 Primary</a></li><li><a href="#en-12-secondary">1.2 Secondary</a></li></ol></li><li><a href="#en-2-handoff">2. Handoff</a><ol><li><a href="#en-21-what-to-say">2.1 What to say</a></li><li><a href="#en-22-tools">2.2 Tools</a></li></ol></li><li><a href="#en-3-load">3. Load</a><ol><li><a href="#en-31-fair-weeks">3.1 Fair weeks</a></li><li><a href="#en-32-after-the-page">3.2 After the page</a></li></ol></li><li><a href="#en-4-read-the-roles">4. Read the roles</a><ol><li><a href="#en-41-sample">4.1 Sample</a></li><li><a href="#en-42-next">4.2 Next</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
-      <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
-<p>On-call defines who is responsible for answering production pages during a given shift: the primary responder takes the initial alert, and the secondary responder steps in if the primary does not answer. These are rotating roles rather than specific individuals—there is no Zerodha engineer roster here, and you should never put secrets or phone numbers into spans or lessons.</p>
-<p>A handoff happens at shift change, when the outgoing primary tells the incoming primary what issues are still open. Our sample omits phone numbers, personal emails, and live calendars, giving you a clean role template to adapt for your own team.</p>
-<h2 id="en-1-two-roles"><a href="#en-1-two-roles" tabindex="-1">1. Two roles</a></h2>
-<h3 id="en-11-primary"><a href="#en-11-primary" tabindex="-1">1.1 Primary</a></h3>
-<p>The primary responder acknowledges the page right away so that a second person is not woken up for the same alert. Acknowledging (&quot;ack&quot;) simply means you have seen the page—not that the issue is already fixed.</p>
-<p>If the primary does not acknowledge within 15 minutes, the alert escalates to the secondary responder. Here, <code>15m</code> is simply a lesson choice rather than a company SLA, so choose an escalation window that fits your team.</p>
-<h3 id="en-12-secondary"><a href="#en-12-secondary" tabindex="-1">1.2 Secondary</a></h3>
-<p>The secondary responder should not jump in and debug in parallel right away, because two people changing things simultaneously can make an outage worse. Until the primary asks for help, the secondary stays ready and reviews relevant docs or runbooks.</p>
-<p>Weekly rotation (&quot;swap&quot;) ensures that no single engineer wakes up every night. Our sample does not name specific calendar weeks or holidays.</p>
-<h2 id="en-2-handoff"><a href="#en-2-handoff" tabindex="-1">2. Handoff</a></h2>
-<h3 id="en-21-what-to-say"><a href="#en-21-what-to-say" tabindex="-1">2.1 What to say</a></h3>
-<p>A clear handoff note includes the alert name, its severity, and one concrete next step—never customer phone numbers or order lists. Our sample uses the role <code>checkout-primary</code>, which matches the owner field in the runbook.</p>
-<p>Even when everything is quiet, explicitly write <code>nothing open</code> so the incoming primary knows you did not simply forget the handoff. <code>nothing open</code> is a valid status line rather than a count.</p>
-<h3 id="en-22-tools"><a href="#en-22-tools" tabindex="-1">2.2 Tools</a></h3>
-<p>Keep your paging channel separate from casual team chat, and never run an active incident inside private DMs where decisions get lost. The sample leaves out specific channel names because those belong to your workspace.</p>
-<p>Never paste anyone's mobile number into a lesson or Git repository; write the role name here and keep actual phone numbers in your team's private paging roster.</p>
-<h2 id="en-3-load"><a href="#en-3-load" tabindex="-1">3. Load</a></h2>
-<h3 id="en-31-fair-weeks"><a href="#en-31-fair-weeks" tabindex="-1">3.1 Fair weeks</a></h3>
-<p>Never leave the same engineer as primary week after week; fair rotation keeps on-call sustainable. How many engineers you need in the rotation depends on your team size, and no headcount is prescribed here.</p>
-<p>A &quot;follow-the-sun&quot; rotation hands night shifts to a sister team in another timezone when you have multi-region coverage. Our sample stops at two roles within a single team without inventing timezones.</p>
-<h3 id="en-32-after-the-page"><a href="#en-32-after-the-page" tabindex="-1">3.2 After the page</a></h3>
-<p>After handling a stressful page, the primary responder needs rest rather than being immediately assigned a heavy new feature the next morning. This is a practical health principle rather than a medical rule with a fixed hour count.</p>
-<p>Write a brief note of what happened so the postmortem has an accurate timeline, and only record impact numbers (such as affected users) after you have actually measured them.</p>
-<h2 id="en-4-read-the-roles"><a href="#en-4-read-the-roles" tabindex="-1">4. Read the roles</a></h2>
-<h3 id="en-41-sample"><a href="#en-41-sample" tabindex="-1">4.1 Sample</a></h3>
-<p>The example output lists only the roles (<code>primary</code>, <code>secondary</code>) and confirms there is no phone number stored here. Treat this as a role pattern to configure in your own paging tool rather than a live roster.</p>
-<p>Remember that <code>15m</code> is a lesson escalation choice rather than a company SLA or a Zerodha response metric.</p>
-<h3 id="en-42-next"><a href="#en-42-next" tabindex="-1">4.2 Next</a></h3>
-<p>An on-call responder without a runbook is flying blind when a page arrives. The next chapter covers the first check and next mitigation step, using the same <code>checkout-primary</code> owner role.</p>
-<p>Later, the incident-response chapter ties in severity labels so on-call responders know how urgently to act.</p>
-<h2 id="en-5-commands-and-config"><a href="#en-5-commands-and-config" tabindex="-1">5. Commands and config</a></h2>
-<p>These samples are real commands and real config shapes. The output under them is example output. This site does not start Docker, Kubernetes, Jenkins, or AWS while it builds.</p>
-<h3 id="en-51-the-file"><a href="#en-51-the-file" tabindex="-1">5.1 The file</a></h3>
-<p>This on-call role note is a real shape. There is no trace count, outage cost, or private phone number here. This site does not start Jaeger or a collector.</p>
-<figure class="code code--out"><figcaption><span>oncall.txt</span><span class="code__lang">Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>primary: checkout-primary
-secondary: checkout-secondary
-escalate_after: 15m lesson choice
-phone: not stored here</code></pre></figure>
-<p>Example output, not run in CI:</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>roles only
-no phone number
-15m is a lesson choice</code></pre></figure>
-<h3 id="en-52-what-you-type-next"><a href="#en-52-what-you-type-next" tabindex="-1">5.2 What you type next</a></h3>
-<p>When you have the tool installed, run the command yourself and compare. If a name in the example is demo, replace it with your own resource name. Do not copy a secret into the file.</p>
-<h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
-<p>Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.</p>
-<div class="note speak" data-speak-box>
-    <div class="speak__bar">
-      <span class="speak__label"><span class="lang-hi">Suno</span><span class="lang-en">Listen</span></span>
-      <button type="button" class="speak__rate" data-speak-rate="0.75" aria-pressed="false">0.75×</button>
-      <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
-      <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
-    </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Primary takes the page. Secondary is the backup." aria-label="Play: Primary takes the page. Secondary is the backup.">🔊</button><span class="speak__say">Primary takes the page. Secondary is the backup.</span><span class="speak__gloss">Use this about roles.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Ack means I saw it. It does not mean it is fixed." aria-label="Play: Ack means I saw it. It does not mean it is fixed.">🔊</button><span class="speak__say">Ack means I saw it. It does not mean it is fixed.</span><span class="speak__gloss">Use this on a page.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Fifteen minutes here is a lesson choice, not an SLA." aria-label="Play: Fifteen minutes here is a lesson choice, not an SLA.">🔊</button><span class="speak__say">Fifteen minutes here is a lesson choice, not an SLA.</span><span class="speak__gloss">Use this about escalate.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Write nothing open if nothing is open." aria-label="Play: Write nothing open if nothing is open.">🔊</button><span class="speak__say">Write nothing open if nothing is open.</span><span class="speak__gloss">Use this at handoff.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do not put a phone number in the lesson." aria-label="Play: Do not put a phone number in the lesson.">🔊</button><span class="speak__say">Do not put a phone number in the lesson.</span><span class="speak__gloss">Use this about privacy.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="There is no Zerodha engineer list here." aria-label="Play: There is no Zerodha engineer list here.">🔊</button><span class="speak__say">There is no Zerodha engineer list here.</span><span class="speak__gloss">Use this about the company box.</span></li></ul>
-  </div>
-<p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-roles-acknowledgement-escalation">Roles, acknowledgement, escalation</a></li><li><a href="#en-alert-fatigue-page-on-symptoms-ticket-the-causes">Alert fatigue: page on symptoms, ticket the causes</a></li><li><a href="#en-toil-and-its-limit">Toil and its limit</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>A monitoring system that pages twenty times a night trains its humans to ignore it, including the one real page. On-call health is a system property, not a toughness contest. Where you'll see this in a real job: your first rotation, where the difference between a good and bad week is whether every page was actionable.</p>
+<h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p><strong>On-call</strong> is a rotation where a named <strong>primary</strong> engineer is paged first for production problems, with a <strong>secondary</strong> as backup if the primary does not acknowledge. Example: the primary gets paged for a fast error-budget burn, acknowledges in five minutes, and pulls in the secondary when the incident grows.</p>
+<h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
+<h3 id="en-roles-acknowledgement-escalation"><a href="#en-roles-acknowledgement-escalation" tabindex="-1">Roles, acknowledgement, escalation</a></h3>
+<p>The primary owns the first response: acknowledge, assess severity, mitigate or escalate. The secondary covers missed acknowledgements, deep incidents, and breaks. Escalation is automatic and time-based: if the primary does not acknowledge within, say, 10 minutes, the page goes to the secondary, then to a manager or incident commander. Nobody should have to wonder who is responsible; the rotation, the escalation chain, and the handoff notes are written down. A good handoff lists open incidents, risky deploys, silenced alerts with expiry, and anything half-fixed. Follow-the-sun rotations across time zones reduce night pages, at the cost of more handoffs where context can drop.</p>
+<h3 id="en-alert-fatigue-page-on-symptoms-ticket-the-causes"><a href="#en-alert-fatigue-page-on-symptoms-ticket-the-causes" tabindex="-1">Alert fatigue: page on symptoms, ticket the causes</a></h3>
+<p><strong>Alert fatigue</strong> is what happens when most pages need no action: humans start acknowledging slowly, then ignoring. The fix is alert design, not discipline. Page only on user-facing symptoms that need action now, ideally error-budget burn rate: for a 99.9% SLO over 30 days, a burn of 14.4× for one hour spends 14.4 ÷ 720 = 2% of the monthly budget and deserves a page. Causes, such as one disk at 80% or a single host's CPU, become tickets for working hours unless they are already hurting users. Every alert needs a runbook link and a clear first action; an alert whose action is &quot;wait and see&quot; should not page anyone.</p>
+<p>Measure the load. If a week brings 14 pages and only 5 needed action, the actionable rate is 5 ÷ 14 ≈ 35.7%. That number, reviewed weekly, drives alert tuning: delete, demote to ticket, or fix the cause of the other 9.</p>
+<h3 id="en-toil-and-its-limit"><a href="#en-toil-and-its-limit" tabindex="-1">Toil and its limit</a></h3>
+<p><strong>Toil</strong> is manual, repetitive, automatable work with no lasting value: restarting a stuck job by hand, copying numbers into a report, manually clearing a queue. Some toil is unavoidable, but it must be capped, because toil eats the time that would remove toil. A common SRE guideline caps toil near 50% of an engineer's time; a healthy team aims far lower for on-call weeks. Track it like a budget: 9 toil hours in a 40-hour week is 22.5%, and the top toil item becomes next sprint's automation candidate. If pages plus toil leave no time to fix root causes, the rotation is understaffed or the system is under-engineered, and saying so with numbers is part of the job.</p>
+<h3 id="en-trade-offs"><a href="#en-trade-offs" tabindex="-1">Trade-offs</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Row</th><th scope="col">Page (wake a human)</th><th scope="col">Ticket (working hours)</th><th scope="col">Log / dashboard only</th></tr></thead><tbody><tr><th scope="row">Trigger</th><td>Fast SLO burn, users hurting now</td><td>Slow burn, cause found, capacity trend</td><td>Single errors, debug detail</td></tr><tr><th scope="row">Response time</th><td>Minutes</td><td>Hours to days</td><td>Nobody, until investigated</td></tr><tr><th scope="row">Cost of false alarm</th><td>Sleep, trust, fatigue</td><td>Queue noise</td><td>Almost none</td></tr><tr><th scope="row">Example</th><td>14.4× burn for 1 hour</td><td>Burn 3×, budget gone in 10 days</td><td>One retried request succeeded</td></tr><tr><th scope="row">Common pitfall</th><td>Paging on CPU or log lines</td><td>Tickets nobody ever triages</td><td>Dashboard nobody looks at</td></tr></tbody></table></div>
+<p>Pick the lowest level that still protects users: page on fast burn, ticket slow burn and causes, and let logs hold the rest.</p>
+<h3 id="en-failure-modes-and-mitigations"><a href="#en-failure-modes-and-mitigations" tabindex="-1">Failure modes and mitigations</a></h3>
+<p><strong>Alert fatigue.</strong> Noise pages teach slow acknowledgement. Mitigation: weekly review of actionable rate, demote or delete non-actionable alerts, page on burn rate.</p>
+<p><strong>Single point of human failure.</strong> One expert is always paged because only they know the system. Mitigation: secondary rotation, runbooks, and pairing so knowledge spreads before that person is on leave.</p>
+<p><strong>Toil spiral.</strong> Manual fixes consume the week, so nothing gets automated, so next week has more manual fixes. Mitigation: cap and measure toil, and protect time for the top automation item.</p>
+<p><strong>Silent alert.</strong> A threshold was silenced during an incident and never re-enabled, so the next incident pages nobody. Mitigation: silences always expire, and handoff lists active silences.</p>
+<p><strong>Hero culture.</strong> The same person stays up all night and is praised, hiding an understaffed rotation. Mitigation: compensate on-call, enforce rest after night incidents, and treat page load as a staffing signal.</p>
+<h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
+<p>Guess the outputs before reading them. The first program scores a week of pages; the second checks toil against a cap.</p>
+<figure class="code"><figcaption><span>PageLoadDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// How many pages actually needed a human action?</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> PageLoadDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">int</span> pages = <span class="tok-n">14</span>;
+        <span class="tok-k">int</span> actionable = <span class="tok-n">5</span>;
+        <span class="tok-k">double</span> actionablePercent = <span class="tok-n">100.0</span> * actionable / pages;
+        <span class="tok-k">double</span> pagesPerDay = pages / <span class="tok-n">7.0</span>;
+
+        System.out.printf(<span class="tok-s">&quot;pages per day=%.1f%n&quot;</span>, pagesPerDay);
+        System.out.printf(<span class="tok-s">&quot;actionable=%.1f%%%n&quot;</span>, actionablePercent);
+        System.out.println(<span class="tok-s">&quot;noise pages=&quot;</span> + (pages - actionable));
+        System.out.println(<span class="tok-s">&quot;tune alerts=&quot;</span> + (actionablePercent &lt; <span class="tok-n">50</span>));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pages per day=2.0
+actionable=35.7%
+noise pages=9
+tune alerts=true</code></pre></figure>
+<figure class="code"><figcaption><span>ToilDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Toil share of the week against a 50% cap.</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> ToilDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-k">double</span> weekHours = <span class="tok-n">40</span>;
+        <span class="tok-k">double</span> toilHours = <span class="tok-n">9</span>;
+        <span class="tok-k">double</span> toilPercent = <span class="tok-n">100.0</span> * toilHours / weekHours;
+        <span class="tok-k">double</span> capHours = <span class="tok-n">0.50</span> * weekHours;
+
+        System.out.printf(<span class="tok-s">&quot;toil=%.1f%%%n&quot;</span>, toilPercent);
+        System.out.printf(<span class="tok-s">&quot;cap hours=%.1f%n&quot;</span>, capHours);
+        System.out.printf(<span class="tok-s">&quot;hours left for fixes=%.1f%n&quot;</span>,
+            weekHours - toilHours);
+        System.out.println(<span class="tok-s">&quot;over cap=&quot;</span> + (toilHours &gt; capHours));
+    }
+}</code></pre></figure>
+<p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>toil=22.5%
+cap hours=20.0
+hours left for fixes=31.0
+over cap=false</code></pre></figure>
+<p>Dry run: 14 pages over 7 days is 2.0 pages a day, and 5 actionable of 14 is 35.7%, below the 50% line, so alert tuning is due: the 9 noise pages get deleted, demoted to tickets, or fixed at the cause. Toil is 9 of 40 hours, 22.5%, under the 20-hour cap, leaving 31 hours for real fixes. Both numbers go in the weekly review; neither is a judgement of the engineer.</p>
+<h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Paging on causes like CPU or single log lines instead of user-facing burn rate.</li><li>Alerts with no runbook and no first action, so the page starts with guessing.</li><li>Silencing an alert without an expiry, then missing the next real incident.</li><li>Treating page load as a toughness test instead of a staffing and alert-quality signal.</li><li>Handoffs that skip open incidents, risky deploys, and active silences.</li><li>Letting toil grow uncapped until no time remains to automate it away.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. Two roles.</strong> Primary acknowledges the page so a second person does not wake on the same page. Ack is not the fix. The fix comes later. First say that you saw it. The output below is an example. Jaeger or a collector does not start here. This remains only a learning example, not a number from a live system, so do not treat the copy as production.</li><li><strong>2. Handoff.</strong> In the handoff note, write the alert name, the severity, and one next step. Do not write a customer's phone or an order list. The sample note uses roles: checkout-primary, which matches the runbook owner. This is an example, not a company's live trace or outage, so do not treat a number as a measurement.</li><li><strong>3. Load.</strong> Do not make one person primary every week. Rotation is the idea of fairness. How many people you need depends on team size. No headcount is given here. The output below is an example. Jaeger or a collector does not start here.</li><li><strong>4. Read the roles.</strong> The example output names the roles: primary, secondary, no phone number. This is not a roster file. You will fill roles in your own tool.</li><li><strong>5. Edge.</strong> Do not run an incident in a private DM.</li></ul>
-<h2 id="en-practice-questions"><a href="#en-practice-questions" tabindex="-1">Practice Questions</a></h2>
-<ol><li>What is the difference between primary and secondary?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Primary takes the first page. Secondary comes when primary does not pick up.</p>
-<ol><li>Ack means seen, not fixed.</li><li>15m is a lesson.</li><li>Do not debug in parallel.</li></ol>
-<p><strong>Edges:</strong> It is a role, not a name.</p></div></details>
-<ol start="2"><li>What do you write in a handoff?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Alert name, severity, and one next step.</p>
-<ol><li>Nothing open is valid.</li><li>Do not write a phone.</li><li>Do not write an order list.</li></ol>
-<p><strong>Edges:</strong> Do not run an incident in a private DM.</p></div></details>
-<ol start="3"><li>What is 15 minutes?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A lesson escalate choice, not an SLA.</p>
-<ol><li>It is not a Zerodha time.</li><li>Choose your own number.</li><li>The role roster is private.</li></ol>
-<p><strong>Edges:</strong> No number in git.</p></div></details>
-<ol start="4"><li>Why not the same person every week?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Rotation is fairness.</p>
-<ol><li>No headcount is given.</li><li>Follow-the-sun needs two teams.</li><li>No time zone was invented.</li></ol>
-<p><strong>Edges:</strong> Rest is an idea, not a medical claim.</p></div></details>
-<ol start="5"><li>What comes after a page?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A short note, then rest.</p>
-<ol><li>A user count only when measured.</li><li>Nothing was measured here.</li><li>The postmortem comes later.</li></ol>
-<p><strong>Edges:</strong> Do not assign a feature immediately.</p></div></details>
-<ol start="6"><li>Who is checkout-primary?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A role, not a person.</p>
-<ol><li>It matches the runbook owner.</li><li>The phone is not here.</li><li>There is no Zerodha list.</li></ol>
-<p><strong>Edges:</strong> The next chapter is the runbook.</p></div></details>
-<h2 id="en-assignment"><a href="#en-assignment" tabindex="-1">Assignment</a></h2>
-<p>On paper, write two roles: primary and secondary. Set escalate to 10 minutes and write that 10 is a lesson choice. Write one handoff line: nothing open. Do not write a phone number or a real name. Do not write a Zerodha response time.</p>
-<h2 id="en-q-and-a"><a href="#en-q-and-a" tabindex="-1">Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What is on-call?</summary><div class="qa__a prose"><p>Who picks up the page this week, as a role. Primary is first, secondary is backup. Names and phones are not here.</p>
-<p>There is no Zerodha employee list. The homepage is the example.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What is the difference between ack and fix?</summary><div class="qa__a prose"><p>Ack means the page was seen. The fix happens later. Ack stops a second person from waking on the same page.</p>
-<p>The 15 minute escalate is a lesson choice, not an SLA.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why not leave the handoff empty?</summary><div class="qa__a prose"><p>The next primary thinks the note was forgotten. Write nothing open. Do not write a customer phone or an order list.</p>
-<p>The channel is yours. Do not run an incident in a private DM.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why rotation?</summary><div class="qa__a prose"><p>So one person does not wake every night. No headcount is given here. Follow-the-sun needs two teams. The sample is one team.</p>
-<p>No time zone was invented.</p></div></details>
-<details class="note qa" id="en-q5"><summary>Why rest after a page?</summary><div class="qa__a prose"><p>It is an idea about health, not a medical number. Do not assign a feature the next morning. Write a short note for the timeline.</p>
-<p>A user count only when you measured it.</p></div></details>
-<details class="note qa" id="en-q6"><summary>Why the role in git, not the number?</summary><div class="qa__a prose"><p>A role can be a public lesson. A mobile number stays in a private roster. The sample says the phone is not stored.</p>
-<p>checkout-primary matches the runbook.</p></div></details></div>
+<ul><li><strong>Primary, secondary, escalation.</strong> The primary acknowledges and acts, the secondary backs up, and unacknowledged pages escalate on a timer.</li><li><strong>Page on burn, ticket causes.</strong> A 14.4× burn for an hour spends 2% of a 30-day budget and pages; slow burn and causes become tickets.</li><li><strong>Measure actionable rate.</strong> Five actionable pages of 14 is 35.7%; the 9 noise pages are alert-tuning work.</li><li><strong>Cap toil.</strong> Nine toil hours in 40 is 22.5%, under a 50% cap, and the top toil item is an automation candidate.</li><li><strong>Handoff is part of the system.</strong> Open incidents, risky deploys, and expiring silences are written down every rotation.</li></ul>
+<p>Next, the runbooks chapter covers the document the primary opens when the page arrives.</p>
+<h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
+<ol><li>A rotation week has 21 pages, of which 15 needed action. What is the actionable rate and pages per day, and is tuning the first priority?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Actionable rate is 15 ÷ 21 ≈ 71.4%, and pages per day is 21 ÷ 7 = 3.0. Alert quality is decent, so the first priority is page volume itself: 3 pages a day is heavy load, so look at root causes and staffing, then tune the 6 noise pages.</p></div></details>
+<ol start="2"><li>An engineer logs 26 toil hours in a 40-hour week. What percent is toil, and how many hours over a 50% cap?</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Toil is 26 ÷ 40 = 65%. The cap is 0.50 × 40 = 20 hours, so the week is 6 hours over cap, leaving only 14 hours for fixes. The top toil item should become protected automation work.</p></div></details>
+<h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
+<details class="note qa" id="en-q1"><summary>How do you fight alert fatigue?</summary><div class="qa__a prose"><p>Say: &quot;I page only on user-facing symptoms, ideally multi-window SLO burn rate, and send causes as tickets. Every alert links a runbook with a first action. I review the actionable rate weekly; five actionable pages of fourteen means nine alerts get deleted, demoted, or fixed.&quot;</p></div></details>
+<details class="note qa" id="en-q2"><summary>What is toil, and why cap it?</summary><div class="qa__a prose"><p>Say: &quot;Toil is manual, repetitive, automatable work with no lasting value. Uncapped, it eats the time needed to automate it away, so load grows every week. I measure it as a share of the week, cap it near fifty percent at most, and turn the top item into automation work.&quot;</p></div></details>
+<details class="note qa" id="en-q3"><summary>How does escalation work in your rotation?</summary><div class="qa__a prose"><p>Say: &quot;The primary acknowledges within minutes and owns first response. If there is no acknowledgement inside the timeout, the page escalates to the secondary automatically, then to an incident commander. Handoffs list open incidents, risky deploys, and silences with expiry, so context survives the rotation.&quot;</p></div></details>
+<details class="note qa" id="en-q4"><summary>When should an alert page instead of creating a ticket?</summary><div class="qa__a prose"><p>Say: &quot;When users are hurting now and budget is burning fast, such as fourteen times the sustainable rate for an hour. Slow burn, capacity trends, and known causes become tickets for working hours. Paging on causes like CPU thresholds creates fatigue and the real page gets ignored.&quot;</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../jaeger/"><span>Previous</span><strong>Jaeger</strong></a><a class="pager__next" href="../runbooks/"><span>Next</span><strong>Runbooks</strong></a></nav>
     </div>
