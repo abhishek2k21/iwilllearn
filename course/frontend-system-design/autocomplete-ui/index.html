@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Frontend</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">HTML &amp; CSS from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">JavaScript from Zero</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">TypeScript</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">React</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Next.js</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Frontend System Design</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Web Accessibility &amp; Browser Internals</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">Design search autocomplete for a catalogue with 50 ms keystrokes and a 300 ms API. In 90 seconds: debounce, cancellation, stale responses, keyboard use, and what you show while loading or empty?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">We call the API on every keypress after a small debounce and show results in a dropdown. If response is slow, user can wait or type again.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">I debounce around 200 ms, trim and skip empty queries, and tag each request with a sequence id plus AbortController so a slow earlier response can never overwrite newer results. The listbox keeps aria-activedescendant in sync for arrow keys, and loading, empty, and error are distinct states. Trade-off: longer debounce cuts server load but feels laggy, so I cache recent queries and cap suggestions at about 8.</p>
         </div>
       </div>
@@ -224,7 +224,7 @@ closed</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Autocomplete must handle stale, empty query, empty hits, and error." aria-label="Play: Autocomplete must handle stale, empty query, empty hits, and error.">🔊</button><span class="speak__say">Autocomplete must handle stale, empty query, empty hits, and error.</span><span class="speak__gloss">Happy list akeli requirement nahi hoti.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I debounce, then I send the trimmed query with a new id." aria-label="Play: I debounce, then I send the trimmed query with a new id.">🔊</button><span class="speak__say">I debounce, then I send the trimmed query with a new id.</span><span class="speak__gloss">Har letter pe request nahi jaani chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Only the latest id may replace the hits." aria-label="Play: Only the latest id may replace the hits.">🔊</button><span class="speak__say">Only the latest id may replace the hits.</span><span class="speak__gloss">Slow packet Delhi ko overwrite nahi karta.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Empty hits are not an error. Null hits are an error." aria-label="Play: Empty hits are not an error. Null hits are an error.">🔊</button><span class="speak__say">Empty hits are not an error. Null hits are an error.</span><span class="speak__gloss">No matches pe retry nahi hota.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Arrows move the highlight. Enter commits. Escape closes." aria-label="Play: Arrows move the highlight. Enter commits. Escape closes.">🔊</button><span class="speak__say">Arrows move the highlight. Enter commits. Escape closes.</span><span class="speak__gloss">Escape query ko delete nahi karta.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I announce the count and the active name." aria-label="Play: I announce the count and the active name.">🔊</button><span class="speak__say">I announce the count and the active name.</span><span class="speak__gloss">Loading ko result nahi kehte.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Autocomplete must handle stale, empty query, empty hits, and error." aria-label="Play: Autocomplete must handle stale, empty query, empty hits, and error."><span aria-hidden="true">🔊</span></button><span class="speak__say">Autocomplete must handle stale, empty query, empty hits, and error.</span><span class="speak__gloss">Happy list akeli requirement nahi hoti.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I debounce, then I send the trimmed query with a new id." aria-label="Play: I debounce, then I send the trimmed query with a new id."><span aria-hidden="true">🔊</span></button><span class="speak__say">I debounce, then I send the trimmed query with a new id.</span><span class="speak__gloss">Har letter pe request nahi jaani chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Only the latest id may replace the hits." aria-label="Play: Only the latest id may replace the hits."><span aria-hidden="true">🔊</span></button><span class="speak__say">Only the latest id may replace the hits.</span><span class="speak__gloss">Slow packet Delhi ko overwrite nahi karta.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Empty hits are not an error. Null hits are an error." aria-label="Play: Empty hits are not an error. Null hits are an error."><span aria-hidden="true">🔊</span></button><span class="speak__say">Empty hits are not an error. Null hits are an error.</span><span class="speak__gloss">No matches pe retry nahi hota.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Arrows move the highlight. Enter commits. Escape closes." aria-label="Play: Arrows move the highlight. Enter commits. Escape closes."><span aria-hidden="true">🔊</span></button><span class="speak__say">Arrows move the highlight. Enter commits. Escape closes.</span><span class="speak__gloss">Escape query ko delete nahi karta.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I announce the count and the active name." aria-label="Play: I announce the count and the active name."><span aria-hidden="true">🔊</span></button><span class="speak__say">I announce the count and the active name.</span><span class="speak__gloss">Loading ko result nahi kehte.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -293,11 +293,11 @@ closed</code></pre></figure>
       <p class="interview-mode__prompt" lang="en">Design search autocomplete for a catalogue with 50 ms keystrokes and a 300 ms API. In 90 seconds: debounce, cancellation, stale responses, keyboard use, and what you show while loading or empty?</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">We call the API on every keypress after a small debounce and show results in a dropdown. If response is slow, user can wait or type again.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">I debounce around 200 ms, trim and skip empty queries, and tag each request with a sequence id plus AbortController so a slow earlier response can never overwrite newer results. The listbox keeps aria-activedescendant in sync for arrow keys, and loading, empty, and error are distinct states. Trade-off: longer debounce cuts server load but feels laggy, so I cache recent queries and cap suggestions at about 8.</p>
         </div>
       </div>
@@ -382,7 +382,7 @@ closed</code></pre></figure>
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Autocomplete must handle stale, empty query, empty hits, and error." aria-label="Play: Autocomplete must handle stale, empty query, empty hits, and error.">🔊</button><span class="speak__say">Autocomplete must handle stale, empty query, empty hits, and error.</span><span class="speak__gloss">The happy list alone is not the requirement.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I debounce, then I send the trimmed query with a new id." aria-label="Play: I debounce, then I send the trimmed query with a new id.">🔊</button><span class="speak__say">I debounce, then I send the trimmed query with a new id.</span><span class="speak__gloss">A request should not go on every letter.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Only the latest id may replace the hits." aria-label="Play: Only the latest id may replace the hits.">🔊</button><span class="speak__say">Only the latest id may replace the hits.</span><span class="speak__gloss">A slow packet does not overwrite Delhi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Empty hits are not an error. Null hits are an error." aria-label="Play: Empty hits are not an error. Null hits are an error.">🔊</button><span class="speak__say">Empty hits are not an error. Null hits are an error.</span><span class="speak__gloss">No matches does not get a retry.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Arrows move the highlight. Enter commits. Escape closes." aria-label="Play: Arrows move the highlight. Enter commits. Escape closes.">🔊</button><span class="speak__say">Arrows move the highlight. Enter commits. Escape closes.</span><span class="speak__gloss">Escape does not delete the query.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I announce the count and the active name." aria-label="Play: I announce the count and the active name.">🔊</button><span class="speak__say">I announce the count and the active name.</span><span class="speak__gloss">Loading is not called a result.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Autocomplete must handle stale, empty query, empty hits, and error." aria-label="Play: Autocomplete must handle stale, empty query, empty hits, and error."><span aria-hidden="true">🔊</span></button><span class="speak__say">Autocomplete must handle stale, empty query, empty hits, and error.</span><span class="speak__gloss">The happy list alone is not the requirement.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I debounce, then I send the trimmed query with a new id." aria-label="Play: I debounce, then I send the trimmed query with a new id."><span aria-hidden="true">🔊</span></button><span class="speak__say">I debounce, then I send the trimmed query with a new id.</span><span class="speak__gloss">A request should not go on every letter.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Only the latest id may replace the hits." aria-label="Play: Only the latest id may replace the hits."><span aria-hidden="true">🔊</span></button><span class="speak__say">Only the latest id may replace the hits.</span><span class="speak__gloss">A slow packet does not overwrite Delhi.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Empty hits are not an error. Null hits are an error." aria-label="Play: Empty hits are not an error. Null hits are an error."><span aria-hidden="true">🔊</span></button><span class="speak__say">Empty hits are not an error. Null hits are an error.</span><span class="speak__gloss">No matches does not get a retry.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Arrows move the highlight. Enter commits. Escape closes." aria-label="Play: Arrows move the highlight. Enter commits. Escape closes."><span aria-hidden="true">🔊</span></button><span class="speak__say">Arrows move the highlight. Enter commits. Escape closes.</span><span class="speak__gloss">Escape does not delete the query.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I announce the count and the active name." aria-label="Play: I announce the count and the active name."><span aria-hidden="true">🔊</span></button><span class="speak__say">I announce the count and the active name.</span><span class="speak__gloss">Loading is not called a result.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

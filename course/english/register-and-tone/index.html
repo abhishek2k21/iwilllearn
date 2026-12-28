@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Career</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">English: Zero to Expert</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Interview Preparation</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Resume, LinkedIn &amp; Job Hunt</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/agile/">Agile, Scrum &amp; Jira</a></li><li><span class="soon"><span class="nav-title">Engineering Communication</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">A release is held because checkout tests are failing. Say it three ways in your head and give the client version: calm, factual, with what happens next.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">The build is red and tests are failing, so release is stopped. We are fixing it, do not worry, it will be done soon only.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">We found a problem in checkout during testing, so we have paused the release while we fix it. I will confirm the new time by 4 p.m. today, and nothing changes on your side until then.</p>
         </div>
       </div>
@@ -188,7 +188,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We found a problem in the API, and we are fixing it" aria-label="Play: We found a problem in the API, and we are fixing it">🔊</button><span class="speak__say">We found a problem in the API, and we are fixing it</span><span class="speak__gloss">Busted casual hai aur your blame hai. Client ko problem aur action chahiye.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We found a problem in the API, and we are fixing it" aria-label="Play: We found a problem in the API, and we are fixing it"><span aria-hidden="true">🔊</span></button><span class="speak__say">We found a problem in the API, and we are fixing it</span><span class="speak__gloss">Busted casual hai aur your blame hai. Client ko problem aur action chahiye.</span></li></ul>
   </div>
 <p>Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.</p>
 <h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
@@ -200,7 +200,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We have paused the release while we fix checkout." aria-label="Play: We have paused the release while we fix checkout.">🔊</button><span class="speak__say">We have paused the release while we fix checkout.</span><span class="speak__gloss">Checkout fix hone tak release ruki hai. Client wali line, calm.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The build is red." aria-label="Play: The build is red.">🔊</button><span class="speak__say">The build is red.</span><span class="speak__gloss">Teammate ke saath chhoti line.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The tests are failing, so I have held the release." aria-label="Play: The tests are failing, so I have held the release.">🔊</button><span class="speak__say">The tests are failing, so I have held the release.</span><span class="speak__gloss">Manager ko reason chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We found a problem in the API, and we are fixing it." aria-label="Play: We found a problem in the API, and we are fixing it.">🔊</button><span class="speak__say">We found a problem in the API, and we are fixing it.</span><span class="speak__gloss">Busted casual hai aur your blame hai. Client ko problem aur action chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think.">🔊</button><span class="speak__say">Let me think.</span><span class="speak__gloss">Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Who is listening, a teammate or a client?" aria-label="Play: Who is listening, a teammate or a client?">🔊</button><span class="speak__say">Who is listening, a teammate or a client?</span><span class="speak__gloss">Sunne wala teammate hai ya client.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We have paused the release while we fix checkout." aria-label="Play: We have paused the release while we fix checkout."><span aria-hidden="true">🔊</span></button><span class="speak__say">We have paused the release while we fix checkout.</span><span class="speak__gloss">Checkout fix hone tak release ruki hai. Client wali line, calm.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The build is red." aria-label="Play: The build is red."><span aria-hidden="true">🔊</span></button><span class="speak__say">The build is red.</span><span class="speak__gloss">Teammate ke saath chhoti line.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The tests are failing, so I have held the release." aria-label="Play: The tests are failing, so I have held the release."><span aria-hidden="true">🔊</span></button><span class="speak__say">The tests are failing, so I have held the release.</span><span class="speak__gloss">Manager ko reason chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We found a problem in the API, and we are fixing it." aria-label="Play: We found a problem in the API, and we are fixing it."><span aria-hidden="true">🔊</span></button><span class="speak__say">We found a problem in the API, and we are fixing it.</span><span class="speak__gloss">Busted casual hai aur your blame hai. Client ko problem aur action chahiye.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think."><span aria-hidden="true">🔊</span></button><span class="speak__say">Let me think.</span><span class="speak__gloss">Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Who is listening, a teammate or a client?" aria-label="Play: Who is listening, a teammate or a client?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Who is listening, a teammate or a client?</span><span class="speak__gloss">Sunne wala teammate hai ya client.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -269,11 +269,11 @@
       <p class="interview-mode__prompt" lang="en">A release is held because checkout tests are failing. Say it three ways in your head and give the client version: calm, factual, with what happens next.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">The build is red and tests are failing, so release is stopped. We are fixing it, do not worry, it will be done soon only.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">We found a problem in checkout during testing, so we have paused the release while we fix it. I will confirm the new time by 4 p.m. today, and nothing changes on your side until then.</p>
         </div>
       </div>
@@ -322,7 +322,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We found a problem in the API, and we are fixing it" aria-label="Play: We found a problem in the API, and we are fixing it">🔊</button><span class="speak__say">We found a problem in the API, and we are fixing it</span><span class="speak__gloss">Busted is casual, and your blames them. A client needs the problem and the action.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We found a problem in the API, and we are fixing it" aria-label="Play: We found a problem in the API, and we are fixing it"><span aria-hidden="true">🔊</span></button><span class="speak__say">We found a problem in the API, and we are fixing it</span><span class="speak__gloss">Busted is casual, and your blames them. A client needs the problem and the action.</span></li></ul>
   </div>
 <p>Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.</p>
 <h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
@@ -334,7 +334,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We have paused the release while we fix checkout." aria-label="Play: We have paused the release while we fix checkout.">🔊</button><span class="speak__say">We have paused the release while we fix checkout.</span><span class="speak__gloss">The release is paused while checkout is fixed. A calm line for a client.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The build is red." aria-label="Play: The build is red.">🔊</button><span class="speak__say">The build is red.</span><span class="speak__gloss">A short line for a teammate.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The tests are failing, so I have held the release." aria-label="Play: The tests are failing, so I have held the release.">🔊</button><span class="speak__say">The tests are failing, so I have held the release.</span><span class="speak__gloss">A manager needs the reason.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We found a problem in the API, and we are fixing it." aria-label="Play: We found a problem in the API, and we are fixing it.">🔊</button><span class="speak__say">We found a problem in the API, and we are fixing it.</span><span class="speak__gloss">Busted is casual, and your blames them. A client needs the problem and the action.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think.">🔊</button><span class="speak__say">Let me think.</span><span class="speak__gloss">Use this when you need a second, then finish the main line.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Who is listening, a teammate or a client?" aria-label="Play: Who is listening, a teammate or a client?">🔊</button><span class="speak__say">Who is listening, a teammate or a client?</span><span class="speak__gloss">Ask this back so the other person has a turn.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We have paused the release while we fix checkout." aria-label="Play: We have paused the release while we fix checkout."><span aria-hidden="true">🔊</span></button><span class="speak__say">We have paused the release while we fix checkout.</span><span class="speak__gloss">The release is paused while checkout is fixed. A calm line for a client.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The build is red." aria-label="Play: The build is red."><span aria-hidden="true">🔊</span></button><span class="speak__say">The build is red.</span><span class="speak__gloss">A short line for a teammate.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="The tests are failing, so I have held the release." aria-label="Play: The tests are failing, so I have held the release."><span aria-hidden="true">🔊</span></button><span class="speak__say">The tests are failing, so I have held the release.</span><span class="speak__gloss">A manager needs the reason.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We found a problem in the API, and we are fixing it." aria-label="Play: We found a problem in the API, and we are fixing it."><span aria-hidden="true">🔊</span></button><span class="speak__say">We found a problem in the API, and we are fixing it.</span><span class="speak__gloss">Busted is casual, and your blames them. A client needs the problem and the action.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think."><span aria-hidden="true">🔊</span></button><span class="speak__say">Let me think.</span><span class="speak__gloss">Use this when you need a second, then finish the main line.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Who is listening, a teammate or a client?" aria-label="Play: Who is listening, a teammate or a client?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Who is listening, a teammate or a client?</span><span class="speak__gloss">Ask this back so the other person has a turn.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

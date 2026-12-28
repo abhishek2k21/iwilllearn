@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=226b1f2f">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c38de18a">
   
 </head>
 <body>
@@ -77,17 +77,17 @@
       <nav class="topnav" aria-label="Learn"><a href="../../../">Home</a><a href="../../../blog/">Blog</a><a href="../../../course/" aria-current="page">Course</a><a href="../../../search/">Search</a><a href="../../../cram/">Cram</a></nav>
       <div class="top__tools">
         <form class="header-search" data-header-search data-index="../../../search-index.json" data-root="../../../" role="search">
-          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search">🔍</button>
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
           <span class="header-search__field">
-            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
             <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
           </span>
-          <div class="header-results" data-header-results hidden></div>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
         </form>
         <a class="tool portfolio-link" href="../../../../">Portfolio</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-set="hi">Hinglish</button>
-          <button type="button" data-lang-set="en">English</button>
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
         </div>
         <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
         <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
@@ -95,12 +95,12 @@
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links"><li><a href="../../../">Home</a></li><li><a href="../../../blog/">Blog</a></li><li><a href="../../../course/" aria-current="page">Course</a></li><li><a href="../../../search/">Search</a></li><li><a href="../../../cram/">Cram</a></li></ul>
       <p class="side-label">Career</p><ol class="chapter-nav"><li><span class="soon"><span class="nav-title">English: Zero to Expert</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Interview Preparation</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><span class="soon"><span class="nav-title">Resume, LinkedIn &amp; Job Hunt</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li><li><a href="../../../course/agile/">Agile, Scrum &amp; Jira</a></li><li><span class="soon"><span class="nav-title">Engineering Communication</span><span class="badge"><span class="lang-hi">Abhi nahi</span><span class="lang-en">Coming soon</span></span></span></li></ol>
     </aside>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
       <article class="doc">
       <div class="read-tools" role="toolbar" aria-label="Reading tools">
@@ -135,11 +135,11 @@
       <p class="interview-mode__prompt" lang="en">Tell HR about your experience and one question you have. Use have for experience and possession, not I am having two years.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (kamzor)</h3>
+          <h2>Junior phrasing (kamzor)</h2>
           <p lang="en">I am having two years of experience and I am having one question also. My sister is having same experience, she is also searching job currently.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (mazboot)</h3>
+          <h2>Senior phrasing (mazboot)</h2>
           <p lang="en">I have two years of experience in backend development, and I have one question about the team structure. My sister has similar experience and is also looking for a role.</p>
         </div>
       </div>
@@ -188,7 +188,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two years of experience" aria-label="Play: I have two years of experience">🔊</button><span class="speak__say">I have two years of experience</span><span class="speak__gloss">Experience possession hai, is minute ka khana nahi. Have lagta hai, am having nahi.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two years of experience" aria-label="Play: I have two years of experience"><span aria-hidden="true">🔊</span></button><span class="speak__say">I have two years of experience</span><span class="speak__gloss">Experience possession hai, is minute ka khana nahi. Have lagta hai, am having nahi.</span></li></ul>
   </div>
 <p>Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.</p>
 <h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
@@ -200,7 +200,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two years of experience." aria-label="Play: I have two years of experience.">🔊</button><span class="speak__say">I have two years of experience.</span><span class="speak__gloss">Mere paas do saal ka experience hai. I am having two years mat bolo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have a blocker on the refund test." aria-label="Play: I have a blocker on the refund test.">🔊</button><span class="speak__say">I have a blocker on the refund test.</span><span class="speak__gloss">Refund test pe blocker hai. I have a blocker.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have the booking on my phone." aria-label="Play: I have the booking on my phone.">🔊</button><span class="speak__say">I have the booking on my phone.</span><span class="speak__gloss">Booking phone pe hai. I have the booking.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We have milk, but we do not have bread." aria-label="Play: We have milk, but we do not have bread.">🔊</button><span class="speak__say">We have milk, but we do not have bread.</span><span class="speak__gloss">Doodh hai, bread nahi hai. have aur do not have.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think.">🔊</button><span class="speak__say">Let me think.</span><span class="speak__gloss">Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do you have the receipt?" aria-label="Play: Do you have the receipt?">🔊</button><span class="speak__say">Do you have the receipt?</span><span class="speak__gloss">Do you have se sawal shuru karo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have a question about the refund." aria-label="Play: I have a question about the refund.">🔊</button><span class="speak__say">I have a question about the refund.</span><span class="speak__gloss">Turn ki doosri line, detail ke liye.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two years of experience." aria-label="Play: I have two years of experience."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have two years of experience.</span><span class="speak__gloss">Mere paas do saal ka experience hai. I am having two years mat bolo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have a blocker on the refund test." aria-label="Play: I have a blocker on the refund test."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have a blocker on the refund test.</span><span class="speak__gloss">Refund test pe blocker hai. I have a blocker.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have the booking on my phone." aria-label="Play: I have the booking on my phone."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have the booking on my phone.</span><span class="speak__gloss">Booking phone pe hai. I have the booking.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We have milk, but we do not have bread." aria-label="Play: We have milk, but we do not have bread."><span aria-hidden="true">🔊</span></button><span class="speak__say">We have milk, but we do not have bread.</span><span class="speak__gloss">Doodh hai, bread nahi hai. have aur do not have.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think."><span aria-hidden="true">🔊</span></button><span class="speak__say">Let me think.</span><span class="speak__gloss">Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do you have the receipt?" aria-label="Play: Do you have the receipt?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Do you have the receipt?</span><span class="speak__gloss">Do you have se sawal shuru karo.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have a question about the refund." aria-label="Play: I have a question about the refund."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have a question about the refund.</span><span class="speak__gloss">Turn ki doosri line, detail ke liye.</span></li></ul>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -269,11 +269,11 @@
       <p class="interview-mode__prompt" lang="en">Tell HR about your experience and one question you have. Use have for experience and possession, not I am having two years.</p>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
-          <h3>Junior phrasing (weak)</h3>
+          <h2>Junior phrasing (weak)</h2>
           <p lang="en">I am having two years of experience and I am having one question also. My sister is having same experience, she is also searching job currently.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
-          <h3>Senior phrasing (strong)</h3>
+          <h2>Senior phrasing (strong)</h2>
           <p lang="en">I have two years of experience in backend development, and I have one question about the team structure. My sister has similar experience and is also looking for a role.</p>
         </div>
       </div>
@@ -322,7 +322,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two years of experience" aria-label="Play: I have two years of experience">🔊</button><span class="speak__say">I have two years of experience</span><span class="speak__gloss">Experience is something you hold. It is not a meal in progress. Have is the verb. Am having is the wrong shape.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two years of experience" aria-label="Play: I have two years of experience"><span aria-hidden="true">🔊</span></button><span class="speak__say">I have two years of experience</span><span class="speak__gloss">Experience is something you hold. It is not a meal in progress. Have is the verb. Am having is the wrong shape.</span></li></ul>
   </div>
 <p>Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.</p>
 <h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
@@ -334,7 +334,7 @@
       <button type="button" class="speak__rate" data-speak-rate="1" aria-pressed="true">1×</button>
       <span class="speak__note" data-speak-note hidden><span class="lang-hi">Is browser mein awaaz nahi hai. Line padh kar khud bolo.</span><span class="lang-en">This browser has no speech voice. Read the line and say it yourself.</span></span>
     </div>
-    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two years of experience." aria-label="Play: I have two years of experience.">🔊</button><span class="speak__say">I have two years of experience.</span><span class="speak__gloss">You hold two years of experience. Do not say I am having two years.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have a blocker on the refund test." aria-label="Play: I have a blocker on the refund test.">🔊</button><span class="speak__say">I have a blocker on the refund test.</span><span class="speak__gloss">Use this with a teammate or a manager.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have the booking on my phone." aria-label="Play: I have the booking on my phone.">🔊</button><span class="speak__say">I have the booking on my phone.</span><span class="speak__gloss">Use this outside, with a driver, a shop, or a stranger.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We have milk, but we do not have bread." aria-label="Play: We have milk, but we do not have bread.">🔊</button><span class="speak__say">We have milk, but we do not have bread.</span><span class="speak__gloss">Use this at home, with family or the people you live with.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think.">🔊</button><span class="speak__say">Let me think.</span><span class="speak__gloss">Use this when you need a second, then finish the main line.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do you have the receipt?" aria-label="Play: Do you have the receipt?">🔊</button><span class="speak__say">Do you have the receipt?</span><span class="speak__gloss">Ask this back so the other person has a turn.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have a question about the refund." aria-label="Play: I have a question about the refund.">🔊</button><span class="speak__say">I have a question about the refund.</span><span class="speak__gloss">The second line of the short turn. Add it only if they are still listening.</span></li></ul>
+    <ul class="speak__list"><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have two years of experience." aria-label="Play: I have two years of experience."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have two years of experience.</span><span class="speak__gloss">You hold two years of experience. Do not say I am having two years.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have a blocker on the refund test." aria-label="Play: I have a blocker on the refund test."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have a blocker on the refund test.</span><span class="speak__gloss">Use this with a teammate or a manager.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have the booking on my phone." aria-label="Play: I have the booking on my phone."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have the booking on my phone.</span><span class="speak__gloss">Use this outside, with a driver, a shop, or a stranger.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="We have milk, but we do not have bread." aria-label="Play: We have milk, but we do not have bread."><span aria-hidden="true">🔊</span></button><span class="speak__say">We have milk, but we do not have bread.</span><span class="speak__gloss">Use this at home, with family or the people you live with.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Let me think." aria-label="Play: Let me think."><span aria-hidden="true">🔊</span></button><span class="speak__say">Let me think.</span><span class="speak__gloss">Use this when you need a second, then finish the main line.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="Do you have the receipt?" aria-label="Play: Do you have the receipt?"><span aria-hidden="true">🔊</span></button><span class="speak__say">Do you have the receipt?</span><span class="speak__gloss">Ask this back so the other person has a turn.</span></li><li><button type="button" class="speak__btn" data-speak data-voice="en-US" data-text="I have a question about the refund." aria-label="Play: I have a question about the refund."><span aria-hidden="true">🔊</span></button><span class="speak__say">I have a question about the refund.</span><span class="speak__gloss">The second line of the short turn. Add it only if they are still listening.</span></li></ul>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
