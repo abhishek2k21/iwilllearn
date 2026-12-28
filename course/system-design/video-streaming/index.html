@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=hls">hls</a> <a class="tag" href="../../../search/?tag=bitrate">bitrate</a> <a class="tag" href="../../../search/?tag=segment">segment</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Users upload long videos and 100,000 viewers watch at once, some live. In 90 seconds: what does the transcode ladder cost, how do segments and ABR work, and where does the CDN help?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Store the original, transcode every quality upfront and serve it from a CDN. Players can pick the highest quality their connection allows.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Transcode a ladder but publish popular rungs first: four rungs total 84.75 MB per minute, about 1.9 times the top rung alone, so a one-hour video stores about 5.1 GB and costs about $2.40 to transcode. Serve 4-second segments, shorter only when live latency data demands it, and let ABR step down on buffer with a safety factor before stepping up. At 100,000 viewers averaging 1,500 kbps, egress is 150 Gbps; a 95% CDN hit ratio leaves 7.5 Gbps on origin versus 15 Gbps at 90%. Publish the manifest after segments exist, in one atomic flip, and collapse origin requests against a viral miss storm.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-pehle-requirements">Pehle requirements</a></li><li><a href="#hi-pipeline-kaise-kaam-karti-hai">Pipeline kaise kaam karti hai</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-bachaav">Failure modes aur bachaav</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-ladder-ka-kharcha-storage-cdn">Estimation: ladder ka kharcha, storage, CDN</a></li><li><a href="#hi-code-mein-abr-rung-ka-chunav">Code mein ABR rung ka chunav</a></li><li><a href="#hi-code-mein-segment-aur-cdn-ka-hisaab">Code mein segment aur CDN ka hisaab</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek hi notes chhote, medium aur bade print mein photocopy karke page-page kaat do. Kamzor aankh wala bada print lega, jaldi wala chhota, aur koi pehle page ke liye poori book ka wait nahi karega. Video streaming yahi karta hai: video kai quality sizes mein copy hokar chhote tukdo mein kat jaata hai, player network par fit size chunta hai.</p>
@@ -264,10 +284,30 @@ origin at 90% hit: 15.0 Gbps</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=hls">hls</a> <a class="tag" href="../../../search/?tag=bitrate">bitrate</a> <a class="tag" href="../../../search/?tag=segment">segment</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Users upload long videos and 100,000 viewers watch at once, some live. In 90 seconds: what does the transcode ladder cost, how do segments and ABR work, and where does the CDN help?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Store the original, transcode every quality upfront and serve it from a CDN. Players can pick the highest quality their connection allows.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Transcode a ladder but publish popular rungs first: four rungs total 84.75 MB per minute, about 1.9 times the top rung alone, so a one-hour video stores about 5.1 GB and costs about $2.40 to transcode. Serve 4-second segments, shorter only when live latency data demands it, and let ABR step down on buffer with a safety factor before stepping up. At 100,000 viewers averaging 1,500 kbps, egress is 150 Gbps; a 95% CDN hit ratio leaves 7.5 Gbps on origin versus 15 Gbps at 90%. Publish the manifest after segments exist, in one atomic flip, and collapse origin requests against a viral miss storm.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-requirements-first">Requirements first</a></li><li><a href="#en-how-the-pipeline-works">How the pipeline works</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-ladder-cost-storage-cdn">Estimation: ladder cost, storage, CDN</a></li><li><a href="#en-abr-rung-choice-in-code">ABR rung choice in code</a></li><li><a href="#en-segment-and-cdn-math-in-code">Segment and CDN math in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of the same notes photocopied in small, medium, and large print, then cut page by page. A reader with weak eyes picks large print; a reader in a hurry picks small print; nobody waits for the whole book before page one. Video streaming does exactly this: one video is copied into several quality sizes and cut into short pieces, and the player picks the size that fits the network right now.</p>

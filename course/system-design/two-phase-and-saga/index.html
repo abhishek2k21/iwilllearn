@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=2pc">2pc</a> <a class="tag" href="../../../search/?tag=saga">saga</a> <a class="tag" href="../../../search/?tag=compensation">compensation</a> <a class="tag" href="../../../search/?tag=outbox">outbox</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">An order must reserve stock, take payment and book shipping across three services. In 90 seconds: 2PC or saga, and what happens when a step fails halfway?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Use two-phase commit across the services for atomicity, or a saga that rolls back automatically. Either way users never see a half-finished order.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Use a saga of local transactions, each with a named compensation that is a new idempotent business action, not a rollback: release stock, refund payment. Publish each step through an outbox so the local commit and its event cannot separate, and mark intermediate state PENDING because sagas have no isolation and dirty reads are real. With 3 steps at 99.9% each, about 0.3% of sagas need compensation, roughly 30 per 10,000, so retries, a dead-letter queue and manual repair are part of the design; 2PC instead leaves prepared rows locked and in-doubt if the coordinator crashes.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-2pc-blocking-aur-in-doubt-transactions">2PC blocking aur in-doubt transactions</a></li><li><a href="#hi-saga-compensation-vs-rollback">Saga compensation vs rollback</a></li><li><a href="#hi-choreography-vs-orchestration">Choreography vs orchestration</a></li><li><a href="#hi-saga-mein-gayab-isolation">Saga mein gayab isolation</a></li><li><a href="#hi-outbox-link">Outbox link</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-compensation-kitni-baar-chalta-hai">Estimation: compensation kitni baar chalta hai</a></li><li><a href="#hi-code-mein-2pc-aur-in-doubt-window">Code mein 2PC aur in-doubt window</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Trip book karne mein payment service aur seat service ko sehmat hona padta hai: paisa kata, seat nahi, ya seat ruki, payment nahi — dono tooti states hain jo user dekh sakta hai. Ek database transaction do services par nahi fail sakta, isliye tumhe chunna padta hai ki sehmati kaise hogi.</p>
@@ -249,10 +269,30 @@ seat release not needed: seat was never created</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=2pc">2pc</a> <a class="tag" href="../../../search/?tag=saga">saga</a> <a class="tag" href="../../../search/?tag=compensation">compensation</a> <a class="tag" href="../../../search/?tag=outbox">outbox</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">An order must reserve stock, take payment and book shipping across three services. In 90 seconds: 2PC or saga, and what happens when a step fails halfway?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Use two-phase commit across the services for atomicity, or a saga that rolls back automatically. Either way users never see a half-finished order.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Use a saga of local transactions, each with a named compensation that is a new idempotent business action, not a rollback: release stock, refund payment. Publish each step through an outbox so the local commit and its event cannot separate, and mark intermediate state PENDING because sagas have no isolation and dirty reads are real. With 3 steps at 99.9% each, about 0.3% of sagas need compensation, roughly 30 per 10,000, so retries, a dead-letter queue and manual repair are part of the design; 2PC instead leaves prepared rows locked and in-doubt if the coordinator crashes.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-2pc-blocking-and-in-doubt-transactions">2PC blocking and in-doubt transactions</a></li><li><a href="#en-saga-compensation-vs-rollback">Saga compensation vs rollback</a></li><li><a href="#en-choreography-vs-orchestration">Choreography vs orchestration</a></li><li><a href="#en-missing-isolation-in-sagas">Missing isolation in sagas</a></li><li><a href="#en-the-outbox-link">The outbox link</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-how-often-compensation-runs">Estimation: how often compensation runs</a></li><li><a href="#en-2pc-and-the-in-doubt-window-in-code">2PC and the in-doubt window in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Booking a trip needs a payment service and a seat service to agree: money taken with no seat, or a seat held with no payment, are both broken states a user can see. One database transaction cannot span two services, so you must choose how the agreement happens.</p>
