@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=alerts">alerts</a> <a class="tag" href="../../../search/?tag=threshold">threshold</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-rule-parts">1. Rule parts</a><ol><li><a href="#hi-11-schedule-and-window">1.1 Schedule and window</a></li><li><a href="#hi-12-threshold">1.2 Threshold</a></li></ol></li><li><a href="#hi-2-actionable">2. Actionable</a><ol><li><a href="#hi-21-someone-can-do-something">2.1 Someone can do something</a></li><li><a href="#hi-22-not-fired">2.2 Not fired</a></li></ol></li><li><a href="#hi-3-tune-without-drama">3. Tune without drama</a><ol><li><a href="#hi-31-change-one-number">3.1 Change one number</a></li><li><a href="#hi-32-silence-is-a-choice">3.2 Silence is a choice</a></li></ol></li><li><a href="#hi-4-read-the-json">4. Read the JSON</a><ol><li><a href="#hi-41-fields">4.1 Fields</a></li><li><a href="#hi-42-what-you-set">4.2 What you set</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Kibana alert ek rule hoti hai jo scheduled interval par ek KQL filter chalati hai aur matching logs ke count ko threshold se compare karti hai. Hamare sample mein interval 1 minute (<code>1m</code>), window 5 minutes (<code>5m</code>), aur threshold <code>20</code> hai—yeh teeno seekhne ke liye choices hain, koi measured spike nahi, jiske baare mein aap <a href="https://www.elastic.co/docs/explore-analyze/alerting" rel="noopener noreferrer" target="_blank">alerting</a> docs mein padh sakte ho.</p>
@@ -240,8 +242,10 @@ no fire count</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=alerts">alerts</a> <a class="tag" href="../../../search/?tag=threshold">threshold</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-rule-parts">1. Rule parts</a><ol><li><a href="#en-11-schedule-and-window">1.1 Schedule and window</a></li><li><a href="#en-12-threshold">1.2 Threshold</a></li></ol></li><li><a href="#en-2-actionable">2. Actionable</a><ol><li><a href="#en-21-someone-can-do-something">2.1 Someone can do something</a></li><li><a href="#en-22-not-fired">2.2 Not fired</a></li></ol></li><li><a href="#en-3-tune-without-drama">3. Tune without drama</a><ol><li><a href="#en-31-change-one-number">3.1 Change one number</a></li><li><a href="#en-32-silence-is-a-choice">3.2 Silence is a choice</a></li></ol></li><li><a href="#en-4-read-the-json">4. Read the JSON</a><ol><li><a href="#en-41-fields">4.1 Fields</a></li><li><a href="#en-42-what-you-set">4.2 What you set</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A Kibana alert rule evaluates a saved KQL filter on a schedule and compares the matching count against a threshold. In our sample, the check interval is 1 minute (<code>1m</code>), the lookback window is 5 minutes (<code>5m</code>), and the threshold is <code>20</code>—all three are lesson choices rather than a measured spike, as explained in <a href="https://www.elastic.co/docs/explore-analyze/alerting" rel="noopener noreferrer" target="_blank">alerting</a>.</p>
@@ -369,6 +373,6 @@ no fire count</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

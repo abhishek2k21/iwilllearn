@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=layers">layers</a> <a class="tag" href="../../../search/?tag=cache">cache</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-read-only-stack-aur-history">Read-only stack aur history</a></li><li><a href="#hi-cache-kab-tut-ti-hai">Cache kab tut-ti hai</a></li><li><a href="#hi-delete-karne-se-layer-nahi-mit-ti">Delete karne se layer nahi mit-ti</a></li><li><a href="#hi-size-ka-hisaab-aur-prune-ki-safety">Size ka hisaab aur prune ki safety</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar <code>COPY</code> galat order mein ho to har chhote code edit par dependency download dubara chalta hai, aur bina logic badle build slow ho jaati hai. Interviews mein cache invalidation aur yeh pucha jaata hai ki baad mein <code>rm</code> karne se purani layer chhoti kyun nahi hoti. Asli job mein aap <code>docker history</code> se badi layers dhoondhte ho aur stable files ko source code se pehle rakhte ho. Log mein <code>CACHED</code> dikhna matlab layer reuse hui hai, aur jahan pehli baar <code>CACHED</code> na dikhe wahi cache tootne ki wajah hai. Is chapter mein hum isi layer stack aur uske cache reuse ko samjhenge.</p>
@@ -189,8 +191,10 @@ abc123def456   2 minutes ago  ENTRYPOINT [&quot;java&quot; &quot;-jar&quot; &quo
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=layers">layers</a> <a class="tag" href="../../../search/?tag=cache">cache</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-read-only-stack-and-history">The read-only stack and history</a></li><li><a href="#en-when-the-cache-breaks">When the cache breaks</a></li><li><a href="#en-a-delete-does-not-erase-the-layer">A delete does not erase the layer</a></li><li><a href="#en-size-math-and-prune-safety">Size math and prune safety</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Putting <code>COPY</code> in the wrong order forces Docker to rerun your dependency download on every code edit, making builds slow even when your logic barely changed. In interviews, you will be asked about cache invalidation and why running <code>rm</code> in a later step does not shrink an earlier layer. Where you'll see this in a real job is checking <code>docker history</code> to spot an oversized layer and reordering your Dockerfile so stable files sit before source code. Seeing <code>CACHED</code> means Docker reused a layer, while the first step without <code>CACHED</code> shows where the cache broke. This chapter explains how that layer stack and cache reuse work.</p>
@@ -277,6 +281,6 @@ abc123def456   2 minutes ago  ENTRYPOINT [&quot;java&quot; &quot;-jar&quot; &quo
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

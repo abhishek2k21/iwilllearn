@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=filebeat">filebeat</a> <a class="tag" href="../../../search/?tag=logstash">logstash</a> <a class="tag" href="../../../search/?tag=beats">beats</a> <a class="tag" href="../../../search/?tag=logging">logging</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-ship-then-filter">1. Ship then filter</a><ol><li><a href="#hi-11-beat">1.1 Beat</a></li><li><a href="#hi-12-logstash">1.2 Logstash</a></li></ol></li><li><a href="#hi-2-the-two-files">2. The two files</a><ol><li><a href="#hi-21-filebeat-yaml">2.1 Filebeat YAML</a></li><li><a href="#hi-22-empty-cid-filter">2.2 Empty cid filter</a></li></ol></li><li><a href="#hi-3-what-not-to-ship">3. What not to ship</a><ol><li><a href="#hi-31-paths">3.1 Paths</a></li><li><a href="#hi-32-backpressure">3.2 Backpressure</a></li></ol></li><li><a href="#hi-4-read-both-samples">4. Read both samples</a><ol><li><a href="#hi-41-order">4.1 Order</a></li><li><a href="#hi-42-replace-later">4.2 Replace later</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Filebeat ek halka Beat agent hai jo log files se nayi lines tail karke aage ship karta hai, jabki Logstash beech mein ek pipeline ki tarah events ko filter ya enrich karta hai—jaise khali <code>cid</code> par <code>&quot;missing&quot;</code> likhna—aur phir unhe Elasticsearch tak bhejta hai. Zyada details ke liye <a href="https://www.elastic.co/docs/reference/beats/filebeat" rel="noopener noreferrer" target="_blank">Filebeat</a> aur <a href="https://www.elastic.co/docs/reference/logstash" rel="noopener noreferrer" target="_blank">Logstash</a> docs dekh sakte ho, aur dhyaan rahe ki yeh site koi live log cluster nahi chalati.</p>
@@ -258,8 +260,10 @@ no process started</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=filebeat">filebeat</a> <a class="tag" href="../../../search/?tag=logstash">logstash</a> <a class="tag" href="../../../search/?tag=beats">beats</a> <a class="tag" href="../../../search/?tag=logging">logging</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-ship-then-filter">1. Ship then filter</a><ol><li><a href="#en-11-beat">1.1 Beat</a></li><li><a href="#en-12-logstash">1.2 Logstash</a></li></ol></li><li><a href="#en-2-the-two-files">2. The two files</a><ol><li><a href="#en-21-filebeat-yaml">2.1 Filebeat YAML</a></li><li><a href="#en-22-empty-cid-filter">2.2 Empty cid filter</a></li></ol></li><li><a href="#en-3-what-not-to-ship">3. What not to ship</a><ol><li><a href="#en-31-paths">3.1 Paths</a></li><li><a href="#en-32-backpressure">3.2 Backpressure</a></li></ol></li><li><a href="#en-4-read-both-samples">4. Read both samples</a><ol><li><a href="#en-41-order">4.1 Order</a></li><li><a href="#en-42-replace-later">4.2 Replace later</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Filebeat is a lightweight Beat agent that tails log files for new lines and ships them forward, while Logstash acts as a middle-tier pipeline that can filter or enrich events—such as tagging missing <code>cid</code> values—before sending them to Elasticsearch. You can explore the official <a href="https://www.elastic.co/docs/reference/beats/filebeat" rel="noopener noreferrer" target="_blank">Filebeat</a> and <a href="https://www.elastic.co/docs/reference/logstash" rel="noopener noreferrer" target="_blank">Logstash</a> docs, and remember that this site does not start a live log cluster.</p>
@@ -405,6 +409,6 @@ no process started</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

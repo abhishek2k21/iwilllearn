@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=kql">kql</a> <a class="tag" href="../../../search/?tag=search">search</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-field-and-value">1. Field and value</a><ol><li><a href="#hi-11-colon">1.1 Colon</a></li><li><a href="#hi-12-and-or-not">1.2 and or not</a></li></ol></li><li><a href="#hi-2-not-a-count">2. Not a count</a><ol><li><a href="#hi-21-filter-only">2.1 Filter only</a></li><li><a href="#hi-22-time-range-is-separate">2.2 Time range is separate</a></li></ol></li><li><a href="#hi-3-common-slips">3. Common slips</a><ol><li><a href="#hi-31-field-names">3.1 Field names</a></li><li><a href="#hi-32-lucene-later">3.2 Lucene later</a></li></ol></li><li><a href="#hi-4-read-the-query">4. Read the query</a><ol><li><a href="#hi-41-three-parts">4.1 Three parts</a></li><li><a href="#hi-42-next-is-a-page">4.2 Next is a page</a></li></ol></li><li><a href="#hi-5-commands-aur-config">5. Commands aur config</a><ol><li><a href="#hi-51-file">5.1 File</a></li><li><a href="#hi-52-aap-agla-kya-type-karte-ho">5.2 Aap agla kya type karte ho</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>KQL ka matlab hai Kibana Query Language, jahan aap SQL ke bajaye <code>field: &quot;value&quot;</code> expressions ko <code>and</code>, <code>or</code>, aur <code>not</code> se jodkar logs filter karte ho. Full syntax ke liye aap <a href="https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql" rel="noopener noreferrer" target="_blank">KQL</a> docs dekh sakte ho, aur dhyaan rakho ki is page par har example sirf ek static filter hai, koi live cluster result nahi.</p>
@@ -225,8 +227,10 @@ hits not shown</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=kql">kql</a> <a class="tag" href="../../../search/?tag=search">search</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-field-and-value">1. Field and value</a><ol><li><a href="#en-11-colon">1.1 Colon</a></li><li><a href="#en-12-and-or-not">1.2 and or not</a></li></ol></li><li><a href="#en-2-not-a-count">2. Not a count</a><ol><li><a href="#en-21-filter-only">2.1 Filter only</a></li><li><a href="#en-22-time-range-is-separate">2.2 Time range is separate</a></li></ol></li><li><a href="#en-3-common-slips">3. Common slips</a><ol><li><a href="#en-31-field-names">3.1 Field names</a></li><li><a href="#en-32-lucene-later">3.2 Lucene later</a></li></ol></li><li><a href="#en-4-read-the-query">4. Read the query</a><ol><li><a href="#en-41-three-parts">4.1 Three parts</a></li><li><a href="#en-42-next-is-a-page">4.2 Next is a page</a></li></ol></li><li><a href="#en-5-commands-and-config">5. Commands and config</a><ol><li><a href="#en-51-the-file">5.1 The file</a></li><li><a href="#en-52-what-you-type-next">5.2 What you type next</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>KQL stands for Kibana Query Language, where you filter logs using <code>field: &quot;value&quot;</code> expressions joined by <code>and</code>, <code>or</code>, and <code>not</code> rather than SQL syntax. You can explore the official <a href="https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql" rel="noopener noreferrer" target="_blank">KQL</a> reference for full syntax, and remember that every example on this page is a static learning filter rather than a live cluster result.</p>
@@ -339,6 +343,6 @@ hits not shown</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

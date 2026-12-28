@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=image">image</a> <a class="tag" href="../../../search/?tag=container">container</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-naam-tag-aur-local-cache">Naam, tag, aur local cache</a></li><li><a href="#hi-container-kab-zinda-rehta-hai">Container kab zinda rehta hai</a></li><li><a href="#hi-kernel-port-aur-image-mein-kya-nahi-rakhna-chahiye">Kernel, port, aur image mein kya nahi rakhna chahiye</a></li><li><a href="#hi-detached-interactive-aur-runtime-env">Detached, interactive, aur runtime env</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap image aur container ko ek hi cheez samajh lenge, to kabhi template ko restart karne ki koshish karenge aur kabhi chalta hua process delete kar denge. Interviews mein aksar pucha jaata hai ki container aur VM mein kya farq hai, aur <code>-p</code> mein host port kaun sa hota hai. Asli job mein aap <code>docker pull</code>, <code>docker run</code>, aur <code>docker ps</code> chala kar public images ko apni machine par run karte ho. Yaad rakhiye ki stopped container disk par tab tak pada rehta hai jab tak aap <code>docker rm</code> na chalayein. Is chapter mein hum in dono objects aur unke roz ke commands ko detail mein samjhenge.</p>
@@ -184,8 +186,10 @@ web     nginx:1.27   Up 8 seconds</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=image">image</a> <a class="tag" href="../../../search/?tag=container">container</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-name-tag-and-the-local-cache">Name, tag, and the local cache</a></li><li><a href="#en-when-a-container-stays-alive">When a container stays alive</a></li><li><a href="#en-kernel-port-and-what-stays-out-of-the-image">Kernel, port, and what stays out of the image</a></li><li><a href="#en-detached-interactive-and-runtime-env">Detached, interactive, and runtime env</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you mix up an image and a container, you end up restarting a template or deleting a process you still need. In interviews, you will often be asked how a container differs from a virtual machine and which side of <code>-p</code> maps to the host. Where you'll see this in a real job is using <code>docker pull</code>, <code>docker run</code>, and <code>docker ps</code> to bring a public image onto a machine and run it. Remember that a stopped container stays on disk until you remove it with <code>docker rm</code>. This chapter covers both concepts and the everyday commands to manage them.</p>
@@ -267,6 +271,6 @@ web     nginx:1.27   Up 8 seconds</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
