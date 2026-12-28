@@ -719,33 +719,62 @@ export const ASSET_VERSION = (() => {
   return map;
 })();
 
-export function socialTags({ title, description, path, ogType, noindex }) {
+// Meta/OG descriptions are capped at a word boundary so search snippets
+// are not cut mid-word; the on-page lede keeps the full text.
+export function metaDescription(text, max = 160) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const boundary = cut.lastIndexOf(" ");
+  return `${(boundary > 80 ? cut.slice(0, boundary) : cut).trimEnd()}…`;
+}
+
+export function socialTags({ title, description, path, ogType, noindex, breadcrumbs = [] }) {
   const url = `${SITE_URL}${path}`;
-  const ogImage = "https://abhishek2k21.github.io/iwilllearn/og-image.png";
+  const ogImage = `${SITE_URL}og-image.png`;
   const robots = noindex ? `\n  <meta name="robots" content="noindex, follow">` : "";
-  let ldJson = "";
+  // One URL serves both languages (JS toggle), so there are no alternate
+  // URLs for hreflang; inLanguage/og:locale declare both honestly instead.
+  const graph = [];
   if (ogType === "article") {
-    ldJson = `\n  <script type="application/ld+json">${JSON.stringify({
-      "@context": "https://schema.org",
+    graph.push({
       "@type": "Article",
       headline: title,
       description,
       url,
+      mainEntityOfPage: url,
+      inLanguage: ["hi-Latn", "en"],
       author: { "@type": "Person", name: "Abhishek Kumar" },
-    })}</script>`;
-  } else if (path.startsWith("course/")) {
-    ldJson = `\n  <script type="application/ld+json">${JSON.stringify({
-      "@context": "https://schema.org",
+    });
+  } else if (/^course\/[^/]+\/$/.test(path)) {
+    graph.push({
       "@type": "Course",
       name: title,
       description,
       url,
+      inLanguage: ["hi-Latn", "en"],
       provider: { "@type": "Person", name: "Abhishek Kumar" },
-    })}</script>`;
+    });
   }
+  if (breadcrumbs.length > 1) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: `${SITE_URL}${crumb.path}`,
+      })),
+    });
+  }
+  const ldJson = graph.length
+    ? `\n  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`
+    : "";
   return `<link rel="canonical" href="${esc(url)}">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="hi_IN">
+  <meta property="og:locale:alternate" content="en_IN">
   <meta property="og:type" content="${esc(ogType)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -758,9 +787,10 @@ export function socialTags({ title, description, path, ogType, noindex }) {
   <meta name="twitter:image" content="${ogImage}">${robots}${ldJson}${analyticsTags()}`;
 }
 
-export function layout({ title, description, titleEn, descriptionEn, depth, active, main, extraHead = "", reading = false, path = "", ogType = "website", noindex = false }) {
+export function layout({ title, description: rawDescription, titleEn, descriptionEn, depth, active, main, extraHead = "", reading = false, path = "", ogType = "website", noindex = false, breadcrumbs = [] }) {
   const enTitle = titleEn || title;
-  const enDescription = descriptionEn || description;
+  const description = metaDescription(rawDescription);
+  const enDescription = metaDescription(descriptionEn || rawDescription);
   const home = rel(depth, "");
   const portfolio = "../".repeat(depth + 1);
   const asset = (file) => `${"../".repeat(depth)}assets/${file}${ASSET_VERSION[file] ? `?v=${ASSET_VERSION[file]}` : ""}`;
@@ -810,7 +840,7 @@ export function layout({ title, description, titleEn, descriptionEn, depth, acti
   </script>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  ${socialTags({ title, description, path, ogType, noindex })}
+  ${socialTags({ title, description, path, ogType, noindex, breadcrumbs })}
   <script>
     (function () {
       var english = document.documentElement.getAttribute("data-lang") === "en";
@@ -902,7 +932,7 @@ export function writePage(relPath, html) {
 }
 
 export function sitemapPaths(sections, posts) {
-  const paths = ["", "course/", "blog/"];
+  const paths = ["", "course/", "blog/", "cram/"];
   for (const post of posts) paths.push(`blog/${post.slug}/`);
   for (const section of sections) {
     if (courseStatus(section) === "soon") continue;
@@ -932,7 +962,9 @@ export function missingSitemapFiles(paths) {
 }
 
 export function expectedNoindexFiles(sections) {
-  const set = new Set();
+  // Utility pages stay out of the index on purpose: the search shell is
+  // thin/JS-driven and 404.html must never be indexed.
+  const set = new Set(["search/index.html", "404.html"]);
   for (const section of sections) {
     const soon = courseStatus(section) === "soon";
     if (soon) set.add(`course/${section.id}/index.html`);
@@ -959,6 +991,8 @@ export function seoReport(sections, publicPaths) {
   const noindex = expectedNoindexFiles(sections);
   const htmlFiles = walkHtml(ROOT);
   const seen = new Set();
+  const seenTitles = new Map();
+  const seenDescriptions = new Map();
   for (const full of htmlFiles) {
     const rel = path.relative(ROOT, full).split(path.sep).join("/");
     seen.add(rel);
@@ -975,6 +1009,21 @@ export function seoReport(sections, publicPaths) {
     const hasNoindex = /<meta name="robots" content="noindex, follow">/.test(html);
     if (noindex.has(rel) && !hasNoindex) errors.push(`${rel}: Coming soon page is missing noindex`);
     if (!noindex.has(rel) && hasNoindex) errors.push(`${rel}: open page has noindex`);
+    const pageTitle = (html.match(/<title>([^<]+)<\/title>/) || [])[1];
+    const pageDesc = ((html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&") || undefined;
+    if (!pageTitle) errors.push(`${rel}: missing title`);
+    else if (seenTitles.has(pageTitle)) errors.push(`${rel}: duplicate title with ${seenTitles.get(pageTitle)}`);
+    else seenTitles.set(pageTitle, rel);
+    if (!pageDesc) errors.push(`${rel}: missing meta description`);
+    else {
+      if (pageDesc.length > 160) errors.push(`${rel}: meta description is ${pageDesc.length} chars (max 160)`);
+      if (seenDescriptions.has(pageDesc)) errors.push(`${rel}: duplicate meta description with ${seenDescriptions.get(pageDesc)}`);
+      else seenDescriptions.set(pageDesc, rel);
+    }
+    for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try { JSON.parse(match[1]); } catch { errors.push(`${rel}: invalid JSON-LD`); }
+    }
   }
   for (const rel of noindex) {
     if (!seen.has(rel)) errors.push(`${rel}: Coming soon page was not generated`);
@@ -1319,6 +1368,7 @@ export function renderPost(post, posts, index) {
     active: "blog",
     path: `blog/${post.slug}/`,
     ogType: "article",
+    breadcrumbs: [{ name: "Home", path: "" }, { name: "Blog", path: "blog/" }, { name: post.title, path: `blog/${post.slug}/` }],
     main,
     extraHead: '<link rel="alternate" type="application/rss+xml" title="Abhishek Kumar — Daily Blog" href="../feed.xml">',
   });
@@ -1472,6 +1522,7 @@ export function renderSection(section, depth = 2) {
     active: "course",
     path: `course/${section.id}/`,
     ogType: "website",
+    breadcrumbs: [{ name: "Home", path: "" }, { name: "Course", path: "course/" }, { name: section.title, path: `course/${section.id}/` }],
     noindex: courseStatus(section) === "soon",
     main,
   });
@@ -1638,6 +1689,7 @@ export function renderChapter(section, chapter, index) {
     reading: true,
     path: `course/${section.id}/${chapter.slug}/`,
     ogType: "article",
+    breadcrumbs: [{ name: "Home", path: "" }, { name: "Course", path: "course/" }, { name: section.title, path: `course/${section.id}/` }, { name: chapter.title, path: `course/${section.id}/${chapter.slug}/` }],
     noindex: courseStatus(section) === "soon" || !chapterIsReady(chapter),
     main,
   });
@@ -1664,6 +1716,7 @@ export function renderSearch() {
     active: "search",
     path: "search/",
     ogType: "website",
+    noindex: true,
     main,
   });
 }
