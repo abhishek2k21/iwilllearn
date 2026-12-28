@@ -6,6 +6,10 @@ description: "Pehli GET miss hoti hai, phir SET EX cache bharta hai. NX PX ek lo
 tags: ["redis", "cache", "lock", "rate-limit"]
 code: none
 template: concept
+interview:
+  prompt: "One Redis must cache product fees, lock a seat booking, and rate-limit an API at 100 requests a minute. In 90 seconds: exact commands and failure modes for each?"
+  junior: "I will GET and SET for cache, SET a lock key and delete it after booking, and count requests in the app. Redis is single threaded, so race conditions will not happen."
+  senior: "Cache-aside: GET, on miss read the database then SET with EX, and DEL the key when the fee changes or users see the old fee until expiry; the database stays source of truth. Lock is SET key token NX PX 5000, so only one winner, it self-expires after a crash, and I delete only if the value is still my token, via a script, never blind DEL of someone else lock. Rate limit is INCR rate:user:7 with EXPIRE 60 set on first call, rejecting past 100, knowing fixed windows allow up to 200 across a boundary."
 ---
 
 ## Why it matters

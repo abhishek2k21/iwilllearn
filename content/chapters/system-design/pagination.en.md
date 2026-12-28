@@ -5,6 +5,10 @@ section: system-design
 description: "Offset drift and deep-page cost versus keyset cursors: stable sort keys with a tiebreaker, opaque cursors, has_more without COUNT, and when offset is fine."
 tags: ["pagination","offset","cursor"]
 code: java
+interview:
+  prompt: "An infinite feed repeats items and page 5001 is very slow. In 90 seconds: why does offset cause both problems, and what cursor design replaces it?"
+  junior: "Use LIMIT and OFFSET with ORDER BY created_at, plus COUNT(*) for total pages. Add an index and deep pages should be as fast as page one."
+  senior: "Offset counts positions, so inserts shift pages into duplicates and gaps, and offset 100,000 at page size 20 touches 100,020 rows to return 20. Use a keyset cursor over a stable unique pair such as (created_at, id) in both ORDER BY and the cursor condition; the same depth then reads 21 rows, using limit plus one for has_more instead of COUNT(*). The trade-off is no jump-to-page, so keep capped offset for small bounded lists, and validate or sign opaque cursors."
 ---
 
 ## Why it matters

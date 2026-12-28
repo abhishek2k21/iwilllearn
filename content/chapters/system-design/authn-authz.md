@@ -5,6 +5,10 @@ section: system-design
 description: "Authentication vs authorization, session vs JWT aur revocation, OAuth 2.0 vs OIDC, RBAC vs ABAC, password hashing aur MFA."
 tags: ["authn","authz","jwt"]
 code: java
+interview:
+  prompt: "A clerk with a valid login can refund any tenant's order by changing the id, and a leaked token works all day. In 90 seconds: how do you fix identity, permission, and revocation?"
+  junior: "I will add JWT login and check the user role on each API. If the token is valid and the role is clerk, the request should be allowed, and tokens can expire after a day."
+  senior: "Authenticate first (401), then authorize role plus tenant ownership on every request (403), because a valid clerk token must not refund another tenant. Use 5-15 minute access tokens with rotating refresh and reuse detection, so a leak shrinks from 24 hours to about 10 minutes, a 144-times smaller window; add a jti denylist only for confirmed compromise, accepting a lookup back on the hot path. Passwords get Argon2id or bcrypt plus MFA."
 ---
 
 ## Why it matters

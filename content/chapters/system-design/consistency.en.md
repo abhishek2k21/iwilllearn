@@ -5,6 +5,10 @@ section: system-design
 description: "Linearizability, sequential, causal and eventual consistency defined precisely, tunable quorum R + W > N, read-repair and anti-entropy."
 tags: ["consistency","quorum","stale"]
 code: java
+interview:
+  prompt: "Users sometimes see an older profile after saving, and occasionally go backwards to an even older version. In 90 seconds: what consistency do you promise, and how do quorums enforce it?"
+  junior: "I will use eventual consistency with replicas so writes are fast and data syncs soon. Users may see old data briefly, but it should catch up and be fine for profiles."
+  senior: "Choose per data: linearizable or quorum reads for saves the user must see, eventual for feeds. With N=5, R=3 and W=3 overlap because 3+3 is greater than 5, tolerating 2 dead replicas each way, at the cost of waiting for the slowest of three answers. Read-repair and anti-entropy converge lagging replicas, and a last-seen version token stops reads going backwards from version 10 to 8. On a minority partition I fail writes rather than silently weakening the quorum."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "Latency percentiles aur tail latency, throughput, Little's Law, bandwidth-delay product, aur har engineer ke approximate numbers."
 tags: ["latency","throughput","capacity"]
 code: java
+interview:
+  prompt: "Average latency looks fine but users complain the page is slow, and adding servers did not raise throughput as expected. In 90 seconds: which numbers do you look at and why?"
+  junior: "I will check average response time and add more servers or threads to increase throughput. If the average is low, most users should be having a fast experience."
+  senior: "I look at p50, p95, and p99, because fan-out amplifies the tail: a page calling 100 services each with a 1% slow chance has about a 63% chance at least one call is slow. Little's law links the rest: at 500 requests per second and 200 ms latency, 100 requests are in flight, so throughput needs concurrency or lower latency, not just more boxes. If arrivals run at 720 per second against 500 served, the backlog grows 220 per second, so I bound queues and shed load before latency explodes."
 ---
 
 ## Why it matters

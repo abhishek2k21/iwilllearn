@@ -5,6 +5,10 @@ section: sql
 description: "Regular views vs materialized views, plus real CREATE PROCEDURE syntax in MySQL and PostgreSQL."
 tags: ["sql","view","materialized-view","procedure"]
 code: none
+interview:
+  prompt: "Reports need a reusable sales summary, support must not see supplier_cost, and reads are heavy. In 90 seconds: regular view, materialized view, or stored procedure?"
+  junior: "Create a view, it stores the result so reports become fast. Stored procedure is same thing but with parameters."
+  senior: "A regular view is a saved SELECT with no stored data, always live, and granting SELECT only on a view without supplier_cost hides the base table. A materialized view stores the result for fast heavy reads but goes stale until REFRESH, so trade freshness for speed, for example refresh every 15 minutes. Procedures hold procedural logic with IN and OUT parameters, syntax differing between MySQL DELIMITER and Postgres plpgsql. Guard: schedule and monitor refresh, or stale reports look like wrong data."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "Active-passive banam active-active, write conflicts, RPO aur RTO ka hisaab, DNS failover ki limits, split-brain, data residency, aur doosre region ki imaandaar keemat."
 tags: ["multi-region", "active-active", "rpo", "rto"]
 code: java
+interview:
+  prompt: "Far users wait 150 ms and leadership wants active-active with zero data loss. In 90 seconds: which topology do you pick, and what RPO and RTO can you honestly promise?"
+  junior: "Put active servers in both regions and replicate everything. Use last-write-wins for conflicts and DNS failover, so users move instantly and no write is ever lost."
+  senior: "Choose active-passive unless local writes everywhere justify conflict handling. Local ack can be 20 ms, but synchronous cross-region confirmation waits about an 80 ms round trip; async instead risks 2 seconds of lag, which at 10,000 writes/s is up to 20,000 writes. Promise RTO from its parts, about 110 seconds for detection, promotion and 60-second DNS TTL, and fence the old primary with quorum or leases so failover cannot split-brain."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "Retry amplification ka hisaab, full jitter ke saath exponential backoff, retry budgets, retryable errors aur deadline ke saath timeouts."
 tags: ["retry","backoff","timeout"]
 code: java
+interview:
+  prompt: "A dependency blips and retries from the client, gateway and service make the outage worse. In 90 seconds: where should retries live, and how do you bound the amplification?"
+  junior: "Retry three times at every layer so transient failures recover. Immediate retries are fastest, and each layer only adds three extra attempts."
+  senior: "Retries multiply, not add: three layers making up to 4 attempts each turn one request into 64 at the deepest service, so 100 users can produce 6,400 attempts during an outage. Retry at one layer only, with exponential backoff and full jitter, a small attempt cap, a per-attempt timeout and an overall deadline. Add a retry budget, for example 10% so 100 originals allow 10 retries, retry only transient errors while respecting Retry-After, and require an idempotency key before retrying a create."
 ---
 
 ## Why it matters

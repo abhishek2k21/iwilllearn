@@ -6,6 +6,10 @@ description: Controller, service, aur in-memory store. POST Meera 201 aur card d
 tags: [project, rest, layers]
 template: concept
 code: java
+interview:
+  prompt: "One controller class parses JSON, checks the name, and keeps the card list; after a restart GET /cards/0 returns 404 and a blank name got stored. In 90 seconds: how do you structure this project and explain those two behaviours?"
+  junior: "Keeping list in controller is simplest for small project. Index 0 is the card id, so after restart it should still work, and blank name validation can be added later in database layer."
+  senior: "I split three jobs: the controller knows HTTP, the service holds the rule, and the store owns the list, so a database store can replace the in-memory one later without rewriting status codes. POST Meera at fee 40 returns 201, GET /cards/0 returns 200, and a miss returns a real 404 with an empty body. The id is only a list index, not a database key, so a fresh process starts empty and honestly answers 404; claiming persistence would be the bug. Valid with NotBlank rejects a blank name with 400 before add runs, so no empty card is stored."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "Erasure coding banaam replication overhead, eleven-nines durability ki sachchai, consistency, multipart upload, presigned URLs, aur lifecycle tiering."
 tags: ["object", "blob", "presign"]
 code: java
+interview:
+  prompt: "Users upload large files, downloads are global, and an accidental delete just happened. In 90 seconds: replication or erasure coding, how do uploads work, and what actually prevents loss?"
+  junior: "Store three copies of everything and give users a presigned URL. Eleven-nines durability means objects cannot be lost, including by delete."
+  senior: "For large cold objects use erasure coding 10+4: 1.4 PB stored per 1 PB logical versus 3 PB for 3x replication, tolerating 4 shard losses, at the cost of reading 10 shards to rebuild; keep replication for small hot objects. Upload by multipart through short-lived presigned URLs scoped to one key and action, abort incomplete uploads by lifecycle rule, and use versioning or object lock because durability math does not cover accidental deletes. A 90% CDN hit ratio cuts 25 TB of downloads to 2.5 TB from origin."
 ---
 
 ## Why it matters

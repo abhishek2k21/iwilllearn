@@ -6,6 +6,10 @@ description: Jackson turns a record into JSON and a JSON body back into a record
 tags: [json, jackson, record]
 template: concept
 code: java
+interview:
+  prompt: "A client sends Name with a capital N and the name arrives null, an extra note field is silently accepted, and a date breaks after moving between Boot 3 and Boot 4. In 90 seconds: how do you make the JSON contract exact?"
+  junior: "Jackson maps JSON to record automatically, so capital Name should also match name field. Extra fields cause error by default, and for dates we always register JavaTimeModule in every Spring Boot version."
+  senior: "Jackson converts the record to JSON and back, but keys are case-sensitive, so Name does not fill name; JsonProperty renames a field both ways, for example holderName to holder_name. A LocalDate travels as ISO text like 2026-12-28: Boot 4 with Jackson 3 has java.time built in, Boot 3 with Jackson 2 needs JavaTimeModule, which its web starter registers. Unknown fields are ignored by default, tolerating evolution but hiding typos, so fail-on-unknown-properties true makes that request 400 when strictness matters. Without Content-Type application/json the body never becomes a record."
 ---
 
 ## Why it matters

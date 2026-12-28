@@ -5,6 +5,10 @@ section: system-design
 description: "Khoya acknowledgement khoye message jaisa dikhta hai, isliye retry duplicate karta hai aur retry na karna kho deta hai. At-least-once ke saath idempotent consumer production default hai; exactly-once asal mein effectively-once hai, dedup window tak seemit."
 tags: [delivery, retry, idempotency, dedup]
 code: java
+interview:
+  prompt: "A payment message times out after the debit may have committed. In 90 seconds: do you retry, and how do you promise the customer is charged exactly once in effect?"
+  junior: "I will retry the message until the broker confirms delivery, because losing a payment is worse. The broker's exactly-once feature should prevent duplicate charges."
+  senior: "A lost ack looks identical to a lost message, so I choose at-least-once delivery plus an idempotent consumer: 1 send and 2 retries can deliver 3 times, but recording the message id in the same transaction as the debit makes the effect happen once. The dedup window is the real scope, so its TTL must outlive retention and DLQ replay; at a million messages a day and 64 bytes per key, 30 days is about 1.92 GB before overhead. External effects go after commit with the provider idempotency key."
 ---
 
 ## Why it matters

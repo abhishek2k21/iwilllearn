@@ -6,6 +6,10 @@ description: "The question comes first. A balance is a table, a menu is a docume
 tags: ["nosql", "choice", "store"]
 code: none
 template: concept
+interview:
+  prompt: "One app needs account balances, restaurant menus, login sessions, and an order event stream. In 90 seconds: which store for each, and what decides it?"
+  junior: "I will use MongoDB for everything because it is flexible and scales well. One database is simpler to manage than four different systems."
+  senior: "Start from the daily question and its command: balance is a transactional SELECT, so a relational table, because a Redis key can vanish by eviction or expiry and that deletes money. A menu is read whole with the restaurant, so a document findOne. A session is GET by key with TTL, so key-value, where losing it only forces re-login. Events need billing and analytics to both read paid, so an append-only log, not a list whose LPOP deletes. Each fact gets one source of truth; caches are copies, never the source."
 ---
 
 ## Why it matters

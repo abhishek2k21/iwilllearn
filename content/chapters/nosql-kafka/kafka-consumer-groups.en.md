@@ -6,6 +6,10 @@ description: "One group splits the partitions. A second group reads the same top
 tags: ["kafka", "consumer-group", "rebalance"]
 code: none
 template: concept
+interview:
+  prompt: "Billing falls behind on a 12-partition topic with 20 consumer instances, and analytics also needs every message. In 90 seconds: how do consumer groups help, and what limits scale?"
+  junior: "I will add more billing consumers until lag becomes zero, and analytics can read from the same group so messages are shared. Kafka will distribute work evenly."
+  senior: "Inside one group each partition goes to one member, so with 12 partitions at most 12 billing members do work and 8 sit idle; scaling means more partitions, chosen ahead because repartitioning breaks key ordering. Analytics uses a different group.id with its own committed offset, so it reads the same topic independently instead of stealing billing messages. Rebalances pause consumption, cooperative rebalancing reduces that, and a member dying before commit redelivers, so processing must be idempotent. Lag is a rate problem beyond partitions."
 ---
 
 ## Why it matters

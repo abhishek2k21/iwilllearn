@@ -5,6 +5,10 @@ section: system-design
 description: "A reception board for services: a stable name maps to the addresses alive right now, through registries, heartbeats, health checks, and stale-cache traps."
 tags: [discovery, health, registry]
 code: java
+interview:
+  prompt: "Instances deploy and die constantly, but callers keep hitting dead addresses. In 90 seconds: how do registration, health checks and caching decide how stale routing can be?"
+  junior: "Put services behind DNS with a long TTL and update records on deploy. If an instance dies, clients will notice and pick another address quickly."
+  senior: "Instances register and heartbeat; with 10-second beats, eviction after 3 misses and a 15-second client refresh, worst-case stale routing is about 45 seconds, so state that window honestly. Client-side discovery avoids an extra hop but every caller caches the list, while a server-side front keeps callers simple at the cost of that hop. Keep readiness checks shallow so a shared dependency outage does not empty the list, serve the last known list if the registry is unreachable, retry a different address on connection failure, and alarm if Eureka-style self-preservation masks real deaths."
 ---
 
 ## Why it matters

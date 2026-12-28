@@ -6,6 +6,10 @@ description: "A Controller returns the view name home and puts Meera on the Mode
 tags: ["mvc", "controller", "restcontroller"]
 code: none
 template: concept
+interview:
+  prompt: "Your /home endpoint returns the plain text home instead of a page, and returning a Card object from another controller fails as a view error. In 90 seconds: explain the request flow and fix both controllers."
+  junior: "Controller and RestController are same, both return whatever method returns. Returning home string should open home page, and returning Card object should become JSON because Spring detects object type automatically."
+  senior: "Every request first reaches one DispatcherServlet, which picks the handler matching path and method. A Controller returns a view name, so home names the page and Meera travels separately on the Model; joining them breaks the page name. RestController is Controller plus ResponseBody, so the return value is written to the body and a Card is serialized instead of treated as a view name, which must be a string. Pages and JSON APIs are different jobs, so I keep separate controllers and test content type: 200 with HTML for one, JSON for the other."
 ---
 
 ## Why it matters

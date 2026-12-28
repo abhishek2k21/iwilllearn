@@ -6,6 +6,10 @@ description: "A topic is an append-only log. A consumer does not delete a messag
 tags: ["kafka", "topic", "offset", "log"]
 code: none
 template: concept
+interview:
+  prompt: "Analytics needs last week of order events that billing already consumed, and a bad price event must be corrected. In 90 seconds: why does a Kafka topic allow this when a queue does not?"
+  junior: "Messages are deleted after billing consumes them, so analytics should consume at the same time. For the wrong price, I will update that message in the topic."
+  senior: "A topic is an append-only log: reading does not delete, each consumer tracks its own offset, and --from-beginning replays from offset 0, so analytics can re-read created and paid after billing. A wrong fact is fixed by appending a correcting event, never editing a middle line. Retention bounds replay, say 7 days or a size cap, after which old offsets are gone, while compaction keeps the latest value per key. A schema registry enforces the byte contract so a producer change cannot silently break every consumer."
 ---
 
 ## Why it matters

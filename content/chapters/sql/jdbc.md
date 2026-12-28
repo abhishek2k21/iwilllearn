@@ -5,6 +5,10 @@ section: sql
 description: "JDBC woh Java library hai jo SQL database ko bhejti hai. Prepared statement quote ko value maanti hai."
 tags: ["sql","jdbc","prepared-statement"]
 code: java
+interview:
+  prompt: "Your Java login query built by string concatenation lets a quote OR trick return every user. In 90 seconds: how does JDBC PreparedStatement stop it, and what else must you close or commit?"
+  junior: "I will escape quotes in user input and use Statement. PreparedStatement is mainly for speed because query is compiled once."
+  senior: "PreparedStatement sends SQL with ? placeholders separately from values via setString(1, ...), 1-based, so a quote stays data and cannot become OR logic; escaping by hand misses edge cases. Trade-off: a little setup code for safety plus possible plan reuse. Guard: use try-with-resources for Connection, statement and ResultSet, set autoCommit false for multi-write transfers, and roll back on exception so balances never half-move between accounts."
 ---
 
 ## Why it matters

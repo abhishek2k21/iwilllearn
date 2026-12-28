@@ -5,6 +5,10 @@ section: system-design
 description: "Cold HTTPS costs DNS plus TCP plus TLS round trips before the first byte; keep-alive, HTTP/2 multiplexing, HTTP/3 over QUIC, and CDN anycast each cut a different part."
 tags: ["dns","tcp","tls"]
 code: java
+interview:
+  prompt: "A mobile page feels slow on first load but fast later. In 90 seconds: where did the cold time go, and which of keep-alive, HTTP/2, HTTP/3 or a CDN fixes which part?"
+  junior: "The server or TLS is slow, so enable HTTP/2 and a bigger instance. Once HTTP/2 is on, packet loss and connection setup should mostly stop mattering."
+  senior: "Count round trips: at 50 ms RTT, uncached DNS plus TCP plus TLS 1.3 plus the HTTP request is 4 x 50 = 200 ms to first byte, while a warm keep-alive request is about 50 ms. HTTP/2 multiplexes 18 assets in one wave but one lost TCP packet stalls all streams; HTTP/3 over QUIC stalls only that stream, with HTTP/2 fallback if UDP is blocked. A CDN shortens RTT itself, and 0-RTT early data stays limited to idempotent requests because it can be replayed."
 ---
 
 ## Why it matters

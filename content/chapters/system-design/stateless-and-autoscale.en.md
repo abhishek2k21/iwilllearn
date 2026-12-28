@@ -5,6 +5,10 @@ section: system-design
 description: "Externalize sessions to a shared store so any replica can serve any user, then autoscale on CPU, RPS, or queue depth with draining and cooldowns."
 tags: ["stateless","session","autoscale"]
 code: java
+interview:
+  prompt: "Pods crash and log users out, and a traffic spike queues requests. In 90 seconds: where does session state live, what signal scales the fleet, and what breaks next?"
+  junior: "Turn on sticky sessions so users stay on their pod, then autoscale on CPU. More pods will fix both the logouts and the spike."
+  senior: "Externalise sessions to a shared store or signed token so any pod serves any user; 2 million sessions at about 1 KB is roughly 2 GB in Redis, so keep values small with TTLs. At 500 RPS per pod, 3,000 RPS needs 6 pods plus headroom, scaled on RPS or queue age rather than CPU for I/O-bound work, with cooldowns against flapping and draining before scale-in kills a pod. Cap replicas by downstream limits: 10 new pods opening 50 database connections each add 500 against a 400-connection database, so count pods times pool size and use a pooler."
 ---
 
 ## Why it matters

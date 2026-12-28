@@ -6,6 +6,10 @@ description: "Stereotype woh annotation hai jo framework ko class ka role batati
 tags: [component, service, repository]
 template: concept
 code: java
+interview:
+  prompt: "Every class in your app is marked Component, the team expects Service to start transactions, and Repository to open the database. In 90 seconds: what do the four stereotypes actually do?"
+  junior: "Component, Service, Repository and Controller are four different mechanisms. Service starts transaction for business logic, Repository creates database connection, and Controller handles requests, so each must be used correctly."
+  senior: "All four are found by the same scan and become beans; the badge names the role. Service marks the rule layer, Repository marks storage and adds exception translation into DataAccessException, Controller handles web requests, and RestController adds ResponseBody so returns go to the body. None starts a transaction or opens a database; that needs Transactional and a datasource. Labels trade a little ceremony for readable layers across the 4 roles, and I guard wiring with constructor injection instead of new or getBean inside the service, keeping classes in the scanned package tree."
 ---
 
 ## Why it matters

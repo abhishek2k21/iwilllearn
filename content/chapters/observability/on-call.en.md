@@ -6,6 +6,10 @@ template: concept
 code: java
 description: "Primary and secondary roles, alert fatigue, toil limits, and paging on SLO burn rate instead of noise."
 tags: [on-call, alert-fatigue, toil, slo]
+interview:
+  prompt: "Your on-call gets 14 pages a week and only 5 need action; the team is burning out. In 90 seconds: how do you fix alerting and toil?"
+  junior: "Add more alerts so nothing is missed and rotate more people. On-call is part of job, people should respond faster."
+  senior: "Page only on user-facing symptoms, best on multi-window SLO burn rate, and send causes to tickets; every page links a runbook whose first step is an action. Review actionable rate weekly - 5 of 14 actionable means 9 alerts get deleted, demoted or fixed. Cap toil near 50 percent of time and automate the biggest item, because uncapped toil eats the time needed to remove it. Guard: primary acknowledges in minutes with secondary escalation, so fewer pages never means missed pages."
 ---
 
 ## Why it matters

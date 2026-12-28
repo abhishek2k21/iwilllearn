@@ -5,6 +5,10 @@ section: system-design
 description: "REST, GraphQL, gRPC, WebSocket, SSE and webhooks compared: when each wins, GraphQL's N+1, gRPC streaming, and the cost of realtime."
 tags: [rest, grpc, graphql]
 code: java
+interview:
+  prompt: "A mobile app, a partner API, internal services, and live order updates all need data. In 90 seconds: which API style for each, and what breaks if you pick only one?"
+  junior: "I would use REST for everything because it is standard and easy to cache. For live updates the app can poll often, and GraphQL or gRPC can be added later if needed."
+  senior: "REST for partners, GraphQL only where screens truly need different fields, gRPC with deadlines between internal services, and SSE or WebSocket for live updates. The numbers decide: a 400-byte card where the phone needs 80 wastes about 320 MB a day at a million calls, while 100,000 clients polling every 10 seconds make 10,000 requests per second. Guard GraphQL with depth limits and DataLoader batching so 50 posts do not become 51 queries."
 ---
 
 ## Why it matters

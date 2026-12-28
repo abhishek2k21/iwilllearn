@@ -6,6 +6,10 @@ template: concept
 code: none
 description: "Span, trace, W3C traceparent propagation, baggage ki limits, aur head vs tail sampling ka hisaab."
 tags: [opentelemetry, span, trace, sampling]
+interview:
+  prompt: "A request crosses 5 services and one is slow, but logs cannot be joined. In 90 seconds: how do OpenTelemetry spans, traceparent and sampling solve it?"
+  junior: "Add request id in logs of each service manually. Sample 2 percent of traces, errors will show up in that sample eventually."
+  senior: "Each service creates timed spans forming 1 trace tree, propagated by W3C traceparent header with trace id, parent span id and sampled flag, including through queues; structured logs carry trace id to jump from event to trace. Head sampling at 2 percent also keeps only 2 percent of rare errors, so tail-sample errors and slow traces where budget allows. Baggage carries small key-values but is unsigned and visible downstream. Guard: never put secrets in baggage or trust it for authorization."
 ---
 
 ## Why it matters

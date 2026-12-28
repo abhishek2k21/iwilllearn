@@ -6,6 +6,10 @@ description: "Naya id sequence_name.NEXTVAL se aata hai. PostgreSQL sequences au
 tags: ["oracle", "sequence", "nextval"]
 code: none
 template: concept
+interview:
+  prompt: "Two app servers generate order ids with SELECT MAX(id)+1 and both insert id 501. In 90 seconds: how does an Oracle sequence fix it, and what do NEXTVAL and CURRVAL mean?"
+  junior: "Add a lock or synchronized block in Java so only one server calculates max at a time. CURRVAL gives latest id for everyone."
+  senior: "A sequence lives outside the table: NEXTVAL atomically hands each session a distinct number, so 2 servers cannot both get 501, unlike MAX(id)+1 where both read 500. CURRVAL is only your session's last NEXTVAL, not a global latest. Trade-off: cached sequence values leave gaps after rollback or crash, which is fine for ids but not invoice numbering. Guard: never promise gapless ids; use identity or AUTO_INCREMENT equivalents when porting to Postgres or MySQL."
 ---
 
 ## Why it matters

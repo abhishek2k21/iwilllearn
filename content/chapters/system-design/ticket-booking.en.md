@@ -5,6 +5,10 @@ section: system-design
 description: "200,000 buyers chase 20,000 seats in 10 minutes, about 333 arrivals/s; a 5-minute seat hold plus a database constraint prevents overselling."
 tags: [tickets, seat-hold, queue, optimistic-locking]
 code: java
+interview:
+  prompt: "200,000 buyers chase 20,000 seats in 10 minutes. In 90 seconds: how do holds, payment and the seat map work so no seat is ever sold twice?"
+  junior: "Check the seat is free, lock the row while the user pays, then mark it booked. Cache the seat map and overselling should not happen."
+  senior: "Expect about 333 arrivals/s and roughly 4,000 live holds, so cache the seat map against about 10,000 polling reads/s but make the hold authoritative: one atomic conditional update in the database with a 300-second TTL, backed by a unique booking constraint. Never hold a row lock through payment. Confirm only after re-checking hold token and expiry with an idempotency key, so a late payment webhook after resale refunds instead of double-selling, and use a waiting room to smooth demand that is 10 buyers per seat."
 ---
 
 ## Why it matters

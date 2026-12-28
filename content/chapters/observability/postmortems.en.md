@@ -6,6 +6,10 @@ template: concept
 code: java
 description: "Blameless postmortems, impact math, contributing factors, and action items that actually get done."
 tags: [postmortem, blameless, action-items, slo]
+interview:
+  prompt: "A bad deploy caused 55 minutes of 8 percent checkout errors. In 90 seconds: how do you write the postmortem and measure impact?"
+  junior: "Find who deployed wrong code and note root cause as human error. Action item: be more careful and add review."
+  senior: "Blameless means assume people acted sensibly with what they knew and list missing defenses - validation, canary, alerting - instead of naming an engineer; accountability lives in owned, dated action items. Impact is measured: 55 minutes at 8 percent errors equals 4.4 full-outage minutes, about 10 percent of a 99.9 percent monthly budget. Trade-off: one root cause is tidy but hides contributing factors. Guard: if a number was not measured, say so instead of inventing it, and track actions to completion."
 ---
 
 ## Why it matters

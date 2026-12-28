@@ -5,6 +5,10 @@ section: system-design
 description: "Per-dependency thread-pool and semaphore bulkheads, Little's-law sizing, bounded queues and rejection, and connection-pool isolation."
 tags: ["bulkhead","pool","permits"]
 code: java
+interview:
+  prompt: "The payments provider slows to timeouts and suddenly search, which is healthy, also stops responding. In 90 seconds: why did one slow dependency eat the whole service, and how do you isolate it?"
+  junior: "I will increase the thread pool and add timeouts so slow payment calls finish eventually. More threads should give search enough capacity to keep working."
+  senior: "Slow calls hold threads: payments at 40 per second and 50 ms need only 2 concurrent calls, but at a 2-second timeout they want 80, swallowing a shared 60-thread pool that search needs just 6 of. I give each dependency its own bounded pool or semaphore sized from p99 latency, say 16 payment permits, with a short queue and fast 503 rejection. The cost is idle fragmented capacity, but a payment stall then rejects payments only, and I alert on pool saturation."
 ---
 
 ## Why it matters

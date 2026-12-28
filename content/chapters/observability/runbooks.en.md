@@ -6,6 +6,10 @@ template: concept
 code: java
 description: "Runbook structure, RED and USE first checks, rollback decisions, and where automation must stop."
 tags: [runbook, incident, rollback, automation]
+interview:
+  prompt: "At 3 a.m. checkout latency pages you and the runbook just says check the server. In 90 seconds: what should a good runbook contain and what do you check first?"
+  junior: "Runbook should have all architecture details so on-call understands system. I will restart service first, it usually fixes latency."
+  senior: "Title it by symptom for a tired reader: trigger, impact check, exact first commands with expected results, mitigation with undo, verification metric, escalation by role, owner and last-tested date. Check RED first - rate, error ratio, p99 duration; 36 errors at 1200 requests per second is 3 percent, users hurt - then USE for saturation like queue depth. Automate diagnostics and narrow reversible actions only. Guard: rollback decision criteria written in advance, and fix the runbook after every use."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ template: concept
 code: none
 description: "Jaeger architecture, sampling strategies, storage sizing math, and reading a trace's critical path."
 tags: [jaeger, tracing, sampling, storage]
+interview:
+  prompt: "Traces from 100 requests per second are filling storage and rare errors are missing. In 90 seconds: Jaeger, OpenTelemetry, sampling and sizing - your plan?"
+  junior: "Jaeger collects traces so set sampling to 100 percent to catch errors. Storage is cheap, keep traces for 90 days."
+  senior: "OpenTelemetry creates and propagates spans, usually via collector; Jaeger is the backend storing and searching them, so backends can swap without app changes. Size it: 100 traces per second times 12 spans times 1 KB is about 100 GB per day before replication, so retention is a budget choice. Probabilistic head sampling drops rare errors at the same rate as healthy traffic; rate-limit or tail-sample errors instead. Guard: cap ingest so a traffic spike cannot fill disks and take tracing, or the app, down."
 ---
 
 ## Why it matters

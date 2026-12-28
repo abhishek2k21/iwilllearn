@@ -5,6 +5,10 @@ section: system-design
 description: "Snowflake ID (41-bit timestamp, 10-bit worker, 12-bit sequence), UUIDv4 banam UUIDv7, aur segment allocation — bina central lock ke unique ID."
 tags: ["snowflake", "uuid", "ids"]
 code: java
+interview:
+  prompt: "Many services must mint order ids that are unique and roughly time-ordered, without a central counter per id. In 90 seconds: what layout do you use and what breaks it?"
+  junior: "I will use random UUIDs for every order because collisions are almost impossible. They are unique across services and need no coordination or central database."
+  senior: "Snowflake layout in one 64-bit long: 41 bits of millisecond timestamp, 10 bits of worker, 12 bits of sequence, giving 1,024 workers and 4,096 ids per millisecond per worker for about 69.7 years from a custom epoch. That keeps ids compact and roughly time-ordered for index locality, unlike random UUIDv4, while UUIDv7 is the fallback when a standard format matters. The failure modes are duplicate worker ids and clock rollback, so workers get leased ids and the generator waits or refuses when time moves backwards."
 ---
 
 ## Why it matters

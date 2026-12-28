@@ -6,6 +6,10 @@ description: "Scope batata hai framework ek bean kitni baar banata hai: singleto
 tags: [scope, singleton, prototype]
 template: concept
 code: java
+interview:
+  prompt: "A ticket bean should print a fresh number on every ask, but injected into your singleton desk service it prints 1 forever, while the shared fee must stay one object. In 90 seconds: which scopes do you use and how do you wire them?"
+  junior: "Prototype scope means new object every time, so injecting prototype ticket into service should give new ticket on each call. Singleton is one object for whole program, so fee will be shared everywhere automatically."
+  senior: "Singleton is the default: 1 instance per bean definition per ApplicationContext, not per program, so a second context gets its own fee and that bean must stay stateless. Prototype runs the constructor on every ask, but a singleton is built once and keeps the one prototype it was injected with. I inject an ObjectProvider and call getObject at the moment of need, trading a little indirection for a genuinely fresh ticket. I prove it with a constructor counter printing 1 and 1 for singleton, 1 then 2 for prototype, never an identity hash."
 ---
 
 ## Why it matters

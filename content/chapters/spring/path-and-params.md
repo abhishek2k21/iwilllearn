@@ -6,6 +6,10 @@ description: "Path variable URL ka hissa hai, request parameter sawal ke nishaan
 tags: [path-variable, request-param]
 template: concept
 code: java
+interview:
+  prompt: "GET /desk/Meera must return that person, GET /fee?rupees=40 must return 40, a missing rupees currently behaves oddly, and the unnamed PathVariable fails on another build. In 90 seconds: how do you map these inputs?"
+  junior: "Path variable and request param are same thing, both come from URL, so either annotation works anywhere. If param is missing Spring gives default zero, and annotation name is never needed because Java knows parameter names."
+  senior: "Identity goes in the path and options go in the query: PathVariable pulls Meera out of /desk/Meera, RequestParam reads rupees after the question mark and Boot converts the text 40 to an int. A non-numeric value or a missing required parameter fails with 400 before the method runs; defaultValue or required false is only for cases where absence is genuinely valid, since a silent default hides client bugs. I write the name inside the annotation because the unnamed form needs the -parameters compiler flag, which the Boot parent sets but another build may not."
 ---
 
 ## Why it matters

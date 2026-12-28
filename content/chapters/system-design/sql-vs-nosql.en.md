@@ -5,6 +5,10 @@ section: system-design
 description: "Relational, document, key-value, wide-column, and graph stores compared by access pattern, joins, transactions, and scaling, with join-versus-embed math."
 tags: ["sql","nosql","postgres","jsonb"]
 code: java
+interview:
+  prompt: "An orders screen lists 100 orders with buyer names, product names get renamed, and money moves between accounts. In 90 seconds: SQL, document store, or both, and why?"
+  junior: "NoSQL scales and SQL does not, so embed buyer and product data in every order document. Reads become one lookup and there is no schema to manage."
+  senior: "Choose by access pattern. A SQL join lists 100 orders with buyer names in 1 query, embedding also reads in 1, but a naive app-side join makes 101 queries; embedding loses on writes, because renaming a product copied into 50,000 order documents needs 50,000 updates versus 1 row, and 10,000,000 copies of a 20-byte name add about 200 MB. Keep joins, ad-hoc queries and multi-row money transactions relational, use document or key-value stores for one known key path, consider Postgres JSONB as the middle path, and embed only snapshots that may stay old."
 ---
 
 ## Why it matters

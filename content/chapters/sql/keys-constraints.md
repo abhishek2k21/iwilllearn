@@ -5,6 +5,10 @@ section: sql
 description: "Primary key ek row ko pehchanti hai. Foreign key doosri table ki row ki taraf point karti hai."
 tags: ["sql","primary-key","foreign-key","constraint"]
 code: none
+interview:
+  prompt: "Orders must never point to a deleted customer, emails must be unique, but some users have no email. In 90 seconds: which keys and constraints do you pick, and what happens on parent delete?"
+  junior: "Make email primary key and add foreign key. If customer deletes, orders will also delete automatically, that is fine."
+  senior: "Use a surrogate primary key for identity, UNIQUE(email) for the rule - Postgres and MySQL allow multiple NULL emails because NULL is not equal to NULL - and FOREIGN KEY with explicit ON DELETE RESTRICT or CASCADE chosen by business meaning. Cascade is convenient but can erase order history in 1 delete; restrict protects history but blocks cleanup. Guard: test deleting a parent with children and inserting 2 NULL emails before shipping."
 ---
 
 ## Why it matters

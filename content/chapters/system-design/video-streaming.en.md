@@ -5,6 +5,10 @@ section: system-design
 description: "Transcoding ladder cost, 4-second segments, ABR rung choice at 2,500 kbps, CDN hit ratio, and live versus VOD latency, with estimation math."
 tags: ["hls", "bitrate", "segment"]
 code: java
+interview:
+  prompt: "Users upload long videos and 100,000 viewers watch at once, some live. In 90 seconds: what does the transcode ladder cost, how do segments and ABR work, and where does the CDN help?"
+  junior: "Store the original, transcode every quality upfront and serve it from a CDN. Players can pick the highest quality their connection allows."
+  senior: "Transcode a ladder but publish popular rungs first: four rungs total 84.75 MB per minute, about 1.9 times the top rung alone, so a one-hour video stores about 5.1 GB and costs about $2.40 to transcode. Serve 4-second segments, shorter only when live latency data demands it, and let ABR step down on buffer with a safety factor before stepping up. At 100,000 viewers averaging 1,500 kbps, egress is 150 Gbps; a 95% CDN hit ratio leaves 7.5 Gbps on origin versus 15 Gbps at 90%. Publish the manifest after segments exist, in one atomic flip, and collapse origin requests against a viral miss storm."
 ---
 
 ## Why it matters

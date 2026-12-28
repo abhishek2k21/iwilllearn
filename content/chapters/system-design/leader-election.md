@@ -5,6 +5,10 @@ section: system-design
 description: "Majority vote aur lease se ek writer chuna jaata hai, aur monotonic fencing token purane leader ko likhne se rokta hai."
 tags: ["lease", "election", "split-brain", "fencing"]
 code: java
+interview:
+  prompt: "Only one node may run the billing job, but the leader froze in a long GC pause. In 90 seconds: how do you elect a replacement without two leaders writing?"
+  junior: "Nodes can heartbeat the leader and elect a new one if it stops responding. The old leader will notice it lost leadership when it wakes up and stop running the job."
+  senior: "Majority voting elects at most one leader per term, 2 of 3 or 3 of 5 nodes, and a lease bounds how long it may lead without renewal, renewed well inside expiry such as every 3 seconds for a 10-second lease. The GC-pause trap is that the old leader wakes believing it still leads, so every write carries a monotonic fencing token: storage that has seen token 42 rejects the stale leader's token 41. The price is availability, since a minority partition gets no leader by design."
 ---
 
 ## Why it matters

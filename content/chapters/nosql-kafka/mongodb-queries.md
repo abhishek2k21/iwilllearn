@@ -6,6 +6,10 @@ description: "Filter kaun se documents laata hai. Projection kaun se fields laat
 tags: ["mongodb", "filter", "projection", "index"]
 code: none
 template: concept
+interview:
+  prompt: "A city search on 2 million restaurant documents is slow and returns fields the screen never shows. In 90 seconds: filter, projection, index, and how do you prove the fix?"
+  junior: "I will fetch all documents and filter in Java code, then remove extra fields before sending response. Adding more RAM will make the query faster."
+  senior: "Filter chooses documents, projection chooses fields, so city Pune with name and price only, _id excluded, cuts both work and network bytes. Without an index the plan is COLLSCAN over 2 million documents; createIndex on city makes find walk straight to Pune documents, at the cost of write overhead and index memory. I prove it with explain, checking IXSCAN and documents examined near documents returned. User input stays a value in the filter object, never string-joined into query text, and totals use an aggregate pipeline with match before group so the index still applies."
 ---
 
 ## Why it matters

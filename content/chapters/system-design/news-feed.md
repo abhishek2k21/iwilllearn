@@ -5,6 +5,10 @@ section: system-design
 description: "Roz 10M posts ko 200 followers tak fan out karna lagbhag 23,000 timeline writes/s hai; 10,000-follower cutoff se bade authors read par pull hote hain."
 tags: [fanout, timeline, ranking]
 code: java
+interview:
+  prompt: "You have 100M daily users, 10M posts a day and one author with 10M followers. In 90 seconds: do you fan out on write or on read, and how do you stop the celebrity post?"
+  junior: "Fan out every post on write into follower timelines and cache them. Reads stay one lookup, and the celebrity post is just a bigger batch for the workers."
+  senior: "Use a hybrid: push small authors into ids-only timelines, pull authors past a measured cutoff such as 10,000 followers at read time and merge. Normal fan-out is already about 23,000 timeline writes/s, 116,000 at peak; pure push turns one celebrity post into 10M writes. Deduplicate by post id during merge and cutoff changeover, filter deleted posts at read time, and paginate by cursor so new posts do not shift pages."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: sql
 description: "Redis is an in-memory store. After INSERT OR REPLACE, menu:1 holds masala-dosa. The table stays the source."
 tags: ["sql","redis","cache"]
 code: none
+interview:
+  prompt: "Menu reads hit the database on every request, but prices change a few times a day. In 90 seconds: how do you cache in Redis without serving stale prices forever?"
+  junior: "Store menu in Redis with SET and read from there. Redis is in memory so it will always be latest and fast."
+  senior: "Cache-aside: GET menu:1, on miss read the table (source of truth), SET the value with EXPIRE, say 60 seconds; on price update DEL the key so next read reloads. SET overwrites unlike INSERT duplicate-key error, and TTL bounds staleness if a DEL is missed. Trade-off: shorter TTL means fresher data but more database load, and Redis loss must degrade to database reads, not errors. Guard: monitor hit ratio and never cache a value you cannot rebuild."
 ---
 
 ## Why it matters

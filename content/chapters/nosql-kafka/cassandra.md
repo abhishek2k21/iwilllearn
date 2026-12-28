@@ -6,6 +6,10 @@ description: "Partition key node chunti hai. Clustering columns usi partition ke
 tags: ["cassandra", "partition-key", "clustering"]
 code: none
 template: concept
+interview:
+  prompt: "You store user events in Cassandra and one celebrity user partition keeps growing while queries without user id time out. In 90 seconds: how do partition and clustering keys explain both?"
+  junior: "Cassandra scales by adding nodes, so I will add more nodes and create an index on event_time. Queries will become fast and the big partition will spread across nodes."
+  senior: "The partition key hashes to a token that picks the node, so every row for one user stays in one partition; a hot user makes one huge partition no extra node splits. Clustering columns order rows inside that partition on disk, for example event_time DESC, so the read is a slice, not a sort. A query without the partition key cannot pick a node and becomes a scatter-gather or ALLOW FILTERING scan. I bucket hot keys, say user plus month, cap partition size, and remember deletes write tombstones that hurt reads until compaction and gc_grace pass."
 ---
 
 ## Why it matters

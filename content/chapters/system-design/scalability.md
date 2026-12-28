@@ -5,6 +5,10 @@ section: system-design
 description: "Vertical vs horizontal scaling, stateless nodes, database bottleneck aur Amdahl's law: 400 req/s wale 7 nodes 2,500 req/s sambhaalte hain, N+1 ke saath 8."
 tags: ["scalability","vertical","horizontal","stateless"]
 code: java
+interview:
+  prompt: "Peak is 2,500 requests/s and one node serves 400 requests/s. In 90 seconds: how many nodes do you run, what must change in the app, and what caps you next?"
+  junior: "Six nodes give about 2,400 and sticky sessions keep users on their node. Add more app nodes whenever traffic grows and capacity will scale linearly."
+  senior: "Make nodes stateless by externalising sessions and files, then size with ceiling division: 2,500 / 400 needs 7 nodes for 2,800 requests/s, and N+1 means running 8 so one death still leaves 2,800 instead of 2,400. Capacity is the minimum across tiers, so a saturated shared database caps idle app nodes; cache, pool, replicate reads or shard only after measuring. Speedup is not linear either: with 10% serial work Amdahl caps it near 10x, and 100 workers give about 9.17x."
 ---
 
 ## Why it matters

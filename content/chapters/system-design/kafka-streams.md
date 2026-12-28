@@ -5,6 +5,10 @@ section: system-design
 description: "Per-partition ordering, consumer groups aur rebalances, changelog ke saath state stores, grace period ke saath windowing, aur Kafka exactly-once ka sahi scope."
 tags: [kafka, partition, lag, rebalance, exactly-once]
 code: java
+interview:
+  prompt: "Order events for the same customer must stay in order while consumers scale out, and a late event arrives after its minute window closes. In 90 seconds: how do partitions, groups, and grace periods behave?"
+  junior: "I will put all order events in one Kafka topic and add consumers to process faster. Kafka keeps messages in order, and late events can be processed when they arrive."
+  senior: "Key records by customer so the same key lands on one partition and order holds there, knowing 8 partitions cap a consumer group at 8 active consumers and a 9th sits idle. Rebalances move partitions, so I prefer cooperative rebalancing and idempotent processing to survive redelivery. Windows use event time with a grace period, say 60-second windows plus 10 seconds, after which late events are dropped or side-output. Retention is a bill: 10,000 events per second at 500 bytes is about 432 GB a day before replication."
 ---
 
 ## Why it matters

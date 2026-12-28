@@ -5,6 +5,10 @@ section: system-design
 description: "Event sourcing append-only fact log ke roop mein, CQRS read projections, snapshot aur replay math, upcasting, projection rebuilds, aur kab dono na use karein."
 tags: [cqrs, event-sourcing, projection, snapshot]
 code: java
+interview:
+  prompt: "Auditors want the full history of every wallet, but the balance screen must stay fast. In 90 seconds: when do CQRS and event sourcing earn their complexity here?"
+  junior: "I will store every wallet event and rebuild the balance from events whenever it is read. That gives full history, and a separate read table can be added if it gets slow."
+  senior: "Append immutable events as the source of truth and project a balance read model, so history and fast reads both exist, accepting projection lag. Replaying 100,000 events at 5 microseconds each costs about 500 ms, so snapshot every 500 events to cap replay near 499 events. Guard concurrent debits with a primary key on aggregate id plus version, upcast old events instead of rewriting them, and handle read-your-writes by reading the aggregate or waiting for the projection sequence after a command."
 ---
 
 ## Why it matters

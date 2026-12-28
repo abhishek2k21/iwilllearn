@@ -6,6 +6,10 @@ description: ResponseEntity sets the status. A POST of the text Meera returns 20
 tags: [response-entity, status, request-body]
 template: concept
 code: java
+interview:
+  prompt: "Your POST creates a card but returns 200, and GET for an unknown id throws and returns 500 with a stack trace body. In 90 seconds: which statuses do you return and how do you set them?"
+  junior: "If operation succeeds 200 is always correct, client reads body to know what happened. Throwing exception for missing id is also fine because Spring converts exception to proper error response automatically."
+  senior: "Status is the stamp and body is the writing: ResponseEntity pairs them, so POST Meera returns 201, an unknown id like 2 returns 404 with the word missing, a plain read is 200, a bad request is 400, and success with no body is 204. Throwing is not always 500: ResponseStatus on the exception or a handler can map it to 404, but an unhandled throw becomes 500 with Boot error JSON containing a timestamp. I use ResponseEntity when status varies per outcome and the annotation when it is fixed, and I never return 500 on purpose or leak internals."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "45 minute ka design jawab is order mein: clarify, estimate, pictur
 tags: [interview, estimates, trade-off]
 template: concept
 code: java
+interview:
+  prompt: "You get 45 minutes to design a system you have never seen. In 90 seconds: how do you structure the answer so the interviewer sees senior-level thinking?"
+  junior: "I will start drawing boxes for the client, load balancer, services, cache, and database, then add Kafka and sharding for scale. That covers the main components quickly."
+  senior: "I time-box it: 5 minutes clarifying scope and non-goals, 5 estimating QPS, storage, and read-write ratio with units, 10 on API, data model, and the box diagram, 15 deep-diving the one hard part, then 5 on bottlenecks and trade-offs, keeping a 5-minute buffer. Estimates drive choices instead of decoration, and I name what breaks first and what I gave up. If a hint changes scale, I revisit the estimate rather than defending the first diagram."
 ---
 
 ## Why it matters

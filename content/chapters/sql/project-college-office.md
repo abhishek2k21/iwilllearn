@@ -5,6 +5,10 @@ section: sql
 description: "PK, FK, aur CHECK constraints ke saath relational college-office schema, aur 5+ rows par 4 verified reporting queries."
 tags: ["sql","capstone","join","window","constraints"]
 code: none
+interview:
+  prompt: "Design the college office schema: students enroll in many courses, fees cannot be negative, and reports need city totals. In 90 seconds: tables, keys, constraints and query shape?"
+  junior: "One big table with student, course and fee columns is simpler. I will check duplicate enrollment and negative fee in Java code."
+  senior: "Separate student, course and enroll tables; enroll gets composite PRIMARY KEY (student_id, course_id) so duplicate enrollment is rejected by the database, foreign keys stop orphan rows, and CHECK (fee >= 0) blocks bad money even from scripts. Reports filter rows with WHERE, group, then HAVING on SUM(fee); running totals use PARTITION BY city. Trade-off is join cost versus update anomalies. Guard: seed 5 plus rows and verify known totals, for example Chennai running 10, 50, 90, before trusting reports."
 ---
 
 ## Why it matters

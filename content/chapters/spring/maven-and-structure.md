@@ -6,6 +6,10 @@ description: "Maven pom padhta hai, starters download karta hai, aur Boot projec
 tags: [maven, starter, layout]
 template: concept
 code: java
+interview:
+  prompt: "A teammate cannot build your project: jars are committed in a lib folder, a test library ships in the service, and every Spring jar version was edited by hand. In 90 seconds: how do you fix the build?"
+  junior: "Maven downloads dependencies from pom, so committing jars also works as backup. Starters are just single jars, and we should set each Spring version ourselves to control exactly which version runs in production."
+  senior: "Maven reads pom.xml, the Boot parent manages versions, and a starter is one dependency bringing a matching set, the web starter brings server plus annotations. Code goes in src/main/java with package matching folders, settings in src/main/resources, tests in src/test/java with test scope so they never ship. I commit the pom, not the .m2 cache or a lib folder, and run mvn dependency:tree to see transitive jars and who brought them. Starters trade convenience for transitive weight, so that tree is the guard; Boot 3 says spring-boot-starter-web, Boot 4 spring-boot-starter-webmvc."
 ---
 
 ## Why it matters

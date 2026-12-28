@@ -5,6 +5,10 @@ section: system-design
 description: "Choosing cache-aside, read-through, write-through, write-behind, or write-around, and surviving stampede, penetration, avalanche, and hot keys."
 tags: ["cache","patterns","stampede"]
 code: java
+interview:
+  prompt: "Product reads are 20,000 per second and the database is melting whenever a popular key expires. In 90 seconds: which cache pattern do you pick, and how do you survive expiry?"
+  junior: "I will put Redis in front with cache-aside and a TTL. On update we delete the key, and when it expires the next request will refill it from the database."
+  senior: "Cache-aside with delete-on-write and TTL as backstop, because reads are heavy and a cache outage then only slows reads. At 20,000 reads per second, a hit-ratio slip from 96% to 92% doubles database load from 800 to 1,600 QPS, so expiry needs single-flight: 2,000 requests for one expired key become 1 leader query and 1,999 shared results. Add TTL jitter, say 300 seconds plus 0-60, so 12,000 keys do not avalanche in one second, and split hot keys into suffixed copies."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "String, hash, list, and sorted set ask for different commands. INC
 tags: ["redis", "string", "hash", "sorted-set"]
 code: none
 template: concept
+interview:
+  prompt: "Design Redis keys for a visit counter, user profile, job queue, unique visitors, and a leaderboard. In 90 seconds: which type and command for each, and why not strings for everything?"
+  junior: "I will store everything as JSON strings and parse in the application. Redis is key-value, so string type is enough for counter, profile, queue, and leaderboard."
+  senior: "Shape follows the operation: counter is a string with atomic INCR, so concurrent clients never lose an update like read-then-write would. Profile is a hash, HSET user:7 city Pune changes one field without rewriting the rest. Queue is a list, LPUSH and LPOP, noting pop deletes so only one worker gets the job. Unique visitors are a set, leaderboard is a sorted set with ZADD score and ZRANGE for rank order, and a stream XADD keeps a log that reading does not delete. Wrong type commands error, and JSON strings force full read-modify-write races."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: sql
 description: "GROUP BY collapses rows per city into one summary, and HAVING filters the resulting groups."
 tags: ["sql","group-by","having","sum"]
 code: none
+interview:
+  prompt: "Daily sales report needs total quantity per city, only cities above 100, ignoring cancelled rows. In 90 seconds: where do WHERE, GROUP BY and HAVING go, and how do NULL quantities affect AVG?"
+  junior: "I will group by city and use HAVING for all filters, because WHERE cannot work with GROUP BY. AVG will treat NULL as zero, so average will come lower."
+  senior: "WHERE drops cancelled rows before grouping, GROUP BY city forms groups, then HAVING SUM(qty) > 100 filters groups; swapping them changes meaning and cost. AVG and SUM ignore NULLs, so values 2, 3, NULL average 2.5 not 1.67; COUNT(*) counts that row while COUNT(qty) does not. Guard: decide NULL meaning explicitly with COALESCE only if business says zero, and check EXPLAIN so pre-filter uses an index instead of grouping millions of dead rows."
 ---
 
 ## Why it matters

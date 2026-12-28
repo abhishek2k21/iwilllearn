@@ -6,6 +6,10 @@ description: "v1 sirf fee deta hai. v2 fee aur tax deta hai. Dono {id} se card d
 tags: ["versioning", "v1", "v2"]
 code: none
 template: concept
+interview:
+  prompt: "An old mobile app reads only fee from a card, the new app also needs tax, and someone proposes adding tax to the same response plus a v9 method that returns 404. In 90 seconds: how do you version this without breaking the old app?"
+  junior: "Adding tax to the same response is backward compatible because old app will ignore extra field. For safety we can also check a version header, and if version is unknown we return 404 from a separate method."
+  senior: "I keep /v1/cards/{id} returning only fee and put fee plus tax on /v2, with separate DTOs, because an old client may treat fee as the total or fail on a changed shape. I pick one strategy, URI versioning, since it is visible in logs; stacking header and media-type rules makes the most specific match win silently. An unmapped /v9 gets 404 because no handler exists, while an unknown id on v1 gets 404 from the lookup. I deprecate v1 with Deprecation and Sunset headers and remove it only after logs show zero callers."
 ---
 
 ## Why it matters

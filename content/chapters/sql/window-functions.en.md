@@ -5,6 +5,10 @@ section: sql
 description: "Keep every row while computing running totals, RANK vs DENSE_RANK vs ROW_NUMBER, LAG/LEAD, and top-N per group."
 tags: ["sql","window","over","row-number","lag","lead","rank"]
 code: none
+interview:
+  prompt: "Show each employee with salary rank in their department and previous salary, keeping every row. In 90 seconds: window function or GROUP BY, and RANK vs DENSE_RANK vs ROW_NUMBER?"
+  junior: "GROUP BY department and use MAX salary. For rank, ROW_NUMBER and RANK are same, ties will get next number anyway."
+  senior: "GROUP BY collapses to 1 row per department; OVER (PARTITION BY dept ORDER BY salary DESC) keeps every row while ranking within it. On values 2, 3, 3, 5: ROW_NUMBER gives 1,2,3,4, RANK gives 1,2,2,4, DENSE_RANK gives 1,2,2,3; LAG reads the previous row and returns NULL at partition start. Trade-off: sorting cost per partition, helped by an index on dept and salary. Guard: add a unique tiebreaker for top-N-per-group or ties return extra rows."
 ---
 
 ## Why it matters

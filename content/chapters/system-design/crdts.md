@@ -5,6 +5,10 @@ section: system-design
 description: "Conflict-free Replicated Data Types: replicas bina lock ke local likhte hain aur merge pakka ek hi state deta hai — G-Counter, PN-Counter, OR-Set, aur LWW ki hadd."
 tags: ["crdt", "merge", "replica"]
 code: java
+interview:
+  prompt: "Two regions must keep counting likes and editing a shared cart during a network partition, with no leader. In 90 seconds: how do CRDTs merge without losing updates, and where do they fail?"
+  junior: "Each region can update its own copy and sync later, using last-write-wins by timestamp to resolve conflicts. That keeps writes available and the data will converge after the partition."
+  senior: "Use a G-Counter or PN-Counter with one slot per region and merge by taking the max per slot, so likes counted as 4 and 3 merge to 7 with neither lost; five regions cost only about 80 bytes of counter state. For the cart, an OR-Set tags each add so a concurrent add survives a remove that never saw it. The limit is hard invariants: two regions seeing a balance of 100 can each withdraw 80 and merge to -60, so money and seat limits still need coordination, and tombstones need causal-stability cleanup."
 ---
 
 ## Why it matters

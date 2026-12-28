@@ -5,6 +5,10 @@ section: system-design
 description: "Roz 20M events, har ek 2 channels par, lagbhag 460 jobs/s bante hain; idempotency keys duplicate sends rokti hain, aur exactly-once delivery ka promise koi imaandar design nahi karta."
 tags: [notification, dedup, queue]
 code: java
+interview:
+  prompt: "OTPs are stuck behind a marketing campaign and some users got the same SMS twice. In 90 seconds: how do you prioritise, deduplicate and retry without promising exactly-once?"
+  junior: "Put all notifications in one queue and retry each send until the provider confirms. That keeps order simple and should give exactly-once delivery."
+  senior: "Split events into per-channel jobs in priority lanes with reserved urgent capacity, so OTPs bypass bulk; average load is about 460 jobs/s but a campaign peaks near 2,800 jobs/s. Check preferences again at send time, enforce per-channel and per-user rate limits, and deduplicate with idempotency keys kept 7 days, about 28 GB here. Retry transient provider failures with backoff and jitter into a dead-letter queue, share dedup keys across provider failover, and admit a crash after sending can still duplicate, so exactly-once is not promised."
 ---
 
 ## Why it matters

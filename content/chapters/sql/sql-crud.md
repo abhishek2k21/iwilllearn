@@ -5,6 +5,10 @@ section: sql
 description: "INSERT row jodta hai, UPDATE ek badalta hai, aur DELETE ek hataata hai."
 tags: ["sql","insert","update","delete"]
 code: none
+interview:
+  prompt: "A cleanup job must delete old test rows, empty a staging table fast, and sometimes drop a table. In 90 seconds: DELETE vs TRUNCATE vs DROP, and how do you avoid deleting production data?"
+  junior: "All three delete data, TRUNCATE is fastest so use it everywhere. If wrong rows go, rollback will bring them back."
+  senior: "DELETE is DML with WHERE, row by row, rollback-able inside an explicit transaction but not after autocommit; TRUNCATE is DDL that empties the whole table fast and keeps structure; DROP removes structure too. Trade-off is speed versus selectivity and recoverability. Guard: run SELECT with the same WHERE first and check the count, say expect 200 rows not 2 million, wrap in a transaction where supported, and take a backup before TRUNCATE or DROP."
 ---
 
 ## Why it matters

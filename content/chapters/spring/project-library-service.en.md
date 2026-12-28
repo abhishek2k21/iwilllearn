@@ -6,6 +6,10 @@ description: "Capstone service: full CRUD with pagination, expiring JWT, roles, 
 tags: [capstone, jwt, crud, pagination]
 template: concept
 code: java
+interview:
+  prompt: "In your capstone, reads are open, writes need a token, delete is ADMIN only, but an expired token on a public GET and a MEMBER delete both confuse the team. In 90 seconds: walk me through the security and status design."
+  junior: "permitAll means token is ignored on public endpoints, so expired token should still pass. For member delete also 401 is fine because both are security errors, and token without expiry is okay if secret is strong."
+  senior: "Every JWT carries an exp claim 15 minutes out, passwords are BCrypt hashes checked with matches, and the secret comes from the environment, a short one stopping the app. A presented expired token gets 401 from the Bearer filter before authorization, even on a permitAll GET, since permitAll only covers no token; a MEMBER delete is 403. Both are made in the filter chain, so an entry point and access-denied handler write the same ProblemDetail shape. Create returns 201 with Location, lists stay paginated, and short expiry trades login friction for a stolen token dying fast."
 ---
 
 ## Why it matters

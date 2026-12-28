@@ -6,6 +6,10 @@ description: "On Oracle 12c the first page is cut with FETCH FIRST 2 ROWS ONLY. 
 tags: ["oracle", "fetch-first", "rownum"]
 code: none
 template: concept
+interview:
+  prompt: "Legacy Oracle code cuts ROWNUM <= 2 at the same level as ORDER BY id and returns the wrong first page. In 90 seconds: why, and what is the modern fix?"
+  junior: "ROWNUM gives row numbers after sorting, so query looks correct. Maybe add DESC or increase ROWNUM to get right rows."
+  senior: "ROWNUM is assigned as rows are produced, before ORDER BY at the same level, so it cuts 2 arbitrary rows then sorts only those. Oracle 12c fix is ORDER BY id FETCH FIRST 2 ROWS ONLY; older code must sort in an inner query and apply ROWNUM outside. Without a unique order, pages overlap or skip rows between calls. Guard: order by id as tiebreaker and test page 1 plus page 2 for duplicates, same trap as LIMIT without ORDER BY."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "Bounded queues, load shedding versus queueing delay, Little's law, poison messages, and safe DLQ replay with alerting."
 tags: ["backpressure","dlq","poison"]
 code: java
+interview:
+  prompt: "Consumers fall behind during a sale and one malformed message keeps failing at the head of the queue. In 90 seconds: how do you stop the backlog from taking the whole system down?"
+  junior: "I will make the queue bigger and add more consumers so messages are processed faster. Failed messages can be retried until they succeed, so nothing is lost."
+  senior: "Bound the queue and shed low-priority work early with 429 or 503 and Retry-After, because an unbounded queue only turns overload into stale latency. Little's law sizes it: at 200 arrivals per second and 0.5 seconds in system, about 100 are in flight, and a 6,000 backlog draining at a net 20 per second needs 5 minutes. Cap poison-message attempts at about 3, move it to a DLQ with error context, fix the cause, then replay idempotently at a limited rate."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Document, key-value, wide-column, and graph answer different quest
 tags: ["nosql", "document", "key-value", "graph"]
 code: none
 template: concept
+interview:
+  prompt: "You must store product catalogs, sessions, per-user event history, and friend-of-friend recommendations. In 90 seconds: which NoSQL shape for each and what question decides?"
+  junior: "NoSQL means no schema, so I will pick MongoDB for all four. It stores JSON, which can represent catalog, session, events, and friends equally well."
+  senior: "Name the daily question first, then the shape, then the product. Catalog is one JSON record read whole, so document with findOne filtering on fields. Session is one key to one value with TTL, so key-value GET, which cannot search inside the value. Per-user events are many rows under one key in time order, so wide-column with partition key picking the node and clustering ordering rows. Friend-of-friend is a relationship traversal, so graph edges with MATCH, but a graph is waste for a simple key lookup. One store for all four forces one question into the wrong shape."
 ---
 
 ## Why it matters

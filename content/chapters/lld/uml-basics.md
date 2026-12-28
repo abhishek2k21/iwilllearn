@@ -6,6 +6,10 @@ description: "Cart box class, field, aur method ka naam likhta hai. Asha ke link
 tags: ["uml", "association", "multiplicity"]
 code: java
 template: concept
+interview:
+  prompt: "Draw the class diagram for a shopper with tickets and a cart, then defend it: what goes in each box, what multiplicity sits on the shopper-ticket line, and who owns a ticket if it is shared?"
+  junior: "I will draw boxes with class names and connect them with lines, keep an int orderCount on the shopper, and mark the ticket line one-to-one because the example shopper has tickets. Diamonds and arrows are mostly decoration."
+  senior: "Each box lists the class name, the fields it remembers, and the methods that change them. The shopper holds a List of tickets as the single source of truth, deriving count and ids from it instead of a counter that can drift, and the line reads 1 to 0..* because the list starts empty and grows with each add; 1..* would require rejecting an empty list. Ownership must match code: composition only if tickets die with the shopper, aggregation if a shared ticket survives, and inheritance arrows point child to parent. Update the diagram with the code, or delete it before it lies."
 ---
 
 ## Why it matters

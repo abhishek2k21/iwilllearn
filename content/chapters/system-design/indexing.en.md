@@ -5,6 +5,10 @@ section: system-design
 description: "B-tree versus LSM, composite and covering and partial indexes, selectivity, write cost, and UUID locality, with depth and size math for 40 million rows."
 tags: ["index","b-tree","lsm","uuid"]
 code: java
+interview:
+  prompt: "A tenant orders query over 40 million rows got slow, and someone proposes indexing every column. In 90 seconds: which index do you build, and what does it cost writes?"
+  junior: "I will add indexes on tenant, status, and created_at so the database can find rows quickly. More indexes should make reads faster, and storage is cheap."
+  senior: "One composite index in equality-before-range order, such as tenant_id, status, created_at, optionally covering amount, so the query reads one contiguous ordered range. With fanout 200, 40 million rows need only about 4 page reads, but each index is roughly 1.28 GB at 32 bytes per entry, and 5 indexes turn 10,000 inserts per second into 50,000 extra index writes. I verify with EXPLAIN, use a partial index for a 1% pending slice, and prefer UUIDv7 over UUIDv4 to avoid scattered page splits."
 ---
 
 ## Why it matters

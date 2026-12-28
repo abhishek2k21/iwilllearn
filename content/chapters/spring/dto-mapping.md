@@ -6,6 +6,10 @@ description: DTO woh chhota object hai jo aap API ke paar bhejte ho, database ki
 tags: [dto, mapping, jackson]
 template: concept
 code: java
+interview:
+  prompt: "Your controller returns the Card entity, so the internal id and a new internal column leaked to clients, and a client can now send an id on create. In 90 seconds: how do you fix the API boundary?"
+  junior: "Returning entity is simpler and Jackson will send all fields, client can ignore extra ones. If id should not change, we can just not use the id coming from client in service layer."
+  senior: "The entity is the table row; the DTO is an allow-list for the wire, so separate request and response records carry only name and fee and a future column cannot leak or be mass-assigned. For 2 fields I map manually with a visible constructor call; when mapping repeats across fifty DTOs MapStruct generates the copy code at compile time with no runtime reflection. The trade-off is mapping code to maintain versus coupling the contract to the table and risking LAZY serialization failures. I include the id only as a chosen DTO field when the caller needs it for the next GET, and I test the mapper."
 ---
 
 ## Why it matters

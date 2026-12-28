@@ -5,6 +5,10 @@ section: system-design
 description: "Canary analysis with rollback triggers, blue-green versus rolling versus feature flags, and expand-and-contract database migrations on a 20-pod, 10,000 RPS fleet."
 tags: ["cicd", "canary", "rollout", "feature-flags"]
 code: java
+interview:
+  prompt: "You must ship a risky checkout change to 20 pods serving 10,000 requests per second, with a schema change. In 90 seconds: how do you roll out, decide rollback, and migrate safely?"
+  junior: "I will deploy to all pods during low traffic and watch the dashboards. If errors rise we can roll back the release, and the database migration can run with the deploy."
+  senior: "Canary 5% first: that exposes 500 of 10,000 RPS while 9,500 stay on the old version, using 2 canary pods so there is headroom. Compare against the baseline over a minimum window and sample, for example 180 seconds at 500 RPS gives 90,000 requests, and auto-roll-back if canary errors exceed 0.5% while baseline is near 0.1% or p99 regresses. Use expand-and-contract migrations so old and new code share the schema, and a feature flag to kill the feature without redeploying."
 ---
 
 ## Why it matters

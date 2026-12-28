@@ -5,6 +5,10 @@ section: system-design
 description: "Edge caching with TTL and stale-while-revalidate, cache-key design, origin shielding, signed URLs, purge limits, and bandwidth math."
 tags: ["cdn","edge","origin"]
 code: java
+interview:
+  prompt: "Images are served from one origin to users worldwide and it is saturating. In 90 seconds: what goes on the CDN, how do you key and expire it, and what must never be cached at the edge?"
+  junior: "I will put all responses on a CDN with a long TTL so users get fast replies. If content changes we can purge the cache, and private pages will also load faster."
+  senior: "Cache static and public dynamic content at the edge, mark private responses private, no-store, and build the cache key from only response-changing inputs like language, not tracking parameters. A 250 KB image at 8,000 requests per second with a 95% hit ratio sends only 400 requests per second, about 100 MB/s, to the origin instead of roughly 2 GB/s, and a nearby PoP answers in about 15 ms versus 180 ms. Purge is not instant, so hashed filenames and stale-while-revalidate guard freshness and origin stampedes."
 ---
 
 ## Why it matters

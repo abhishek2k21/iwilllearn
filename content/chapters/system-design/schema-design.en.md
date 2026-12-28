@@ -5,6 +5,10 @@ section: system-design
 description: "Normalization versus denormalization, access-pattern-first keys, hot partitions, expand-contract migrations, and soft-delete pitfalls, with copy and backfill math."
 tags: ["schema","normalization","partition-key","migration"]
 code: java
+interview:
+  prompt: "You are designing tables for posts, authors and a feed that must rename authors and survive a celebrity. In 90 seconds: what keys, copies and migration plan do you choose?"
+  junior: "Design clean entities first, partition by date for recent posts, and copy the author name everywhere so reads never join. Rename with one big ALTER later."
+  senior: "Start from access patterns, then pick a high-cardinality partition key: at 20,000 writes/s, a date key sends all 20,000 to one partition, twenty times a comfortable 1,000 writes/s, while user_id across 100 partitions gives about 200 each. Copy the author name only as a snapshot that may stay old; if it must stay current, a rename touches up to 2,000,000 post copies instead of 1 row. Migrate by expand-contract with batched backfill, 50,000,000 rows in batches of 10,000 taking about 42 minutes at 2 batches/s, and enforce soft-delete filters in one data-access layer."
 ---
 
 ## Why it matters

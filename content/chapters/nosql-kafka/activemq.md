@@ -6,6 +6,10 @@ description: "JMS queue ek message ek consumer ko deta hai. Topic har pehle se s
 tags: ["activemq", "jms", "queue", "topic"]
 code: none
 template: concept
+interview:
+  prompt: "Billing must process each fee message exactly by one worker, while every online dashboard must see status open. In 90 seconds: queue or topic in ActiveMQ, and what survives a broker restart?"
+  junior: "I will use a topic for both, because topic sends the message to all consumers, and billing consumers can coordinate. Messages are stored by the broker, so restart is fine."
+  senior: "A JMS queue gives one message to one consumer, so fee on desk.billing is received once; a topic gives a copy to every subscriber already attached, so both dashboards see open, but a subscriber that joins late misses it unless durable. Delivery needs connection.start before receive works, and AUTO_ACKNOWLEDGE acks on receive, so a crash right after can lose work; client ack after processing is safer. Persistence needs persistent delivery mode plus the broker store, and redelivery limits with a dead-letter queue stop one poison message looping forever."
 ---
 
 ## Why it matters

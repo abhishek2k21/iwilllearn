@@ -6,6 +6,10 @@ description: Deploy files abhi likho — app aur Postgres ke liye multi-stage Do
 tags: [docker, compose, deploy, healthcheck]
 template: concept
 code: java
+interview:
+  prompt: "Your app runs on your laptop, but the image contains the database password, runs as root, and crashes because Postgres is not ready when the app starts. In 90 seconds: how do you package and verify this deploy?"
+  junior: "Docker image and jar are almost same, so I copy jar with full JDK and set password in ENV for easy deploy. depends_on starts database first, and EXPOSE publishes the port, so app should connect fine."
+  senior: "A multi-stage build compiles with Maven and the JDK; the run stage copies only the JRE and JAR, keeping source and compiler out of production. The container runs as USER app, secrets arrive through .env or a secret manager because an ENV value travels with every image copy, and depends_on needs condition service_healthy since started is not ready. EXPOSE only documents the port; ports in Compose publishes it. I verify compose ps shows healthy, curl on port 8080 returns health UP, and one real API call passes; down -v is guarded because it deletes the database volume."
 ---
 
 ## Why it matters

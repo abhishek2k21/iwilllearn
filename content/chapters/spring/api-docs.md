@@ -6,6 +6,10 @@ description: "GET /cards/{id} par @Operation aur @ApiResponse card likhte hain. 
 tags: ["openapi", "swagger", "contract"]
 code: none
 template: concept
+interview:
+  prompt: "A partner team integrates from your OpenAPI page, but it says name is a required query on GET /cards, a missing card returns 200, and blank names still get created. In 90 seconds: what do you fix in the document and in the code?"
+  junior: "I add Operation and ApiResponse annotations on the controller so Swagger shows all endpoints nicely. If the document says 404 and required fields, clients will follow it and Spring will reject wrong requests automatically."
+  senior: "springdoc reads the annotations and serves the contract at /v3/api-docs: GET takes the id in the path, POST takes required name and fee in the body, create is 201 with Location, and an unknown id is a real 404 from the lookup. Annotations only document, they enforce nothing, so Valid with NotBlank and Positive must return 400 for a blank name or zero fee. Keeping annotations beside code is convenient but a stale yaml can drift, so I guard with a contract test against the generated document."
 ---
 
 ## Why it matters

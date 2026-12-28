@@ -5,6 +5,10 @@ section: system-design
 description: "Pehle modular monolith; microservices tab keemat dete hain jab teams aur deploy cadences alag ho jaayein. Hop ka hisaab (1 vs 2), availability ka guna, distributed monolith ka jaal, strangler fig."
 tags: ["monolith","microservices","modular-monolith"]
 code: java
+interview:
+  prompt: "One team is launching a new product and wants ten microservices on day one. In 90 seconds: what do you build first, when do you split, and what costs appear after the split?"
+  junior: "Microservices scale and deploy better, so split every feature into its own service now. Keep one shared database so joins stay easy, and call services whenever data is needed."
+  senior: "Start with a modular monolith: one deploy, in-memory calls, strict module boundaries and owned data. A four-service chain adds 4 hops x 4 ms = 16 ms before work, and five 99.9% services multiply to about 99.50%, roughly 43.7 hours down a year. Split by strangler fig only when team, deploy cadence or scaling pressure is real; guard partial failure with timeouts, idempotent retries and circuit breakers."
 ---
 
 ## Why it matters

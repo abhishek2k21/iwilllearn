@@ -6,6 +6,10 @@ description: "Saaf state machine IDLE aur HAS_MONEY, stock aur sold-out handling
 tags: ["vending", "state-machine", "change", "inventory"]
 code: java
 template: concept
+interview:
+  prompt: "Design a vending machine taking coins, then a selection, with stock, exact change, and cancel. How do you guarantee it never eats money, sells a sold-out item, or leaves one customer balance for the next?"
+  junior: "I will use boolean flags like hasMoney and dispensing, dispense the item when selected, then work out change from the coin box. If the item is sold out, the coins can stay for another selection."
+  senior: "Use a state enum, IDLE and HAS_MONEY, with a transition table and the invariant that balance is zero exactly when IDLE. Select validates before mutating: item exists, stock is positive, balance covers price, and exact change is makeable from the coin box; only then dispense, decrement stock, return change, and reset. Too little money keeps the balance for a top-up, while sold out, impossible change, and cancel refund in full to IDLE. Greedy change suits standard denominations, but limited coins need a small search; state-pattern classes wait until many states carry real behaviour."
 ---
 
 ## Why it matters

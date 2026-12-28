@@ -6,6 +6,10 @@ description: CRUD creates, reads, updates, and deletes one resource, and a bad i
 tags: [crud, h2, validation, advice]
 template: concept
 code: java
+interview:
+  prompt: "Your CRUD API returns thousands of rows in one list, create gives 201 with no address, and a PUT that forgets fee silently stores 0. In 90 seconds: how do you build this API properly?"
+  junior: "CRUD means four endpoints with repository save and findAll. Returning full list is fine because client can filter, PUT and PATCH both update fields, and 201 status alone tells client creation succeeded."
+  senior: "POST returns 201 plus a Location header like /students/1 so the caller can GET the new row directly. The list takes a Pageable with page, size, and sort and returns a Page with totalElements, and I cap the size, say at 100, so one request cannot pull the whole table. PUT is full replacement, so a forgotten int fee becomes 0; PATCH changes only the sent field, setting fee 55 while the name stays Meera. DTOs with validation keep entity columns off the wire, unknown ids get 404, and transactional work must go through the proxy, not a this call, or rollback never happens."
 ---
 
 ## Why it matters

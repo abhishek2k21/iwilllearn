@@ -6,6 +6,10 @@ description: "Commit pehle ho to message kho sakta hai. Kaam pehle ho to message
 tags: ["kafka", "delivery", "commit", "idempotent"]
 code: none
 template: concept
+interview:
+  prompt: "A payment consumer crashes after charging the card but before committing the offset, and the message returns. In 90 seconds: which delivery guarantee do you pick and how do you stop a double charge?"
+  junior: "I will enable exactly-once in Kafka and auto-commit, so each payment is processed one time only and no duplicate charge can happen."
+  senior: "For payments I pick at-least-once: enable.auto.commit false, do the work, then commitSync, because committing first can lose a payment on crash. The redelivery is made harmless by an idempotent effect: the payment id is a primary key in the database, so the second delivery finds pay-12 already charged and returns, unlike an in-process set that dies on crash. Producer side uses acks all with min.insync.replicas 2 of 3 so a leader loss cannot drop acknowledged writes, and Kafka exactly-once covers Kafka-to-Kafka, not your external database charge."
 ---
 
 ## Why it matters

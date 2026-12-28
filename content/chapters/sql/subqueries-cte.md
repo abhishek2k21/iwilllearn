@@ -5,6 +5,10 @@ section: sql
 description: "CTE inner query ko naam deti hai. WITH, correlated subqueries, aur NOT IN NULL trap seekhein."
 tags: ["sql","cte","with","subquery"]
 code: none
+interview:
+  prompt: "Find dishes pricier than their category average, excluding blocked categories that may contain NULL. In 90 seconds: CTE, correlated subquery, or NOT IN - what do you write and why?"
+  junior: "I will use NOT IN for blocked list and a subquery for average. CTE is just syntax sugar, performance is same always."
+  senior: "A correlated subquery compares each dish to its own category average, re-evaluated per outer row; a CTE with WITH names the category-average step once for readability and reuse within the statement. Avoid NOT IN when NULL is possible - 1 NULL makes every comparison UNKNOWN and returns 0 rows - use NOT EXISTS. Trade-off: CTE clarity versus possible materialization cost on some engines. Guard: check EXPLAIN and add a NULL test row."
 ---
 
 ## Why it matters

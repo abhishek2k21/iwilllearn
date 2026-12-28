@@ -5,6 +5,10 @@ section: sql
 description: "WHERE woh rows rakhta hai jo test pass karein, aur ORDER BY print order set karta hai."
 tags: ["sql","where","order-by","like"]
 code: none
+interview:
+  prompt: "A query with WHERE city NOT IN (SELECT city FROM blocked) returns 0 rows, and page 2 order keeps changing. In 90 seconds: explain both bugs and fix them."
+  junior: "NOT IN should work, maybe data is empty. For paging I will add ORDER BY price and use LIMIT, then order will be fixed."
+  senior: "If the subquery yields even 1 NULL, x NOT IN (...) becomes UNKNOWN for every row under three-valued logic, so use NOT EXISTS or filter IS NOT NULL; likewise = NULL never matches, IS NULL does. ORDER BY price alone still ties, so add a unique tiebreaker like id for stable pages. Trade-off: NOT EXISTS is safer but check EXPLAIN on large lists; guard with a test row containing NULL so the trap cannot return silently."
 ---
 
 ## Why it matters

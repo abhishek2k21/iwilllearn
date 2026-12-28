@@ -6,6 +6,10 @@ description: "An ApplicationContext is the box where the framework creates objec
 tags: [application-context, bean, boot]
 template: concept
 code: java
+interview:
+  prompt: "Your FeeBean is marked Component but startup says no bean found, and after moving it, getBean by type fails because two beans implement Fee. In 90 seconds: what do you check, and how do you get the right bean?"
+  junior: "ApplicationContext stores all objects, so getBean should find it from any package. If two beans are there, I add Qualifier on the getBean call in main to select one, and use getBean inside every class wherever needed."
+  senior: "SpringApplication.run builds the context; SpringBootApplication combines configuration, auto-configuration, and a scan of the main package plus subpackages, so a sibling package is never scanned. Two candidates make a type-only lookup ambiguous: I use Primary for a true default or a named getBean such as messFee in main, because Qualifier only works on an injection point. Inside classes I prefer constructor injection over getBean, trading 1 lookup at the edge, for example the fee of 40, for visible, testable dependencies, and startup fails fast on a missing bean."
 ---
 
 ## Why it matters

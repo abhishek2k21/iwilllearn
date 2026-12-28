@@ -6,6 +6,10 @@ description: "XML is text made of tags. DocumentBuilder reads a tag, a split doe
 tags: ["xml", "parser", "documentbuilder"]
 code: java
 template: concept
+interview:
+  prompt: "Your code splits an XML card on the greater-than sign to read the fee, a new tag silently breaks it, and a DOCTYPE in the payload worries security. In 90 seconds: how do you read and serve XML safely?"
+  junior: "Splitting string is faster than parser and fee is at fixed position, so it works. DOCTYPE is normal XML feature, parser handles it, and adding produces application/xml alone makes Spring return XML."
+  senior: "XML is a tree of tags, so a parser finds fee by name and order changes cannot move the answer; splitting on a fixed index silently reads the wrong field when a tag is inserted. I check node list length first, so a missing fee returns missing instead of crashing on null. On the factory, before building the parser, disallow-doctype-decl true blocks XXE, where a DOCTYPE points at an outside file and leaks it. Serving XML needs jackson-dataformat-xml plus produces and consumes, else 406, not a JSON fallback. JSON is the default; XML is for legacy or SOAP systems demanding tags like fee 40."
 ---
 
 ## Why it matters

@@ -5,6 +5,10 @@ section: system-design
 description: "A decision framework for gain vs loss: latency, consistency, cost, and complexity axes, reversible vs one-way decisions, with cache math (960 ms vs 4,000 ms)."
 tags: ["trade-off","decision","latency","consistency"]
 code: java
+interview:
+  prompt: "A teammate proposes caching and read replicas to make everything faster. In 90 seconds: how do you judge the trade, put numbers on both sides, and know when to revisit?"
+  junior: "Caching and replicas are standard wins, so add both everywhere. Faster reads are the goal and stale data is a minor detail users will not notice."
+  senior: "Name the gain, the loss and the requirement each side serves. For 100 reads at 40 ms origin and 2 ms cache, an 80% hit rate cuts total read work from 4,000 ms to 960 ms, an average of 9.6 ms, but a 30-second TTL permits reads up to 30 seconds stale, so never cache balances or seat locks. Prefer reversible choices until measurement forces a one-way door like a shard key, measure stale complaints as well as hit rate after shipping, and set a revisit trigger for when load or team size flips the trade."
 ---
 
 ## Why it matters

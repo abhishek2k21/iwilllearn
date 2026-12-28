@@ -5,6 +5,10 @@ section: sql
 description: "Document ek JSON object hai. Build 5 dishes ko filter karke 2 SQL rows (dosa aur idli) chalati hai."
 tags: ["sql","nosql","mongodb"]
 code: none
+interview:
+  prompt: "Product catalog fields change weekly, but orders need strict foreign keys and joins. In 90 seconds: when do you choose MongoDB documents over tables, and embed or reference?"
+  junior: "MongoDB is better because schema is flexible and joins are slow. I will embed everything in one document so reads are fast."
+  senior: "Documents fit variable catalog data read together, like dosa with its sizes embedded; shared or independently updated data, like city, should be referenced by id or it goes stale in 1000 copies. MongoDB does not enforce foreign keys by default, so order integrity belongs in Postgres or app checks with real cost. Trade-off is read speed versus consistency; guard document growth and duplicate updates, and keep money and order rules where constraints are enforced."
 ---
 
 ## Why it matters

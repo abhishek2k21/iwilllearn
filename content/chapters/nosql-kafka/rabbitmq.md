@@ -6,6 +6,10 @@ description: "Direct exchange routing key billing se queue tak pahunchta hai. Me
 tags: ["rabbitmq", "amqp", "ack"]
 code: none
 template: concept
+interview:
+  prompt: "Orders must route billing.fee to billing, copy every event to audit, and a poison message keeps crashing the consumer. In 90 seconds: exchanges, acks, and dead-letter handling?"
+  junior: "I will use one queue and let consumers filter messages themselves. Auto-ack is simpler, and if a message crashes the consumer, RabbitMQ will discard it after restart."
+  senior: "Routing belongs in the exchange: direct needs exact key match, fanout copies to every bound queue for audit, and topic patterns like billing.* match billing.fee but not tax.fee. I consume with autoAck false and basicAck the delivery tag only after processing, so a crash before ack redelivers instead of losing the order; basicAck with multiple true would ack everything up to that tag, a subtle loss. Poison messages get nack without requeue into a dead-letter exchange after a redelivery cap, and quorum queues replace classic mirrored queues for replicated durability."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ template: concept
 code: java
 description: "Severity levels, incident command roles, pehle mitigate karne ki discipline, aur communication cadence."
 tags: [incident, severity, command, mitigate]
+interview:
+  prompt: "Checkout errors jump to 8 percent after a deploy and users are complaining. In 90 seconds: how do you run the first 15 minutes of this incident?"
+  junior: "I will start debugging logs myself to find root cause quickly, then inform team once I know the fix."
+  senior: "Declare early, set severity from measured user impact - 8 percent checkout errors is SEV2 in our policy, 40 percent SEV1 - name an incident commander to coordinate, not debug, and mitigate first with rollback while comms updates on a fixed cadence and a scribe keeps timeline. Trade-off: rollback may lose a feature but stops user harm before root cause is known. Guard: resolve only after error ratio stays healthy for a defined window, say 30 minutes."
 ---
 
 ## Why it matters

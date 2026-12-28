@@ -5,6 +5,10 @@ section: sql
 description: "Table rows aur columns hai. Query dosa print karti hai, phir idli."
 tags: ["sql","table","dbms"]
 code: none
+interview:
+  prompt: "Two services share menu data from a CSV file and keep creating duplicate id 1 rows. In 90 seconds: why move to a DBMS, and what do table, row, column and primary key each guarantee?"
+  junior: "Database is faster than file and stores data in tables. Primary key is id column, so duplicates will not happen if developers are careful."
+  senior: "A DBMS enforces rules inside the engine: table is the relation, row is one record, column is one typed fact, and primary key rejects duplicate and NULL ids even when 2 writers race. That central enforcement is the trade-off versus a file: more operational cost, but one consistent answer for every service. Guard: put uniqueness in a constraint, not app checks, because check-then-insert races; verify with a concurrent insert test expecting exactly 1 success."
 ---
 
 ## Why it matters

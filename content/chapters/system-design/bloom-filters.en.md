@@ -5,6 +5,10 @@ section: system-design
 description: "A bit array with no false negatives and a bounded false-positive rate: the p and optimal-k math, counting and scalable variants, and lookup savings."
 tags: ["bloom","bits","memory"]
 code: java
+interview:
+  prompt: "Attackers request millions of product ids that do not exist and every miss hits the database. In 90 seconds: how does a Bloom filter help, and what can it never promise?"
+  junior: "I will add a Bloom filter in front of the database to check if the id exists. If it says yes we query, if it says no we reject, so the database load should drop a lot."
+  senior: "A Bloom filter gives definite negatives and probable positives: a 0 bit means never inserted, all bits set means confirm in the database. At about 9.6 bits per key and k=7, the false-positive rate is near 1%, so of 10,000 bogus requests per second about 9,900 stop in memory and roughly 100 still reach the database. The trade-off is memory and no plain deletes; oversizing the set silently raises false positives, so I monitor fill and rebuild or use a scalable variant."
 ---
 
 ## Why it matters

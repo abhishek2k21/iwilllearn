@@ -5,6 +5,10 @@ section: system-design
 description: "Chunking, content-hash dedup, delta sync, resumable upload, metadata banaam blob store, aur conflict handling, 10 MB file aur 4 MB chunks ke saath."
 tags: ["chunks", "blob", "delta"]
 code: java
+interview:
+  prompt: "Design file sync for 10 MB files edited on flaky connections. In 90 seconds: how do chunking, dedup, and resumable upload fit together, and what decides conflicts?"
+  junior: "I will upload the whole file to object storage and keep its name and size in the database. If the upload fails the user retries, and the newest timestamp wins on conflict."
+  senior: "Split into 4 MB content-hashed chunks in blob storage with a small metadata manifest of ordered hashes, so a 10 MB file is 3 chunks and one changed chunk re-uploads 4 MB instead of 10, a 60% saving. Identical chunks dedup by hash with reference counts, uploads resume per chunk, and metadata publishes only after blobs land so readers never point at missing bytes. Conflicts use server versions and base-version checks, never client clocks, with conflict copies for binary files; per-user encryption is traded against dedup."
 ---
 
 ## Why it matters

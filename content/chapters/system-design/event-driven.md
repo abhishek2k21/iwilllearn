@@ -5,6 +5,10 @@ section: system-design
 description: "Events facts ki ghoshna karte hain, commands action maangte hain, queries data. Choreography chupchaap couple karti hai, outbox dual-write khaai band karta hai, aur schema versioning tay karta hai ki consumer surakshit roop se kya ignore kar sakta hai."
 tags: ["events", "outbox", "schema", "choreography"]
 code: java
+interview:
+  prompt: "Checkout commits an order but sometimes shipping and billing never hear about it. In 90 seconds: how do you publish reliably, and how do consumers survive schema changes?"
+  junior: "After saving the order I will publish an OrderPlaced event to the broker for other services. If publishing fails we can retry, and consumers can ignore fields they do not know."
+  senior: "The dual write is the bug: order commits, process crashes, event never publishes. I write the event to an outbox table in the same transaction and let a relay publish at-least-once, with consumers deduping on event id. Events state facts, commands request action, and additive schema versions are ignored while breaking versions go to a DLQ instead of being guessed at. Payload size is retention size: at a million events a day, 200-byte events are about 200 MB daily versus roughly 2 GB for 2,000-byte ones."
 ---
 
 ## Why it matters

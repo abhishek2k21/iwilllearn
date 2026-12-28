@@ -5,6 +5,10 @@ section: system-design
 description: "Metrics, logs aur traces; cardinality, sampling, RED vs USE, aur SLO error budget burn-rate alerting ke saath."
 tags: [logs, metrics, slo]
 code: java
+interview:
+  prompt: "Checkout errors are intermittent and nobody can say which hop fails. In 90 seconds: what do metrics, traces and logs each answer, and how do you avoid drowning in cardinality?"
+  junior: "Log every request with user_id, add user_id as a metric label, sample 1% of traces and alert on any error log so nothing is missed."
+  senior: "Metrics detect and page, traces locate the slow or failing hop, logs explain one event, and exemplars connect a spike to a request. Keep labels bounded: 20 endpoints x 4 methods x 5 status classes is 400 series, but a user_id label for 100,000 users makes 40,000,000. Use tail sampling to keep errors and slow traces, propagate trace ids across HTTP and messages, redact secrets, and page on error-budget burn: 99.95% over 2,000,000 requests allows only 1,000 failures."
 ---
 
 ## Why it matters

@@ -6,6 +6,10 @@ description: "Profile yeh chunti hai kaun si fee bean bane, isliye mess 40 hai a
 tags: [profile, properties, config]
 template: concept
 code: java
+interview:
+  prompt: "The same jar must charge 40 for mess and 50 for lab, a database password sits in application.properties, and your environment variable is not overriding a value. In 90 seconds: how do you configure this safely?"
+  junior: "I create two profile files with fee values and activate both profiles so both prices are available. Environment variable has highest priority, so it will override everything, and password in properties is fine if repo is private."
+  senior: "A profile is a named set of beans and settings that exists only when active, so the same jar charges 40 under mess and 50 under lab; activating both makes a type lookup ambiguous because both Price beans exist. Precedence is command-line, then system properties, then environment variables, then profile config, then application.properties, and relaxed binding turns fee.rupees into FEE_RUPEES while dashes are removed. I bind groups with ConfigurationProperties plus Validated so bad values fail at startup, and secrets come from the environment, never a committed file."
 ---
 
 ## Why it matters

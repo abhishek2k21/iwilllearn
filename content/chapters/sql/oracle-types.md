@@ -6,6 +6,10 @@ description: "Oracle text VARCHAR2 hai. Khali string wahan NULL ban kar save hot
 tags: ["oracle", "varchar2", "null"]
 code: none
 template: concept
+interview:
+  prompt: "Migrating to Oracle, empty holder names inserted as empty string cannot be found by equality. In 90 seconds: what does Oracle do to empty strings and VARCHAR2, and how do you query them?"
+  junior: "Empty string is stored as empty in all databases. Query is wrong maybe because of spaces, I will trim and compare again."
+  senior: "Oracle stores a zero-length VARCHAR2 as NULL, so empty IS NULL is true and equality or inequality against empty both miss those rows; use holder IS NULL. Postgres and MySQL keep empty distinct from NULL, so migration changes semantics, not just type names like VARCHAR2(40) versus varchar(40). Trade-off: matching Oracle behavior may need a sentinel value, but that pollutes data. Guard: audit empty-versus-null counts, say 3 percent of rows, before cutover and add tests for both."
 ---
 
 ## Why it matters

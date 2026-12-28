@@ -6,6 +6,10 @@ description: "Chhota menu document ke andar rehta hai. Shared city alag collecti
 tags: ["mongodb", "document", "embed"]
 code: none
 template: concept
+interview:
+  prompt: "A restaurant document embeds its menu, but city names are shared by 10,000 restaurants and order history keeps growing inside the user document. In 90 seconds: embed or reference, and why?"
+  junior: "Embedding is always faster because one query gets everything, so I will embed menu, city, and full order history in the document. MongoDB documents can grow as needed."
+  senior: "Embed what belongs only to the parent and is read with it: a 2-item menu returns in one findOne with no second read. Reference what is shared: cityId points to one cities document, so a rename changes 1 place instead of 10,000 copies that can disagree. Unbounded arrays are the trap; pushing every order into the user document grows toward the 16 MB limit and rewrites a huge document per order, so history goes to its own collection. The rule is access pattern and growth, not document versus join ideology."
 ---
 
 ## Why it matters

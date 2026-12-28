@@ -6,6 +6,10 @@ description: "Spring ek framework hai jo aapke objects banata hai aur har class 
 tags: [spring, spring-boot, ioc]
 template: concept
 code: java
+interview:
+  prompt: "Your Gate class calls new Fee inside itself, so a test cannot charge 0 instead of 40, and the team asks what Spring adds over plain Java and what Boot adds over Spring. In 90 seconds: explain and fix it."
+  junior: "Spring is a language framework that replaces Java objects with beans. Boot is newer version of Spring, and auto-configuration creates every bean automatically so we never need to define our own beans."
+  senior: "Gate building its own Fee hides it, so tests cannot change 40 to 0 without editing Gate. Spring is the container that creates objects and hands each class the helper its constructor asked for. Boot starts it with starters, defaults, and auto-configuration: candidates in AutoConfiguration.imports are checked against ConditionalOnClass and ConditionalOnMissingBean after user config, so your own bean makes Boot back off. That magic trades setup speed for hidden decisions, so I read the --debug report when a bean surprises me, keeping Boot 3.x names for interviews; this course runs Boot 4.2.0."
 ---
 
 ## Why it matters

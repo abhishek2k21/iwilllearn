@@ -5,6 +5,10 @@ section: system-design
 description: "100,000 drivers har 4 seconds mein ping karein to 25,000 location writes/s bante hain; geo-index paas ke drivers dhoondhta hai, phir atomic claim ek car deta hai."
 tags: [dispatch, geohash, surge, eta]
 code: java
+interview:
+  prompt: "A city has 100,000 drivers and riders need the nearest car fast. In 90 seconds: how do location updates, geo-search and assignment work without double-booking a driver?"
+  junior: "Store every driver ping in the database, query all drivers, sort by straight-line distance and assign the closest available one to the rider."
+  senior: "Keep only the latest location in an in-memory geo-index with neighbour-cell search, then rank candidates by road ETA, not straight-line distance. Pings every 4 seconds are 25,000 writes/s against about 120 ride requests/s at peak, and storing every ping would be about 216 GB a day, so expire locations after roughly 15 seconds and persist trip events instead. Expand the search radius in steps to trade pickup distance against match speed, and claim the driver with one atomic conditional update plus a 15-second offer TTL so two riders cannot win the same car."
 ---
 
 ## Why it matters

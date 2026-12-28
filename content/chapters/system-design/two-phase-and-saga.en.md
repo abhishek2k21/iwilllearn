@@ -5,6 +5,10 @@ section: system-design
 description: "Two-phase commit blocking and in-doubt transactions, saga compensations that are new business actions, choreography vs orchestration, missing isolation, and the outbox link."
 tags: [2pc, saga, compensation, outbox]
 code: java
+interview:
+  prompt: "An order must reserve stock, take payment and book shipping across three services. In 90 seconds: 2PC or saga, and what happens when a step fails halfway?"
+  junior: "Use two-phase commit across the services for atomicity, or a saga that rolls back automatically. Either way users never see a half-finished order."
+  senior: "Use a saga of local transactions, each with a named compensation that is a new idempotent business action, not a rollback: release stock, refund payment. Publish each step through an outbox so the local commit and its event cannot separate, and mark intermediate state PENDING because sagas have no isolation and dirty reads are real. With 3 steps at 99.9% each, about 0.3% of sagas need compensation, roughly 30 per 10,000, so retries, a dead-letter queue and manual repair are part of the design; 2PC instead leaves prepared rows locked and in-doubt if the coordinator crashes."
 ---
 
 ## Why it matters

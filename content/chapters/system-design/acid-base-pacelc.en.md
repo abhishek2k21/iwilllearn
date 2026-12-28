@@ -5,6 +5,10 @@ section: system-design
 description: "ACID inside one database, BASE across replicas, and PACELC's else branch: latency versus consistency even when no partition exists."
 tags: ["acid", "base", "pacelc"]
 code: java
+interview:
+  prompt: "A wallet transfer must never create or lose money, but profile likes can lag across regions. In 90 seconds: where do you demand ACID, where is BASE enough, and what does PACELC add when there is no partition?"
+  junior: "I will use ACID everywhere so data is always correct, and if we add replicas they will sync eventually. Consistency is safer, so latency should still be acceptable."
+  senior: "Keep the transfer in one ACID transaction so debit and credit commit or roll back together; likes can be BASE, converging across replicas. PACELC's else branch is the real choice: with a 2 ms local commit and 8 ms replica round trip, waiting costs about 10 ms, five times slower, so I pay it only where a stale or lost ack breaks money, and use synchronous replication there so a crash cannot erase an acknowledged write."
 ---
 
 ## Why it matters

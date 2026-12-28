@@ -5,6 +5,10 @@ section: system-design
 description: "Token bucket, leaky bucket aur fixed vs sliding windows burst ke hisaab ke saath, 429 aur Retry-After, per-user/IP/API-key fairness, aur edge vs app placement."
 tags: ["rate-limit","token-bucket","leaky-bucket"]
 code: java
+interview:
+  prompt: "One API client is starving everyone and your backend safely handles 6,000 requests/s. In 90 seconds: which algorithm, which fairness keys, and where does the limiter live?"
+  junior: "Allow 100 requests per minute per IP in a fixed window on each server. Return an error when the counter is full and clients will slow down."
+  senior: "Use a token bucket so burst and sustained rate are separate knobs: capacity 10 refilling 2/s allows 10 instantly, then 2/s. Layer per-user, per-IP and per-API-key limits over a global ceiling, because 5,000 users at 2/s is 10,000 requests/s against a 6,000 requests/s backend. Keep the shared counter atomic, reject cheaply at the edge and with identity in the app, answer 429 with Retry-After, and choose failure mode per endpoint: fail open with a local fallback for user APIs, fail closed for login attempts."
 ---
 
 ## Why it matters

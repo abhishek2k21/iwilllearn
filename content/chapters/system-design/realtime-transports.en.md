@@ -5,6 +5,10 @@ section: system-design
 description: "WebSocket versus SSE versus long polling, connection and heartbeat math, sticky sessions versus pub/sub fanout, reconnect backoff, ordering, and proxy idle timeouts."
 tags: [websocket, sse, polling]
 code: java
+interview:
+  prompt: "You need live notifications and two-way chat for 200,000 connected users. In 90 seconds: WebSocket, SSE or polling for each, and how do connections survive deploys?"
+  junior: "Use WebSockets for everything and sticky sessions so each user stays on one server. Heartbeats and reconnect handling can be added later if drops appear."
+  senior: "Pick SSE for server-to-client notifications, with browser reconnect and Last-Event-ID replay, and WebSockets only where clients also stream, like chat. At an assumed 16 KB per connection, 200,000 connections need 3,125 MiB, about 8 nodes at 25,000 each; 25-second heartbeats add 8,000 pings/s and must sit below proxy idle timeouts. Deliver through pub/sub instead of sticky pinning, sequence events per channel to drop duplicates and replay gaps, bound slow-consumer queues, and jitter reconnects so a dead node's 25,000 clients return at about 833/s over 30 seconds, not at once."
 ---
 
 ## Why it matters

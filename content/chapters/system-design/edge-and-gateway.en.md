@@ -5,6 +5,10 @@ section: system-design
 description: "CDN edge versus API gateway versus BFF: auth termination and token propagation, TLS termination, routing and versioning, aggregation cost, and why the gateway must not hold business logic."
 tags: ["gateway", "cdn", "bff", "edge"]
 code: java
+interview:
+  prompt: "Mobile and web clients call five services per screen, each doing its own auth and routing. In 90 seconds: what belongs at the CDN, the gateway, and a BFF, and what must stay out?"
+  junior: "I will put an API gateway in front of everything to handle auth, routing, and combining responses. Business rules can live there too so clients get one simple API."
+  senior: "CDN for cacheable edge content, gateway for TLS termination, token validation, rate limits, and version routing, and a BFF per client shape for aggregation. The gateway authenticates but services still authorize ownership, since user 42 must not read order 7 belonging to user 99, and identity headers are stripped and re-issued internally. Five calls of 30 to 80 ms cost 260 ms sequentially but about 80 ms in parallel, yet tail risk multiplies to roughly 4.9%, so the BFF needs deadlines, partial responses, and no business logic that makes the gateway a bottleneck."
 ---
 
 ## Why it matters
