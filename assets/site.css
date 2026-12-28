@@ -1181,6 +1181,7 @@ a.verified-badge:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+main:focus { outline: none; }
 
 @media (min-width: 861px) {
   html.sidebar-hidden .shell {
@@ -1416,8 +1417,8 @@ html:fullscreen .shell {
 .speak__label { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.2rem; }
 .speak__rate,
 .speak__btn {
-  min-width: 2.6rem;
-  min-height: 2.6rem;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: var(--bg);
@@ -1728,7 +1729,7 @@ html:fullscreen .focus-exit-fab { display: inline-flex; align-items: center; }
   border-radius: 10px;
   padding: 0.8rem 0.9rem;
 }
-.interview-mode__card h3 { margin: 0 0 0.4rem; font-size: 0.9rem; }
+.interview-mode__card h2 { margin: 0 0 0.4rem; font-size: 0.9rem; }
 .interview-mode__card p { margin: 0; }
 .interview-mode__card--senior { border-color: var(--accent); }
 /* While Interview Mode is on, hints/answers/quiz/say-lines stay hidden. */
