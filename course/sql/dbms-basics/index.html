@@ -159,7 +159,10 @@ SELECT id, name, category, price FROM dish ORDER BY id;</code></pre></figure>
 <p>Current <code>dish</code> rows:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>40</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr><tr><th scope="row">4</th><td>poha</td><td>45</td></tr><tr><th scope="row">5</th><td>paratha</td><td>90</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: 50 rupaye ya usse mehengi dishes, sabse mehengi pehle)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT name, price FROM dish WHERE price &gt;= 50 ORDER BY price DESC;</code></pre></figure>
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 'South Indian', 120), (2, 'idli', 'South Indian', 40), (3, 'vada', 'South Indian', 50), (4, 'poha', 'Maharashtrian', 45), (5, 'paratha', 'North Indian', 90);
+
+SELECT name, price FROM dish WHERE price &gt;= 50 ORDER BY price DESC;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>name|price
 dosa|120
@@ -168,7 +171,10 @@ vada|50</code></pre></figure>
 <p>Filter ke liye <code>category</code> aur <code>id</code>:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">category</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>South Indian</td></tr><tr><th scope="row">2</th><td>idli</td><td>South Indian</td></tr><tr><th scope="row">3</th><td>vada</td><td>South Indian</td></tr><tr><th scope="row">4</th><td>poha</td><td>Maharashtrian</td></tr><tr><th scope="row">5</th><td>paratha</td><td>North Indian</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 3: sirf South Indian dishes <code>id</code> ke order mein)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT id, name FROM dish WHERE category = 'South Indian' ORDER BY id;</code></pre></figure>
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 'South Indian', 120), (2, 'idli', 'South Indian', 40), (3, 'vada', 'South Indian', 50), (4, 'poha', 'Maharashtrian', 45), (5, 'paratha', 'North Indian', 90);
+
+SELECT id, name FROM dish WHERE category = 'South Indian' ORDER BY id;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>id|name
 1|dosa
@@ -177,7 +183,10 @@ vada|50</code></pre></figure>
 <p>Summary ke liye sabhi 5 <code>price</code> values:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>40</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr><tr><th scope="row">4</th><td>poha</td><td>45</td></tr><tr><th scope="row">5</th><td>paratha</td><td>90</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 4: total dishes, sabse sasti aur sabse mehengi price)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT COUNT(*) AS total_dishes, MIN(price) AS cheapest, MAX(price) AS costliest FROM dish;</code></pre></figure>
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 'South Indian', 120), (2, 'idli', 'South Indian', 40), (3, 'vada', 'South Indian', 50), (4, 'poha', 'Maharashtrian', 45), (5, 'paratha', 'North Indian', 90);
+
+SELECT COUNT(*) AS total_dishes, MIN(price) AS cheapest, MAX(price) AS costliest FROM dish;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>total_dishes|cheapest|costliest
 5|40|120</code></pre></figure>
@@ -255,7 +264,10 @@ SELECT id, name, category, price FROM dish ORDER BY id;</code></pre></figure>
 <p>Current <code>dish</code> rows:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>40</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr><tr><th scope="row">4</th><td>poha</td><td>45</td></tr><tr><th scope="row">5</th><td>paratha</td><td>90</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: dishes priced at 50 or more, most expensive first)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT name, price FROM dish WHERE price &gt;= 50 ORDER BY price DESC;</code></pre></figure>
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 'South Indian', 120), (2, 'idli', 'South Indian', 40), (3, 'vada', 'South Indian', 50), (4, 'poha', 'Maharashtrian', 45), (5, 'paratha', 'North Indian', 90);
+
+SELECT name, price FROM dish WHERE price &gt;= 50 ORDER BY price DESC;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>name|price
 dosa|120
@@ -264,7 +276,10 @@ vada|50</code></pre></figure>
 <p>Input <code>category</code> and <code>id</code> values:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">category</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>South Indian</td></tr><tr><th scope="row">2</th><td>idli</td><td>South Indian</td></tr><tr><th scope="row">3</th><td>vada</td><td>South Indian</td></tr><tr><th scope="row">4</th><td>poha</td><td>Maharashtrian</td></tr><tr><th scope="row">5</th><td>paratha</td><td>North Indian</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 3: South Indian dishes ordered by <code>id</code>)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT id, name FROM dish WHERE category = 'South Indian' ORDER BY id;</code></pre></figure>
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 'South Indian', 120), (2, 'idli', 'South Indian', 40), (3, 'vada', 'South Indian', 50), (4, 'poha', 'Maharashtrian', 45), (5, 'paratha', 'North Indian', 90);
+
+SELECT id, name FROM dish WHERE category = 'South Indian' ORDER BY id;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>id|name
 1|dosa
@@ -273,7 +288,10 @@ vada|50</code></pre></figure>
 <p>All 5 <code>price</code> values for the summary:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>40</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr><tr><th scope="row">4</th><td>poha</td><td>45</td></tr><tr><th scope="row">5</th><td>paratha</td><td>90</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 4: total count, cheapest price, and costliest price)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT COUNT(*) AS total_dishes, MIN(price) AS cheapest, MAX(price) AS costliest FROM dish;</code></pre></figure>
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 'South Indian', 120), (2, 'idli', 'South Indian', 40), (3, 'vada', 'South Indian', 50), (4, 'poha', 'Maharashtrian', 45), (5, 'paratha', 'North Indian', 90);
+
+SELECT COUNT(*) AS total_dishes, MIN(price) AS cheapest, MAX(price) AS costliest FROM dish;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>total_dishes|cheapest|costliest
 5|40|120</code></pre></figure>

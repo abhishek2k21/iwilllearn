@@ -2,123 +2,231 @@
 title: Interview framework
 slug: interview-framework
 section: system-design
-description: Jawab is order mein do: requirements, units ke saath numbers, ek picture, ek deep dive, aur ek trade-off.
+description: "45 minute ka design jawab is order mein: clarify, estimate, picture, deep dive, trade-off, time boxes aur scoring ke saath."
 tags: [interview, estimates, trade-off]
 template: concept
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Interviewer aksar candidate ko beech mein hi rok deta hai jab woh bina koi design samjhaye sirf product names ginane lagta hai. Bina ek clear structure ke aap yeh nahi dikha paate ki aapne koi decision kyun liya. Asli job mein bhi aap poori company ka system ek saath design nahi karte — aapko ek chhote feature pe scope rakhna hota hai. Is lesson mein hum ek library slip lookup dekhte hain: har minute 200 lookups, jahan har lookup lagbhag 100 bytes ki 1 row padhta hai, yaani total 20,000 bytes per minute. Yeh sirf structure practice karne ke liye lesson assumptions hain, kisi company ka live traffic nahi.
+Achha doctor dawai ka naam lene se pehle symptoms poochta hai aur vitals check karta hai. System design interview bhi waisa hi hai: pehle problem, phir measurements, sabse aakhir mein ilaaj.
+
+Order na ho toh candidate das minute tak product ke naam ginata hai aur problem kabhi bolta hi nahi, isliye interviewer kisi decision ko score hi nahi kar paata. Order ho toh simple design bhi saaf soch dikhata hai, aur interviewer ka hint kisi jaane hue step mein girta hai, aapko bhatkata nahi. Asli job mein yeh design review aur RFC mein dikhta hai — wahan bhi pehle problem, phir numbers, phir proposal, phir risks aate hain.
 
 ## Definition
 
-Interview framework woh sequence hai jisme aap apna system design present karte ho: pehle requirements clear karo, phir units ke saath estimates nikaalo, ek box-and-arrow diagram banao, ek focused deep dive karo, aur aakhir mein ek trade-off batao. Seedha product names bol dena is order ki jagah nahi le sakta.
+Interview framework matlab design bolne ka ek fixed order: pehle requirements clarify karo, phir units ke saath scale ka estimate lagao, phir API aur data model ke saath high-level picture banao, phir ek hisse mein deep dive karo, aur aakhir mein bottlenecks aur trade-offs bolkar band karo.
 
-Library wale example se dekho: reader ke paas ek `slip_id` hai aur use book ka title aur shelf chahiye; hum traffic ko units ke saath bolte hain; diagram mein teen boxes hain (`reader`, `desk`, `slip store`); deep dive yeh hai ki lookup ID se point-read hai; aur trade-off yeh hai ki cache reads ko tez karta hai par kabhi-kabhi purana title dikha sakta hai. "Redis lagao, phir Kafka" se shuru karna is poore order ko tod deta hai.
+Chhota example: URL shortener maanga jaaye toh pehle poochho link kaun banata hai aur click kaun karta hai, phir clicks per second ka estimate lagao, phir client, service aur store ki picture banao, phir unique code banane mein deep dive karo, aur aakhir mein batao traffic badhne par sabse pehle kya tootega. Database product ka naam sabse aakhiri step hai, pehla nahi.
 
 ## How it works
 
-### Requirements aur numbers
+### Paanch steps, time-box ke saath
 
-Requirements yeh define karti hain ki kaun request bhej raha hai aur badle mein kya aayega. Is lesson mein ek reader `slip_id` bhejta hai aur badle mein ek row milti hai — aap poori library ya fines yahan design nahi karte, balki scope ko isi ek feature tak rakhte ho.
+Bahut se design rounds lagbhag 45 minute ke hote hain, haalaanki 35 aur 60 bhi hote hain; boxes ko scale kar lo, order wahi rakho. Yeh chapter 45 minute leta hai.
 
-Har estimate ke saath unit hona zaroori hai, kyunki akela "200" bolne ka koi matlab nahi. Yahan hum maante hain ki har minute 200 lookups hote hain aur har lookup 1 row padhta hai. Ek 8-byte `slip_id` aur 80-byte title milkar lagbhag 100 bytes ki row banate hain, isliye 200 rows × 100 bytes = 20,000 bytes per minute. Dhyaan rahe ki 200 per second bilkul alag load hoga, aur 200 bytes traffic rate nahi hai — yeh sab transparent math ke liye baseline assumptions hain.
+| Step | Minutes | Kya chhodkar jaana hai | Skip kiya toh kya bigdega |
+| --- | --- | --- | --- |
+| 1. Requirements clarify | 5 | Functional scope, non-functional targets, saaf out-of-scope list | Galat system banta hai, saaf-suthra |
+| 2. Scale ka estimate | 5 | QPS, storage, read/write ratio, har ek units ke saath | Uske baad ka har choice guess hai |
+| 3. High-level design | 10 | API, data model, ek box-and-arrow picture | Boxes hain lekin unke beech contract nahi |
+| 4. Deep dive | 15 | Ek mushkil hissa detail mein solved | Har jagah breadth, kahin depth nahi |
+| 5. Bottlenecks aur trade-offs | 5 | Sabse pehle kya tootega, kya chhoda, agla step | Design bina cost ka lagta hai, jo kabhi sach nahi hota |
+| Buffer aur sawaal | 5 | Hints aur follow-ups ki jagah | Ek surprise sawaal close ko kha jaata hai |
 
-### Picture, ek deep dive, aur ek trade-off
+Boxes ka yog 45 minute hai: 5 + 5 + 10 + 15 + 5 + 5. Deep dive ko sabse bada box milta hai kyunki depth par hi levels alag hote hain. Buffer asli hai: interviewer beech mein tokta hai, aur bina slack wala plan pehle hint par bikhar jaata hai.
 
-Diagram mein sirf teen boxes hain: reader `slip_id` desk ko deta hai, desk slip store se ek row padhta hai, aur wahi row wapas aati hai. Extra arrows, doosre stores, ya queue yahan nahi aate kyunki requirement sirf ek read hai — slip 41 bhi isi ID wale path se aati hai.
+Clarify karna matlab requirements ko do hisson mein baantna. Functional requirements batati hain system karta kya hai: short link banana, click ko redirect karna. Non-functional batati hain kitni achhi tarah: redirect latency ka target, availability ka target, link kitne saal zinda rahe, deleted link ka turant band hona zaroori hai ya nahi. Phir out-of-scope list zor se bol do — analytics, custom aliases, abuse detection — taaki chuppi ko bhoolna na samjha jaaye.
 
-:::diagram
-title: A slip lookup is one read
-caption: Reader ek slip id desk ko deta hai. Desk slip store se ek row padhta hai aur wahi row wapas karta hai.
-lane: reader | desk | slip store
-:::
+### Interviewer score kya karta hai
 
-Apna deep dive ek hi jagah rakho — yahan woh lookup key hai. Aap titles ki poori list scan nahi karte, balki ID se direct point read karte ho: ek ID pe ek row (jisme 8-byte key aur 80-byte title hai). Ek hi jawab mein sharding ya queue jaise doosre deep dives mat kholo; interviewer ne ek feature diya hai, to ek hi decision pe gehraai mein jaao.
+Rubrics company aur level ke hisaab se badalte hain, isliye ise aam signals samjho, kisi ek company ka form nahi.
 
-Aakhir mein ek concrete trade-off batao. Aap desk pe row cache kar sakte ho taaki agli lookup local aur tez ho jaaye, lekin agar title badal jaaye to cache expire ya invalidate hone tak purani value dikha sakti hai. Library slip title ke liye thodi stale value chal sakti hai (jabki seat booking ke liye nahi chalegi, jo is sawal ka scope hi nahi hai). Ek trade-off bolkar ruk jaao.
-
-Product names is order mein sabse end mein aate hain, jab paanch steps ke baad ek specific kaam ke liye koi tool chahiye ho. "Redis, phir Kafka, phir load balancer" se shuru karna requirements, units, aur diagram sab skip kar deta hai — aur 3-box slip lookup ke liye to queue ki zaroorat hi nahi hai.
-
-| | accha jawab | bura opening |
+| Signal | Woh kya dekhte hain | Kamzor nishaani |
 | --- | --- | --- |
-| Pehli line | Kaun maangta hai aur kya wapas aata hai | Product ke naam |
-| Numbers | 200 lookups har minute, 1 row, 100 bytes | 200, unit ke bina |
-| Picture | Reader, desk, slip store | Naam ki list, koi box nahi |
-| Gehraai | Ek deep dive, read by id | Kai topics ek saath |
-| Common pitfall | Trade-off bhoolna | Naam se shuru karke ruk jana |
+| Problem framing | Boxes se pehle sawaal; scope bola aur defend kiya | Turant drawing; scope chupchaap badhta gaya |
+| Quantitative reasoning | Units ke saath numbers, assumptions zor se boli | Bina hisaab ke "millions of users" |
+| Architecture | API aur data model requirements se milte hain | Bina contract ke product ke naam |
+| Depth | Ek hissa failure cases aur fixes tak gaya | Har hissa slogan ki level par |
+| Trade-offs | Har choice apni cost aur flip ki shart bolta hai | Ek option ko bas sabse best bataya |
+| Communication | Zor se sochna; hint ko dikhte hue apnana | Lambi chuppi; hint se behes |
 
-Har baar yahi sequence follow karo: requirements, units ke saath numbers, diagram, ek deep dive, aur ek trade-off. Hamare baseline mein 200 lookups per minute aur ~100 bytes per row (8 + 80 bytes) se 20,000 bytes per minute bante hain; agar load 200 per second ho jaaye to yeh sizing turant badal jaayegi.
+Dhyaan do, koi row nahi kehti "sabse zyada product ke naam liye". Tool apni jagah tabhi kamaata hai jab upar ke kisi step ne woh kaam banaya ho jo woh karta hai.
+
+### Jin trade-offs par aapko ghaseeta jaayega
+
+| Choice | Kya milta hai | Kya dena padta hai | Kab chunein |
+| --- | --- | --- | --- |
+| Hot read ko cache karo | Latency aur database load kam | Expiry ya delete tak stale value | Reads zyada hain aur thodi stale chalegi |
+| Write ko queue karo | Spike sambhal jaata hai; jawab tez | Result turant dikhta nahi | Kaam kuch seconds baad khatm ho sakta hai |
+| Replicas jodo | Read scale aur ek node girne par bachaav | Replication lag; chalana zyada padta hai | Reads zyada hain aur lag chalega |
+| Data ko shard karo | Writes aur storage ek machine se aage badhte hain | Cross-shard queries mushkil ho jaati hain | Ek machine sach mein load nahi utha sakti |
+
+Cost ko gain ke saath ek hi saans mein bolo. "Main redirects cache karta hoon; deleted link entry expire hone tak kaam kar sakta hai, yahan yeh chalega lekin seat inventory ke liye nahi chalega" — yeh poora jawab hai. "Main cache jodta hoon" aadha hai.
+
+### Failure modes aur unke ilaaj
+
+- **Technology par koodna.** Aap product ke naam se shuru karte ho, isliye requirements aati hi nahi. Ilaaj: step 1 ko zabardasti pehle rakho; scope wahan likho jahan dono dekh sakein.
+- **Chupchaap design karna.** Aap paanch minute sochte ho aur interviewer khaali page score karta hai. Ilaaj: current step aur agla decision zor se bolo, chahe pakka na ho.
+- **Over-scoping.** Aap analytics, billing aur abuse system design kar dete ho jo kisi ne maange nahi, aur time khatm ho jaata hai. Ilaaj: step 1 ki out-of-scope list, aur bhatakne par use dobara dekho.
+- **Bina units ke numbers.** "Traffic 200 hai" kuch size nahi karta. Ilaaj: har number ke saath per-second, per-day ya bytes, aur uski assumption.
+- **Khatm na hone wala deep dive.** Ek hissa 25 minute kha jaata hai aur close hota hi nahi. Ilaaj: box par nazar rakho; extra detail ko "time bacha toh wapas aaunga" kehkar park kar do.
+- **Hint ko nazarandaaz karna.** Interviewer daraar ki taraf ishaara karta hai aur aap explore karne ki jagah defend karte ho. Ilaaj: hint ko rubric ki muft jaankari samjho; use dikhte hue follow karo.
 
 ## Example
 
-Ek reader slip 41 dhundhta hai. Requirements: use title aur shelf chahiye, ek id pe ek row. Estimates: 200 lookups har minute, 1 row, lagbhag 100 bytes, 20000 bytes har minute. Slip id 8 bytes hai. Title 80 bytes hai. Yeh lesson assumption hai.
+Prompt: "URL shortener design karo." Framework bhara hua yeh raha, lesson assumptions boli hui taaki aap dobara hisaab kar sako.
 
-Picture: reader desk ko id deta hai, desk store se ek row laata hai. Deep dive: query id se hai, title scan nahi. Trade-off: cache doosri lookup tez karti hai aur title badalne pe purani reh sakti hai. Aap yahin rukte ho. 200 per second mat bolna, kyunki lesson 200 lookups har minute hai. 200 bytes traffic nahi hai.
+**Clarify (5 min).** Functional: long URL ke liye short code banana; click ko long URL par redirect karna. Non-functional: redirect turant mehsoos ho, links saalon zinda rahein, deleted link ka thodi der se band hona chalega. Out of scope: click analytics, custom aliases, accounts.
 
-Bura opening yeh hota: "Redis lagao, phir Kafka, phir load balancer, ho gaya." Usme requirement nahi, unit nahi, picture nahi, aur ek bhi faisla nahi. Naam aakhir mein bhi tab hi aayein jab woh ek kaam serve karen. Is feature ko queue nahi chahiye.
+**Estimate (5 min).** Maan lo roz 10 million redirects aur roz 100,000 naye links, matlab 100-to-1 read/write ratio. Redirects ka average hai 10,000,000 / 86,400 ≈ 116 per second; peak factor 3 par lagbhag 350 per second. Writes ka average hai 100,000 / 86,400 ≈ 1.2 per second. Ek stored link lagbhag 500 bytes ka ho toh storage roz 100,000 × 500 = 50 MB badhta hai, saal mein lagbhag 18 GB (50 × 365 = 18,250 MB). Zor se bola gaya nateeja: reads zyada hain, storage chhota hai, isliye mushkil hissa tez aur sahi redirect hai — capacity nahi.
 
-Khud try karo. Candidate kehta hai "traffic 200 hai, store bada hona chahiye." Kya gayab hai?
+**High-level design (10 min).** API: `POST /links` long URL lekar code deta hai; `GET /{code}` redirect deta hai. Data model: har link ki ek row — code, long URL, created-at, expiry. Picture:
+
+:::diagram
+title: URL shortener, high level
+caption: Creator long URL bhejkar code paata hai. Clicker code maangta hai, service ek row padhti hai, aur long URL par redirect ka jawab deti hai.
+lane: creator aur clicker | link service | link store
+:::
+
+**Deep dive (15 min).** Code generation chuno, woh hissa jahan correctness ka jaal hai: do creators ko ek hi code kabhi nahi milna chahiye. Options: counter ko base62 mein encode karna (simple, sequential, guess ho sakta hai), random codes uniqueness check aur retry ke saath (guess mushkil, check zaroori), ya URL ko hash karna (ek URL, ek code — requirements ke hisaab se feature ya bug). Apna pick aur uski cost bolo; phir hot redirect path sambhaalo, jahan store ke saamne cache repeat clicks ko soak leta hai.
+
+**Bottlenecks aur trade-offs (5 min).** Pehla bottleneck: clicks 100 guna badhein toh store ka read load, jiska jawab cache aur read replicas hain. Bola gaya trade-off: cached redirect deleted link ko expiry tak serve kar sakta hai. Zyada time mile toh agla step: creation par abuse aur rate limiting.
+
+Do chhote programs plan ko check karne layak banate hain. Pehla time boxes ko timeline ki tarah print karta hai. Output dekhne se pehle total guess karo.
+
+```java InterviewPlanDemo.java run
+// Time boxes for a 45-minute design round, printed as a timeline.
+public class InterviewPlanDemo {
+    public static void main(String[] args) {
+        String[] steps = {"clarify", "estimate", "high-level design",
+                "deep dive", "trade-offs", "buffer"};
+        int[] minutes = {5, 5, 10, 15, 5, 5};
+        int clock = 0;
+        for (int i = 0; i < steps.length; i++) {
+            System.out.println(clock + "-" + (clock + minutes[i]) + " " + steps[i]);
+            clock += minutes[i];
+        }
+        System.out.println("total: " + clock + " minutes");
+    }
+}
+```
+
+**Expected output**
+
+```output
+0-5 clarify
+5-10 estimate
+10-20 high-level design
+20-35 deep dive
+35-40 trade-offs
+40-45 buffer
+total: 45 minutes
+```
+
+Dusra program ek mock jawab ko illustrative rubric par score karta hai. Weights is lesson ke hain, kisi company ke nahi; baat yeh hai ki har signal ka weight hai, isliye step skip karne se points dikhte hue katte hain. Scores har signal par 5 mein se hain.
+
+```java RubricDemo.java run
+// Illustrative rubric: skipping a step costs visible points.
+public class RubricDemo {
+    public static void main(String[] args) {
+        String[] signals = {"framing", "numbers", "architecture",
+                "depth", "trade-offs", "communication"};
+        int[] weights = {20, 15, 25, 20, 10, 10}; // sum to 100
+        int[] scores = {4, 3, 4, 3, 2, 5};        // each out of 5
+        int total = 0;
+        for (int i = 0; i < signals.length; i++) {
+            int points = weights[i] * scores[i] / 5;
+            total += points;
+            System.out.println(signals[i] + ": " + points + "/" + weights[i]);
+        }
+        System.out.println("total: " + total + "/100");
+    }
+}
+```
+
+**Expected output**
+
+```output
+framing: 16/20
+numbers: 9/15
+architecture: 20/25
+depth: 12/20
+trade-offs: 4/10
+communication: 10/10
+total: 74/100
+```
+
+Hand-trace: clock 0 se shuru hota hai aur har step apna box jodta hai, isliye boundaries 5, 10, 20, 35, 40, 45 par aati hain — deep dive 20–35 chalta hai, sabse bada akela box. Rubric mein framing ko 20 × 4 / 5 = 16 milte hain aur trade-offs ko sirf 10 × 2 / 5 = 4; chhe hisse judkar 16 + 9 + 20 + 12 + 4 + 10 = 74 bante hain. Is candidate ne design achha kiya lekin costs kam bole, aur score dikhata hai bilkul kahan.
+
+Khud try karo: round 45 ki jagah 60 minute ka hai. Kaun se boxes badhenge, aur kaun se wahi rahenge?
 
 :::answer
-Unit gayab hai. Is lesson mein 200 lookups har minute hain, har ek 1 row, lagbhag 100 bytes, yog 20000 bytes har minute. Slip id 8 bytes aur title 80 bytes isi 100 ke hisse hain. Yeh chhota store hai is assumption pe. Picture, ek deep dive, aur ek trade-off ab bhi baaki hain. 200 akela design nahi hai. 200 per second alag load hota.
+Clarify aur estimate ko 5-5 minute ke aas-paas rakho; woh sawaalon se bandhe hain, ghadi se nahi. Extra 15 minute zyadatar depth aur breadth ko do: high-level design 10 → 15, deep dive 15 → 25, aur trade-offs 5 aur buffer 5 wahi rakho. Yeh hua 5 + 5 + 15 + 25 + 5 + 5 = 60. Har box ko ek-tihaai badhana bhi hisaab se chalta hai, lekin lamba clarify karna aam taur par bhatakta scope hai, behtar scope nahi.
 :::
 
 ## Common mistakes
 
-- Product ke naam se jawab kholna.
-- 200 bolna aur unit nahi bolna. 200 per second aur 200 lookups per minute alag hain.
-- Picture ke bina seedha tool chunna.
-- Ek jawab mein teen deep dive khol dena. 8 bytes aur 80 bytes alag system nahi hain.
-- Trade-off chhod dena.
-- Company trivia poochhna, jaise kis company ne kaun sa tool banaya.
+- Requirements ke hone se pehle product ke naam se shuru karna.
+- Bina units ya assumptions ke numbers dena, jinhe koi check hi na kar sake.
+- Bina API aur bina data model ke boxes banana.
+- Har cheez mein thoda-thoda deep jaana, aur kisi mein poora nahi.
+- Har choice ko muft batana, bina cost ke aur bina us shart ke jo use flip kar de.
+- Buffer ko pehle hi kharch kar dena, phir follow-up aane par close ka time na bachna.
 
 ## Summary
 
-- **Requirements.** Ek reader, ek slip id, aur wapas ek row. Slip 41 isi read ka sample hai. Poori library is scope mein nahi hai.
-- **Estimates.** 200 lookups har minute, 1 row, id 8 bytes, title 80 bytes, lagbhag 100 bytes, yog 20000 bytes har minute.
-- **Picture.** Reader desk ko id deta hai, desk slip store se ek row laata hai. Queue is read mein nahi hai.
-- **Ek deep dive.** Read slip id se hoti hai, title ki poori list scan nahi hoti.
-- **Ek trade-off.** Cache tez hai aur purani title dikha sakti hai. 200 per second is lesson ka load nahi hai.
+- **Order, inventory se bada hai.** Clarify, estimate, picture, deep dive, trade-offs: sequence score hoti hai, product ke naamon ki ginti nahi.
+- **Jawab ko time-box karo.** 45 minute mein: 5 clarify, 5 estimate, 10 high-level, 15 deep dive, 5 trade-offs, 5 buffer.
+- **Numbers units aur assumptions lete hain.** Roz 10 million redirects matlab lagbhag 116 per second, peak factor 3 par lagbhag 350.
+- **Ek deep dive, poora.** Woh hissa chuno jahan correctness ka jaal hai ya hot path hai, aur use failure cases tak le jaao.
+- **Har gain apni cost bolta hai.** Cache, queue, replicas aur shards har ek kuch khareedte hain aur kuch charge karte hain; dono bolo.
+
+Aage ride-hailing case isi framework ko ek mushkil prompt par chalata hai.
 
 ## Practice
 
-1. Candidate kehta hai "Redis lagao, phir Kafka, phir load balancer." Library slip lookup ke liye is jawab ko order mein likho. Product ke naam kahan aate hain?
+1. 45 minute ke round mein aapne clarify aur estimate milakar 18 minute laga diye. Deep dive ko 15, trade-offs ko 5 aur buffer ko 5 chahiye. High-level design ke liye kitna bacha, aur aap kya karoge?
 
 :::answer
-Pehle requirements: ek reader, ek slip id, ek row wapas. Slip 41 isi tarah aati hai. Phir lesson estimates units ke saath: 200 lookups har minute, 1 row, id 8 bytes, title 80 bytes, lagbhag 100 bytes, 20000 bytes har minute. Phir picture: reader, desk, slip store. Phir ek deep dive: read id se. Phir ek trade-off: cache tez hai aur purani ho sakti hai. Product ke naam, agar ab bhi chahiye, trade-off ke baad aate hain, aur sirf us ek kaam ke liye.
+45 − 18 − 15 − 5 − 5 = 2 minute, jo API aur data model ke saath picture banane ke liye kaafi nahi hai. Aap chupchaap tez daudkar nahi, chhota karke bachte ho: API aur data model ek-ek saans mein bolo, sirf main path ke boxes banao, aur zor se kaho ki aap deep dive aur close ko bacha rahe ho. Seekh upar ki taraf hai — clarify aur estimate ka box 10 minute ka hai, aur overrun minute 10 par dikh jaata hai, minute 18 par nahi.
 :::
 
-2. Candidate kehta hai "traffic 200 hai, isliye store bada chahiye." Is lesson mein aap kya bolte ho?
+2. Naya prompt: "File-upload service design karo." Apne pehle teen clarifying sawaal, ek non-functional target jo aap propose karoge, aur out-of-scope list ke do items likho.
 
 :::answer
-200 ki unit nahi hai. Is lesson mein 200 lookups har minute hain, aur har lookup 1 row hai, lagbhag 100 bytes. Yog 20000 bytes har minute hai, jo is assumption pe chhota store hai. 200 per second doosra load hota. 200 bytes traffic hai hi nahi. Aap picture, id wali deep dive, aur cache wala trade-off bhi bolte ho. Yeh figures lesson assumption hain, kisi company ka traffic nahi.
+Ek achha set: file kitni badi ho sakti hai, aur kaun se types allowed hain? Download kaun karega, sirf uploader ya link wala koi bhi? Connection toot jaaye toh upload bacha rehkar resume hona chahiye kya? Propose kiya gaya non-functional target: aam connection par 100 MB file bina restart ke khatm ho, aur poora hua upload kabhi khoye nahi. Is round ke liye out of scope: virus scanning aur thumbnail banana — zor se bole gaye, is note ke saath ki dono upload ke baad background jobs bankar wapas aayenge.
 :::
 
 ## Interview Q&A
 
 :::qa
-Design ka jawab kis order mein dena chahiye?
+System design ka jawab aap kaise structure karte hain?
 ---
-Pehle requirements, taaki pata ho kaun maangta hai aur kya wapas aata hai. Phir estimates, har number ke saath unit. Phir ek box-and-arrow picture. Phir ek deep dive. Phir ek trade-off. Is lesson ki slip lookup mein yeh paanch hisse kaafi hain. 200 lookups har minute, 1 row, 100 bytes, 20000 bytes har minute. Product ka naam is order ko replace nahi karta. Company trivia, jaise kisne kya banaya, jawab mein nahi aati.
+Bolo: "Main pehle requirements clarify karta hoon, functional aur non-functional, saaf out-of-scope list ke saath. Phir units ke saath scale ka estimate lagata hoon, API aur data model ke saath high-level design banata hoon, aur ek mushkil hisse mein deep dive karta hoon. Aakhir mein bottlenecks aur trade-offs bolta hoon, follow-ups ke liye kuch minute buffer rakhkar."
 :::
 
 :::qa
-200 akela estimate kyun nahi hai?
+Interviewer asal mein score kya karta hai?
 ---
-Unit gayab hai. 200 lookups har minute is lesson ka load hai. 200 per second doosra load hota. 200 bytes traffic hai hi nahi. Aap rows bhi bolte ho: har lookup 1 row, slip id 8 bytes, title 80 bytes, lagbhag 100 bytes, yog 20000 bytes har minute. Yeh lesson assumption hai. Kisi company ke dashboard se nahi aaya. Unit badlo to design ka size badal jata hai. Slip 41 bhi isi ek row ki kahani hai.
+Bolo: "Aam signals hain problem framing, quantitative reasoning, requirements se milti architecture, ek hisse mein depth, costs ke saath trade-offs, aur saaf communication. Rubrics company aur level se badalte hain, isliye main inhe signals maanta hoon, fixed form nahi. Product ke naam tab tak kuch nahi kamaate jab tak requirement woh kaam na banaye."
 :::
 
 :::qa
-Deep dive ek hi kyun rakhte ho?
+Interviewer hint de ki aapke design mein khaami hai. Aap kya karoge?
 ---
-Interviewer ek feature deta hai aur dekhta hai ki aap ek faisla gehra kar sakte ho ya nahi. Slip lookup pe deep dive yeh hai ki read id se hoti hai, title scan se nahi. Sharding, queue, aur cache teeno khol doge to koi bhi faisla poora nahi hota. Cache ko trade-off mein rakho, deep dive mein nahi, taaki ek hi nuksan clearly bole. 8 bytes aur 80 bytes row ke hisse hain, alag deep dive nahi.
+Bolo: "Main hint ko is jaankari ki tarah leta hoon ki score kya ho raha hai, hamle ki tarah nahi jisse defend karna hai. Main khaami ko apne shabdon mein dobara bolta hoon, numbers se uska size dekhta hoon, aur design ko dikhte hue badalta hoon. Achhi tarah recover karna aam taur par kabhi push na hone se zyada score karta hai."
 :::
 
 :::qa
-Product ke naam se shuru karna kyun bura hai?
+Ek deep dive ko poora round khaane se kaise rokte hain?
 ---
-Naam requirement chhupa deta hai. "Redis, Kafka, load balancer" se sunne wala yeh nahi jaanta ki aap ek slip id se ek row la rahe ho. Is lesson ki picture reader, desk, aur slip store hai. Queue ek row ki read ka kaam nahi karti. 20000 bytes har minute chhota store hai is assumption pe. Naam tab useful hai jab paanch hisse bol chuke ho aur ek tool us ek kaam pe baitha ho. Kis company ne kaun sa naam banaya, yeh sawal nahi hai.
+Bolo: "Main shuru karne se pehle time-box karta hoon: 45 minute mein deep dive ko lagbhag 15 milte hain, aur main step boundaries par ghadi dekhta hoon. Extra detail zor se park ho jaati hai — time bacha toh wapas aa sakta hoon. Trade-off close ko bachana ek aur detail se zyada zaroori hai."
+:::
+
+:::qa
+Product ke naam aapke jawab mein kab aate hain?
+---
+Bolo: "Kisi step ke aakhir mein, jab kaam tay ho jaaye: estimate kehta hai reads zyada hain, isliye cache fit baithta hai, aur main uski cost ek hi saans mein bolta hoon. Requirements se pehle ka naam chhupata hai ki main problem samjha bhi ya nahi. Tool design ki seva karta hai, ulta nahi."
 :::

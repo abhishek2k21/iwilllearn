@@ -67,9 +67,9 @@ ORDER BY city;
 
 ```output
 city|total_rows|non_null_rows|plates|avg_qty
-Bengaluru|2|2|6|3.0
+Bengaluru|2|2|6|3
 Chennai|3|2|5|2.5
-Pune|1|1|1|1.0
+Pune|1|1|1|1
 ```
 
 Input rows for filtering dosa sales:
@@ -83,6 +83,9 @@ Input rows for filtering dosa sales:
 **Dialect: SQLite** (Query 2: `WHERE` filters before grouping, `HAVING` filters after grouping)
 
 ```sql
+CREATE TABLE sale (id INTEGER PRIMARY KEY, city TEXT NOT NULL, dish_name TEXT NOT NULL, qty INTEGER);
+INSERT INTO sale VALUES (1, 'Chennai', 'dosa', 2), (2, 'Chennai', 'idli', 3), (3, 'Chennai', 'dosa', NULL), (4, 'Bengaluru', 'dosa', 4), (5, 'Bengaluru', 'vada', 2), (6, 'Pune', 'poha', 1);
+
 SELECT city, SUM(qty) AS plates
 FROM sale
 WHERE dish_name = 'dosa'
@@ -113,6 +116,9 @@ Input `sale` rows for counting unique dishes:
 **Dialect: SQLite** (Query 3: `COUNT(dish_name)` vs `COUNT(DISTINCT dish_name)`)
 
 ```sql
+CREATE TABLE sale (id INTEGER PRIMARY KEY, city TEXT NOT NULL, dish_name TEXT NOT NULL, qty INTEGER);
+INSERT INTO sale VALUES (1, 'Chennai', 'dosa', 2), (2, 'Chennai', 'idli', 3), (3, 'Chennai', 'dosa', NULL), (4, 'Bengaluru', 'dosa', 4), (5, 'Bengaluru', 'vada', 2), (6, 'Pune', 'poha', 1);
+
 SELECT city,
        COUNT(dish_name) AS total_orders,
        COUNT(DISTINCT dish_name) AS unique_dishes
@@ -140,6 +146,9 @@ The `dish` table grouped by its primary key `id`:
 **Dialect: SQLite** (Query 4: `GROUP BY` primary key `d.id` — `d.name` and `d.price` are functionally dependent, valid in Postgres, MySQL, and SQLite)
 
 ```sql
+CREATE TABLE sale (id INTEGER PRIMARY KEY, city TEXT NOT NULL, dish_name TEXT NOT NULL, qty INTEGER);
+INSERT INTO sale VALUES (1, 'Chennai', 'dosa', 2), (2, 'Chennai', 'idli', 3), (3, 'Chennai', 'dosa', NULL), (4, 'Bengaluru', 'dosa', 4), (5, 'Bengaluru', 'vada', 2), (6, 'Pune', 'poha', 1);
+
 CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
 INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40);
 

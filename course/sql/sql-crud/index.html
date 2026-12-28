@@ -159,7 +159,10 @@ SELECT id, name, price FROM dish ORDER BY id;</code></pre></figure>
 <p><code>UPDATE</code> se pehle relevant rows:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>40</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: <code>UPDATE</code> — sirf <code>id = 2</code> ki price badalna)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>UPDATE dish SET price = 50 WHERE id = 2;
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90), (6, 'uttapam', 110);
+
+UPDATE dish SET price = 50 WHERE id = 2;
 SELECT id, name, price FROM dish WHERE id IN (1, 2, 3) ORDER BY id;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>id|name|price
@@ -169,7 +172,10 @@ SELECT id, name, price FROM dish WHERE id IN (1, 2, 3) ORDER BY id;</code></pre>
 <p><code>UPSERT</code> se pehle maujooda table:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>50</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr><tr><th scope="row">4</th><td>poha</td><td>45</td></tr><tr><th scope="row">5</th><td>paratha</td><td>90</td></tr><tr><th scope="row">6</th><td>uttapam</td><td>110</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite / PostgreSQL</strong> (Query 3: <code>UPSERT</code> — agar <code>id</code> pehle se hai to update, warna insert; MySQL mein <code>ON DUPLICATE KEY UPDATE</code> use hota hai)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>INSERT INTO dish (id, name, price) VALUES (2, 'idli', 55), (7, 'upma', 60)
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 50), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90), (6, 'uttapam', 110);
+
+INSERT INTO dish (id, name, price) VALUES (2, 'idli', 55), (7, 'upma', 60)
 ON CONFLICT(id) DO UPDATE SET price = excluded.price;
 SELECT id, name, price FROM dish ORDER BY id;</code></pre></figure>
 <p><strong>Expected output</strong></p>
@@ -184,7 +190,10 @@ SELECT id, name, price FROM dish ORDER BY id;</code></pre></figure>
 <p><code>DELETE</code> se pehle table:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>55</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr><tr><th scope="row">4</th><td>poha</td><td>45</td></tr><tr><th scope="row">5</th><td>paratha</td><td>90</td></tr><tr><th scope="row">6</th><td>uttapam</td><td>110</td></tr><tr><th scope="row">7</th><td>upma</td><td>60</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 4: <code>DELETE</code> — <code>id = 4</code> (<code>poha</code>) hatana)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>DELETE FROM dish WHERE id = 4;
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 55), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90), (6, 'uttapam', 110), (7, 'upma', 60);
+
+DELETE FROM dish WHERE id = 4;
 SELECT id, name, price FROM dish ORDER BY id;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>id|name|price
@@ -268,7 +277,10 @@ SELECT id, name, price FROM dish ORDER BY id;</code></pre></figure>
 <p>Relevant rows before the <code>UPDATE</code>:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>40</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: <code>UPDATE</code> — change only the price of <code>id = 2</code>)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>UPDATE dish SET price = 50 WHERE id = 2;
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90), (6, 'uttapam', 110);
+
+UPDATE dish SET price = 50 WHERE id = 2;
 SELECT id, name, price FROM dish WHERE id IN (1, 2, 3) ORDER BY id;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>id|name|price
@@ -278,7 +290,10 @@ SELECT id, name, price FROM dish WHERE id IN (1, 2, 3) ORDER BY id;</code></pre>
 <p>Current table before the <code>UPSERT</code>:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>50</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr><tr><th scope="row">4</th><td>poha</td><td>45</td></tr><tr><th scope="row">5</th><td>paratha</td><td>90</td></tr><tr><th scope="row">6</th><td>uttapam</td><td>110</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite / PostgreSQL</strong> (Query 3: <code>UPSERT</code> — update if <code>id</code> exists, otherwise insert; MySQL uses <code>ON DUPLICATE KEY UPDATE</code>)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>INSERT INTO dish (id, name, price) VALUES (2, 'idli', 55), (7, 'upma', 60)
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 50), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90), (6, 'uttapam', 110);
+
+INSERT INTO dish (id, name, price) VALUES (2, 'idli', 55), (7, 'upma', 60)
 ON CONFLICT(id) DO UPDATE SET price = excluded.price;
 SELECT id, name, price FROM dish ORDER BY id;</code></pre></figure>
 <p><strong>Expected output</strong></p>
@@ -293,7 +308,10 @@ SELECT id, name, price FROM dish ORDER BY id;</code></pre></figure>
 <p>Current table before the <code>DELETE</code>:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>55</td></tr><tr><th scope="row">3</th><td>vada</td><td>50</td></tr><tr><th scope="row">4</th><td>poha</td><td>45</td></tr><tr><th scope="row">5</th><td>paratha</td><td>90</td></tr><tr><th scope="row">6</th><td>uttapam</td><td>110</td></tr><tr><th scope="row">7</th><td>upma</td><td>60</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 4: <code>DELETE</code> — remove <code>id = 4</code> (<code>poha</code>))</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>DELETE FROM dish WHERE id = 4;
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 55), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90), (6, 'uttapam', 110), (7, 'upma', 60);
+
+DELETE FROM dish WHERE id = 4;
 SELECT id, name, price FROM dish ORDER BY id;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>id|name|price

@@ -1,149 +1,227 @@
 ---
-title: Trade-offs
+title: "Trade-offs"
 slug: trade-offs
 section: system-design
-description: "80 cache hits (2 ms) + 20 misses (40 ms) total 960 ms vs 4,000 ms uncached, trading 3,040 ms savings against stale reads inside a 30s TTL."
-tags: [trade-off, cache, latency]
-code: none
+description: "A decision framework for gain vs loss: latency, consistency, cost, and complexity axes, reversible vs one-way decisions, with cache math (960 ms vs 4,000 ms)."
+tags: ["trade-off","decision","latency","consistency"]
+code: java
 ---
 
 ## Why it matters
 
-Every architecture choice improves one property while degrading another. In a system design interview, naming only the upside ("caching makes it faster") signals an incomplete answer—you must quantify both the **gain** and the **loss**, and state the condition under which each side wins. Under this lesson's baseline—`100` sequential read units where an origin call takes `40 ms` and a cache hit takes `2 ms`—an `80%` hit rate (`80` hits, `20` misses) drops total time from `4,000 ms` to `960 ms`, at the cost of serving potentially stale data while a read at `age = 10 s` sits inside a `30 s` TTL.
+The gali shortcut saves ten minutes, but in the rain it turns to mud and your shoes pay. The main road is slower and always dry. Neither route is "better"; each trades time against risk, and the right choice depends on the day. System design choices work the same way, except the price is paid in stale data, money, or 3 a.m. pages.
+
+Without this frame, answers sound like advertising: "caching makes it faster." With it, you state the gain, the loss, and the condition that flips the answer, which is what interviewers actually score. Where you'll see this in a real job: every design review, where someone must say what the team is giving up.
 
 ## Definition
 
-A trade-off pairs a measurable gain with an explicit failure or staleness cost:
+A trade-off is a choice where improving one property worsens another, so you pick based on what your workload values most.
 
-- **Latency vs. freshness (caching):** Serving from a cache cuts read time (`2 ms` vs. `40 ms`), but any read with `age < ttl` (`10 s < 30 s`) can return stale data if the origin changed after the cache filled.
-- **Read scaling vs. replication lag:** Adding read replicas increases read throughput, while asynchronous replication introduces replica lag where a user may not immediately see their own write.
-- **Write scaling vs. cross-shard queries:** Sharding shrinks per-node data, while queries lacking the shard key must scatter-gather across shards.
-- **Burst absorption vs. queue wait:** Queuing absorbs spikes without dropping requests, while tail requests wait in the buffer.
+The axes you trade on most often: latency (how fast one request feels), throughput (how many per second), consistency or freshness (how current the data is), availability (whether it answers at all), durability (whether acknowledged data can be lost), cost (machines and money), and complexity (how hard it is to build and operate). A good answer names at least two axes and puts a number on each side.
+
+Tiny example: caching a menu cuts a read from 40 ms to 2 ms, and in exchange a reader can see a price up to 30 seconds old. Fast, but possibly stale: that sentence is a trade-off.
+
+### Classic trade-offs, one table
+
+| Choice | You gain | You lose | Pick it when |
+| --- | --- | --- | --- |
+| Cache with a TTL | Latency and database load drop | Freshness: stale reads inside the TTL | Data changes slowly and staleness is tolerable, like menus |
+| Read replicas (async) | Read throughput, analytics isolation | Read-your-own-write: replica lag shows old data | Reads dominate and brief lag is acceptable |
+| Sharding by a key | Write and storage scale per node | Queries without the key scatter across shards; joins get hard | One database no longer fits the data or write rate |
+| Queue between services | Bursts are absorbed, producers stay fast | The work happens later; ordering and duplicates need handling | The result is not needed in the same request |
+| Database index | Reads on that column get fast | Writes slow down and storage grows | That column is read often, written rarely |
+| Denormalizing data | One read returns everything, no join | Updates must touch copies; copies can disagree | Read shape is fixed and reads vastly outnumber writes |
+| Synchronous call | Simple flow, immediate answer | Caller waits; callee failure becomes caller failure | The answer is needed now and the callee is reliable |
+
+Which one should you pick? None of these is good or bad alone. The workload decides: how stale may data be, how much load, how much money, how big the team.
+
+### A decision framework you can reuse
+
+1. State the requirement with a number: "menu may be 30 seconds stale; seat status may not be stale at all."
+2. List two or three real options, including doing nothing.
+3. For each option, write the gain and the loss on the axes that matter, with numbers where you can.
+4. Ask how each option fails: what breaks, who notices, how you recover.
+5. Decide, and write the revisit trigger: "if hit rate drops below 50% or staleness complaints appear, we revisit."
+
+Step 5 is what juniors skip. A trade-off is a bet on today's workload; the trigger says when the bet expires.
+
+### Reversible vs one-way decisions
+
+Some decisions are two-way doors: cheap to reverse. A cache TTL, a replica count, a feature flag, an instance size. Decide these fast, measure, adjust. Spending a week debating a TTL is itself a bad trade.
+
+Others are one-way doors: reversing them is slow or painful. A public API shape clients already depend on, a shard key baked into stored data, the consistency promise made for money movement, a data format written by a million rows. These deserve slow thought, a written note, and sometimes a prototype, because the cost of being wrong is a migration, not a config change.
+
+Honesty note: few decisions are literally irreversible. "One-way" means reversal cost is high enough that you should decide as if it were permanent.
+
+### Cost and complexity are axes, not afterthoughts
+
+Every option also spends money and team attention. Three replicas triple that database bill. A queue adds a system to monitor, back up, and debug at night. A design that saves 20 ms but needs a specialist to operate may be a net loss for a small team. In interviews, naming the operational cost ("one more system to run") signals senior thinking, as long as you also say when it is worth paying.
+
+### Failure modes and their mitigations
+
+Optimizing the wrong axis. Shaving latency on a report nobody waits for, while the checkout path times out. Mitigation: tie every optimization to a stated requirement and a number.
+
+Premature trade. Adding sharding or a queue before the load exists, paying complexity for a problem you may never have. Mitigation: prefer the reversible, simpler option until measurement says otherwise.
+
+A one-way door treated as two-way. Picking a shard key or public API casually, then paying a migration. Mitigation: slow down exactly where reversal is expensive; write the decision and its reason down.
+
+Hidden cost. The gain is measured, the loss is not: cache hit rate celebrated, stale-price complaints uncounted. Mitigation: measure both sides after shipping, not only the side you optimized.
+
+The trade flips at scale. What was right at 100 req/s (one database, no cache) is wrong at 10,000, and the reverse also happens. Mitigation: the revisit trigger from the framework, checked when load or team size changes.
 
 ## Example
 
-In an interview, walk through **brute**, **better**, and **optimal**:
+### Estimation: the cache trade in numbers
 
-- **Brute:** Route `100%` of reads directly to the origin database (`100 × 40 ms = 4,000 ms` total read work). Every response is `100%` fresh, but the origin melts under read-heavy traffic such as product catalogs or menus.
-- **Better:** Add a cache with a long static TTL (`300 s`) on every endpoint without distinguishing staleness tolerance. Latency drops dramatically, but placing a seat lock or fee balance behind a `300 s` cache causes double-selling and wrong charges.
-- **Optimal:** Apply **selective caching with bounded TTLs and explicit invalidation**—cache stale-tolerant reads (menus, profiles) with a `30 s` TTL (`80` hits × `2 ms` + `20` misses × `40 ms` = `960 ms`, saving `3,040 ms`), while routing freshness-critical reads (seat locks, payment balances) straight to the authoritative origin.
+Take 100 sequential reads. An origin read takes 40 ms; a cache hit takes 2 ms. No cache: 100 x 40 = 4,000 ms total read work. At an 80% hit rate: 80 x 2 + 20 x 40 = 160 + 800 = 960 ms, saving 3,040 ms. At 50%: 50 x 2 + 50 x 40 = 2,100 ms. Note what this number is: total work across 100 reads, not one user's wait. One user sees 2 ms on a hit or 40 ms on a miss; the average at 80% is 9.6 ms.
 
-:::diagram
-title: Cache hits skip the origin shelf while misses pay the origin cost
-caption: Readers check the fast counter list first (2 ms). An 80% hit rate skips the 40 ms origin shelf, trading 3,040 ms in total latency savings for potential staleness inside the 30s TTL.
-lane: reader | cache counter (2 ms) | origin shelf (40 ms)
-:::
+The loss side: with a 30-second TTL, a read arriving 10 seconds after the entry was cached is inside the TTL (10 < 30), so it is served from cache and can be up to 30 seconds stale. At age 30 or more, the entry expires and the read goes back to the origin.
 
-Here is the HTTP `Cache-Control` contract, JSON freshness telemetry, and cache policy YAML:
+### Scoring the decision in code
 
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-Cache-Control: public, max-age=30, stale-while-revalidate=5
-Age: 10
-X-Cache: HIT
-```
+The same two options, cache or no cache, scored under two workloads. Scores are judgement inputs from 0 to 10; the weights are the workload talking. Guess first: does the winner change between the menu and the seat lock?
 
-```json
-{
-  "resource": "campus_menu",
-  "ttl_sec": 30,
-  "age_sec": 10,
-  "is_within_ttl": true,
-  "may_be_stale": true,
-  "latency_ms": 2
+```java TradeoffDemo.java run
+// Same options, different weights: the workload flips the decision.
+public class TradeoffDemo {
+    static double score(double wLatency, double wFresh, double wCost,
+                        int latency, int fresh, int cost) {
+        return wLatency * latency + wFresh * fresh + wCost * cost;
+    }
+
+    public static void main(String[] args) {
+        int reads = 100, hitMs = 2, missMs = 40;
+        for (int hitRate : new int[]{0, 50, 80, 95}) {
+            int hits = reads * hitRate / 100;
+            int total = hits * hitMs + (reads - hits) * missMs;
+            System.out.println("hit rate " + hitRate + "% -> total " + total + " ms");
+        }
+        // Cache scores: latency 9, freshness 5, cost 7.
+        // No cache:     latency 4, freshness 10, cost 9.
+        System.out.printf("menu (latency-heavy): cache %.1f vs no cache %.1f%n",
+                score(0.5, 0.2, 0.3, 9, 5, 7), score(0.5, 0.2, 0.3, 4, 10, 9));
+        System.out.printf("seat lock (freshness-heavy): cache %.1f vs no cache %.1f%n",
+                score(0.2, 0.7, 0.1, 9, 5, 7), score(0.2, 0.7, 0.1, 4, 10, 9));
+    }
 }
 ```
 
-```yaml
-caching_tradeoff_policy:
-  menu_catalog:
-    mode: cache_aside
-    ttl_sec: 30 # 10s age is valid (stale-tolerant)
-    expected_hit_rate: 0.80
-  seat_lock_and_fee:
-    mode: bypass_cache
-    ttl_sec: 0 # must read authoritative origin (40 ms)
+**Expected output**
+
+```output
+hit rate 0% -> total 4000 ms
+hit rate 50% -> total 2100 ms
+hit rate 80% -> total 960 ms
+hit rate 95% -> total 390 ms
+menu (latency-heavy): cache 7.6 vs no cache 6.7
+seat lock (freshness-heavy): cache 6.0 vs no cache 8.7
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Uncached origin baseline | `100` reads × `40 ms` origin | `4,000 ms` total, `0 s` staleness |
-| 80% cache hit workload | `80 × 2 ms` + `20 × 40 ms` | `960 ms` total (`3,040 ms` saved) |
-| 50% cache hit workload | `50 × 2 ms` + `50 × 40 ms` | `2,100 ms` total (`1,900 ms` saved) |
-| Freshness window (`age = 10 s`) | `ttl = 30 s`, `age < ttl` (`10 < 30`) | Cache HIT (`1` = potentially stale) |
-| Expired entry (`age = 30 s`) | `ttl = 30 s`, `age < ttl` (`30 < 30` false) | Cache MISS (`0` = re-fetch origin) |
+The second program prices an index the same way: it saves 20 ms per read and costs 0.5 ms per write, at 1,000 writes per second. Guess where it stops paying.
+
+```java IndexTradeoffDemo.java run
+// An index trades write cost for read speed; volume decides.
+public class IndexTradeoffDemo {
+    public static void main(String[] args) {
+        int writesPerSec = 1000;
+        double writeCostMs = 0.5;   // extra cost per write
+        double readSavingMs = 20;   // saved per read
+        for (int readsPerSec : new int[]{50, 10}) {
+            double saved = readsPerSec * readSavingMs;
+            double paid = writesPerSec * writeCostMs;
+            System.out.printf("reads %d/s: saved %.0f ms/s, paid %.0f ms/s, net %+.0f ms/s%n",
+                    readsPerSec, saved, paid, saved - paid);
+        }
+    }
+}
+```
+
+**Expected output**
+
+```output
+reads 50/s: saved 1000 ms/s, paid 500 ms/s, net +500 ms/s
+reads 10/s: saved 200 ms/s, paid 500 ms/s, net -300 ms/s
+```
 
 ## Dry run
 
-Trace `100` sequential read requests and a single `Age: 10` check under a `30`-second TTL. Without a cache, all `100` requests hit the origin at `40 ms` each (`100 × 40 = 4,000 ms`). With caching at an `80%` hit rate, `80` requests hit the cache (`80 × 2 = 160 ms`) and `20` miss and hit the origin (`20 × 40 = 800 ms`), summing to `160 + 800 = 960 ms`—a `3,040 ms` reduction. (If the hit rate drops to `50%`, `50 × 2 + 50 × 40 = 2,100 ms`.) Now inspect a single hit arriving `10` seconds after the key was cached (`ttl = 30 s`). Since `10 < 30` is true (`1`), the cache serves the value in `2 ms` without calling the origin, meaning the caller accepts up to `30` seconds of staleness. Once `age` reaches `30` or `31`, `age < ttl` is false (`0`), so the cache treats it as a miss and refreshes from the origin in `40 ms`.
+The latency loop first: at 0% hits, all 100 reads pay 40 ms, total 4,000. At 80%, hits are 80, so 80 x 2 = 160 plus 20 misses x 40 = 800, total 960. At 95%, 95 x 2 = 190 plus 5 x 40 = 200, total 390: the last misses dominate, which is why hit-rate drops near the top hurt. Then the scoring: for the menu, weights favor latency (0.5), so cache scores 0.5x9 + 0.2x5 + 0.3x7 = 4.5 + 1.0 + 2.1 = 7.6 against no-cache 2.0 + 2.0 + 2.7 = 6.7, and cache wins. For the seat lock, freshness weight is 0.7, so cache scores 1.8 + 3.5 + 0.7 = 6.0 against 0.8 + 7.0 + 0.9 = 8.7, and no-cache wins. Nothing about the technology changed; the weights, meaning the requirement, flipped the answer. The scores themselves are judgement, not measurement: the code only makes the judgement explicit and comparable. The index program is the same shape: at 50 reads per second it saves 50 x 20 = 1,000 ms/s and pays 1,000 x 0.5 = 500 ms/s, net +500; at 10 reads it saves only 200 and still pays 500, net -300. Same index, opposite verdict, because volume changed.
 
 ## Common mistakes
 
-- Pitching caching as pure upside ("reduces latency from `4,000 ms` to `960 ms`") without mentioning the `30 s` staleness window.
-- Reading `960 ms` as a single user's wall-clock wait rather than the cumulative read time across `100` requests in this model.
-- Memorizing `960 ms` without remembering the inputs (`80` hits × `2 ms` + `20` misses × `40 ms`); changing hit rate to `50/50` changes the total to `2,100 ms`.
-- Putting strong-consistency data (seat locks, account balances, fees) behind a `30 s` TTL cache just to chase higher hit rates.
-- Shortening TTL to `1 s` without realizing misses rise, pushing total latency back toward `4,000 ms` and loading the origin.
+- Naming only the upside: "cache makes it faster," with no staleness window mentioned.
+- Reading 960 ms as one user's wait; it is total work over 100 reads, average 9.6 ms each.
+- Caching freshness-critical data (seat locks, balances) to chase hit rate.
+- Debating a reversible choice (a TTL) for days while rushing a one-way one (a shard key).
+- Adding replicas, queues, or shards before the load exists, paying complexity early.
+- Never revisiting: the workload changed, the old trade stayed.
 
 ## Summary
 
-- **Quantify both sides:** An `80%` hit rate cuts `100`-request read time from `4,000 ms` to `960 ms` (`3,040 ms` saved), while reads at `age = 10 s < 30 s` TTL can be stale.
-- **Inputs drive math:** At `50` hits and `50` misses, total time rises to `2,100 ms`; always state hit rate, hit latency, and miss latency.
-- **TTL boundary:** At `age = 10 s` (`< 30 s`), the cache serves (`1`); at `age >= 30 s`, the entry expires (`0`) and fetches fresh origin data.
-- **Workload fit:** Cache stale-tolerant reads like menus or catalogs (`2 ms`), and bypass cache for seat locks or fees (`40 ms`).
-- **Universal pattern:** Every distributed choice—replicas (throughput vs. lag), shards (scale vs. joins), queues (bursts vs. wait)—carries an explicit trade-off.
+- **Gain, loss, condition.** A trade-off answer states what improves, what worsens, and when each side wins, with numbers.
+- **Axes.** Latency, throughput, freshness, availability, durability, cost, and complexity are the currencies; the workload sets the exchange rate.
+- **Framework.** Requirement with a number, real options, gain and loss per option, failure case, decision plus revisit trigger.
+- **Door type sets speed.** Reversible decisions (TTL, replica count) go fast; one-way ones (public API, shard key) get slow thought.
+- **Same tech, opposite answers.** Cache wins for the menu (7.6 vs 6.7) and loses for the seat lock (6.0 vs 8.7) because the weights differ.
+
+Next, the api-design chapter applies this thinking to the contract clients depend on, where changes are hardest to reverse.
 
 ## Practice
 
-1. If a cache hit takes `2 ms`, an origin miss takes `40 ms`, and `100` requests have a `50%` hit rate (`50` hits, `50` misses), what is the total latency compared to uncached?
+1. A cache hit takes 3 ms, an origin miss 50 ms. For 200 reads at a 90% hit rate, what is the total read work, and what is it with no cache?
 
 :::answer
-Cached total is `50 × 2 + 50 × 40 = 100 + 2,000 = 2,100 ms`, compared to `4,000 ms` uncached—saving `1,900 ms` (less than the `3,040 ms` saved at an `80%` hit rate).
+Hits are 180, misses 20. Total: 180 x 3 + 20 x 50 = 540 + 1,000 = 1,540 ms. No cache: 200 x 50 = 10,000 ms. The saving is 8,460 ms of total work; one user still sees either 3 ms or 50 ms, average 7.7 ms.
 :::
 
-2. With `TTL = 30` seconds, does a read at `age = 30` seconds count as a valid cache hit or a miss?
+2. Classify each decision as two-way or one-way, with one line each: cache TTL of 60 seconds; the shard key for user data; adding a read replica; the public API's field names.
 
 :::answer
-A miss (`30 < 30` is false). Once age reaches or exceeds the `30`-second TTL, the cached copy is expired and the request falls back to the origin.
+TTL: two-way, a config change. Shard key: one-way, changing it means moving stored data. Read replica: two-way, add or remove it as load changes. Public API field names: one-way, clients already depend on them, so renaming breaks them.
 :::
 
-3. Why shouldn't a ticket-booking seat lock use a `30`-second TTL cache?
+3. A table gets 1,000 writes per second and 50 reads per second on a column. A teammate wants an index on that column "for speed." Use the trade-off frame to respond.
 
 :::answer
-A seat lock requires real-time accuracy. Serving a `10`-second-old cached `AVAILABLE` status (`2 ms`) lets two buyers claim the same seat, causing a double-sell whose cost far outweighs `38 ms` of saved read latency.
+Gain: 50 reads per second get faster. Loss: every one of the 1,000 writes per second must also update the index, plus storage grows. With writes outnumbering reads 20 to 1, the loss likely outweighs the gain unless those reads are on a critical path with a latency requirement. Ask for the read latency number first; that requirement decides.
+:::
+
+4. Your team added a queue to absorb bursts. Name the gain, two losses, and a revisit trigger.
+
+:::answer
+Gain: producers stay fast during spikes and work is not dropped. Losses: results arrive later, so users may not see their change immediately; and the queue is one more system to monitor, with duplicates and ordering to handle. Revisit trigger: if queue wait regularly exceeds the freshness the product promises, or bursts stop happening, re-examine whether the queue still pays.
 :::
 
 ## Interview Q&A
 
 :::qa
-How should you state a trade-off clearly in a system design interview?
+How do you state a trade-off clearly in an interview?
 ---
-State what you gain, what you lose, and a concrete metric for each: "Adding a `30 s` cache cuts `100`-request read cost from `4,000 ms` to `960 ms` at an `80%` hit rate, at the cost of serving up to `30 s` stale data for reads inside the TTL."
+Say: "I name the gain, the loss, and a number for each. Caching the menu at an 80% hit rate cuts 100 reads from 4,000 ms to 960 ms of total work. In exchange, reads can be up to 30 seconds stale, which is fine for a menu and not for a seat lock."
 :::
 
 :::qa
-What happens to origin load and total latency if you shrink the TTL from 30 seconds to 5 seconds?
+When is caching the wrong choice?
 ---
-Freshness improves (max staleness drops from `30 s` to `5 s`), but cache misses increase (say from `20` to `50` out of `100`), raising total latency from `960 ms` to `2,100 ms` and increasing origin database load.
+Say: "When freshness matters more than latency: seat locks, balances, anything where a stale answer causes a wrong action. Also when the hit rate would be low, because then you pay the complexity and staleness for little speed. I cache stale-tolerant, read-heavy data first."
 :::
 
 :::qa
-How can you get both low latency and high freshness without waiting for a 30s TTL to expire?
+What is a one-way door decision? Give an example.
 ---
-Use active cache invalidation (delete or update the cache key on every origin write) alongside a safety TTL (`30 s`), or use `stale-while-revalidate` so callers get `2 ms` responses while a background fetch refreshes the key.
+Say: "A decision that is expensive to reverse, so I decide slowly. A shard key or a public API shape is one-way because changing it means migrating data or breaking clients. A cache TTL is two-way, so I decide it fast and adjust from measurement."
 :::
 
 :::qa
-Give another example of a system design trade-off besides caching.
+Give a trade-off that is not caching.
 ---
-Asynchronous read replicas increase read throughput and isolate analytics from the primary, at the cost of replication lag where a user who just updated their profile might briefly read old data (mitigated by read-your-own-writes routing).
+Say: "Async read replicas raise read throughput and isolate analytics from the primary. The cost is replication lag, so a user may briefly not see their own write. If that matters, I route that user's reads to the primary for a short window."
 :::
 
 :::qa
-Why does `80 * 2 + 20 * 40 = 960 ms` not represent one user's single-request latency?
+How do cost and complexity enter your decision?
 ---
-`960 ms` is the sum across `100` requests (`80` fast `2 ms` hits + `20` slower `40 ms` misses). An individual user sees either `2 ms` on a hit or `40 ms` on a miss—an average of `9.6 ms` per request.
+Say: "Every option spends money and team attention, not just milliseconds. Three replicas triple that bill, and a queue is one more system to run at night. For a small team I prefer the simpler option until measurement shows the load needs more."
 :::
 
 ## Problems

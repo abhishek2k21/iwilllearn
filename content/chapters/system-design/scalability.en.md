@@ -2,152 +2,236 @@
 title: "Scalability"
 slug: scalability
 section: system-design
-description: "One vertical machine caps at 800 req/s (shortfall 1,700 vs 2,500), while 7 stateless horizontal nodes at 400 req/s each cover 2,500 with failover."
-tags: [scalability, vertical, horizontal]
-code: none
+description: "Vertical vs horizontal scaling, stateless nodes, the database bottleneck, and Amdahl's law: 7 nodes of 400 req/s cover 2,500 req/s, 8 with N+1."
+tags: ["scalability","vertical","horizontal","stateless"]
+code: java
 ---
 
 ## Why it matters
 
-As user traffic grows, a single server eventually hits its CPU, memory, or network ceiling. In this lesson's baseline, one machine handles `800` orders/sec, while peak load demands `2,500` orders/sec—a shortfall of `1,700` orders/sec. In a system design interview, you must explain why buying one larger box hits a hardware and availability wall, and how **horizontal scaling** with **stateless nodes** and a **load balancer** covers `2,500` orders/sec using `ceil(2500 / 400) = 7` machines. Those throughput figures are lesson assumptions to compare scaling shapes, not a vendor benchmark.
+One big counter, or many small counters? A shop with one counter can buy a bigger counter, but the queue still waits for one person. Opening more counters helps only if any customer can go to any counter, which means the customer's file cannot sit on one counter; it must live in a shared cupboard behind them. Scaling a server is the same choice, with the same condition.
+
+Without this idea, you keep buying a bigger machine until hardware, price, or one crash stops you. With it, you add machines and keep serving when one dies. The interviewer wants the numbers and the condition: how many machines, and what must be true for adding machines to help. Where you'll see this in a real job: every service that outgrows its first server.
 
 ## Definition
 
-Scalability is a system's ability to handle growing load without degrading latency or availability:
+Scalability is a system's ability to handle growing load by adding resources, without latency or availability collapsing.
 
-- **Vertical scaling (scale-up):** Adds more CPU, RAM, or faster NVMe storage to a single node. The request path stays simple, but hardware hits a hard ceiling, costs grow super-linearly, and a single crash causes `100%` downtime.
-- **Horizontal scaling (scale-out):** Runs identical stateless replicas behind a load balancer. Each added machine contributes `P` units of capacity (`400` orders/sec here). To serve `N = 2,500` orders/sec, you need `ceil(N / P) = ceil(2500 / 400) = 7` machines (`6` machines only handle `2,400`, leaving `100` dropped).
-- **Stateless requirement:** Horizontal scaling only works if no node holds exclusive user state in local RAM; shared state lives in an external database or cache so any healthy replica can serve any request.
+Vertical scaling (scale-up) makes one machine bigger: more CPU, more RAM, faster disk. Horizontal scaling (scale-out) adds more machines of the same size, and a load balancer spreads requests across them. A node is stateless when it keeps no user data in its own memory between requests, so any node can serve any request; shared state lives in a database or cache behind them.
+
+Tiny example: peak load is 2,500 requests per second and one node handles 400. You need ceil(2500 / 400) = 7 nodes, because 6 nodes give only 2,400.
+
+### Vertical vs horizontal, one table
+
+| Row | Vertical (scale-up) | Horizontal (scale-out) |
+| --- | --- | --- |
+| How it works | One machine gets more CPU, RAM, disk. | More identical machines behind a load balancer. |
+| Ceiling | The biggest machine that exists; then you are stuck. | No fixed ceiling in theory, but coordination and the shared database become the limit. |
+| Failure | That one machine dies, everything is down. | One node dies, the rest keep serving at reduced capacity. |
+| Cost shape | Price often grows faster than size; the top sizes cost a lot per unit. | Many small machines, pay per machine; plus load balancer and network cost. |
+| Complexity | Almost none: one program, one machine. | Real: stateless design, health checks, deploys across a fleet. |
+| When to use | Load fits one machine, or the workload is hard to split, like one primary database. | Load outgrows one machine, or you need to survive a node failure. |
+
+Which one should you pick? Start vertical while one machine honestly fits, because it is simpler. Go horizontal when you hit the ceiling or cannot afford one machine being a single point of failure.
+
+### Statelessness is the price of horizontal
+
+Horizontal scaling works only if requests are interchangeable. If login sessions live in node A's memory, a request routed to node B looks logged out. The fix is to move state out: sessions in a shared cache or database, or inside a signed token the client carries. Then the load balancer can send any request to any healthy node, and a node can die or be replaced without losing user data.
+
+Sticky sessions (always routing one user to the same node) look like a fix but are not: load becomes uneven, and when that node dies, its users still lose their sessions. Treat stickiness as a temporary patch, not a design.
+
+### The database becomes the next bottleneck
+
+Scaling the app tier moves the pressure; it does not remove it. If each request runs one database query, 10 app nodes at 400 req/s can offer 4,000 queries per second, but a database that caps at 3,000 qps still caps the whole system at 3,000. The real capacity is the minimum of the tiers, not the sum of the app nodes.
+
+Connection count is the same trap in another form: 20 nodes with a pool of 50 connections each try to open 1,000 connections, which can exceed what the database accepts. Fixes, in rough order: cache hot reads, pool connections sensibly, add read replicas for read-heavy load, and only then shard (you will learn these in the caching, databases-replication, and sharding chapters).
+
+### Amdahl's law and coordination overhead
+
+Adding nodes never gives perfectly linear speedup, because part of the work does not parallelize: a database lock, a single primary writer, a serial step in the request. Amdahl's law says if a fraction s of the work is serial, speedup with N workers is 1 / (s + (1 - s) / N), and even infinite workers cap at 1 / s. With 10% serial work, 10 workers give about 5.26x, 100 workers about 9.17x, and the ceiling is 10x. The last nodes buy very little.
+
+Coordination also costs: the load balancer hop, health checks, retries, and every node talking to the same database. Past some point, each new node adds overhead and contention faster than capacity, and total throughput can flatten or even fall. So "just add nodes" is true only while the shared parts keep up; say that honestly in an interview.
+
+### Failure modes and their mitigations
+
+A node dies at peak. With exactly 7 nodes for 2,500 req/s, losing one drops capacity to 2,400, so 100 req/s queue or fail. Mitigation: run N+1, meaning 8 nodes, so one failure still leaves 2,800; the load balancer's health checks stop traffic to the dead node within seconds.
+
+State pinned to a node. Sessions or uploaded files in local memory or disk break when routing changes or the node is replaced. Mitigation: externalize state to a database, cache, or object storage; keep local disk for disposable data only.
+
+The shared database saturates. App nodes idle while queries queue at the database. Mitigation: measure which tier is the minimum first, then cache, pool, replicate reads, or shard, in that order of effort.
+
+Autoscaling reacts too slowly. New nodes take time to start and warm up, so a sudden spike hits the old fleet. Mitigation: keep headroom, scale on an early signal, and shed or queue excess load instead of letting every request time out.
+
+Retry storms. When a tier slows down, clients retry, multiplying the load that caused the slowdown. Mitigation: bounded retries with backoff and jitter (you will learn this in the retries-and-backoff chapter).
 
 ## Example
 
-In an interview, walk through **brute**, **better**, and **optimal**:
+### Estimation: sizing the fleet
 
-- **Brute:** Upgrade the single monolith box vertically to handle `800` orders/sec and hope traffic stays below `2,500`. Even if a larger instance exists, it still leaves a `1,700` orders/sec shortfall or creates a single point of failure during restarts and hardware faults.
-- **Better:** Deploy `6` horizontal replicas behind a load balancer without checking capacity math or health checks. `6 × 400 = 2,400` orders/sec still leaves `100` orders/sec unserved at peak, and any stateful in-memory session pins users to dying nodes.
-- **Optimal:** Run `7` stateless replicas (`7 × 400 = 2,800` orders/sec capacity, giving `300` orders/sec headroom) behind a Layer-7 load balancer with `/healthz` probes, externalized session/order state in PostgreSQL/Redis, and `N+1` redundancy so losing one node drops capacity to `2,400` while autoscaling provisions a replacement.
+Peak is 2,500 req/s; one node serves 400 req/s. Nodes needed: ceil(2500 / 400) = ceil(6.25) = 7, giving 2,800 req/s and 300 req/s of headroom. Rounding down to 6 gives 2,400, which is 100 short at peak. For N+1, run 8: one node can die and the remaining 7 still give 2,800.
 
-:::diagram
-title: Load balancer distributes requests across stateless horizontal nodes
-caption: Clients hit the load balancer, which routes traffic across stateless app A and app B backed by a shared database, avoiding the single-node vertical ceiling.
-lane: clients | load balancer | app A | shared db
-lane: load balancer | app B | shared db
-:::
+A single vertical machine in this lesson caps at 800 req/s, leaving a shortfall of 2,500 - 800 = 1,700 req/s. These are lesson numbers for comparing shapes, not a benchmark of any real machine.
 
-Here is the Kubernetes HorizontalPodAutoscaler spec, health-check HTTP contract, and load balancer target group config:
+### Capacity and Amdahl in code
 
-```http
-GET /healthz HTTP/1.1
-Host: orders-api.internal
-```
+Guess first: with 10% serial work, what speedup do 100 workers give: near 100x, or near 10x?
 
-```json
-{
-  "status": "ok",
-  "node": "orders-pod-07",
-  "db_pool": "healthy",
-  "inflight_requests": 42
+```java ScalabilityDemo.java run
+// Fleet sizing, N+1, database cap, and Amdahl speedup.
+public class ScalabilityDemo {
+    static int ceilDiv(int n, int p) {
+        return (n + p - 1) / p;
+    }
+
+    public static void main(String[] args) {
+        int peak = 2500;
+        int perNode = 400;
+        int nodes = ceilDiv(peak, perNode);
+        System.out.println("peak " + peak + " req/s, per node " + perNode);
+        System.out.println("nodes needed: " + nodes + " -> capacity " + nodes * perNode);
+        System.out.println("one node down: " + (nodes - 1) * perNode
+                + " (short " + (peak - (nodes - 1) * perNode) + ")");
+        System.out.println("N+1 fleet: " + (nodes + 1) + " nodes, one down still " + nodes * perNode);
+        int dbCap = 3000;
+        System.out.println("10 app nodes offer " + 10 * perNode + ", db cap " + dbCap
+                + ", real cap " + Math.min(10 * perNode, dbCap));
+        double serial = 0.10;
+        for (int n : new int[]{1, 2, 5, 10, 100}) {
+            double speedup = 1.0 / (serial + (1 - serial) / n);
+            System.out.printf("workers %d -> speedup %.2fx%n", n, speedup);
+        }
+    }
 }
 ```
 
-```yaml
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: orders-api-hpa
-spec:
-  scaleTargetRef:
-    kind: Deployment
-    name: orders-api
-  minReplicas: 7
-  maxReplicas: 16
-  metrics:
-    - type: Resource
-      resource:
-        name: cpu
-        target:
-          type: Utilization
-          averageUtilization: 70
+**Expected output**
+
+```output
+peak 2500 req/s, per node 400
+nodes needed: 7 -> capacity 2800
+one node down: 2400 (short 100)
+N+1 fleet: 8 nodes, one down still 2800
+10 app nodes offer 4000, db cap 3000, real cap 3000
+workers 1 -> speedup 1.00x
+workers 2 -> speedup 1.82x
+workers 5 -> speedup 3.57x
+workers 10 -> speedup 5.26x
+workers 100 -> speedup 9.17x
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Vertical shortfall | Target `2,500/s`, single node max `800/s` | `1,700/s` shortfall (`68%` unserved) |
-| Under-provisioned fleet | `6` nodes × `400/s` per node | `2,400/s` (`100/s` overflow dropped) |
-| Required horizontal fleet | `ceil(2500 / 400)` | `7` nodes (`2,800/s`, `+300/s` headroom) |
-| Single-node failure (`N-1`) | `1` of `7` nodes crashes (`6` left) | `2,400/s` (`96%` capacity survives) |
-| Load balancer hop overhead | L7 ALB + `/healthz` every `10 s` | `~1–2 ms` added latency, `0` single-node SPOF |
+The second program shows why local sessions break horizontal scaling, and what a shared store fixes.
+
+```java StatelessDemo.java run
+import java.util.HashMap;
+import java.util.Map;
+
+// Local session state pins a user to one node; shared state does not.
+public class StatelessDemo {
+    public static void main(String[] args) {
+        Map<String, String> nodeA = new HashMap<>();
+        Map<String, String> nodeB = new HashMap<>();
+        nodeA.put("session:7", "Abhishek");
+        System.out.println("local state, node A sees: " + nodeA.get("session:7"));
+        System.out.println("local state, node B sees: " + nodeB.get("session:7"));
+
+        Map<String, String> shared = new HashMap<>();
+        shared.put("session:7", "Abhishek");
+        System.out.println("shared state, node A sees: " + shared.get("session:7"));
+        System.out.println("shared state, node B sees: " + shared.get("session:7"));
+    }
+}
+```
+
+**Expected output**
+
+```output
+local state, node A sees: Abhishek
+local state, node B sees: null
+shared state, node A sees: Abhishek
+shared state, node B sees: Abhishek
+```
 
 ## Dry run
 
-Trace a `2,500` orders/sec peak arriving at the system. On a single vertically scaled machine capped at `800` orders/sec, subtracting `2500 - 800` leaves `1,700` orders/sec queued or timing out; if that machine reboots, capacity drops to `0`. Switching to horizontal scaling with `400` orders/sec per node, dividing `2500 / 400` gives `6.25`. Rounding down to `6` nodes (`6 × 400 = 2,400`) leaves `100` orders/sec with nowhere to run. Using ceiling division `(2500 + 400 - 1) / 400 = 2899 / 400 = 7` provisions `7` stateless nodes totaling `2,800` orders/sec. When a client sends `POST /orders`, the load balancer routes it to any healthy pod (say `app A`), which reads/writes PostgreSQL and returns `201 Created`. If `app A` crashes, `/healthz` fails within `10 s`, the load balancer stops sending it traffic, and the remaining `6` pods absorb `2,400` orders/sec while Kubernetes spins up a replacement pod.
+Ceiling division first: (2500 + 400 - 1) / 400 = 2899 / 400 = 7 in integer division, so the fleet is 7 nodes and capacity is 7 x 400 = 2,800. One node down leaves 6 x 400 = 2,400, which is 2,500 - 2,400 = 100 short of peak; that shortfall line is why N+1 exists. With 8 nodes, one failure returns to 7 working nodes and 2,800 capacity, still above peak. Then the database check: 10 app nodes offer 4,000 req/s, but the minimum of 4,000 and the database cap 3,000 is 3,000, so nodes 8, 9, and 10 add nothing until the database tier grows. Finally Amdahl: at N = 10, speedup is 1 / (0.10 + 0.90 / 10) = 1 / 0.19 = 5.26x; at N = 100, 1 / (0.10 + 0.009) = 1 / 0.109 = 9.17x, already close to the 10x ceiling that 10% serial work imposes.
+
+In the session program, the login is stored only in node A's map, so node B's lookup returns null: the same user looks logged out depending on routing. Moving the session to one shared map makes both lookups return the name, which is exactly the stateless-node condition.
 
 ## Common mistakes
 
-- Assuming vertical scaling has no hardware ceiling or ignoring that one crash causes `100%` downtime on a single-node deployment.
-- Rounding down `2500 / 400 = 6.25` to `6` machines instead of rounding up to `7`, leaving `100` orders/sec dropped at peak.
-- Adding horizontal replicas while still storing user sessions or shopping carts in local process memory.
-- Scaling the web tier horizontally without checking whether the shared database becomes the new vertical bottleneck.
-- Forgetting to include `N+1` headroom so a single node failure during peak immediately degrades latency.
+- Rounding down: 2500 / 400 = 6.25 becoming 6 nodes, leaving 100 req/s unserved at peak.
+- Adding app nodes while sessions or files still live on one node's memory or disk.
+- Scaling the app tier and never checking the database, which quietly caps the whole system.
+- Claiming linear speedup: 100 nodes do not give 100x when 10% of the work is serial; Amdahl caps it near 10x.
+- Sizing exactly to peak with no N+1, so the first node failure or deploy drops requests.
+- Treating sticky sessions as the fix for stateful nodes, instead of externalizing state.
 
 ## Summary
 
-- **Vertical ceiling:** One machine at `800` orders/sec falls `1,700` short of `2,500` orders/sec and remains a single point of failure.
-- **Ceiling division:** At `400` orders/sec per node, `ceil(2500 / 400) = 7` machines are required (`6` only cover `2,400` and leave `100` unserved).
-- **Stateless nodes:** Horizontal scaling works only when user state lives in a shared store, letting any replica serve any request.
-- **Load balancer:** Distributes traffic across healthy nodes via `/healthz` checks and isolates single-node failures.
-- **Bottleneck shift:** Scaling app servers horizontally shifts pressure to the shared database, which eventually needs read replicas, caching, or sharding.
+- **Vertical first, while it fits.** One bigger machine is simplest, but it has a hardware ceiling and one crash means full downtime.
+- **Horizontal needs stateless nodes.** State lives in a shared database or cache, so any node can serve any request and nodes can die safely.
+- **Ceiling division sizes the fleet.** 2,500 req/s at 400 per node needs 7 nodes (2,800 capacity); N+1 means running 8.
+- **The bottleneck moves.** Real capacity is the minimum across tiers; a 3,000 qps database caps ten 400 req/s app nodes at 3,000.
+- **Speedup is not linear.** With 10% serial work, Amdahl caps speedup at 10x; 100 workers give about 9.17x, and coordination overhead eats the rest.
+
+Next, the latency-throughput chapter separates how fast one request feels from how many requests per second the system completes.
 
 ## Practice
 
-1. If peak load grows from `2,500` to `3,400` orders/sec and each horizontal node still handles `400` orders/sec, how many nodes do you need?
+1. Peak load is 5,200 req/s and one node handles 650 req/s. How many nodes do you need, and how many for N+1?
 
 :::answer
-`ceil(3400 / 400) = 9` nodes. `8` nodes cover `3,200` orders/sec, leaving `200` unserved, so you round up to `9` (`3,600` orders/sec capacity).
+5200 / 650 = 8 exactly, so 8 nodes give exactly 5,200 with zero headroom. N+1 means 9 nodes, so one failure still leaves 8 working nodes and 5,200 capacity. Exact-fit sizing is fragile; in practice you would also keep headroom above peak.
 :::
 
-2. Why does adding a second app server fail to help if login sessions are stored in local server memory?
+2. A request path is 5% serial. What is the maximum possible speedup, and what speedup do 20 workers give?
 
 :::answer
-If a user's session lives only in `app A`'s RAM, requests routed by the load balancer to `app B` appear unauthenticated—forcing sticky sessions that break even load distribution and lose sessions when `app A` restarts.
+The ceiling is 1 / 0.05 = 20x, reached only with infinite workers. With 20 workers: 1 / (0.05 + 0.95 / 20) = 1 / (0.05 + 0.0475) = 1 / 0.0975, about 10.26x. Half the theoretical ceiling is already gone at 20 workers.
 :::
 
-3. If you run `7` nodes (`400` orders/sec each) and one node crashes during a `2,500` orders/sec peak, what happens?
+3. You run 12 app nodes at 400 req/s each. Every request makes 2 database queries, and the database caps at 6,000 qps. What is the real capacity, and what do you fix first?
 
 :::answer
-The remaining `6` nodes handle `2,400` orders/sec (`96%` of load) instead of a `100%` outage, while `100` orders/sec queue or shed briefly until autoscaling replaces the failed node—which is why production fleets add `N+1` headroom (`8` nodes).
+App tier offers 12 x 400 = 4,800 req/s, which needs 9,600 qps from the database. The database allows 6,000 qps, so it supports 6,000 / 2 = 3,000 req/s. Real capacity is 3,000 req/s; fix the database tier first (cache reads, pool, replicas), because more app nodes add nothing.
+:::
+
+4. Your fleet uses sticky sessions and one node holds far more users than the others. Name two problems this causes and the real fix.
+
+:::answer
+Load is uneven, so the busy node saturates while others idle; and when that node dies or deploys, all its pinned users lose their sessions at once. The real fix is externalizing session state to a shared cache or database (or a client-carried token), making nodes stateless so routing can be even and any node can serve any user.
 :::
 
 ## Interview Q&A
 
 :::qa
-When is vertical scaling actually better than horizontal scaling?
+Vertical or horizontal scaling: how do you choose?
 ---
-Vertical scaling is simpler when the workload cannot be easily partitioned (like a single-writer relational database) or when traffic fits comfortably on one modern instance with a warm standby. It avoids distributed-system complexity, network hops, and state externalization until you outgrow one machine.
+Say: "Vertical is simpler and I use it while one machine honestly fits, but it has a hardware ceiling and one crash means full downtime. Horizontal adds identical stateless nodes behind a load balancer, so capacity grows by adding machines and one node can die. I switch when load outgrows one machine or availability demands it."
 :::
 
 :::qa
-Why do we use ceiling division `ceil(N / P)` instead of floor when sizing a fleet?
+Why must nodes be stateless to scale horizontally?
 ---
-Floor division (`2500 / 400 = 6`) leaves `100` orders/sec exceeding capacity, causing tail latency spikes and `503` timeouts. Ceiling division (`(N + P - 1) / P = 7`) guarantees total capacity (`2,800`) meets or exceeds peak demand (`2,500`).
+Say: "If a session lives in one node's memory, requests routed elsewhere look logged out, so routing gets pinned and uneven. With state in a shared database or cache, any node can serve any request. That is also what lets a node die or deploy without losing user data."
 :::
 
 :::qa
-How does a load balancer know when to stop sending traffic to a dead replica?
+How many nodes for 2,500 req/s if one node does 400?
 ---
-The load balancer polls a lightweight health endpoint (such as `GET /healthz`) every few seconds. After consecutive failures (e.g., `2` failed checks), it marks the node unhealthy and removes it from the active target pool until it recovers.
+Say: "Ceiling division: ceil(2500 / 400) = 7 nodes, giving 2,800 req/s. Six nodes give 2,400, which is 100 short at peak. For N+1 I run 8, so losing one node still leaves 2,800."
 :::
 
 :::qa
-What usually becomes the next bottleneck after you horizontally scale stateless app servers?
+You scaled the app tier and it did not get faster. Why?
 ---
-The shared stateful tier—typically the primary relational database's CPU, connection pool, or disk IOPS. You relieve it using connection pooling, Redis caching, read replicas, and eventually database sharding.
+Say: "The bottleneck moved to the shared tier, usually the database: real capacity is the minimum across tiers. Ten 400 req/s nodes behind a 3,000 qps database still cap at 3,000. I would cache hot reads, check connection pools, add read replicas, and shard only later."
 :::
 
 :::qa
-What is `N+1` redundancy and why does it matter for `7` nodes?
+Does doubling nodes double throughput?
 ---
-Running `N+1` (`8` nodes instead of `7`) ensures that even if `1` node fails or undergoes a rolling deploy during peak `2,500` orders/sec traffic, the remaining `7` nodes still deliver `2,800` orders/sec with zero dropped requests.
+Say: "Not exactly. The serial part of the work does not parallelize, so Amdahl's law caps speedup at 1 over the serial fraction: 10% serial means at most 10x. Coordination, load balancing, and database contention eat more. I measure where the serial part is before adding nodes."
 :::
 
 ## Problems

@@ -2,123 +2,282 @@
 title: gRPC and GraphQL
 slug: api-styles
 section: system-design
-description: REST is the public default. gRPC is for calls inside. GraphQL is for when the client picks the fields.
+description: "REST, GraphQL, gRPC, WebSocket, SSE and webhooks compared: when each wins, GraphQL's N+1, gRPC streaming, and the cost of realtime."
 tags: [rest, grpc, graphql]
-template: concept
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Right after mentioning REST, people often jump straight to GraphQL or gRPC without specifying who the client is. An interviewer wants to hear that a browser, a mobile phone, and an internal microservice each ask for a different kind of contract. In a real job, a public endpoint returns JSON so any external client can read it easily, whereas a compact binary call between two internal services can be much cheaper and faster. Rather than assuming a specific company's traffic, this chapter uses a simple lesson assumption: a single user card is 400 bytes of JSON, the mobile screen only needs 80 bytes of it, and the remaining 320 bytes are wasted over the wire.
+Think of sending a message: a letter you wait to have answered, a phone call where both sides talk, a radio flowing one way, a courier at your door. API styles differ as much: not only in format, but in who starts the talk and how long it lasts.
+
+The wrong style costs real things: wasted mobile bytes, thousands of idle server connections, or one query touching the database a hundred times. Interviewers want the client and the direction of talk, not one style's name. Where you'll see this in a real job: a public API, a mobile app, internal services and live updates in one system.
 
 ## Definition
 
-Choosing an API style means deciding who controls the shape of the bytes sent over the wire: REST exposes a resource and an HTTP verb, gRPC provides a typed call to a specific method, and GraphQL lets the client send a query picking the exact fields it wants.
+An API style is the decision of what shape two programs talk in and in which direction: who starts the request, who decides the shape of the reply, and how long the connection stays open.
 
-All three styles answer the same underlying question: who is the client? A public client expects a standard URL, an HTTP status code, and JSON, whereas two services owned by your team can share a generated method name, and multiple UI screens often slice the same underlying data into different subsets of fields.
+In REST the client sends an HTTP method on a resource and gets JSON back. In GraphQL it queries one endpoint and picks the fields itself. In gRPC both sides generate code from a contract and call a typed method in binary. In WebSocket one long connection lets both sides send anytime. In SSE (Server-Sent Events) the server holds an HTTP connection open and sends updates one way. A webhook reverses direction: on an event, the server `POST`s to a URL the client gave it.
 
-Consider the basic arithmetic in our model. Out of a 400-byte card, only 80 bytes are useful for the mobile view: REST sends all 400 bytes, while GraphQL can send just 80 bytes, saving 320 bytes per call. This is a lesson assumption, so changing the card size changes the savings.
+No style is always better. "REST is always right" and "GraphQL will replace REST" are both false absolutes. The right questions are: who is the client, who owns the shape of the data, and is the talk one-shot or continuous?
 
-## How it works
+### REST: the usual public default
 
-### REST on the outside
+A public endpoint `/cards/1` returns JSON and a status code. A browser, `curl` or a new partner can read it with no generated code, and a cache can store it by URL alone. Hence REST is the usual outside default — but a default is not an always.
 
-A public endpoint like `/cards/1` returns JSON along with a standard HTTP status code indicating whether the card was found. Browsers, `curl`, and third-party clients can all read it immediately without any generated client code, and caches or proxies understand the request just by inspecting the URL. The downside is payload bloat when responses grow large.
+The cost is over-fetching: the server sends the whole card, the screen needs part of it. In this lesson's numbers the card is 400 bytes and the phone needs 80, so 320 bytes are wasted on every call. The opposite cost is under-fetching: one screen needs several separate calls. Sometimes the fix for both is one better-designed endpoint, not a whole new style.
 
-In our lesson model, the full card is 400 bytes. If a mobile screen only displays the name and the fee, 80 bytes would be enough, meaning 320 bytes are wasted on every request. Across 100 such requests, that adds up to 32,000 extra bytes (`100 × 320 = 32,000`). Again, this is not a live benchmark—it is a baseline assumption so you can swap in your own numbers and recalculate.
+### GraphQL: the client owns the shape
 
-REST fits best when the resource model is stable and clients are diverse. Versioning is handled through the URL path or headers, and adding a new optional field does not break older clients as long as they ignore unknown fields—though adding a new required field will break them.
+When phone, web and other screens cut the same data into different fields, GraphQL lets the client pick fields in its query. In the numbers above, 80 bytes travel instead of 400. That win is real only when the screens truly differ; if every screen asks for the same fields, REST stays simple and GraphQL's cost is wasted.
 
-### gRPC on the inside
+Three costs follow. Caching is hard: every query can differ, so no cache key forms from the URL. A deep query can hand the server much work, so depth and complexity limits and a timeout are required. And there is N+1, shown below. Also, half a reply and half an error can arrive together, often as `200` with an `errors` list the client must read.
 
-Two internal services that you own can share a strongly typed method such as `GetCard(id)`, with client and server code generated from a contract file. Because the payload is binary, it is much more compact than JSON, and timeouts or retries sit cleanly on the RPC call itself. However, browsers do not speak raw gRPC directly, so you should not expose it to the public internet without a gateway translating it to JSON. Internally, where you control both sides, typed contracts catch mismatched fields early at compile time.
+### gRPC: a typed call inside
 
-An internal service can certainly still use REST if call volume is low and human-readable JSON makes debugging easier. gRPC shines when call volume is high and both sides share generated contracts. This chapter does not force every internal call onto gRPC—the right choice depends on your traffic and team—and your public edge can still serve REST or JSON via a gateway.
+When both services are yours, code is generated on both sides from a `.proto` file and the call looks like a method:
 
-### GraphQL when the shape belongs to the client
+```proto
+service CardService {
+  rpc GetCard(GetCardRequest) returns (Card);
+  rpc WatchCards(WatchRequest) returns (stream Card);
+}
+message GetCardRequest { int64 id = 1; }
+message Card { int64 id = 1; string name = 2; int64 fee = 3; }
+```
 
-When mobile and web clients need different slices of the same card, GraphQL accepts a query on a single endpoint and returns only the requested fields. Sending 80 bytes instead of 400 is the core win in our example. The trade-off is that HTTP caches can no longer key simply off the URL because every query can look different, and a deeply nested query can hit the database in many places at once. To protect your origin, you must enforce query depth limits and execution timeouts.
+The binary payload is usually smaller than JSON and faster to parse, and a wrong field is caught at compile time. Browsers do not speak raw gRPC, so publicly keep it behind a gateway translating to JSON. Inside, not every call must be gRPC: with few calls, readable JSON may debug easier, and internal REST is fine.
 
-| | REST | gRPC | GraphQL |
-| --- | --- | --- | --- |
-| What it is | A resource and a verb | A typed method | The client's query |
-| Syntax | GET `/cards/1` | `GetCard` | `{ card { name fee } }` |
-| When to use | Public clients | Two services you own | Many screens, different fields |
-| Speed or memory | 400 byte JSON, in this lesson | A smaller binary body | 80 bytes when the client cuts |
-| Common pitfall | A fat response | Handing it straight to a browser | Not capping query depth |
+gRPC streaming has four kinds: unary (one request, one reply), server streaming (one request, many replies — `WatchCards` above), client streaming (many requests, one reply) and bidirectional (both ways). Put a deadline, a total time limit, on every call and pass it downstream; without one, a stuck service hangs the whole chain. Proto compatibility rests on field numbers: add fields with new numbers, never reuse old ones, mark removed numbers `reserved`.
 
-Which one should you pick? REST on the outside. gRPC inside when both services are yours. GraphQL when one set of data must reach many screens in different shapes, and you can cap the depth of a query. Do not put all three on every endpoint. If the screens ask for the same fields, REST stays simple.
+### WebSocket, SSE and webhooks: continuous or reversed
+
+WebSocket is one long connection where both sides can send at any time. Chat, live games and collaborative editing are where it wins, when both sides need instant messages. The cost is the connection itself: every open connection holds memory and a socket on the server, and when the server restarts, every client reconnects at once.
+
+In SSE the server holds an HTTP connection open and sends updates one way, server to client. A live score, a notification feed or a progress bar needs no more than that, and browsers support it natively, reconnecting by themselves when the connection drops. When the client must send something, it uses a normal `POST`. If both sides must talk continuously, SSE is not enough and WebSocket is the pick.
+
+With a webhook the server `POST`s to the client's URL when an event happens, such as a successful payment. It wins when another company's server needs the news and cannot keep asking. Three rules: delivery is usually at-least-once, so drop duplicates by event id, exactly like idempotency; sign every webhook so the receiver knows the sender is real; and answer `2xx` quickly, queueing the work, or the sender times out and resends. Order is not guaranteed either, so carry a time or version in the event.
+
+### Six styles, one table
+
+| Row | REST | GraphQL | gRPC | WebSocket | SSE | Webhook |
+| --- | --- | --- | --- | --- | --- | --- |
+| Who starts | Client | Client | Client service | Client, then both | Client, then server | Server |
+| Direction | Request-reply | Request-reply | Call, or streams both ways | Both ways, continuous | Server to client only | Server to client's URL |
+| Who decides the shape | Server | Client's query | The `.proto` contract | Your message format | Your event format | The sender |
+| Browser directly? | Yes | Yes | No, needs a gateway | Yes | Yes | No, needs a server URL |
+| Caching | Easy, by URL | Hard | Usually none | None | None | None |
+| Wins when | Public clients, stable resource | Many screens, different fields | Fast typed internal calls | Chat, live both ways | Live feed, one-way updates | Telling another server about an event |
+| Common pitfall | Over-fetching | N+1, unlimited queries | Handing it to a browser, no deadline | Reconnect storm | Expecting two-way talk | Duplicates, no signature |
+
+Which one should you pick? REST outside, GraphQL when screens differ, gRPC inside when calls are many, WebSocket for two-way live, SSE for one-way live, and webhooks to tell another server. One system can hold several styles; do not put all of them on every endpoint.
+
+### Failure modes and mitigations
+
+GraphQL N+1: a separate query runs for every item in a list. The mitigation is batching, such as DataLoader, which collects all ids and runs one query.
+
+An unlimited GraphQL query: one deep query touches the database in many places. The mitigation is depth and complexity limits, a timeout, and pre-approved persisted queries on a public API.
+
+A reconnect storm: when the server restarts, thousands of WebSocket or SSE clients reconnect together. The mitigation is backoff with jitter on the client, so they do not all arrive in the same second.
+
+Webhook duplicates and reordering: the sender retries, so the same event can arrive again or late. The mitigation is dropping duplicates by event id and ignoring an older version.
+
+A gRPC call with no deadline: a stuck service keeps the caller waiting and everything above it hangs too. The mitigation is a deadline on every call, passed downstream.
+
+The cost of polling: if the client keeps asking for live data, most replies say "nothing changed". The mitigation is SSE or WebSocket when updates truly come often; for data that changes rarely, polling is cheaper.
 
 ## Example
 
-One card, two clients. The phone wants the name and the fee. The web wants the whole card.
+### Estimation: bytes, queries and connections
 
-The lesson card is 400 bytes. The phone fields are 80 bytes. REST sends 400 on every phone call. GraphQL can send 80. The difference is 320 bytes on one call. On 100 phone calls, 32000 extra bytes travel on REST. This is not a measurement. Change the inputs and the difference changes. Say 400 first. Then subtract 80. Then multiply by 100.
+The card is 400 bytes, the phone needs 80, a difference of 320 bytes per call. At one million calls a day the wasted data is 320 × 1,000,000 = 320,000,000 bytes, about 320 MB a day. These are lesson inputs, not a measured bill from an app; change the card size and the number changes.
 
-gRPC can send this same card in binary. The phone knows that contract only when you generate code. That is heavy for a client that only has a public poster. Between an internal fee service and a card service it is a good fit. Do not hand binary straight to a browser.
+Polling math: 100,000 clients asking every 10 seconds make 10,000 requests per second, most with empty replies. With WebSocket or SSE those 100,000 connections stay open; at roughly 10 KB each, that is about 1 GB just for connections. Both cost, in different places: polling in requests, connections in memory.
 
-Try it yourself. If the phone needs 200 bytes instead of 80, how many bytes are still wasted on one REST call?
+### N+1 in code
 
-:::answer
-400 minus 200 is 200 bytes. The old 320 is wrong for this new input. REST still sends the whole card. GraphQL can send 200 if the query asks for those fields.
-:::
+A GraphQL query asks for 50 posts and each author's name. A naive resolver runs a separate query per post: 1 for the posts, then 50 for the authors. DataLoader collects all author ids and runs one query. Guess first: how many queries in total, each way?
+
+```java NPlusOneDemo.java run
+import java.util.ArrayList;
+import java.util.List;
+
+// Naive resolver: one query per post for its author (N+1).
+// Batched loader: collect all author ids, one query for all.
+public class NPlusOneDemo {
+    static int queries = 0;
+
+    static List<Integer> fetchPosts() {
+        queries++; // SELECT id, author_id FROM posts
+        List<Integer> authorIds = new ArrayList<>();
+        for (int i = 1; i <= 50; i++) {
+            authorIds.add(100 + i);
+        }
+        return authorIds;
+    }
+
+    public static void main(String[] args) {
+        List<Integer> authorIds = fetchPosts();
+        for (int authorId : authorIds) {
+            queries++; // SELECT name FROM users WHERE id = ?
+        }
+        System.out.println("naive queries: " + queries);
+        System.out.println("naive time at 2 ms each: " + queries * 2 + " ms");
+
+        queries = 0;
+        authorIds = fetchPosts();
+        queries++; // SELECT name FROM users WHERE id IN (all 50 ids)
+        System.out.println("batched queries: " + queries);
+        System.out.println("batched time at 2 ms each: " + queries * 2 + " ms");
+    }
+}
+```
+
+**Expected output**
+
+```output
+naive queries: 51
+naive time at 2 ms each: 102 ms
+batched queries: 2
+batched time at 2 ms each: 4 ms
+```
+
+The 2 ms per query is also a lesson input, and real queries can run in parallel. The lesson is the counting, not the number: at 500 posts the naive way runs 501 queries, the batched way still 2.
+
+A second program shows the webhook receiver dropping duplicate events by id.
+```java WebhookDedupDemo.java run
+import java.util.HashSet;
+import java.util.Set;
+
+// At-least-once delivery can repeat an event; drop repeats by event id.
+public class WebhookDedupDemo {
+    public static void main(String[] args) {
+        String[] events = {"evt_1", "evt_2", "evt_1", "evt_3", "evt_2"};
+        Set<String> seen = new HashSet<>();
+        for (String event : events) {
+            if (seen.add(event)) {
+                System.out.println("process " + event);
+            } else {
+                System.out.println("drop duplicate " + event);
+            }
+        }
+        System.out.println("processed: " + seen.size());
+    }
+}
+```
+
+**Expected output**
+
+```output
+process evt_1
+process evt_2
+drop duplicate evt_1
+process evt_3
+drop duplicate evt_2
+processed: 3
+```
+
+A GraphQL query looks like this. The client asks only for the fields the screen needs:
+
+```graphql
+query {
+  posts(limit: 50) {
+    title
+    author { name }
+  }
+}
+```
+
+## Dry run
+
+`fetchPosts` returns 50 author ids in one query, so `queries` is 1. The loop counts one query per author: 51 in total, which is 102 ms at 2 ms each. Then the counter resets, the posts query is 1, and one `IN` query covers all ids: 2 in total, 4 ms. The difference is the count, 51 against 2. In the webhook program the second `evt_1` and `evt_2` are dropped, so only 3 of 5 deliveries are processed.
 
 ## Common mistakes
 
-- Calling GraphQL a replacement for every public API. It earns its place when many screens want different fields.
-- Opening gRPC straight to a browser. A browser does not speak the binary contract directly.
-- Calling 32000 bytes a measured bill from an app. It is 100 times 320.
-- Not capping query depth. One deep query tires the origin.
-- Adding a new required field to a REST response and breaking an old client.
-- Mixing the three styles on one endpoint. Each client has a different contract.
+- Calling GraphQL a replacement for every public API. If screens ask for the same fields, REST is simpler.
+- Handing gRPC straight to a browser. A browser does not speak the raw binary contract; it needs a gateway.
+- No depth or complexity limit on GraphQL queries, and hiding N+1: one query can tire the origin, and queries grow with the list.
+- A webhook receiver that does not handle duplicates. The sender will retry and the same event will arrive again.
+- Opening WebSocket for every live thing. SSE is simpler one-way, and sometimes polling is cheapest.
+- Calling a lesson number a production bill. 320 bytes is 400 minus 80, not a measured fact.
 
 ## Summary
 
-- REST is JSON for a public card. In this lesson that is 400 bytes. The URL and the status are readable without generated code.
-- The phone needs 80, so 320 are extra. On one hundred calls, 32000 extra bytes travel on REST.
-- gRPC is a typed call for two services you own. `GetCard` is not handed straight to a browser.
-- GraphQL lets the client pick fields, and you must cap the depth. Sending 80 out of 400 is the gain.
-- 400 and 80 are lesson inputs. If the phone needs 200, the waste is 200, not 320. Change them and the difference changes.
+- **Client and direction first.** The style follows from who the client is and which way, and how long, the talk flows.
+- **REST outside, gRPC inside.** REST is easy for public clients; gRPC wins when both services are yours and calls are many.
+- **GraphQL gives the shape to the client.** Sending 80 of 400 bytes is the win, but N+1, caching and query limits come with it.
+- **Three ways to go live.** WebSocket both ways, SSE one way, and webhooks to tell another server; each fails differently.
+- **No absolutes.** Every style wins somewhere and loses somewhere; change the inputs and the math changes.
 
-The next chapter separates a deep page into offset and cursor. Here the topic is still the size of one card, not the depth of a list.
+The next chapter cuts a list in depth: offset and cursor pagination.
 
 ## Practice
 
-1. The phone needs 80 bytes and REST sends 400. How many are extra on one call?
+1. A card is 900 bytes, the phone needs 150, and there are 200,000 calls a day. How much data does REST waste?
 
 :::answer
-320 bytes. 400 minus 80. This is a lesson assumption, not a capture from an app. On one hundred calls there are 32000 extra bytes. 100 times 320 is 32000.
+Per call, 900 − 150 = 750 bytes are wasted. Per day, 750 × 200,000 = 150,000,000 bytes, about 150 MB. GraphQL sending only the asked fields saves that part, but query limits and N+1 still need handling separately.
 :::
 
-2. Why not put gRPC on a public poster?
+2. A GraphQL query asks for 30 comments and each comment's author name. How many queries does a naive resolver run, and how many with DataLoader?
 
 :::answer
-The client needs generated code and a binary contract. A browser and a new partner do not read it directly. A gateway can return JSON. Two internal services can keep gRPC. `GetCard` is a good fit between those two.
+Naive: 1 query for the comments and 30 for the authors, 31 in total. DataLoader sends all author ids in one `IN` query, 2 in total. As comments grow the naive count grows; the batched count does not.
+:::
+
+3. 60,000 clients poll a live score every 5 seconds. How many requests per second is that? How much connection memory would SSE take at 10 KB per connection?
+
+:::answer
+Polling: 60,000 / 5 = 12,000 requests per second. SSE: 60,000 × 10 KB = 600,000 KB, about 600 MB just for connections. A score is a one-way update, so SSE fits, but the memory cost must be counted.
+:::
+
+4. A payment webhook delivers the same event twice. What should the receiver do, and why?
+
+:::answer
+Drop the second delivery by event id instead of doing the work again. Delivery is at-least-once, because the sender retries when no reply arrives. So the receiver must be idempotent, exactly like an idempotency key.
 :::
 
 ## Interview Q&A
 
 :::qa
-Which choice comes first among REST, gRPC, and GraphQL?
+Which comes first among REST, GraphQL and gRPC?
 ---
-REST for public clients, because a URL, a status, and JSON can be read without generated code. gRPC when the service on both sides is yours and you want a smaller payload. GraphQL when many screens cut the same data into different fields. In this lesson the card is 400 bytes and the phone needs 80, so GraphQL saves 320. That number is an assumption.
+Say: "Look at the client first: REST for public clients, because a URL, a status and JSON can be read with no generated code. gRPC when both services are mine and calls are many, for the typed contract and small binary payload. GraphQL when many screens cut the same data into different fields, with query limits."
 :::
 
 :::qa
-When is GraphQL not the cheap choice?
+What is GraphQL's N+1, and what fixes it?
 ---
-When the query is deep and one request touches many tables. The client picks the shape, and the server cost can hide. Without a depth limit and a time limit, one query tires the origin. A cache is also hard, because the URL does not stay stable. If the screens ask for the same fields, REST stays simple. The gain of 80 bytes does not erase the cost of a deep query.
+Say: "A separate query per list item is N+1: 50 posts mean 1 plus 50, which is 51 queries. DataLoader collects all ids into one batch query, so the total stays at 2. The bigger the list, the bigger the cost without batching."
 :::
 
 :::qa
-Why not call 32000 bytes a production bill?
+How do you choose between WebSocket, SSE and polling?
 ---
-It is 100 calls times 320, and 320 itself is 400 minus 80. All three inputs are written in the lesson. A real app will have a different card size. In an interview, say the inputs first, then subtract, then multiply. A person who memorized 32000 will be wrong at the next size. If the phone needs 200, the waste is 200, and the sum for one hundred calls changes.
+Say: "WebSocket when both sides must send instantly, as in chat. SSE when only the server sends updates; it is simpler and the browser reconnects by itself. Polling when data changes rarely, because an open connection also eats memory."
 :::
 
 :::qa
-Why can an internal service still be REST?
+What must a webhook receiver be ready for?
 ---
-If the calls are few and reading JSON is cheap while you debug. gRPC wins when the calls are many and the contract is generated on both sides. This chapter does not lock the inside to gRPC. That choice depends on the load and the team. The public edge can still be REST, or JSON on a gateway. Do not hand `GetCard` straight to a browser.
+Say: "Delivery is at-least-once, so the same event can arrive again and the order can change. The receiver drops duplicates by event id, checks the signature, and answers 2xx quickly while queueing the work. A slow reply makes the sender time out and resend."
 :::
+
+:::qa
+When would you use gRPC streaming?
+---
+Say: "Server streaming fits when one request should return continuous updates, such as a price or status feed. Bidirectional streaming fits when both sides stream. A deadline on every call is essential, or one stuck service hangs the whole chain."
+:::
+
+## Problems
+
+Official docs behind this chapter:
+
+1. [GraphQL](https://graphql.org/learn/)
+2. [gRPC](https://grpc.io/docs/what-is-grpc/introduction/)
+3. [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+4. [Server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
+5. [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+6. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
+7. [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)
+8. [Redis client-side caching](https://redis.io/docs/latest/develop/use/client-side-caching/)

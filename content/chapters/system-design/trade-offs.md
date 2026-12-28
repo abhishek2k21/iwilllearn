@@ -1,154 +1,232 @@
 ---
-title: Trade-offs
+title: "Trade-offs"
 slug: trade-offs
 section: system-design
-description: "80 cache hits (2 ms) + 20 misses (40 ms) kul 960 ms hote hain vs bina cache ke 4,000 ms, jahan 3,040 ms ki bachat ke badle 30s TTL ke andar stale read ka risk rehta hai."
-tags: [trade-off, cache, latency]
-code: none
+description: "Gain vs loss ka decision framework: latency, consistency, cost aur complexity ke axes, reversible vs one-way decisions, cache ke hisaab ke saath (960 ms vs 4,000 ms)."
+tags: ["trade-off","decision","latency","consistency"]
+code: java
 ---
 
 ## Why it matters
 
-Har architecture choice ek cheez ko behtar karti hai aur doosri ko kharab. System design interview mein sirf faayda bolna ("caching tez karti hai") adhoora jawab hai—aapko **gain** aur **loss** dono numbers ke saath batane hote hain, aur yeh bhi ki kis haalat mein kaun si taraf jeetegi. Is lesson ke baseline mein—`100` sequential read units jahan origin call `40 ms` aur cache hit `2 ms` leti hai—`80%` hit rate (`80` hits, `20` misses) kul time ko `4,000 ms` se ghata kar `960 ms` kar deta hai, is keemat par ki `30 s` TTL ke andar `age = 10 s` par padha data purana (stale) ho sakta hai.
+Gali wala shortcut das minute bachaata hai, lekin baarish mein woh keechad ban jaata hai aur joote keemat chukaate hain. Main road dheemi hai aur hamesha sookhi rehti hai. Koi raasta "better" nahi hai; har raasta time ko risk se badalta hai, aur sahi choice din par depend karti hai. System design ki choices bhi aise hi kaam karti hain, bas keemat stale data, paiso, ya raat 3 baje ke page mein chukaani padti hai.
+
+Yeh frame na ho toh jawab vigyapan jaise lagte hain: "caching se tez ho jaata hai." Yeh frame ho toh aap gain, loss, aur woh shart batate ho jo jawab palat deti hai, aur interviewer asal mein yahi score karta hai. Asli job mein yeh har design review mein dikhta hai, jahan kisi ko bolna padta hai ki team kya chhod rahi hai.
 
 ## Definition
 
-Trade-off ek naape ja sakne wale faayde ko ek saaf failure ya staleness cost ke saath jodta hai:
+Trade-off woh choice hai jisme ek property behtar karne se dusri bigadti hai, isliye aap woh chunte ho jo aapke workload ko sabse zyada keemti hai.
 
-- **Latency vs. freshness (caching):** Cache se dene par read time ghatta hai (`2 ms` vs. `40 ms`), par `age < ttl` (`10 s < 30 s`) wali koi bhi read stale data de sakti hai agar cache bharne ke baad origin badal gaya ho.
-- **Read scaling vs. replication lag:** Read replicas jodne se read throughput badhta hai, jabki asynchronous replication se replica lag aata hai jahan user ko apna hi write turant nahi dikhta.
-- **Write scaling vs. cross-shard queries:** Sharding har node ka data chhota karti hai, jabki bina shard key wali queries ko sabhi shards par scatter-gather karna padta hai.
-- **Burst absorption vs. queue wait:** Queue lagane se spikes bina request drop kiye sambhalte hain, jabki aakhri requests ko buffer mein wait karna padta hai.
+Jin axes par aap sabse zyada trade karte ho: latency (ek request kitni tez lagti hai), throughput (per second kitni), consistency ya freshness (data kitna current hai), availability (jawab milta bhi hai ya nahi), durability (confirm kiya data kho sakta hai ya nahi), cost (machines aur paisa), aur complexity (banana aur chalaana kitna mushkil hai). Achha jawab kam se kam do axes ka naam leta hai aur dono taraf number rakhta hai.
+
+Chhota example: menu cache karne se read 40 ms se 2 ms ho jaata hai, aur badle mein reader 30 second tak purani price dekh sakta hai. Tez, lekin shayad stale: yahi sentence ek trade-off hai.
+
+### Classic trade-offs, ek table
+
+| Choice | Aapko milta hai | Aap khote ho | Kab chunein |
+| --- | --- | --- | --- |
+| TTL wala cache | Latency aur database load girta hai | Freshness: TTL ke andar stale reads | Data dheere badle aur staleness chal sake, jaise menu |
+| Read replicas (async) | Read throughput, analytics alag | Read-your-own-write: replica lag purana data dikhaata hai | Reads zyada hon aur thoda lag chal sake |
+| Key se sharding | Per node write aur storage scale | Bina key wali queries shards par bikharti hain; joins mushkil ho jaate hain | Ek database data ya write rate mein fit na ho |
+| Services ke beech queue | Bursts sambhal jaate hain, producers tez rehte hain | Kaam baad mein hota hai; ordering aur duplicates sambhaalna padta hai | Result usi request mein na chahiye ho |
+| Database index | Us column par reads tez ho jaate hain | Writes dheeme padte hain aur storage badhta hai | Woh column aksar padha jaye, kam likha jaye |
+| Data denormalize karna | Ek read sab de deta hai, join nahi | Updates ko copies chhuna padta hai; copies alag baat kar sakti hain | Read ki shakal fixed ho aur reads writes se kahin zyada hon |
+| Synchronous call | Simple flow, turant jawab | Caller rukta hai; callee ki failure caller ki failure ban jaati hai | Jawab abhi chahiye ho aur callee bharosemand ho |
+
+Kaunsa chunein? Inme se koi akela achha ya bura nahi hai. Workload tay karta hai: data kitna purana chal sakta hai, kitna load hai, kitna paisa hai, team kitni badi hai.
+
+### Ek decision framework jo dobara use ho
+
+1. Requirement number ke saath bolo: "menu 30 second purana chalega; seat status bilkul purana nahi chalega."
+2. Do ya teen asli options likho, kuch na karna bhi shaamil karke.
+3. Har option ke liye, jo axes maayne rakhte hain unpar gain aur loss likho, jahan ho sake numbers ke saath.
+4. Poochho har option fail kaise hoga: kya tootega, kise pata chalega, recovery kaise hogi.
+5. Faisla karo, aur revisit trigger likho: "hit rate 50% se neeche gire ya staleness ki shikaayatein aayein toh hum dobara dekhenge."
+
+Step 5 juniors chhod dete hain. Trade-off aaj ke workload par ek shart hai; trigger batata hai shart kab khatm hoti hai.
+
+### Reversible vs one-way decisions
+
+Kuch decisions two-way doors hain: palatna sasta hai. Cache TTL, replica count, feature flag, instance size. Inhe tez tay karo, naapo, badlo. TTL par ek hafta behes karna khud ek bura trade hai.
+
+Dusre one-way doors hain: palatna dheema ya dardnaak hai. Public API ki shakal jispar clients pehle se depend karte hain, stored data mein ghusi shard key, paiso ke movement par diya consistency ka vaada, laakhon rows mein likha data format. Inhe dheere sochna, likhit note, aur kabhi-kabhi prototype chahiye, kyunki galat hone ki keemat migration hai, config change nahi.
+
+Imaandaari ki baat: kam hi decisions sach mein irreversible hote hain. "One-way" matlab palatne ki keemat itni zyada hai ki aapko aise tay karna chahiye jaise woh permanent ho.
+
+### Cost aur complexity bhi axes hain, baad ki baat nahi
+
+Har option paisa aur team ka dhyaan bhi kharch karta hai. Teen replicas us database ka bill teen guna kar dete hain. Queue ek aur system jodti hai jise monitor karna, backup lena aur raat ko debug karna padta hai. Jo design 20 ms bachaaye lekin chalaane ke liye specialist maange, woh chhoti team ke liye net loss ho sakta hai. Interview mein operational cost ka naam lena ("ek aur system chalaana padega") senior soch dikhaata hai, basharte aap yeh bhi bolo ki woh keemat kab dena sahi hai.
+
+### Failure modes aur unke ilaaj
+
+Galat axis optimize karna. Us report ki latency ghataana jiska koi intezaar nahi karta, jab checkout path timeout ho raha ho. Ilaaj: har optimization ko boli hui requirement aur number se jodo.
+
+Waqt se pehle trade. Load aane se pehle sharding ya queue jodna, us problem ki complexity chukaana jo shayad kabhi aaye hi na. Ilaaj: naap bolne tak reversible, simple option rakho.
+
+One-way door ko two-way samajhna. Shard key ya public API laparwahi se chunna, phir migration chukaana. Ilaaj: exactly wahan dheere ho jao jahan palatna mehanga hai; faisla aur uski wajah likh do.
+
+Chhupa kharcha. Gain naapa gaya, loss nahi: cache hit rate ka jashn, stale-price ki shikaayatein bina ginti ke. Ilaaj: ship karne ke baad dono taraf naapo, sirf woh taraf nahi jo optimize ki thi.
+
+Trade scale par palat jaata hai. Jo 100 req/s par sahi tha (ek database, no cache) woh 10,000 par galat hai, aur ulta bhi hota hai. Ilaaj: framework ka revisit trigger, load ya team size badalne par check kiya hua.
 
 ## Example
 
-Interview mein **brute**, **better**, aur **optimal** ke order mein samjhao:
+### Estimation: cache ka trade numbers mein
 
-- **Brute:** `100%` reads seedha origin database par bhejna (`100 × 40 ms = 4,000 ms` kul read work). Har jawab `100%` taza rehta hai, par product catalogs ya menus jaise read-heavy traffic mein origin pighal jaata hai.
-- **Better:** Har endpoint par bina staleness tolerance dekhe ek lamba static TTL (`300 s`) cache laga dena. Latency tezi se ghatti hai, par seat lock ya fee balance ko `300 s` cache ke peeche rakhne se double-selling aur galat charges hote hain.
-- **Optimal:** **Selective caching** lagao **bounded TTLs aur active invalidation** ke saath—stale-tolerant reads (menus, profiles) ko `30 s` TTL (`80` hits × `2 ms` + `20` misses × `40 ms` = `960 ms`, `3,040 ms` bachat) par cache karo, aur freshness-critical reads (seat locks, payment balances) seedha origin par bhejo.
+100 sequential reads lo. Origin read 40 ms leta hai; cache hit 2 ms leta hai. Cache nahi: 100 x 40 = 4,000 ms total read work. 80% hit rate par: 80 x 2 + 20 x 40 = 160 + 800 = 960 ms, 3,040 ms ki bachat. 50% par: 50 x 2 + 50 x 40 = 2,100 ms. Dhyaan do yeh number kya hai: 100 reads ka total kaam, ek user ka intezaar nahi. Ek user ko hit par 2 ms ya miss par 40 ms dikhta hai; 80% par average 9.6 ms hai.
 
-:::diagram
-title: Cache hits origin shelf ko skip karte hain jabki misses origin cost dete hain
-caption: Readers pehle tez counter list (2 ms) check karte hain. 80% hit rate 40 ms wali origin shelf ko skip karta hai, aur 3,040 ms latency bachat ke badle 30s TTL ke andar staleness deta hai.
-lane: reader | cache counter (2 ms) | origin shelf (40 ms)
-:::
+Loss wali taraf: 30-second TTL par, entry cache hone ke 10 second baad aayi read TTL ke andar hai (10 < 30), isliye woh cache se milti hai aur 30 second tak purani ho sakti hai. Age 30 ya zyada par entry expire hoti hai aur read origin par wapas jaati hai.
 
-Yahan HTTP `Cache-Control` contract, JSON freshness telemetry, aur cache policy YAML hai:
+### Code mein decision score karna
 
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-Cache-Control: public, max-age=30, stale-while-revalidate=5
-Age: 10
-X-Cache: HIT
-```
+Wahi do options, cache ya no cache, do workloads ke neeche score kiye hue. Scores 0 se 10 tak ke judgement inputs hain; weights workload ki awaaz hain. Pehle guess karo: menu aur seat lock ke beech winner badlega?
 
-```json
-{
-  "resource": "campus_menu",
-  "ttl_sec": 30,
-  "age_sec": 10,
-  "is_within_ttl": true,
-  "may_be_stale": true,
-  "latency_ms": 2
+```java TradeoffDemo.java run
+// Same options, different weights: the workload flips the decision.
+public class TradeoffDemo {
+    static double score(double wLatency, double wFresh, double wCost,
+                        int latency, int fresh, int cost) {
+        return wLatency * latency + wFresh * fresh + wCost * cost;
+    }
+
+    public static void main(String[] args) {
+        int reads = 100, hitMs = 2, missMs = 40;
+        for (int hitRate : new int[]{0, 50, 80, 95}) {
+            int hits = reads * hitRate / 100;
+            int total = hits * hitMs + (reads - hits) * missMs;
+            System.out.println("hit rate " + hitRate + "% -> total " + total + " ms");
+        }
+        // Cache scores: latency 9, freshness 5, cost 7.
+        // No cache:     latency 4, freshness 10, cost 9.
+        System.out.printf("menu (latency-heavy): cache %.1f vs no cache %.1f%n",
+                score(0.5, 0.2, 0.3, 9, 5, 7), score(0.5, 0.2, 0.3, 4, 10, 9));
+        System.out.printf("seat lock (freshness-heavy): cache %.1f vs no cache %.1f%n",
+                score(0.2, 0.7, 0.1, 9, 5, 7), score(0.2, 0.7, 0.1, 4, 10, 9));
+    }
 }
 ```
 
-```yaml
-caching_tradeoff_policy:
-  menu_catalog:
-    mode: cache_aside
-    ttl_sec: 30 # 10s age valid hai (stale-tolerant)
-    expected_hit_rate: 0.80
-  seat_lock_and_fee:
-    mode: bypass_cache
-    ttl_sec: 0 # hamesha authoritative origin (40 ms) padho
+**Expected output**
+
+```output
+hit rate 0% -> total 4000 ms
+hit rate 50% -> total 2100 ms
+hit rate 80% -> total 960 ms
+hit rate 95% -> total 390 ms
+menu (latency-heavy): cache 7.6 vs no cache 6.7
+seat lock (freshness-heavy): cache 6.0 vs no cache 8.7
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Uncached origin baseline | `100` reads × `40 ms` origin | `4,000 ms` kul, `0 s` staleness |
-| 80% cache hit workload | `80 × 2 ms` + `20 × 40 ms` | `960 ms` kul (`3,040 ms` bachat) |
-| 50% cache hit workload | `50 × 2 ms` + `50 × 40 ms` | `2,100 ms` kul (`1,900 ms` bachat) |
-| Freshness window (`age = 10 s`) | `ttl = 30 s`, `age < ttl` (`10 < 30`) | Cache HIT (`1` = stale ho sakta hai) |
-| Expired entry (`age = 30 s`) | `ttl = 30 s`, `age < ttl` (`30 < 30` false) | Cache MISS (`0` = origin se refresh) |
+Dusra program index ki keemat bhi aise hi lagata hai: woh per read 20 ms bachaata hai aur per write 0.5 ms leta hai, 1,000 writes per second par. Guess karo woh keemat dena kahan band karta hai.
+
+```java IndexTradeoffDemo.java run
+// An index trades write cost for read speed; volume decides.
+public class IndexTradeoffDemo {
+    public static void main(String[] args) {
+        int writesPerSec = 1000;
+        double writeCostMs = 0.5;   // extra cost per write
+        double readSavingMs = 20;   // saved per read
+        for (int readsPerSec : new int[]{50, 10}) {
+            double saved = readsPerSec * readSavingMs;
+            double paid = writesPerSec * writeCostMs;
+            System.out.printf("reads %d/s: saved %.0f ms/s, paid %.0f ms/s, net %+.0f ms/s%n",
+                    readsPerSec, saved, paid, saved - paid);
+        }
+    }
+}
+```
+
+**Expected output**
+
+```output
+reads 50/s: saved 1000 ms/s, paid 500 ms/s, net +500 ms/s
+reads 10/s: saved 200 ms/s, paid 500 ms/s, net -300 ms/s
+```
 
 ## Dry run
 
-`30`-second TTL ke neeche `100` sequential read requests aur ek `Age: 10` check trace karo. Bina cache ke sabhi `100` requests `40 ms` par origin par jaati hain (`100 × 40 = 4,000 ms`). `80%` hit rate wale cache ke saath, `80` requests cache hit karti hain (`80 × 2 = 160 ms`) aur `20` miss hokar origin par jaati hain (`20 × 40 = 800 ms`), jinka yog `160 + 800 = 960 ms` hota hai—yani `3,040 ms` ki bachat. (Agar hit rate `50%` ho jaaye, to `50 × 2 + 50 × 40 = 2,100 ms`.) Ab key cache hone ke `10` second baad aane wali ek hit dekho (`ttl = 30 s`). Kyunki `10 < 30` true hai (`1`), cache origin ko call kiye bina `2 ms` mein value de deta hai, matlab caller `30` seconds tak ki staleness maanta hai. Jaise hi `age` `30` ya `31` hota hai, `age < ttl` false (`0`) ho jaata hai, aur cache use miss maan kar `40 ms` mein origin se refresh karta hai.
+Pehle latency loop: 0% hits par saari 100 reads 40 ms chukaati hain, total 4,000. 80% par hits 80 hain, isliye 80 x 2 = 160 aur 20 misses x 40 = 800, total 960. 95% par 95 x 2 = 190 aur 5 x 40 = 200, total 390: aakhiri misses haavi rehte hain, isiliye upar ke paas hit-rate girna chubhta hai. Phir scoring: menu ke liye weights latency ko pasand karte hain (0.5), isliye cache 0.5x9 + 0.2x5 + 0.3x7 = 4.5 + 1.0 + 2.1 = 7.6 score karta hai, no-cache ke 2.0 + 2.0 + 2.7 = 6.7 ke saamne, aur cache jeet-ta hai. Seat lock ke liye freshness ka weight 0.7 hai, isliye cache 1.8 + 3.5 + 0.7 = 6.0 score karta hai, 0.8 + 7.0 + 0.9 = 8.7 ke saamne, aur no-cache jeet-ta hai. Technology ke baare mein kuch nahi badla; weights ne, matlab requirement ne, jawab palat diya. Scores khud judgement hain, measurement nahi: code sirf judgement ko saaf aur compare karne layak banaata hai. Index program bhi wahi shakal hai: 50 reads per second par woh 50 x 20 = 1,000 ms/s bachaata hai aur 1,000 x 0.5 = 500 ms/s chukaata hai, net +500; 10 reads par woh sirf 200 bachaata hai aur phir bhi 500 chukaata hai, net -300. Wahi index, ulta faisla, kyunki volume badal gaya.
 
 ## Common mistakes
 
-- Caching ko sirf faayda ("latency `4,000 ms` se `960 ms` ho gayi") batana aur `30 s` staleness window ka zikr na karna.
-- `960 ms` ko kisi ek user ka wait samajhna, jabki woh is model mein `100` requests ka kul read time hai.
-- Inputs (`80` hits × `2 ms` + `20` misses × `40 ms`) yaad rakhe bina `960 ms` rat lena; `50/50` hit rate par total `2,100 ms` ho jaata hai.
-- Zyada hit rate ke chakkar mein strong-consistency data (seat locks, account balances, fees) ko `30 s` TTL cache ke peeche rakhna.
-- TTL ko `1 s` kar dena bina yeh samjhe ki misses badhne se total latency wapas `4,000 ms` ki taraf jaayegi aur origin par load badhega.
+- Sirf upside bolna: "cache tez kar deta hai," bina staleness window bole.
+- 960 ms ko ek user ka intezaar padhna; woh 100 reads ka total kaam hai, average 9.6 ms har ek.
+- Freshness-critical data (seat locks, balances) hit rate ke peeche cache karna.
+- Reversible choice (TTL) par dinon behes karna aur one-way choice (shard key) mein jaldi karna.
+- Load aane se pehle replicas, queues ya shards jodna, complexity pehle chukaana.
+- Kabhi dobara na dekhna: workload badal gaya, purana trade reh gaya.
 
 ## Summary
 
-- **Dono taraf naapo:** `80%` hit rate `100`-request read time ko `4,000 ms` se `960 ms` (`3,040 ms` bachat) karta hai, jabki `age = 10 s < 30 s` TTL par reads stale ho sakti hain.
-- **Inputs se math chalti hai:** `50` hits aur `50` misses par kul time `2,100 ms` hota hai; hamesha hit rate, hit latency, aur miss latency bolo.
-- **TTL boundary:** `age = 10 s` (`< 30 s`) par cache serve karta hai (`1`); `age >= 30 s` par entry expire (`0`) hokar taza origin data laati hai.
-- **Workload fit:** Menus ya catalogs jaisi stale-tolerant reads (`2 ms`) cache karo, aur seat locks ya fees (`40 ms`) ke liye cache bypass karo.
-- **Har jagah niyam:** Har distributed choice—replicas (throughput vs. lag), shards (scale vs. joins), queues (bursts vs. wait)—ek saaf trade-off rakhti hai.
+- **Gain, loss, shart.** Trade-off wala jawab batata hai kya behtar hota hai, kya bigadta hai, aur har taraf kab jeet-ti hai, numbers ke saath.
+- **Axes.** Latency, throughput, freshness, availability, durability, cost aur complexity mudraayein hain; workload exchange rate tay karta hai.
+- **Framework.** Number wali requirement, asli options, har option ka gain aur loss, failure case, faisla aur revisit trigger.
+- **Door ki type speed tay karti hai.** Reversible decisions (TTL, replica count) tez jaate hain; one-way wale (public API, shard key) dheere soche jaate hain.
+- **Wahi tech, ulte jawab.** Cache menu ke liye jeet-ta hai (7.6 vs 6.7) aur seat lock ke liye haarta hai (6.0 vs 8.7) kyunki weights alag hain.
+
+Aage api-design chapter is soch ko us contract par lagaata hai jispar clients depend karte hain, jahan badlaav palatna sabse mushkil hota hai.
 
 ## Practice
 
-1. Agar cache hit `2 ms` leti hai, origin miss `40 ms` leti hai, aur `100` requests par `50%` hit rate (`50` hits, `50` misses) hai, to bina cache ke muqable kul latency kya hogi?
+1. Cache hit 3 ms leta hai, origin miss 50 ms. 90% hit rate par 200 reads ka total read work kitna hai, aur bina cache ke kitna?
 
 :::answer
-Cached total `50 × 2 + 50 × 40 = 100 + 2,000 = 2,100 ms` hoga, jabki bina cache ke `4,000 ms` tha—yani `1,900 ms` ki bachat (`80%` hit rate par `3,040 ms` bachat se kam).
+Hits 180 hain, misses 20. Total: 180 x 3 + 20 x 50 = 540 + 1,000 = 1,540 ms. Cache nahi: 200 x 50 = 10,000 ms. Bachat 8,460 ms total kaam ki hai; ek user ko phir bhi ya 3 ms ya 50 ms dikhta hai, average 7.7 ms.
 :::
 
-2. `TTL = 30` seconds ke saath, kya `age = 30` seconds par aayi read valid cache hit mani jaayegi ya miss?
+2. Har decision ko two-way ya one-way bolo, ek line ke saath: 60 second ka cache TTL; user data ki shard key; ek read replica jodna; public API ke field names.
 
 :::answer
-Miss (`30 < 30` false hai). Jaise hi age `30`-second TTL par pahunchti ya usse aage jaati hai, cached copy expire ho jaati hai aur request origin par jaati hai.
+TTL: two-way, config change hai. Shard key: one-way, badalne matlab stored data hilana. Read replica: two-way, load badalne par jodo ya hatao. Public API field names: one-way, clients pehle se unpar depend karte hain, isliye naam badalna unhe todta hai.
 :::
 
-3. Ticket-booking seat lock ko `30`-second TTL cache kyun use nahi karna chahiye?
+3. Ek table par ek column ke liye 1,000 writes per second aur 50 reads per second aate hain. Saathi us column par "speed ke liye" index chahta hai. Trade-off frame se jawab do.
 
 :::answer
-Seat lock ko real-time accuracy chahiye. `10`-second purana cached `AVAILABLE` status (`2 ms`) dene se do buyers ek hi seat claim kar sakte hain, jisse double-sell hota hai jiska nuksan `38 ms` ki read bachat se kahin zyada hai.
+Gain: 50 reads per second tez ho jaate hain. Loss: 1,000 writes per second mein se har ek ko index bhi update karna padta hai, aur storage badhta hai. Writes reads se 20 guna zyada hon toh loss shayad gain se bada hai, jab tak woh reads latency requirement wale critical path par na hon. Pehle read latency ka number maango; wahi requirement tay karti hai.
+:::
+
+4. Aapki team ne bursts sambhaalne ke liye queue jodi. Gain, do losses, aur ek revisit trigger batao.
+
+:::answer
+Gain: spikes mein producers tez rehte hain aur kaam girta nahi. Losses: results der se aate hain, isliye users ko apna badlaav turant nahi dikh sakta; aur queue monitor karne ke liye ek aur system hai, duplicates aur ordering sambhaalni padti hai. Revisit trigger: queue ka intezaar product ke vaade wali freshness se aksar zyada ho, ya bursts aana band ho jaayein, toh dobara dekho queue ab bhi keemat deti hai ya nahi.
 :::
 
 ## Interview Q&A
 
 :::qa
-System design interview mein trade-off ko saaf tarike se kaise bolna chahiye?
+Interview mein trade-off saaf kaise bolte ho?
 ---
-Batao ki kya mila, kya khoya, aur dono ka pakka number do: "`30 s` cache lagane se `80%` hit rate par `100`-request read cost `4,000 ms` se `960 ms` ho jaati hai, par TTL ke andar reads `30 s` tak stale ho sakti hain."
+Bolo: "Main gain, loss, aur dono ke liye number bolta hoon. Menu ko 80% hit rate par cache karne se 100 reads 4,000 ms se 960 ms total kaam par aa jaati hain. Badle mein reads 30 second tak purani ho sakti hain, jo menu ke liye theek hai aur seat lock ke liye nahi."
 :::
 
 :::qa
-Agar aap TTL ko 30 seconds se ghata kar 5 seconds kar dein to origin load aur total latency par kya asar padega?
+Cache galat choice kab hai?
 ---
-Freshness behtar hogi (max staleness `30 s` se `5 s` ho jaayegi), par cache misses badhengi (jaise `100` mein se `20` se `50`), jisse kul latency `960 ms` se badhkar `2,100 ms` ho jaayegi aur origin database par load badhega.
+Bolo: "Jab freshness latency se zyada maayne rakhe: seat locks, balances, woh sab jahan purana jawab galat action kara de. Aur jab hit rate kam ho, kyunki tab aap complexity aur staleness chukaate ho aur speed kam milti hai. Main pehle stale-tolerant, read-heavy data cache karta hoon."
 :::
 
 :::qa
-30s TTL expire hone ka wait kiye bina low latency aur high freshness dono kaise paa sakte hain?
+One-way door decision kya hai? Ek example do.
 ---
-Safety TTL (`30 s`) ke saath active cache invalidation (har origin write par cache key delete ya update karna) use karo, ya `stale-while-revalidate` lagao taaki callers ko `2 ms` response mile aur background fetch key refresh kar de.
+Bolo: "Woh faisla jo palatna mehanga hai, isliye main use dheere tay karta hoon. Shard key ya public API ki shakal one-way hai kyunki badalne matlab data migrate karna ya clients todna. Cache TTL two-way hai, isliye main use tez tay karke measurement se badalta hoon."
 :::
 
 :::qa
-Caching ke alawa kisi aur system design trade-off ka example do.
+Cache ke alawa ek trade-off batao.
 ---
-Asynchronous read replicas read throughput badhati hain aur analytics ko primary se alag rakhti hain, par replication lag laati hain jahan jis user ne abhi profile update ki ho use thodi der purana data dikh sakta hai (jise read-your-own-writes routing se theek karte hain).
+Bolo: "Async read replicas read throughput badhaate hain aur analytics ko primary se alag rakhte hain. Keemat replication lag hai, isliye user ko apna hi write thodi der nahi dikh sakta. Yeh maayne rakhe toh main us user ki reads kuch der primary par bhejta hoon."
 :::
 
 :::qa
-`80 * 2 + 20 * 40 = 960 ms` kisi ek user ki single-request latency kyun nahi hai?
+Cost aur complexity aapke faisle mein kaise aate hain?
 ---
-`960 ms` `100` requests (`80` tez `2 ms` hits + `20` dheemi `40 ms` misses) ka kul yog hai. Ek akela user ya to hit par `2 ms` dekhta hai ya miss par `40 ms`—yani har request par average `9.6 ms`.
+Bolo: "Har option sirf milliseconds nahi, paisa aur team ka dhyaan bhi kharch karta hai. Teen replicas woh bill teen guna kar dete hain, aur queue raat ko chalaane ke liye ek aur system hai. Chhoti team ke liye main simple option rakhta hoon, jab tak measurement na bole ki load ko zyada chahiye."
 :::
 
 ## Problems
 
-HTTP caching, replication trade-offs, aur Redis eviction/TTL policies par yeh official docs padho:
+HTTP caching, replication trade-offs aur Redis eviction/TTL policies par yeh official references padho:
 
 1. [HTTP Caching (RFC 9111)](https://www.rfc-editor.org/rfc/rfc9111.html)
 2. [HTTP Cache-Control Header (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control)

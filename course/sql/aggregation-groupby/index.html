@@ -157,13 +157,16 @@ GROUP BY city
 ORDER BY city;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>city|total_rows|non_null_rows|plates|avg_qty
-Bengaluru|2|2|6|3.0
+Bengaluru|2|2|6|3
 Chennai|3|2|5|2.5
-Pune|1|1|1|1.0</code></pre></figure>
+Pune|1|1|1|1</code></pre></figure>
 <p>Dosa sales filter karne ke liye input rows:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">city</th><th scope="col">dish_name</th><th scope="col">qty</th></tr></thead><tbody><tr><th scope="row">1</th><td>Chennai</td><td>dosa</td><td>2</td></tr><tr><th scope="row">3</th><td>Chennai</td><td>dosa</td><td>NULL</td></tr><tr><th scope="row">4</th><td>Bengaluru</td><td>dosa</td><td>4</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: <code>WHERE</code> grouping se pehle filter karta hai, <code>HAVING</code> grouping ke baad)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT city, SUM(qty) AS plates
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE sale (id INTEGER PRIMARY KEY, city TEXT NOT NULL, dish_name TEXT NOT NULL, qty INTEGER);
+INSERT INTO sale VALUES (1, 'Chennai', 'dosa', 2), (2, 'Chennai', 'idli', 3), (3, 'Chennai', 'dosa', NULL), (4, 'Bengaluru', 'dosa', 4), (5, 'Bengaluru', 'vada', 2), (6, 'Pune', 'poha', 1);
+
+SELECT city, SUM(qty) AS plates
 FROM sale
 WHERE dish_name = 'dosa'
 GROUP BY city
@@ -176,7 +179,10 @@ Chennai|2</code></pre></figure>
 <p>Unique dishes ginne ke liye <code>sale</code> rows:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">city</th><th scope="col">dish_name</th></tr></thead><tbody><tr><th scope="row">1</th><td>Chennai</td><td>dosa</td></tr><tr><th scope="row">2</th><td>Chennai</td><td>idli</td></tr><tr><th scope="row">3</th><td>Chennai</td><td>dosa</td></tr><tr><th scope="row">4</th><td>Bengaluru</td><td>dosa</td></tr><tr><th scope="row">5</th><td>Bengaluru</td><td>vada</td></tr><tr><th scope="row">6</th><td>Pune</td><td>poha</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 3: <code>COUNT(dish_name)</code> vs <code>COUNT(DISTINCT dish_name)</code>)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT city,
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE sale (id INTEGER PRIMARY KEY, city TEXT NOT NULL, dish_name TEXT NOT NULL, qty INTEGER);
+INSERT INTO sale VALUES (1, 'Chennai', 'dosa', 2), (2, 'Chennai', 'idli', 3), (3, 'Chennai', 'dosa', NULL), (4, 'Bengaluru', 'dosa', 4), (5, 'Bengaluru', 'vada', 2), (6, 'Pune', 'poha', 1);
+
+SELECT city,
        COUNT(dish_name) AS total_orders,
        COUNT(DISTINCT dish_name) AS unique_dishes
 FROM sale
@@ -190,7 +196,10 @@ Pune|1|1</code></pre></figure>
 <p><code>dish</code> table jiski primary key <code>id</code> par group hoga:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>40</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 4: <code>GROUP BY</code> primary key <code>d.id</code> — <code>d.name</code> aur <code>d.price</code> functionally dependent hain, isliye Postgres, MySQL, aur SQLite teeno mein valid hai)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE sale (id INTEGER PRIMARY KEY, city TEXT NOT NULL, dish_name TEXT NOT NULL, qty INTEGER);
+INSERT INTO sale VALUES (1, 'Chennai', 'dosa', 2), (2, 'Chennai', 'idli', 3), (3, 'Chennai', 'dosa', NULL), (4, 'Bengaluru', 'dosa', 4), (5, 'Bengaluru', 'vada', 2), (6, 'Pune', 'poha', 1);
+
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
 INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40);
 
 SELECT d.id, d.name, d.price, COUNT(s.id) AS order_count
@@ -273,13 +282,16 @@ GROUP BY city
 ORDER BY city;</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>city|total_rows|non_null_rows|plates|avg_qty
-Bengaluru|2|2|6|3.0
+Bengaluru|2|2|6|3
 Chennai|3|2|5|2.5
-Pune|1|1|1|1.0</code></pre></figure>
+Pune|1|1|1|1</code></pre></figure>
 <p>Input rows for filtering dosa sales:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">city</th><th scope="col">dish_name</th><th scope="col">qty</th></tr></thead><tbody><tr><th scope="row">1</th><td>Chennai</td><td>dosa</td><td>2</td></tr><tr><th scope="row">3</th><td>Chennai</td><td>dosa</td><td>NULL</td></tr><tr><th scope="row">4</th><td>Bengaluru</td><td>dosa</td><td>4</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: <code>WHERE</code> filters before grouping, <code>HAVING</code> filters after grouping)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT city, SUM(qty) AS plates
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE sale (id INTEGER PRIMARY KEY, city TEXT NOT NULL, dish_name TEXT NOT NULL, qty INTEGER);
+INSERT INTO sale VALUES (1, 'Chennai', 'dosa', 2), (2, 'Chennai', 'idli', 3), (3, 'Chennai', 'dosa', NULL), (4, 'Bengaluru', 'dosa', 4), (5, 'Bengaluru', 'vada', 2), (6, 'Pune', 'poha', 1);
+
+SELECT city, SUM(qty) AS plates
 FROM sale
 WHERE dish_name = 'dosa'
 GROUP BY city
@@ -292,7 +304,10 @@ Chennai|2</code></pre></figure>
 <p>Input <code>sale</code> rows for counting unique dishes:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">city</th><th scope="col">dish_name</th></tr></thead><tbody><tr><th scope="row">1</th><td>Chennai</td><td>dosa</td></tr><tr><th scope="row">2</th><td>Chennai</td><td>idli</td></tr><tr><th scope="row">3</th><td>Chennai</td><td>dosa</td></tr><tr><th scope="row">4</th><td>Bengaluru</td><td>dosa</td></tr><tr><th scope="row">5</th><td>Bengaluru</td><td>vada</td></tr><tr><th scope="row">6</th><td>Pune</td><td>poha</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 3: <code>COUNT(dish_name)</code> vs <code>COUNT(DISTINCT dish_name)</code>)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT city,
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE sale (id INTEGER PRIMARY KEY, city TEXT NOT NULL, dish_name TEXT NOT NULL, qty INTEGER);
+INSERT INTO sale VALUES (1, 'Chennai', 'dosa', 2), (2, 'Chennai', 'idli', 3), (3, 'Chennai', 'dosa', NULL), (4, 'Bengaluru', 'dosa', 4), (5, 'Bengaluru', 'vada', 2), (6, 'Pune', 'poha', 1);
+
+SELECT city,
        COUNT(dish_name) AS total_orders,
        COUNT(DISTINCT dish_name) AS unique_dishes
 FROM sale
@@ -306,7 +321,10 @@ Pune|1|1</code></pre></figure>
 <p>The <code>dish</code> table grouped by its primary key <code>id</code>:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">price</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>120</td></tr><tr><th scope="row">2</th><td>idli</td><td>40</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 4: <code>GROUP BY</code> primary key <code>d.id</code> — <code>d.name</code> and <code>d.price</code> are functionally dependent, valid in Postgres, MySQL, and SQLite)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE sale (id INTEGER PRIMARY KEY, city TEXT NOT NULL, dish_name TEXT NOT NULL, qty INTEGER);
+INSERT INTO sale VALUES (1, 'Chennai', 'dosa', 2), (2, 'Chennai', 'idli', 3), (3, 'Chennai', 'dosa', NULL), (4, 'Bengaluru', 'dosa', 4), (5, 'Bengaluru', 'vada', 2), (6, 'Pune', 'poha', 1);
+
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
 INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40);
 
 SELECT d.id, d.name, d.price, COUNT(s.id) AS order_count

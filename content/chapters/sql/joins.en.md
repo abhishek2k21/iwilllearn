@@ -86,6 +86,11 @@ The `sale` rows being matched:
 **Dialect: SQLite** (Query 2: Anti-Join — dishes that have zero sales so far)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90);
+CREATE TABLE sale (id INTEGER PRIMARY KEY, dish_id INTEGER NOT NULL, qty INTEGER NOT NULL);
+INSERT INTO sale VALUES (1, 1, 2), (2, 1, 1), (3, 2, 3), (4, 4, 2), (5, 3, 1);
+
 SELECT dish.id, dish.name
 FROM dish
 LEFT JOIN sale ON sale.dish_id = dish.id
@@ -109,6 +114,9 @@ Subsets of main and side dishes:
 **Dialect: SQLite** (Query 3: `CROSS JOIN` — pairs every main dish with every side dish; `INNER JOIN` without `ON` does this silently in SQLite/MySQL)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90);
+
 SELECT d1.name AS main_dish, d2.name AS side_dish
 FROM (SELECT name FROM dish WHERE id IN (1, 2)) d1
 CROSS JOIN (SELECT name FROM dish WHERE id IN (3, 4)) d2

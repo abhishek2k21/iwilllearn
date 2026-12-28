@@ -101,6 +101,12 @@ vada|Chennai|50
 **Dialect: SQLite** (Query 2: Update anomaly khatam — `dish` 1 update karne par dono cities mein 130 dikhta hai)
 
 ```sql
+PRAGMA foreign_keys = ON;
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+CREATE TABLE served (dish_id INTEGER NOT NULL REFERENCES dish(id), city TEXT NOT NULL, PRIMARY KEY (dish_id, city));
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90);
+INSERT INTO served VALUES (1, 'Bengaluru'), (1, 'Chennai'), (2, 'Chennai'), (3, 'Chennai'), (4, 'Pune'), (5, 'Delhi');
+
 UPDATE dish SET price = 130 WHERE id = 1;
 
 SELECT d.name, s.city, d.price
@@ -185,6 +191,11 @@ id|name|dept_name|head_name
 **Dialect: SQLite** (Query 4: Ek `UPDATE` se poore department ka head badal jaata hai)
 
 ```sql
+CREATE TABLE department (id INTEGER PRIMARY KEY, dept_name TEXT NOT NULL, head_name TEXT NOT NULL);
+CREATE TABLE student (id INTEGER PRIMARY KEY, name TEXT NOT NULL, dept_id INTEGER NOT NULL REFERENCES department(id));
+INSERT INTO department VALUES (1, 'Computer Science', 'Dr. Rao'), (2, 'Electronics', 'Dr. Iyer'), (3, 'Mechanical', 'Dr. Nair');
+INSERT INTO student VALUES (101, 'Asha', 1), (102, 'Ravi', 1), (103, 'Meera', 2), (104, 'Kabir', 2), (105, 'Neha', 3);
+
 UPDATE department SET head_name = 'Dr. Sen' WHERE id = 1;
 
 SELECT st.name, dp.dept_name, dp.head_name

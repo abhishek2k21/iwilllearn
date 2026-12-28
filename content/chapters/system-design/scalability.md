@@ -2,157 +2,241 @@
 title: "Scalability"
 slug: scalability
 section: system-design
-description: "Ek vertical machine 800 req/s par rukti hai (1,700 ki kami vs 2,500), jabki 400 req/s wali 7 stateless horizontal nodes failover ke saath 2,500 sambhalti hain."
-tags: [scalability, vertical, horizontal]
-code: none
+description: "Vertical vs horizontal scaling, stateless nodes, database bottleneck aur Amdahl's law: 400 req/s wale 7 nodes 2,500 req/s sambhaalte hain, N+1 ke saath 8."
+tags: ["scalability","vertical","horizontal","stateless"]
+code: java
 ---
 
 ## Why it matters
 
-Jaise-jaise user traffic badhta hai, ek akela server aakhirkar apne CPU, memory, ya network ki had par pahunch jaata hai. Is lesson ke baseline mein ek machine `800` orders/sec poori karti hai, jabki peak load `2,500` orders/sec maangta hai—yani `1,700` orders/sec ki kami. System design interview mein aapko yeh samjhana hota hai ki ek bada box kharidna hardware aur availability ki deewar se kyun takrata hai, aur **horizontal scaling** kaise **stateless nodes** aur **load balancer** ke saath `ceil(2500 / 400) = 7` machines se `2,500` orders/sec cover karti hai. Yeh throughput numbers scaling shapes ko compare karne ki assumptions hain, kisi vendor ka benchmark nahi.
+Ek bada counter, ya kai chhote counter? Ek counter wali dukaan bada counter khareed sakti hai, lekin line phir bhi ek hi aadmi ke peeche khadi rahegi. Zyada counter kholna tabhi kaam karta hai jab koi bhi customer kisi bhi counter par ja sake, matlab customer ki file ek counter par nahi, peeche ki common almari mein rehni chahiye. Server scale karna bhi yahi choice hai, shart bhi yahi hai.
+
+Yeh idea na ho toh aap badi machine khareedte rehte ho, jab tak hardware, keemat ya crash rok na de. Yeh idea ho toh aap machines badhate ho aur ek ke marne par bhi service chalti rehti hai. Interviewer numbers aur shart chahta hai: kitni machines, aur fayda kab hoga. Asli job mein yeh har us service par dikhta hai jo apne pehle server se badi ho jaati hai.
 
 ## Definition
 
-Scalability ka matlab hai ki load badhne par bhi system bina latency ya availability kharab kiye kaam karta rahe:
+Scalability matlab system ki woh capacity jisse woh badhta load resources badhakar sambhaal le, bina latency ya availability giraaye.
 
-- **Vertical scaling (scale-up):** Ek hi node mein zyada CPU, RAM, ya tez NVMe disk jodna. Request path simple rehta hai, par hardware ki ek pakki had hoti hai, cost tezi se badhti hai, aur ek crash poori service (`100%` downtime) gira deta hai.
-- **Horizontal scaling (scale-out):** Load balancer ke peeche ek jaisi stateless replicas chalana. Har jodi gayi machine `P` units (`400` orders/sec) jodti hai. `N = 2,500` orders/sec ke liye `ceil(N / P) = ceil(2500 / 400) = 7` machines chahiye (`6` machines sirf `2,400` karti hain aur `100` chhoot jaate hain).
-- **Stateless requirement:** Horizontal scaling tabhi kaam karti hai jab koi bhi node apni local RAM mein alag user state na rakhe; shared state bahar database ya cache mein rehti hai taaki koi bhi zinda replica koi bhi request chala sake.
+Vertical scaling (scale-up) mein ek machine badi hoti hai: zyada CPU, zyada RAM, tez disk. Horizontal scaling (scale-out) mein usi size ki aur machines judti hain, aur load balancer requests unpar baantta hai. Node stateless hota hai jab woh requests ke beech user ka data apni memory mein nahi rakhta, isliye koi bhi node koi bhi request sambhaal sakta hai; shared state peeche database ya cache mein rehta hai.
+
+Chhota example: peak load 2,500 requests per second hai aur ek node 400 sambhaalta hai. Aapko ceil(2500 / 400) = 7 nodes chahiye, kyunki 6 nodes sirf 2,400 dete hain.
+
+### Vertical vs horizontal, ek table
+
+| Row | Vertical (scale-up) | Horizontal (scale-out) |
+| --- | --- | --- |
+| Kaise kaam karta hai | Ek machine ko zyada CPU, RAM, disk milta hai. | Load balancer ke peeche ek jaise aur machines judte hain. |
+| Ceiling | Sabse badi machine jo milti hai; uske baad aap atak jaate ho. | Theory mein fixed ceiling nahi, lekin coordination aur shared database limit bante hain. |
+| Failure | Woh ek machine mari, sab band. | Ek node mara, baaki kam capacity par chalte rehte hain. |
+| Cost ka shape | Keemat aksar size se tez badhti hai; sabse bade size per unit bahut mehenge padte hain. | Kai chhoti machines, har machine ki keemat; saath mein load balancer aur network ka kharcha. |
+| Complexity | Lagbhag kuch nahi: ek program, ek machine. | Asli hai: stateless design, health checks, poori fleet par deploys. |
+| Kab use karein | Load ek machine mein aa jaye, ya kaam baantna mushkil ho, jaise ek primary database. | Load ek machine se bada ho jaye, ya ek node ka marna jhelna pade. |
+
+Kaunsa chunein? Jab tak ek machine kaafi hai, vertical se shuru karo; woh simple hai. Horizontal tab jao jab ceiling aaye ya single point of failure na chal sake.
+
+### Statelessness horizontal ki keemat hai
+
+Horizontal scaling tabhi kaam karta hai jab requests ek dusre ki jagah le sakein. Login sessions node A ki memory mein hain toh node B par gayi request logged out lagegi. Ilaaj hai state bahar nikaalna: sessions shared cache ya database mein, ya client ke paas signed token mein. Tab load balancer har request kisi healthy node ko bhej sakta hai, aur node mar ya badal sakta hai bina user data khoye.
+
+Sticky sessions (user ko hamesha usi node par bhejna) ilaaj lagta hai, hai nahi: load uneven hota hai, aur node marne par users ke sessions chale jaate hain. Stickiness ko temporary patch samjho, design nahi.
+
+### Database agla bottleneck banta hai
+
+App tier scale karne se pressure hat-ta nahi, jagah badal leta hai. Har request ek database query chalaye toh 400 req/s wale 10 app nodes 4,000 queries per second de sakte hain, lekin 3,000 qps par rukne wala database poore system ko 3,000 par rok dega. Asli capacity tiers ka minimum hai, app nodes ka total nahi.
+
+Connection count wahi jaal hai: 50 connections ke pool wale 20 nodes 1,000 connections kholne ki koshish karte hain, jo database ki limit se zyada ho sakta hai. Ilaaj, takreeban is order mein: hot reads cache karo, connections samajhdaari se pool karo, read-heavy load ke liye read replicas lagao, aur sabse baad mein shard karo (yeh aap caching, databases-replication aur sharding chapters mein seekhoge).
+
+### Amdahl's law aur coordination ka kharcha
+
+Nodes badhane se speedup kabhi perfect linear nahi milta, kyunki kaam ka ek hissa parallel hota hi nahi: database lock, ek primary writer, request ka serial step. Amdahl's law kehta hai ki kaam ka fraction s serial ho toh N workers par speedup 1 / (s + (1 - s) / N) hota hai, aur infinite workers par bhi ceiling 1 / s rehti hai. 10% serial kaam par 10 workers lagbhag 5.26x dete hain, 100 workers lagbhag 9.17x, aur ceiling 10x hai. Aakhiri nodes bahut kam khareedte hain.
+
+Coordination ka bhi kharcha hai: load balancer ka hop, health checks, retries, aur har node ka usi database se baat karna. Ek point ke baad har node capacity se zyada overhead aur contention jodta hai, aur throughput ruk ya gir sakta hai. Isliye "bas nodes badha do" tabhi sahi hai jab shared hisse saath de rahe hon; interview mein yeh imaandaari se bolo.
+
+### Failure modes aur unke ilaaj
+
+Node peak par mar gaya. 2,500 req/s ke liye exactly 7 nodes hon toh ek ke marne par capacity 2,400 reh jaati hai, isliye 100 req/s queue ya fail hote hain. Ilaaj: N+1 chalao, matlab 8 nodes, taaki ek failure ke baad bhi 2,800 bache; load balancer ke health checks mare node par traffic kuch seconds mein rok dete hain.
+
+State node par atka hua. Sessions ya uploaded files local memory ya disk mein hon toh routing badalne ya node badalne par toot-te hain. Ilaaj: state database, cache ya object storage mein rakho; local disk sirf disposable data ke liye rakho.
+
+Shared database bhar gaya. App nodes khaali baithe hain aur queries database par queue mein hain. Ilaaj: pehle naapo kaunsa tier minimum hai, phir cache, pool, read replicas ya shard, mehnat ke isi order mein.
+
+Autoscaling dheere react karta hai. Naye nodes start/warm hone mein time lete hain, isliye achanak spike purani fleet par padta hai. Ilaaj: headroom rakho, jaldi signal par scale karo, aur har request ko timeout karne ke bajaye extra load shed ya queue karo.
+
+Retry storms. Ek tier dheema ho toh clients retry karte hain, aur jis load ne dheema kiya wahi kai guna ho jaata hai. Ilaaj: bounded retries, backoff aur jitter ke saath (yeh aap retries-and-backoff chapter mein seekhoge).
 
 ## Example
 
-Interview mein **brute**, **better**, aur **optimal** ke order mein samjhao:
+### Estimation: fleet ka size
 
-- **Brute:** Ek hi monolith box ko vertically upgrade karke `800` orders/sec chalana aur ummeed karna ki traffic `2,500` tak na jaaye. Bada instance hone par bhi yeh `1,700` orders/sec ki kami chhodta hai ya restart aur hardware fault par single point of failure ban jaata hai.
-- **Better:** Load balancer ke peeche `6` horizontal replicas lagana bina capacity math ya health checks dekhe. `6 × 400 = 2,400` orders/sec peak par `100` orders/sec unserved chhodta hai, aur local in-memory session users ko marti hui node se chipka deta hai.
-- **Optimal:** Layer-7 load balancer ke peeche `7` stateless replicas (`7 × 400 = 2,800` orders/sec capacity, `300` orders/sec headroom) chalao, `/healthz` probes rakho, session/order state ko PostgreSQL/Redis mein bahar rakho, aur `N+1` redundancy rakho taaki ek node girne par bhi `2,400` chalti rahe jab tak autoscaling nayi node na laaye.
+Peak 2,500 req/s hai; ek node 400 req/s deta hai. Nodes chahiye: ceil(2500 / 400) = ceil(6.25) = 7, jisse 2,800 req/s milta hai aur 300 req/s headroom rehta hai. Neeche round karke 6 karne se 2,400 milta hai, jo peak par 100 kam hai. N+1 ke liye 8 chalao: ek node mar sakta hai aur baaki 7 phir bhi 2,800 dete hain.
 
-:::diagram
-title: Load balancer requests ko stateless horizontal nodes par baantta hai
-caption: Clients load balancer par aate hain, jo traffic ko shared database se judi stateless app A aur app B par bhejta hai, aur single-node vertical limit se bachta hai.
-lane: clients | load balancer | app A | shared db
-lane: load balancer | app B | shared db
-:::
+Is lesson mein ek vertical machine 800 req/s par rukti hai, isliye shortfall 2,500 - 800 = 1,700 req/s rehta hai. Yeh lesson numbers hain, asli machine ka benchmark nahi.
 
-Yahan Kubernetes HorizontalPodAutoscaler spec, health-check HTTP contract, aur JSON status payload hai:
+### Code mein capacity aur Amdahl
 
-```http
-GET /healthz HTTP/1.1
-Host: orders-api.internal
-```
+Pehle guess karo: 10% serial kaam par 100 workers kitna speedup denge: 100x ke paas, ya 10x ke paas?
 
-```json
-{
-  "status": "ok",
-  "node": "orders-pod-07",
-  "db_pool": "healthy",
-  "inflight_requests": 42
+```java ScalabilityDemo.java run
+// Fleet sizing, N+1, database cap, and Amdahl speedup.
+public class ScalabilityDemo {
+    static int ceilDiv(int n, int p) {
+        return (n + p - 1) / p;
+    }
+
+    public static void main(String[] args) {
+        int peak = 2500;
+        int perNode = 400;
+        int nodes = ceilDiv(peak, perNode);
+        System.out.println("peak " + peak + " req/s, per node " + perNode);
+        System.out.println("nodes needed: " + nodes + " -> capacity " + nodes * perNode);
+        System.out.println("one node down: " + (nodes - 1) * perNode
+                + " (short " + (peak - (nodes - 1) * perNode) + ")");
+        System.out.println("N+1 fleet: " + (nodes + 1) + " nodes, one down still " + nodes * perNode);
+        int dbCap = 3000;
+        System.out.println("10 app nodes offer " + 10 * perNode + ", db cap " + dbCap
+                + ", real cap " + Math.min(10 * perNode, dbCap));
+        double serial = 0.10;
+        for (int n : new int[]{1, 2, 5, 10, 100}) {
+            double speedup = 1.0 / (serial + (1 - serial) / n);
+            System.out.printf("workers %d -> speedup %.2fx%n", n, speedup);
+        }
+    }
 }
 ```
 
-```yaml
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: orders-api-hpa
-spec:
-  scaleTargetRef:
-    kind: Deployment
-    name: orders-api
-  minReplicas: 7
-  maxReplicas: 16
-  metrics:
-    - type: Resource
-      resource:
-        name: cpu
-        target:
-          type: Utilization
-          averageUtilization: 70
+**Expected output**
+
+```output
+peak 2500 req/s, per node 400
+nodes needed: 7 -> capacity 2800
+one node down: 2400 (short 100)
+N+1 fleet: 8 nodes, one down still 2800
+10 app nodes offer 4000, db cap 3000, real cap 3000
+workers 1 -> speedup 1.00x
+workers 2 -> speedup 1.82x
+workers 5 -> speedup 3.57x
+workers 10 -> speedup 5.26x
+workers 100 -> speedup 9.17x
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Vertical shortfall | Target `2,500/s`, ek node max `800/s` | `1,700/s` ki kami (`68%` unserved) |
-| Under-provisioned fleet | `6` nodes × `400/s` per node | `2,400/s` (`100/s` overflow drop) |
-| Required horizontal fleet | `ceil(2500 / 400)` | `7` nodes (`2,800/s`, `+300/s` headroom) |
-| Single-node failure (`N-1`) | `7` mein se `1` node crash (`6` bachi) | `2,400/s` (`96%` capacity zinda) |
-| Load balancer hop overhead | L7 ALB + har `10 s` pe `/healthz` | `~1–2 ms` latency, `0` single-node SPOF |
+Dusra program dikhata hai ki local sessions horizontal scaling kyun todte hain, aur shared store kya theek karta hai.
+
+```java StatelessDemo.java run
+import java.util.HashMap;
+import java.util.Map;
+
+// Local session state pins a user to one node; shared state does not.
+public class StatelessDemo {
+    public static void main(String[] args) {
+        Map<String, String> nodeA = new HashMap<>();
+        Map<String, String> nodeB = new HashMap<>();
+        nodeA.put("session:7", "Abhishek");
+        System.out.println("local state, node A sees: " + nodeA.get("session:7"));
+        System.out.println("local state, node B sees: " + nodeB.get("session:7"));
+
+        Map<String, String> shared = new HashMap<>();
+        shared.put("session:7", "Abhishek");
+        System.out.println("shared state, node A sees: " + shared.get("session:7"));
+        System.out.println("shared state, node B sees: " + shared.get("session:7"));
+    }
+}
+```
+
+**Expected output**
+
+```output
+local state, node A sees: Abhishek
+local state, node B sees: null
+shared state, node A sees: Abhishek
+shared state, node B sees: Abhishek
+```
 
 ## Dry run
 
-`2,500` orders/sec ke peak ko trace karo. `800` orders/sec par capped ek vertically scaled machine par `2500 - 800` karne se `1,700` orders/sec queue ya timeout mein jaate hain; agar woh machine reboot ho to capacity `0` ho jaati hai. Ab `400` orders/sec per node wali horizontal scaling par aao: `2500 / 400 = 6.25`. Neeche round karke `6` nodes (`6 × 400 = 2,400`) lene par `100` orders/sec ke liye jagah nahi bachti. Ceiling division `(2500 + 400 - 1) / 400 = 2899 / 400 = 7` se `7` stateless nodes milti hain jo kul `2,800` orders/sec deti hain. Jab client `POST /orders` bhejta hai, load balancer use kisi bhi healthy pod (jaise `app A`) par bhejta hai, jo PostgreSQL mein likhkar `201 Created` lautata hai. Agar `app A` crash ho jaaye, to `10 s` ke andar `/healthz` fail hota hai, load balancer traffic rok deta hai, aur bachi `6` pods `2,400` orders/sec sambhalti hain jab tak Kubernetes nayi pod na chala de.
+Pehle ceiling division: (2500 + 400 - 1) / 400 = 2899 / 400 = 7 integer division mein, isliye fleet 7 nodes ki hai aur capacity 7 x 400 = 2,800 hai. Ek node marne par 6 x 400 = 2,400 bachta hai, jo peak se 2,500 - 2,400 = 100 kam hai; yahi shortfall wali line batati hai ki N+1 kyun hota hai. 8 nodes par ek failure ke baad 7 chalte nodes aur 2,800 capacity wapas milti hai, peak se upar. Phir database check: 10 app nodes 4,000 req/s dete hain, lekin 4,000 aur database cap 3,000 ka minimum 3,000 hai, isliye database tier badhe bina nodes 8, 9 aur 10 kuch nahi jodte. Aakhir mein Amdahl: N = 10 par speedup 1 / (0.10 + 0.90 / 10) = 1 / 0.19 = 5.26x hai; N = 100 par 1 / (0.10 + 0.009) = 1 / 0.109 = 9.17x, jo 10% serial kaam ki 10x ceiling ke pehle se paas hai.
+
+Session program mein login sirf node A ke map mein hai, isliye node B ka lookup null deta hai: user routing ke hisaab se logged out lagta hai. Session ko ek shared map mein rakhne se dono lookups naam dete hain, aur yahi stateless-node wali shart hai.
 
 ## Common mistakes
 
-- Yeh maan lena ki vertical scaling ki koi hardware limit nahi hoti ya single-node deploy par ek crash se `100%` downtime aata hai.
-- `2500 / 400 = 6.25` ko neeche round karke `6` machines bolna, jisse peak par `100` orders/sec drop ho jaate hain.
-- Horizontal replicas badhana par user sessions ya shopping carts ko abhi bhi local process memory mein rakhna.
-- Web tier ko horizontally scale karna bina yeh check kiye ki shared database naya vertical bottleneck ban raha hai.
-- `N+1` headroom bhool jaana, jisse peak ke dauran ek node girte hi latency bigad jaati hai.
+- Neeche round karna: 2500 / 400 = 6.25 ko 6 nodes kar dena, peak par 100 req/s bina service ke chhod dena.
+- App nodes badhana jab sessions ya files ab bhi ek node ki memory ya disk par hon.
+- App tier scale karna aur database kabhi check na karna, jo chupchaap poore system ko rok deta hai.
+- Linear speedup ka daawa: 10% kaam serial ho toh 100 nodes 100x nahi dete; Amdahl use 10x ke paas rok deta hai.
+- Exactly peak ke barabar size rakhna, bina N+1 ke, isliye pehla node failure ya deploy requests gira deta hai.
+- Sticky sessions ko stateful nodes ka ilaaj samajhna, state bahar nikaalne ke bajaye.
 
 ## Summary
 
-- **Vertical ceiling:** `800` orders/sec wali ek machine `2,500` orders/sec se `1,700` peeche rehti hai aur single point of failure hoti hai.
-- **Ceiling division:** `400` orders/sec per node par `ceil(2500 / 400) = 7` machines chahiye (`6` sirf `2,400` deti hain aur `100` chhoot jaate hain).
-- **Stateless nodes:** Horizontal scaling tabhi chalti hai jab user state shared store mein ho, taaki koi bhi replica koi bhi request chala sake.
-- **Load balancer:** `/healthz` checks se healthy nodes par traffic baantta hai aur single-node failures ko alag karta hai.
-- **Bottleneck shift:** App servers horizontally scale karne par dabav shared database par aata hai, jise baad mein read replicas, caching, ya sharding chahiye.
+- **Vertical pehle, jab tak fit ho.** Ek badi machine sabse simple hai, lekin uski hardware ceiling hai aur ek crash matlab poora downtime.
+- **Horizontal ko stateless nodes chahiye.** State shared database ya cache mein rehta hai, isliye koi bhi node koi bhi request sambhaal sakta hai aur nodes surakshit mar sakte hain.
+- **Ceiling division fleet ka size tay karta hai.** 400 per node par 2,500 req/s ko 7 nodes chahiye (2,800 capacity); N+1 matlab 8 chalana.
+- **Bottleneck jagah badalta hai.** Asli capacity tiers ka minimum hai; 3,000 qps wala database 400 req/s wale das app nodes ko 3,000 par rok deta hai.
+- **Speedup linear nahi hota.** 10% serial kaam par Amdahl speedup ko 10x par rokta hai; 100 workers lagbhag 9.17x dete hain, aur coordination ka kharcha baaki kha jaata hai.
+
+Aage latency-throughput chapter batata hai: ek request kitni tez lagti hai, system per second kitni requests poori karta hai.
 
 ## Practice
 
-1. Agar peak load `2,500` se badhkar `3,400` orders/sec ho jaaye aur har horizontal node abhi bhi `400` orders/sec sambhalti ho, to aapko kitni nodes chahiye?
+1. Peak load 5,200 req/s hai aur ek node 650 req/s sambhaalta hai. Kitne nodes chahiye, aur N+1 ke liye kitne?
 
 :::answer
-`ceil(3400 / 400) = 9` nodes. `8` nodes sirf `3,200` orders/sec cover karti hain aur `200` bachte hain, isliye upar round karke `9` (`3,600` orders/sec capacity) chahiye.
+5200 / 650 = 8 exactly, isliye 8 nodes exactly 5,200 dete hain, zero headroom ke saath. N+1 matlab 9 nodes, taaki ek failure ke baad bhi 8 chalte nodes aur 5,200 capacity bache. Exact-fit sizing nazuk hoti hai; asal mein aap peak ke upar headroom bhi rakhoge.
 :::
 
-2. Agar login sessions local server memory mein rakhe hon, to doosra app server jodne se madad kyun nahi milti?
+2. Ek request path 5% serial hai. Maximum possible speedup kitna hai, aur 20 workers kitna speedup dete hain?
 
 :::answer
-Agar user ka session sirf `app A` ki RAM mein hai, to load balancer ke zariye `app B` par jaane wali requests unauthenticated dikhengi—jisse sticky sessions lagani padti hain aur `app A` restart hone par session kho jaata hai.
+Ceiling 1 / 0.05 = 20x hai, jo sirf infinite workers par milti hai. 20 workers par: 1 / (0.05 + 0.95 / 20) = 1 / (0.05 + 0.0475) = 1 / 0.0975, lagbhag 10.26x. Theoretical ceiling ka aadha 20 workers par hi ja chuka hai.
 :::
 
-3. Agar aap `7` nodes (`400` orders/sec har ek) chala rahe hain aur `2,500` orders/sec ke peak mein ek node crash ho jaaye, to kya hoga?
+3. Aap 400 req/s wale 12 app nodes chalate ho. Har request 2 database queries karti hai, aur database 6,000 qps par rukta hai. Asli capacity kitni hai, aur pehle kya theek karoge?
 
 :::answer
-Bachi `6` nodes `100%` outage ke bajaye `2,400` orders/sec (`96%` load) sambhaal lengi, jabki `100` orders/sec thodi der queue ya shed hongi jab tak autoscaling nayi node na laaye—isliye production fleets `N+1` headroom (`8` nodes) rakhti hain.
+App tier 12 x 400 = 4,800 req/s deta hai, jise database se 9,600 qps chahiye. Database 6,000 qps deta hai, isliye woh 6,000 / 2 = 3,000 req/s sambhaalta hai. Asli capacity 3,000 req/s hai; pehle database tier theek karo (reads cache karo, pool, replicas), kyunki aur app nodes kuch nahi jodte.
+:::
+
+4. Aapki fleet sticky sessions use karti hai aur ek node par baakiyon se kahin zyada users hain. Isse hone wali do problems batao aur asli ilaaj bhi.
+
+:::answer
+Load uneven hai, isliye busy node bhar jaata hai aur baaki khaali rehte hain; aur woh node marne ya deploy hone par uske saare pinned users ek saath sessions kho dete hain. Asli ilaaj session state ko shared cache ya database mein rakhna hai (ya client ke paas token), jisse nodes stateless ho jaayein, routing barabar ho aur koi bhi node kisi bhi user ko sambhaal sake.
 :::
 
 ## Interview Q&A
 
 :::qa
-Vertical scaling asal mein horizontal scaling se behtar kab hoti hai?
+Vertical ya horizontal scaling: aap kaise chunte ho?
 ---
-Vertical scaling tab simple rehti hai jab workload ko aasani se partition na kiya ja sake (jaise single-writer relational database) ya jab traffic warm standby ke saath ek modern instance par aaram se aa jaaye. Isse distributed-system complexity aur extra network hops bach jaate hain jab tak ek machine chhoti na pad jaaye.
+Bolo: "Vertical simple hai aur main use tab tak use karta hoon jab tak ek machine sach mein kaafi ho, lekin uski hardware ceiling hai aur ek crash matlab poora downtime. Horizontal mein load balancer ke peeche ek jaise stateless nodes judte hain, isliye capacity machines badhane se badhti hai aur ek node mar sakta hai. Main tab badalta hoon jab load ek machine se bada ho jaye ya availability maange."
 :::
 
 :::qa
-Fleet size nikaalte waqt hum floor ke bajaye ceiling division `ceil(N / P)` kyun use karte hain?
+Horizontal scale karne ke liye nodes stateless kyun hone chahiye?
 ---
-Floor division (`2500 / 400 = 6`) `100` orders/sec ko capacity se bahar chhod deta hai, jisse tail latency spikes aur `503` timeouts aate hain. Ceiling division (`(N + P - 1) / P = 7`) pakka karta hai ki kul capacity (`2,800`) peak demand (`2,500`) se kam na rahe.
+Bolo: "Session ek node ki memory mein ho toh kahin aur gayi request logged out lagti hai, isliye routing atak jaati hai aur uneven ho jaati hai. State shared database ya cache mein ho toh koi bhi node koi bhi request sambhaal sakta hai. Isi se node bina user data khoye mar ya deploy ho sakta hai."
 :::
 
 :::qa
-Load balancer ko kaise pata chalta hai ki kisi mari hui replica par traffic bhejna band karna hai?
+Ek node 400 kare toh 2,500 req/s ke liye kitne nodes?
 ---
-Load balancer har kuch second mein ek halka health endpoint (jaise `GET /healthz`) poll karta hai. Lagataar failures (jaise `2` failed checks) ke baad woh us node ko unhealthy mark karke active target pool se hata deta hai.
+Bolo: "Ceiling division: ceil(2500 / 400) = 7 nodes, jisse 2,800 req/s milta hai. Chhah nodes 2,400 dete hain, jo peak par 100 kam hai. N+1 ke liye main 8 chalata hoon, taaki ek node khone par bhi 2,800 bache."
 :::
 
 :::qa
-Stateless app servers ko horizontally scale karne ke baad aksar agla bottleneck kya banta hai?
+Aapne app tier scale kiya aur woh tez nahi hua. Kyun?
 ---
-Shared stateful tier—aksar primary relational database ka CPU, connection pool, ya disk IOPS. Ise connection pooling, Redis caching, read replicas, aur aage chalkar database sharding se kam kiya jaata hai.
+Bolo: "Bottleneck shared tier par chala gaya, aam taur par database par: asli capacity tiers ka minimum hai. 3,000 qps wale database ke peeche 400 req/s wale das nodes phir bhi 3,000 par rukte hain. Main hot reads cache karunga, connection pools check karunga, read replicas lagaunga, aur shard sabse baad mein karunga."
 :::
 
 :::qa
-`N+1` redundancy kya hai aur `7` nodes ke liye yeh kyun zaroori hai?
+Nodes double karne se throughput double hota hai?
 ---
-`N+1` (`7` ke bajaye `8` nodes) chalane se yeh pakka hota hai ki agar `2,500` orders/sec ke peak mein `1` node fail ho jaaye ya rolling deploy par jaaye, to bhi bachi `7` nodes bina ek bhi request drop kiye `2,800` orders/sec deti rahein.
+Bolo: "Exactly nahi. Kaam ka serial hissa parallel nahi hota, isliye Amdahl's law speedup ko serial fraction ke 1 / s par rok deta hai: 10% serial matlab zyada se zyada 10x. Coordination, load balancing aur database contention aur kha jaate hain. Nodes badhane se pehle main naapta hoon serial hissa kahan hai."
 :::
 
 ## Problems
 
-Autoscaling, load balancing, aur horizontal scaling architecture par yeh official docs padho:
+Autoscaling, load balancing aur horizontal scaling architecture par yeh official references padho:
 
 1. [AWS EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html)
 2. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)

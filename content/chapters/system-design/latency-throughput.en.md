@@ -2,164 +2,239 @@
 title: "Latency and throughput"
 slug: latency-throughput
 section: system-design
-description: "Three sequential hops add to 75 ms, and arrivals exceed capacity by 220 each second."
+description: "Latency percentiles and tail latency, throughput, Little's Law, bandwidth-delay product, and approximate numbers every engineer should know."
 tags: ["latency","throughput","capacity"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-A user experiences the wait time of a single request, while an operator tracks how many requests the system finishes every second. Those are two distinct metrics, and optimizing one can easily hurt the other. For instance, adding a queue absorbs traffic spikes so the service does not crash, but requests at the back of the line wait much longer. In this lesson, we add three sequential hops to compute latency and subtract capacity from arrivals to see queue growth — a split you see in production whenever a screen feels sluggish even though overall completion rates look flat.
+On a highway, one car's travel time and the number of cars passing per hour are different measurements. Adding lanes raises cars per hour without shortening any single trip; a faster road shortens trips without adding lanes.
+
+Systems confuse the two constantly: a dashboard shows healthy requests per second while individual users wait seconds, because throughput is fine and tail latency is not. Interviewers probe exactly this split. Where you'll see this in a real job: latency budgets, capacity planning, and every "the service is up but slow" incident.
 
 ## Definition
 
-**Latency** is how long a single request takes from start to finish, whereas **throughput** is how many requests the system completes per second.
+**Latency** is how long one request takes from start to finish. **Throughput** is how many requests the system completes per second. They are related, but neither is simply the inverse of the other once more than one request runs at a time.
 
-On a sequential path, hop latencies add up: `20 + 40 + 15 = 75 ms`. Keep in mind that adding latencies only works for sequential steps; parallel hops are bounded by the slowest branch rather than the sum, so always check the diagram before adding. Here, the three stages run one after another, making the sum the right model.
+Tiny example: three sequential hops of 20, 40, and 15 ms give one request a latency of 75 ms. If 100 such requests run concurrently, throughput can approach 100 / 0.075 ≈ 1,333 per second — the same 75 ms latency, far more completions. Concurrency is the bridge between the two numbers, and Little's Law below makes that precise.
 
-Throughput is not simply the inverse of 75 ms unless a single worker handles everything sequentially with zero concurrency. A lone worker taking 75 ms per request finishes roughly 13 requests per second (`1000 / 75`), while adding concurrent workers scales throughput up. Rather than converting milliseconds, our capacity model compares an arrival rate of 720 req/s against a service capacity of 500 req/s, leaving a 220 req/s surplus that shows how fast a queue grows if nothing changes.
+### Percentiles and tail latency
 
-The core requirement is to budget both dimensions separately: one request needs an additive latency budget (`20, 40, and 15 ms`), and the service must detect when arrivals (`720 req/s`) exceed capacity (`500 req/s`). Change any of these baseline assumptions and both 75 ms and 220 req/s move accordingly.
+An average hides the users who suffered. Percentiles describe the distribution: p50 (the median) is the value half of requests beat; p95 means 95% of requests finished at or below that time, so 1 in 20 was slower; p99 leaves 1 in 100 slower. Exact percentile definitions vary slightly (nearest-rank versus interpolation), so state yours when it matters; this chapter uses nearest-rank on sorted samples.
 
-## Example
+The slow end is the **tail**. Tail latency matters because real pages fan out: if one page calls 100 services and each has a 1% chance of exceeding its p99 threshold, then — assuming independence — the chance at least one call is slow is 1 − 0.99^100 ≈ 63%. A rare event per service becomes the common case per page. That is why p99, not the average, usually carries the latency budget.
 
-Brute means the first simple try. Here the brute try is one bigger machine. You hope it will cut the wait and also raise the completions. One number is not the answer to both questions.
-
-Better means a step that improves the try and still leaves a problem. The better step lets a queue hold extra arrivals. The service does not fall over. The request at the end of the line waits longer. Completions stay at the speed of the workers.
-
-Optimal means the way you can recompute from the lesson numbers. The optimal step pairs the diagram with a YAML latency/capacity contract and a math table showing 75 ms and the 220 req/s gap.
+Sequential hops add; parallel hops take the slowest branch, not the sum. Read the diagram before adding numbers.
 
 :::diagram
-title: The sum of three hops
-caption: Latency of this path is 20 + 40 + 15 = 75 ms. Throughput is how many of these paths finish in one second. That is a different number.
+title: Sequential hops add up
+caption: This path runs app, then database, then network, so one request waits 20 + 40 + 15 = 75 ms. Throughput counts how many such paths finish each second.
 lane: app 20 ms | database 40 ms | network 15 ms
 :::
 
-Here is the request latency budget and service capacity contract:
+### Little's Law and queues
 
-```yaml
-service: checkout-api
-latency_budget_ms:
-  app: 20
-  database: 40
-  network: 15
-  total_sequential: 75
-capacity_model:
-  max_rps: 500
-  arrival_rps: 720
-  overflow_action: queue_with_bound
-```
+Little's Law connects the three quantities: **L = λ × W**, where L is requests in flight, λ is throughput per second, and W is latency in seconds. At 500 requests per second with 200 ms latency, L = 500 × 0.2 = 100 requests are in flight at any moment — that is threads, connections, and memory you must provision. If latency doubles to 400 ms at the same throughput, in-flight doubles to 200. Slow dependencies do not just hurt users; they consume your concurrency budget.
 
-```json
-{
-  "sequential_latency_ms": 75,
-  "parallel_latency_ms": 40,
-  "single_worker_rps": 13.3,
-  "capacity_gap_rps": 220,
-  "backlog_after_10s": 2200
+Queues trade latency for stability. If 720 requests per second arrive and workers finish 500, the backlog grows by 220 per second; after 10 seconds, 2,200 requests wait. If arrivals then drop to 300 per second, the spare 200 per second drains the backlog in 2,200 / 200 = 11 seconds. An unbounded queue turns overload into unbounded waiting and memory growth, so production queues are bounded, with load shedding or rejection past the bound.
+
+### Bandwidth-delay product
+
+Bandwidth and latency also combine on a link. The bandwidth-delay product is how much data must be in flight to fill a pipe: bandwidth × round-trip time. A 1 Gbit/s link with 80 ms round-trip time holds 1,000,000,000 × 0.08 = 80 million bits, or 10 MB, in flight. If a sender may only have 64 KB unacknowledged at once, its throughput caps near 64,000 / 0.08 = 800,000 bytes per second, about 6.4 Mbit/s — a fast link crawling because the window, not the bandwidth, is the limit. Long distance therefore needs large windows and parallel streams, not just a bigger link.
+
+### Numbers every engineer should know
+
+Approximate orders of magnitude for typical modern hardware, labelled approximate because hardware and load move them; measure your own system before designing around any row.
+
+| Operation | Approximate latency | Note |
+| --- | --- | --- |
+| CPU cycle (3 GHz) | about 0.3 ns | The clock everything else is compared against |
+| L1 cache access | about 1 ns | A few cycles |
+| Main memory (RAM) access | about 80–100 ns | Roughly 100 times L1 |
+| NVMe SSD random read | about 20–100 µs | Varies with queue depth and device |
+| Spinning disk seek | about 5–10 ms | Mechanical movement dominates |
+| Same-datacenter round trip | about 0.2–1 ms | Switching and stack overhead included |
+| Intercontinental round trip | about 100–250 ms | Bounded by light speed in fibre; no code removes it |
+
+The pattern to remember is the gaps: memory is about 100 times slower than cache, disk seeks are about 100 times slower than SSD reads, and crossing an ocean costs hundreds of milliseconds that no optimisation can reclaim. Design moves data closer (caching, replicas, edge) precisely because distance is latency.
+
+### Trade-offs
+
+| Choice | Throughput effect | Latency effect | Cost |
+| --- | --- | --- | --- |
+| Batching requests | Rises: fixed costs are shared | Each item waits for the batch | Complexity; partial failures |
+| Adding a queue | Completions stay at worker speed | Waiting requests get slower | Memory; stale work if unbounded |
+| Parallel fan-out | More work per second | Set by the slowest branch; tail grows | Load multiplies across services |
+| Caching hot reads | Database load falls | Hits answer in memory time | Stale values until expiry |
+| Compression | More payload per link-second | CPU time added per request | CPU budget; small payloads may not shrink |
+
+### Failure modes and their mitigations
+
+- **Average-only dashboards.** Mean latency looks fine while p99 users time out. Mitigation: alert on p95/p99 from histograms, not averages of averages.
+- **Tail amplification by fan-out.** One slow branch stalls the whole page. Mitigation: per-call timeouts, hedged requests for the tail (at extra load cost), and not fanning out further than needed.
+- **Unbounded queue.** Overload becomes minutes of waiting and then memory failure. Mitigation: bound the queue; shed or reject load past the bound so some requests fail fast instead of all failing slow.
+- **Retry storms.** Timeouts trigger retries that add load to an already saturated service. Mitigation: bounded retries with backoff and jitter, plus a retry budget.
+- **Head-of-line blocking.** One slow request blocks everything behind it on a shared connection or thread. Mitigation: isolate slow paths with separate pools (bulkheads) and cap concurrency per dependency.
+- **Running at saturation.** Near 100% utilisation, queueing delay grows sharply, so small load increases cause large latency jumps. Mitigation: headroom targets and autoscaling before saturation, not after.
+
+## Example
+
+Twenty sampled request latencies, in milliseconds, already sorted: 12, 15, 18, 20, 22, 25, 28, 30, 34, 38, 42, 47, 52, 58, 65, 74, 85, 95, 140, 300. The mean is 1,200 / 20 = 60 ms. By nearest-rank, p50 is the 10th value, 38 ms; p95 is the 19th, 140 ms; p99 is the 20th, 300 ms. Reporting "60 ms average" would hide that the slowest user waited five times that. Guess each percentile before reading the first program's output.
+
+```java PercentileDemo.java run
+import java.util.Arrays;
+
+// Percentiles by nearest-rank on sorted samples.
+public class PercentileDemo {
+    static int percentile(int[] sorted, int p) {
+        int rank = (int) Math.ceil(p / 100.0 * sorted.length);
+        return sorted[Math.max(0, rank - 1)];
+    }
+
+    public static void main(String[] args) {
+        int[] ms = {12, 15, 18, 20, 22, 25, 28, 30, 34, 38,
+                42, 47, 52, 58, 65, 74, 85, 95, 140, 300};
+        Arrays.sort(ms);
+        int sum = 0;
+        for (int v : ms) sum += v;
+        System.out.println("n = " + ms.length);
+        System.out.printf("mean = %.1f ms%n", sum / (double) ms.length);
+        System.out.println("p50 = " + percentile(ms, 50) + " ms");
+        System.out.println("p95 = " + percentile(ms, 95) + " ms");
+        System.out.println("p99 = " + percentile(ms, 99) + " ms");
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Sequential latency | 20 ms + 40 ms + 15 ms in series | 75 ms |
-| Parallel latency | max(20 ms, 40 ms, 15 ms) | 40 ms |
-| Single-worker throughput | 1,000 ms / 75 ms per request | 13.3 req/s |
-| Capacity gap | 720 arrival req/s - 500 max req/s | 220 req/s backlog growth |
-| 10-second burst backlog | 220 req/s × 10 s | 2,200 queued requests |
+**Expected output**
 
-The arithmetic in the latency budget is a sum. 20 plus 40 is 60. 60 plus 15 is 75. The unit is milliseconds. That is the wait of one request. The three hops run one after another. If a fourth hop runs beside them, do not add it into this 75. Parallel work takes the max. It does not take the sum.
+```output
+n = 20
+mean = 60.0 ms
+p50 = 38 ms
+p95 = 140 ms
+p99 = 300 ms
+```
 
-The arithmetic in the capacity gap is a subtraction. 720 minus 500 is 220. The unit is requests per second. That 220 is not latency. It is the unfinished work of that second. The backlog grows at this rate until arrivals fall or capacity rises.
+The second program runs Little's Law, the fan-out tail probability, and the queue backlog from the sections above.
 
-Read the diagram. The first box is the app at 20 ms. The second box is the database at 40 ms. The third box is the network at 15 ms. The arrow moves one after another. The sum is right. Boxes that run at the same time are not in this picture.
+```java LittleLawDemo.java run
+// Little's Law, fan-out tail risk, and queue drain time.
+public class LittleLawDemo {
+    public static void main(String[] args) {
+        double throughput = 500;              // requests per second
+        System.out.println("in flight at 200 ms: " + (int) (throughput * 0.2));
+        System.out.println("in flight at 400 ms: " + (int) (throughput * 0.4));
+        double slowPage = 1 - Math.pow(0.99, 100);
+        System.out.printf("page with a slow call: %.1f%%%n", slowPage * 100);
+        int backlog = (720 - 500) * 10;
+        System.out.println("backlog after 10 s: " + backlog);
+        System.out.println("drain seconds at 200/s spare: " + backlog / 200);
+    }
+}
+```
 
-The trade-off has two sides. A queue saves the process from refusing everyone. That saving is spent as extra latency on the requests that wait. Throughput stays at the speed of the workers. The gain is stability. The cost is wait. Name both.
+**Expected output**
 
-Say the design in this order. The requirement comes first. Add a budget for one request. Show the gap when arrivals run ahead of capacity. Then say the assumptions with units. 20 ms, 40 ms, and 15 ms. 720 arrivals. 500 capacity. Then say the print. 75 is a sum. 220 is a subtraction. Then use the diagram. Put a finger on one box and say how many ms it holds.
-
-If the listener changes 40, do not keep the old 75. Add again. If the listener changes 720, do not keep the old 220. Subtract again. A person who memorizes 7, or 75, or 140, without the inputs, misses as soon as an assumption moves. 75 is the right print here only while the hops are 20, 40, and 15. A person who can recompute has understood the chapter.
-
-Write the unit beside the print. 75 is a wait in milliseconds. 220 is a gap in requests per second. Do not add those two into one total. A vendor name does not make the number more real. 500 is not a benchmark. 720 is not a measured peak.
-
-This simplified model shows how 75 ms and 220 req/s are computed rather than simulating a full cluster benchmark.
+```output
+in flight at 200 ms: 100
+in flight at 400 ms: 200
+page with a slow call: 63.4%
+backlog after 10 s: 2200
+drain seconds at 200/s spare: 11
+```
 
 ## Dry run
 
-Add 20, then 40. The line is 60. Then add 15. The line is 75. Do not add a fourth hop that runs beside these three. Subtract 500 from 720. The line is 220. That 220 is unfinished work for one second. It is not latency. Divide 1000 by 75 and you get about 13. That is one worker's completions, not the service gap. Read the print again. Match each digit to this walk. Look at the diagram after 75 matches.
+Trace both programs. Percentiles: the 20 values sum to 1,200, so the mean prints 60.0. Nearest-rank for p50 is ceil(0.50 × 20) = 10, and the 10th sorted value is 38. For p95, ceil(0.95 × 20) = 19, and the 19th value is 140. For p99, ceil(0.99 × 20) = 20, and the 20th value is 300 — with only 20 samples, p99 is simply the maximum, which is why real p99 needs far more samples. Little's Law: 500 × 0.2 = 100 in flight, and doubling latency to 0.4 s doubles it to 200. Fan-out: 0.99^100 ≈ 0.366, so 1 − 0.366 ≈ 0.634, printed as 63.4%. Queue: (720 − 500) × 10 = 2,200 waiting, and 2,200 / 200 = 11 seconds to drain.
 
 ## Common mistakes
 
-- Adding hops that run at the same time. Parallel work takes the max, not the sum. 20 plus 40 plus 15 is 75 only on a sequence.
-- Dividing 1000 by 75 ms and calling that the service throughput while many workers run. About 13 is one worker's count.
-- Calling 220 latency. It is arrivals minus capacity. The unit is requests per second.
-- Calling 720 a measured peak. It is a lesson assumption, and so is 500.
+- Reporting average latency while p99 users time out.
+- Adding parallel hops as if they were sequential, or taking the max of sequential ones.
+- Computing throughput as 1 / latency while many requests run concurrently.
+- Letting a queue grow unbounded and calling the resulting wait "reliability".
+- Retrying timed-out requests immediately, adding load to a saturated service.
+- Quoting hardware latency numbers as exact instead of approximate and load-dependent.
 
 ## Summary
 
-- Latency is the wait of one request. Throughput is how many requests finish in one second. They are different questions.
-- Sequential hops add. 20 plus 40 plus 15, and the program prints 75 ms.
-- Parallel hops take the slow hop, not the sum. Read the diagram before you add.
-- 720 arrivals and a capacity of 500 print a gap of 220 each second. That gap is not a wait.
-- A queue can keep that gap from taking the service down, and it slows the requests that wait. Throughput stays with the workers.
+- **Two different questions.** Latency is one request's wait; throughput is completions per second; concurrency connects them.
+- **Percentiles expose the tail.** In the sample, mean 60 ms hid p50 38 ms, p95 140 ms, and p99 300 ms.
+- **Fan-out amplifies the tail.** With 100 calls at 1% slow each, about 63% of pages hit a slow call, assuming independence.
+- **Little's Law sizes concurrency.** L = λ × W: 500 per second at 200 ms means 100 in flight, and doubled latency means 200.
+- **Distance is latency.** Memory, SSD, disk, datacenter, and ocean differ by orders of magnitude; the bandwidth-delay product caps throughput when windows are small.
 
-The next chapter multiplies assumptions into requests and into bytes.
+Next, the networking chapter follows one request across DNS, TCP, and TLS.
 
 ## Practice
 
-1. What is the sequential latency budget?
+1. Ten sorted latencies in ms: 10, 20, 30, 40, 50, 60, 70, 80, 90, 500. Give the mean, p50, and p95 by nearest-rank.
 
 :::answer
-75 ms. The hops are 20, 40, and 15 ms, one after another. 20 plus 40 plus 15 is 75. That is the wait of one request.
+The sum is 950, so the mean is 95 ms. p50 rank is ceil(0.50 × 10) = 5, the 5th value, 50 ms. p95 rank is ceil(0.95 × 10) = 10, the 10th value, 500 ms. The mean sits above the median because one 500 ms request drags it, and with 10 samples p95 is just the maximum.
 :::
 
-2. What is the capacity gap, and what is the unit?
+2. A service completes 800 requests per second at 250 ms average latency. How many requests are in flight, and what happens if latency halves?
 
 :::answer
-220. Those are the requests per second that do not finish, because 720 arrive and 500 finish. They are not milliseconds.
+Little's Law: L = 800 × 0.25 = 200 requests in flight. Halving latency to 125 ms gives 800 × 0.125 = 100 in flight at the same throughput. The freed concurrency is threads and connections you no longer need to provision.
 :::
 
-3. When do you not add the hops?
+3. A link runs at 500 Mbit/s with a 40 ms round-trip time. What is its bandwidth-delay product?
 
 :::answer
-When they run at the same time. The request then waits for the slow hop, not for the total. The three boxes in this lesson stand one after another, so the sum is right here.
+500,000,000 bits/s × 0.04 s = 20,000,000 bits, which is 2.5 MB in flight to fill the pipe. A sender allowed less than that unacknowledged cannot saturate the link, however fast it is.
+:::
+
+4. Arrivals run at 900 per second against 600 per second of capacity for 20 seconds, then drop to 400 per second. How large is the backlog, and how long does it take to drain?
+
+:::answer
+The backlog grows at 900 − 600 = 300 per second, reaching 300 × 20 = 6,000 requests. After the drop, spare capacity is 600 − 400 = 200 per second, so draining takes 6,000 / 200 = 30 seconds — during which queued requests keep waiting.
 :::
 
 ## Interview Q&A
 
 :::qa
+Latency or throughput: which do you optimise first?
+---
+Say: "I ask which one the user feels and which one the business pays for. Users feel latency, especially p95 and p99; capacity cost follows throughput. I budget both separately, because raising throughput with batching or queues often worsens individual latency."
+:::
+
+:::qa
+Why report p99 instead of average latency?
+---
+Say: "The average hides the tail: in my sample the mean was 60 ms while p99 was 300 ms. At scale, the slowest 1% is still a large number of real users. I alert on percentiles from histograms and keep the mean only as a rough sanity check."
+:::
+
+:::qa
+How does fan-out change tail latency?
+---
+Say: "A page waits for its slowest branch, so rare slowness compounds. With 100 calls each 1% likely to be slow, about 63% of pages hit a slow call, assuming independence. Timeouts, hedged requests, and smaller fan-out are the mitigations, each with a load cost."
+:::
+
+:::qa
+What does Little's Law tell you in practice?
+---
+Say: "In-flight requests equal throughput times latency, L = λ × W. Five hundred requests per second at 200 ms means 100 concurrent requests to provision for. When a dependency slows, concurrency consumption rises even if throughput holds, which is how slow services exhaust thread pools."
+:::
+
+:::qa
 How can latency rise while throughput stays flat?
 ---
-Workers finish a constant number each second. Extra arrivals wait. The wait is latency. The completion rate did not change. A queue keeps the service from falling over and makes the request at the end of the line wait longer.
+Say: "Workers finish a fixed number per second while extra arrivals queue. Completions per second stay flat, but each queued request waits longer. A bounded queue with load shedding keeps that wait finite instead of letting it grow without limit."
 :::
 
 :::qa
-What does the 75 ms path assume?
+What is the bandwidth-delay product and why care?
 ---
-That the app, the database, and the network happen one after another. The hops are 20, 40, and 15. A parallel call is not inside this sum. The diagram shows three boxes in sequence, so the sum is the right model.
-:::
-
-:::qa
-Is 500 a vendor benchmark?
----
-No. It is a lesson assumption, like 720. The useful part is the subtraction. 720 minus 500 is 220. This is a lesson number you can recompute from the inputs. A benchmark name does not make the print more real.
-:::
-
-:::qa
-What is a capacity gap?
----
-Arrivals minus what the service finishes in that same second. Here that is 220. The backlog grows at that rate until arrivals fall or capacity rises. Do not call 220 the wait of one request.
-:::
-
-:::qa
-How do you spend a latency budget?
----
-Give each sequential hop a share of the 75 ms and stop adding hops when the sum passes the budget. In this lesson 20, 40, and 15 already make 75. Parallel work spends the max, not one more addition. Stop a new sequential hop when the sum would pass 75.
+Say: "It is bandwidth times round-trip time: the data that must be in flight to fill a link. One Gbit/s at 80 ms needs 10 MB in flight, so a 64 KB window caps throughput near 6.4 Mbit/s. Distance forces large windows and parallel streams, not just bigger links."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis pages behind this course.
+Official docs:
 
 1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
 2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)

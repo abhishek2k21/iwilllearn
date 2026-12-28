@@ -80,6 +80,9 @@ The `dish` rows with their `city` values:
 **Dialect: SQLite** (Query 2: `IS NULL` — find rows with a missing `city`; `= NULL` does not work)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
 SELECT id, name, price, city
 FROM dish
 WHERE city IS NULL;
@@ -106,6 +109,9 @@ Input `city` values for `DISTINCT`:
 **Dialect: SQLite** (Query 3: `DISTINCT` — unique non-null cities in alphabetical order)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
 SELECT DISTINCT city
 FROM dish
 WHERE city IS NOT NULL
@@ -136,6 +142,9 @@ Input `dish` rows for the `NOT IN` trap:
 **Dialect: SQLite** (Query 4: `NOT IN` + `NULL` trap — returns 0 rows when `NULL` is in the list)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
 SELECT name
 FROM dish
 WHERE city NOT IN ('Chennai', NULL);
@@ -144,7 +153,7 @@ WHERE city NOT IN ('Chennai', NULL);
 **Expected output**
 
 ```output
-(0 rows)
+name
 ```
 
 `NOT IN ('Chennai', NULL)` expands to `city != 'Chennai' AND city != NULL`. In SQL, `city != NULL` always evaluates to `UNKNOWN` (never `TRUE`), so the entire condition fails and returns **0 rows**.

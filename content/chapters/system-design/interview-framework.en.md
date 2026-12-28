@@ -2,123 +2,231 @@
 title: Interview framework
 slug: interview-framework
 section: system-design
-description: Give the answer in this order: requirements, numbers with units, one picture, one deep dive, and one trade-off.
+description: "A 45-minute design answer in order: clarify, estimate, draw, deep dive, trade-offs, with time boxes and what interviewers score."
 tags: [interview, estimates, trade-off]
 template: concept
-code: none
+code: java
 ---
 
 ## Why it matters
 
-An interviewer often cuts a candidate off halfway when they start listing product names without presenting an actual design. Without a clear structure, you cannot show why you made any choice. In a real engineering role, you rarely design an entire company's platform at once — you scope down to one concrete feature. In this lesson, we walk through a library slip lookup: 200 lookups per minute, where each lookup reads 1 row of roughly 100 bytes, totaling 20,000 bytes per minute. These are lesson assumptions to practice the structure, not live company traffic.
+A good doctor asks about symptoms and checks vitals before naming a medicine. A system design interview works the same way: problem first, measurements second, treatment last.
+
+Without an order, candidates name products for ten minutes and never state the problem, so the interviewer cannot score any decision. With an order, even a simple design shows clear thinking, and a hint from the interviewer lands in a known step instead of derailing you. Where you'll see this in a real job: design reviews and RFCs follow the same shape — problem, numbers, proposal, risks.
 
 ## Definition
 
-An interview framework is the structured order in which you present a system design: first clarify requirements, then calculate estimates with explicit units, draw one box-and-arrow diagram, walk through one focused deep dive, and close with one clear trade-off. Dropping product names never replaces that sequence.
+An interview framework is a fixed order for presenting a design: clarify requirements, estimate scale with units, draw a high-level picture with its API and data model, go deep on one part, then close with bottlenecks and trade-offs.
 
-For a quick preview using our library example: a reader has a `slip_id` and wants the book title and shelf; we state the traffic with units; we draw three boxes (`reader`, `desk`, `slip store`); our deep dive explains that the lookup is a point read by ID; and our trade-off notes that caching speeds up reads at the cost of serving stale titles. Starting with "add Redis, then Kafka" breaks this order immediately.
+Tiny example: asked for a URL shortener, you first ask who creates links and who clicks them, then estimate clicks per second, then draw client, service, and store, then deep-dive on generating unique codes, and finally name what breaks first as traffic grows. Naming a database product is the last step, not the first.
 
 ## How it works
 
-### Requirements and numbers
+### The five steps, time-boxed
 
-Requirements define who is calling and what comes back. In this lesson, a reader sends a `slip_id` and receives a single row back — keeping the scope tightly focused on that single feature.
+Many design rounds run about 45 minutes, though 35 and 60 also happen; scale the boxes, keep the order. This chapter uses 45.
 
-Every estimate needs an explicit unit, because saying "200" alone means nothing. Here, we assume 200 lookups per minute, with each lookup reading 1 row. An 8-byte `slip_id` plus an 80-byte title gives roughly 100 bytes per row, so 200 rows × 100 bytes equals 20,000 bytes per minute. Notice how 200 requests per second would be a completely different load, and 200 bytes is not the traffic rate — these are baseline assumptions to keep the math transparent.
+| Step | Minutes | Output you must leave behind | What goes wrong if skipped |
+| --- | --- | --- | --- |
+| 1. Clarify requirements | 5 | Functional scope, non-functional targets, explicit out-of-scope list | You design the wrong system, neatly |
+| 2. Estimate scale | 5 | QPS, storage, read/write ratio, each with units | Every later choice is a guess |
+| 3. High-level design | 10 | API, data model, one box-and-arrow picture | Boxes with no contract between them |
+| 4. Deep dive | 15 | One hard part solved in detail | Breadth everywhere, depth nowhere |
+| 5. Bottlenecks and trade-offs | 5 | What breaks first, what you gave up, next step | The design looks free of cost, which is never true |
+| Buffer and questions | 5 | Room for hints and follow-ups | One surprise question eats the close |
 
-### The picture, one deep dive, and one trade-off
+The boxes add to 45 minutes: 5 + 5 + 10 + 15 + 5 + 5. The deep dive gets the largest box because depth is where levels are separated. The buffer is real: interviewers interrupt, and a plan with no slack collapses at the first hint.
 
-The architecture diagram has just three boxes: the reader passes the `slip_id` to the desk, the desk reads one row from the slip store, and the row returns. Extra arrows, secondary stores, or message queues do not belong here because the requirement is a single read. Even when slip 41 arrives, it follows that exact same path by ID.
+Clarifying means splitting requirements in two. Functional requirements say what the system does: create a short link, redirect a click. Non-functional requirements say how well: redirect latency target, availability target, how long links live, whether a deleted link must stop working at once. Then say the out-of-scope list out loud — analytics, custom aliases, abuse detection — so silence is not read as forgetting.
 
-:::diagram
-title: A slip lookup is one read
-caption: The reader gives one slip id to the desk. The desk reads a single row from the slip store and returns that same row.
-lane: reader | desk | slip store
-:::
+### What interviewers score
 
-Pick one place for your deep dive — here, it is the lookup key. Instead of scanning the entire list of titles, you do a direct point read: one ID returns one row (comprising the 8-byte key and 80-byte title). Resist the urge to open a second deep dive into sharding or queues in the same breath; the interviewer asked for one feature, so go deep on one decision.
+Rubrics differ by company and level, so treat this as the common signals, not one company's form.
 
-Finish with one concrete trade-off. You can cache the row at the desk so repeat lookups are served locally, though if a title changes, the cache will serve a slightly stale value until it expires or is invalidated. A brief stale title is acceptable for a library slip (whereas it would not be for seat inventory, which is outside this scope). State that trade-off clearly and stop.
-
-Product names only enter at the end, once the five steps have narrowed down the exact job a tool needs to do. Opening with "Redis, then Kafka, then a load balancer" skips the requirements, units, and diagram entirely — and for a simple 3-box slip lookup, a queue isn't even needed.
-
-| | a strong answer | a bad opening |
+| Signal | What they watch for | Weak sign |
 | --- | --- | --- |
-| First line | Who asks, and what comes back | Product names |
-| Numbers | 200 lookups each minute, 1 row, 100 bytes | 200, with no unit |
-| Picture | Reader, desk, slip store | A list of names and no boxes |
-| Depth | One deep dive, the read by id | Several topics at once |
-| Common pitfall | Forgetting the trade-off | Starting with names and stopping |
+| Problem framing | Questions before boxes; scope stated and defended | Drawing immediately; scope grows silently |
+| Quantitative reasoning | Numbers with units, assumptions said out loud | "Millions of users" with no arithmetic |
+| Architecture | API and data model match the requirements | Product names with no contract |
+| Depth | One part taken to failure cases and fixes | Every part described at slogan level |
+| Trade-offs | Each choice names its cost and when it flips | One option presented as simply best |
+| Communication | Thinking out loud; hints absorbed visibly | Long silence; arguing with a hint |
 
-Follow the sequence every time: requirements, estimates with units, diagram, one deep dive, and one trade-off. Our baseline of 200 lookups per minute at ~100 bytes per row (8 + 80 bytes) gives 20,000 bytes per minute; if the load were 200 per second instead, that sizing would change immediately.
+Notice that no row says "named the most products". A tool earns its place only when a step above created the job it does.
+
+### Trade-offs you will be pushed on
+
+| Choice | You gain | You pay | Pick it when |
+| --- | --- | --- | --- |
+| Cache the hot read | Lower latency and database load | Stale value until expiry or delete | Reads dominate and brief staleness is acceptable |
+| Queue the write | Spikes absorbed; fast reply | Result is not visible immediately | Work can finish seconds later |
+| Add replicas | Read scale and survival of one node loss | Replication lag; more to operate | Reads dominate and lag is tolerable |
+| Shard the data | Writes and storage scale past one machine | Cross-shard queries get hard | One machine truly cannot hold the load |
+
+Say the cost in the same breath as the gain. "I cache redirects; a deleted link may keep working until the entry expires, which is acceptable here but would not be for seat inventory" is a complete answer. "I add a cache" is half of one.
+
+### Failure modes and their mitigations
+
+- **Jumping to technology.** You open with product names, so requirements never appear. Mitigation: force step 1 first; write the scope where both of you can see it.
+- **Silent designing.** You think for five minutes and the interviewer scores a blank. Mitigation: narrate the current step and the next decision, even while unsure.
+- **Over-scoping.** You design analytics, billing, and abuse systems nobody asked for, and run out of time. Mitigation: the out-of-scope list in step 1, revisited when you drift.
+- **Numbers without units.** "Traffic is 200" sizes nothing. Mitigation: every number carries per-second, per-day, or bytes, plus its assumption.
+- **The endless deep dive.** One part eats 25 minutes and the close never happens. Mitigation: watch the box; park extra detail with "I can return to this if time allows".
+- **Ignoring a hint.** The interviewer points at a crack and you defend instead of exploring. Mitigation: treat a hint as free information about the rubric; follow it visibly.
 
 ## Example
 
-One reader looks up slip 41. Requirements: they want the title and the shelf, one row for one id. Estimates: 200 lookups each minute, 1 row, about 100 bytes, 20000 bytes each minute. The slip id is 8 bytes. The title is 80 bytes. This is a lesson assumption.
+Prompt: "Design a URL shortener." Here is the framework filled in, with lesson assumptions stated so you can recompute them.
 
-Picture: the reader gives the id to the desk, and the desk brings one row from the store. Deep dive: the query is by id, not a title scan. Trade-off: a cache makes the next lookup fast and can stay old when the title changes. You stop there. Do not say 200 per second, because the lesson is 200 lookups each minute. 200 bytes is not the traffic.
+**Clarify (5 min).** Functional: create a short code for a long URL; redirect a click to the long URL. Non-functional: redirects should feel instant, links live for years, a deleted link stopping a little late is acceptable. Out of scope: click analytics, custom aliases, accounts.
 
-A bad opening is this: "Add Redis, then Kafka, then a load balancer, and we are done." There is no requirement, no unit, no picture, and not one decision. Names may arrive at the end only when they serve that one job. This feature does not need a queue.
+**Estimate (5 min).** Assume 10 million redirects per day and 100,000 new links per day, a 100-to-1 read/write ratio. Redirects average 10,000,000 / 86,400 ≈ 116 per second; at a peak factor of 3, about 350 per second. Writes average 100,000 / 86,400 ≈ 1.2 per second. At about 500 bytes per stored link, storage grows 100,000 × 500 = 50 MB per day, about 18 GB in a year (50 × 365 = 18,250 MB). Conclusion said out loud: reads dominate, storage is small, so the hard part is fast, correct redirects — not capacity.
 
-Try it yourself. A candidate says "the traffic is 200, so the store must be large." What is missing?
+**High-level design (10 min).** API: `POST /links` with a long URL returns a code; `GET /{code}` returns a redirect. Data model: one row per link — code, long URL, created-at, expiry. Picture:
+
+:::diagram
+title: URL shortener, high level
+caption: A creator posts a long URL and gets a code back. A clicker asks for the code, the service reads one row, and replies with a redirect to the long URL.
+lane: creator and clicker | link service | link store
+:::
+
+**Deep dive (15 min).** Pick code generation, the part with a correctness trap: two creators must never receive the same code. Options: a counter encoded in base62 (simple, sequential, guessable), random codes with a uniqueness check and retry (unguessable, needs the check), or hashing the URL (same URL, same code — a feature or a bug depending on requirements). State the pick and its cost; then handle the hot redirect path, where a cache in front of the store absorbs repeat clicks.
+
+**Bottlenecks and trade-offs (5 min).** First bottleneck: the store's read load if clicks grow 100-fold, answered by the cache and read replicas. Trade-off named: cached redirects can serve a deleted link until expiry. Next step if given more time: abuse and rate limiting on creation.
+
+Two small programs make the plan checkable. The first prints the time boxes as a timeline. Guess the total before reading the output.
+
+```java InterviewPlanDemo.java run
+// Time boxes for a 45-minute design round, printed as a timeline.
+public class InterviewPlanDemo {
+    public static void main(String[] args) {
+        String[] steps = {"clarify", "estimate", "high-level design",
+                "deep dive", "trade-offs", "buffer"};
+        int[] minutes = {5, 5, 10, 15, 5, 5};
+        int clock = 0;
+        for (int i = 0; i < steps.length; i++) {
+            System.out.println(clock + "-" + (clock + minutes[i]) + " " + steps[i]);
+            clock += minutes[i];
+        }
+        System.out.println("total: " + clock + " minutes");
+    }
+}
+```
+
+**Expected output**
+
+```output
+0-5 clarify
+5-10 estimate
+10-20 high-level design
+20-35 deep dive
+35-40 trade-offs
+40-45 buffer
+total: 45 minutes
+```
+
+The second program scores a mock answer against an illustrative rubric. The weights are this lesson's, not any company's; the point is that every signal carries weight, so skipping a step costs visible points. Scores are out of 5 per signal.
+
+```java RubricDemo.java run
+// Illustrative rubric: skipping a step costs visible points.
+public class RubricDemo {
+    public static void main(String[] args) {
+        String[] signals = {"framing", "numbers", "architecture",
+                "depth", "trade-offs", "communication"};
+        int[] weights = {20, 15, 25, 20, 10, 10}; // sum to 100
+        int[] scores = {4, 3, 4, 3, 2, 5};        // each out of 5
+        int total = 0;
+        for (int i = 0; i < signals.length; i++) {
+            int points = weights[i] * scores[i] / 5;
+            total += points;
+            System.out.println(signals[i] + ": " + points + "/" + weights[i]);
+        }
+        System.out.println("total: " + total + "/100");
+    }
+}
+```
+
+**Expected output**
+
+```output
+framing: 16/20
+numbers: 9/15
+architecture: 20/25
+depth: 12/20
+trade-offs: 4/10
+communication: 10/10
+total: 74/100
+```
+
+Hand-trace: the clock starts at 0 and each step adds its box, so boundaries land at 5, 10, 20, 35, 40, 45 — the deep dive runs 20–35, the single largest box. In the rubric, framing earns 20 × 4 / 5 = 16 and trade-offs only 10 × 2 / 5 = 4; the six parts sum to 16 + 9 + 20 + 12 + 4 + 10 = 74. This candidate designed well but rarely named costs, and the score shows exactly where.
+
+Try it yourself: the round is 60 minutes instead of 45. Which boxes grow, and which stay?
 
 :::answer
-The unit is missing. In this lesson there are 200 lookups each minute, each one 1 row, about 100 bytes, a sum of 20000 bytes each minute. A slip id of 8 bytes and a title of 80 bytes are the parts of that 100. This is a small store on this assumption. The picture, one deep dive, and one trade-off are still left. 200 alone is not a design. 200 per second would be a different load.
+Keep clarify and estimate near 5 minutes each; they are bounded by the questions, not the clock. Give the extra 15 mostly to depth and breadth: high-level design 10 → 15, deep dive 15 → 25, and keep trade-offs 5 and buffer 5. That is 5 + 5 + 15 + 25 + 5 + 5 = 60. Scaling every box by a third also works arithmetically, but long clarifying usually means drifting scope, not better scope.
 :::
 
 ## Common mistakes
 
-- Opening the answer with product names.
-- Saying 200 and not saying the unit. 200 per second and 200 lookups each minute are different.
-- Picking a tool with no picture.
-- Opening three deep dives in one answer. 8 bytes and 80 bytes are not a separate system.
-- Leaving out the trade-off.
-- Asking company trivia, such as which company built which tool.
+- Opening with product names before requirements exist.
+- Giving numbers without units or assumptions, so nobody can check them.
+- Drawing boxes with no API and no data model between them.
+- Going deep on everything a little, and on nothing fully.
+- Presenting each choice as free, with no cost and no condition that would flip it.
+- Spending the buffer early, then having no time to close when a follow-up arrives.
 
 ## Summary
 
-- **Requirements.** One reader, one slip id, and one row back. Slip 41 is a sample of that read. The whole library is not in this scope.
-- **Estimates.** 200 lookups each minute, 1 row, an id of 8 bytes, a title of 80 bytes, about 100 bytes, a sum of 20000 bytes each minute.
-- **Picture.** The reader gives the id to the desk, and the desk brings one row from the slip store. A queue is not in this read.
-- **One deep dive.** The read is by slip id, and it does not scan the full list of titles.
-- **One trade-off.** A cache is fast and can show an old title. 200 per second is not the load in this lesson.
+- **Order beats inventory.** Clarify, estimate, draw, deep-dive, trade-offs: the sequence is what gets scored, not the count of product names.
+- **Time-box the answer.** In 45 minutes: 5 clarify, 5 estimate, 10 high-level, 15 deep dive, 5 trade-offs, 5 buffer.
+- **Numbers carry units and assumptions.** 10 million redirects a day is about 116 per second, about 350 at a peak factor of 3.
+- **One deep dive, finished.** Pick the part with a correctness trap or the hot path, and take it to failure cases.
+- **Every gain names its cost.** Cache, queue, replicas, and shards each buy something and charge something; say both.
+
+Next, the ride-hailing case runs this same framework on a harder prompt.
 
 ## Practice
 
-1. A candidate says "add Redis, then Kafka, then a load balancer." Write that answer in order for a library slip lookup. Where do the product names go?
+1. In a 45-minute round you spent 18 minutes on clarifying and estimation together. The deep dive needs 15, trade-offs 5, and buffer 5. How much is left for the high-level design, and what do you do about it?
 
 :::answer
-First the requirements: one reader, one slip id, one row back. Slip 41 arrives the same way. Then the lesson estimates with units: 200 lookups each minute, 1 row, an id of 8 bytes, a title of 80 bytes, about 100 bytes, 20000 bytes each minute. Then the picture: reader, desk, slip store. Then one deep dive: the read is by id. Then one trade-off: a cache is fast and can be old. Product names, if you still need them, come after the trade-off, and only for that one job.
+45 − 18 − 15 − 5 − 5 = 2 minutes, which is not enough to draw the picture with its API and data model. You recover by shrinking, not by rushing silently: state the API and data model in one breath each, draw only the boxes on the main path, and say out loud that you are protecting the deep dive and the close. The lesson is upstream — clarifying plus estimation has a 10-minute box, and the overrun is visible by minute 10, not minute 18.
 :::
 
-2. A candidate says "the traffic is 200, so the store must be large." What do you say in this lesson?
+2. New prompt: "Design a file-upload service." Write your first three clarifying questions, one non-functional target you would propose, and two items for the out-of-scope list.
 
 :::answer
-200 has no unit. In this lesson there are 200 lookups each minute, and each lookup is 1 row, about 100 bytes. The sum is 20000 bytes each minute, which is a small store on this assumption. 200 per second is a different load. 200 bytes is not the traffic. You also say the picture, the deep dive by id, and the cache trade-off. These figures are a lesson assumption, not traffic from a company.
+One good set: How large can a file be, and which types are allowed? Who downloads, the uploader only or anyone with a link? Must an upload survive a dropped connection and resume? A proposed non-functional target: a 100 MB file on a typical connection finishes without restarting, and a completed upload is never lost. Out of scope for this round: virus scanning and thumbnail generation — named out loud, with a note that both would return as background jobs after upload.
 :::
 
 ## Interview Q&A
 
 :::qa
-In what order should you give a design answer?
+How do you structure a system design answer?
 ---
-First the requirements, so it is clear who asks and what comes back. Then the estimates, with a unit on each number. Then one box-and-arrow picture. Then one deep dive. Then one trade-off. For the slip lookup in this lesson those five parts are enough. 200 lookups each minute, 1 row, 100 bytes, 20000 bytes each minute. A product name does not replace that order. Company trivia, such as who built what, does not enter the answer.
+Say: "I clarify requirements first, functional and non-functional, with an explicit out-of-scope list. Then I estimate scale with units, draw the high-level design with its API and data model, and deep-dive on one hard part. I close with bottlenecks and trade-offs, keeping a few minutes of buffer for follow-ups."
 :::
 
 :::qa
-Why is 200 alone not an estimate?
+What do interviewers actually score?
 ---
-The unit is missing. 200 lookups each minute is the load in this lesson. 200 per second would be another load. 200 bytes is not the traffic at all. You also say the rows: each lookup is 1 row, the slip id is 8 bytes, the title is 80 bytes, about 100 bytes, a sum of 20000 bytes each minute. This is a lesson assumption. It did not come from a company dashboard. Change the unit and the size of the design changes. Slip 41 is the same one-row story.
+Say: "Common signals are problem framing, quantitative reasoning, architecture that matches the requirements, depth on one part, trade-offs with costs named, and clear communication. Rubrics vary by company and level, so I treat those as signals, not a fixed form. Naming products earns nothing until a requirement creates the job."
 :::
 
 :::qa
-Why do you keep only one deep dive?
+The interviewer hints your design has a flaw. What do you do?
 ---
-The interviewer gives one feature and watches whether you can go deep on one decision. On a slip lookup the deep dive is that the read is by id, not by a title scan. If you open sharding, a queue, and a cache together, no decision gets finished. Keep the cache in the trade-off, not in the deep dive, so one cost is said clearly. 8 bytes and 80 bytes are parts of the row, not a separate deep dive.
+Say: "I treat the hint as information about what is being scored, not as an attack to defend against. I restate the flaw in my own words, explore its size with numbers, and adjust the design visibly. Recovering well usually scores better than never being pushed."
 :::
 
 :::qa
-Why is it bad to start with product names?
+How do you stop one deep dive from eating the whole round?
 ---
-A name hides the requirement. From "Redis, Kafka, load balancer" the listener does not learn that you are bringing one row from one slip id. The picture in this lesson is reader, desk, and slip store. A queue does not do the job of one row read. 20000 bytes each minute is a small store on this assumption. A name is useful after you have said the five parts and one tool sits on that one job. Which company built which name is not the question.
+Say: "I time-box before I start: in 45 minutes the deep dive gets about 15, and I watch the clock at step boundaries. Extra detail gets parked out loud — I can return to it if time allows. Protecting the trade-off close matters more than one more detail."
+:::
+
+:::qa
+When do product names enter your answer?
+---
+Say: "At the end of a step, once the job is defined: the estimate says reads dominate, so a cache fits, and I name its cost in the same breath. A name before requirements hides whether I understood the problem. The tool serves the design, not the reverse."
 :::

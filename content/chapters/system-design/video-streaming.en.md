@@ -34,7 +34,7 @@ caption: Raw upload lands in origin storage. The transcode DAG builds bitrate ru
 lane: creator upload | transcode dag | object origin | cdn edge | abr player
 :::
 
-Here is the HLS master playlist (`.m3u8`), media segment playlist, and transcode job YAML:
+Here is the HTTP request, the HLS master playlist (`.m3u8`), and the ABR telemetry payload:
 
 ```http
 GET /videos/vid_404/master.m3u8 HTTP/1.1
@@ -42,7 +42,7 @@ Host: cdn.example.com
 Accept: application/vnd.apple.mpegurl
 ```
 
-```yaml
+```text
 #EXTM3U
 #EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360
 rung_800/index.m3u8

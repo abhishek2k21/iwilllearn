@@ -77,6 +77,9 @@ id|name|price
 **Dialect: SQLite** (Query 2: `UPDATE` — sirf `id = 2` ki price badalna)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90), (6, 'uttapam', 110);
+
 UPDATE dish SET price = 50 WHERE id = 2;
 SELECT id, name, price FROM dish WHERE id IN (1, 2, 3) ORDER BY id;
 ```
@@ -104,6 +107,9 @@ id|name|price
 **Dialect: SQLite / PostgreSQL** (Query 3: `UPSERT` — agar `id` pehle se hai to update, warna insert; MySQL mein `ON DUPLICATE KEY UPDATE` use hota hai)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 50), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90), (6, 'uttapam', 110);
+
 INSERT INTO dish (id, name, price) VALUES (2, 'idli', 55), (7, 'upma', 60)
 ON CONFLICT(id) DO UPDATE SET price = excluded.price;
 SELECT id, name, price FROM dish ORDER BY id;
@@ -137,6 +143,9 @@ id|name|price
 **Dialect: SQLite** (Query 4: `DELETE` — `id = 4` (`poha`) hatana)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 55), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90), (6, 'uttapam', 110), (7, 'upma', 60);
+
 DELETE FROM dish WHERE id = 4;
 SELECT id, name, price FROM dish ORDER BY id;
 ```

@@ -81,6 +81,9 @@ Current `dish` rows:
 **Dialect: SQLite** (Query 2: dishes priced at 50 or more, most expensive first)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 'South Indian', 120), (2, 'idli', 'South Indian', 40), (3, 'vada', 'South Indian', 50), (4, 'poha', 'Maharashtrian', 45), (5, 'paratha', 'North Indian', 90);
+
 SELECT name, price FROM dish WHERE price >= 50 ORDER BY price DESC;
 ```
 
@@ -106,6 +109,9 @@ Input `category` and `id` values:
 **Dialect: SQLite** (Query 3: South Indian dishes ordered by `id`)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 'South Indian', 120), (2, 'idli', 'South Indian', 40), (3, 'vada', 'South Indian', 50), (4, 'poha', 'Maharashtrian', 45), (5, 'paratha', 'North Indian', 90);
+
 SELECT id, name FROM dish WHERE category = 'South Indian' ORDER BY id;
 ```
 
@@ -131,6 +137,9 @@ All 5 `price` values for the summary:
 **Dialect: SQLite** (Query 4: total count, cheapest price, and costliest price)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 'South Indian', 120), (2, 'idli', 'South Indian', 40), (3, 'vada', 'South Indian', 50), (4, 'poha', 'Maharashtrian', 45), (5, 'paratha', 'North Indian', 90);
+
 SELECT COUNT(*) AS total_dishes, MIN(price) AS cheapest, MAX(price) AS costliest FROM dish;
 ```
 

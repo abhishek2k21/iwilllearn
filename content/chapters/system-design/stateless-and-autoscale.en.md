@@ -1,155 +1,251 @@
 ---
-title: Stateless services and autoscaling
+title: "Stateless services and autoscaling"
 slug: stateless-and-autoscale
 section: system-design
-description: "A local in-memory session is served by only 1 machine; externalizing sessions to Redis lets any of 3 (or 5) machines serve requests and autoscale on CPU 70% or queue depth 40."
-tags: [stateless, session, autoscale]
-code: none
+description: "Externalize sessions to a shared store so any replica can serve any user, then autoscale on CPU, RPS, or queue depth with draining and cooldowns."
+tags: ["stateless","session","autoscale"]
+code: java
 ---
 
 ## Why it matters
 
-If a user's login session lives inside one web server's RAM, only that `1` machine can serve that user—adding `2` more servers during a traffic spike does nothing for existing sessions, and killing that machine logs the user out. Moving session state into a shared store (like Redis) makes every app server **stateless**, so any of `3` (or `5`) machines can handle any request and **autoscaling** can safely add or remove instances based on explicit thresholds (such as `CPU > 70%` or `queue depth > 40`).
+A hotel guest's file sits in one clerk's drawer, so only that clerk can serve the guest. If the clerk goes home, the guest starts again. A login session stored in one server's memory works the same way.
+
+Move the file to a shared register, and any clerk can serve the guest. That is a stateless service; replicas can be added or removed without logging anyone out. Where you'll see this in a real job: login sessions, carts, and every service that scales out for a sale or a match.
 
 ## Definition
 
-Stateless autoscaling separates compute replicas from user state:
+State is data a server remembers between requests, such as "user 42 is logged in." A session is one user's state, found by a session id the browser sends in a cookie.
 
-- **Stateful (local) session:** Session data lives in process memory (`HashMap`). Useful machine count for that session is `1`, requiring sticky sessions at the load balancer and causing session loss on deploy or crash.
-- **Stateless service + shared store:** The client holds only an opaque `session_id` cookie (or signed JWT), while session data lives in a shared Redis cluster. Any of the `3` fleet machines (or `5` after scale-out) can serve the next request.
-- **Threshold-based autoscaling:** Scaling policies trigger on concrete metrics—not intuition—such as `avg_cpu > 70%` or `queue_depth > 40` for `N` consecutive minutes, paired with cooldown windows to prevent flapping.
+A stateless service keeps no per-user state in its own memory. The state lives outside it, in a shared store such as Redis, or inside a signed token the client carries. Any replica can then serve any request, because replicas hold nothing unique.
+
+Autoscaling means a controller adds replicas when demand rises (scale-out) and removes them when it falls (scale-in), based on a measured signal, between a minimum and maximum you set.
+
+Tiny example: a user logs in on pod-1, the next request lands on pod-2, and pod-2 reads the session from Redis and answers normally.
+
+### Where the session lives: three options
+
+| Row | Local memory + sticky sessions | Shared store (Redis) | Signed token (JWT) |
+| --- | --- | --- | --- |
+| How it works | Session sits in one pod's RAM; the load balancer pins the user to that pod. | Cookie holds only an opaque session id; every pod reads the session from Redis. | Token itself carries signed user claims; every pod verifies the signature locally. |
+| When to use | Small single-server apps, or legacy apps you cannot change yet. | Most web apps, especially when logout or banning must work at once. | APIs across services or regions where a shared store hop is costly. |
+| Cost or risk | Uneven load; new pods get no old users; deploy or crash logs users out. | One extra network hop per request; Redis becomes a critical dependency. | Hard to revoke before expiry; a stolen token works until it expires. |
+| Failure behaviour | Pod dies, its sessions die with it. | Redis down can block every authenticated request unless replicated with failover. | No store to fail, but a leaked signing key forges any user. |
+
+Which one should you pick? Start with the shared store: deleting the session logs the user out immediately. Choose signed tokens when avoiding the lookup matters more than instant revocation; keep expiry short.
+
+### How it works
+
+#### Externalizing the session
+
+On login, pod-1 creates a random session id, stores `sess:<id>` in Redis with a TTL such as 30 minutes, and returns the id in an `HttpOnly; Secure` cookie. The cookie holds no user data, only the id. On the next request, whichever pod receives it reads Redis, finds the user, and answers. The price is one extra network hop per request, often well under a few milliseconds inside one datacenter, but you must measure it in your own setup. Keep sessions small: store ids and roles, not whole carts or profiles.
+
+#### The sticky-session trap
+
+Sticky sessions feel like a fix, but the trap is capacity: existing users stay pinned to old pods, so new pods serve only new users while old pods stay overloaded. Scale-in, deploys, and crashes still kill pinned sessions. Stickiness is a bridge for legacy apps, not a scaling strategy.
+
+#### Autoscaling signals: CPU, RPS, queue depth
+
+No single signal fits every service. Pick the signal closest to the real bottleneck.
+
+- **CPU utilization** suits compute-heavy work. It is easy to get, but it lags behind a spike and misleads for I/O-bound services, where pods wait on a database with low CPU while requests pile up.
+- **Requests per second (RPS) or in-flight requests per pod** measures demand directly. It works when you have load-tested how much one pod safely handles, and it reacts before CPU saturates. It misleads when requests differ wildly in cost.
+- **Queue depth, or age of the oldest message,** suits background workers. Depth alone can mislead, because 1,000 tiny jobs differ from 1,000 slow ones; oldest-message age shows how long work has waited. Workers can also scale to zero when the queue is empty, if cold-start delay is acceptable.
+- **Latency (for example p95)** is what users feel, but it is noisy and late, and the cause may be a slow downstream service that more pods will only hit harder.
+
+A common formula is target tracking: `desired = ceil(current × metric ÷ target)`. Four pods at 84% CPU with a 60% target give `ceil(4 × 84 ÷ 60) = ceil(5.6) = 6` pods. Scale out fast, scale in slowly, and use a cooldown or stabilization window so the fleet does not flap up and down on every metric wiggle.
+
+#### Cold start and scale-in draining
+
+A new pod is not instant capacity. It must start, warm its JIT and caches, and open connection pools before it serves at full speed; this delay is the cold start. Mitigations: keep minimum replicas and spare headroom for expected spikes, schedule capacity ahead of known events, and mark a pod ready only after warm-up, so the load balancer sends it no traffic early.
+
+Scale-in must drain, not kill. The load balancer first removes the pod from rotation so no new requests arrive, then the pod gets a termination signal and a grace period longer than its longest request, finishes in-flight work, and only then exits. Long-lived connections such as WebSockets need the same care: close them politely and let clients reconnect with backoff, or they all reconnect in one burst.
+
+### Failure modes and their mitigations
+
+If Redis is down, healthy pods still fail authenticated requests. Mitigation: replicate across zones with automatic failover, short timeouts; decide in advance: fail closed or degrade. Never treat a store error as "logged in."
+
+A thundering herd can hit on scale-out: many new pods with cold caches hammer the database or Redis together. Mitigation: stagger starts, add jitter to retries, cap connection pools, warm caches gradually.
+
+Autoscaling can move the bottleneck instead of removing it. Ten new pods each opening 50 database connections add 500 connections; if the database allows 400, the new pods make things worse. Mitigation: count connections as pods × pool size, put a pooler in front of the database, and set maximum replicas from the downstream limit, not from hope.
+
+Flapping wastes money. Mitigation: separate scale-out/scale-in thresholds and a stabilization window for scale-in.
+
+A hot session or oversized session data can overload one Redis node while others idle. Mitigation: keep session values small, set a TTL on every session, and shard or cluster the store as user count grows (you will learn this in the consistent-hashing chapter).
 
 ## Example
 
-In an interview, walk through **brute**, **better**, and **optimal**:
+### Estimation: pods, queue, and session memory
 
-- **Brute:** Store login sessions in each server's local RAM with round-robin load balancing. A user logs in on Server 1, their next request hits Server 2 (`401 Unauthorized`), and adding extra instances during traffic spikes fails to help.
-- **Better:** Turn on **sticky sessions** (cookie affinity) at the load balancer so the user stays pinned to Server 1. Requests succeed while Server 1 lives, but useful capacity per session is still `1`, autoscaling cannot rebalance existing users onto new pods, and rolling deploys drop active logins.
-- **Optimal:** Externalize sessions to a **shared Redis store** with a TTL (`e.g. 30 min`), making every app pod `100%` stateless (`3` of `3` or `5` of `5` pods can serve any user), and attach an **autoscaler** triggered by `CPU > 70%` or `queue_depth > 40` with graceful `SIGTERM` connection draining on scale-in.
+If one pod safely serves 500 RPS and peak traffic is 3,000 RPS, you need `3,000 ÷ 500 = 6` pods, plus headroom.
 
-:::diagram
-title: Externalized Redis sessions let any stateless node serve requests
-caption: The load balancer routes requests to any of 3 stateless app nodes. All 3 nodes read the session cookie from one shared Redis store, enabling safe autoscale-out and scale-in.
-lane: client cookie | load balancer | stateless pods (3) | shared redis store
-:::
+Workers: 12,000 jobs, 30 jobs/second each, drain in 100 seconds: `12,000 ÷ (30 × 100) = 4` workers. If jobs keep arriving, add arrival-rate capacity.
 
-Here is the HTTP session cookie contract, Kubernetes HPA autoscale policy, and Redis session record:
+Session memory: 2 million sessions × about 1 KB = about 2 GB in Redis; at 5 KB each, about 10 GB. Session size decides store size.
 
-```http
-GET /v1/profile HTTP/1.1
-Host: api.example.com
-Cookie: sid=sess_9f82a1c4
-```
+### Session routing in code
 
-```json
-{
-  "redis_key": "sess:sess_9f82a1c4",
-  "user_id": "usr_42",
-  "role": "student",
-  "ttl_sec": 1800,
-  "served_by_pod": "app-pod-2"
+This program models three pods. The local session exists only on pod-1; the shared session sits in one map every pod can read. Guess first: which requests return 200?
+
+```java SessionRoutingDemo.java run
+import java.util.HashMap;
+import java.util.Map;
+
+// Local session serves on 1 pod; shared session serves on any pod.
+public class SessionRoutingDemo {
+    static Map<String, String> localPod1 = new HashMap<>();
+    static Map<String, String> sharedStore = new HashMap<>();
+
+    static int request(String pod, Map<String, String> store, String sid) {
+        String user = store.get(sid);
+        int status = user == null ? 401 : 200;
+        System.out.println(pod + " -> " + status + (user == null ? "" : " user=" + user));
+        return status;
+    }
+
+    public static void main(String[] args) {
+        localPod1.put("sid-1", "42");   // login stored in pod-1 RAM
+        sharedStore.put("sid-2", "42"); // login stored in Redis
+        System.out.println("login on pod-1 done");
+        request("pod-2 local", new HashMap<>(), "sid-1");
+        request("pod-2 shared", sharedStore, "sid-2");
+        System.out.println("pod-1 dies");
+        request("pod-3 shared", sharedStore, "sid-2");
+    }
 }
 ```
 
-```yaml
-autoscaling:
-  min_replicas: 3
-  max_replicas: 10
-  cooldown_sec: 120
-  triggers:
-    - metric: cpu_utilization_pct
-      threshold: 70 # CPU at 60% does NOT scale out
-    - metric: queue_depth
-      threshold: 40 # Depth > 40 adds capacity
+**Expected output**
+
+```output
+login on pod-1 done
+pod-2 local -> 401
+pod-2 shared -> 200 user=42
+pod-1 dies
+pod-3 shared -> 200 user=42
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Local session reach | `3`-node fleet, session in pod 1 RAM | Only `1` node can serve that session |
-| Shared Redis session reach | `3`-node fleet, session in Redis | All `3` nodes serve (`5` on a `5`-node fleet) |
-| CPU below threshold | Pool `CPU = 60%`, threshold `70%` | `0` nodes added (wait until `> 70%`) |
-| Queue depth crossed | `queue_depth = 45`, threshold `40` | Scale-out triggers (`+1` or more pods) |
-| Redis session hop | `1` `GET` per request (`~1 ms` in-AZ) | Enables `0`-downtime rolling deploys |
+The second program applies the target-tracking formula and the estimation math. Guess each line before reading the output.
+
+```java AutoscaleDemo.java run
+// Target tracking: desired = ceil(current x metric / target).
+public class AutoscaleDemo {
+    static int desired(int current, int metric, int target) {
+        return (current * metric + target - 1) / target;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("4 pods cpu 84 target 60 -> " + desired(4, 84, 60));
+        System.out.println("6 pods cpu 45 target 60 -> " + desired(6, 45, 60));
+        int workers = (12000 + 30 * 100 - 1) / (30 * 100);
+        System.out.println("backlog 12000 drain 100s -> " + workers + " workers");
+        int pods = (3000 + 500 - 1) / 500;
+        System.out.println("peak 3000 rps, 500 per pod -> " + pods + " pods");
+    }
+}
+```
+
+**Expected output**
+
+```output
+4 pods cpu 84 target 60 -> 6
+6 pods cpu 45 target 60 -> 5
+backlog 12000 drain 100s -> 4 workers
+peak 3000 rps, 500 per pod -> 6 pods
+```
 
 ## Dry run
 
-Trace a user logging in and hitting a `3`-node fleet (`pod-1`, `pod-2`, `pod-3`). On `POST /login`, `pod-1` authenticates the user, writes `sess:sess_9f82a1c4` into shared Redis with `ttl = 1800 s`, and returns `Set-Cookie: sid=sess_9f82a1c4; HttpOnly; Secure`. Two seconds later, the user's `GET /v1/profile` is routed by the load balancer to `pod-2`. Because `pod-2` is stateless, it extracts `sid`, reads `sess:sess_9f82a1c4` from Redis in `~1 ms`, and returns `200 OK`. Meanwhile, traffic rises: pool CPU is `60%` (below the `70%` threshold, so no CPU scale-out fires), but `queue_depth` hits `45` (crossing the `40` threshold). The autoscaler adds `pod-4` and `pod-5` (`5`-node fleet), and every one of the `5` pods immediately serves existing sessions. When traffic drops, `pod-1` drains in-flight requests and shuts down cleanly without logging out a single user.
+`sid-1` is only in pod-1's local map, so pod-2 answers 401. `sid-2` is in the shared map, so pod-2 finds user 42 and answers 200; after pod-1 dies, pod-3 also answers 200.
+
+In the second program, `desired(4, 84, 60)` computes `ceil(336 ÷ 60) = ceil(5.6) = 6`, so two pods are added. Later `desired(6, 45, 60)` computes `ceil(270 ÷ 60) = ceil(4.5) = 5`, but a real controller waits through its scale-in stabilization window before removing that pod. The queue line divides 12,000 jobs by 3,000 jobs per worker over 100 seconds, giving 4 workers. The last line divides 3,000 RPS by 500 RPS per pod, giving 6 pods before headroom.
 
 ## Common mistakes
 
-- Using sticky sessions as a permanent substitute for statelessness, which traps existing users on overloaded nodes and breaks during deploys.
-- Scaling out on a gut feeling ("the page feels slow") instead of explicit, reproducible thresholds (`CPU > 70%` or `queue_depth > 40`).
-- Triggering scale-out at `60%` CPU when the configured threshold is `70%`, or omitting a cooldown window so the fleet flaps up and down.
-- Ignoring the shared Redis store's availability: once sessions move to Redis, every authenticated request depends on Redis latency and failover.
-- Terminating pods immediately on scale-in without draining active HTTP requests (`preStop` / `SIGTERM` grace period).
+- Keeping sessions in local memory and calling sticky sessions the scaling plan.
+- Scaling on CPU alone for an I/O-bound service, while requests queue up at low CPU.
+- No cooldown or stabilization window, so the fleet flaps and repeatedly cold-starts pods.
+- Killing pods on scale-in without draining, dropping in-flight requests and logins.
+- Setting maximum replicas without checking downstream limits such as database connections.
+- Storing large objects in the session, so the shared store grows and every request pays to fetch them.
 
 ## Summary
 
-- **Local vs. shared:** A local in-memory session can only be served by `1` machine; a shared Redis session can be served by all `3` (or `5`) machines in the fleet.
-- **Stateless compute:** Keep only the opaque `session_id` in the client cookie and store session state externally so any replica is interchangeable.
-- **Explicit thresholds:** Trigger autoscaling on measurable thresholds—such as `CPU > 70%` or `queue_depth > 40`—and hold steady at `CPU = 60%`.
-- **Safe scale-in:** Stateless pods let the autoscaler terminate excess instances with zero lost logins after draining in-flight requests.
-- **Trade-off:** Externalizing sessions removes sticky-session bottlenecks at the cost of a `~1 ms` Redis hop and making Redis a tier-1 dependency.
+- **State outside the pod.** A session in local memory serves on 1 pod; in a shared store, or a signed token, any pod can serve it.
+- **Sticky is a trap, not a plan.** Pinned users cannot move to new pods, and deploys or crashes still log them out.
+- **Pick the signal near the bottleneck.** CPU for compute, RPS for demand, queue depth or oldest-message age for workers.
+- **New pods are not instant, old pods must drain.** Cold start delays capacity; scale-in removes the pod from rotation and finishes in-flight work before exit.
+- **The bottleneck moves.** A shared store and the database become critical dependencies; count connections as pods × pool size and cap replicas accordingly.
+
+Next, the multi-region chapter asks what happens when one whole region, not one pod, goes away.
 
 ## Practice
 
-1. A fleet scales from `3` to `5` app servers. How many servers can serve an existing user's session if it is stored in local RAM vs. in shared Redis?
+1. A service runs 5 pods at 90% CPU with a 60% target. How many pods does target tracking want? Later it runs 8 pods at 30% CPU with the same target. What does the formula give, and why might the controller wait?
 
 :::answer
-With local RAM, still only `1` server (the one holding that session). With shared Redis, all `5` servers can serve the session immediately.
+`ceil(5 × 90 ÷ 60) = ceil(7.5) = 8` pods. Later `ceil(8 × 30 ÷ 60) = ceil(4) = 4` pods, but scale-in usually waits through a stabilization window so a brief dip does not remove pods that are needed again a minute later.
 :::
 
-2. Your autoscale policy triggers at `CPU > 70%` or `queue_depth > 40`. Currently `CPU = 60%` and `queue_depth = 45`. Should the autoscaler add a node?
+2. One pod safely serves 400 RPS and peak traffic is 2,600 RPS. How many pods are needed before headroom? If each pod opens a pool of 40 database connections, how many connections is that?
 
 :::answer
-Yes. Even though `CPU` (`60%`) is below `70%`, `queue_depth` (`45`) has crossed the `40` threshold, so the queue-depth trigger adds capacity before the backlog worsens.
+`ceil(2,600 ÷ 400) = ceil(6.5) = 7` pods. Connections: `7 × 40 = 280`. Check that number against the database limit before raising maximum replicas.
 :::
 
-3. Why do autoscalers use a cooldown period (such as `120` seconds) after adding or removing pods?
+3. A worker queue holds 9,000 jobs. Each worker finishes 15 jobs per second, and you want the backlog drained in 60 seconds, with no new arrivals. How many workers do you need?
 
 :::answer
-New pods take time to boot, warm caches, and pull down average CPU/queue depth. Without a cooldown, the autoscaler would repeatedly see the old high metric and launch unnecessary extra pods (flapping).
+One worker finishes `15 × 60 = 900` jobs in the window, so `9,000 ÷ 900 = 10` workers. If new jobs keep arriving, you need extra workers for the arrival rate as well.
+:::
+
+4. Your app must log a banned user out immediately, and traffic is moderate. Shared store or signed token, and why?
+
+:::answer
+Shared store. Deleting the session in Redis makes the very next request fail authentication on every pod. A signed token stays valid until it expires unless you add a denylist, which brings back a store lookup.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why do sticky sessions fail as an autoscaling strategy?
+What makes a service stateless, and why does it matter for scaling?
 ---
-Sticky sessions pin a user to `1` specific server. If you add new servers during a spike, existing users stay stuck on the old overloaded boxes; if an old box scales in or crashes, all pinned users lose their sessions.
+Say: "A stateless service keeps no per-user state in its own memory; sessions live in a shared store or a signed token. Then any replica can serve any request, so replicas can be added or removed freely. That interchangeability is what makes autoscaling and rolling deploys safe."
 :::
 
 :::qa
-How does a stateless service authenticate requests without local memory?
+Why are sticky sessions a trap?
 ---
-Either store an opaque `session_id` in an `HttpOnly` cookie and look up the session object in a shared Redis cluster (`~1 ms`), or issue a cryptographically signed stateless JWT containing the user's claims (trading instant revocation for zero store lookups).
+Say: "Sticky sessions pin each user to one pod, so new pods added in a spike cannot take existing users off overloaded pods. Load turns uneven, and a deploy, crash, or scale-in still logs pinned users out. I use stickiness only as a temporary bridge for legacy apps."
 :::
 
 :::qa
-What happens if the shared Redis session store goes down?
+Which autoscaling signal do you pick: CPU, RPS, or queue depth?
 ---
-Every stateless pod loses access to session state, causing authenticated calls to fail unless Redis is deployed in a multi-AZ replicated cluster with automatic failover. This is the main trade-off of moving state out of local RAM.
+Say: "I pick the signal closest to the bottleneck: CPU for compute-heavy work, RPS or in-flight requests when I know one pod's safe rate, and queue depth or oldest-message age for workers. CPU alone misleads for I/O-bound services, where requests pile up while CPU stays low."
 :::
 
 :::qa
-What metrics make good autoscaling triggers?
+What happens during scale-in, step by step?
 ---
-Use a combination of resource saturation (`CPU > 70%`), work backlog (`queue_depth > 40`), or request latency/concurrency per pod. Combining CPU with queue depth catches I/O-bound bottlenecks where CPU looks low (`60%`) while requests pile up.
+Say: "First the load balancer removes the pod from rotation, so no new requests arrive. Then the pod gets a termination signal and a grace period to finish in-flight requests. Only after draining does the process exit, so users see no dropped requests or logouts."
 :::
 
 :::qa
-How do you avoid dropping active requests when autoscaling removes a pod?
+What new failure does externalizing sessions create?
 ---
-Configure graceful shutdown: on scale-in, the load balancer removes the pod from the target pool, stops sending new requests, and waits for a `SIGTERM` drain window (e.g., `30 s`) so in-flight requests finish cleanly before the process exits.
+Say: "The shared store becomes a critical dependency: if Redis is down, healthy pods still cannot authenticate anyone. I replicate it across zones with failover, keep sessions small with a TTL, and decide in advance whether requests fail closed or degrade."
 :::
 
 ## Problems
 
-Read these official references on autoscaling, session externalization, and load-balancer draining:
+Official docs behind this chapter:
 
 1. [AWS EC2 Auto Scaling Policies](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scale-based-on-demand.html)
 2. [AWS ALB Target Connection Draining](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#deregistration-delay)
 3. [Redis Session Management](https://redis.io/glossary/session-management/)
 4. [HTTP Cookies (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
-5. [Set-Cookie Header (RFC 6265)](https://www.rfc-editor.org/rfc/rfc6265.html)
-6. [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+5. [Kubernetes Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
+6. [AWS Auto Scaling lifecycle hooks](https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html)
+7. [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
+8. [PostgreSQL connection settings](https://www.postgresql.org/docs/current/runtime-config-connection.html)

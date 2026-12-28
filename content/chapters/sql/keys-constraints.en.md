@@ -93,6 +93,12 @@ Input `sale` rows:
 **Dialect: SQLite** (Query 2: join `sale` and `dish` on the foreign key to compute totals)
 
 ```sql
+PRAGMA foreign_keys = ON;
+CREATE TABLE dish (id INTEGER PRIMARY KEY, code TEXT UNIQUE, name TEXT NOT NULL, price INTEGER NOT NULL CHECK (price > 0));
+CREATE TABLE sale (id INTEGER PRIMARY KEY, dish_id INTEGER NOT NULL REFERENCES dish(id) ON DELETE CASCADE, qty INTEGER NOT NULL CHECK (qty > 0));
+INSERT INTO dish VALUES (1, 'D01', 'dosa', 120), (2, NULL, 'idli', 40), (3, NULL, 'vada', 50), (4, 'P01', 'poha', 45), (5, 'R01', 'paratha', 90);
+INSERT INTO sale VALUES (1, 1, 2), (2, 2, 3), (3, 1, 1), (4, 4, 2), (5, 5, 1);
+
 SELECT sale.id, dish.name, sale.qty, dish.price * sale.qty AS total
 FROM sale
 JOIN dish ON dish.id = sale.dish_id
@@ -124,6 +130,11 @@ The `sale` table before the delete:
 
 ```sql
 PRAGMA foreign_keys = ON;
+CREATE TABLE dish (id INTEGER PRIMARY KEY, code TEXT UNIQUE, name TEXT NOT NULL, price INTEGER NOT NULL CHECK (price > 0));
+CREATE TABLE sale (id INTEGER PRIMARY KEY, dish_id INTEGER NOT NULL REFERENCES dish(id) ON DELETE CASCADE, qty INTEGER NOT NULL CHECK (qty > 0));
+INSERT INTO dish VALUES (1, 'D01', 'dosa', 120), (2, NULL, 'idli', 40), (3, NULL, 'vada', 50), (4, 'P01', 'poha', 45), (5, 'R01', 'paratha', 90);
+INSERT INTO sale VALUES (1, 1, 2), (2, 2, 3), (3, 1, 1), (4, 4, 2), (5, 5, 1);
+
 DELETE FROM dish WHERE id = 4;
 SELECT id, dish_id, qty FROM sale ORDER BY id;
 ```
@@ -152,6 +163,10 @@ Input rows for `combo_item`:
 
 ```sql
 -- Dialect: SQLite (composite PK syntax is portable across SQLite, PostgreSQL, MySQL)
+PRAGMA foreign_keys = ON;
+CREATE TABLE dish (id INTEGER PRIMARY KEY, code TEXT UNIQUE, name TEXT NOT NULL, price INTEGER NOT NULL CHECK (price > 0));
+INSERT INTO dish VALUES (1, 'D01', 'dosa', 120), (2, NULL, 'idli', 40), (3, NULL, 'vada', 50), (4, 'P01', 'poha', 45), (5, 'R01', 'paratha', 90);
+
 CREATE TABLE combo_item (
   combo_id INTEGER NOT NULL,
   dish_id INTEGER NOT NULL REFERENCES dish(id),

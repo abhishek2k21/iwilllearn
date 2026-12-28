@@ -42,7 +42,7 @@ Host: cdn.example.com
 Accept: application/vnd.apple.mpegurl
 ```
 
-```yaml
+```text
 #EXTM3U
 #EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360
 rung_800/index.m3u8

@@ -159,7 +159,10 @@ idli|40|Chennai</code></pre></figure>
 <p><code>dish</code> ke <code>city</code> values:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">city</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>Bengaluru</td></tr><tr><th scope="row">2</th><td>idli</td><td>Chennai</td></tr><tr><th scope="row">3</th><td>vada</td><td>Chennai</td></tr><tr><th scope="row">4</th><td>poha</td><td>Pune</td></tr><tr><th scope="row">5</th><td>paratha</td><td>Delhi</td></tr><tr><th scope="row">6</th><td>upma</td><td>NULL</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: <code>IS NULL</code> — missing <code>city</code> wali rows dhoondhna; <code>= NULL</code> kaam nahi karta)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT id, name, price, city
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
+SELECT id, name, price, city
 FROM dish
 WHERE city IS NULL;</code></pre></figure>
 <p><strong>Expected output</strong></p>
@@ -168,7 +171,10 @@ WHERE city IS NULL;</code></pre></figure>
 <p><code>DISTINCT</code> ke liye input <code>city</code> column:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">city</th></tr></thead><tbody><tr><th scope="row">1</th><td>Bengaluru</td></tr><tr><th scope="row">2</th><td>Chennai</td></tr><tr><th scope="row">3</th><td>Chennai</td></tr><tr><th scope="row">4</th><td>Pune</td></tr><tr><th scope="row">5</th><td>Delhi</td></tr><tr><th scope="row">6</th><td>NULL</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 3: <code>DISTINCT</code> — unique non-null cities alphabetical order mein)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT DISTINCT city
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
+SELECT DISTINCT city
 FROM dish
 WHERE city IS NOT NULL
 ORDER BY city;</code></pre></figure>
@@ -181,11 +187,14 @@ Pune</code></pre></figure>
 <p><code>NOT IN</code> test ke liye input <code>dish</code> rows:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">name</th><th scope="col">city</th></tr></thead><tbody><tr><th scope="row">dosa</th><td>Bengaluru</td></tr><tr><th scope="row">idli</th><td>Chennai</td></tr><tr><th scope="row">vada</th><td>Chennai</td></tr><tr><th scope="row">poha</th><td>Pune</td></tr><tr><th scope="row">paratha</th><td>Delhi</td></tr><tr><th scope="row">upma</th><td>NULL</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 4: <code>NOT IN</code> + <code>NULL</code> trap — jab list mein <code>NULL</code> ho to 0 rows aati hain)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT name
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
+SELECT name
 FROM dish
 WHERE city NOT IN ('Chennai', NULL);</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>(0 rows)</code></pre></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>name</code></pre></figure>
 <p><code>NOT IN ('Chennai', NULL)</code> ka matlab hai <code>city != 'Chennai' AND city != NULL</code>. SQL mein <code>city != NULL</code> hamesha <code>UNKNOWN</code> deta hai (<code>TRUE</code> kabhi nahi), isliye poori condition fail hoti hai aur <strong>0 rows</strong> return hoti hain!</p>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
 <ol><li>Query 1 mein <code>city IN ('Chennai', 'Pune')</code> teen rows (<code>idli</code>, <code>vada</code>, <code>poha</code>) rakhta hai; <code>price BETWEEN 30 AND 45</code> (inclusive) teeno ko pass karta hai; <code>ORDER BY price DESC</code> unhe 45, 40, 30 par rakhta hai, aur <code>LIMIT 2</code> sirf <code>poha</code> aur <code>idli</code> print karta hai.</li><li>Query 2 <code>city IS NULL</code> se <code>upma</code> (<code>id = 6</code>) nikaalta hai; agar <code>city = NULL</code> likhte to 0 rows miltin.</li><li>Query 3 <code>city IS NOT NULL</code> ke baad <code>DISTINCT city</code> chalata hai, isliye <code>'Chennai'</code> do baar hone ke bawajood sirf ek baar print hota hai.</li><li>Query 4 <code>NOT IN ('Chennai', NULL)</code> ko <code>'Chennai'</code> rows ke liye <code>FALSE AND UNKNOWN = FALSE</code> aur baaki rows ke liye <code>TRUE AND UNKNOWN = UNKNOWN</code> evaluate karta hai, isliye koi row <code>TRUE</code> nahi hoti aur 0 rows print hoti hain.</li></ol>
@@ -260,7 +269,10 @@ idli|40|Chennai</code></pre></figure>
 <p>The <code>dish</code> rows with their <code>city</code> values:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">name</th><th scope="col">city</th></tr></thead><tbody><tr><th scope="row">1</th><td>dosa</td><td>Bengaluru</td></tr><tr><th scope="row">2</th><td>idli</td><td>Chennai</td></tr><tr><th scope="row">3</th><td>vada</td><td>Chennai</td></tr><tr><th scope="row">4</th><td>poha</td><td>Pune</td></tr><tr><th scope="row">5</th><td>paratha</td><td>Delhi</td></tr><tr><th scope="row">6</th><td>upma</td><td>NULL</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: <code>IS NULL</code> — find rows with a missing <code>city</code>; <code>= NULL</code> does not work)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT id, name, price, city
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
+SELECT id, name, price, city
 FROM dish
 WHERE city IS NULL;</code></pre></figure>
 <p><strong>Expected output</strong></p>
@@ -269,7 +281,10 @@ WHERE city IS NULL;</code></pre></figure>
 <p>Input <code>city</code> values for <code>DISTINCT</code>:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">city</th></tr></thead><tbody><tr><th scope="row">1</th><td>Bengaluru</td></tr><tr><th scope="row">2</th><td>Chennai</td></tr><tr><th scope="row">3</th><td>Chennai</td></tr><tr><th scope="row">4</th><td>Pune</td></tr><tr><th scope="row">5</th><td>Delhi</td></tr><tr><th scope="row">6</th><td>NULL</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 3: <code>DISTINCT</code> — unique non-null cities in alphabetical order)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT DISTINCT city
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
+SELECT DISTINCT city
 FROM dish
 WHERE city IS NOT NULL
 ORDER BY city;</code></pre></figure>
@@ -282,11 +297,14 @@ Pune</code></pre></figure>
 <p>Input <code>dish</code> rows for the <code>NOT IN</code> trap:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">name</th><th scope="col">city</th></tr></thead><tbody><tr><th scope="row">dosa</th><td>Bengaluru</td></tr><tr><th scope="row">idli</th><td>Chennai</td></tr><tr><th scope="row">vada</th><td>Chennai</td></tr><tr><th scope="row">poha</th><td>Pune</td></tr><tr><th scope="row">paratha</th><td>Delhi</td></tr><tr><th scope="row">upma</th><td>NULL</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 4: <code>NOT IN</code> + <code>NULL</code> trap — returns 0 rows when <code>NULL</code> is in the list)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT name
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
+SELECT name
 FROM dish
 WHERE city NOT IN ('Chennai', NULL);</code></pre></figure>
 <p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>(0 rows)</code></pre></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>name</code></pre></figure>
 <p><code>NOT IN ('Chennai', NULL)</code> expands to <code>city != 'Chennai' AND city != NULL</code>. In SQL, <code>city != NULL</code> always evaluates to <code>UNKNOWN</code> (never <code>TRUE</code>), so the entire condition fails and returns <strong>0 rows</strong>.</p>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
 <ol><li>In Query 1, <code>city IN ('Chennai', 'Pune')</code> keeps three rows (<code>idli</code>, <code>vada</code>, <code>poha</code>); <code>price BETWEEN 30 AND 45</code> (inclusive) passes all three; <code>ORDER BY price DESC</code> orders them 45, 40, 30, and <code>LIMIT 2</code> prints only <code>poha</code> and <code>idli</code>.</li><li>Query 2 uses <code>city IS NULL</code> to return <code>upma</code> (<code>id = 6</code>); writing <code>city = NULL</code> would return 0 rows.</li><li>Query 3 filters <code>city IS NOT NULL</code> and applies <code>DISTINCT city</code>, so <code>'Chennai'</code> appears once even though two rows have it.</li><li>Query 4 evaluates <code>NOT IN ('Chennai', NULL)</code> as <code>FALSE AND UNKNOWN = FALSE</code> for <code>'Chennai'</code> rows and <code>TRUE AND UNKNOWN = UNKNOWN</code> for all other rows, so no row evaluates to <code>TRUE</code> and 0 rows are returned.</li></ol>

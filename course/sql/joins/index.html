@@ -165,7 +165,12 @@ paratha|NULL</code></pre></figure>
 <p><code>sale</code> rows jinse match check hoga:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">dish_id</th><th scope="col">qty</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>2</td></tr><tr><th scope="row">2</th><td>1</td><td>1</td></tr><tr><th scope="row">3</th><td>2</td><td>3</td></tr><tr><th scope="row">4</th><td>4</td><td>2</td></tr><tr><th scope="row">5</th><td>3</td><td>1</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: Anti-Join — woh dishes jin ki abhi tak koi sale nahi hui)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT dish.id, dish.name
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90);
+CREATE TABLE sale (id INTEGER PRIMARY KEY, dish_id INTEGER NOT NULL, qty INTEGER NOT NULL);
+INSERT INTO sale VALUES (1, 1, 2), (2, 1, 1), (3, 2, 3), (4, 4, 2), (5, 3, 1);
+
+SELECT dish.id, dish.name
 FROM dish
 LEFT JOIN sale ON sale.dish_id = dish.id
 WHERE sale.id IS NULL;</code></pre></figure>
@@ -175,7 +180,10 @@ WHERE sale.id IS NULL;</code></pre></figure>
 <p>Main aur side dishes ke subsets:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">main_dish</th><th scope="col">side_dish</th></tr></thead><tbody><tr><th scope="row">dosa</th><td>vada</td></tr><tr><th scope="row">idli</th><td>poha</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 3: <code>CROSS JOIN</code> — har main dish ko har side dish ke saath pair karna; <code>INNER JOIN</code> bina <code>ON</code> ke SQLite/MySQL mein yahi karta hai)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT d1.name AS main_dish, d2.name AS side_dish
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90);
+
+SELECT d1.name AS main_dish, d2.name AS side_dish
 FROM (SELECT name FROM dish WHERE id IN (1, 2)) d1
 CROSS JOIN (SELECT name FROM dish WHERE id IN (3, 4)) d2
 ORDER BY d1.name, d2.name;</code></pre></figure>
@@ -300,7 +308,12 @@ paratha|NULL</code></pre></figure>
 <p>The <code>sale</code> rows being matched:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">id</th><th scope="col">dish_id</th><th scope="col">qty</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>2</td></tr><tr><th scope="row">2</th><td>1</td><td>1</td></tr><tr><th scope="row">3</th><td>2</td><td>3</td></tr><tr><th scope="row">4</th><td>4</td><td>2</td></tr><tr><th scope="row">5</th><td>3</td><td>1</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 2: Anti-Join — dishes that have zero sales so far)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT dish.id, dish.name
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90);
+CREATE TABLE sale (id INTEGER PRIMARY KEY, dish_id INTEGER NOT NULL, qty INTEGER NOT NULL);
+INSERT INTO sale VALUES (1, 1, 2), (2, 1, 1), (3, 2, 3), (4, 4, 2), (5, 3, 1);
+
+SELECT dish.id, dish.name
 FROM dish
 LEFT JOIN sale ON sale.dish_id = dish.id
 WHERE sale.id IS NULL;</code></pre></figure>
@@ -310,7 +323,10 @@ WHERE sale.id IS NULL;</code></pre></figure>
 <p>Subsets of main and side dishes:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">main_dish</th><th scope="col">side_dish</th></tr></thead><tbody><tr><th scope="row">dosa</th><td>vada</td></tr><tr><th scope="row">idli</th><td>poha</td></tr></tbody></table></div>
 <p><strong>Dialect: SQLite</strong> (Query 3: <code>CROSS JOIN</code> — pairs every main dish with every side dish; <code>INNER JOIN</code> without <code>ON</code> does this silently in SQLite/MySQL)</p>
-<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SELECT d1.name AS main_dish, d2.name AS side_dish
+<figure class="code"><figcaption><span>SQL</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+INSERT INTO dish VALUES (1, 'dosa', 120), (2, 'idli', 40), (3, 'vada', 50), (4, 'poha', 45), (5, 'paratha', 90);
+
+SELECT d1.name AS main_dish, d2.name AS side_dish
 FROM (SELECT name FROM dish WHERE id IN (1, 2)) d1
 CROSS JOIN (SELECT name FROM dish WHERE id IN (3, 4)) d2
 ORDER BY d1.name, d2.name;</code></pre></figure>

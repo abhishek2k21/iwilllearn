@@ -2,219 +2,294 @@
 title: "Back-of-the-envelope estimation"
 slug: estimation
 section: system-design
-description: "1000 users taking 20 actions print 20000 requests, and 20000 rows, 500 bytes, and 2 copies print 20000000 bytes."
+description: "Estimate QPS, storage, bandwidth, and machines from stated assumptions, with powers of two and ten and a worked example."
 tags: ["estimation","assumption","storage"]
-code: none
+code: java
 ---
 
 ## Why it matters
 
-Without concrete numbers, a system design cannot justify a database choice, replication factor, or machine count. You need to show simple multiplications that an interviewer can verify on the spot. In this lesson, 1,000 users multiplied by 20 actions gives 20,000 requests — not as a real-world measurement, but as a baseline assumption. Similarly, 20,000 rows multiplied by 500 bytes and 2 copies yields 20,000,000 bytes (20 MB). Change any input assumption and the final number changes with it, which is the whole point of the exercise. In a real engineering job, this comes up the moment someone asks how much disk or capacity to provision; a round number you cannot recompute from assumptions is just a guess with a unit attached.
+Planning food for a wedding starts with guests, not with pots: guests × plates each × food per plate tells you what to buy. System sizing is the same multiplication — users × actions × bytes — and it decides disk, bandwidth, and machine count before you build.
+
+Without numbers, "add more servers" is a guess, and one wrong power of ten means buying ten times too much or falling over at launch. The interviewer checks that your arithmetic can be followed and challenged, not your memory of some company's traffic. Where you'll see this in a real job: capacity reviews and cloud budgets.
 
 ## Definition
 
-Back-of-the-envelope estimation means showing the exact multiplication from explicitly labeled assumptions rather than pulling numbers out of thin air.
+Back-of-the-envelope estimation means deriving scale from stated assumptions with rough, checkable arithmetic: daily active users, actions per user, bytes per item, copies kept, and days retained.
 
-For example, `DailyRequests` multiplies 1,000 users by 20 actions to produce 20,000 requests. Always state the unit clearly: those are requests per day only because we assumed 20 actions per user per day. Do not divide by 86,400 (the number of seconds in a day) to get requests per second unless you explicitly state that conversion step out loud; skipping that explanation leaves you with the wrong unit.
+Tiny example: 10 million daily users doing 20 reads each is 200 million reads a day; dividing by 86,400 seconds gives about 2,300 reads per second on average. Peak, storage, bandwidth, and machines are each one more multiplication or division from stated assumptions. Change an assumption and the answer changes — that is the method working.
 
-Likewise, `StorageBytes` multiplies 20,000 rows by 500 bytes and by 2 copies to get 20,000,000 bytes. Here, 2 copies represent one primary plus one replica. Adding a third copy changes the total, whereas removing the replica drops the factor to 1 and halves the storage to 10,000,000 bytes (20,000 × 500 = 10,000,000 first, then × 2).
+### Powers of two and ten
 
-Using powers of ten keeps the arithmetic easy to audit. Always round *after* you multiply, never before, because rounding inputs upfront hides your underlying assumptions. Earlier chapters followed the same discipline with 2,500, 75 ms, and 5 tokens: label each input, run the multiplication, and read the result.
+Round numbers keep the arithmetic auditable. Memorise these approximations; they are labelled approximate because 1,024 is not exactly 1,000.
 
-The goal is straightforward: you should be able to defend a machine count or disk size using explicit inputs that the listener can challenge or adjust, rather than pretending these lesson numbers represent a specific company's live traffic.
+| Power | Exact | Say |
+| --- | --- | --- |
+| 2^10 | 1,024 | about 1 thousand (1 KB ≈ 10^3 bytes) |
+| 2^20 | 1,048,576 | about 1 million (1 MB ≈ 10^6 bytes) |
+| 2^30 | 1,073,741,824 | about 1 billion (1 GB ≈ 10^9 bytes) |
+| 2^40 | about 1.1 × 10^12 | about 1 trillion (1 TB ≈ 10^12 bytes) |
+
+Time rounds the same way: a day is 86,400 seconds, about 10^5; a year is about 31.5 million seconds. Disks are sold in decimal units while systems often report binary GiB, a gap near 7% at hundreds of GB. Decimal approximations are fine if you label them.
+
+### The five formulas
+
+| Quantity | Formula | Watch out |
+| --- | --- | --- |
+| Daily actives (DAU) | registered users × active fraction | Registered is not active; the fraction is an assumption |
+| Average QPS | requests per day / 86,400 | An average hides the peak |
+| Peak QPS | average QPS × peak factor | The factor (often 2–3 in examples) is assumed, not a law |
+| Storage | writes/day × bytes/item × retention days × copies × (1 + index overhead) | Forgetting copies, retention, or indexes undercounts badly |
+| Bandwidth | QPS × bytes per response | Bits vs bytes: network links are quoted in bits, so multiply by 8 |
+| Machines | peak QPS / QPS per machine, rounded up, then divided by target utilisation | Per-machine QPS must come from a load test or a stated assumption |
+
+Estimate reads and writes separately: they differ in size and are served by different parts. The ratio is a design input — 100-to-1 reads argue for caching; 1-to-1 argues for write capacity.
+
+### Trade-offs in estimating
+
+| Choice | You gain | You pay |
+| --- | --- | --- |
+| Rough powers of ten | Speed; anyone can check you live | Error of tens of percent, acceptable for sizing, not for billing |
+| Sizing for peak | Survives the busiest hour | Idle machines the rest of the day, unless you autoscale |
+| More copies (replication) | Survives node loss; more read capacity | Storage and bandwidth multiply by the copy count |
+| Headroom (target 70% utilisation) | Room for spikes and a dead machine | About 43% more machines than the bare minimum (1 / 0.7 ≈ 1.43) |
+| Long retention | History, audits, reprocessing | Storage grows linearly with days kept |
+
+### Failure modes and their mitigations
+
+- **Sizing for the average.** The system dies at peak hour, every day. Mitigation: state a peak factor and size for peak; keep the average for cost estimates.
+- **Counting registered users as daily users.** Capacity is overbuilt by the inactive fraction. Mitigation: apply an active fraction first, and say it.
+- **Bits and bytes mixed.** Bandwidth is wrong by exactly 8 times. Mitigation: compute bytes per second, then multiply by 8 only when quoting link speed in bits.
+- **Copies and indexes forgotten.** Storage comes in two or three times too small. Mitigation: the storage formula carries copies and an overhead factor as explicit terms.
+- **Retention forgotten.** One day of data is sized; five years arrive. Mitigation: retention days is a term in the formula, never an afterthought.
+- **Invented per-machine capacity, rounded at every step.** The count rests on an unmeasured number and compounding error. Mitigation: label the assumption, name the load test that replaces it, and round only at the end.
 
 ## Example
 
-Brute means the first simple try. Here the brute try is a round number with a unit pasted on. You cannot recompute it. The listener cannot check it.
+One coherent system, estimated end to end. Assumptions, all stated so you can challenge them: 50 million registered users, 20% active daily, each active user reads 20 times and writes 2 times a day, each write stores about 1 KB of metadata, data is kept 5 years with 3 copies and 30% index overhead, each read response is about 10 KB, peak is 3 times average, and one app server handles 500 QPS.
 
-Better means a step that improves the try and still leaves a problem. The better step multiplies. It still rounds each input before the multiply. The real product stays hidden.
-
-Optimal means the way you can recompute from the lesson numbers. The optimal step pairs the diagram with a YAML capacity contract and a sizing math table.
+Step by step: DAU is 50 million × 20% = 10 million. Reads are 200 million a day, averaging 200,000,000 / 86,400 ≈ 2,315 per second, peaking near 6,944. Writes are 20 million a day, averaging about 231, peaking near 694 — a 10-to-1 ratio. Storage grows 20 GB a day raw; over 5 years, × 3 copies × 1.3 for indexes, that is about 142 TB. Read bandwidth averages about 23 MB/s (185 Mbit/s), peaking near 69 MB/s (556 Mbit/s). Peak total is about 7,639 QPS: 16 machines bare at 500 QPS each, 22 at a 70% target.
 
 :::diagram
-title: Lesson numbers, not a company's traffic
-caption: These are lesson assumptions. If 10 percent of 1 million accounts are active in a day, that is 100 thousand daily actives. The rest of the estimate starts from that number.
-lane: 1 million users | 10 percent active | 100 thousand a day
+title: From users to machines
+caption: Registered users become daily actives, actives become requests per second, and peak requests divided by per-machine capacity become a machine count.
+lane: 50M registered | 10M daily actives | about 7,600 peak QPS | 22 machines at 70%
 :::
 
-Here is the workload and storage sizing contract:
+Guess the machine count before reading the second program's output.
 
-```yaml
-service: checkout-activity
-assumptions:
-  daily_users: 1000
-  actions_per_user_per_day: 20
-  bytes_per_row: 500
-  replication_factor: 2   # 1 primary + 1 replica
-  retention_days: 365
-```
-
-```json
-{
-  "daily_requests": 20000,
-  "avg_rps": 0.23,
-  "daily_raw_bytes": 10000000,
-  "daily_replicated_bytes": 20000000,
-  "yearly_replicated_gb": 7.3
+```java PowersDemo.java run
+// Powers of two and time constants, rounded for estimation.
+public class PowersDemo {
+    public static void main(String[] args) {
+        System.out.println("2^10 = " + (1 << 10) + " ~ 1 thousand");
+        System.out.println("2^20 = " + (1 << 20) + " ~ 1 million");
+        System.out.println("2^30 = " + (1 << 30) + " ~ 1 billion");
+        System.out.println("seconds/day = " + 24 * 3600);
+        System.out.println("seconds/30-day month = " + 30L * 24 * 3600);
+        System.out.println("seconds/year = " + 365L * 24 * 3600);
+    }
 }
 ```
 
-| Metric | Assumption | Result |
-| --- | --- | --- |
-| Daily requests | 1,000 users × 20 actions/day | 20,000 req/day |
-| Average RPS | 20,000 req / 86,400 s | 0.23 req/s |
-| Daily raw storage | 20,000 rows × 500 B/row | 10,000,000 B (10 MB) |
-| Daily replicated storage | 10 MB × 2 copies (primary + replica) | 20,000,000 B (20 MB) |
-| 1-year replicated storage | 20 MB/day × 365 days | 7.3 GB |
+**Expected output**
 
-The diagram shows a different assumption. 1 million accounts. 10 percent active. 100 thousand in a day. The rest of the estimate starts from that number. Do not add it to 20000. Those are two different lessons.
+```output
+2^10 = 1024 ~ 1 thousand
+2^20 = 1048576 ~ 1 million
+2^30 = 1073741824 ~ 1 billion
+seconds/day = 86400
+seconds/30-day month = 2592000
+seconds/year = 31536000
+```
 
-1000 times 20 is 20000. 20000 times 500 is 10000000. Times 2 is 20000000. The trade-off is this. A rough multiply is fast in a discussion. It is wrong when the assumption is wrong. Measuring later takes the place of the assumption. It does not take the place of the habit of writing the multiply.
+```java EstimationDemo.java run
+// One system estimated end to end from stated assumptions.
+public class EstimationDemo {
+    public static void main(String[] args) {
+        long dau = 50_000_000L * 20 / 100;          // 20% active
+        long readsPerDay = dau * 20;
+        long writesPerDay = dau * 2;
+        double readAvg = readsPerDay / 86400.0;
+        double writeAvg = writesPerDay / 86400.0;
+        double peakFactor = 3.0;
+        double storageTb = writesPerDay * 1000.0   // 1 KB per write
+                * 365 * 5 * 3 * 1.3 / 1e12;        // 5y, 3 copies, +30% index
+        double readMbPerSec = readAvg * 10_000 / 1e6; // 10 KB response
+        double peakQps = (readAvg + writeAvg) * peakFactor;
+        long bare = (long) Math.ceil(peakQps / 500);
+        long withHeadroom = (long) Math.ceil(peakQps / (500 * 0.7));
+        System.out.println("DAU: " + dau);
+        System.out.printf("reads/day %d, avg %.0f QPS, peak %.0f QPS%n",
+                readsPerDay, readAvg, readAvg * peakFactor);
+        System.out.printf("writes/day %d, avg %.0f QPS, peak %.0f QPS%n",
+                writesPerDay, writeAvg, writeAvg * peakFactor);
+        System.out.printf("storage after 5 years: %.0f TB%n", storageTb);
+        System.out.printf("read bandwidth avg %.1f MB/s = %.0f Mbit/s%n",
+                readMbPerSec, readMbPerSec * 8);
+        System.out.printf("read bandwidth peak %.1f MB/s = %.0f Mbit/s%n",
+                readMbPerSec * peakFactor, readMbPerSec * peakFactor * 8);
+        System.out.println("machines bare: " + bare + ", at 70% target: " + withHeadroom);
+    }
+}
+```
 
-If the listener changes 20, do not keep the old 20000. Multiply again. A person who memorizes 7, or 75, or 140, without the inputs, misses as soon as an assumption moves. A loop that refuses five writes is not a partitioned cluster. This program is not running a cluster. It is printing a product. Write the unit. 20000 is requests. 20000000 is bytes. Do not add those to a count of machines.
+**Expected output**
+
+```output
+DAU: 10000000
+reads/day 200000000, avg 2315 QPS, peak 6944 QPS
+writes/day 20000000, avg 231 QPS, peak 694 QPS
+storage after 5 years: 142 TB
+read bandwidth avg 23.1 MB/s = 185 Mbit/s
+read bandwidth peak 69.4 MB/s = 556 Mbit/s
+machines bare: 16, at 70% target: 22
+```
 
 ## Dry run
 
-1000 times 20 is 20000. Print 20000. 20000 times 500 is 10000000. Times 2 is 20000000. Print 20000000. If the replica disappears, remove the 2. The bytes halve to 10000000. Divide by 86400 only when you ask for requests per second. Read the print again. Match each digit to this walk. The diagram's 100 thousand is a different assumption from this 20000.
+Trace the second program by hand. DAU: 50,000,000 × 20 / 100 = 10,000,000. Reads: 10,000,000 × 20 = 200,000,000 a day; divided by 86,400 that is 2,314.8, printed as 2315, and tripled for peak, 6,944.4, printed as 6944. Writes: 10,000,000 × 2 = 20,000,000 a day; the average is 231.48, printed as 231, and peak 694. Storage: 20,000,000 × 1,000 bytes is 20 GB a day; × 365 × 5 is 36.5 TB raw, × 3 copies is 109.5 TB, × 1.3 is 142.35 TB, printed rounded as 142. Bandwidth: 2,314.8 × 10,000 bytes is about 23.1 MB/s, and × 8 is 185 Mbit/s. Machines: peak total (2,314.8 + 231.5) × 3 ≈ 7,639 QPS; / 500 is 15.3, rounded up to 16; / 350 (70% of 500) is 21.8, rounded up to 22.
 
 ## Common mistakes
 
-- Calling 20000 traffic you saw. The program multiplied 1000 and 20. It is not a measurement.
-- Dividing by 86400 without saying you wanted requests per second. The file prints a daily count.
-- Rounding each input before the multiply. The real product stays hidden. Multiply first, then round.
-- Forgetting the replica in the byte count. The two copies are the program's 2. Without it you are left with 10000000, not 20000000.
+- Sizing for average QPS and meeting the peak unprepared.
+- Using registered users where daily actives belong.
+- Quoting bandwidth in MB/s against a link sold in Mbit/s, losing a factor of 8.
+- Forgetting copies, index overhead, or retention days in storage.
+- Rounding every intermediate number, then trusting the final digit.
+- Presenting an assumed per-machine QPS as if it were measured.
 
 ## Summary
 
-- An estimate is a labeled multiply. The inputs are lesson assumptions, not a company's traffic.
-- 1000 users times 20 actions prints 20000 requests. That is a daily count when you said the actions are per day.
-- 20000 rows times 500 bytes times 2 copies prints 20000000 bytes. The 2 is a primary plus one replica.
-- Do not turn a daily product into per second until you add the division by 86400. Say the unit out loud.
-- Change one assumption and say the new product. Remove the replica and you get 10000000 bytes. That is the whole method.
+- **Assumptions first, arithmetic second.** DAU, actions, bytes, copies, and retention are stated before any multiplication.
+- **Average is not peak.** 200 million reads a day averages about 2,315 QPS and peaks near 6,944 at a factor of 3.
+- **Storage is a product of five terms.** Writes × bytes × days × copies × overhead turned 20 GB a day into about 142 TB in five years.
+- **Bandwidth changes units.** 23 MB/s is 185 Mbit/s; the factor of 8 is where estimates quietly break.
+- **Machines round up, with headroom.** 7,639 peak QPS at 500 per machine is 16 bare and 22 at a 70% target.
 
-The next chapter names speed and an old value together. 960 there is a different sum, not this multiply.
+Next, the trade-offs chapter weighs what these numbers force you to give up.
 
 ## Practice
 
-1. What does the daily requests formula produce?
+1. A service has 3 million daily actives, each writing 4 times a day. What are the average and peak write QPS at a peak factor of 3?
 
 :::answer
-20000 requests/day. That is 1000 times 20, a lesson count of requests, not a measured peak. The unit is the period you assumed, here 20 actions per day.
+Writes are 3,000,000 × 4 = 12,000,000 a day. Average is 12,000,000 / 86,400 ≈ 139 QPS. Peak at a factor of 3 is about 417 QPS. The peak factor is the assumption to challenge; the division is not.
 :::
 
-2. What does the replicated storage formula produce?
+2. A system stores 2 million rows a day at 2 KB each, keeps 3 copies, and retains data for 2 years. Ignore index overhead. How much storage?
 
 :::answer
-20000000 bytes (20 MB). That is 20000 rows times 500 bytes times 2 copies. In the middle, 20000 times 500 is 10000000. Then the replica doubles it.
+Raw growth is 2,000,000 × 2 KB = 4 GB a day. With 3 copies that is 12 GB a day. Over 730 days: 12 × 730 = 8,760 GB, about 8.8 TB. Adding index overhead would multiply this further, which is why it is a named term, not a footnote.
 :::
 
-3. What changes if you remove the replica?
+3. A read path serves 5,000 QPS with 20 KB responses. What bandwidth is that, in MB/s and in Mbit/s?
 
 :::answer
-The copies input becomes 1, and the byte product halves to 10000000. Say the new assumption out loud. A third copy would raise the product the other way.
+5,000 × 20 KB = 100,000 KB/s, about 100 MB/s. In bits that is 100 × 8 = 800 Mbit/s. A 1 Gbit/s link would be about 80% full on this traffic alone, before overhead and other traffic.
+:::
+
+4. Peak load is 9,000 QPS and one machine handles 600 QPS. How many machines bare, and how many at a 70% utilisation target?
+
+:::answer
+Bare: 9,000 / 600 = 15 machines exactly, with zero room for a spike or a failure. At 70%, each machine counts as 420 QPS, so 9,000 / 420 ≈ 21.4, rounded up to 22 machines. Headroom costs 7 extra machines here and buys survival of spikes and node loss.
 :::
 
 ## Interview Q&A
 
 :::qa
-What is an estimate in this course?
+How do you start an estimation?
 ---
-The multiply of the inputs you wrote down. 1000 times 20 prints 20000. The inputs are lesson assumptions, not a company's traffic. Say the unit, then the operation, then the print.
+Say: "I state assumptions first: registered users, the active fraction, actions per user per day, and bytes per item. Then every number is a multiplication or division the interviewer can check. If an assumption is challenged, I recompute rather than defend the old answer."
 :::
 
 :::qa
-How many machines of 400 cover 2500?
+Why not estimate from registered users directly?
 ---
-7. Six machines cover 2400. 2500 minus 2400 is 100, which is left out. The program rounds up so the remainder also has a machine.
+Say: "Registered users include people who never come back, so they overstate load. I apply an active fraction to get daily actives — in my example 50 million registered at 20% active is 10 million DAU. The fraction is an assumption I say out loud."
 :::
 
 :::qa
-What is the latency of the sequential path?
+How do you get from daily requests to QPS?
 ---
-75 ms. The hops are 20, 40, and 15, one after another. Parallel hops take the max, not the sum. This is a lesson number you can recompute from the inputs.
+Say: "I divide by 86,400, the seconds in a day, which gives average QPS. Two hundred million reads a day is about 2,315 per second on average. Then I apply a stated peak factor, because systems are sized for the busy hour, not the average."
 :::
 
 :::qa
-What does round robin print for 10 requests and 3 servers?
+What peak factor do you use?
 ---
-4 3 3. Ten does not divide evenly by three, so the first server takes one extra request. 3 plus 3 plus 4 is 10. That is the lesson split.
+Say: "It depends on the product's daily pattern, so I state it as an assumption — 3 times average in my example, turning 2,315 into about 6,944 peak QPS. A global product peaks less sharply than a single-timezone one. The factor is challengeable; hiding it is the mistake."
 :::
 
 :::qa
-Which server does least connections choose?
+Which powers of two do you keep ready?
 ---
-Index 1. The open jobs are 2, 0, and 1, and 0 is the smallest. Index 0 has 2. Index 2 has 1. The lightest load is at index 1. This is a lesson number assumption.
+Say: "2^10 is about a thousand, 2^20 about a million, 2^30 about a billion, and 2^40 about a trillion. That lets me move between KB, MB, GB, and TB with powers of ten. They are approximations, and I label them as such."
 :::
 
 :::qa
-What does the TTL cache print?
+How do you estimate storage?
 ---
-1 3. Only the menu lookup at tick 2 is fresh. The other three lookups miss. This is a lesson number you can recompute from the inputs. Change the clock or the key and the print changes.
+Say: "Writes per day times bytes per item, times retention days, times copies, times one plus index overhead. Twenty million writes at 1 KB is 20 GB a day, and over five years with 3 copies and 30% overhead that becomes about 142 TB. Dropping any term understates it."
 :::
 
 :::qa
-How many lesson lookups reach the CDN origin?
+How do you estimate bandwidth?
 ---
-2. Two of five edge flags are misses. Six hits on a 200 KB file save 1200 KB. 6 times 200 is 1200. A miss reaches the origin. A hit does not.
+Say: "QPS times bytes per response gives bytes per second, and I multiply by 8 when comparing against a link quoted in bits. About 2,315 QPS at 10 KB is roughly 23 MB/s, which is 185 Mbit/s. Mixing bits and bytes is the classic factor-of-eight error."
 :::
 
 :::qa
-What is the replica lag in the lesson?
+How many machines do you need?
 ---
-6 versions. The primary is at 40 and the replica is at 34. 40 minus 34 is 6. Seven of ten sample reads have lag zero. The other three are behind. This is a lesson assumption.
+Say: "Peak QPS divided by measured QPS per machine, rounded up, then adjusted for a utilisation target. About 7,639 peak QPS at 500 per machine is 16 bare and 22 at a 70% target. The per-machine number needs a load test behind it."
 :::
 
 :::qa
-Where does user 42 live with 4 shards?
+Why target 70% utilisation instead of 100%?
 ---
-On shard 2, because 42 mod 4 is 2. Six sample users keep 3 keys on the hottest shard. Mod is the remainder. Change the user id and the shard changes.
+Say: "At 100% there is no room for a spike, a slow deploy, or a dead machine, and queueing delay grows sharply near saturation. Seventy percent costs about 43% more machines than the bare minimum. That is the price of surviving the peak hour."
 :::
 
 :::qa
-What do the two CAP stand-ins print?
+Why estimate reads and writes separately?
 ---
-Both show 5. One refuses 5 writes. The other accepts 5 and calls that divergence. Those are simplified stand-ins, not a cluster. A model of five writes is not a partitioned cluster.
+Say: "They differ in size and are served by different parts of the design. My example has about 6,944 peak read QPS against 694 write QPS, a 10-to-1 ratio that argues for caching and read replicas. A merged number would hide that decision."
 :::
 
 :::qa
-What is a majority of 5?
+What if your assumption is wrong by ten times?
 ---
-3. That is the floor of 5 over 2, plus 1. The extra overlap rule is R + W greater than N, and 3 + 3 is greater than 5. Floor first, then plus 1. Do not call 2 a majority without that.
+Say: "Then the design sized from it is wrong by ten times, which is why I show the formula, not just the result. Sensitivity is the point: if DAU doubles, QPS and storage double, and I can say which component breaks first. Estimates are for decisions, not decoration."
 :::
 
 :::qa
-How long does a backlog of 300 take to drain at 25 a second?
+How do you sanity-check an estimate?
 ---
-12 seconds. Divide 300 by 25. You get 12. A queue stores the overflow. It does not itself finish more jobs in one second. The speed of the workers is 25.
+Say: "I check units at every step and compare against a known anchor — seconds per day near 10^5, a KB near 10^3 bytes. I also ask whether the result is plausible: 142 TB over five years for 10 million daily users is large but not absurd. Absurd results usually mean a dropped term."
 :::
 
 :::qa
-What does the token bucket print?
+Where does index overhead enter?
 ---
-5 2. Five calls are allowed and two are rejected. The leaky bucket then prints 3 spilled and 4 held. Allowed and rejected are a separate count. Spill and held are separate too.
+Say: "As an explicit multiplier on storage, because indexes, metadata, and free space are real bytes. I used 30% in my example, turning 109.5 TB of copies into about 142 TB. The percentage is an assumption; omitting it entirely is the error."
 :::
 
 :::qa
-What does StatusClass print?
+How does retention change the answer?
 ---
-3 2 1. Three codes are success, two are client errors, and one is a server error. This is a lesson number you can recompute from the inputs. Change the codes and the count changes.
+Say: "Storage grows linearly with days kept, so retention is a product decision with a storage bill. Five years in my example is 1,825 days of writes; keeping one year instead would cut the 142 TB to roughly a fifth. I always ask how long data must live."
 :::
 
 :::qa
-Why is the idempotent total 140?
+Decimal or binary units?
 ---
-The second 100 uses the same key and is not added. 100 plus 40 is 140. Without a key the same amounts print 240. 100 plus 100 plus 40 is 240. The difference is a skip versus an add.
-:::
-
-:::qa
-What do you say after every number?
----
-The assumption that made it, and the trade-off. A copy is fast and can be old. A replica reads more and can lag. A shard makes a machine smaller and spreads queries. A number without a unit is unfinished.
+Say: "For estimation I use decimal — 1 KB as about 10^3 bytes, 1 GB as about 10^9 — and say so. Disks are sold decimal while systems often report binary GiB, a gap near 7% at hundreds of GB. At estimation accuracy the label matters more than the choice."
 :::
 
 ## Problems
 
-Read these next. They are the AWS, PostgreSQL, HTTP, MDN, and Redis pages behind this course.
+Official docs:
 
 1. [Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)
 2. [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)

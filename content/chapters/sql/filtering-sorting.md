@@ -80,6 +80,9 @@ idli|40|Chennai
 **Dialect: SQLite** (Query 2: `IS NULL` — missing `city` wali rows dhoondhna; `= NULL` kaam nahi karta)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
 SELECT id, name, price, city
 FROM dish
 WHERE city IS NULL;
@@ -106,6 +109,9 @@ id|name|price|city
 **Dialect: SQLite** (Query 3: `DISTINCT` — unique non-null cities alphabetical order mein)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
 SELECT DISTINCT city
 FROM dish
 WHERE city IS NOT NULL
@@ -136,6 +142,9 @@ Pune
 **Dialect: SQLite** (Query 4: `NOT IN` + `NULL` trap — jab list mein `NULL` ho to 0 rows aati hain)
 
 ```sql
+CREATE TABLE dish (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, city TEXT);
+INSERT INTO dish VALUES (1, 'dosa', 120, 'Bengaluru'), (2, 'idli', 40, 'Chennai'), (3, 'vada', 30, 'Chennai'), (4, 'poha', 45, 'Pune'), (5, 'paratha', 90, 'Delhi'), (6, 'upma', 55, NULL);
+
 SELECT name
 FROM dish
 WHERE city NOT IN ('Chennai', NULL);
@@ -144,7 +153,7 @@ WHERE city NOT IN ('Chennai', NULL);
 **Expected output**
 
 ```output
-(0 rows)
+name
 ```
 
 `NOT IN ('Chennai', NULL)` ka matlab hai `city != 'Chennai' AND city != NULL`. SQL mein `city != NULL` hamesha `UNKNOWN` deta hai (`TRUE` kabhi nahi), isliye poori condition fail hoti hai aur **0 rows** return hoti hain!
