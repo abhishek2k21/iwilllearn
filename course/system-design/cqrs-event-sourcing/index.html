@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=cqrs">cqrs</a> <a class="tag" href="../../../search/?tag=event-sourcing">event-sourcing</a> <a class="tag" href="../../../search/?tag=projection">projection</a> <a class="tag" href="../../../search/?tag=snapshot">snapshot</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-trade-offs-crud-vs-cqrs-vs-event-sourcing">Trade-offs: CRUD vs CQRS vs event sourcing</a></li><li><a href="#hi-snapshotting-aur-replay-cost">Snapshotting aur replay cost</a></li><li><a href="#hi-event-versioning-aur-upcasting">Event versioning aur upcasting</a></li><li><a href="#hi-eventual-consistency-aur-read-your-writes-problem">Eventual consistency aur read-your-writes problem</a></li><li><a href="#hi-projection-rebuilds">Projection rebuilds</a></li><li><a href="#hi-gdpr-aur-deletion-imaandaar-tension">GDPR aur deletion: imaandaar tension</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-storage-aur-lag">Estimation: storage aur lag</a></li><li><a href="#hi-code-mein-replay-snapshot-aur-lag">Code mein replay, snapshot, aur lag</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Passbook sirf aaj ka balance nahi dikhati; woh har deposit aur withdrawal dikhati hai jisne woh balance banaya, isliye har balance samjhaya aur jaancha ja sakta hai. Zyadaatar CRUD tables sirf aakhiri number rakhte hain aur wahan tak ki kahani overwrite kar dete hain.</p>
@@ -240,8 +242,10 @@ rebuild seconds = 2000</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=cqrs">cqrs</a> <a class="tag" href="../../../search/?tag=event-sourcing">event-sourcing</a> <a class="tag" href="../../../search/?tag=projection">projection</a> <a class="tag" href="../../../search/?tag=snapshot">snapshot</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-trade-offs-crud-vs-cqrs-vs-event-sourcing">Trade-offs: CRUD vs CQRS vs event sourcing</a></li><li><a href="#en-snapshotting-and-replay-cost">Snapshotting and replay cost</a></li><li><a href="#en-event-versioning-and-upcasting">Event versioning and upcasting</a></li><li><a href="#en-eventual-consistency-and-the-read-your-writes-problem">Eventual consistency and the read-your-writes problem</a></li><li><a href="#en-projection-rebuilds">Projection rebuilds</a></li><li><a href="#en-gdpr-and-deletion-the-honest-tension">GDPR and deletion: the honest tension</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-storage-and-lag">Estimation: storage and lag</a></li><li><a href="#en-replay-snapshot-and-lag-in-code">Replay, snapshot, and lag in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A passbook does not show only today's balance; it shows every deposit and withdrawal that produced it, so any balance can be explained and checked. Most CRUD tables keep only the final number and overwrite the story that led there.</p>
@@ -379,6 +383,6 @@ rebuild seconds = 2000</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>

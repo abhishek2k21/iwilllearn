@@ -58,7 +58,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -119,8 +119,10 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=delivery">delivery</a> <a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a> <a class="tag" href="../../../search/?tag=dedup">dedup</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-teen-guarantees-ek-table">Teen guarantees, ek table</a></li><li><a href="#hi-transport-akele-exactly-once-kyun-nahi-de-sakta">Transport akele exactly-once kyun nahi de sakta</a></li><li><a href="#hi-ack-ka-samay-failure-tay-karta-hai">Ack ka samay failure tay karta hai</a></li><li><a href="#hi-dedup-store-aur-uski-window">Dedup store aur uski window</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-deliveries-effects-dedup-storage">Estimation: deliveries, effects, dedup storage</a></li><li><a href="#hi-code-mein-retries">Code mein retries</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Courier darwaza khatkhatata hai, parcel deta hai, aur signature maangta hai. Signature wali slip wapas aate hue kho jaaye toh bhejne wala nahi jaan sakta ki parcel pahuncha ya gayab ho gaya. Dobara bhejna do parcel ka risk hai; kabhi na bhejna zero ka. Har message system isi uncertainty mein rehta hai, kyunki acknowledgement bhi message ki tarah kho sakta hai.</p>
@@ -244,8 +246,10 @@ replay day 10, TTL 30: effects=1</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=delivery">delivery</a> <a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=idempotency">idempotency</a> <a class="tag" href="../../../search/?tag=dedup">dedup</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-the-three-guarantees-one-table">The three guarantees, one table</a></li><li><a href="#en-why-transport-alone-cannot-promise-exactly-once">Why transport alone cannot promise exactly-once</a></li><li><a href="#en-ack-timing-decides-the-failure-you-get">Ack timing decides the failure you get</a></li><li><a href="#en-the-dedup-store-and-its-window">The dedup store and its window</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-deliveries-effects-dedup-storage">Estimation: deliveries, effects, dedup storage</a></li><li><a href="#en-retries-in-code">Retries in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A courier knocks, hands over a parcel, and asks for a signature. If the signature slip is lost on the way back, the sender cannot tell whether the parcel arrived or vanished. Sending again risks two parcels; never sending again risks zero. Every message system lives inside that same uncertainty, because an acknowledgement can be lost just like a message.</p>
@@ -387,6 +391,6 @@ replay day 10, TTL 30: effects=1</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
