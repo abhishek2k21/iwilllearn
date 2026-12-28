@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>20 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=compile-time">compile-time</a> <a class="tag" href="../../../search/?tag=runtime">runtime</a> <a class="tag" href="../../../search/?tag=narrowing">narrowing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A price arrives as the string 499 and totals come out as 499100 instead of 599, found by a customer. In 90 seconds: what does TypeScript actually guarantee, and what must still be checked at runtime?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">TypeScript checks types at compile time so string plus number mistake is caught early. But API data still needs checking because types are removed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">TypeScript checks the program you wrote, then erases types; the browser runs plain JavaScript, so a lying API can still send a string price. The guarantee is internal consistency: once data is validated at the boundary into typed shapes, the compiler tracks it everywhere. Trade-off: types cost annotation effort up front and buy refactor safety; they never replace runtime validation of external input.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-do-pal">1. Do pal</a><ol><li><a href="#hi-11-compile-time-kya-hai">1.1 Compile time kya hai</a></li><li><a href="#hi-12-runtime-kya-hai">1.2 Runtime kya hai</a></li></ol></li><li><a href="#hi-2-text-price">2. Text price</a><ol><li><a href="#hi-21-string-plus-number">2.1 String plus number</a></li><li><a href="#hi-22-jodne-se-pehle-narrow">2.2 Jodne se pehle narrow</a></li></ol></li><li><a href="#hi-3-kya-ship-hota-hai">3. Kya ship hota hai</a><ol><li><a href="#hi-31-types-erase-hote-hain">3.1 Types erase hote hain</a></li><li><a href="#hi-32-any-ek-escape-hai">3.2 any ek escape hai</a></li></ol></li><li><a href="#hi-4-kaise-bolna-hai">4. Kaise bolna hai</a><ol><li><a href="#hi-41-ek-sentence">4.1 Ek sentence</a></li><li><a href="#hi-42-galat-picture">4.2 Galat picture</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>Compile time woh idea hai jiska naam pehle lena chahiye. Compile time woh pal hai jab checker file padhta hai aur mismatch batata hai, aur program abhi ruka hota hai. Swiggy jaisi cart text price ko mark kar sakti hai, usse pehle ki customer ke phone pe fee judti hai. File save karke pehle editor dekho, kyunki terminal abhi khaali hona chahiye. TypeScript yeh checks JavaScript pe jodta hai, aur build step browser ke liye plain JavaScript nikaalta hai. Bolte waqt check ko run se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -246,10 +266,30 @@ narrowed:219</code></pre></figure>
       <ul class="meta">
         <li>19 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=compile-time">compile-time</a> <a class="tag" href="../../../search/?tag=runtime">runtime</a> <a class="tag" href="../../../search/?tag=narrowing">narrowing</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A price arrives as the string 499 and totals come out as 499100 instead of 599, found by a customer. In 90 seconds: what does TypeScript actually guarantee, and what must still be checked at runtime?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">TypeScript checks types at compile time so string plus number mistake is caught early. But API data still needs checking because types are removed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">TypeScript checks the program you wrote, then erases types; the browser runs plain JavaScript, so a lying API can still send a string price. The guarantee is internal consistency: once data is validated at the boundary into typed shapes, the compiler tracks it everywhere. Trade-off: types cost annotation effort up front and buy refactor safety; they never replace runtime validation of external input.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-two-moments">1. Two moments</a><ol><li><a href="#en-11-what-compile-time-is">1.1 What compile time is</a></li><li><a href="#en-12-what-runtime-is">1.2 What runtime is</a></li></ol></li><li><a href="#en-2-a-text-price">2. A text price</a><ol><li><a href="#en-21-string-plus-number">2.1 String plus number</a></li><li><a href="#en-22-narrow-before-you-add">2.2 Narrow before you add</a></li></ol></li><li><a href="#en-3-what-still-ships">3. What still ships</a><ol><li><a href="#en-31-types-are-erased">3.1 Types are erased</a></li><li><a href="#en-32-any-is-an-escape-hatch">3.2 any is an escape hatch</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-one-sentence">4.1 One sentence</a></li><li><a href="#en-42-the-wrong-picture">4.2 The wrong picture</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>Compile time is the idea to name first. Compile time is the moment a checker reads the file and reports a mismatch, while the program is still stopped. A Swiggy cart can mark a text price before any delivery fee is added on a customer phone. Save the file and look at the editor first, because the terminal should still be empty. TypeScript adds those checks to JavaScript, and a build step then emits plain JavaScript for the browser. When you speak, keep the check separate from the run.</p>

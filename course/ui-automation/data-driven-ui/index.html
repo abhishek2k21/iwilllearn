@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=data-driven">data-driven</a> <a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=csv">csv</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A login form must be checked for several names including an empty one. In 90 seconds: how do parameterized UI tests handle rows, and why is empty a failure not a skip?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will write separate tests for Meera and Asha login. Empty name case we can skip because user will not submit empty form.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">One @ParameterizedTest runs @CsvSource rows, Meera and Asha pass, and the empty-name row is a real row expecting a validation message, so it fails if the form silently accepts it. Skipping it would delete exactly the negative evidence we need. Each row gets a fresh page state so rows cannot leak into each other; I keep UI rows few and push bulk data combinations down to API tests where they run in milliseconds.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ek-method-kai-rows">Ek method, kai rows</a></li><li><a href="#hi-csvsource-khaali-naam-ko-row-banati-hai">CsvSource khaali naam ko row banati hai</a></li><li><a href="#hi-khaali-field-fail-hai-skip-nahi">Khaali field fail hai, skip nahi</a></li><li><a href="#hi-har-row-apna-pass-ya-fail-rakhti-hai">Har row apna pass ya fail rakhti hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Har naam ke liye naya test copy karoge to sign-in ka flow teen jagah hoga, aur ek jagah purana rule reh jaayega. Khaali required field ko skip bana doge to woh row chalti hi nahi, aur bug chhup jaata hai. Interviewer poochta hai ki <code>@ParameterizedTest</code> ek method ko kai rows kyun deta hai. Asli job mein Meera aur Asha ek hi <code>signIn</code> se jaati hain, aur khaali naam apni row par <code>fail</code> dikhata hai. Row ka result usi row ka hota hai.</p>
@@ -216,10 +236,30 @@ SignInRows.eachRowKeepsItsResult(, fail) PASSED</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=data-driven">data-driven</a> <a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=csv">csv</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A login form must be checked for several names including an empty one. In 90 seconds: how do parameterized UI tests handle rows, and why is empty a failure not a skip?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will write separate tests for Meera and Asha login. Empty name case we can skip because user will not submit empty form.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">One @ParameterizedTest runs @CsvSource rows, Meera and Asha pass, and the empty-name row is a real row expecting a validation message, so it fails if the form silently accepts it. Skipping it would delete exactly the negative evidence we need. Each row gets a fresh page state so rows cannot leak into each other; I keep UI rows few and push bulk data combinations down to API tests where they run in milliseconds.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-one-method-many-rows">One method, many rows</a></li><li><a href="#en-csvsource-makes-an-empty-name-a-row">CsvSource makes an empty name a row</a></li><li><a href="#en-an-empty-field-fails-it-is-not-a-skip">An empty field fails, it is not a skip</a></li><li><a href="#en-each-row-keeps-its-own-pass-or-fail">Each row keeps its own pass or fail</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Copy a new test for every name and the sign-in flow lives in three places, so one place keeps an old rule. Turn an empty required field into a skip and that row never runs, so the bug stays hidden. An interviewer asks why <code>@ParameterizedTest</code> gives one method many rows. Where you'll see this in a real job, Meera and Asha both go through the same <code>signIn</code>, and an empty name shows <code>fail</code> on its own row. A row's result belongs to that row.</p>

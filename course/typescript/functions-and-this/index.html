@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>19 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=functions">functions</a> <a class="tag" href="../../../search/?tag=this">this</a> <a class="tag" href="../../../search/?tag=optional">optional</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A callback loses its this binding, optional parameters confuse callers, and function types are copy-pasted. In 90 seconds: how do you type function shapes, defaults, and this correctly?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We write parameter and return types in function signature. Optional parameter has question mark, and arrow function keeps this from outer scope.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I name function types once so callbacks share one contract, use default values instead of optional-plus-checks where sensible, and prefer arrow functions or explicit binding where this matters, since method extraction loses the receiver. A this parameter annotation documents the expected receiver but does not bind it at runtime. Guard: overloads and optional flags multiply call shapes; a single options object usually ages better past 3 parameters.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-function-ki-shape">1. Function ki shape</a><ol><li><a href="#hi-11-parameters-aur-return">1.1 Parameters aur return</a></li><li><a href="#hi-12-default-aur-galat-type">1.2 Default aur galat type</a></li></ol></li><li><a href="#hi-2-this">2. this</a><ol><li><a href="#hi-21-method-call">2.1 Method call</a></li><li><a href="#hi-22-arrow">2.2 Arrow</a></li></ol></li><li><a href="#hi-3-callbacks">3. Callbacks</a><ol><li><a href="#hi-31-callback-ka-type">3.1 Callback ka type</a></li><li><a href="#hi-32-call-style">3.2 Call style</a></li></ol></li><li><a href="#hi-4-bolne-ka-tarika">4. Bolne ka tarika</a><ol><li><a href="#hi-41-do-sentences">4.1 Do sentences</a></li><li><a href="#hi-42-galat-this">4.2 Galat this</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>A function type woh idea hai jiska naam pehle lena chahiye. Function type arguments aur return ka naam leti hai, taaki checker fare compute hone se pehle galat call reject kar sake. Jo Ola fare kilometres ko number maange use text 3 reject karna chahiye, jo sample rejected print karta hai. Body se pehle signature padho. Agar yeh na pata chale ki bahar kya aayega, to type khatam nahi hui. Signature compile time hai aur erase ho jaati hai. Sample ke andar ka typeof test woh runtime partner hai jo sach mein branch karta hai. Bolte waqt signature ko runtime guard se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -261,10 +281,30 @@ arrow:6</code></pre></figure>
       <ul class="meta">
         <li>19 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=functions">functions</a> <a class="tag" href="../../../search/?tag=this">this</a> <a class="tag" href="../../../search/?tag=optional">optional</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A callback loses its this binding, optional parameters confuse callers, and function types are copy-pasted. In 90 seconds: how do you type function shapes, defaults, and this correctly?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We write parameter and return types in function signature. Optional parameter has question mark, and arrow function keeps this from outer scope.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I name function types once so callbacks share one contract, use default values instead of optional-plus-checks where sensible, and prefer arrow functions or explicit binding where this matters, since method extraction loses the receiver. A this parameter annotation documents the expected receiver but does not bind it at runtime. Guard: overloads and optional flags multiply call shapes; a single options object usually ages better past 3 parameters.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-shape-of-a-function">1. The shape of a function</a><ol><li><a href="#en-11-parameters-and-return">1.1 Parameters and return</a></li><li><a href="#en-12-default-versus-a-wrong-type">1.2 Default versus a wrong type</a></li></ol></li><li><a href="#en-2-this">2. this</a><ol><li><a href="#en-21-a-method-call">2.1 A method call</a></li><li><a href="#en-22-an-arrow">2.2 An arrow</a></li></ol></li><li><a href="#en-3-callbacks">3. Callbacks</a><ol><li><a href="#en-31-a-callback-type">3.1 A callback type</a></li><li><a href="#en-32-call-style">3.2 Call style</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-two-sentences">4.1 Two sentences</a></li><li><a href="#en-42-a-wrong-this">4.2 A wrong this</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A function type is the idea to name first. A function type names the arguments and the return, so the checker can reject a bad call before the fare is computed. An Ola fare that expects kilometres as a number should reject the text 3, which the sample prints as rejected. Read the signature before the body. If you cannot tell what comes out, the type is not finished. The signature is compile time and it is erased. The typeof test inside the sample is the runtime partner that actually branches. When you speak, keep the signature separate from the runtime guard.</p>

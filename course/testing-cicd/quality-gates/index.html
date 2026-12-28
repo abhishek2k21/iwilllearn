@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=quality-gate">quality-gate</a> <a class="tag" href="../../../search/?tag=merge">merge</a> <a class="tag" href="../../../search/?tag=not-run">not-run</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A pull request merges with the API suite skipped and breaks production. In 90 seconds: how does a quality gate work, and why is not-run not a pass?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Quality gate checks test coverage and code quality. If tests are skipped due to some issue, we can merge and run them later.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A gate is a chosen check wired to block merge: the required status must report success on the exact commit. Skipped or never-started is not pass, because the evidence the gate exists for was never produced. I keep gates few and fast, unit plus contract suites on every PR, heavier suites nightly, since a 40-minute gate teaches developers to bypass it. One failing required check blocks; overrides need a named approver and a follow-up ticket.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-gate-ek-chuna-hua-check-padhta-hai">Gate ek chuna hua check padhta hai</a></li><li><a href="#hi-fail-block-hai">Fail block hai</a></li><li><a href="#hi-not-run-pass-nahi-hai">Not-run pass nahi hai</a></li><li><a href="#hi-ek-fail-kaafi-hai">Ek fail kaafi hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Merge ho jaaye jab tests fail hon, to galat code agle insaan ki branch mein chala jaata hai, aur gate woh rule hai jo is merge ko rokta hai. Bina gate ke report ka fail sirf ek line reh jaata hai, rokne wala kaam nahi. Interviewer poochta hai not-run ko pass kyun nahi kehte, aur skip ko bhi pass kyun nahi likhte jab check chala hi nahi. Asli job mein gate chune hue checks padhta hai, aur unme se koi pass na ho to merge rukta hai. Is page pe koi server merge nahi karta, aap rule plain Java mein padhte ho.</p>
@@ -173,10 +193,30 @@ tests pass -&gt; pass</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=quality-gate">quality-gate</a> <a class="tag" href="../../../search/?tag=merge">merge</a> <a class="tag" href="../../../search/?tag=not-run">not-run</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A pull request merges with the API suite skipped and breaks production. In 90 seconds: how does a quality gate work, and why is not-run not a pass?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Quality gate checks test coverage and code quality. If tests are skipped due to some issue, we can merge and run them later.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A gate is a chosen check wired to block merge: the required status must report success on the exact commit. Skipped or never-started is not pass, because the evidence the gate exists for was never produced. I keep gates few and fast, unit plus contract suites on every PR, heavier suites nightly, since a 40-minute gate teaches developers to bypass it. One failing required check blocks; overrides need a named approver and a follow-up ticket.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-gate-reads-one-chosen-check">The gate reads one chosen check</a></li><li><a href="#en-fail-is-a-block">Fail is a block</a></li><li><a href="#en-not-run-is-not-a-pass">Not-run is not a pass</a></li><li><a href="#en-one-fail-is-enough">One fail is enough</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If a merge happens while tests are fail, the wrong code moves into the next person's branch, and a gate is the rule that stops that merge. Without a gate, a fail in the report stays a line, not a stop. An interviewer asks why not-run is not a pass, and why a skip is not a pass when the check did not run. Where you'll see this in a real job: a gate reads the checks you chose, and the merge stops when one of them is not pass. You read the rule as the words pass, fail, and not-run.</p>

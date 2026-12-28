@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>20 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=number">number</a> <a class="tag" href="../../../search/?tag=unknown">unknown</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">An API returns prices sometimes as strings, and any has spread through the codebase hiding bugs. In 90 seconds: how do basic types, null handling, and unknown versus any fix this at the boundary?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">We define types like string, number, and boolean for variables. any allows anything, unknown is safer because we must check type before use.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I type the boundary once: parse unknown JSON into a known shape with checks, so inside the app price is always number and null is explicit, not a surprise. any disables checking and spreads silently, so it is banned outside migrations; unknown forces narrowing before use. Trade-off: strict null checks add branches, but each branch is a crash that now happens at compile time instead of in production.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-roz-ke-types">1. Roz ke types</a><ol><li><a href="#hi-11-string-number-boolean">1.1 string, number, boolean</a></li><li><a href="#hi-12-null-aur-undefined">1.2 null aur undefined</a></li></ol></li><li><a href="#hi-2-groups">2. Groups</a><ol><li><a href="#hi-21-arrays">2.1 Arrays</a></li><li><a href="#hi-22-objects">2.2 Objects</a></li></ol></li><li><a href="#hi-3-annotations">3. Annotations</a><ol><li><a href="#hi-31-variable-annotation">3.1 Variable annotation</a></li><li><a href="#hi-32-return-annotation">3.2 Return annotation</a></li></ol></li><li><a href="#hi-4-loose-aur-strict">4. Loose aur strict</a><ol><li><a href="#hi-41-any-check-band-karta-hai">4.1 any check band karta hai</a></li><li><a href="#hi-42-unknown-pehle-narrow-maangta-hai">4.2 unknown pehle narrow maangta hai</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>A basic type woh idea hai jiska naam pehle lena chahiye. Basic type ek chhota label hai, jaise string ya number, jo checker ko batata hai ki naam kis tarah ki value rakh sakta hai. Zomato dish ko string naam, number price, aur boolean veg flag chahiye, aur yeh teen labels pehle se hi useful file hain. Ek field pe ungli rakho aur sample output padhne se pehle uska label bolo. Labels compile-time notes hain. Sample runtime pe typeof isliye use karta hai kyunki emitted JavaScript mein sirf values hoti hain. Bolte waqt label ko value se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -256,10 +276,30 @@ rejected</code></pre></figure>
       <ul class="meta">
         <li>19 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=string">string</a> <a class="tag" href="../../../search/?tag=number">number</a> <a class="tag" href="../../../search/?tag=unknown">unknown</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">An API returns prices sometimes as strings, and any has spread through the codebase hiding bugs. In 90 seconds: how do basic types, null handling, and unknown versus any fix this at the boundary?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">We define types like string, number, and boolean for variables. any allows anything, unknown is safer because we must check type before use.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I type the boundary once: parse unknown JSON into a known shape with checks, so inside the app price is always number and null is explicit, not a surprise. any disables checking and spreads silently, so it is banned outside migrations; unknown forces narrowing before use. Trade-off: strict null checks add branches, but each branch is a crash that now happens at compile time instead of in production.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-everyday-types">1. Everyday types</a><ol><li><a href="#en-11-string-number-boolean">1.1 string, number, boolean</a></li><li><a href="#en-12-null-and-undefined">1.2 null and undefined</a></li></ol></li><li><a href="#en-2-groups">2. Groups</a><ol><li><a href="#en-21-arrays">2.1 Arrays</a></li><li><a href="#en-22-objects">2.2 Objects</a></li></ol></li><li><a href="#en-3-annotations">3. Annotations</a><ol><li><a href="#en-31-a-variable-annotation">3.1 A variable annotation</a></li><li><a href="#en-32-a-return-annotation">3.2 A return annotation</a></li></ol></li><li><a href="#en-4-loose-and-strict">4. Loose and strict</a><ol><li><a href="#en-41-any-turns-the-check-off">4.1 any turns the check off</a></li><li><a href="#en-42-unknown-asks-for-a-narrow">4.2 unknown asks for a narrow</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>A basic type is the idea to name first. A basic type is a small label, such as string or number, that tells the checker what kind of value a name may hold. A Zomato dish needs a string name, a number price, and a boolean veg flag, and those three labels are already a useful file. Point at one field and say its label before you read the sample output. The labels are compile-time notes. The sample still uses typeof at runtime because the emitted JavaScript only has values. When you speak, keep the label separate from the value.</p>

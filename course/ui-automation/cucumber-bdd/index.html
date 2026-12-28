@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cucumber">cucumber</a> <a class="tag" href="../../../search/?tag=gherkin">gherkin</a> <a class="tag" href="../../../search/?tag=scenario">scenario</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Business wants readable scenarios but step definitions keep duplicating logic. In 90 seconds: how does Cucumber map feature lines to Java, and where do assertions live?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Cucumber lets us write tests in English like Given When Then. Non-technical people can write scenarios and they will run automatically.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Each feature line matches a Java method by its @Given, @When, or @Then annotation text, and the step object holds scenario state like the Cart between lines. Assertions live in Then steps, e.g. assertEquals on size, calling the same page or service code as plain tests. Readability is the gain; the cost is a mapping layer to maintain, so I keep steps thin and reusable, and never let a scenario become a script of clicks.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-teen-lines-teen-kaam-hain">Teen lines teen kaam hain</a></li><li><a href="#hi-annotation-ka-text-line-ke-barabar-hai">Annotation ka text line ke barabar hai</a></li><li><a href="#hi-ek-step-object-scenario-ki-yaad-hai">Ek step object scenario ki yaad hai</a></li><li><a href="#hi-assertequals-size-s-maangta-hai">assertEquals size S maangta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Java method ek non-programmer ko seedha nahi padhti, isliye scenario teen lines mein likha jaata hai. Line ka text method se ek akshar bhi alag ho to step undefined reh jaata hai, aur <code>assertEquals</code> chalta hi nahi. Interviewer poochta hai ki <code>@Given</code> line ko method se kaise jodta hai. Asli job mein cart ki khaali state aur size S aisi story hai jo product wala bhi padh sake, aur fail par expected S aur actual size dono dikhte hain. Glue ke bina teen lines sirf text hain.</p>
@@ -233,10 +253,30 @@ Then the cart holds size S
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=cucumber">cucumber</a> <a class="tag" href="../../../search/?tag=gherkin">gherkin</a> <a class="tag" href="../../../search/?tag=scenario">scenario</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Business wants readable scenarios but step definitions keep duplicating logic. In 90 seconds: how does Cucumber map feature lines to Java, and where do assertions live?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Cucumber lets us write tests in English like Given When Then. Non-technical people can write scenarios and they will run automatically.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Each feature line matches a Java method by its @Given, @When, or @Then annotation text, and the step object holds scenario state like the Cart between lines. Assertions live in Then steps, e.g. assertEquals on size, calling the same page or service code as plain tests. Readability is the gain; the cost is a mapping layer to maintain, so I keep steps thin and reusable, and never let a scenario become a script of clicks.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-three-lines-are-three-jobs">Three lines are three jobs</a></li><li><a href="#en-the-annotation-text-equals-the-line">The annotation text equals the line</a></li><li><a href="#en-one-step-object-is-the-scenarios-memory">One step object is the scenario's memory</a></li><li><a href="#en-assertequals-asks-for-size-s">assertEquals asks for size S</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A Java method does not read clearly for a non-programmer, so the scenario is written as three lines. If the line's text differs from the method by even one word, the step stays undefined, and <code>assertEquals</code> never runs. An interviewer asks how <code>@Given</code> joins a line to a method. Where you'll see this in a real job, an empty cart and size S are a story a product person can also read, and a failure shows both the expected S and the actual size. Without the glue, the three lines are only text.</p>

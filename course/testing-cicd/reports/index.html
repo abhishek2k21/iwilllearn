@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=report">report</a> <a class="tag" href="../../../search/?tag=fail">fail</a> <a class="tag" href="../../../search/?tag=skip">skip</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">CI shows green but 30 tests were skipped and a real failure hides in the counts. In 90 seconds: how do you read a test report beyond the green bar?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Green bar means all tests passed. Skipped tests are fine because they will run in next build when environment is ready.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">I read pass, fail, and skip as three separate facts: fail means ran and was wrong, skip means never ran, so a green bar with 30 skips is missing evidence, not success. I check skip reasons, usually a disabled annotation or missing environment, and trend them, because growing skips quietly shrink coverage. The report order I give is failures first with names, then skips, then pass count; a clean row still states all three numbers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-fail-chala-aur-galat-tha">Fail chala, aur galat tha</a></li><li><a href="#hi-skip-chala-hi-nahi">Skip chala hi nahi</a></li><li><a href="#hi-saaf-row-bhi-teeno-kehti-hai">Saaf row bhi teeno kehti hai</a></li><li><a href="#hi-bolne-ka-order">Bolne ka order</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Sirf green count dekho ge to do checks chhoot sakte hain aur aap phir bhi pass bol doge. Fail aur skip alag hain: ek chala aur galat nikla, doosra chala hi nahi. Interviewer poochta hai skip ko pass kyun nahi kehte, aur fail wali line ko pehle kyun padhte ho. Asli job mein report teeno counts dikhati hai, aur review pehle fail kholta hai, green total nahi. Is page ke counts lesson counts hain, kisi company ki report nahi, aur green total akela is lesson mein kaafi nahi hota.</p>
@@ -181,10 +201,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=report">report</a> <a class="tag" href="../../../search/?tag=fail">fail</a> <a class="tag" href="../../../search/?tag=skip">skip</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">CI shows green but 30 tests were skipped and a real failure hides in the counts. In 90 seconds: how do you read a test report beyond the green bar?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Green bar means all tests passed. Skipped tests are fine because they will run in next build when environment is ready.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">I read pass, fail, and skip as three separate facts: fail means ran and was wrong, skip means never ran, so a green bar with 30 skips is missing evidence, not success. I check skip reasons, usually a disabled annotation or missing environment, and trend them, because growing skips quietly shrink coverage. The report order I give is failures first with names, then skips, then pass count; a clean row still states all three numbers.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-fail-ran-and-it-was-wrong">Fail ran, and it was wrong</a></li><li><a href="#en-skip-did-not-run">Skip did not run</a></li><li><a href="#en-a-clean-row-still-says-all-three">A clean row still says all three</a></li><li><a href="#en-the-order-you-say-it-in">The order you say it in</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you only look at a green count, two checks can be missing and you still say pass. Fail and skip are different: one ran and was wrong, and the other did not run. An interviewer asks why a skip is not a pass, and why you read the fail line first. Where you'll see this in a real job: a report shows all three counts, and a review opens the fail first, not the green total. The counts on this page are lesson counts, not a company's report, and a green total alone is not enough.</p>

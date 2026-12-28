@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=functional">functional</a> <a class="tag" href="../../../search/?tag=smoke">smoke</a> <a class="tag" href="../../../search/?tag=sanity">sanity</a> <a class="tag" href="../../../search/?tag=regression">regression</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">After a hotfix, the team argues whether to run smoke, sanity, or full regression. In 90 seconds: what question does each type answer, and which do you pick?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Smoke, sanity and regression are similar, all check application is working. Running full regression is safest, we should always run everything.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Type is the question asked: smoke asks is the build alive, sanity asks does this specific fix work, regression asks did old rules break. After a narrow hotfix I run sanity on the fix plus smoke on the critical path, and regression scoped to touched modules, because full regression on every hotfix delays the fix users wait for. Functional checks verify rules; the wider suite runs nightly where its hours cost nobody a release.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-sawal-chaudai-nahi">Sawal, chaudai nahi</a></li><li><a href="#hi-smoke-sanity-regression">Smoke, sanity, regression</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jahan test level yeh batata hai ki check kitna bada hissa cover kar raha hai, wahin test type yeh batata hai ki aap kaun sa sawal pooch rahe ho. Login page khul raha hai ya nahi, ek bug fix tika ya nahi, aur purana fee rule abhi bhi sahi hai ya nahi—yeh teen bilkul alag sawal hain, aur inhe ek case mein milane par fail hone pe pata nahi chalta ki build tooti hai ya purana rule. Interviews mein smoke, sanity, aur regression ka farq poochha jaata hai, kyunki asli job mein suite ka naam hi batata hai ki aap build ki jaan check kar rahe ho, ek fix, ya purane rules.</p>
@@ -172,10 +192,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=functional">functional</a> <a class="tag" href="../../../search/?tag=smoke">smoke</a> <a class="tag" href="../../../search/?tag=sanity">sanity</a> <a class="tag" href="../../../search/?tag=regression">regression</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">After a hotfix, the team argues whether to run smoke, sanity, or full regression. In 90 seconds: what question does each type answer, and which do you pick?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Smoke, sanity and regression are similar, all check application is working. Running full regression is safest, we should always run everything.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Type is the question asked: smoke asks is the build alive, sanity asks does this specific fix work, regression asks did old rules break. After a narrow hotfix I run sanity on the fix plus smoke on the critical path, and regression scoped to touched modules, because full regression on every hotfix delays the fix users wait for. Functional checks verify rules; the wider suite runs nightly where its hours cost nobody a release.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-question-not-the-width">The question, not the width</a></li><li><a href="#en-smoke-sanity-regression">Smoke, sanity, regression</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Where test levels describe how much of the product a check covers, test types describe the exact question you are asking. Checking whether the login page opens, whether one bug fix holds, and whether an old fee rule still works are three completely different questions—mixing them into one case means a failure won't tell you whether the build is dead or an existing rule broke. Interviewers ask you to separate smoke, sanity, and regression, because on a real team the suite name tells everyone whether you're checking build health, a single fix, or existing behaviour.</p>

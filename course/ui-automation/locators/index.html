@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=locator">locator</a> <a class="tag" href="../../../search/?tag=css">css</a> <a class="tag" href="../../../search/?tag=xpath">xpath</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Tests break whenever a designer adds a wrapper div. In 90 seconds: how do you choose locators that survive layout changes?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">XPath is most powerful because it can find any element. I will use full XPath from browser inspect so it matches exactly.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">findElement returns the first match, so the locator must be unique and stable: By.id first, then a data-test attribute via cssSelector, because those name intent, not position. An absolute XPath encodes every wrapper div, so one inserted div breaks the test though the button never changed. I agree data-test hooks with developers for key actions; the small markup cost buys tests that fail for behaviour, not cosmetics.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-findelement-pehla-match-lautaata-hai">findElement pehla match lautaata hai</a></li><li><a href="#hi-byid-pehli-choice-kyun-hai">By.id pehli choice kyun hai</a></li><li><a href="#hi-data-test-aur-chhota-css">data-test aur chhota CSS</a></li><li><a href="#hi-absolute-xpath-ek-inserted-div-par-tootta-hai">Absolute XPath ek inserted div par tootta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Bina locator ke <code>findElement</code> ko pata nahi hota ki kaun sa button chahiye, isliye script login tak pahunchti hi nahi. Browser tool se copy kiya hua absolute path agle din toot jaata hai, kyunki beech mein ek div aa jaaye to har index khisak jaata hai. Interviewer yeh order poochta hai: pehle stable id, phir data-test, phir chhota CSS, phir text. Asli job mein team login button ka id khud rakhti hai, aur check <code>By.id</code> se usi button ko pakadti hai. Galat By do buttons se match kar jaata hai, aur click galat jagah pad jaata hai.</p>
@@ -203,10 +223,30 @@ System.out.println(button.getAttribute(<span class="tok-s">&quot;id&quot;</span>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=locator">locator</a> <a class="tag" href="../../../search/?tag=css">css</a> <a class="tag" href="../../../search/?tag=xpath">xpath</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Tests break whenever a designer adds a wrapper div. In 90 seconds: how do you choose locators that survive layout changes?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">XPath is most powerful because it can find any element. I will use full XPath from browser inspect so it matches exactly.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">findElement returns the first match, so the locator must be unique and stable: By.id first, then a data-test attribute via cssSelector, because those name intent, not position. An absolute XPath encodes every wrapper div, so one inserted div breaks the test though the button never changed. I agree data-test hooks with developers for key actions; the small markup cost buys tests that fail for behaviour, not cosmetics.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-findelement-returns-the-first-match">findElement returns the first match</a></li><li><a href="#en-why-byid-comes-first">Why By.id comes first</a></li><li><a href="#en-data-test-and-a-short-css-selector">data-test and a short CSS selector</a></li><li><a href="#en-an-absolute-xpath-breaks-on-an-inserted-div">An absolute XPath breaks on an inserted div</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Without a locator, <code>findElement</code> does not know which button you want, so the script never reaches login. An absolute path copied from the browser tool breaks the next day, because a new div shifts every index after it. An interviewer asks for this order: a stable id, then data-test, then a short CSS selector, then text. Where you'll see this in a real job, the team keeps an id on the login button, and the check uses <code>By.id</code> to hold that same button. A loose By can match two buttons, and the click lands in the wrong place.</p>
