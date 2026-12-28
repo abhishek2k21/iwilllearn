@@ -59,7 +59,7 @@
     })();
   </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/site.css?v=267cdaef">
+  <link rel="stylesheet" href="../../../assets/site.css?v=0e109e86">
   
 </head>
 <body>
@@ -120,8 +120,10 @@
       <ul class="meta">
         <li>17 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=feed">feed</a> <a class="tag" href="../../../search/?tag=cursor">cursor</a> <a class="tag" href="../../../search/?tag=stale">stale</a> <a class="tag" href="../../../search/?tag=pagination">pagination</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-requirements">1. Requirements</a><ol><li><a href="#hi-11-cases">1.1 Cases</a></li><li><a href="#hi-12-near-the-end">1.2 Near the end</a></li></ol></li><li><a href="#hi-2-api">2. API</a><ol><li><a href="#hi-21-cursor">2.1 Cursor</a></li><li><a href="#hi-22-ids">2.2 Ids</a></li></ol></li><li><a href="#hi-3-client-state">3. Client state</a><ol><li><a href="#hi-31-view">3.1 View</a></li><li><a href="#hi-32-fields">3.2 Fields</a></li></ol></li><li><a href="#hi-4-edges">4. Edges</a><ol><li><a href="#hi-41-stale">4.1 Stale</a></li><li><a href="#hi-42-empty-aur-error">4.2 Empty aur error</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
 <p>An infinite feed woh idea hai jiska naam pehle lena chahiye. Infinite feed agli page tab jodta hai jab user end ke kareeb ho, shifting offset ki jagah cursor se. LinkedIn feed purani request ke liye stale, latest page ke liye ok:2:c3, aur bina rows aur cursor ke empty print karta hai. Client state items, next cursor, status, aur latest request id rakhta hai. Zero items wali view loading, error, ya empty hai. Agar items pehle se hon, error unhe rakhta hai aur retry deta hai. next cursor na ho to ruko, ek aur spinner nahi. Bolte waqt cursor ko offset se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -255,8 +257,10 @@ empty</code></pre></figure>
       <ul class="meta">
         <li>16 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        
         <li><a class="tag" href="../../../search/?tag=feed">feed</a> <a class="tag" href="../../../search/?tag=cursor">cursor</a> <a class="tag" href="../../../search/?tag=stale">stale</a> <a class="tag" href="../../../search/?tag=pagination">pagination</a></li>
       </ul>
+      
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-requirements">1. Requirements</a><ol><li><a href="#en-11-cases">1.1 Cases</a></li><li><a href="#en-12-near-the-end">1.2 Near the end</a></li></ol></li><li><a href="#en-2-the-api">2. The API</a><ol><li><a href="#en-21-a-cursor">2.1 A cursor</a></li><li><a href="#en-22-ids">2.2 Ids</a></li></ol></li><li><a href="#en-3-client-state">3. Client state</a><ol><li><a href="#en-31-the-view">3.1 The view</a></li><li><a href="#en-32-the-fields">3.2 The fields</a></li></ol></li><li><a href="#en-4-edges">4. Edges</a><ol><li><a href="#en-41-stale">4.1 Stale</a></li><li><a href="#en-42-empty-and-error">4.2 Empty and error</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
 <p>An infinite feed is the idea to name first. An infinite feed appends the next page when the user nears the end, using a cursor instead of a shifting offset. A LinkedIn feed prints stale for the older request, ok:2:c3 for the latest page, and empty when there are no rows and no cursor. Client state holds items, the next cursor, a status, and the latest request id. A view with zero items is loading, error, or empty. If items already exist, an error keeps them and offers retry. No next cursor means stop, not another spinner. When you speak, keep the cursor separate from an offset.</p>
@@ -399,6 +403,6 @@ empty</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=89b875b7" defer></script>
+  <script src="../../../assets/site.js?v=a20506fa" defer></script>
 </body>
 </html>
