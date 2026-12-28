@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=view">view</a> <a class="tag" href="../../../search/?tag=materialized-view">materialized-view</a> <a class="tag" href="../../../search/?tag=procedure">procedure</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Reports need a reusable sales summary, support must not see supplier_cost, and reads are heavy. In 90 seconds: regular view, materialized view, or stored procedure?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Create a view, it stores the result so reports become fast. Stored procedure is same thing but with parameters.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A regular view is a saved SELECT with no stored data, always live, and granting SELECT only on a view without supplier_cost hides the base table. A materialized view stores the result for fast heavy reads but goes stale until REFRESH, so trade freshness for speed, for example refresh every 15 minutes. Procedures hold procedural logic with IN and OUT parameters, syntax differing between MySQL DELIMITER and Postgres plpgsql. Guard: schedule and monitor refresh, or stale reports look like wrong data.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-view-banana-aur-query-karna-dialect-sqlite-3-postgresql-mysql-compatible">1. View banana aur query karna (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-2-views-base-table-updates-ko-live-dikhate-hain-dialect-sqlite-3-postgresql-mysql-compatible">2. Views base-table updates ko live dikhate hain (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-3-reporting-ke-liye-aggregation-view-dialect-sqlite-3-postgresql-mysql-compatible">3. Reporting ke liye aggregation view (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-4-materialized-view-dialect-postgresql">4. Materialized view (Dialect: PostgreSQL)</a></li><li><a href="#hi-5-mysql-aur-postgresql-mein-stored-procedures-dialects-mysql-8-aur-postgresql-11">5. MySQL aur PostgreSQL mein stored procedures (Dialects: MySQL 8+ aur PostgreSQL 11+)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Darjanon queries mein wahi <code>price &gt;= 100</code> filter ya multi-table aggregation baar-baar likhne se galtiyan hoti hain—kabhi na kabhi koi <code>100</code> ki jagah <code>80</code> likh hi dega. <strong>View</strong> us <code>SELECT</code> ko ek reusable naam deta hai, jabki <strong>materialized view</strong> bhaari query ke result ko tez reads ke liye disk par cache kar leta hai. Wahin <strong>stored procedures</strong> multi-step write logic ko database engine ke andar pack karte hain. Interviews mein regular vs materialized view aur MySQL vs PostgreSQL <code>CREATE PROCEDURE</code> syntax zaroor poochha jaata hai.</p>
@@ -237,10 +257,30 @@ CALL raise_price('south', 10);</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=view">view</a> <a class="tag" href="../../../search/?tag=materialized-view">materialized-view</a> <a class="tag" href="../../../search/?tag=procedure">procedure</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Reports need a reusable sales summary, support must not see supplier_cost, and reads are heavy. In 90 seconds: regular view, materialized view, or stored procedure?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Create a view, it stores the result so reports become fast. Stored procedure is same thing but with parameters.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A regular view is a saved SELECT with no stored data, always live, and granting SELECT only on a view without supplier_cost hides the base table. A materialized view stores the result for fast heavy reads but goes stale until REFRESH, so trade freshness for speed, for example refresh every 15 minutes. Procedures hold procedural logic with IN and OUT parameters, syntax differing between MySQL DELIMITER and Postgres plpgsql. Guard: schedule and monitor refresh, or stale reports look like wrong data.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-creating-and-querying-a-view-dialect-sqlite-3-compatible-with-postgresql-mysql">1. Creating and querying a view (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-2-views-reflect-base-table-updates-live-dialect-sqlite-3-compatible-with-postgresql-mysql">2. Views reflect base-table updates live (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-3-aggregation-view-for-reporting-dialect-sqlite-3-compatible-with-postgresql-mysql">3. Aggregation view for reporting (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-4-materialized-view-dialect-postgresql">4. Materialized view (Dialect: PostgreSQL)</a></li><li><a href="#en-5-stored-procedures-in-mysql-and-postgresql-dialects-mysql-8-and-postgresql-11">5. Stored procedures in MySQL and PostgreSQL (Dialects: MySQL 8+ and PostgreSQL 11+)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Repeating the same <code>price &gt;= 100</code> filter or multi-table aggregation across dozens of queries invites bugs—sooner or later someone types <code>80</code> instead of <code>100</code>. A <strong>view</strong> gives that <code>SELECT</code> a reusable name, while a <strong>materialized view</strong> caches heavy query results on disk for fast reads. Meanwhile, <strong>stored procedures</strong> package multi-step write logic inside the database engine. In interviews, you will be asked how a regular view differs from a materialized view and how <code>CREATE PROCEDURE</code> syntax differs between MySQL and PostgreSQL.</p>

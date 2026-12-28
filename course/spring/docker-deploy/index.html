@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=compose">compose</a> <a class="tag" href="../../../search/?tag=deploy">deploy</a> <a class="tag" href="../../../search/?tag=healthcheck">healthcheck</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your app runs on your laptop, but the image contains the database password, runs as root, and crashes because Postgres is not ready when the app starts. In 90 seconds: how do you package and verify this deploy?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Docker image and jar are almost same, so I copy jar with full JDK and set password in ENV for easy deploy. depends_on starts database first, and EXPOSE publishes the port, so app should connect fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A multi-stage build compiles with Maven and the JDK; the run stage copies only the JRE and JAR, keeping source and compiler out of production. The container runs as USER app, secrets arrive through .env or a secret manager because an ENV value travels with every image copy, and depends_on needs condition service_healthy since started is not ready. EXPOSE only documents the port; ports in Compose publishes it. I verify compose ps shows healthy, curl on port 8080 returns health UP, and one real API call passes; down -v is guarded because it deletes the database volume.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehle-pom-aur-config">Pehle pom aur config</a></li><li><a href="#hi-multi-stage-dockerfile">Multi-stage Dockerfile</a></li><li><a href="#hi-compose-app-plus-postgres">Compose: app plus Postgres</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Analogy pehle: ghar ka tiffin doosre sheher bhejna hai. Sirf khana bhejo to wahan bartan, gas, sab alag milega aur taste badal sakta hai. Tiffin box mein khana band karke bhejo to jo yahan bana, wahi wahan khulega. Docker image wahi tiffin box hai: app ka JAR aur Java runtime ek package mein band.</p>
@@ -410,10 +430,30 @@ db</code></pre></figure>
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=compose">compose</a> <a class="tag" href="../../../search/?tag=deploy">deploy</a> <a class="tag" href="../../../search/?tag=healthcheck">healthcheck</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your app runs on your laptop, but the image contains the database password, runs as root, and crashes because Postgres is not ready when the app starts. In 90 seconds: how do you package and verify this deploy?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Docker image and jar are almost same, so I copy jar with full JDK and set password in ENV for easy deploy. depends_on starts database first, and EXPOSE publishes the port, so app should connect fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A multi-stage build compiles with Maven and the JDK; the run stage copies only the JRE and JAR, keeping source and compiler out of production. The container runs as USER app, secrets arrive through .env or a secret manager because an ENV value travels with every image copy, and depends_on needs condition service_healthy since started is not ready. EXPOSE only documents the port; ports in Compose publishes it. I verify compose ps shows healthy, curl on port 8080 returns health UP, and one real API call passes; down -v is guarded because it deletes the database volume.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-first-the-pom-and-the-config">First the pom and the config</a></li><li><a href="#en-multi-stage-dockerfile">Multi-stage Dockerfile</a></li><li><a href="#en-compose-app-plus-postgres">Compose: app plus Postgres</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Analogy first: you must send a home tiffin to another city. Send only the food and the other side has different vessels and a different stove, so the result changes. Pack it in a tiffin box and what was made here opens the same there. A Docker image is that tiffin box: the app JAR and the Java runtime sealed in one package.</p>

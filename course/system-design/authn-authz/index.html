@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=authn">authn</a> <a class="tag" href="../../../search/?tag=authz">authz</a> <a class="tag" href="../../../search/?tag=jwt">jwt</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A clerk with a valid login can refund any tenant's order by changing the id, and a leaked token works all day. In 90 seconds: how do you fix identity, permission, and revocation?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will add JWT login and check the user role on each API. If the token is valid and the role is clerk, the request should be allowed, and tokens can expire after a day.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Authenticate first (401), then authorize role plus tenant ownership on every request (403), because a valid clerk token must not refund another tenant. Use 5-15 minute access tokens with rotating refresh and reuse detection, so a leak shrinks from 24 hours to about 10 minutes, a 144-times smaller window; add a jti denylist only for confirmed compromise, accepting a lookup back on the hot path. Passwords get Argon2id or bcrypt plus MFA.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-401-vs-403-aur-check-ka-order">401 vs 403, aur check ka order</a></li><li><a href="#hi-session-vs-token">Session vs token</a></li><li><a href="#hi-jwt-revocation-problem">JWT revocation problem</a></li><li><a href="#hi-oauth-20-vs-oidc">OAuth 2.0 vs OIDC</a></li><li><a href="#hi-rbac-vs-abac">RBAC vs ABAC</a></li><li><a href="#hi-passwords-aur-mfa">Passwords aur MFA</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-hybrid-ki-keemat">Estimation: hybrid ki keemat</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Hotel ka key card picture hai. Reception pehle aapki ID check karta hai, phir card deta hai — yeh authentication hai: aap kaun ho? Card aapka room kholta hai, doosre guest ka nahi — yeh authorization hai: aap kya kar sakte ho? Card kho jaye toh reception use turant deactivate kar deta hai. Kal tak valid printed pass aise cancel nahi hota; jiske paas hai, woh expiry tak use kar sakta hai.</p>
@@ -298,10 +318,30 @@ reuse of r1 detected=true, r2 still live=false</code></pre></figure>
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=authn">authn</a> <a class="tag" href="../../../search/?tag=authz">authz</a> <a class="tag" href="../../../search/?tag=jwt">jwt</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A clerk with a valid login can refund any tenant's order by changing the id, and a leaked token works all day. In 90 seconds: how do you fix identity, permission, and revocation?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will add JWT login and check the user role on each API. If the token is valid and the role is clerk, the request should be allowed, and tokens can expire after a day.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Authenticate first (401), then authorize role plus tenant ownership on every request (403), because a valid clerk token must not refund another tenant. Use 5-15 minute access tokens with rotating refresh and reuse detection, so a leak shrinks from 24 hours to about 10 minutes, a 144-times smaller window; add a jti denylist only for confirmed compromise, accepting a lookup back on the hot path. Passwords get Argon2id or bcrypt plus MFA.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-401-vs-403-and-the-order-of-checks">401 vs 403, and the order of checks</a></li><li><a href="#en-session-vs-token">Session vs token</a></li><li><a href="#en-the-jwt-revocation-problem">The JWT revocation problem</a></li><li><a href="#en-oauth-20-vs-oidc">OAuth 2.0 vs OIDC</a></li><li><a href="#en-rbac-vs-abac">RBAC vs ABAC</a></li><li><a href="#en-passwords-and-mfa">Passwords and MFA</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-what-the-hybrid-costs">Estimation: what the hybrid costs</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A hotel key card is the picture. Reception checks your ID before issuing it — authentication: who are you? The card opens your room, not another guest's — authorization: what may you do? Lose it and reception deactivates it at once. A printed pass valid until tomorrow cannot be cancelled that way; anyone holding it can use it until it expires.</p>

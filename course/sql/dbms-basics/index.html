@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=table">table</a> <a class="tag" href="../../../search/?tag=dbms">dbms</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Two services share menu data from a CSV file and keep creating duplicate id 1 rows. In 90 seconds: why move to a DBMS, and what do table, row, column and primary key each guarantee?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Database is faster than file and stores data in tables. Primary key is id column, so duplicates will not happen if developers are careful.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A DBMS enforces rules inside the engine: table is the relation, row is one record, column is one typed fact, and primary key rejects duplicate and NULL ids even when 2 writers race. That central enforcement is the trade-off versus a file: more operational cost, but one consistent answer for every service. Guard: put uniqueness in a constraint, not app checks, because check-then-insert races; verify with a concurrent insert test expecting exactly 1 success.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek saath kai programs ko same menu data ki zaroorat padti hai. Ek comma-separated file <code>dosa</code> aur <code>idli</code> ko store to kar sakti hai, lekin woh yeh guarantee nahi de sakti ki jab do programs ek saath likhein to <code>id</code> 1 unique rahe. Database management system (DBMS) woh software hai jo table ko store karta hai, key rules check karta hai, aur sabhi programs ko consistent jawab deta hai. Real-world job mein menu aur prices ek hi table mein rehte hain jahan se har service data padhti hai, aur interviews mein aksar aage badhne se pehle aapko row aur column mein farak batane ke liye kaha jaata hai.</p>
@@ -227,10 +247,30 @@ SELECT COUNT(*) AS total_dishes, MIN(price) AS cheapest, MAX(price) AS costliest
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=table">table</a> <a class="tag" href="../../../search/?tag=dbms">dbms</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Two services share menu data from a CSV file and keep creating duplicate id 1 rows. In 90 seconds: why move to a DBMS, and what do table, row, column and primary key each guarantee?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Database is faster than file and stores data in tables. Primary key is id column, so duplicates will not happen if developers are careful.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A DBMS enforces rules inside the engine: table is the relation, row is one record, column is one typed fact, and primary key rejects duplicate and NULL ids even when 2 writers race. That central enforcement is the trade-off versus a file: more operational cost, but one consistent answer for every service. Guard: put uniqueness in a constraint, not app checks, because check-then-insert races; verify with a concurrent insert test expecting exactly 1 success.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Multiple programs often need access to the same menu data at the same time. While a comma-separated file can store <code>dosa</code> and <code>idli</code>, it cannot guarantee that <code>id</code> 1 stays unique when two programs write to it concurrently. A database management system (DBMS) solves this by storing the table, enforcing key constraints, and serving consistent answers to every client. In a real-world job, the menu and prices live in one shared table that every backend service reads from, and interviewers almost always ask you to distinguish a row from a column before moving on to harder topics.</p>

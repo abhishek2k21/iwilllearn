@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=oracle">oracle</a> <a class="tag" href="../../../search/?tag=fetch-first">fetch-first</a> <a class="tag" href="../../../search/?tag=rownum">rownum</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Legacy Oracle code cuts ROWNUM &lt;= 2 at the same level as ORDER BY id and returns the wrong first page. In 90 seconds: why, and what is the modern fix?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">ROWNUM gives row numbers after sorting, so query looks correct. Maybe add DESC or increase ROWNUM to get right rows.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">ROWNUM is assigned as rows are produced, before ORDER BY at the same level, so it cuts 2 arbitrary rows then sorts only those. Oracle 12c fix is ORDER BY id FETCH FIRST 2 ROWS ONLY; older code must sort in an inner query and apply ROWNUM outside. Without a unique order, pages overlap or skip rows between calls. Guard: order by id as tiebreaker and test page 1 plus page 2 for duplicates, same trap as LIMIT without ORDER BY.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pehli-tab-matlab-rakhti-hai-jab-order-ho">Pehli tab matlab rakhti hai jab order ho</a></li><li><a href="#hi-rownum-order-se-pehle-lagta-tha">ROWNUM order se pehle lagta tha</a></li><li><a href="#hi-dual-limit-aur-keyset-pagination">DUAL, LIMIT, aur Keyset Pagination</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Bina <code>ORDER BY</code> ke &quot;pehli do rows&quot; maangne ka koi matlab nahi hota kyunki storage order kabhi bhi badal sakta hai. Purane Oracle versions mein <code>ROWNUM</code> sorting se <em>pehle</em> lag jaata tha, jisse query pehle koi bhi do rows pakad kar baad mein unhe sort karti thi aur galat page dikhati thi. Real-world job mein Oracle 12c+ <code>ORDER BY id FETCH FIRST 2 ROWS ONLY</code> use karta hai, jabki Postgres aur MySQL wahi kaam <code>LIMIT 2</code> se karte hain; interviews mein aapse <code>FETCH FIRST</code>, <code>ROWNUM</code>, aur <code>LIMIT</code> ke beech farak poochha jaata hai.</p>
@@ -215,10 +235,30 @@ SELECT 1 AS n FROM DUAL;</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=oracle">oracle</a> <a class="tag" href="../../../search/?tag=fetch-first">fetch-first</a> <a class="tag" href="../../../search/?tag=rownum">rownum</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Legacy Oracle code cuts ROWNUM &lt;= 2 at the same level as ORDER BY id and returns the wrong first page. In 90 seconds: why, and what is the modern fix?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">ROWNUM gives row numbers after sorting, so query looks correct. Maybe add DESC or increase ROWNUM to get right rows.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">ROWNUM is assigned as rows are produced, before ORDER BY at the same level, so it cuts 2 arbitrary rows then sorts only those. Oracle 12c fix is ORDER BY id FETCH FIRST 2 ROWS ONLY; older code must sort in an inner query and apply ROWNUM outside. Without a unique order, pages overlap or skip rows between calls. Guard: order by id as tiebreaker and test page 1 plus page 2 for duplicates, same trap as LIMIT without ORDER BY.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-first-means-something-only-when-there-is-an-order">First means something only when there is an order</a></li><li><a href="#en-rownum-was-applied-before-the-order">ROWNUM was applied before the order</a></li><li><a href="#en-dual-limit-and-keyset-pagination">DUAL, LIMIT, and Keyset Pagination</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Without an <code>ORDER BY</code>, asking for &quot;the first two rows&quot; is meaningless because physical storage order can shift at any time. Older Oracle versions also applied <code>ROWNUM</code> <em>before</em> sorting, which caused queries to grab two arbitrary rows first and sort them afterward—returning the wrong page. In a real-world job, Oracle 12c+ uses <code>ORDER BY id FETCH FIRST 2 ROWS ONLY</code>, while Postgres and MySQL use <code>LIMIT 2</code>; in interviews, you will be asked to compare <code>FETCH FIRST</code>, <code>ROWNUM</code>, and <code>LIMIT</code>.</p>

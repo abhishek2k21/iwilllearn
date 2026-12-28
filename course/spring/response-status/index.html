@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=response-entity">response-entity</a> <a class="tag" href="../../../search/?tag=status">status</a> <a class="tag" href="../../../search/?tag=request-body">request-body</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your POST creates a card but returns 200, and GET for an unknown id throws and returns 500 with a stack trace body. In 90 seconds: which statuses do you return and how do you set them?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">If operation succeeds 200 is always correct, client reads body to know what happened. Throwing exception for missing id is also fine because Spring converts exception to proper error response automatically.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Status is the stamp and body is the writing: ResponseEntity pairs them, so POST Meera returns 201, an unknown id like 2 returns 404 with the word missing, a plain read is 200, a bad request is 400, and success with no body is 204. Throwing is not always 500: ResponseStatus on the exception or a handler can map it to 404, but an unhandled throw becomes 500 with Boot error JSON containing a timestamp. I use ResponseEntity when status varies per outcome and the annotation when it is fixed, and I never return 500 on purpose or leak internals.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-aap-status-chunte-ho">Aap status chunte ho</a></li><li><a href="#hi-jo-codes-aap-sach-mein-use-karoge">Jo codes aap sach mein use karoge</a></li><li><a href="#hi-responsestatus-annotation-se-status">@ResponseStatus: annotation se status</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho post office ki receipt par mohar: mohar batati hai parcel mila, bana, ya pata galat tha. HTTP status wahi mohar hai aur body receipt par likhi baat hai.</p>
@@ -266,10 +286,30 @@ missing</code></pre></figure>
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=response-entity">response-entity</a> <a class="tag" href="../../../search/?tag=status">status</a> <a class="tag" href="../../../search/?tag=request-body">request-body</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your POST creates a card but returns 200, and GET for an unknown id throws and returns 500 with a stack trace body. In 90 seconds: which statuses do you return and how do you set them?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">If operation succeeds 200 is always correct, client reads body to know what happened. Throwing exception for missing id is also fine because Spring converts exception to proper error response automatically.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Status is the stamp and body is the writing: ResponseEntity pairs them, so POST Meera returns 201, an unknown id like 2 returns 404 with the word missing, a plain read is 200, a bad request is 400, and success with no body is 204. Throwing is not always 500: ResponseStatus on the exception or a handler can map it to 404, but an unhandled throw becomes 500 with Boot error JSON containing a timestamp. I use ResponseEntity when status varies per outcome and the annotation when it is fixed, and I never return 500 on purpose or leak internals.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-you-choose-the-status">You choose the status</a></li><li><a href="#en-codes-you-will-actually-use">Codes you will actually use</a></li><li><a href="#en-responsestatus-status-by-annotation">@ResponseStatus: status by annotation</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Picture the stamp on a post-office receipt: the stamp says delivered, created, or wrong address. The HTTP status is that stamp and the body is the writing on the receipt.</p>

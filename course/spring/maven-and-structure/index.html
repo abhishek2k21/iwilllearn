@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=maven">maven</a> <a class="tag" href="../../../search/?tag=starter">starter</a> <a class="tag" href="../../../search/?tag=layout">layout</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A teammate cannot build your project: jars are committed in a lib folder, a test library ships in the service, and every Spring jar version was edited by hand. In 90 seconds: how do you fix the build?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Maven downloads dependencies from pom, so committing jars also works as backup. Starters are just single jars, and we should set each Spring version ourselves to control exactly which version runs in production.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Maven reads pom.xml, the Boot parent manages versions, and a starter is one dependency bringing a matching set, the web starter brings server plus annotations. Code goes in src/main/java with package matching folders, settings in src/main/resources, tests in src/test/java with test scope so they never ship. I commit the pom, not the .m2 cache or a lib folder, and run mvn dependency:tree to see transitive jars and who brought them. Starters trade convenience for transitive weight, so that tree is the guard; Boot 3 says spring-boot-starter-web, Boot 4 spring-boot-starter-webmvc.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-pom">Pom</a></li><li><a href="#hi-folders">Folders</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Shopping list socho. Aap kagaz pe &quot;chawal, dal, tel&quot; likhte ho. Doosra aadmi dukaan jaakar wahi cheezein la deta hai. <code>pom.xml</code> wahi list hai, aur Maven woh aadmi hai jo jars laata hai.</p>
@@ -220,10 +240,30 @@ validation</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=maven">maven</a> <a class="tag" href="../../../search/?tag=starter">starter</a> <a class="tag" href="../../../search/?tag=layout">layout</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A teammate cannot build your project: jars are committed in a lib folder, a test library ships in the service, and every Spring jar version was edited by hand. In 90 seconds: how do you fix the build?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Maven downloads dependencies from pom, so committing jars also works as backup. Starters are just single jars, and we should set each Spring version ourselves to control exactly which version runs in production.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Maven reads pom.xml, the Boot parent manages versions, and a starter is one dependency bringing a matching set, the web starter brings server plus annotations. Code goes in src/main/java with package matching folders, settings in src/main/resources, tests in src/test/java with test scope so they never ship. I commit the pom, not the .m2 cache or a lib folder, and run mvn dependency:tree to see transitive jars and who brought them. Starters trade convenience for transitive weight, so that tree is the guard; Boot 3 says spring-boot-starter-web, Boot 4 spring-boot-starter-webmvc.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-pom">The pom</a></li><li><a href="#en-the-folders">The folders</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of a shopping list. You write &quot;rice, dal, oil&quot; on paper. Another person goes to the shop and brings exactly those things. The <code>pom.xml</code> is that list, and Maven is the person who brings the jars.</p>

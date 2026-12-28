@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=mvc">mvc</a> <a class="tag" href="../../../search/?tag=controller">controller</a> <a class="tag" href="../../../search/?tag=restcontroller">restcontroller</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your /home endpoint returns the plain text home instead of a page, and returning a Card object from another controller fails as a view error. In 90 seconds: explain the request flow and fix both controllers.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Controller and RestController are same, both return whatever method returns. Returning home string should open home page, and returning Card object should become JSON because Spring detects object type automatically.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Every request first reaches one DispatcherServlet, which picks the handler matching path and method. A Controller returns a view name, so home names the page and Meera travels separately on the Model; joining them breaks the page name. RestController is Controller plus ResponseBody, so the return value is written to the body and a Card is serialized instead of treated as a view name, which must be a string. Pages and JSON APIs are different jobs, so I keep separate controllers and test content type: 200 with HTML for one, JSON for the other.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-view-name-page-ka-naam-hai">View name page ka naam hai</a></li><li><a href="#hi-body-card-object-hai">Body card object hai</a></li><li><a href="#hi-ek-front-object-method-chunta-hai">Ek front object method chunta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho ek bade daftar ka reception desk: har visitor pehle wahi jaata hai, reception sahi kamre ki taraf bhejta hai. Yahan reception ek front object hai aur kamre tumhari methods hain.</p>
@@ -205,10 +225,30 @@ name Meera</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=mvc">mvc</a> <a class="tag" href="../../../search/?tag=controller">controller</a> <a class="tag" href="../../../search/?tag=restcontroller">restcontroller</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your /home endpoint returns the plain text home instead of a page, and returning a Card object from another controller fails as a view error. In 90 seconds: explain the request flow and fix both controllers.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Controller and RestController are same, both return whatever method returns. Returning home string should open home page, and returning Card object should become JSON because Spring detects object type automatically.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Every request first reaches one DispatcherServlet, which picks the handler matching path and method. A Controller returns a view name, so home names the page and Meera travels separately on the Model; joining them breaks the page name. RestController is Controller plus ResponseBody, so the return value is written to the body and a Card is serialized instead of treated as a view name, which must be a string. Pages and JSON APIs are different jobs, so I keep separate controllers and test content type: 200 with HTML for one, JSON for the other.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-view-name-is-the-name-of-the-page">The view name is the name of the page</a></li><li><a href="#en-the-body-is-the-card-object">The body is the card object</a></li><li><a href="#en-one-front-object-picks-the-method">One front object picks the method</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Picture the reception desk of a big office: every visitor goes there first, and reception sends them to the right room. Here reception is one front object and the rooms are your methods.</p>

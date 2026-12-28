@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=dto">dto</a> <a class="tag" href="../../../search/?tag=mapping">mapping</a> <a class="tag" href="../../../search/?tag=jackson">jackson</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your controller returns the Card entity, so the internal id and a new internal column leaked to clients, and a client can now send an id on create. In 90 seconds: how do you fix the API boundary?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Returning entity is simpler and Jackson will send all fields, client can ignore extra ones. If id should not change, we can just not use the id coming from client in service layer.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">The entity is the table row; the DTO is an allow-list for the wire, so separate request and response records carry only name and fee and a future column cannot leak or be mass-assigned. For 2 fields I map manually with a visible constructor call; when mapping repeats across fifty DTOs MapStruct generates the copy code at compile time with no runtime reflection. The trade-off is mapping code to maintain versus coupling the contract to the table and risking LAZY serialization failures. I include the id only as a chosen DTO field when the caller needs it for the next GET, and I test the mapper.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-response">Response</a></li><li><a href="#hi-request">Request</a></li><li><a href="#hi-manual-mapping-aur-naam-se-mapstruct">Manual mapping, aur naam se MapStruct</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Parcel label aur warehouse shelf socho. Label par sirf wahi dikhta hai jo receiver ko chahiye; shelf record mein cost price, supplier, aur internal notes hote hain. Shelf record kabhi ship nahi hota.</p>
@@ -356,10 +376,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=dto">dto</a> <a class="tag" href="../../../search/?tag=mapping">mapping</a> <a class="tag" href="../../../search/?tag=jackson">jackson</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your controller returns the Card entity, so the internal id and a new internal column leaked to clients, and a client can now send an id on create. In 90 seconds: how do you fix the API boundary?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Returning entity is simpler and Jackson will send all fields, client can ignore extra ones. If id should not change, we can just not use the id coming from client in service layer.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">The entity is the table row; the DTO is an allow-list for the wire, so separate request and response records carry only name and fee and a future column cannot leak or be mass-assigned. For 2 fields I map manually with a visible constructor call; when mapping repeats across fifty DTOs MapStruct generates the copy code at compile time with no runtime reflection. The trade-off is mapping code to maintain versus coupling the contract to the table and risking LAZY serialization failures. I include the id only as a chosen DTO field when the caller needs it for the next GET, and I test the mapper.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-response">The response</a></li><li><a href="#en-the-request">The request</a></li><li><a href="#en-manual-mapping-and-mapstruct-by-name">Manual mapping, and MapStruct by name</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of a parcel label versus the warehouse shelf. The label shows only what the receiver needs; the shelf record holds cost price, supplier, and internal notes. You never ship the shelf record.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=spring">spring</a> <a class="tag" href="../../../search/?tag=spring-boot">spring-boot</a> <a class="tag" href="../../../search/?tag=ioc">ioc</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your Gate class calls new Fee inside itself, so a test cannot charge 0 instead of 40, and the team asks what Spring adds over plain Java and what Boot adds over Spring. In 90 seconds: explain and fix it.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Spring is a language framework that replaces Java objects with beans. Boot is newer version of Spring, and auto-configuration creates every bean automatically so we never need to define our own beans.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Gate building its own Fee hides it, so tests cannot change 40 to 0 without editing Gate. Spring is the container that creates objects and hands each class the helper its constructor asked for. Boot starts it with starters, defaults, and auto-configuration: candidates in AutoConfiguration.imports are checked against ConditionalOnClass and ConditionalOnMissingBean after user config, so your own bean makes Boot back off. That magic trades setup speed for hidden decisions, so I read the --debug report when a bean surprises me, keeping Boot 3.x names for interviews; this course runs Boot 4.2.0.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-new-jo-ganth-baandhta-hai"><code>new</code> jo ganth baandhta hai</a></li><li><a href="#hi-container-kya-jodta-hai">Container kya jodta hai</a></li><li><a href="#hi-auto-configuration-boot-table-pehle-se-laga-deta-hai">Auto-configuration: Boot table pehle se laga deta hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Hostel mess socho. Cook sabzi khud nahi ugaata. Manager har subah sabzi la deta hai, cook bas khana banata hai. Spring objects ke liye wahi manager hai: har class ko woh helper la deta hai jo use chahiye.</p>
@@ -265,10 +285,30 @@ dev.learn.library.FeeAutoConfiguration</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=spring">spring</a> <a class="tag" href="../../../search/?tag=spring-boot">spring-boot</a> <a class="tag" href="../../../search/?tag=ioc">ioc</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your Gate class calls new Fee inside itself, so a test cannot charge 0 instead of 40, and the team asks what Spring adds over plain Java and what Boot adds over Spring. In 90 seconds: explain and fix it.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Spring is a language framework that replaces Java objects with beans. Boot is newer version of Spring, and auto-configuration creates every bean automatically so we never need to define our own beans.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Gate building its own Fee hides it, so tests cannot change 40 to 0 without editing Gate. Spring is the container that creates objects and hands each class the helper its constructor asked for. Boot starts it with starters, defaults, and auto-configuration: candidates in AutoConfiguration.imports are checked against ConditionalOnClass and ConditionalOnMissingBean after user config, so your own bean makes Boot back off. That magic trades setup speed for hidden decisions, so I read the --debug report when a bean surprises me, keeping Boot 3.x names for interviews; this course runs Boot 4.2.0.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-knot-new-ties">The knot <code>new</code> ties</a></li><li><a href="#en-what-the-container-adds">What the container adds</a></li><li><a href="#en-auto-configuration-boot-sets-the-table">Auto-configuration: Boot sets the table</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of a hostel mess. The cook does not grow the vegetables. A manager brings them every morning, so the cook only cooks. Spring is that manager for objects: it brings each class the helper it needs.</p>

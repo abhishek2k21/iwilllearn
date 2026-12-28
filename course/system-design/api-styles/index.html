@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=rest">rest</a> <a class="tag" href="../../../search/?tag=grpc">grpc</a> <a class="tag" href="../../../search/?tag=graphql">graphql</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A mobile app, a partner API, internal services, and live order updates all need data. In 90 seconds: which API style for each, and what breaks if you pick only one?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I would use REST for everything because it is standard and easy to cache. For live updates the app can poll often, and GraphQL or gRPC can be added later if needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">REST for partners, GraphQL only where screens truly need different fields, gRPC with deadlines between internal services, and SSE or WebSocket for live updates. The numbers decide: a 400-byte card where the phone needs 80 wastes about 320 MB a day at a million calls, while 100,000 clients polling every 10 seconds make 10,000 requests per second. Guard GraphQL with depth limits and DataLoader batching so 50 posts do not become 51 queries.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-rest-bahar-ka-aam-default">REST: bahar ka aam default</a></li><li><a href="#hi-graphql-shape-client-ke-paas">GraphQL: shape client ke paas</a></li><li><a href="#hi-grpc-andar-ki-typed-call">gRPC: andar ki typed call</a></li><li><a href="#hi-websocket-sse-aur-webhook-lagatar-ya-ulta">WebSocket, SSE aur webhook: lagatar ya ulta</a></li><li><a href="#hi-chhah-styles-ek-table">Chhah styles, ek table</a></li><li><a href="#hi-failure-modes-aur-ilaaj">Failure modes aur ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-bytes-queries-aur-connections">Estimation: bytes, queries aur connections</a></li><li><a href="#hi-code-mein-n1">Code mein N+1</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Daak ke tarike socho: chitthi bhejkar jawab ka intezaar, phone par dono taraf ki baat, radio par ek taraf ki khabar, courier ka darwaze par parcel. API styles bhi itne hi alag hain: farq sirf format ka nahi, baat kaun shuru karta hai aur kitni der chalti hai, iska hai.</p>
@@ -272,10 +292,30 @@ processed: 3</code></pre></figure>
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=rest">rest</a> <a class="tag" href="../../../search/?tag=grpc">grpc</a> <a class="tag" href="../../../search/?tag=graphql">graphql</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A mobile app, a partner API, internal services, and live order updates all need data. In 90 seconds: which API style for each, and what breaks if you pick only one?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I would use REST for everything because it is standard and easy to cache. For live updates the app can poll often, and GraphQL or gRPC can be added later if needed.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">REST for partners, GraphQL only where screens truly need different fields, gRPC with deadlines between internal services, and SSE or WebSocket for live updates. The numbers decide: a 400-byte card where the phone needs 80 wastes about 320 MB a day at a million calls, while 100,000 clients polling every 10 seconds make 10,000 requests per second. Guard GraphQL with depth limits and DataLoader batching so 50 posts do not become 51 queries.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-rest-the-usual-public-default">REST: the usual public default</a></li><li><a href="#en-graphql-the-client-owns-the-shape">GraphQL: the client owns the shape</a></li><li><a href="#en-grpc-a-typed-call-inside">gRPC: a typed call inside</a></li><li><a href="#en-websocket-sse-and-webhooks-continuous-or-reversed">WebSocket, SSE and webhooks: continuous or reversed</a></li><li><a href="#en-six-styles-one-table">Six styles, one table</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-bytes-queries-and-connections">Estimation: bytes, queries and connections</a></li><li><a href="#en-n1-in-code">N+1 in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of sending a message: a letter you wait to have answered, a phone call where both sides talk, a radio flowing one way, a courier at your door. API styles differ as much: not only in format, but in who starts the talk and how long it lasts.</p>

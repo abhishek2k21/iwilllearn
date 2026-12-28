@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=json">json</a> <a class="tag" href="../../../search/?tag=jackson">jackson</a> <a class="tag" href="../../../search/?tag=record">record</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A client sends Name with a capital N and the name arrives null, an extra note field is silently accepted, and a date breaks after moving between Boot 3 and Boot 4. In 90 seconds: how do you make the JSON contract exact?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Jackson maps JSON to record automatically, so capital Name should also match name field. Extra fields cause error by default, and for dates we always register JavaTimeModule in every Spring Boot version.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Jackson converts the record to JSON and back, but keys are case-sensitive, so Name does not fill name; JsonProperty renames a field both ways, for example holderName to holder_name. A LocalDate travels as ISO text like 2026-12-28: Boot 4 with Jackson 3 has java.time built in, Boot 3 with Jackson 2 needs JavaTimeModule, which its web starter registers. Unknown fields are ignored by default, tolerating evolution but hiding typos, so fail-on-unknown-properties true makes that request 400 when strictness matters. Without Content-Type application/json the body never becomes a record.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-bahar-aur-wapas">Bahar aur wapas</a></li><li><a href="#hi-map-nahi">Map nahi</a></li><li><a href="#hi-field-ka-naam-badalna-jsonproperty">Field ka naam badalna: @JsonProperty</a></li><li><a href="#hi-datetime-boot-4-mein-built-in-boot-3-mein-javatimemodule">Date/time: Boot 4 mein built-in, Boot 3 mein JavaTimeModule</a></li><li><a href="#hi-unknown-properties">Unknown properties</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho ek form jisme har khane ka naam likha hai: naam wala khana, fee wala khana. JSON wahi form hai jo do programs ke beech text ban kar jaata hai.</p>
@@ -262,10 +282,30 @@
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=json">json</a> <a class="tag" href="../../../search/?tag=jackson">jackson</a> <a class="tag" href="../../../search/?tag=record">record</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A client sends Name with a capital N and the name arrives null, an extra note field is silently accepted, and a date breaks after moving between Boot 3 and Boot 4. In 90 seconds: how do you make the JSON contract exact?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Jackson maps JSON to record automatically, so capital Name should also match name field. Extra fields cause error by default, and for dates we always register JavaTimeModule in every Spring Boot version.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Jackson converts the record to JSON and back, but keys are case-sensitive, so Name does not fill name; JsonProperty renames a field both ways, for example holderName to holder_name. A LocalDate travels as ISO text like 2026-12-28: Boot 4 with Jackson 3 has java.time built in, Boot 3 with Jackson 2 needs JavaTimeModule, which its web starter registers. Unknown fields are ignored by default, tolerating evolution but hiding typos, so fail-on-unknown-properties true makes that request 400 when strictness matters. Without Content-Type application/json the body never becomes a record.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-out-and-back">Out and back</a></li><li><a href="#en-not-a-map">Not a Map</a></li><li><a href="#en-renaming-a-field-jsonproperty">Renaming a field: @JsonProperty</a></li><li><a href="#en-datetime-built-in-on-boot-4-javatimemodule-on-boot-3">Date/time: built in on Boot 4, JavaTimeModule on Boot 3</a></li><li><a href="#en-unknown-properties">Unknown properties</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Picture a form where every box has a label: a name box, a fee box. JSON is that form travelling between two programs as text.</p>

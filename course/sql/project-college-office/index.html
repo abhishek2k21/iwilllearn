@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=capstone">capstone</a> <a class="tag" href="../../../search/?tag=join">join</a> <a class="tag" href="../../../search/?tag=window">window</a> <a class="tag" href="../../../search/?tag=constraints">constraints</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design the college office schema: students enroll in many courses, fees cannot be negative, and reports need city totals. In 90 seconds: tables, keys, constraints and query shape?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">One big table with student, course and fee columns is simpler. I will check duplicate enrollment and negative fee in Java code.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Separate student, course and enroll tables; enroll gets composite PRIMARY KEY (student_id, course_id) so duplicate enrollment is rejected by the database, foreign keys stop orphan rows, and CHECK (fee &gt;= 0) blocks bad money even from scripts. Reports filter rows with WHERE, group, then HAVING on SUM(fee); running totals use PARTITION BY city. Trade-off is join cost versus update anomalies. Guard: seed 5 plus rows and verify known totals, for example Chennai running 10, 50, 90, before trusting reports.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-group-by-aur-having-se-course-revenue-report-dialect-sqlite-3-postgresql-mysql-compatible">1. <code>GROUP BY</code> aur <code>HAVING</code> se course revenue report (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li><li><a href="#hi-2-window-sum-ke-saath-city-wise-running-fee-total-dialect-sqlite-3-postgresql-mysql-8-compatible">2. Window <code>SUM</code> ke saath city-wise running fee total (Dialect: SQLite 3; PostgreSQL, MySQL 8+ compatible)</a></li><li><a href="#hi-3-cte-rownumber-se-har-student-ka-top-fee-course-dialect-sqlite-3-postgresql-mysql-8-compatible">3. CTE + <code>ROW_NUMBER</code> se har student ka top-fee course (Dialect: SQLite 3; PostgreSQL, MySQL 8+ compatible)</a></li><li><a href="#hi-4-left-join-se-har-course-ki-seat-count-dialect-sqlite-3-postgresql-mysql-compatible">4. <code>LEFT JOIN</code> se har course ki seat count (Dialect: SQLite 3; PostgreSQL, MySQL compatible)</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Pichhle chapters mein aapne constraints, joins, <code>GROUP BY</code>, <code>HAVING</code>, CTEs, aur window functions alag-alag padhe—yeh college-office capstone un sabko ek normalized schema par saath laata hai. Registrar ko ek threshold se upar course revenue, city-wise running fee ledger, har student ka sabse mehnga course, aur har course ki seat count chahiye. Real-world backends mein yahi blocks billing dashboards chalate hain jabki <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, aur <code>CHECK</code> constraints database level par data ko galat hone se rokte hain.</p>
@@ -286,10 +306,30 @@ SQL|2</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=capstone">capstone</a> <a class="tag" href="../../../search/?tag=join">join</a> <a class="tag" href="../../../search/?tag=window">window</a> <a class="tag" href="../../../search/?tag=constraints">constraints</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design the college office schema: students enroll in many courses, fees cannot be negative, and reports need city totals. In 90 seconds: tables, keys, constraints and query shape?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">One big table with student, course and fee columns is simpler. I will check duplicate enrollment and negative fee in Java code.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Separate student, course and enroll tables; enroll gets composite PRIMARY KEY (student_id, course_id) so duplicate enrollment is rejected by the database, foreign keys stop orphan rows, and CHECK (fee &gt;= 0) blocks bad money even from scripts. Reports filter rows with WHERE, group, then HAVING on SUM(fee); running totals use PARTITION BY city. Trade-off is join cost versus update anomalies. Guard: seed 5 plus rows and verify known totals, for example Chennai running 10, 50, 90, before trusting reports.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-course-revenue-report-with-group-by-and-having-dialect-sqlite-3-compatible-with-postgresql-mysql">1. Course revenue report with <code>GROUP BY</code> and <code>HAVING</code> (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li><li><a href="#en-2-city-wise-running-fee-total-with-window-sum-dialect-sqlite-3-compatible-with-postgresql-mysql-8">2. City-wise running fee total with window <code>SUM</code> (Dialect: SQLite 3; compatible with PostgreSQL, MySQL 8+)</a></li><li><a href="#en-3-top-fee-course-per-student-using-cte-rownumber-dialect-sqlite-3-compatible-with-postgresql-mysql-8">3. Top-fee course per student using CTE + <code>ROW_NUMBER</code> (Dialect: SQLite 3; compatible with PostgreSQL, MySQL 8+)</a></li><li><a href="#en-4-enrollment-count-per-course-with-left-join-dialect-sqlite-3-compatible-with-postgresql-mysql">4. Enrollment count per course with <code>LEFT JOIN</code> (Dialect: SQLite 3; compatible with PostgreSQL, MySQL)</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Earlier chapters covered constraints, joins, <code>GROUP BY</code>, <code>HAVING</code>, CTEs, and window functions separately—this college-office capstone brings them together on a single normalized schema. The registrar needs course revenue totals above a threshold, a city-wise running fee ledger, each student's highest-fee course, and enrollment counts per course. In real-world backends, these same building blocks power billing dashboards while <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, and <code>CHECK</code> constraints protect data integrity at the database layer.</p>

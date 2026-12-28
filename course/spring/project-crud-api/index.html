@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=crud">crud</a> <a class="tag" href="../../../search/?tag=h2">h2</a> <a class="tag" href="../../../search/?tag=validation">validation</a> <a class="tag" href="../../../search/?tag=advice">advice</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your CRUD API returns thousands of rows in one list, create gives 201 with no address, and a PUT that forgets fee silently stores 0. In 90 seconds: how do you build this API properly?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">CRUD means four endpoints with repository save and findAll. Returning full list is fine because client can filter, PUT and PATCH both update fields, and 201 status alone tells client creation succeeded.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">POST returns 201 plus a Location header like /students/1 so the caller can GET the new row directly. The list takes a Pageable with page, size, and sort and returns a Page with totalElements, and I cap the size, say at 100, so one request cannot pull the whole table. PUT is full replacement, so a forgotten int fee becomes 0; PATCH changes only the sent field, setting fee 55 while the name stays Meera. DTOs with validation keep entity columns off the wire, unknown ids get 404, and transactional work must go through the proxy, not a this call, or rollback never happens.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-routes-location-aur-list">Routes, Location, aur list</a></li><li><a href="#hi-put-banam-patch">PUT banam PATCH</a></li><li><a href="#hi-transaction">Transaction</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho ek library register hai. Naya card banana, ek page par sirf kuch naam dikhana, ek naam badalna, aur purana card hatana — yahi CRUD hai. Bina in routes ke har client ko database se seedha baat karni padti, jo surakshit nahi hai.</p>
@@ -438,10 +458,30 @@ Location: /students/1
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=crud">crud</a> <a class="tag" href="../../../search/?tag=h2">h2</a> <a class="tag" href="../../../search/?tag=validation">validation</a> <a class="tag" href="../../../search/?tag=advice">advice</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your CRUD API returns thousands of rows in one list, create gives 201 with no address, and a PUT that forgets fee silently stores 0. In 90 seconds: how do you build this API properly?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">CRUD means four endpoints with repository save and findAll. Returning full list is fine because client can filter, PUT and PATCH both update fields, and 201 status alone tells client creation succeeded.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">POST returns 201 plus a Location header like /students/1 so the caller can GET the new row directly. The list takes a Pageable with page, size, and sort and returns a Page with totalElements, and I cap the size, say at 100, so one request cannot pull the whole table. PUT is full replacement, so a forgotten int fee becomes 0; PATCH changes only the sent field, setting fee 55 while the name stays Meera. DTOs with validation keep entity columns off the wire, unknown ids get 404, and transactional work must go through the proxy, not a this call, or rollback never happens.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-routes-location-and-the-list">Routes, Location, and the list</a></li><li><a href="#en-put-versus-patch">PUT versus PATCH</a></li><li><a href="#en-transaction">Transaction</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Think of a library register. Adding a card, showing only a few names per page, changing one name, and removing an old card — that is CRUD. Without these routes every client would talk to the database directly, which is not safe.</p>

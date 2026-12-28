@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=bloom">bloom</a> <a class="tag" href="../../../search/?tag=bits">bits</a> <a class="tag" href="../../../search/?tag=memory">memory</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Attackers request millions of product ids that do not exist and every miss hits the database. In 90 seconds: how does a Bloom filter help, and what can it never promise?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will add a Bloom filter in front of the database to check if the id exists. If it says yes we query, if it says no we reject, so the database load should drop a lot.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A Bloom filter gives definite negatives and probable positives: a 0 bit means never inserted, all bits set means confirm in the database. At about 9.6 bits per key and k=7, the false-positive rate is near 1%, so of 10,000 bogus requests per second about 9,900 stop in memory and roughly 100 still reach the database. The trade-off is memory and no plain deletes; oversizing the set silently raises false positives, so I monitor fill and rebuild or use a scalable variant.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-hisaab-false-positive-rate-aur-optimal-k">Hisaab: false-positive rate aur optimal k</a></li><li><a href="#hi-false-negatives-nahi-shartein-batakar">False negatives nahi — shartein batakar</a></li><li><a href="#hi-variants-counting-aur-scalable">Variants: counting aur scalable</a></li><li><a href="#hi-failure-modes-aur-ilaaj">Failure modes aur ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-bache-hue-lookups">Estimation: bache hue lookups</a></li><li><a href="#hi-code-mein-bloom-filter">Code mein bloom filter</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Librarian index card dekhkar pakka bol sakta hai, &quot;yeh kitaab shelves par nahi hai&quot; — aur shelves tak tabhi jaata hai jab card &quot;shayad hai&quot; bole. Bloom filter wahi card hai: &quot;pakka absent&quot; saste mein, &quot;shayad present&quot; tab jab asli check zaroori ho.</p>
@@ -309,10 +329,30 @@ shared counter at bit 17: 1</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=bloom">bloom</a> <a class="tag" href="../../../search/?tag=bits">bits</a> <a class="tag" href="../../../search/?tag=memory">memory</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Attackers request millions of product ids that do not exist and every miss hits the database. In 90 seconds: how does a Bloom filter help, and what can it never promise?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will add a Bloom filter in front of the database to check if the id exists. If it says yes we query, if it says no we reject, so the database load should drop a lot.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A Bloom filter gives definite negatives and probable positives: a 0 bit means never inserted, all bits set means confirm in the database. At about 9.6 bits per key and k=7, the false-positive rate is near 1%, so of 10,000 bogus requests per second about 9,900 stop in memory and roughly 100 still reach the database. The trade-off is memory and no plain deletes; oversizing the set silently raises false positives, so I monitor fill and rebuild or use a scalable variant.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-the-math-false-positive-rate-and-optimal-k">The math: false-positive rate and optimal k</a></li><li><a href="#en-no-false-negatives-with-the-conditions-stated">No false negatives — with the conditions stated</a></li><li><a href="#en-variants-counting-and-scalable">Variants: counting and scalable</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-lookups-saved">Estimation: lookups saved</a></li><li><a href="#en-bloom-filter-in-code">Bloom filter in code</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A librarian who cannot remember every book can still say with certainty, &quot;that book is not on our shelves,&quot; by checking a small index card — and only walk to the shelves when the card says &quot;maybe.&quot; A bloom filter is that card for a database: it answers &quot;definitely absent&quot; cheaply, and &quot;probably present&quot; when a real check is needed.</p>

@@ -120,10 +120,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=on-call">on-call</a> <a class="tag" href="../../../search/?tag=alert-fatigue">alert-fatigue</a> <a class="tag" href="../../../search/?tag=toil">toil</a> <a class="tag" href="../../../search/?tag=slo">slo</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your on-call gets 14 pages a week and only 5 need action; the team is burning out. In 90 seconds: how do you fix alerting and toil?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Add more alerts so nothing is missed and rotate more people. On-call is part of job, people should respond faster.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Page only on user-facing symptoms, best on multi-window SLO burn rate, and send causes to tickets; every page links a runbook whose first step is an action. Review actionable rate weekly - 5 of 14 actionable means 9 alerts get deleted, demoted or fixed. Cap toil near 50 percent of time and automate the biggest item, because uncapped toil eats the time needed to remove it. Guard: primary acknowledges in minutes with secondary escalation, so fewer pages never means missed pages.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-roles-acknowledgement-escalation">Roles, acknowledgement, escalation</a></li><li><a href="#hi-alert-fatigue-symptoms-par-page-causes-par-ticket">Alert fatigue: symptoms par page, causes par ticket</a></li><li><a href="#hi-toil-aur-uski-limit">Toil aur uski limit</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Jo monitoring system ek raat mein bees baar page karta hai woh apne humans ko use ignore karna sikha deta hai, us ek asal page ko bhi. On-call ki sehat system ki property hai, toughness ka contest nahi. Asli job mein: aapki pehli rotation, jahan achhe aur bure hafte ka farak yahi hota hai ki har page actionable tha ya nahi.</p>
@@ -212,10 +232,30 @@ over cap=false</code></pre></figure>
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=on-call">on-call</a> <a class="tag" href="../../../search/?tag=alert-fatigue">alert-fatigue</a> <a class="tag" href="../../../search/?tag=toil">toil</a> <a class="tag" href="../../../search/?tag=slo">slo</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your on-call gets 14 pages a week and only 5 need action; the team is burning out. In 90 seconds: how do you fix alerting and toil?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Add more alerts so nothing is missed and rotate more people. On-call is part of job, people should respond faster.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Page only on user-facing symptoms, best on multi-window SLO burn rate, and send causes to tickets; every page links a runbook whose first step is an action. Review actionable rate weekly - 5 of 14 actionable means 9 alerts get deleted, demoted or fixed. Cap toil near 50 percent of time and automate the biggest item, because uncapped toil eats the time needed to remove it. Guard: primary acknowledges in minutes with secondary escalation, so fewer pages never means missed pages.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-roles-acknowledgement-escalation">Roles, acknowledgement, escalation</a></li><li><a href="#en-alert-fatigue-page-on-symptoms-ticket-the-causes">Alert fatigue: page on symptoms, ticket the causes</a></li><li><a href="#en-toil-and-its-limit">Toil and its limit</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A monitoring system that pages twenty times a night trains its humans to ignore it, including the one real page. On-call health is a system property, not a toughness contest. Where you'll see this in a real job: your first rotation, where the difference between a good and bad week is whether every page was actionable.</p>

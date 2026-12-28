@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=bulkhead">bulkhead</a> <a class="tag" href="../../../search/?tag=pool">pool</a> <a class="tag" href="../../../search/?tag=permits">permits</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">The payments provider slows to timeouts and suddenly search, which is healthy, also stops responding. In 90 seconds: why did one slow dependency eat the whole service, and how do you isolate it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will increase the thread pool and add timeouts so slow payment calls finish eventually. More threads should give search enough capacity to keep working.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Slow calls hold threads: payments at 40 per second and 50 ms need only 2 concurrent calls, but at a 2-second timeout they want 80, swallowing a shared 60-thread pool that search needs just 6 of. I give each dependency its own bounded pool or semaphore sized from p99 latency, say 16 payment permits, with a short queue and fast 503 rejection. The cost is idle fragmented capacity, but a payment stall then rejects payments only, and I alert on pool saturation.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a><ol><li><a href="#hi-slow-dependencies-pools-kyun-khaati-hain-littles-law">Slow dependencies pools kyun khaati hain: Little's law</a></li><li><a href="#hi-bulkhead-ka-size">Bulkhead ka size</a></li><li><a href="#hi-semaphore-bulkhead-banam-thread-pool-bulkhead">Semaphore bulkhead banam thread-pool bulkhead</a></li><li><a href="#hi-queue-bounds-aur-rejection">Queue bounds aur rejection</a></li><li><a href="#hi-per-dependency-pools-aur-connection-pools">Per-dependency pools aur connection pools</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-failure-modes-aur-unke-ilaaj">Failure modes aur unke ilaaj</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-estimation-littles-law-se-sizing">Estimation: Little's law se sizing</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ship ka hull paani-band compartments (bulkheads) mein banta hota hai: ek bhare toh baaki sookhe. Shared thread pool wale server mein compartments nahi: ek slow payment provider saare threads pakad leta hai, phir healthy search/health checks bhi fail hote hain.</p>
@@ -255,10 +275,30 @@ after one release, retry accepted=true</code></pre></figure>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=bulkhead">bulkhead</a> <a class="tag" href="../../../search/?tag=pool">pool</a> <a class="tag" href="../../../search/?tag=permits">permits</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">The payments provider slows to timeouts and suddenly search, which is healthy, also stops responding. In 90 seconds: why did one slow dependency eat the whole service, and how do you isolate it?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will increase the thread pool and add timeouts so slow payment calls finish eventually. More threads should give search enough capacity to keep working.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Slow calls hold threads: payments at 40 per second and 50 ms need only 2 concurrent calls, but at a 2-second timeout they want 80, swallowing a shared 60-thread pool that search needs just 6 of. I give each dependency its own bounded pool or semaphore sized from p99 latency, say 16 payment permits, with a short queue and fast 503 rejection. The cost is idle fragmented capacity, but a payment stall then rejects payments only, and I alert on pool saturation.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a><ol><li><a href="#en-why-slow-dependencies-eat-pools-littles-law">Why slow dependencies eat pools: Little's law</a></li><li><a href="#en-sizing-a-bulkhead">Sizing a bulkhead</a></li><li><a href="#en-semaphore-bulkhead-versus-thread-pool-bulkhead">Semaphore bulkhead versus thread-pool bulkhead</a></li><li><a href="#en-queue-bounds-and-rejection">Queue bounds and rejection</a></li><li><a href="#en-per-dependency-pools-and-connection-pools">Per-dependency pools and connection pools</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-failure-modes-and-their-mitigations">Failure modes and their mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-estimation-sizing-with-littles-law">Estimation: sizing with Little's law</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A ship's hull is split into watertight compartments (bulkheads): one floods, the rest stays dry. A server with one shared thread pool has no compartments: one slow payment provider holds every thread, then healthy search/catalog/health checks fail too.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=primary-key">primary-key</a> <a class="tag" href="../../../search/?tag=foreign-key">foreign-key</a> <a class="tag" href="../../../search/?tag=constraint">constraint</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Orders must never point to a deleted customer, emails must be unique, but some users have no email. In 90 seconds: which keys and constraints do you pick, and what happens on parent delete?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Make email primary key and add foreign key. If customer deletes, orders will also delete automatically, that is fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Use a surrogate primary key for identity, UNIQUE(email) for the rule - Postgres and MySQL allow multiple NULL emails because NULL is not equal to NULL - and FOREIGN KEY with explicit ON DELETE RESTRICT or CASCADE chosen by business meaning. Cascade is convenient but can erase order history in 1 delete; restrict protects history but blocks cleanup. Guard: test deleting a parent with children and inserting 2 NULL emails before shipping.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar koi sale aisi dish ka naam le jo database mein maujood hi nahi hai, to woh ek broken row hai. Isi tarah agar doosri dish <code>id</code> 1 ko dubara use kar le, to woh bhi galat hai kyunki phir aap pata nahi laga sakte ki <code>1</code> kis row ki baat kar raha hai. Constraints woh rules hain jinhe engine har write par check karta hai. Real-world job mein <code>sale</code> table ek <code>dish_id</code> store karti hai aur agar woh dish missing ho to database us sale ko reject kar deta hai; interviews mein bhi aksar poochha jaata hai ki kaun si key row ko identify karti hai aur kaun si sirf doosri table ki row ki taraf point karti hai.</p>
@@ -294,10 +314,30 @@ CREATE INDEX idx_user_progress_user_status ON user_progress (user_id, status);</
       <ul class="meta">
         <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=primary-key">primary-key</a> <a class="tag" href="../../../search/?tag=foreign-key">foreign-key</a> <a class="tag" href="../../../search/?tag=constraint">constraint</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Orders must never point to a deleted customer, emails must be unique, but some users have no email. In 90 seconds: which keys and constraints do you pick, and what happens on parent delete?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Make email primary key and add foreign key. If customer deletes, orders will also delete automatically, that is fine.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Use a surrogate primary key for identity, UNIQUE(email) for the rule - Postgres and MySQL allow multiple NULL emails because NULL is not equal to NULL - and FOREIGN KEY with explicit ON DELETE RESTRICT or CASCADE chosen by business meaning. Cascade is convenient but can erase order history in 1 delete; restrict protects history but blocks cleanup. Guard: test deleting a parent with children and inserting 2 NULL emails before shipping.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A sale referencing a dish that does not exist is a broken record, and a second dish reusing <code>id</code> 1 is just as broken because you can no longer tell which row <code>1</code> actually refers to. Constraints are the rules the database engine enforces on every write to prevent this kind of corruption. In a real-world job, a <code>sale</code> row stores a <code>dish_id</code> and the database rejects the write if that dish is missing; in interviews, you are routinely asked which key identifies a row versus which key merely points to a row in another table.</p>

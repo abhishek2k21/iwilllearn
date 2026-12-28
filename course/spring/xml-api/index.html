@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=xml">xml</a> <a class="tag" href="../../../search/?tag=parser">parser</a> <a class="tag" href="../../../search/?tag=documentbuilder">documentbuilder</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your code splits an XML card on the greater-than sign to read the fee, a new tag silently breaks it, and a DOCTYPE in the payload worries security. In 90 seconds: how do you read and serve XML safely?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Splitting string is faster than parser and fee is at fixed position, so it works. DOCTYPE is normal XML feature, parser handles it, and adding produces application/xml alone makes Spring return XML.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">XML is a tree of tags, so a parser finds fee by name and order changes cannot move the answer; splitting on a fixed index silently reads the wrong field when a tag is inserted. I check node list length first, so a missing fee returns missing instead of crashing on null. On the factory, before building the parser, disallow-doctype-decl true blocks XXE, where a DOCTYPE points at an outside file and leaks it. Serving XML needs jackson-dataformat-xml plus produces and consumes, else 406, not a JSON fallback. JSON is the default; XML is for legacy or SOAP systems demanding tags like fee 40.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-tags-ek-tree-hain">Tags ek tree hain</a></li><li><a href="#hi-doctype-band-hai">Doctype band hai</a></li><li><a href="#hi-missing-tag-exception-throw-nahi-karta">Missing tag exception throw nahi karta</a></li><li><a href="#hi-spring-api-mein-xml-dependency-aur-producesconsumes">Spring API mein XML: dependency aur produces/consumes</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Socho ek dabba jisper label laga hai aur dabbe ke andar wahi label band karne ke liye dobara hai. XML tag wahi label hai: <code>&lt;fee&gt;40&lt;/fee&gt;</code> matlab fee wale dabbe mein 40.</p>
@@ -248,10 +268,30 @@ Card save(<span class="tok-a">@RequestBody</span> Card card) {
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=xml">xml</a> <a class="tag" href="../../../search/?tag=parser">parser</a> <a class="tag" href="../../../search/?tag=documentbuilder">documentbuilder</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your code splits an XML card on the greater-than sign to read the fee, a new tag silently breaks it, and a DOCTYPE in the payload worries security. In 90 seconds: how do you read and serve XML safely?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Splitting string is faster than parser and fee is at fixed position, so it works. DOCTYPE is normal XML feature, parser handles it, and adding produces application/xml alone makes Spring return XML.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">XML is a tree of tags, so a parser finds fee by name and order changes cannot move the answer; splitting on a fixed index silently reads the wrong field when a tag is inserted. I check node list length first, so a missing fee returns missing instead of crashing on null. On the factory, before building the parser, disallow-doctype-decl true blocks XXE, where a DOCTYPE points at an outside file and leaks it. Serving XML needs jackson-dataformat-xml plus produces and consumes, else 406, not a JSON fallback. JSON is the default; XML is for legacy or SOAP systems demanding tags like fee 40.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tags-are-a-tree">Tags are a tree</a></li><li><a href="#en-the-doctype-stays-off">The doctype stays off</a></li><li><a href="#en-a-missing-tag-does-not-throw">A missing tag does not throw</a></li><li><a href="#en-xml-in-a-spring-api-dependency-and-producesconsumes">XML in a Spring API: dependency and produces/consumes</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Picture a box with a label on it, and the same label again to close the box. An XML tag is that label: <code>&lt;fee&gt;40&lt;/fee&gt;</code> means 40 inside the fee box.</p>
