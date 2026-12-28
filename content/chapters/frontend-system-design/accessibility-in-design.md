@@ -3,17 +3,17 @@ title: "Accessibility in design"
 slug: accessibility-in-design
 section: frontend-system-design
 code: js
-description: "Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai, role name aur state ke saath. Button ka naam hota hai. Div button nahi hota. Tab hidden ko chhodta hai. Error text colour se alag hota hai. Focus ring rehti hai."
+description: "Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai, jahan controls role, name, aur state dikhate hain. Button ka naam hota hai. Div button nahi hota. Tab hidden ko chhodta hai. Error text colour se alag hota hai. Focus ring rehti hai."
 tags: [a11y, focus, label, keyboard]
 interview:
   prompt: "Your checkout modal looks fine but screen-reader and keyboard users cannot complete payment. In 90 seconds: how do you design roles, names, focus order, and announcements so the flow works without a mouse?"
   junior: "We will add aria-labels everywhere and make sure tab works. Buttons will have text, and we will test with keyboard once before release."
-  senior: "I start with native elements so role and keyboard behavior come free, then give every control an accessible name and trap focus inside the modal, returning it to the opener on close. Status changes go to an aria-live region instead of moving focus. Trade-off: custom widgets cost far more than native ones, so I audit the full tab order and require zero keyboard traps before shipping."
+  senior: "I start with native elements so role and keyboard behavior come free, then give every control an accessible name and contain focus inside the modal, returning it to the opener on close. Status changes go to an aria-live region instead of moving focus. Trade-off: custom widgets cost far more than native ones, so I audit the full tab order and require zero unintended keyboard traps, with Escape always exiting, before shipping."
 ---
 
 ## Introduction
 
-The accessibility tree woh idea hai jiska naam pehle lena chahiye. Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Har node ka role, name, aur state hota hai. IRCTC search button:Search, khaali label ke liye nameless, aur div ke liye rejected print karta hai. Tab order sirf visible controls pe jaata hai. from, hidden, search se from,search banta hai. Error ko text chahiye, sirf red border nahi. Focus ring rehti hai taaki keyboard user position dekh sake. Bolte waqt role ko name se alag rakho, kyunki yeh dono ek cheez nahi hote.
+The accessibility tree woh idea hai jiska naam pehle lena chahiye. Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Control nodes role, name, aur state dikhate hain jahan woh apply hon. IRCTC search button:Search, khaali label ke liye nameless, aur div ke liye rejected print karta hai. Tab order sirf visible controls pe jaata hai. from, hidden, search se from,search banta hai. Error ko text chahiye, sirf red border nahi. Focus ring rehti hai taaki keyboard user position dekh sake. Bolte waqt role ko name se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Search ek div hai jisme click handler hai aur naam nahi. Accessibility tree ko button role ya naam nahi milta, aur keyboard shayad kabhi wahan pahunchta hi nahi. Search naam ka button use karo, fields ke baad tab order mein. IRCTC ko us div ko reject karna chahiye jo Search banne ki koshish kare. Control ka role aur naam hota hai. Click wala div button nahi hai.
 
@@ -52,13 +52,13 @@ rejected
 
 Tools se pehle picture ka naam lo. Naam A label hai. Label field ka visible naam hai aur user ke type karte waqt rehta hai. Placeholder sirf example hai. IRCTC From aur To ko labels rakhne chahiye jab user station type kar de. Error text ko usi field se jodo, door ke banner se nahi. Do fields ek naam share nahi karte. Bolte waqt label ko placeholder se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
-Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Sirf placeholder From hint hai, isliye user type karte hi woh gayab ho jaata hai. Naam usi waqt chala gaya jab user ko check karna tha. Field ke upar label rakho. Placeholder ko sirf example ki tarah use karo. IRCTC station field ko pehle letter ke baad bhi From kehna chahiye. Label rehta hai. Placeholder naam nahi hai.
+Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Sirf placeholder From hint hai, isliye user type karte hi woh gayab ho jaata hai. Naam usi waqt chala gaya jab user ko check karna tha. Field ke upar label rakho. Placeholder ko sirf example ki tarah use karo. IRCTC station field ko pehle letter ke baad bhi From kehna chahiye. Label rehta hai. Placeholder ko naam maan ke bharosa mat karo.
 
 ## 2. Keyboard
 
 ### 2.1 Order
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki Tab order kya hai. Tab order visible controls ki sequence hai. Hidden items skip hote hain. Sequence visual upar se neeche se milni chahiye. IRCTC from,search, empty, aur from,to,search print karta hai. Positive tab index se chaalak order mat banao. Source order theek karo. Dialog tab ko tab tak rokega jab tak woh band na ho, phir focus us button pe lautega jisne use khola. Bolte waqt visual order ko tab order se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki Tab order kya hai. Tab order visible controls ki sequence hai. Hidden items skip hote hain. Sequence visual upar se neeche se milni chahiye. IRCTC from,search, empty, aur from,to,search print karta hai. Positive tab index se chaalak order mat banao. Source order theek karo. Modal dialog tab ko andar rakhega jab tak woh band na ho, phir focus us button pe lautega jisne use khola. Bolte waqt visual order ko tab order se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Search button DOM mein pehle hai aur fields baad mein, isliye tab Search pe jaldi pahunchta hai. Source order visual order se nahi milta tha. Source mein From, phir To, phir Search rakho. IRCTC form ko button se pehle stations se tab karna chahiye. Tab visual order ke saath chalta hai. Hidden controls skip hote hain.
 
@@ -125,7 +125,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 
 :::speak
 voice: en-US
-line: The accessibility tree gives each control a role, a name, and a state. | Bina naam ka button nameless hota hai.
+line: The accessibility tree should give each control a role, a name, and a state. | Bina naam ka button nameless hota hai.
 line: A div with a click is not a button. | Keyboard us div tak nahi pahunchta.
 line: Tab follows the visual order and skips hidden items. | Positive tab index se order nahi badalte.
 line: The label stays while the user types. A placeholder does not. | From aur To ka naam alag hona chahiye.
@@ -138,7 +138,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 ## Summary
 
 - **1. Role aur naam.** Role and name woh idea hai jiska naam pehle lena chahiye. Role batata hai control kya hai. Naam batata hai woh kya karta hai. Search naam ke button ke paas dono hain. Div ke paas nahi. IRCTC button:Search, nameless, aur rejected print karta hai. Icon button ko bhi naam chahiye, chahe picture obvious lage. State, jaise disabled ya pressed, node ka teesra hissa hai. Bolte waqt role ko name se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **2. Keyboard.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Tab order kya hai. Tab order visible controls ki sequence hai. Hidden items skip hote hain. Sequence visual upar se neeche se milni chahiye. IRCTC from,search, empty, aur from,to,search print karta hai. Positive tab index se chaalak order mat banao. Source order theek karo. Dialog tab ko tab tak rokega jab tak woh band na ho, phir focus us button pe lautega jisne use khola. Bolte waqt visual order ko tab order se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **2. Keyboard.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Tab order kya hai. Tab order visible controls ki sequence hai. Hidden items skip hote hain. Sequence visual upar se neeche se milni chahiye. IRCTC from,search, empty, aur from,to,search print karta hai. Positive tab index se chaalak order mat banao. Source order theek karo. Modal dialog tab ko andar rakhega jab tak woh band na ho, phir focus us button pe lautega jisne use khola. Bolte waqt visual order ko tab order se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Errors.** An error message woh idea hai jiska naam pehle lena chahiye. Error message field se juda text hai. Colour use support kar sakta hai. Colour akela signal nahi ho sakta. IRCTC ko kehna chahiye station nahi mila, sirf box laal nahi karna. Focus pehli error pe lao ya use announce karo, taaki user khoje nahi. Akela message placeholder mein mat rakho. Bolte waqt text ko colour se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Accessibility tree define karo, tab order kaho, aur kaho errors text hain. IRCTC ki do files naam aur tab sequence dikhati hain. Agar woh poochein kya nahi hatana, to focus ring ka zikr karo. Company ka accessibility score quote mat karo. Bolte waqt tree ko score se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Bina name ke node nameless rehta hai.
@@ -148,7 +148,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 1. Accessibility tree kya hai?
 
 :::answer
-**Jawab:** Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Har node ka role, name, aur state hota hai.
+**Jawab:** Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Control nodes role, name, aur state dikhate hain jahan woh apply hon.
 
 1. Button ka role button hai.
 2. Name Search hai.
@@ -172,7 +172,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 3. Error sirf colour se kyun nahi?
 
 :::answer
-**Jawab:** Kai log colour nahi pehchaan te. Error ka text hona chahiye jo field ke saath juda ho.
+**Jawab:** Kuch log kuch colours alag nahi pehchaan paate. Error ka text hona chahiye jo field ke saath juda ho.
 
 1. Text kehta hai kya galat hai.
 2. Field us text se linked rehti hai.
@@ -199,7 +199,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Jawab:** Label field ka naam hai jo type karte waqt bhi dikhta hai. Placeholder gayab ho jaata hai jaise hi user likhe.
 
 1. From ka label From hai.
-2. Placeholder example hai, naam nahi.
+2. Placeholder example hai, bharose layak naam nahi.
 3. Button ka naam Search hai.
 
 **Edges:** Do fields ka same naam confusion hai.
@@ -226,7 +226,7 @@ Aaj ek chhoti file khud likho aur chalao. Search button, khaali button, aur div 
 :::qa
 Screen reader DOM ki jagah kya padhta hai?
 ---
-Seedha jawab yeh hai. Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Har node ka role, name, aur state hota hai. Button ka role button hai. IRCTC jaisa chhota scene yeh point pakad leta hai. Name Search hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Control nodes role, name, aur state dikhate hain jahan woh apply hon. Button ka role button hai. IRCTC jaisa chhota scene yeh point pakad leta hai. Name Search hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Bina name ke node nameless rehta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Div ko button mat banao. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab control dikhao, role aur name dono do.
 :::
@@ -242,7 +242,7 @@ Edge bhi bolo. Visual order aur tab order alag ho to user kho jaata hai. Yeh isl
 :::qa
 Red border akela message kyun nahi?
 ---
-Seedha jawab yeh hai. Kai log colour nahi pehchaan te. Error ka text hona chahiye jo field ke saath juda ho. Text kehta hai kya galat hai. IRCTC jaisa chhota scene yeh point pakad leta hai. Field us text se linked rehti hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Kuch log kuch colours alag nahi pehchaan paate. Error ka text hona chahiye jo field ke saath juda ho. Text kehta hai kya galat hai. IRCTC jaisa chhota scene yeh point pakad leta hai. Field us text se linked rehti hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Placeholder error text nahi hota. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Sirf red border kaafi nahi. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab form fail ho, text error dikhao.
 :::
@@ -256,9 +256,9 @@ Edge bhi bolo. Custom control pe ring khud lagani padti hai. Yeh isliye matter k
 :::
 
 :::qa
-Placeholder naam kyun nahi hai?
+Placeholder bharose layak naam kyun nahi hai?
 ---
-Seedha jawab yeh hai. Label field ka naam hai jo type karte waqt bhi dikhta hai. Placeholder gayab ho jaata hai jaise hi user likhe. From ka label From hai. IRCTC jaisa chhota scene yeh point pakad leta hai. Placeholder example hai, naam nahi. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Label field ka naam hai jo type karte waqt bhi dikhta hai. Placeholder gayab ho jaata hai jaise hi user likhe. From ka label From hai. IRCTC jaisa chhota scene yeh point pakad leta hai. Placeholder example hai, bharose layak naam nahi. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Do fields ka same naam confusion hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Button ka naam Search hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab input ho, label dikhao.
 :::

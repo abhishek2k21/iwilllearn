@@ -38,7 +38,7 @@ UI check screen chalata hai. Woh sab se mehnga time hai, kyunki window, click, a
 
 ### 70 quota nahi hai
 
-Koi 70 ko quota maan kar API checks mita de, taaki unit ka hissa badh jaaye, to shape jeet gayi aur suite kamzor ho gayi. Milne wala bug unit mein nahi dikhta. API ka hissa isliye beech mein hai. Picture quota nahi hai jise aap number ke peeche bhaag kar poora karo. 60, 30, 10 bhi tab theek picture hai jab UI sab se chhota ho aur unit sab se bada. Warn tab hai jab UI 70 ho aur unit 10. Matlab dheema hissa bada ho gaya. Aap 70 ko company ke dashboard se match nahi karte. Aap shape bolte ho, percent ka ilm nahi. Is page pe koi suite itni checks chala kar 70 measure nahi karti. Program numbers print karta hai aur word lesson laga deta hai.
+Koi 70 ko quota maan kar API checks mita de, taaki unit ka hissa badh jaaye, to shape jeet gayi aur suite kamzor ho gayi. Milne wala bug unit mein nahi dikhta. API ka hissa isliye beech mein hai. Picture quota nahi hai jise aap number ke peeche bhaag kar poora karo. 60, 30, 10 bhi tab theek picture hai jab UI sab se chhota ho aur unit sab se bada. Warn tab hai jab UI 70 ho aur unit 10. Matlab dheema hissa bada ho gaya. Aap 70 ko company ke dashboard se match nahi karte. Aap shape bolte ho, percent ka ilm nahi. Is page pe koi suite itni checks chala kar 70 measure nahi karti. Sample numbers ke saath word lesson likhta hai.
 
 | | Unit | API | UI |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ warn tab hota hai jab ui 70 ho aur unit 10 ho. Lesson shape mein ui 10 hai aur u
 ## Common mistakes
 
 - 70, 20, 10 ko law ya kisi company ka target keh dena.
-- UI checks ko sab se bada hissa bana dena. Program us pair pe `warn` kehta hai.
+- UI checks ko sab se bada hissa bana dena. Sample us pair pe `warn` kehta hai.
 - Har API check ko UI check bana dena. Screen dheemi hai.
 - Unit ko zero rakh dena aur sirf screen pe bharosa karna.
 - Word lesson hata dena. Number akela measurement jaisa dikhta hai.
@@ -108,7 +108,7 @@ UI check screen chalata hai, isliye window aur click ka time aata hai. Unit chec
 :::qa
 Test pyramid kya kehta hai?
 ---
-Zyada checks chhote aur tez hon, kam checks API se guzrein, aur sab se kam checks UI chalayein. Is lesson ki picture unit 70, api 20, ui 10 hai, aur word lesson saath hai. Yeh law nahi hai aur kisi company ka measured mix nahi hai. UI 70 aur unit 10 pe program warn kehta hai.
+Zyada checks chhote aur tez hon, kam checks API se guzrein, aur sab se kam checks UI chalayein. Is lesson ki picture unit 70, api 20, ui 10 hai, aur word lesson saath hai. Yeh law nahi hai aur kisi company ka measured mix nahi hai. UI 70 aur unit 10 pe sample warn kehta hai.
 :::
 
 :::qa

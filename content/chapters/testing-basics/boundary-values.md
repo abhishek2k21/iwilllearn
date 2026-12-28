@@ -34,7 +34,7 @@ Bolchal mein "1 se 100" kehne se yeh clear nahi hota ki `100` shamil hai ya nahi
 
 `0` isliye fail hota hai kyunki woh `1` se ek kam hai, par sirf `0` chalane se neeche wala sign prove nahi hota—agar code mein galti se `fee > 1` likha ho, to `0` to fail hoga hi aur saath mein `1` bhi fail ho jayega, isliye `1` ka alag case zaroori hai. Isi tarah `101` upar ki taraf fail hota hai, par sirf `101` yeh prove nahi karta ki `100` accepted hai, to `100` ka bhi alag case chahiye. Kabhi bhi in chaaron values ko ek hi test case mein mat daalo, warna fail hone pe pata nahi chalega ki kaun sa edge toota; har value ka apna alag case aur expected result (pass ya fail) hona chahiye.
 
-Andar ke padosi numbers, jaise `2` ya `99`, inclusive rule mein `<` aur `<=` ka farq nahi dikhate kyunki `99` dono pe pass hota hai. Unki grouping hum agle chapter (Equivalence Partitioning) mein dekhenge. Yahan focus pehle edge pe hai aur program deterministic hai—koi random number ya aaj ki date nahi hai, isliye har run mein result bilkul same rehta hai.
+Andar ke padosi numbers, jaise `2` ya `99`, inclusive rule mein `<` aur `<=` ka farq nahi dikhate kyunki `99` dono pe pass hota hai. Unki grouping hum agle chapter (Equivalence Partitioning) mein dekhenge. Yahan focus pehle edge pe hai, aur rule deterministic hai—koi random number ya aaj ki date nahi hai, isliye har run mein result bilkul same rehta hai.
 
 ### Off-by-one
 
@@ -94,7 +94,7 @@ Khud try karo. Rule ab `fee < 100` sach mein ho, inclusive nahi. `100` pass hona
 - **Inclusive.** Fee `1` se `100` hai, dono ends shamil hain.
 - **Char values.** `0` aur `101` fail hain. `1` aur `100` pass hain.
 - **Off-by-one.** `fee < 100` legal `100` ko fail kar deta hai. `99` pass rehta hai.
-- **Model.** Yeh programs pass aur fail dikhate hain. Yeh test tool nahi hain.
+- **Tables.** Yeh tables har edge value ka pass aur fail dikhate hain.
 
 Agla chapter Equivalence Partitioning hai. Wahan edge nahi, poori class ek representative se chalegi.
 
@@ -106,10 +106,10 @@ Agla chapter Equivalence Partitioning hai. Wahan edge nahi, poori class ek repre
 `50` dono signs pe pass ho sakta hai, `<= 100` pe bhi aur `< 100` pe bhi. Sign ka faisla `1` aur `100` pe hota hai. `0` aur `101` yeh dikhate hain ki bahar wala number reject hota hai. Char values alag cases hain.
 :::
 
-2. Code `fee >= 1 && fee < 100` hai. `100` pe kya print hoga, aur yeh bug kyun hai?
+2. Code `fee >= 1 && fee < 100` hai. `100` ka result kya hoga, aur yeh bug kyun hai?
 
 :::answer
-`100:fail` print hoga. Requirement `100` ko andar rakhti hai, isliye yeh off-by-one hai. `99` pass reh jaata hai, isliye sirf `99` wala case bug ko chhod deta hai. Expected code se copy nahi hota.
+`100` fail hoga. Requirement `100` ko andar rakhti hai, isliye yeh off-by-one hai. `99` pass reh jaata hai, isliye sirf `99` wala case bug ko chhod deta hai. Expected code se copy nahi hota.
 :::
 
 ## Interview Q&A

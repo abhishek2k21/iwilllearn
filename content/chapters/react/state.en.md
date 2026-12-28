@@ -8,12 +8,12 @@ tags: [react, state, useState, hook]
 interview:
   prompt: "A counter increments by one instead of three when setState is called three times, and an object state update wipes other fields. In 90 seconds: explain batching, functional updates, and immutability."
   junior: "useState gives value and setter. Calling setter three times with count plus one uses same old value, so we should use previous value form."
-  senior: "State updates are queued and batched, and the value in the current render is a snapshot, so setCount(count + 1) three times still adds one. Functional updates receive the latest queued value and compose correctly. Objects and arrays are replaced, not mutated, because React compares references to decide re-render; spreading keeps untouched fields. Guard: never derive state you can compute during render, it only goes stale."
+  senior: "State updates are queued and batched, and the value in the current render is a snapshot, so setCount(count + 1) three times still adds one. Functional updates receive the latest queued value and compose correctly. Objects and arrays are replaced, not mutated: setting the same mutated reference can hit React's Object.is bailout and skip the update; spreading keeps untouched fields. Guard: never derive state you can compute during render, it only goes stale."
 ---
 
 ## Introduction
 
-A hook is a function whose name starts with `use`. It lets a component remember a value across renders or connect to something outside render, and React relies on the exact call order of these hooks. A Zomato quantity control uses `useState` so the count survives from one render to the next; our sample prints `1`, then `2`, then `3`, modelling that getter-and-setter pair. Always call hooks at the top level of your component, never inside an `if`, because React uses call order as its memory. Keep hooks distinct from ordinary helper functions.
+A hook is a function whose name starts with `use` by convention. It lets a component remember a value across renders or connect to something outside render, and React relies on the exact call order of these hooks. Hooks run only in components or custom hooks; React 19's `use()` is the exception that may be called conditionally. A Zomato quantity control uses `useState` so the count survives from one render to the next; our sample prints `1`, then `2`, then `3`, modelling that getter-and-setter pair. Always call hooks at the top level of your component, never inside an `if`, because React uses call order as its memory. Keep hooks distinct from ordinary helper functions.
 
 Never treat `useState` like a plain variable you can reassign with `qty = 2` and expect the screen to update. A local variable assignment disappears as soon as the function returns; only calling the setter (`setQty`) asks React to remember the new value and render again.
 
@@ -67,7 +67,7 @@ console.log(getQty());
 
 Two `useState` calls create two independent slots, so updating one does not overwrite the other. The Zomato sample prints `2:mild` and then `2:hot`, showing that `qty` stayed `2` while `spice` changed. Storing fields in a single object works fine when they always change together, whereas separate hooks are cleaner when they update independently. Keep `qty` and `spice` conceptually separate when they change on different user actions.
 
-Avoid updating a single state object with `setOrder({ qty: 2 })`, because React's `useState` setter replaces the state value rather than merging fields. Any field you omit—like `spice`—simply disappears unless you spread the previous object inside a function setter or split them into two separate hooks.
+Avoid updating a single state object with `setOrder({ qty: 2 })`, because React's `useState` setter replaces the state value rather than merging fields. Mutating that object and setting the same reference back can bail out via Object.is without rendering the change. Any field you omit—like `spice`—simply disappears unless you spread the previous object inside a function setter or split them into two separate hooks.
 
 This file is a concept model, not the real React or Next runtime. Two state values are separate, and changing one does not change the other. Read the print as a stand-in for the screen, because CI does not start the framework.
 
@@ -98,9 +98,9 @@ console.log(qtyState.get() + ":" + spice.get());
 
 ### 2.2 A function setter
 
-When you pass an updater function to the setter, React calls it with the latest queued state and uses its return value as the next state. Our quantity sample moves from `2` to `3` via `setQty((n) => n + 1)`, avoiding any stale closure over an old `n`. While `setQty(qty + 1)` works for a single click, the updater function is the safe habit whenever the next value depends on the previous one.
+Updates are queued, not applied instantly: the value in this render is a snapshot. React 18+ batches updates automatically, including in timeouts and promises. When you pass an updater function, React calls it with the latest queued state and uses its return value as the next state; updaters must be pure, as StrictMode may double-invoke them in development. Our quantity sample moves from `2` to `3` via `setQty((n) => n + 1)`, avoiding any stale closure over an old `n`. While `setQty(qty + 1)` works for a single click, the updater function is the safe habit whenever the next value depends on the previous one.
 
-Watch out for rapid double-clicks where two handlers both compute from the same `qty` captured during render, causing two clicks to add only `1`. Passing `n => n + 1` ensures each update reads the latest value so a Zomato stepper never lags behind after a quick double tap.
+Watch out for several updates in one handler: `setQty(qty + 1)` three times in the same batch all read the same snapshot and add only `1`. Separate clicks re-render in between, so they do not share a stale `qty`. Passing `n => n + 1` makes queued updates compose, so a Zomato stepper adds correctly.
 
 ## 3. Props and state
 
@@ -112,7 +112,7 @@ Do not copy a prop like `dishName` into state on the first render and expect it 
 
 ### 3.2 The first value
 
-The argument passed to `useState` is the initial state: React uses it only when creating the slot on the first render, not as a reset on every render. A Zomato quantity starting at `1` stays at `3` after plus clicks even though the code still reads `useState(1)`. If you need an expensive computation for the initial value, pass a function like `useState(() => expensive())` so React calls it only once.
+The argument passed to `useState` is the initial state: React uses it only when creating the slot on the first render, not as a reset on every render. A Zomato quantity starting at `1` stays at `3` after plus clicks even though the code still reads `useState(1)`. If you need an expensive computation for the initial value, pass a function like `useState(() => expensive())` so React calls it only to initialise (StrictMode may double-invoke it in development, so keep it pure).
 
 Never write `useState(props.qty)` expecting it to act as a live binding to parent updates. If the parent owns the quantity, do not copy it into state—receive it as a prop along with a change callback instead.
 
@@ -122,7 +122,7 @@ Never write `useState(props.qty)` expecting it to act as a live binding to paren
 
 After calling the setter, React renders the component again so the returned UI description reflects the new value. You never push the updated number into the DOM yourself; you simply return it in the description on the next render. Our Node model updates a box without re-running a component body, so keep that limitation in mind.
 
-Never call a state setter unconditionally during the render body itself. Calling `setState` during render schedules another render immediately, creating an infinite loop. Always call setters from event handlers (the next chapter) or from effects when syncing with external data—a Zomato plus button's `onClick` is the right place for `setQty`.
+Never call a state setter unconditionally during the render body itself: that loops until React throws 'Too many re-renders'. A conditional render-phase update of the same component is a supported pattern React re-renders before committing; updating another component during render is not. Always call setters from event handlers (the next chapter) or from effects when syncing with external data—a Zomato plus button's `onClick` is the right place for `setQty`.
 
 ### 4.2 Limit of the model
 
@@ -140,7 +140,7 @@ line: A hook is a function whose name starts with use. | React remembers the ord
 line: useState gives me the value and a setter. | Assignment does not ask for the next render.
 line: I call hooks at the top level, in the same order. | A hook inside an if shifts the slot.
 line: Two useState calls are two slots. | Changing quantity does not change spice.
-line: If the next value depends on the previous one, I pass a function. | Fast clicks can read an old copy.
+line: If the next value depends on the previous one, I pass a function. | Queued updates in one batch read one snapshot.
 line: Props come from the parent. State is what this component remembers. | The name is a prop. The quantity is state.
 :::
 
@@ -201,7 +201,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. If a stale qty is 1, qty plus 1 can wrongly produce 2.
 3. Use the function form for plus one.
 
-**Edges:** Two fast clicks can both read the old value.
+**Edges:** Three setQty(qty + 1) calls in one batch add only one; separate clicks re-render in between.
 :::
 
 5. How is state different from props?
@@ -263,7 +263,7 @@ When is setQty(n => n + 1) better than setQty(qty + 1)?
 ---
 The direct answer is this. A function setter builds the next number from the latest value, so you do not add using a stale copy. The sample's third print is 3. A small Zomato scene makes the point concrete. If a stale qty is 1, qty plus 1 can wrongly produce 2. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. Two fast clicks can both read the old value. It matters because a later review gets stuck on this part. Use the function form for plus one. If that part is missing, the happy path still sounds fine and the review fails later. When the next value depends on the previous one, pass a function to the setter.
+Name the edge as well. Three setQty(qty + 1) calls in one batch add only one; separate clicks re-render in between. It matters because a later review gets stuck on this part. Use the function form for plus one. If that part is missing, the happy path still sounds fine and the review fails later. When the next value depends on the previous one, pass a function to the setter.
 :::
 
 :::qa

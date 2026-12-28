@@ -32,7 +32,7 @@ JUnit default mein tests ko ek ke baad ek chalata hai. Parallel tab chalta hai j
 junit.jupiter.execution.parallel.enabled=true
 ```
 
-`true` parallel support on karta hai, aur uske saath `junit.jupiter.execution.parallel.mode.default=concurrent` likhne se methods sach mein ek saath chalte hain—bina is doosri line ke `enabled=true` hone par bhi methods ek ke baad ek hi chalenge kyunki default mode `same_thread` hota hai. Is file ko `src/test/resources/` mein rakho taaki production JAR mein na jaaye aur JUnit ise load kar sake; galat folder mein rakhne par parallel mode chupchaap off hi rehta hai.
+`true` parallel support on karta hai, aur uske saath `junit.jupiter.execution.parallel.mode.default=concurrent` likhne se methods sach mein ek saath chalte hain—bina is doosri line ke `enabled=true` hone par bhi methods ek ke baad ek hi chalenge kyunki default mode `same_thread` hota hai. Is file ko `src/test/resources/` mein rakho taaki production JAR mein na jaaye. `src/main/resources/` mein bhi JUnit use classpath se load kar lega, par setting production code ke saath ship ho jaayegi.
 
 ### Shared counter race karta hai
 
@@ -42,7 +42,7 @@ Shared counter isliye fail hota hai kyunki parallel threads ek hi shared memory 
 
 ### Har test apna result rakhta hai
 
-`cardA` ke andar `String result = "a"` ek local variable hai jise `cardB` na dekh sakta hai aur na badal sakta hai, aur `assertEquals("a", result)` seedha usi local value ko check karta hai. Ek test ka result doosre test ko kabhi mat do—parallel mode mein ho sakta hai doosra test pehle wale ke khatam hone se pehle hi chal pade. Pehle results ko independent rakho, tabhi parallel execution tez aur bharosemand hoti hai.
+`cardA` ke andar `String result = "a"` ek local variable hai jise `cardB` na dekh sakta hai aur na badal sakta hai, aur `assertEquals("a", result)` seedha usi local value ko check karta hai. Ek test ka result shared field se doosre test ko kabhi mat do—parallel mode mein ho sakta hai doosra test pehle wale ke khatam hone se pehle hi chal pade. Pehle results ko independent rakho, tabhi parallel execution tez aur bharosemand hoti hai.
 
 | | Local result | Shared counter |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ Do threads purana 0 padh sakte hain aur dono 1 likh sakte hain. Aakhri value 2 b
 - Parallel on karke `System.out` ke order ko saboot maan lena.
 - Properties file ko `src/main/resources` mein rakh dena.
 - Sirf `enabled=true` likhna aur `mode.default=concurrent` bhool jaana.
-- Ek test ka result doosre test ko return karke dena.
+- Ek test ka result shared field se doosre test ko dena.
 
 ## Summary
 
@@ -124,7 +124,7 @@ Agla chapter TestNG hai. Wahan `@Test(priority = 1, groups = "smoke")` method pe
 1. `enabled=true` ke baad `mode.default` `concurrent` kyun likhte ho?
 
 :::answer
-enabled true runner ko parallel ki ijazat deta hai. Default mode same_thread ho to methods phir bhi ek ke baad ek chal sakte hain. concurrent methods ko saath chalne deta hai. Dono lines junit-platform.properties mein test resources ke andar rehti hain. Galat folder pe runner file dekhta hi nahi.
+enabled true runner ko parallel ki ijazat deta hai. Default mode same_thread ho to methods phir bhi ek ke baad ek chal sakte hain. concurrent methods ko saath chalne deta hai. Dono lines junit-platform.properties mein test resources ke andar rehti hain, taaki setting production jar mein ship na ho.
 :::
 
 2. `cardA` ka result `cardB` kyun nahi badal sakta?
@@ -154,7 +154,7 @@ Har method apni local string store karta hai. cardA "a" rakhta hai aur assertEqu
 :::
 
 :::qa
-Test ka result doosre test ko return kyun nahi karte?
+Test ka result doosre test ko kyun nahi dete?
 ---
-Doosra test us return pe tike to parallel mode mein return abhi aaya hi na ho. Order ka bharosa kam ho jaata hai. Pichhla rule yahin bhi hai: ek test doosre ka result nahi padhta. Local assert apne store kiye hue value pe khada rehta hai. Shared return wahi race hai jo counter mein thi.
+@Test method koi value return nahi karta, isliye dene ke liye shared field chahiye hogi. Parallel mode mein doosra test woh field likhne se pehle, ya kisi aur test ke overwrite ke baad, padh sakta hai. Pichhla rule yahin bhi hai: ek test doosre ka result nahi padhta. Shared field wahi race hai jo counter mein thi.
 :::

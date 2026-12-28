@@ -28,17 +28,17 @@ Chhota example login hai. `Playwright.create()` session kholta hai. `chromium().
 
 `Playwright.create()` library ka session banata hai. Woh `AutoCloseable` hai, isliye `try (Playwright playwright = Playwright.create())` ke end par `close` khud chalta hai. Close browsers ko bhi band karta hai. Selenium ka `finally` aur `driver.quit` yahan alag line nahi hai, kyunki close us kaam ko cover karta hai. `try` ke bahar `create` chhod doge aur `close` bhool jaoge to browser process khada reh jaata hai. Wahi wajah hai jo Selenium mein `quit` ki thi. Yahan syntax try-with-resources hai.
 
-`playwright.chromium().launch()` Chromium kholta hai. Is example mein options nahi hain, isliye launch default rehti hai. CI par window na chahiye ho to `new BrowserType.LaunchOptions().setHeadless(true)` us call ko diya jaata hai. Pehli machine par browsers download hote hain, Playwright CLI ke `install` se. Uske baad yahi class chalti hai. `browser.newPage()` ek khaali page deta hai. `navigate` us page par URL load karta hai. Load ke baad hi locator kaam ka hai.
+`playwright.chromium().launch()` Chromium kholta hai. Is example mein options nahi hain, aur Playwright default mein headless launch karta hai, isliye window nahi khulti. Debug ke time browser dekhna ho to `new BrowserType.LaunchOptions().setHeadless(false)` do. Pehli machine par browsers download hote hain, Playwright CLI ke `install` se. Uske baad yahi class chalti hai. `browser.newPage()` ek khaali page deta hai. `navigate` us page par URL load karta hai. Load ke baad hi locator kaam ka hai.
 
 ### locator click se pehle wait karta hai
 
-`page.locator("#login-button")` abhi element nahi dhoondhta. Woh ek description rakhta hai. `click` us description ko chalata hai. Click se pehle library dekhti hai ki element dikhta hai, hilna band kar chuka hai, aur enabled hai. Yeh teen baatein actionability ke naam se jaani jaati hain. Koi true na ho to click retry karta hai, default timeout 30 second tak. True hote hi click padta hai. Selenium ka `findElement` aisa wait nahi karta. Woh usi pal par node maangta hai, aur na mile to `NoSuchElementException` de deta hai. Selenium mein woh wait aap `WebDriverWait` se likhte ho, jaise fee par `Duration.ofSeconds(5)`.
+`page.locator("#login-button")` abhi element nahi dhoondhta. Woh ek description rakhta hai. `click` us description ko chalata hai. Click se pehle library dekhti hai ki element dikhta hai, hilna band kar chuka hai, events leta hai (uske upar kuch nahi hai), aur enabled hai. Yeh baatein actionability ke naam se jaani jaati hain. Koi true na ho to click retry karta hai, default timeout 30 second tak. True hote hi click padta hai. Selenium ka `findElement` aisa wait nahi karta. Woh usi pal par node maangta hai, aur na mile to `NoSuchElementException` de deta hai. Selenium mein woh wait aap `WebDriverWait` se likhte ho, jaise fee par `Duration.ofSeconds(5)`.
 
-Auto-wait isliye default hai taaki har click se pehle `until` copy na karni pade. Timeout 30 second isliye lamba hai taaki dheema page ek chhoti limit par na toote. Fee wali paanch second ki limit chahiye ho to `page.setDefaultTimeout(5000)` alag line hai. Use bina soche har page par mat chhodna, aur use bhool kar slow page ko product ka fail mat kehna. Message yeh batata hai ki locator timeout tak actionable nahi bana.
+Auto-wait isliye default hai taaki har click se pehle `until` copy na karni pade. Timeout 30 second isliye lamba hai taaki dheema page ek chhoti limit par na toote. `page.setDefaultTimeout(5000)` us action timeout ko badalta hai; assertions ka apna timeout hota hai, jo aage aata hai. Use bina soche har page par mat chhodna, aur use bhool kar slow page ko product ka fail mat kehna. Message yeh batata hai ki locator timeout tak actionable nahi bana.
 
 ### hasText bhi retry karta hai
 
-`assertThat` `com.microsoft.playwright.assertions.PlaywrightAssertions` se aata hai. AssertJ ka `assertThat` yahan kaam nahi karega, kyunki uske paas locator ka `hasText` nahi hai. Galat static import compile par alag method dikhata hai. `hasText("Meera")` ek baar padh kar haar nahi maanta. Woh text match hone tak retry karta hai, usi default timeout ke andar. Selenium ka `getText` ek instant padhta hai. Der se aaya hua Meera us instant par Register ya khaali ho sakta hai, isliye Selenium flow mein wait alag se likha jaata tha. Playwright ka assert khud rukta hai.
+`assertThat` `com.microsoft.playwright.assertions.PlaywrightAssertions` se aata hai. AssertJ ka `assertThat` yahan kaam nahi karega, kyunki uske paas locator ka `hasText` nahi hai. Galat static import compile par alag method dikhata hai. `hasText("Meera")` ek baar padh kar haar nahi maanta. Woh text match hone tak retry karta hai, assertion timeout ke andar, jo default mein 5 second hai, 30 second wale action timeout se alag. Selenium ka `getText` ek instant padhta hai. Der se aaya hua Meera us instant par Register ya khaali ho sakta hai, isliye Selenium flow mein wait alag se likha jaata tha. Playwright ka assert khud rukta hai.
 
 Match ho jaaye to `hasText` chup rehta hai. Match na ho to assertion error expected `Meera` aur jo text mila woh dono dikhata hai. Uske baad `textContent` print karna bekaar hai, kyunki exception try se bahar nikal jaati hai aur `close` phir bhi chalta hai. Pass par `textContent` wahi `Meera` deta hai jo assert ne maan liya.
 
@@ -51,7 +51,7 @@ Is class mein Selenium ka `WebDriverWait` nahi hai. Dono ko ek method mein jodog
 | Kya hai | Click aur assert ke andar ka wait | `WebDriverWait` jo aap likhte ho |
 | Syntax | `page.locator("#login-button").click()` | `new WebDriverWait(driver, Duration.ofSeconds(5))` |
 | Kab use karo | Jab action khud rukna chahiye | Jab condition ka naam, jaise fee ki visibility, likhna ho |
-| Speed ya memory | True hote hi aage, default timeout 30s | Aapka timeout, fee par 5s, poll 500ms |
+| Speed ya memory | True hote hi aage; action timeout 30s, assertion timeout 5s | Aapka timeout, fee par 5s, poll 500ms |
 | Common pitfall | Slow page ko 30s se pehle fail samajhna | `findElement` bina wait ke, late element par exception |
 
 Is login flow ke liye Playwright locator chuno, kyunki `click` aur `hasText` dono tab tak rukte hain jab tak button taiyaar na ho aur text Meera na ho. Selenium ka explicit wait tab rakho jab suite pehle se Selenium par ho aur condition ko naam se likhna ho.
@@ -126,7 +126,7 @@ Agle chapter mein Framework Shape aayega, jahan pages, tests, data, aur config a
 1. `click` element ko usi pal kyun nahi maangta?
 
 :::answer
-`page.locator("#login-button")` description hai. `click` use tab chalata hai jab element dikhe, hilna band ho, aur enabled ho. Koi baat missing ho to click 30 second tak retry karta hai. Selenium ka `findElement` aisa nahi karta. Woh usi pal par node maangta hai. Playwright ka wait action ke andar hai.
+`page.locator("#login-button")` description hai. `click` use tab chalata hai jab element dikhe, hilna band ho, events le, aur enabled ho. Koi baat missing ho to click 30 second tak retry karta hai. Selenium ka `findElement` aisa nahi karta. Woh usi pal par node maangta hai. Playwright ka wait action ke andar hai.
 :::
 
 2. `hasText` aur Selenium ka `getText` farak kya rakhte hain?
@@ -140,7 +140,7 @@ Agle chapter mein Framework Shape aayega, jahan pages, tests, data, aur config a
 :::qa
 Playwright ka auto-wait kya karta hai?
 ---
-`page.locator("#login-button").click()` click se pehle dekhta hai ki element dikhta hai, stable hai, aur enabled hai. Condition true hote hi click padta hai. True na ho to default timeout 30 second tak retry hota hai. Aap alag `WebDriverWait` nahi likhte. Locator action tak description rehta hai, turant ka element nahi.
+`page.locator("#login-button").click()` click se pehle dekhta hai ki element dikhta hai, stable hai, events leta hai, aur enabled hai. Condition true hote hi click padta hai. True na ho to default timeout 30 second tak retry hota hai. Aap alag `WebDriverWait` nahi likhte. Locator action tak description rehta hai, turant ka element nahi.
 :::
 
 :::qa

@@ -32,7 +32,7 @@ The page object had hidden these steps inside `signIn`. The flow chapter opens t
 
 ### getText reads what is visible
 
-`driver.findElement(By.id("name")).getText()` returns the element's visible text. The value typed into an input is not what sits here. That value comes from `getAttribute("value")`, and this flow is not that read. After the click the page shows the name as text, so `getText` is the right read. When Meera is shown, the string is `Meera`. When Register is shown, the string is `Register`. Both are the product's text. The test does not guess.
+`driver.findElement(By.id("name")).getText()` returns the element's visible text. The value typed into an input is not what sits here. That value comes from `getDomProperty("value")`, and this flow is not that read. After the click the page shows the name as text, so `getText` is the right read. When Meera is shown, the string is `Meera`. When Register is shown, the string is `Register`. Both are the product's text. The test does not guess.
 
 `assertEquals("Meera", shown)` takes the expected value first and the actual value second. Reverse them and the message reads backwards too. On a failure JUnit 5 throws `org.opentest4j.AssertionFailedError`. The message looks like `expected: <Meera> but was: <Register>` when the actual text is Register. On a pass there is no exception, and the next line `System.out.println(shown)` prints `Meera`. On a failure println never runs, because the exception leaves the method before it.
 
@@ -40,7 +40,7 @@ The page object had hidden these steps inside `signIn`. The flow chapter opens t
 
 If `assertEquals` throws, the rest of `try` is skipped. `finally` still runs, so `driver.quit()` ends the session on a failure too. If you write `quit` after println, and not in `finally`, the Register run leaves the process up. The next class can read the old window. The end of the flow is clean only when both the pass and the fail reach `quit`.
 
-One `driver` covers the whole class. Do not build a second `ChromeDriver` in the middle. A new driver is a new window, and the click in the first window will not match the text in the second. `getCurrentUrl` is not this flow's assert. The URL can be right while the text is Register, and the check should still fail, because the user reads the name, not the URL.
+If the name arrives through an API call after the click, wait for its visibility with `WebDriverWait` (previous waits chapter) before `getText`; this lesson page shows it at once. One `driver` covers the whole class. Do not build a second `ChromeDriver` in the middle. A new driver is a new window, and the click in the first window will not match the text in the second. `getCurrentUrl` is not this flow's assert. The URL can be right while the text is Register, and the check should still fail, because the user reads the name, not the URL.
 
 ### A pass is one line, a fail is an exception
 

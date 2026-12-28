@@ -2,7 +2,7 @@
 title: "HTTP for Testers"
 slug: http-for-testers
 section: api-testing
-description: "HTTP response mein status code aur body hote hain. 2xx accept hai, 4xx client reject hai, aur 5xx server fail hai."
+description: "HTTP response mein status code, headers, aur body hote hain. 2xx accept hai, 4xx client reject hai, aur 5xx server fail hai."
 tags: ["http", "status"]
 code: java
 template: concept
@@ -18,13 +18,13 @@ Card desk id 1 pe card deta hai, aur id 9 pe sirf naam padhne se pata nahi chalt
 
 ## Definition
 
-HTTP response woh jawab hai jo request ke baad aata hai. Uske do hisse hain: status code aur body. Status code ek number hai. Body uske saath ka text hai, jaise card ka naam. English mein inhe status code aur body kehte hain. Pehla digit family batata hai. 2xx ka matlab server ne request accept kar li. 4xx ka matlab client ne woh cheez bheji jise server reject karta hai. 5xx ka matlab server fail hua. Chhota example: id 1 list mein hai to status 200 hai. Id 9 missing hai to status 404 hai. Naam blank hai to status 400 hai. Yeh page yeh numbers method se print karti hai. Koi socket nahi khulta.
+HTTP response woh jawab hai jo request ke baad aata hai. Uske teen hisse hain: status code, headers, aur body. Status code ek number hai. Headers metadata ki lines hain, jaise `Content-Type`. Body uske saath ka data hai, jaise card ka naam. English mein inhe status code, headers, aur body kehte hain. Is chapter mein status aur body check hote hain. Pehla digit family batata hai. 2xx ka matlab server ne request accept kar li. 4xx ka matlab client ne woh cheez bheji jise server reject karta hai. 5xx ka matlab server fail hua. Chhota example: id 1 list mein hai to status 200 hai. Id 9 missing hai to status 404 hai. Naam blank hai to status 400 hai. Yeh page yeh numbers method se print karti hai. Koi socket nahi khulta.
 
 ## How it works
 
-### Response ke do hisse
+### Response ke teen hisse
 
-Response request ke baad ka jawab hai. Status code number hai. Body us number ke saath ka text hai, jaise card ka naam. Tester aksar body pe ruk jaata hai, kyunki naam dikhta hai aur number chhota lagta hai. Wajah ulti hai. Number pehle isliye aata hai kyunki woh stable rehta hai. Body lambi ho sakti hai, aur fields ka order badal sakta hai. Id 1 list mein hai to status 200 hai. Id 9 list mein nahi hai to status 404 hai. Dono cases mein body khali ho sakti hai. Sirf body padhoge to dono jawab ek jaise dikhenge. Status batata hai ki server ne request accept ki, client ki cheez reject ki, ya khud fail hua. Report isliye number se shuru hoti hai.
+Response request ke baad ka jawab hai. Status code number hai. Headers metadata ki lines hain. Body us number ke saath ka data hai, jaise card ka naam. Tester aksar body pe ruk jaata hai, kyunki naam dikhta hai aur number chhota lagta hai. Wajah ulti hai. Number pehle isliye aata hai kyunki woh stable rehta hai. Body lambi ho sakti hai, aur fields ka order badal sakta hai. Id 1 list mein hai to status 200 hai. Id 9 list mein nahi hai to status 404 hai. Dono cases mein body khali ho sakti hai. Sirf body padhoge to dono jawab ek jaise dikhenge. Status batata hai ki server ne request accept ki, client ki cheez reject ki, ya khud fail hua. Report isliye number se shuru hoti hai.
 
 Sirf 200 ko accept mat samjho. 200 se 299 tak 2xx hai. Pehla digit 2 ho to server ne request accept kar li. Is page ka found card 200 use karta hai, kyunki card pehle se list mein hai. Family group hai. Ticket ko exact number bhi chahiye, kyunki group ke andar galtiyan alag ho sakti hain. Accept ka matlab yeh bhi nahi ki body ka har field wahi hai jo aapne socha tha. Server ne form ko toota hua nahi maana, aur khud crash bhi nahi hua.
 
@@ -45,7 +45,9 @@ curl -i https://example.com/cards/1
 ```
 
 ```output
-HTTP/1.1 200
+HTTP/1.1 200 OK
+Content-Type: application/json
+
 {"name":"Meera"}
 ```
 
@@ -134,7 +136,7 @@ Id 9 list mein nahi hai, isliye 404 print hota hai. Khaali naam blank hai, isliy
 
 ## Summary
 
-- **Do hisse.** Response mein status code aur body hote hain, aur report number se shuru hoti hai.
+- **Teen hisse.** Response mein status code, headers, aur body hote hain, aur report number se shuru hoti hai.
 - **2xx.** Pehla digit 2 hai to server ne request accept kar li, chahe body ka har field baad mein alag sawal ho.
 - **4xx.** Client ne woh bheja jise server reject karta hai. Missing id 404 hai, blank naam 400 hai.
 - **5xx.** Server khud fail hua. Sahi request ko 400 mat kaho, warna developer form pe chala jaata hai.
@@ -159,9 +161,9 @@ Khaali naam blank hai. Client ne field bheji jisme letters nahi hain, isliye ser
 ## Interview Q&A
 
 :::qa
-HTTP response ke do hisse kya hain?
+HTTP response ke teen hisse kya hain?
 ---
-HTTP response ka status code ek number hai, aur body uske saath ka text hai, jaise card ka naam. Number pehle isliye aata hai kyunki woh stable rehta hai aur body ka order badal sakta hai. Report status se shuru hoti hai. Sirf body padhoge to found card aur missing id ek jaise dikhenge.
+HTTP response ka status code ek number hai, headers metadata ki lines hain, aur body uske saath ka data hai, jaise card ka naam. Number pehle isliye aata hai kyunki woh stable rehta hai aur body ka order badal sakta hai. Report status se shuru hoti hai. Sirf body padhoge to found card aur missing id ek jaise dikhenge.
 :::
 
 :::qa

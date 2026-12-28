@@ -38,7 +38,7 @@ Yahan do alag invalid classes isliye hain kyunki fail hone ki wajah alag hai: `-
 
 ### Class kab toote
 
-Agar ek class ke andar koi doosra rule chhupa ho to us class ko todna padta hai. Maan lo `1` se `100` valid hai, par `80` se upar extra confirmation maanga jaata hai—ab `1` se `79` aur `80` se `100` ke saath system alag behave karta hai, isliye do alag valid classes aur do alag representatives banenge. Yeh split hamesha requirement ke hisaab se karo, andaze se nahi; agar extra confirmation requirement mein nahi hai, to ek hi valid class kaafi hai.
+Agar ek class ke andar koi doosra rule chhupa ho to us class ko todna padta hai. Maan lo `1` se `100` valid hai, par `80` se upar extra confirmation maanga jaata hai—ab `1` se `80` aur `81` se `100` ke saath system alag behave karta hai, isliye do alag valid classes aur do alag representatives banenge. Yeh split hamesha requirement ke hisaab se karo, andaze se nahi; agar extra confirmation requirement mein nahi hai, to ek hi valid class kaafi hai.
 
 Boundary aur class ek hi cheez ke do naam nahi hain, aur ek achhi test suite mein dono rehte hain. Boundary (`1`, `100`) comparison sign ko edge pe prove karti hai, jabki class representative (`40`) ek run mein poore beech ke set ko cover karta hai. Sirf edge check karoge to beech ka koi rule chhoot sakta hai, aur sirf `40` check karoge to edge pe off-by-one bug chhup sakta hai.
 

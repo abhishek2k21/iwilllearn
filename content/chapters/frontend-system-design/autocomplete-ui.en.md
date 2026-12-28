@@ -8,7 +8,7 @@ tags: [autocomplete, debounce, stale, keyboard]
 interview:
   prompt: "Design search autocomplete for a catalogue with 50 ms keystrokes and a 300 ms API. In 90 seconds: debounce, cancellation, stale responses, keyboard use, and what you show while loading or empty?"
   junior: "We call the API on every keypress after a small debounce and show results in a dropdown. If response is slow, user can wait or type again."
-  senior: "I debounce around 200 ms, trim and skip empty queries, and tag each request with a sequence id plus AbortController so a slow earlier response can never overwrite newer results. The listbox keeps aria-activedescendant in sync for arrow keys, and loading, empty, and error are distinct states. Trade-off: longer debounce cuts server load but feels laggy, so I cache recent queries and cap suggestions at about 8."
+  senior: "I debounce around 200 ms, trim and skip empty queries, and tag each request with a sequence id plus AbortController so a slow earlier response can never overwrite newer results. The combobox input carries aria-activedescendant pointing into the listbox for arrow keys, and loading, empty, and error are distinct states. Trade-off: longer debounce cuts server load but feels laggy, so I cache recent queries and cap suggestions at about 8."
 ---
 
 ## Introduction
@@ -110,7 +110,7 @@ closed
 
 ### 3.2 Announce
 
-Give the picture a name before you touch the tools. The name is A status. Tell assistive tech how many hits arrived and which one is active. Loading is not a result. Google Maps can announce three places, then the active name as arrows move. The listbox role and the active option belong together. A plain div list is not enough. Do not steal arrow keys from the input until the list is open. When you speak, keep the count separate from loading.
+Give the picture a name before you touch the tools. The name is A status. Tell assistive tech how many hits arrived and which one is active. Loading is not a result. Google Maps can announce three places, then the active name as arrows move. aria-activedescendant sits on the input and points at the active option. A plain div list is not enough. Do not steal arrow keys from the input until the list is open. When you speak, keep the count separate from loading.
 
 Say the trap out loud so you can hear it. The list is a div of clicks, so arrows do nothing and there is no name. The control was not a list the keyboard could use. Use a list with names, an active index, and escape to close. A Google Maps suggestion should be reachable without a pointer. The list has names and a keyboard path. Loading is not a hit.
 

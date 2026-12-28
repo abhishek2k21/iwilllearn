@@ -35,9 +35,9 @@ Say the trap out loud so you can hear it. Every scroll event fires a request, so
 
 ### 2.1 A cursor
 
-One case you can retell is enough to show that you understand The response. The response is items plus an optional next cursor. Null rows are an error. No rows and no cursor on the first page is empty. No cursor after rows is the end. LinkedIn prints stale, ok:2:c3, and empty. An offset skips or repeats posts when a new post is inserted at the top. The cursor is opaque. The client stores it and sends it back. It does not parse it. When you speak, keep a cursor separate from an offset.
+One case you can retell is enough to show that you understand The response. The response is items plus an optional next cursor. Null rows are an error. No rows and no cursor on the first page is empty. No cursor after rows is the end. LinkedIn prints stale, ok:2:c3, and empty. An offset repeats a post when a new post is inserted at the top, and can skip one after a deletion. The cursor is opaque. The client stores it and sends it back. It does not parse it. When you speak, keep a cursor separate from an offset.
 
-Write the wrong move down, then replace it. The client uses page=2 after a new post lands, so one post is skipped. The offset assumed the list did not change. Ask for the next cursor the server returned. A LinkedIn feed should not skip a post because someone published above it. The API returns items and a next cursor. I do not page by offset.
+Write the wrong move down, then replace it. The client uses page=2 after a new post lands, so the last post of page one repeats. The offset assumed the list did not change. Ask for the next cursor the server returned. A LinkedIn feed should not repeat a post because someone published above it. The API returns items and a next cursor. I do not page by offset.
 
 This file is plain Node. An older request is stale. A new page is ok when a next cursor exists. Empty rows and no cursor are empty. The comment states the compile-time idea, and the print is the runtime result, so match the two.
 
@@ -146,7 +146,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. Requirements.** The requirements is the idea to name first. The feed must load the next page, stop at the end, show empty, show error, and ignore a stale request. Rows must not duplicate. A LinkedIn home feed is the picture: posts append, then they stop. Say these cases before you name a library. A fast scroll can overlap two requests. That is part of the requirement, not a surprise. When you speak, keep the next page separate from the end.
-- **2. The API.** One case you can retell is enough to show that you understand The response. The response is items plus an optional next cursor. Null rows are an error. No rows and no cursor on the first page is empty. No cursor after rows is the end. LinkedIn prints stale, ok:2:c3, and empty. An offset skips or repeats posts when a new post is inserted at the top. The cursor is opaque. The client stores it and sends it back. It does not parse it. When you speak, keep a cursor separate from an offset.
+- **2. The API.** One case you can retell is enough to show that you understand The response. The response is items plus an optional next cursor. Null rows are an error. No rows and no cursor on the first page is empty. No cursor after rows is the end. LinkedIn prints stale, ok:2:c3, and empty. An offset repeats a post when a new post is inserted at the top, and can skip one after a deletion. The cursor is opaque. The client stores it and sends it back. It does not parse it. When you speak, keep a cursor separate from an offset.
 - **3. Client state.** The view state is the idea to name first. Status plus count picks the screen: loading, error, error-keep, empty, or ready. Empty is a successful page with no items. LinkedIn prints loading, error-keep, and empty. Do not show an empty illustration while the first request is still loading. error-keep leaves the posts on screen and puts retry under the list. When you speak, keep empty separate from error.
 - **4. Edges.** One case you can retell is enough to show that you understand A stale response. A stale response is any reply whose id is not latest. Drop it whether it is data or an error. LinkedIn drops the first id once the second request has started. Compare ids. Do not compare arrival time alone if you already stored the latest id. A filter change should bump the id and clear items, or you will append the new filter under the old posts. When you speak, keep the latest id separate from a late reply.
 - **5. Edge.** A fast scroll can send two requests at once.
@@ -206,7 +206,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 :::answer
 **Answer:** Count 0 with error is a full-screen error. Error with a count keeps the old rows and shows retry below. Count 0 ready is empty.
 
-1. loading is an empty screen.
+1. loading is still waiting at count 0.
 2. error-keep keeps the rows.
 3. ok with 0 is empty.
 
@@ -266,7 +266,7 @@ Name the edge as well. A stale error should not turn the latest page into an err
 :::qa
 Why is the first failure not the same as a failure in the middle?
 ---
-The direct answer is this. Count 0 with error is a full-screen error. Error with a count keeps the old rows and shows retry below. Count 0 ready is empty. loading is an empty screen. A small LinkedIn scene makes the point concrete. error-keep keeps the rows. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. Count 0 with error is a full-screen error. Error with a count keeps the old rows and shows retry below. Count 0 ready is empty. loading is still waiting at count 0. A small LinkedIn scene makes the point concrete. error-keep keeps the rows. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. Do not call empty an error. It matters because a later review gets stuck on this part. ok with 0 is empty. If that part is missing, the happy path still sounds fine and the review fails later. When the first page fails, show retry. When a later page fails, keep the list.
 :::

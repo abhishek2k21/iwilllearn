@@ -34,7 +34,7 @@ Use `priority` to mirror a natural reading or flow order (such as home before ca
 
 ### A JUnit tag does not set an order
 
-In JUnit 5, `@Tag("smoke")` serves as a selection label that Maven Surefire can also filter by group, but it deliberately does not assign a priority number because JUnit keeps tests order-independent. Also watch out for assertion argument order when switching between frameworks: TestNG's `Assert.assertEquals(actual, expected)` puts the **actual** value first (`Assert.assertEquals(statusOf("home"), 200)`), whereas JUnit's `assertEquals(expected, actual)` puts the **expected** value first—mixing them up flips failure messages backward.
+In JUnit 5, `@Tag("smoke")` serves as a selection label that Maven Surefire can also filter by group, but the tag itself assigns no order. JUnit has a separate `@Order` with `@TestMethodOrder` for the rare ordered flow; a tag is not that number. Also watch out for assertion argument order when switching between frameworks: TestNG's `Assert.assertEquals(actual, expected)` puts the **actual** value first (`Assert.assertEquals(statusOf("home"), 200)`), whereas JUnit's `assertEquals(expected, actual)` puts the **expected** value first—mixing them up flips failure messages backward.
 
 | | TestNG @Test | JUnit @Tag |
 | --- | --- | --- |
@@ -152,7 +152,7 @@ priority is the order number. 1 runs before 2. groups is the name of the selecti
 2. Why is JUnit `@Tag("smoke")` not a TestNG priority?
 
 :::answer
-A tag is only a label for a subset. JUnit does not give a method an order number, because tests should stay independent. You write a TestNG priority when the product order is real. A tag lets you select smoke. It does not run home before the card. The assert order is also different: JUnit keeps expected first.
+A tag is only a label for a subset; it carries no order number. JUnit orders methods only when you separately add @Order with @TestMethodOrder, which independent tests should not need. A tag lets you select smoke. It does not run home before the card. The assert order is also different: JUnit keeps expected first.
 :::
 
 ## Interview Q&A
@@ -166,7 +166,7 @@ priority is an order number. The smaller number runs first, so homeStatus at pri
 :::qa
 Where does JUnit @Tag match a TestNG group, and where does it not?
 ---
-Both are names for a selection. @Tag("smoke") puts a method in the smoke subset, the way groups = "smoke" does. JUnit does not build an order from that tag. TestNG priority is a separate number that asks for an order. Write an order when the product order is real. Do not stand a fact on that number, because the other method keeps its own data.
+Both are names for a selection. @Tag("smoke") puts a method in the smoke subset, the way groups = "smoke" does. JUnit does not build an order from that tag; its separate @Order mechanism is not the tag. TestNG priority is a separate number that asks for an order. Write an order when the product order is real. Do not stand a fact on that number, because the other method keeps its own data.
 :::
 
 :::qa

@@ -8,7 +8,7 @@ tags: [autocomplete, debounce, stale, keyboard]
 interview:
   prompt: "Design search autocomplete for a catalogue with 50 ms keystrokes and a 300 ms API. In 90 seconds: debounce, cancellation, stale responses, keyboard use, and what you show while loading or empty?"
   junior: "We call the API on every keypress after a small debounce and show results in a dropdown. If response is slow, user can wait or type again."
-  senior: "I debounce around 200 ms, trim and skip empty queries, and tag each request with a sequence id plus AbortController so a slow earlier response can never overwrite newer results. The listbox keeps aria-activedescendant in sync for arrow keys, and loading, empty, and error are distinct states. Trade-off: longer debounce cuts server load but feels laggy, so I cache recent queries and cap suggestions at about 8."
+  senior: "I debounce around 200 ms, trim and skip empty queries, and tag each request with a sequence id plus AbortController so a slow earlier response can never overwrite newer results. The combobox input carries aria-activedescendant pointing into the listbox for arrow keys, and loading, empty, and error are distinct states. Trade-off: longer debounce cuts server load but feels laggy, so I cache recent queries and cap suggestions at about 8."
 ---
 
 ## Introduction
@@ -110,7 +110,7 @@ closed
 
 ### 3.2 Announce
 
-Tools se pehle picture ka naam lo. Naam A status hai. Assistive tech ko batao kitni hits aayi aur kaun active hai. Loading result nahi hai. Google Maps teen places announce kar sakta hai, phir arrows pe active naam. Listbox role aur active option saath rehte hain. Plain div list kaafi nahi. Jab tak list khuli na ho, input se arrow keys mat chheeno. Bolte waqt count ko loading se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam A status hai. Assistive tech ko batao kitni hits aayi aur kaun active hai. Loading result nahi hai. Google Maps teen places announce kar sakta hai, phir arrows pe active naam. aria-activedescendant input pe rehta hai aur active option ko point karta hai. Plain div list kaafi nahi. Jab tak list khuli na ho, input se arrow keys mat chheeno. Bolte waqt count ko loading se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. List clicks ka div hai, isliye arrows kuch nahi karte aur naam nahi hai. Control aisi list nahi thi jise keyboard use kar sake. Names wali list use karo, active index ke saath, aur escape se band karo. Google Maps suggestion pointer ke bina pahunchne layak honi chahiye. List ke naam hain aur keyboard path hai. Loading hit nahi hai.
 

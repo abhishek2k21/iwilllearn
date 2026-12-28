@@ -20,7 +20,7 @@ Naam pehle bol doge to aap ek server ko blame kar dete ho, aur signal abhi table
 
 Bottleneck woh hissa hai jis pe baaki system wait karta hai. Aap pehle signal padhte ho, phir part ka naam rakhte ho. Aap server guess nahi karte. English mein is hisse ko bottleneck kehte hain. Signal woh badlaav hai jo result row dikhati hai, jaise p95 up ya errors up.
 
-Chhota example: signal `p95-up` ke saath part `db` hai. Signal `errors-up` ke saath part `pool` hai. Yeh lesson pairs hain. Aap inhe real run pe baad mein confirm karoge. Yeh page sirf order sikhata hai.
+Chhota example: signal `p95-up` pe `db` pehla part hai jo check karte ho. Signal `errors-up` pe `pool` pehla part hai jo check karte ho. Yeh lesson hypotheses hain, conclusions nahi: bhara pool queue ki wajah se p95 bhi badhata hai, aur fail hoti database errors bhi badhati hai. Aap inhe real run pe baad mein confirm karoge. Yeh page sirf order sikhata hai.
 
 ## How it works
 
@@ -34,7 +34,7 @@ Is lesson ka pehla pair signal `p95-up` aur part `db` hai. Database woh jagah ha
 
 ### errors-up aur pool
 
-Doosra pair signal `errors-up` aur part `pool` hai. Pool woh seats hain jo connection ke liye rakhi jaati hain. Seats khatam hon to nayi request error paa sakti hai, jabki CPU theek dikhe. Isliye errors up is lesson mein pool ki taraf ishara karta hai. Yeh phir bhi lesson pair hai. Aap yeh nahi jaante ki kisi company ka pool chhota hai. Aap sirf reading order practice kar rahe ho. Errors up ko database guess se mat badlo, aur p95 up ko pool guess se mat badlo, is page ke pairs mein. Signal decide karta hai kaun sa naam aage aayega. Confirm real run pe hoga.
+Doosra pair signal `errors-up` aur part `pool` hai. Pool woh seats hain jo connection ke liye rakhi jaati hain. Seats khatam hon to nayi request pehle queue mein wait karti hai, jisse p95 badhta hai, aur wait timeout ho to errors aate hain, jabki CPU theek dikhe. Isliye errors up is lesson mein pool ki taraf ishara karta hai. Yeh phir bhi lesson pair hai. Aap yeh nahi jaante ki kisi company ka pool chhota hai. Aap sirf reading order practice kar rahe ho. Pair ko saboot mat samjho. Signal decide karta hai ki pehle kaun sa part check karoge; part ka apna metric, jaise pool waiters ya query time, decide karta hai ki naam bachega ya nahi. Confirm real run pe hoga.
 
 ### Do lines, ek word nahi
 
@@ -77,14 +77,14 @@ Woh guess hai. Part ka naam signal ke bina table se nahi aaya. Is page ka order 
 - Har slow tail ko database keh dena. Is page pe woh ek lesson pair hai.
 - Errors up ko p95 up ka hi naam de dena. Dono signals alag hain.
 - Lesson pair ko kisi company ka incident keh dena. Confirm baad ke real run pe hoga.
-- CPU theek hai isliye pool ko chhod dena. Errors up is lesson mein pool ki taraf ishara karta hai.
+- CPU theek hai isliye pool ko chhod dena, ya part ke apne metric ke bina pehle check ko diagnosis keh dena.
 
 ## Summary
 
 - **Bottleneck.** Woh hissa hai jis pe baaki wait karte hain. Naam signal ke baad aata hai.
 - **Order.** Pehle signal, phir part. Server guess is page ka pehla step nahi hai.
-- **p95-up.** Is lesson mein part `db` hai. Yeh diagnosis nahi, reading pair hai.
-- **errors-up.** Is lesson mein part `pool` hai. Fails aur slow tail alag signals hain.
+- **p95-up.** Is lesson mein `db` pehla check hai. Yeh hypothesis hai, diagnosis nahi.
+- **errors-up.** Is lesson mein `pool` pehla check hai. Fails aur slow tail alag signals hain.
 - **Confirm later.** Real run pe aap pair ko confirm karoge. Yeh page sirf order sikhata hai.
 
 Agla course Testing in CI/CD hai. Wahan aap suite ko ek stage mein chalana seekhoge, aur Jenkins is build mein start nahi hoga.
@@ -118,9 +118,9 @@ Naam signal ke bina ek guess hai. Guess galat part pe time le jaata hai. Order y
 :::
 
 :::qa
-p95-up ko pool se kyun nahi jodte, is lesson mein?
+Kya p95-up pool se bhi aa sakta hai?
 ---
-Is page pe p95-up ka pair db hai, kyunki tail wait ko dikhati hai aur lesson us wait ko database se jodta hai. errors-up ka pair pool hai, kyunki fails seats khatam hone pe aa sakte hain. Signals ko aapas mein mat badlo. Yeh diagnosis nahi hai. Confirm real run pe hoga.
+Haan. Pool ki seats khatam hon to requests queue mein lagti hain aur errors se pehle p95 badhta hai, aur fail hoti database errors bhi badhati hai. Is page pe db sirf p95-up ka pehla check hai aur pool errors-up ka pehla check. Part ka apna metric real run pe guess ko confirm ya reject karta hai.
 :::
 
 :::qa

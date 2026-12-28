@@ -2,7 +2,7 @@
 title: "Test Data"
 slug: test-data
 section: api-testing
-description: "Test data is the row REST Assured brings itself. The second test does not read the first test's id, because each row is its own card."
+description: "Test data is the row JUnit `@CsvSource` gives each call. The second test does not read the first test's id, because each row is its own card."
 tags: ["test-data", "csvsource"]
 code: none
 template: concept
@@ -20,7 +20,7 @@ On one shared id the first test creates a card and the second test reads that sa
 
 Test data is the row the check compares. The English term is test data. Each case brings its own row. A shared id makes the next case depend on the first case.
 
-On this page `@CsvSource` supplies two rows. The first row is id 1, name Meera, and fee 40. The second row is id 2, name Asha, and fee 50. REST Assured reads `/cards/` plus that id on every row. The second test does not pull an id out of the first test's response. A small example: two cards, two calls, and no static id.
+On this page `@CsvSource` supplies two rows, and both cards are assumed to already exist on the server; in a real suite each test creates its own card and cleans up, so a change in seed data does not break it. The first row is id 1, name Meera, and fee 40. The second row is id 2, name Asha, and fee 50. REST Assured reads `/cards/` plus that id on every row. The second test does not pull an id out of the first test's response. A small example: two cards, two calls, and no static id.
 
 ## How it works
 
@@ -28,7 +28,7 @@ On this page `@CsvSource` supplies two rows. The first row is id 1, name Meera, 
 
 `@ParameterizedTest` runs the method once per row. `@CsvSource` keeps those rows as text. `"1, Meera, 40"` is the first row. `"2, Asha, 50"` is the second row. JUnit splits the columns into `int id`, `String name`, and `int fee`. Inside the method, `get("/cards/" + id)` asks for that row's card. `body("name", equalTo(name))` asks for that row's name. `body("fee", equalTo(fee))` asks for that row's fee.
 
-The arguments exist because the expected value is inside the same call. Change the order of the rows and each call still checks its own card. The first row does not touch the second. Id 2 never reads the body of id 1. That independence stops the flake. A shared field does the opposite. The first test writes the id into a static field. The second test reads that static field. If the first test never ran, the static is 0 or it still holds the value from the previous run. The GET goes to the wrong path.
+The arguments exist because the expected value is inside the same call. Change the order of the rows and each call still checks its own card. The first row does not touch the second. Id 2 never reads the body of id 1. That independence stops the flake. A shared field does the opposite. The first test writes the id into a static field. The second test reads that static field. If the first test never ran, the static is 0; if the same JVM is reused it can also hold an old value, which a fresh JVM in a new run would not. The GET goes to the wrong path.
 
 ### Why the second test must not read the first test's id
 
@@ -150,7 +150,7 @@ The path is `/cards/2`, because the id is 2. The name is Asha and the fee is 50.
 2. `savedId` comes from the first test and the second test reads it. What does the second test get wrong when it runs alone?
 
 :::answer
-It has no id of its own. The static can be 0, or it can hold a value from an old run. The GET asks for the wrong card. Expected Asha can still meet Meera from the first card, or the path can break. A row brings its own id, so this dependency is not wanted.
+It has no id of its own. The static can be 0, or it can hold an old value when the same JVM is reused. The GET asks for the wrong card. Expected Asha can still meet Meera from the first card, or the path can break. A row brings its own id, so this dependency is not wanted.
 :::
 
 ## Interview Q&A

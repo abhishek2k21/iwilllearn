@@ -8,7 +8,7 @@ tags: [react, lifting-state, props, shared]
 interview:
   prompt: "A temperature input in Celsius and one in Fahrenheit must stay in sync, and a sibling shows a boiling warning. In 90 seconds: where does state live, and what do you store versus derive?"
   junior: "We keep state in parent component and pass value and setter to both children as props, so both inputs show same updated value always."
-  senior: "The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source, say Celsius text, and derive Fahrenheit and the warning during render instead of storing three copies that can disagree. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further."
+  senior: "The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source—{value, scale} for the field last edited—and derive the other temperature and the warning during render, instead of storing three copies that can disagree or reformatting the field being typed in. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further."
 ---
 
 ## Introduction
@@ -53,7 +53,7 @@ pickup:Airport
 
 ### 1.2 Setter prop
 
-Parent `setPickup` ko prop ke roop mein neeche bhejta hai, aur child agli jagah ke saath use call karta hai jabki state variable parent ke paas rehta hai. Rider ke type karne par Uber text field us setter prop ko call karta hai, aur map bilkul wahi `pickup` padhta hai. State lift karna props ki jagah nahi leta—yeh bas tay karta hai ki state ka maalik kaun hai.
+Parent ek callback prop ke roop mein neeche bhejta hai—raw setter ki jagah `onPickupChange` jaisa named wrapper behtar hai, taaki child updater function ya galat shape na bhej sake—aur child agli jagah ke saath use call karta hai jabki state variable parent ke paas rehta hai. Rider ke type karne par Uber text field us setter prop ko call karta hai, aur map bilkul wahi `pickup` padhta hai. State lift karna props ki jagah nahi leta—yeh bas tay karta hai ki state ka maalik kaun hai.
 
 Child mein parent ke setter prop ke saath ya uski jagah local `setState` call karne se bacho. Local update sibling components tak kabhi nahi pahunchta—kisi bhi shared field ke liye hamesha parent ka setter prop call karo taaki Uber form aur map dono sync mein rahein.
 
@@ -100,13 +100,13 @@ Code review mein aise `useEffect` hata do jo har change ke baad `pickup` ko ek a
 
 State ko sirf un children ke sabse nazdeek common parent tak lift karo jinhe uski zaroorat ho; usse upar le jane se faltu re-renders badh jaate hain. Agar sirf map aur form ko `pickup` chahiye, to woh app root ki bajaye Uber trip screen mein rehna chahiye. Ek ya do level neeche props bhejna bilkul normal hai, jabki Context un values ke liye hai jinhe kai door ki branches padhti hain.
 
-Pehle hi din har state ko root `App` component mein mat daal do, warna ek form mein ek keystroke par poora component tree re-render hoga. Local shuru karo, aur sabse nazdeek parent tak tabhi lift karo jab doosre child ko sach mein us value ki zaroorat ho.
+Pehle hi din har state ko root `App` component mein mat daal do, warna ek keystroke par woh poora subtree re-render hoga jab tak memoisation ya composition kuch hisso ko bail out na kare. Local shuru karo, aur sabse nazdeek parent tak tabhi lift karo jab doosre child ko sach mein us value ki zaroorat ho.
 
 ### 3.2 Drilling
 
 Prop drilling ka matlab hai kisi prop ko beech ke aise components se guzarna jo khud use use nahi karte, sirf kisi gehre child tak pahunchane ke liye. Uber `setPickup` ko ek layout wrapper se guzar sakta hai jo sirf form ko position karta hai, aur ek-do extra hops bilkul theek hain—thode se explicit props aksar Context se zyada saaf hote hain (Context agle chapter mein hai).
 
-Sirf ek `pickup` ko do siblings ke beech share karne ke liye Context mat lagao jab unka paas wala parent dono ko dekh sakta ho. Context explicit data flow chhupa deta hai—chhote hops ke liye props pass karo, aur Context tab use karo jab kai door ke readers ko wahi value chahiye ho.
+Sirf ek `pickup` ko do siblings ke beech share karne ke liye Context mat lagao jab unka paas wala parent dono ko dekh sakta ho. Context explicit data flow chhupa deta hai aur value badalne par har consumer ko re-render karta hai—chhote hops ke liye props pass karo, aur Context tab use karo jab kai door ke readers ko wahi value chahiye ho.
 
 ## 4. Kaise bolein
 
@@ -205,7 +205,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Pickup do widgets mein shared hai.
 3. Extra lift parent ko bhari banata hai.
 
-**Edges:** Sab state parent mein rakhna har keystroke pe bada tree render kar sakta hai.
+**Edges:** Sab state parent mein rakhna har keystroke pe bada subtree render kar sakta hai.
 :::
 
 6. Derived value state kyun nahi?
@@ -263,7 +263,7 @@ Har input ko parent mein kyun nahi uthate?
 ---
 Seedha jawab yeh hai. Jo value kisi aur ko nahi chahiye use local rakho, lift sirf shared value ke liye hai. Ek dropdown ka khula hona local ho sakta hai. Uber jaisa chhota scene yeh point pakad leta hai. Pickup do widgets mein shared hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Sab state parent mein rakhna har keystroke pe bada tree render kar sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Extra lift parent ko bhari banata hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf yeh component padhe, useState yahin rakho.
+Edge bhi bolo. Sab state parent mein rakhna har keystroke pe bada subtree render kar sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Extra lift parent ko bhari banata hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf yeh component padhe, useState yahin rakho.
 :::
 
 :::qa

@@ -3,7 +3,7 @@ title: Performance
 slug: performance
 section: frontend-system-design
 code: js
-description: "The first paint waits on a late hero or a blocking script. Image and script lesson byte limits differ. A route split keeps checkout code off the home page. Let a third party and a font arrive later. The numbers are a lesson, not a shop score."
+description: "LCP waits on a late hero; first paint can wait on a blocking script. Image and script lesson byte limits differ. A route split keeps checkout code off the home page. Let a third party and a font arrive later. The numbers are a lesson, not a shop score."
 tags: [performance, lcp, bundle, split]
 interview:
   prompt: "Your product page has LCP of 4.5 seconds and INP of 600 ms on mobile. In 90 seconds: how do you find the real bottleneck and fix paint, bytes, and interaction cost in priority order?"
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-First paint is the idea to name first. The first paint is the moment the user can see the main content. A late hero image or a blocking script can hold that moment back. A Myntra product page prints hero:late, script:blocking, and ready. A byte budget is a lesson limit, not a published company size. 400000 bytes of image is large:image in this sample. Split a route so home does not download checkout. Defer a chat widget until the product is visible. When you speak, keep the hero separate from a widget.
+First paint is the idea to name first. First paint is the first text or image; LCP is when the main content paints. A late hero delays LCP, and a blocking script can delay both. A Myntra product page prints hero:late, script:blocking, and ready. A byte budget is a lesson limit, not a published company size. 400000 bytes of image is large:image in this sample. Split a route so home does not download checkout. Defer a chat widget until the product is visible. When you speak, keep the hero separate from a widget.
 
 Retire this slip before it becomes a habit. A chat widget is loaded in the head, so the product image waits on a script the shop does not own. The first paint was blocked by work that is not the product. Send the hero early. Load the widget after the product is visible. Myntra should show the product before a chat box. I protect the first paint. Third-party work comes later.
 
@@ -25,7 +25,7 @@ The hero is the idea to name first. The hero is the main image or block the user
 
 Retire this slip before it becomes a habit. The page waits for every script before it shows the product photo. The photo was the thing the shopper needed, and it was queued behind scripts. Prioritise the hero image and defer scripts that are not needed for that paint. A Myntra product photo should not wait on a reviews widget. I show the hero first. Scripts that are not required wait.
 
-This file is plain Node. A late hero blocks the first paint. A blocking script does too. When both are ready the result is ready. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is plain Node. A late hero delays the main paint (LCP). A blocking script can delay first paint too. When both are ready the result is ready. The comment states the compile-time idea, and the print is the runtime result, so match the two.
 
 ```js FirstPaint.js run
 "use strict";
@@ -50,7 +50,7 @@ ready
 
 ### 1.2 A font
 
-Give the picture a name before you touch the tools. The name is A fallback font. A fallback font draws the text now. The custom font can replace it later. Invisible text is a blank first paint. A Myntra product name should be readable before the brand font finishes. A later swap can shift lines. Keep the fallback close in size. Do not hide the price while a font loads. When you speak, keep a fallback separate from invisible text.
+Give the picture a name before you touch the tools. The name is A fallback font. A fallback font draws the text now. The custom font can replace it later. Invisible text can leave first paint blank where text should be. A Myntra product name should be readable before the brand font finishes. A later swap can shift lines. Keep the fallback close in size. Do not hide the price while a font loads. When you speak, keep a fallback separate from invisible text.
 
 Say the trap out loud so you can hear it. The price stays invisible until a custom font downloads on a slow phone. The shopper cannot decide without the price. Show the price in a fallback font immediately. A Myntra price should never be a blank gap. I show text with a fallback. I do not wait on a custom font.
 
@@ -89,7 +89,7 @@ large:script
 
 Start with the definition, then place it on a real screen. This definition is A route split. A route split downloads a page's code when that page opens, so home does not carry checkout. A Myntra home page should not include the payment form script. Look at the shared bundle too. A split does not help if everything is shared. Load a widget after the split, not inside the first script. When you speak, keep home separate from checkout.
 
-In review, hunt for this pattern first. Every page imports the payment library, so the split never removes it. The import was shared, so it stayed in the first download. Import the payment library only on the checkout route. Myntra home should open without the card form code. I split by route. Shared code is only what every page needs.
+In review, hunt for this pattern first. Every page imports the payment library, so the split never removes it. The import was shared, so it stayed in the first download. Import the payment library only on the checkout route. Myntra home should open without the card form code. I split by route. Shared code is what several routes use; keep it small.
 
 ## 3. Later work
 
@@ -97,7 +97,7 @@ In review, hunt for this pattern first. Every page imports the payment library, 
 
 A third party is the idea to name first. A third-party script is code you do not own. It should not block the product, and a failure should stay inside the widget. A Myntra chat box can load after the product photo. Ask what the widget sends. A tracker is a privacy choice, not only a speed choice. Put it after the first paint, not in the head. When you speak, keep the product separate from the widget.
 
-Retire this slip before it becomes a habit. The widget throws during parse and the product page stays blank. The script was on the critical path. Load it later and catch its failure so the product remains. A Myntra dress page should survive a dead chat script. Third-party code loads after the product and cannot blank the page.
+Retire this slip before it becomes a habit. The widget script is slow in the head, so parsing and paint wait on a third party. Load it later, async, so its failure stays in the widget. A Myntra dress page should survive a dead chat script. Third-party code loads after the product and should not blank the page; same-page script can still break it, so isolate where you can.
 
 ### 3.2 Measure
 
@@ -126,7 +126,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 :::speak
 voice: en-US
 line: The hero should show before a widget. | A blocking script can hold the paint.
-line: A fallback font shows the price now. | Invisible text is an empty paint.
+line: A fallback font shows the price now. | Invisible text can leave paint blank.
 line: The byte numbers are a lesson limit, not a company budget. | The image limit and the script limit differ.
 line: Checkout code should not download on the home page. | A shared import can waste the split.
 line: A third-party script loads after the product. | The page should remain if the widget fails.
@@ -145,10 +145,10 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Practice Questions
 
-1. What blocks the first paint?
+1. What delays the main paint?
 
 :::answer
-**Answer:** A late hero blocks the first large thing. A blocking script can also hold the paint until the file arrives.
+**Answer:** A late hero delays LCP, the main large thing. A blocking script can also hold first paint until it runs.
 
 1. A late hero is hero:late.
 2. A blocking script is script:blocking.
@@ -226,7 +226,7 @@ Write one small file yourself today and run it. Write three budget calls: a larg
 :::qa
 Why does the screen stay empty when the hero image is late?
 ---
-The direct answer is this. A late hero blocks the first large thing. A blocking script can also hold the paint until the file arrives. A late hero is hero:late. A small Myntra scene makes the point concrete. A blocking script is script:blocking. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. A late hero delays LCP, the main large thing. A blocking script can also hold first paint until it runs. A late hero is hero:late. A small Myntra scene makes the point concrete. A blocking script is script:blocking. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. The hero can still be late even when a small text is ready. It matters because a later review gets stuck on this part. When both are ready the result is ready. If that part is missing, the happy path still sounds fine and the review fails later. When the hero is the product, send it early and at the right size.
 :::

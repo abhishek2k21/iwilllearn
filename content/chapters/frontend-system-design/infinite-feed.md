@@ -35,9 +35,9 @@ Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Har scroll event request b
 
 ### 2.1 Cursor
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki The response kya hai. Response items plus optional next cursor hai. Null rows error hain. Pehli page pe bina rows aur cursor empty hai. Rows ke baad bina cursor end hai. LinkedIn stale, ok:2:c3, aur empty print karta hai. Offset upar naya post aane pe posts skip ya repeat karta hai. Cursor opaque hai. Client use store karke wapas bhejta hai. Use parse nahi karta. Bolte waqt cursor ko offset se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki The response kya hai. Response items plus optional next cursor hai. Null rows error hain. Pehli page pe bina rows aur cursor empty hai. Rows ke baad bina cursor end hai. LinkedIn stale, ok:2:c3, aur empty print karta hai. Offset upar naya post aane pe ek post repeat karta hai, aur deletion ke baad ek skip kar sakta hai. Cursor opaque hai. Client use store karke wapas bhejta hai. Use parse nahi karta. Bolte waqt cursor ko offset se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
-Galat move likh lo, phir use badal do. Yeh isliye karo. Client naya post aane ke baad page=2 use karta hai, isliye ek post skip ho jaata hai. Offset ne maan liya ki list nahi badli. Woh next cursor maango jo server ne return kiya. LinkedIn feed ko post skip nahi karni chahiye kyunki kisi ne upar publish kiya. API items aur next cursor return karti hai. Main offset se page nahi karta.
+Galat move likh lo, phir use badal do. Yeh isliye karo. Client naya post aane ke baad page=2 use karta hai, isliye pehli page ki aakhri post repeat hoti hai. Offset ne maan liya ki list nahi badli. Woh next cursor maango jo server ne return kiya. LinkedIn feed ko post repeat nahi karni chahiye kyunki kisi ne upar publish kiya. API items aur next cursor return karti hai. Main offset se page nahi karta.
 
 Yeh file plain Node hai. Purani request stale hai. Nayi page ok hai jab next cursor ho. Khaali rows aur koi cursor empty hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
 
@@ -146,7 +146,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 ## Summary
 
 - **1. Requirements.** The requirements woh idea hai jiska naam pehle lena chahiye. Feed ko agli page load karni hai, end pe rukna hai, empty dikhana hai, error dikhana hai, aur stale request ignore karni hai. Rows duplicate nahi honi chahiye. LinkedIn home feed picture hai: posts judte hain, phir rukte hain. Library ka naam lene se pehle yeh cases kaho. Fast scroll do requests overlap kar sakta hai. Yeh requirement ka hissa hai, surprise nahi. Bolte waqt agli page ko end se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **2. API.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The response kya hai. Response items plus optional next cursor hai. Null rows error hain. Pehli page pe bina rows aur cursor empty hai. Rows ke baad bina cursor end hai. LinkedIn stale, ok:2:c3, aur empty print karta hai. Offset upar naya post aane pe posts skip ya repeat karta hai. Cursor opaque hai. Client use store karke wapas bhejta hai. Use parse nahi karta. Bolte waqt cursor ko offset se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **2. API.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The response kya hai. Response items plus optional next cursor hai. Null rows error hain. Pehli page pe bina rows aur cursor empty hai. Rows ke baad bina cursor end hai. LinkedIn stale, ok:2:c3, aur empty print karta hai. Offset upar naya post aane pe ek post repeat karta hai, aur deletion ke baad ek skip kar sakta hai. Cursor opaque hai. Client use store karke wapas bhejta hai. Use parse nahi karta. Bolte waqt cursor ko offset se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Client state.** The view state woh idea hai jiska naam pehle lena chahiye. Status plus count screen chunta hai: loading, error, error-keep, empty, ya ready. Empty successful page hai jisme items nahi. LinkedIn loading, error-keep, aur empty print karta hai. Pehli request chalte hue empty illustration mat dikhao. error-keep posts screen pe chhodta hai aur retry list ke neeche rakhta hai. Bolte waqt empty ko error se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Edges.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A stale response kya hai. Stale response woh reply hai jiski id latest nahi. Use drop karo chahe data ho ya error. LinkedIn pehli id drop kar deta hai jab doosri request start ho chuki ho. Ids compare karo. Sirf arrival time mat compare karo agar latest id pehle se store hai. Filter change id badlaye aur items clear kare, warna naya filter purane posts ke neeche jud jaayega. Bolte waqt latest id ko late reply se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Fast scroll do requests ek saath bhej sakta hai.
@@ -206,7 +206,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 :::answer
 **Jawab:** Count 0 aur error poori screen error hai. Count ke saath error purani rows rakhta hai aur neeche retry dikhata hai. Count 0 ready empty hai.
 
-1. loading khaali screen hai.
+1. loading count 0 pe abhi waiting hai.
 2. error-keep rows rakhta hai.
 3. ok with 0 empty hai.
 
@@ -266,7 +266,7 @@ Edge bhi bolo. Stale error asli latest page ko error nahi banana chahiye. Yeh is
 :::qa
 Pehli fail aur beech ki fail same kyun nahi?
 ---
-Seedha jawab yeh hai. Count 0 aur error poori screen error hai. Count ke saath error purani rows rakhta hai aur neeche retry dikhata hai. Count 0 ready empty hai. loading khaali screen hai. LinkedIn jaisa chhota scene yeh point pakad leta hai. error-keep rows rakhta hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Count 0 aur error poori screen error hai. Count ke saath error purani rows rakhta hai aur neeche retry dikhata hai. Count 0 ready empty hai. loading count 0 pe abhi waiting hai. LinkedIn jaisa chhota scene yeh point pakad leta hai. error-keep rows rakhta hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Empty ko error mat kaho. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. ok with 0 empty hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab pehli page fail ho, retry dikhao. Jab baad ki fail ho, list rakho.
 :::

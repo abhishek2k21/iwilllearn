@@ -2,7 +2,7 @@
 title: "HTTP for Testers"
 slug: http-for-testers
 section: api-testing
-description: "An HTTP response has a status code and a body. 2xx means accepted, 4xx means the client was rejected, and 5xx means the server failed."
+description: "An HTTP response has a status code, headers, and a body. 2xx means accepted, 4xx means the client was rejected, and 5xx means the server failed."
 tags: ["http", "status"]
 code: java
 template: concept
@@ -18,13 +18,13 @@ A card desk returns id 1 when the card is there, and id 9 tells you nothing if y
 
 ## Definition
 
-An HTTP response is the answer that comes back after a request. It has two parts: a status code and a body. The status code is a number. The body is the text with it, such as a card name. The English terms are status code and body. The first digit is the family. 2xx means the server accepted the request. 4xx means the client sent something the server rejects. 5xx means the server failed. Tiny example: id 1 is in the list, so the status is 200. Id 9 is missing, so the status is 404. A blank name gets status 400. This page prints those numbers from methods. No socket opens.
+An HTTP response is the answer that comes back after a request. It has three parts: a status code, headers, and a body. The status code is a number. Headers are metadata lines, such as `Content-Type`. The body is the data with it, such as a card name. The English terms are status code, headers, and body. This chapter checks the status and the body. The first digit is the family. 2xx means the server accepted the request. 4xx means the client sent something the server rejects. 5xx means the server failed. Tiny example: id 1 is in the list, so the status is 200. Id 9 is missing, so the status is 404. A blank name gets status 400. This page prints those numbers from methods. No socket opens.
 
 ## How it works
 
-### Two parts of a response
+### Three parts of a response
 
-A response is the answer after a request. The status code is a number. The body is the text with that number, such as a card name. Testers often stop at the body, because a name is easy to see and a number looks small. The reason runs the other way. The number comes first because it stays stable. A body can be long, and the order of fields can change. If id 1 is in the list, the status is 200. If id 9 is not in the list, the status is 404. In both cases the body can be empty. If you read only the body, the two answers look the same. The status says whether the server accepted the request, rejected what the client sent, or failed itself. A report therefore starts with the number.
+A response is the answer after a request. The status code is a number. Headers are metadata lines. The body is the data with that number, such as a card name. Testers often stop at the body, because a name is easy to see and a number looks small. The reason runs the other way. The number comes first because it stays stable. A body can be long, and the order of fields can change. If id 1 is in the list, the status is 200. If id 9 is not in the list, the status is 404. In both cases the body can be empty. If you read only the body, the two answers look the same. The status says whether the server accepted the request, rejected what the client sent, or failed itself. A report therefore starts with the number.
 
 Do not treat only 200 as accepted. Codes from 200 through 299 are 2xx. A first digit of 2 means the server accepted the request. This page uses 200 because the card is already in the list. The ticket still needs the exact number, because mistakes inside one group can differ. Accepted does not mean every body field is the one you hoped for.
 
@@ -45,7 +45,9 @@ curl -i https://example.com/cards/1
 ```
 
 ```output
-HTTP/1.1 200
+HTTP/1.1 200 OK
+Content-Type: application/json
+
 {"name":"Meera"}
 ```
 
@@ -134,7 +136,7 @@ Id 9 is not in the list, so the print is 404. An empty name is blank, so the pri
 
 ## Summary
 
-- **Two parts.** A response has a status code and a body, and the report starts with the number.
+- **Three parts.** A response has a status code, headers, and a body, and the report starts with the number.
 - **2xx.** A first digit of 2 means the server accepted the request, even if a field is a later question.
 - **4xx.** The client sent something the server rejects. A missing id is 404. A blank name is 400.
 - **5xx.** The server failed. Do not call a good request a 400, or the developer walks to the form.
@@ -159,9 +161,9 @@ A blank name is empty. The client sent a field with no letters, so the server re
 ## Interview Q&A
 
 :::qa
-What are the two parts of an HTTP response?
+What are the three parts of an HTTP response?
 ---
-An HTTP response has a status code, which is a number, and a body, which is the text with it, such as a card name. The number comes first because it stays stable and the order of the body can change. A report starts with the status. If you read only the body, a found card and a missing id look the same.
+An HTTP response has a status code, which is a number, headers, which are metadata lines, and a body, which is the data with it, such as a card name. The number comes first because it stays stable and the order of the body can change. A report starts with the status. If you read only the body, a found card and a missing id look the same.
 :::
 
 :::qa

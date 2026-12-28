@@ -70,12 +70,12 @@ The Surefire file below is a lesson sample. Guess the name of the failing testca
 </testsuite>
 ```
 
-`headingAfterSignIn` and `cardTitle` have no failure and no skipped child, so they passed. `blankEmail` contains `<failure>`, so it failed. `slowCard` contains `<skipped/>`, so it did not run. Pass 2, fail 1, and skip 1 are lesson counts. This is not a weekly report from a company. Read the failure first. Do not stop on the green tests attribute. A clean row is different: `failures="0"` and `skipped="0"`. Zero has to be written, because a missing attribute does not tell the reader whether skip was zero or the report left it out.
+`headingAfterSignIn` and `cardTitle` have no failure and no skipped child, so they passed. `blankEmail` contains `<failure>`, so it failed. `slowCard` contains `<skipped/>`, so it did not run. Pass is `tests - failures - errors - skipped`, so 4 - 1 - 0 - 1 = 2; an `<error>` is an unexpected exception, separate from a `<failure>` where an assertion was wrong. Pass 2, fail 1, and skip 1 are lesson counts. This is not a weekly report from a company. Read the failure first. Do not stop on the green tests attribute. A clean row is different: `failures="0"` and `skipped="0"`. Zero has to be written, because a missing attribute does not tell the reader whether skip was zero or the report left it out.
 
 Try it yourself. You read only `pass 2` and you drop fail 1 and skip 1. What are you hiding?
 
 :::answer
-You are hiding one wrong result and one check that did not run. Pass 2 is only the checks that ran and were right. Fail and skip are separate. The line `read-the-fail` is there for that reason. The counts are a lesson, not a company's report.
+You are hiding one wrong result and one check that did not run. Pass 2 is only the checks that ran and were right. Fail and skip are separate. That is why you read the failure first. The counts are a lesson, not a company's report.
 :::
 
 ## Common mistakes
@@ -101,10 +101,10 @@ The next chapter is The Test Pyramid. There the lesson shape for unit, API, and 
 1. What is the difference between fail and skip?
 
 :::answer
-Fail means the check ran and the result was wrong. Skip means the check did not run, so there is no result. You do not call a skip a pass. Do not fold the two into one word. In this lesson's mixed row, fail 1 and skip 1 are both present, and the line is read-the-fail.
+Fail means the check ran and the result was wrong. Skip means the check did not run, so there is no result. You do not call a skip a pass. Do not fold the two into one word. In this lesson's mixed row, fail 1 and skip 1 are both present, so you read the failure first.
 :::
 
-2. Why does the skip line still print on pass 2, fail 0, skip 0?
+2. Why does the skip count still show on pass 2, fail 0, skip 0?
 
 :::answer
 Showing skip 0 says the column is present and its value is zero. Drop the column and the reader does not know whether it was zero or the report hid the skip. These are lesson counts. The XML attributes hold these numbers.
@@ -125,7 +125,7 @@ Pass means the result was right. Skip means the check did not run, so no result 
 :::
 
 :::qa
-When does read-the-fail show up?
+When do you read the failure first?
 ---
 When the lesson row is pass 2, fail 1, and skip 1. Pass 2 alone looks green. Fail 1 says one check ran and was wrong. You read the failure element first. This is not a live dashboard. The counts are a lesson.
 :::
@@ -133,5 +133,5 @@ When the lesson row is pass 2, fail 1, and skip 1. Pass 2 alone looks green. Fai
 :::qa
 Why should fail and skip not become one red bucket?
 ---
-Fail returned a result, and it was wrong. Skip returned no result. If you put both in one bucket, you cannot say whether the check ran or stayed missing. The report's job is to show that difference. This lesson's mixed row prints the two numbers apart.
+Fail returned a result, and it was wrong. Skip returned no result. If you put both in one bucket, you cannot say whether the check ran or stayed missing. The report's job is to show that difference. This lesson's mixed row shows the two numbers apart.
 :::

@@ -7,21 +7,21 @@ description: "JSX JavaScript ke andar tags hain. Compiler unhe element call bana
 tags: [react, jsx, create-element, expression]
 interview:
   prompt: "A new hire asks why JSX needs one root element, className instead of class, and braces for expressions. In 90 seconds: what does JSX compile to, and which mistakes does that explain?"
-  junior: "JSX lets us write HTML inside JavaScript. We use className because class is reserved, and curly braces for variables inside the markup."
+  junior: "JSX lets us write HTML-like tags inside JavaScript. We use className, the DOM property name, and curly braces for expressions inside the markup."
   senior: "JSX compiles to element-creation calls, so a component returns one tree; fragments group siblings without adding DOM nodes. Attributes follow JavaScript naming, hence className and htmlFor, and braces embed expressions, not statements, so if and for do not belong inside. Trade-off: JSX mixes markup with logic, which is productive once you see it as function calls, and confusing if you treat it as HTML strings."
 ---
 
 ## Introduction
 
-JSX ek aisi syntax hai jo JavaScript ke andar HTML jaise tags likhne deti hai, aur compiler un tags ko ek function call mein badal deta hai jo element banata hai. Myntra title ko aise likha ja sakta hai: `function Title(props) { return <h2>{props.name}</h2>; }`, jo ek `h2` element banata hai aur product ka naam uske andar rakhta hai. Neeche diya gaya sample JSX parse nahi karta, balki seedha `createElement` call karta hai aur `h2` aur `Kurta` print karta hai—yahi compiled call ki asli shape hai. Kyunki CI bina JSX compiler ke plain Node chalati hai, executable model plain JavaScript mein hai aur tag syntax prose mein inline code ke roop mein rakha gaya hai. Samjhate waqt source file ke tags aur unse banne wale function call ko hamesha alag-alag samjho.
+JSX ek aisi syntax hai jo JavaScript ke andar HTML jaise tags likhne deti hai, aur compiler un tags ko ek function call mein badal deta hai jo element banata hai. Myntra title ko aise likha ja sakta hai: `function Title(props) { return <h2>{props.name}</h2>; }`, jo ek `h2` element banata hai aur product ka naam uske andar rakhta hai. Neeche diya gaya sample JSX parse nahi karta, balki seedha `createElement` call karta hai aur `h2` aur `Kurta` print karta hai—yeh us element-creation call ka model hai (modern setup automatic runtime se `jsx()`/`jsxs()` emit karta hai; `createElement` classic/manual equivalent hai). Kyunki CI bina JSX compiler ke plain Node chalati hai, executable model plain JavaScript mein hai aur tag syntax prose mein inline code ke roop mein rakha gaya hai. Samjhate waqt source file ke tags aur unse banne wale function call ko hamesha alag-alag samjho.
 
-Ek common galatfehmi yeh hai ki JSX ko HTML ki string maan liya jaata hai jise browser khud parse kar lega. Asal mein browser ko compile step ke baad JavaScript milti hai, source ke raw angle brackets nahi. Hamesha clear rakho ki compiler tags ko `createElement` calls mein rewrite karta hai. Myntra product page aise calls ka bundle ship karta hai, aur sample ka `h2` aur `Kurta` wala print ek call ka simplified model hai.
+Ek common galatfehmi yeh hai ki JSX ko HTML ki string maan liya jaata hai jise browser khud parse kar lega. Asal mein browser ko compile step ke baad JavaScript milti hai, source ke raw angle brackets nahi. Hamesha clear rakho ki compiler tags ko element-creation calls mein rewrite karta hai (aaj `jsx()`, classic transform mein `createElement`). Myntra product page aise calls ka bundle ship karta hai, aur sample ka `h2` aur `Kurta` wala print ek call ka simplified model hai.
 
 ## 1. Tags aur call
 
 ### 1.1 Syntax
 
-JSX ka compiled form ek function call hai jisme tag ka type aur children hote hain, jise hamara sample haath se `createElement` ke zariye likhta hai. Myntra heading jo `h2` ke andar `Kurta` likhti hai, pehle `h2` aur phir `Kurta` print karti hai. Inline example `function Title(props) { return <h2>{props.name}</h2>; }` ko output se milao: tag ka naam `h2` hai aur text uska child hai. Jab tag pe koi attribute na ho, to `props` `null` ho sakta hai—isliye sample doosre argument mein `null` pass karta hai. Bolte waqt tag syntax aur compiled call ko alag rakho.
+JSX ka compiled form ek function call hai jisme tag ka type aur children hote hain, jise hamara sample haath se `createElement` se model karta hai, jo aaj ke `jsx()` runtime call ka classic equivalent hai. Myntra heading jo `h2` ke andar `Kurta` likhti hai, pehle `h2` aur phir `Kurta` print karti hai. Inline example `function Title(props) { return <h2>{props.name}</h2>; }` ko output se milao: tag ka naam `h2` hai aur text uska child hai. Classic `createElement(type, config, ...children)` mein tag pe attribute na ho to `config` `null` ho sakta hai—isliye sample doosre argument mein `null` pass karta hai; bane hue element ko props object phir bhi milta hai. Bolte waqt tag syntax aur compiled call ko alag rakho.
 
 Angle brackets ko seedha plain Node file mein paste mat karo, kyunki Node bina compile step ke JSX parse nahi kar sakta. Is course ki CI sirf plain Node chalati hai, isliye tag syntax prose mein rakho aur code mein `createElement` model chalao. Myntra sample file `TitleElement.js` bina kisi JSX syntax ke run aur print hoti hai, taaki aap inline tags se JSX samjha sako aur usi shape ki plain call chala sako.
 
@@ -47,7 +47,7 @@ Kurta
 
 ### 1.2 Children
 
-Children woh values hain jo opening tag aur closing tag ke beech likhi jaati hain, aur yeh compiled element ka `children` array ban jaati hain. Myntra ki price line mein pehle `"Rs "` text aur phir number ho sakta hai, yani ek paragraph ke do children. Doosra sample in children ko jodkar `Rs 799` banata hai, jo dikhata hai ki do hisse milkar ek line bante hain. Ek single child plain text ho sakta hai, aur kai children bhi milkar ek hi element ke andar rehte hain kyunki parent tag hi return value hota hai. Structure samjhate waqt parent tag aur uske children ko alag rakho.
+Children woh values hain jo opening tag aur closing tag ke beech likhi jaati hain, aur yeh compiled element ka `props.children` ban jaati hain: ek child single value rehta hai, kai children array bante hain (hamara model hamesha array rakhta hai). Myntra ki price line mein pehle `"Rs "` text aur phir number ho sakta hai, yani ek paragraph ke do children. Doosra sample in children ko jodkar `Rs 799` banata hai, jo dikhata hai ki do hisse milkar ek line bante hain. Ek single child plain text ho sakta hai, aur kai children bhi milkar ek hi element ke andar rehte hain kyunki parent tag hi return value hota hai. Structure samjhate waqt parent tag aur uske children ko alag rakho.
 
 Do sibling tags ko bina parent ke comma lagakar return mat karo, kyunki JavaScript function sirf ek hi value return kar sakta hai. Do bagal-bagal ke elements ko ek parent element ya fragment mein wrap karna padta hai—real React mein fragment bina extra DOM node add kiye unhe group kar deta hai. Myntra card apne title aur price ko ek `section` mein wrap kar sakta hai, taaki component ek hi value return kare.
 
@@ -83,9 +83,9 @@ in stock
 
 ### 2.2 className
 
-JSX mein HTML ke `class` attribute ki jagah `className` likha jaata hai, kyunki `class` JavaScript mein pehle se ek reserved keyword hai. Myntra sale badge pe `className="sale"` likhne se rendered DOM element pe `class` attribute lag jaata hai. Iske alawa kuch aur attributes bhi badalte hain—jaise `<label>` pe `for` ki jagah `htmlFor`—isliye HTML attributes aur unke JSX prop naamon ko hamesha alag dhyan mein rakho.
+JSX mein HTML ke `class` attribute ki jagah `className` likha jaata hai, kyunki JSX attributes DOM property naam use karte hain (`className`, `htmlFor`), HTML attribute naam nahi; `class` JS property key ke roop mein legal hai, isliye yeh keyword clash nahi, React/DOM naming rule hai. Myntra sale badge pe `className="sale"` likhne se rendered DOM element pe `class` attribute lag jaata hai. Baaki attributes bhi DOM naming follow karte hain—jaise `<label>` pe `for` ki jagah `htmlFor`—isliye HTML attributes aur unke JSX prop naamon ko hamesha alag dhyan mein rakho.
 
-Code review mein sabse pehle yeh check karo ki kahin static HTML se copy kiye gaye snippet mein `class` to nahi reh gaya, warna CSS style kabhi nahi lagegi. Compiler JSX mein `class` ko CSS hook nahi maanta, isliye snippet ko component mein laate hi `class` ko `className` se badal do. Static page se copy kiye gaye Myntra card ke badge pe `className` lagane ke baad hi sale colour dikhega.
+Code review mein sabse pehle yeh check karo ki kahin static HTML se copy kiye gaye snippet mein `class` to nahi reh gaya, React `Invalid DOM property 'class'. Did you mean 'className'?` warning dekar use pass through kar deta hai, isliye style lag bhi sakti hai par console warnings se bhar jayega. Snippet ko component mein laate hi `class` ko `className` se badal do. Static page se copy kiye gaye Myntra card ke badge pe `className` lagane ke baad hi sale colour dikhega.
 
 ## 3. Text safe rehta hai
 
@@ -123,7 +123,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 voice: en-US
 line: JSX is syntax. A compiler turns the tags into a call. | Browser angle brackets seedha nahi padhta.
 line: Curly braces hold an expression, not a statement. | if block braces ke andar nahi likhte.
-line: In JSX I write className, not class. | class JavaScript ka keyword hai.
+line: In JSX I write className, not class. | JSX DOM property naam use karta hai.
 line: Adjacent tags need one parent or a fragment. | Function ek hi value return karti hai.
 line: User text in braces stays text. | Raw HTML default rasta nahi hai.
 line: I read a line as name, props, and children. | Capital naam component hota hai.
@@ -133,7 +133,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Summary
 
-- **1. Tags aur call.** The compiled call woh idea hai jiska naam pehle lena chahiye. Compiled form ek call hai jisme type aur children hain, jise sample haath se createElement ke roop mein likhta hai. Myntra heading jo h2 ke andar Kurta shabd ho, h2 print karti hai aur phir Kurta. Inline example `function Title(props) { return <h2>{props.name}</h2>; }` ko print se milao: tag ka naam h2 hai aur text child hai. props null ho sakte hain jab tag pe koi attribute na ho, isliye sample null pass karta hai. Bolte waqt tag ko call se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **1. Tags aur call.** The compiled call woh idea hai jiska naam pehle lena chahiye. Compiled form ek call hai jisme type aur children hain, jise sample haath se createElement ke roop mein likhta hai. Myntra heading jo h2 ke andar Kurta shabd ho, h2 print karti hai aur phir Kurta. Inline example `function Title(props) { return <h2>{props.name}</h2>; }` ko print se milao: tag ka naam h2 hai aur text child hai. classic createElement ka config null ho sakta hai jab tag pe koi attribute na ho, isliye sample null pass karta hai. Bolte waqt tag ko call se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **2. Expressions.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki An expression kya hai. Curly braces JavaScript expression ko mark karti hain, jaise variable ya ternary, aur result child ban jaata hai. Myntra paragraph Rs 799 print karta hai, aur doosri line in stock print karti hai kyunki price zero se badi hai. Aap price ko tag ke andar `{price}` likhoge. Model uski jagah String(price) child banata hai. Expression ek value hai. Yeh poore if block ya for loop ki jagah nahi hai. Bolte waqt plain text ko expression se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Text safe rehta hai.** Escaped text woh idea hai jiska naam pehle lena chahiye. Braces mein rakha text escape hota hai, isliye jo characters tags jaise lagen woh elements nahi, characters bankar dikhte hain. Jo Myntra review mein less-than sign ho woh naye tag ke bajaye dikhta hua text rehta hai. Model String(price) ko children mein rakhta hai, jo text hai, HTML ka tukda nahi. Yahi wajah hai JSX haath se HTML strings jodne se safer hai. Bolte waqt escaped text ko asli tag se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Roz ka padhna.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three parts kya hai. JSX line ko naam, phir props, phir children ki tarah padho. Yahi order compiled call ka hai. Label wala Myntra button mein component ka naam hota hai, shayad className prop, aur label child hota hai. `function Title(props) { return <h2>{props.name}</h2>; }` pe har hissa dikhao: Title naam hai, props.name expression hai, h2 tag hai. Agar naam capital ho to yeh aapka component hai. Agar chhota ho to yeh host tag hai. Bolte waqt naam ko children se alag rakho, kyunki yeh dono ek cheez nahi hote.
@@ -168,13 +168,13 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 3. className HTML class se alag kyun hai?
 
 :::answer
-**Jawab:** class JavaScript ka keyword hai, isliye JSX styling ke liye className attribute use karti hai.
+**Jawab:** JSX attributes DOM property naam use karte hain, isliye styling ke liye HTML attribute naam class ki jagah className likhte hain.
 
 1. HTML mein class hota hai.
 2. JSX mein className hota hai.
 3. Model props object mein className rakh sakta hai.
 
-**Edges:** class likh dena compile error ya galat attribute ban sakta hai.
+**Edges:** class likhne par React warning dekar pass through karta hai; yeh compile error nahi hai.
 :::
 
 4. Ek parent kyun chahiye?
@@ -204,11 +204,11 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Compiler JSX ko kya banata hai?
 
 :::answer
-**Jawab:** Compiler tags ko createElement jaisi call mein badalta hai, jo type aur children rakhti hai.
+**Jawab:** Compiler tags ko element-creation call mein badalta hai—modern automatic runtime mein jsx(), classic transform mein createElement.
 
 1. h2 type hai.
 2. Kurta pehla child hai.
-3. Props null ho sakte hain.
+3. Classic config argument null ho sakta hai.
 
 **Edges:** Call ko haath se likhna roz zaroori nahi.
 :::
@@ -238,9 +238,9 @@ Edge bhi bolo. Brace ke andar poora statement if nahi likhte. Yeh isliye matter 
 :::qa
 JSX mein class kyun nahi likhte?
 ---
-Seedha jawab yeh hai. class JavaScript ka keyword hai, isliye JSX styling ke liye className attribute use karti hai. HTML mein class hota hai. Myntra jaisa chhota scene yeh point pakad leta hai. JSX mein className hota hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. JSX attributes DOM property naam use karte hain, isliye styling ke liye HTML attribute naam class ki jagah className likhte hain. HTML mein class hota hai. Myntra jaisa chhota scene yeh point pakad leta hai. JSX mein className hota hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. class likh dena compile error ya galat attribute ban sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Model props object mein className rakh sakta hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab style lagao, className bolo.
+Edge bhi bolo. class likhne par React warning dekar pass through karta hai; yeh compile error nahi hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Model props object mein className rakh sakta hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab style lagao, className bolo.
 :::
 
 :::qa
@@ -262,8 +262,8 @@ Edge bhi bolo. dangerouslySetInnerHTML raw HTML daalta hai. Yeh isliye matter ka
 :::qa
 createElement aur JSX ka rishta kya hai?
 ---
-Seedha jawab yeh hai. Compiler tags ko createElement jaisi call mein badalta hai, jo type aur children rakhti hai. h2 type hai. Myntra jaisa chhota scene yeh point pakad leta hai. Kurta pehla child hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Compiler tags ko element-creation call mein badalta hai—modern automatic runtime mein jsx(), classic transform mein createElement. h2 type hai. Myntra jaisa chhota scene yeh point pakad leta hai. Kurta pehla child hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Call ko haath se likhna roz zaroori nahi. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Props null ho sakte hain. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab debug karo, socho compiler ne kaun si call banayi.
+Edge bhi bolo. Call ko haath se likhna roz zaroori nahi. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Classic config argument null ho sakta hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab debug karo, socho compiler ne kaun si call banayi.
 :::
 

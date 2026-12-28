@@ -49,13 +49,13 @@ Hello Asha
 
 React capital naam ko aapka apna component maanta hai aur lowercase naam ko `p` ya `div` jaisa built-in host tag maanta hai. Netflix card component ka naam `TitleCard` ho sakta hai, jabki uske andar ka paragraph lowercase tag `p` hi rehta hai. Agar aap `Greeting` ka naam `greeting` rakh doge, to asli JSX compiler aapke function ko call karne ke bajaye ek host tag dhoondhega. Hamara model bhi yahi split rakhta hai: host tags ke liye string `type` aur components ke liye function.
 
-Ek common galti yeh hai ki naye component ka naam `card` rakh diya jaata hai aur phir team sochti hai ki React use call kyun nahi kar raha. Lowercase naam ka matlab host tag hota hai, isliye function unused reh jaata hai. Use `Card` naam do aur parent se `Card` call karo—Netflix ke cards ki row mein `Card` ya `TitleCard` use hona chahiye, `card` nahi.
+Ek common galti yeh hai ki naye component ka naam `card` rakh diya jaata hai aur phir team sochti hai ki React use call kyun nahi kar raha. Lowercase naam ka matlab host tag hota hai, isliye function unused reh jaata hai. Use `Card` naam do aur parent se `<Card />` render karo—Netflix ke cards ki row mein `Card` ya `TitleCard` use hona chahiye, `card` nahi.
 
 ## 2. Tree
 
 ### 2.1 Parent aur child
 
-Parent component child components ko call karta hai, aur unke return values milkar descriptions ka ek tree banate hain. Do titles ki Netflix list `ul` aur `Idli,Dosa` print karti hai, jo do children ko hold karne wala parent hai. `children` array ki length utni hi hoti hai jitne labels aapne pass kiye. Data arguments ke zariye neeche aata hai, isliye child parent ke local variables mein haath nahi dalta.
+Parent component child components ko render karta hai (model: plain call; asli React: `<Line />`, `Line()` nahi), aur unke return values milkar descriptions ka ek tree banate hain. Do titles ki Netflix list `ul` aur `Idli,Dosa` print karti hai, jo do children ko hold karne wala parent hai. `children` array ki length utni hi hoti hai jitne labels aapne pass kiye. Data arguments ke zariye neeche aata hai, isliye child parent ke local variables mein haath nahi dalta.
 
 Aisa mat karo ki child component `labels` ko props se lene ki jagah parent file se koi private list import kar le. Isse child usi ek parent se bandh jaata hai aur tests ko hidden module state set up karni padti hai. `labels` ko props se bhejo taaki child akele bhi reusable rahe—`Line` Netflix title ya help label dono render kar sakta hai jab tak use text mile.
 
@@ -135,7 +135,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 ## Summary
 
 - **1. Ek function.** Greeting woh idea hai jiska naam pehle lena chahiye. Greeting props leti hai aur aisa object return karti hai jiska text Hello plus naam hai, jo screen ke paragraph ki jagah hai. Asha ke liye Netflix greeting p print karti hai aur phir Hello Asha, taaki bina browser ke description dikhe. Dimagh mein naam Ravi kar do. Text Hello Ravi banna chahiye aur type p hi rehna chahiye. File ka comment concept-model kehta hai, iska matlab yeh asli React renderer nahi hai. Bolte waqt props ko return hua object se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **2. Tree.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A tree kya hai. Parent component child components ko call karta hai, aur return values descriptions ke tree mein ghus jaati hain. Do titles ki Netflix list ul print karti hai aur phir Idli,Dosa, jo do children ko pakda hua parent hai. Children array gino. Woh utni honi chahiye jitni labels aapne bheji. Data arguments se neeche jaata hai. Child parent ke local variables mein haath nahi dalta. Bolte waqt parent ko child se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **2. Tree.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A tree kya hai. Parent component child components ko render karta hai, aur return values descriptions ke tree mein ghus jaati hain. Do titles ki Netflix list ul print karti hai aur phir Idli,Dosa, jo do children ko pakda hua parent hai. Children array gino. Woh utni honi chahiye jitni labels aapne bheji. Data arguments se neeche jaata hai. Child parent ke local variables mein haath nahi dalta. Bolte waqt parent ko child se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Same input.** Pure render woh idea hai jiska naam pehle lena chahiye. Pure render ka matlab hai same props same description den, bina clock ya network ke chhupe hue read ke. Wednesday title ka Netflix card un props pe har baar wahi title return kare. Function ko Asha ke saath do baar call karo. Dono texts Hello Asha hone chahiye. React kaam chhod sakti hai jab woh is rule pe bharosa kare. Render ke dauran surprise write us bharose ko todti hai. Bolte waqt props ko description se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolen.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The sentence kya hai. Sentence yeh hai: component ek function hai jo input leta hai aur screen ke tukde ka description return karta hai. Aap jod sakte ho ki Netflix title card aisi hi ek function hai, aur row kai cards ka parent hai. Ise ek baar HTML shabd ke bina bolo. Agar HTML hi poora jawab ho, to definition gayab hai. Phir capital naam aur tree ka zikr karo agar woh poochein ki tukde kaise judte hain. Bolte waqt function ko description se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Component screen ko seedha paint nahi karta.
@@ -205,7 +205,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Tree ka matlab kya hai?
 
 :::answer
-**Jawab:** Jo component doosre ko call kare woh parent hai, aur jo call ho woh child hai.
+**Jawab:** Jo component doosre ko render kare woh parent hai, aur jo render ho woh child hai.
 
 1. ShowList parent hai.
 2. Line child hai.
@@ -263,7 +263,7 @@ Edge bhi bolo. Render ke andar network call screen ko har baar badal sakti hai. 
 :::qa
 Parent aur child ko kaise pehchanoge?
 ---
-Seedha jawab yeh hai. Jo component doosre ko call kare woh parent hai, aur jo call ho woh child hai. ShowList parent hai. Netflix jaisa chhota scene yeh point pakad leta hai. Line child hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Jo component doosre ko render kare woh parent hai, aur jo render ho woh child hai. ShowList parent hai. Netflix jaisa chhota scene yeh point pakad leta hai. Line child hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Child ko parent ke private variables seedha nahi milte. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Children array mein dono labels hain. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab data neeche bhejna ho, props se bhejo.
 :::

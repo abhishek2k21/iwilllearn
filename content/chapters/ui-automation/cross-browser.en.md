@@ -48,7 +48,7 @@ Clipped means the box is small and the words are cut at the edge. The click can 
 
 Run three engines together only when the flow has stopped moving on one of them. Otherwise a flake gets a browser's name, and you treat it as layout. The previous chapter was the flake from sleep. Here the name is for layout. Let `LoginFlow` pass on chrome first, then write the same case on `FirefoxOptions`. The WebKit row is a failure when you have seen the cut letters.
 
-A Safari or WebKit session is not `FirefoxDriver` in this snippet. The name is on the list so the clipped text has a place to be written. This Selenium code shows the Chrome and Firefox options. The third name is a row on the list.
+WebKit is Playwright's engine name; a Selenium Safari session uses `SafariDriver` with browser name `safari`, not `webkit`, and it is not `FirefoxDriver` in this snippet. The name is on the list so the clipped text has a place to be written. This Selenium code shows the Chrome and Firefox options. The third name is a row on the list.
 
 | | ChromeOptions | FirefoxOptions |
 | --- | --- | --- |

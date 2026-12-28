@@ -96,7 +96,7 @@ In review, hunt for this pattern first. The team marks every image eager so none
 
 ### 3.1 The box
 
-Reserved space is the idea to name first. Give the image box a width and a height, or an aspect ratio, before the file arrives. Then the text below stays put. A Flipkart price should not jump down when the shoe photo arrives. CSS width without a height still lets the box grow later. A wrong ratio may crop. That is better than moving the buy button. When you speak, keep a reserved box separate from a jump.
+Reserved space is the idea to name first. Give the image box a width and a height, or an aspect ratio, before the file arrives. Then the text below stays put. A Flipkart price should not jump down when the shoe photo arrives. Width with no height or aspect ratio still lets the box grow later. A wrong ratio may crop. That is better than moving the buy button. When you speak, keep a reserved box separate from a jump.
 
 Retire this slip before it becomes a habit. The photo has no height, so the add button slides down as the image loads. The layout did not know the box size. Set the aspect ratio on the box. A Flipkart buy button should stay still while the photo loads. I reserve the box. The page does not jump when the file arrives.
 
@@ -128,7 +128,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 voice: en-US
 line: A small screen gets a small file. The sample widths are a lesson. | The original does not go to every phone.
 line: The hero is eager. Images below are lazy. | Marking every image eager ends the priority.
-line: I reserve width and height so the text does not jump. | CSS width alone lets the height arrive later.
+line: I reserve width and height so the text does not jump. | No height or ratio lets the box grow later.
 line: Checkout code stays off the product page. | A shared import can waste the split.
 line: A product photo alt is the product name. | A file name is not the alt.
 line: I would measure the built file. I do not invent a byte count. | A lesson bucket is not the company CDN.
@@ -140,7 +140,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 - **1. Size.** A sized file is the idea to name first. Pick the smallest file that still looks sharp at that width. The three names are lesson buckets, not a company's CDN. Flipkart prints img-400, img-800, and img-1600. A high density screen may want the next bucket. It still should not want the original camera file. Say you would measure the built file. Do not invent a byte count. When you speak, keep a sized file separate from the original.
 - **2. When to load.** One case you can retell is enough to show that you understand Eager, lazy, split. Eager loads the hero now. Lazy waits for images below. Split waits to download code until that route opens. Flipkart prints eager, lazy, and split. Only one hero should be eager. A gallery under the fold is lazy. A widget image is lazy even if the script arrives later. When you speak, keep eager separate from lazy.
-- **3. Layout and the bundle.** Reserved space is the idea to name first. Give the image box a width and a height, or an aspect ratio, before the file arrives. Then the text below stays put. A Flipkart price should not jump down when the shoe photo arrives. CSS width without a height still lets the box grow later. A wrong ratio may crop. That is better than moving the buy button. When you speak, keep a reserved box separate from a jump.
+- **3. Layout and the bundle.** Reserved space is the idea to name first. Give the image box a width and a height, or an aspect ratio, before the file arrives. Then the text below stays put. A Flipkart price should not jump down when the shoe photo arrives. Width with no height or aspect ratio still lets the box grow later. A wrong ratio may crop. That is better than moving the buy button. When you speak, keep a reserved box separate from a jump.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Say the size rule, say eager versus lazy, and say which code waits for its route. Mention the reserved box if they ask about jump. Flipkart's two files cover the width label and the load label. Add alt for the product photo if they ask about the name. Do not quote a byte size for the company. When you speak, keep the rule separate from a byte count.
 - **5. Edge.** Do not turn a lesson width into a company CDN fact.
 
@@ -179,7 +179,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. The text stays in place.
 3. A wrong ratio can crop, not jump.
 
-**Edges:** Width in CSS alone still lets height arrive later.
+**Edges:** No height or ratio lets the box grow later.
 :::
 
 4. What does a route split remove from the bundle?
@@ -188,7 +188,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** A split brings another route's code when that route opens. The product page does not take the checkout script at the start.
 
 1. route prints split.
-2. Shared code is only what every page uses.
+2. Shared code is what several routes use; keep it small.
 3. An image is a separate decision from the split.
 
 **Edges:** A shared import wastes the split.
@@ -245,13 +245,13 @@ Why does the page jump down when an image arrives?
 ---
 The direct answer is this. If the box has no size yet, text below jumps when the image arrives. Width and height reserve the space. The box takes a height first. A small Flipkart scene makes the point concrete. The text stays in place. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. Width in CSS alone still lets height arrive later. It matters because a later review gets stuck on this part. A wrong ratio can crop, not jump. If that part is missing, the happy path still sounds fine and the review fails later. When you place an image, give the aspect ratio first.
+Name the edge as well. No height or ratio lets the box grow later. It matters because a later review gets stuck on this part. A wrong ratio can crop, not jump. If that part is missing, the happy path still sounds fine and the review fails later. When you place an image, give the aspect ratio first.
 :::
 
 :::qa
 Why does the product page not need checkout code?
 ---
-The direct answer is this. A split brings another route's code when that route opens. The product page does not take the checkout script at the start. route prints split. A small Flipkart scene makes the point concrete. Shared code is only what every page uses. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. A split brings another route's code when that route opens. The product page does not take the checkout script at the start. route prints split. A small Flipkart scene makes the point concrete. Shared code is what several routes use; keep it small. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. A shared import wastes the split. It matters because a later review gets stuck on this part. An image is a separate decision from the split. If that part is missing, the happy path still sounds fine and the review fails later. When code belongs to one route, keep it there.
 :::

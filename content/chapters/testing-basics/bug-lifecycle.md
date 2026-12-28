@@ -61,7 +61,7 @@ Pehla table paanch states ko ek path mein dikhata hai. Fixed ke baad closed aata
 | 1 | `new` | Tester | Bug report likha gaya aur queue mein aaya |
 | 2 | `open` | Developer | Team ne bug confirm kiya aur fix pe kaam shuru hua |
 | 3 | `fixed` | Developer | Code change ho gaya aur check ke liye ready hai |
-| 4 | `retest` | Tester | Tester usi build pe purane steps dobara chalata hai |
+| 4 | `retest` | Tester | Tester nayi build pe purane steps dobara chalata hai |
 | 5 | `closed` | Tester | Retest pass hone ke baad bug band hota hai |
 
 Path `new` se shuru hota hai, jab note likha gaya ho. Phir `open`, phir `fixed`, phir `retest`, phir `closed`. `fixed` aur `closed` ke beech `retest` hai. Us beech ko hataoge to closed bina check ke reh jayega.

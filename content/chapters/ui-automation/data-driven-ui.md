@@ -32,13 +32,13 @@ Chhota example teen rows hain: `Meera, pass`, `Asha, pass`, aur khaali naam ke s
 
 ### CsvSource khaali naam ko row banati hai
 
-`@CsvSource` ki har string ek row hai. Comma do values ko alag karta hai. Pehli value name hai, doosri expected hai. `"Meera, pass"` name Meera aur expected pass hai. `"'', fail"` mein `''` quoted khaali value hai, isliye name khaali string hai aur expected `fail` hai. Bina quotes ke khaali column kabhi gayab ho jaata hai aur kabhi null ban jaata hai. Quotes isliye hain taaki khaali naam ek sachchi row rahe.
+`@CsvSource` ki har string ek row hai. Comma do values ko alag karta hai. Pehli value name hai, doosri expected hai. `"Meera, pass"` name Meera aur expected pass hai. `"'', fail"` mein `''` quoted khaali value hai, isliye name khaali string hai aur expected `fail` hai. Bina quotes ke khaali column `String` parameter ke liye `null` banta hai, khaali string nahi. Quotes isliye hain taaki khaali naam ek sachchi row rahe.
 
 Order source ka order hai. Meera pehle hai, Asha baad mein, khaali naam aakhir mein. Sort mat karo, warna report ki line hil jaayegi. Order tabhi badlo jab aap use jaan boojh kar badlo aur expected bhi usi order mein padho. Row ka number report mein dikhta hai, jaise pehli call Meera hai aur teesri call khaali naam hai.
 
 ### Khaali field fail hai, skip nahi
 
-Required naam khaali hai to product result par `fail` likhta hai. Check ko wahi `fail` maangna chahiye. `assertEquals("fail", actual)` tab pass hota hai jab product ne rok dikhayi. Yeh suite ko poora nahi giraata. Meera aur Asha apni rows par `pass` rehti hain. Teesri row chalti hai aur apna expected `fail` milati hai. Skip ka matlab yeh hota ki row chali hi nahi aur result gayab raha. `Assumptions.assumeFalse` ya `@Disabled` row ko hata dete hain. Log green dekh kar samajhta hai ki khaali naam theek hai. Woh theek nahi hai. Is chapter mein assume aur disabled hain hi nahi.
+Required naam khaali hai to product result par `fail` likhta hai. Check ko wahi `fail` maangna chahiye. `assertEquals("fail", actual)` tab pass hota hai jab product ne rok dikhayi. Yeh suite ko poora nahi giraata. Meera aur Asha apni rows par `pass` rehti hain. Teesri row chalti hai aur apna expected `fail` milati hai. Skip ka matlab yeh hota ki row chali hi nahi aur result gayab raha. `Assumptions.assumeFalse` us row ko abort karta hai; method par `@Disabled` har row ko band kar deta hai. Log green dekh kar samajhta hai ki khaali naam theek hai. Woh theek nahi hai. Is chapter mein assume aur disabled hain hi nahi.
 
 `page.signIn("")` khaali string bhejta hai. `resultText` `By.id("result")` ka `getText` hai, aur woh page class mein rehta hai, test ki copy mein nahi. Expected `fail` row ka hai. Locator page ka hai. Yeh wahi split hai jo framework shape ne rakha tha. Naya naam csv mein aata hai, `LoginPage` mein nahi.
 
@@ -58,7 +58,7 @@ Same sign-in flow ke liye `@CsvSource` chuno, kyunki khaali naam ka `fail` usi m
 
 ## Example
 
-`SignInRows` real annotations use karti hai. `resultText` page par hai.
+`SignInRows` real annotations use karti hai. `resultText` page par hai. Setup (yahan nahi dikhaya) har row se pehle naya `driver` aur `page` bana kar login URL kholta hai, phir quit karta hai; rows typed state share nahi karni chahiye.
 
 ```java
 import org.junit.jupiter.params.ParameterizedTest;
@@ -93,6 +93,7 @@ class LoginPage {
     }
 
     void signIn(String who) {
+        driver.findElement(By.id("name")).clear();
         driver.findElement(By.id("name")).sendKeys(who);
         driver.findElement(By.id("login-button")).click();
     }

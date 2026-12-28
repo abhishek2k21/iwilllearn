@@ -9,7 +9,7 @@ template: concept
 interview:
   prompt: "A new checkout flow ships tomorrow and automation is not ready. In 90 seconds: how do scripted and exploratory manual testing divide the work?"
   junior: "Manual testing means clicking through the app and checking everything looks fine. We will test main flow and if time remains, other screens."
-  senior: "Scripted testing follows written steps with expected results, good for repeatable regression of known rules. Exploratory testing runs a charter, one mission like break payment with odd carts, with notes on what was tried and found. I script the money path and explore around it, time-boxed, because exploration finds the unknown defects scripts cannot name. Anything repeated twice and stable becomes an automation candidate; one-off checks stay manual."
+  senior: "Scripted testing follows written steps with expected results, good for repeatable regression of known rules. Exploratory testing runs a charter, one mission like break payment with odd carts, with notes on what was tried and found. I script the money path and explore around it in a 60-minute charter, because exploration finds the unknown defects scripts cannot name. Anything repeated twice and stable becomes an automation candidate; one-off checks stay manual."
 ---
 
 ## Why it matters

@@ -165,7 +165,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Private dashboard aksar CSR hota hai.
 3. Public poster ke liye CSR pehli paint ko khaali chhod sakta hai.
 
-**Edges:** Search engine ko khaali shell se title nahi milta.
+**Edges:** Crawler CSR content der se render kar sakta hai; shell mein title phir bhi ho sakta hai.
 :::
 
 3. Hydration kya hai?
@@ -189,7 +189,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Aaj ki row request pe SSR ho sakti hai.
 3. Dono browser mein hydrate ho sakte hain.
 
-**Edges:** Static page purani list dikha sakti hai jab tak rebuild na ho.
+**Edges:** Static page purani list dikha sakti hai jab tak rebuild ya revalidation na ho.
 :::
 
 5. Streaming ka idea kya hai?
@@ -235,7 +235,7 @@ Khaali shell kab acceptable hai?
 ---
 Seedha jawab yeh hai. CSR browser mein HTML banata hai, isliye pehli paint khaali shell ho sakti hai jab data private ho. csr html:empty print karta hai. Netflix jaisa chhota scene yeh point pakad leta hai. Private dashboard aksar CSR hota hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Search engine ko khaali shell se title nahi milta. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Public poster ke liye CSR pehli paint ko khaali chhod sakta hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab page login ke baad ho, CSR theek ho sakta hai.
+Edge bhi bolo. Crawler CSR content der se render kar sakta hai; shell mein title phir bhi ho sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Public poster ke liye CSR pehli paint ko khaali chhod sakta hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab page login ke baad ho, CSR theek ho sakta hai.
 :::
 
 :::qa
@@ -251,7 +251,7 @@ Build time HTML request time HTML se kaise alag hai?
 ---
 Seedha jawab yeh hai. Static HTML build pe ek baar banta hai aur kai logon ke liye same rehta hai. SSR har request pe bana sakta hai. Help article static ho sakta hai. Netflix jaisa chhota scene yeh point pakad leta hai. Aaj ki row request pe SSR ho sakti hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Static page purani list dikha sakti hai jab tak rebuild na ho. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Dono browser mein hydrate ho sakte hain. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab content kam badle, static rakho.
+Edge bhi bolo. Static page purani list dikha sakti hai jab tak rebuild ya revalidation na ho. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Dono browser mein hydrate ho sakte hain. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab content kam badle, static rakho.
 :::
 
 :::qa

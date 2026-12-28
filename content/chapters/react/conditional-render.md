@@ -58,7 +58,7 @@ Do outcomes ke liye ternary expression saaf aur padhne layak rehta hai, jabki te
 
 ### 2.1 Falsy left
 
-`&&` operator hamesha `true` ya `false` return nahi karta: jab bhi left side falsy hoti hai, woh wahi left value seedha return kar deta hai. Hamare Amazon sample mein `raw(0)` `0` return karta hai—jise React screen par paint kar deta hai—jabki `fixed(0)` `"empty"` return karta hai. `0`, empty string aur `NaN` aam taur par aisi gadbad karte hain, jabki `null` aur `undefined` kuch render nahi karte aur bug chhupa dete hain.
+`&&` operator hamesha `true` ya `false` return nahi karta: jab bhi left side falsy hoti hai, woh wahi left value seedha return kar deta hai. Hamare Amazon sample mein `raw(0)` `0` return karta hai—jise React screen par paint kar deta hai—jabki `fixed(0)` `"empty"` return karta hai. `0` aur `NaN` dikhne wale text ki tarah render hote hain, jabki `false`, `null`, `undefined` aur empty string kuch render nahi karte aur bug chhupa dete hain.
 
 Badge par `count && <span>{count}</span>` mat likho, kyunki `0` ek valid count bhi hai aur falsy bhi, isliye `&&` use UI mein leak kar deta hai. Pehle explicitly compare karo: `count > 0 && <span>{count}</span>`, taaki Amazon cart badge zero par gayab ho jaye aur icon ke bagal mein `0` na dikhe.
 
@@ -143,7 +143,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 ## Summary
 
 - **1. Teen branches.** Status then item woh idea hai jiska naam pehle lena chahiye. Pehle status pe branch karo. Sirf ready state bina item ke empty hai. Maujood item ready plus naam hai. Amazon teen objects ke liye loading, empty, aur ready:Kindle usi order mein print karta hai. Agar pehli line empty hoti, to loading check chhoot gaya hota. Yeh data-fetching chapter se milta hai. Conditional render wahi states ko UI banata hai. Bolte waqt status ko item se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **2. Zero aur &&.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki && returns a value kya hai. && hamesha true ya false return nahi karta. Agar left falsy ho, woh wahi left value return karta hai. Amazon ka raw(0) 0 hai, jise React paint kar sakta hai. fixed(0) empty shabd hai. 0, khaali string, aur NaN aam surprises hain. null aur undefined kuch render nahi karte, jo bug chhupa deta hai. Sample raw value print karta hai taaki aap 0 ko screen se pehle dekh sako. Bolte waqt left value ko boolean se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **2. Zero aur &&.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki && returns a value kya hai. && hamesha true ya false return nahi karta. Agar left falsy ho, woh wahi left value return karta hai. Amazon ka raw(0) 0 hai, jise React paint kar sakta hai. fixed(0) empty shabd hai. 0 aur NaN text ki tarah render hote hain. false, null, undefined, aur khaali string kuch render nahi karte, jo bug chhupa deta hai. Sample raw value print karta hai taaki aap 0 ko screen se pehle dekh sako. Bolte waqt left value ko boolean se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Hooks se pehle.** Return after hooks woh idea hai jiska naam pehle lena chahiye. Aap loading ke liye early return kar sakte ho, lekin tab jab har hook call ho chuka ho, taaki order stable rahe. Amazon cart coupon ke liye useState call kar sakta hai, phir loading return kare, aur baad mein items. loading return ke neeche ka hook loading render pe gayab ho jaata hai aur slots khiska deta hai. Yeh rules-of-hooks chapter hai jo conditional UI pe lagta hai. Bolte waqt hooks ko early return se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Two examples kya hai. Ek example loading, empty, aur Kindle hai. Doosra raw 0 aur empty hai. Amazon ki do files interview ke jawab ke liye kaafi hain. Pehle status kaho, phir kaho && ko boolean chahiye. Agar woh hooks poochein, jod do ki returns hook calls ke baad aate hain. Bolte waqt cart ko zero se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Teen states ko ek ternary mein ghusedna padhna mushkil karta hai.
@@ -171,7 +171,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. raw(2) items:2 hai.
 3. fixed(0) empty hai.
 
-**Edges:** Boolean false bhi screen pe false likh sakta hai.
+**Edges:** Boolean false kuch render nahi karta; sirf 0 aur NaN text bankar leak hote hain.
 :::
 
 3. Loading aur empty ko kaise alag rakhein?
@@ -241,7 +241,7 @@ Edge bhi bolo. Teen states ko ek ternary mein ghusedna padhna mushkil karta hai.
 ---
 Seedha jawab yeh hai. Zero falsy hai, isliye count && label number 0 return karta hai jo screen pe 0 dikh sakta hai. raw(0) string 0 hai. Amazon jaisa chhota scene yeh point pakad leta hai. raw(2) items:2 hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Boolean false bhi screen pe false likh sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. fixed(0) empty hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab zero valid ho, if count > 0 likho.
+Edge bhi bolo. Boolean false kuch render nahi karta; sirf 0 aur NaN text bankar leak hote hain. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. fixed(0) empty hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab zero valid ho, if count > 0 likho.
 :::
 
 :::qa

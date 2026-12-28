@@ -8,12 +8,12 @@ tags: [react, routing, url, history]
 interview:
   prompt: "Design client routing for a shop: product pages, filtered lists, a not-found page, and back-button behavior. In 90 seconds: what goes in the path, what in the query, and how do you guard private routes?"
   junior: "We define routes for home, product, and cart pages. Product id comes from URL params, and filters can be stored in state or query string."
-  senior: "Identity goes in the path, like /products/42, while shareable view state like search and sort goes in the query so links reproduce the screen. Unknown paths render a real not-found route, and private routes check auth and redirect with a return URL. Trade-off: putting filters only in component state is simpler but breaks sharing and back-button expectations, which users notice immediately."
+  senior: "Identity goes in the path, like /products/42, while shareable view state like search and sort goes in the query so links reproduce the screen. Unknown paths render a not-found view (only SSR/server routing can also set a real 404 status), and private routes redirect to login with a validated return URL—but a client guard is UX only; the server must still authorise every request. Trade-off: putting filters only in component state is simpler but breaks sharing and back-button expectations, which users notice immediately."
 ---
 
 ## Introduction
 
-A route is a rule that reads the URL and decides which component to display so the address bar always matches the screen. Google Maps prints `home` for `/`, `place:delhi` for `/place/delhi`, and `not-found` for `/nope`. Placing the ID in the URL path ensures that refreshing or sharing the page opens the exact same place. While a real router listens to browser navigation events, our Node model runs the pure matching function so CI can test it. Keep the URL distinct from the component it renders.
+A route is a rule that reads the URL and decides which component to display so the address bar always matches the screen. Google Maps prints `home` for `/`, `place:delhi` for `/place/delhi`, and `not-found` for `/nope`. Placing the ID in the URL path lets refreshing or sharing reopen the same place—provided the server rewrites unknown paths to the app shell (SPA fallback), otherwise a deep link 404s before React loads. While a real router listens to browser navigation events, our Node model runs the pure matching function so CI can test it. Keep the URL distinct from the component it renders.
 
 Never change the screen's place using only local component state while leaving the URL stuck on `/`. If the address bar does not know about `delhi`, refreshing the page loses the place—treat the URL as the source of truth for which screen is open.
 
@@ -21,7 +21,7 @@ Never change the screen's place using only local component state while leaving t
 
 ### 1.1 Match
 
-To match a route, split the URL path, drop empty segments, and return the screen name along with any extracted ID. Google Maps turns `/place/delhi` into `place:delhi` and returns `not-found` for `/nope`. An incomplete path like `/place` or `/place/` has no ID and should not pretend to be a valid place. Because the matcher is pure, the same URL always yields the same screen name.
+To match a route, split the URL path, drop empty segments, and return the screen name along with any extracted ID. Google Maps turns `/place/delhi` into `place:delhi` and returns `not-found` for `/nope`. An incomplete path like `/place` or `/place/` has no ID, and `/place/delhi/extra` has a segment too many; neither should pretend to be a valid place. The matcher also strips any query or hash first, so `/place/delhi?q=cafe` still matches `place:delhi`. Because the matcher is pure, the same URL always yields the same screen name.
 
 Do not fall back to `home` for every unknown URL, or users cannot tell a broken link apart from the real home screen. Return `not-found` and render a clear missing-page message so a typo in a Google Maps link never silently shows the default map.
 
@@ -31,9 +31,13 @@ This file is a concept model, not the real React or Next runtime. The URL path c
 "use strict";
 // concept-model: Node stand-in for a framework idea. This file is not the real React or Next runtime.
 function match(url) {
-  if (url === "/") return "home";
-  const parts = String(url || "").split("/").filter(Boolean);
-  if (parts[0] === "place" && parts[1]) return "place:" + parts[1];
+  const path = String(url || "").split(/[?#]/)[0];
+  if (path === "/") return "home";
+  const parts = path.split("/").filter(Boolean);
+  if (parts.length === 2 && parts[0] === "place") {
+    try { return "place:" + decodeURIComponent(parts[1]); }
+    catch { return "not-found"; }
+  }
   return "not-found";
 }
 console.log(match("/"));
@@ -51,7 +55,7 @@ not-found
 
 ### 1.2 A param
 
-A path param is a URL segment that identifies a specific resource, such as `delhi` in `/place/delhi`. Google Maps fetches the place screen using `delhi` directly from the URL rather than a hidden variable, which is why both refresh and link-sharing work. Remember to decode URL-encoded segments before displaying them so `%20` does not appear literally on screen.
+A path param is a URL segment that identifies a specific resource, such as `delhi` in `/place/delhi`. Google Maps fetches the place screen using `delhi` directly from the URL rather than a hidden variable, which is why both refresh and link-sharing work. Decode URL-encoded segments before displaying them so `%20` does not appear literally—but decode safely, because malformed input like `%E0%A4%A` makes `decodeURIComponent` throw `URIError`, and do not decode twice if your router (for example React Router's `useParams`) already decoded the param.
 
 Never read the place ID from a global variable set by the previous click while ignoring the URL. A fresh tab or page reload has no leftover global—read the ID from the route match on every render.
 
@@ -97,15 +101,15 @@ In code reviews, watch out for placing the primary place ID only in `?id=delhi`.
 
 ### 3.1 push and replace
 
-`pushState` adds a new history entry so the browser's Back button can return to the previous screen, whereas `replaceState` overwrites the current entry. Google Maps pushes a new entry when navigating from home to `delhi` so Back returns home. On `popstate`, read the updated URL and re-run your route matcher rather than relying on stale local state.
+`pushState` adds a new history entry so the browser's Back button can return to the previous screen, whereas `replaceState` overwrites the current entry. Google Maps pushes a new entry when navigating from home to `delhi` so Back returns home. On `popstate`, read the updated URL and re-run your route matcher rather than relying on stale local state. Note `pushState` itself fires no `popstate`; the code that pushes must render the new screen.
 
 Do not push a new history entry on every single keystroke in a search box, or hitting Back will step backward through `cafe`, `caf`, and `ca` instead of leaving the search. Push when the place changes, and use `replaceState` (or a debounced update) for search query edits.
 
 ### 3.2 A link
 
-An in-app client link intercepts the click, prevents full browser navigation, updates history, and lets your JavaScript render the next screen—letting Google Maps move from `/` to `/place/delhi` without losing app state. External links, on the other hand, should remain normal `<a href>` anchors so the browser navigates away normally.
+An in-app client link intercepts the click, prevents full browser navigation, updates history, and lets your JavaScript render the next screen—letting Google Maps move from `/` to `/place/delhi` without losing app state. In a real app use the router's link component (React Router `<Link>`, with `useParams`/`useSearchParams` for reading) instead of hand-rolling this. External links, on the other hand, should remain normal `<a href>` anchors so the browser navigates away normally.
 
-Never intercept every `<a>` click indiscriminately, including links to external websites, or users will be trapped inside your router. Intercept only links that match your own app routes and let external links navigate through the browser as usual.
+Never intercept every `<a>` click indiscriminately, including links to external websites, or users will be trapped inside your router. Intercept only plain left-clicks on same-app routes: never hijack Ctrl/Cmd/Shift or middle clicks, `target="_blank"`, or `download` links, which users expect to open a new tab or file.
 
 ## 4. Render
 
@@ -141,7 +145,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 - **1. The path.** Path match is the idea to name first. Split the path, ignore empty pieces, and return a name for the screen plus any id you found. Google Maps turns /place/delhi into place:delhi and leaves /nope as not-found. An empty id, such as /place or /place/, should not pretend to be a place. The function is pure. The same URL always returns the same screen name. When you speak, keep the path separate from the screen name.
 - **2. The query.** One case you can retell is enough to show that you understand A query. A query string holds optional filters. q is the search text. Trim it, and treat blank as empty. Google Maps prints empty, query:cafe, and empty for a space. Do not fire a search request when the trimmed query is empty. The path can stay /place/delhi while q changes. They answer different questions. When you speak, keep the path separate from the query.
-- **3. History.** History entries is the idea to name first. pushState adds an entry the back button can return to. replaceState overwrites the current entry. Google Maps should push when you open delhi from home, so back returns home. If back leaves the app, you never pushed and the browser did a full load. On popstate, read the new URL and match again. Do not keep the old place in state alone. When you speak, keep push separate from replace.
+- **3. History.** History entries is the idea to name first. pushState adds an entry the back button can return to. replaceState overwrites the current entry. Google Maps should push when you open delhi from home, so back returns home. Back leaving the app can also just mean there was no earlier in-app entry. On popstate, read the new URL and match again. Do not keep the old place in state alone. When you speak, keep push separate from replace.
 - **4. Render.** One case you can retell is enough to show that you understand Render from match. The render reads the match result and returns one component. It does not guess from a previous click. Google Maps shows the place screen only when the result starts with place: and has an id. not-found is a real screen with a sentence, not a blank div. The place component can then fetch that id, using the loading and error states from the data chapter. When you speak, keep the match separate from the component.
 - **5. Edge.** Loading the whole document on every click is not a client route.
 
@@ -198,7 +202,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 5. What should the back button do?
 
 :::answer
-**Answer:** Each client navigation should be a history entry, so back returns to the previous place.
+**Answer:** Each navigation the user should be able to return to gets a history entry, so back returns to the previous place; redirects and search edits replace instead.
 
 1. pushState creates a new entry.
 2. replaceState is for when you should replace the entry.
@@ -260,7 +264,7 @@ Name the edge as well. Without preventDefault the browser requests a whole page.
 :::qa
 How does the history stack connect to routes?
 ---
-The direct answer is this. Each client navigation should be a history entry, so back returns to the previous place. pushState creates a new entry. A small Google Maps scene makes the point concrete. replaceState is for when you should replace the entry. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. Each navigation the user should be able to return to gets a history entry, so back returns to the previous place; redirects and search edits replace instead. pushState creates a new entry. A small Google Maps scene makes the point concrete. replaceState is for when you should replace the entry. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. Using only replaceState means back does not work. It matters because a later review gets stuck on this part. On popstate, run match again. If that part is missing, the happy path still sounds fine and the review fails later. When a new place opens, push.
 :::

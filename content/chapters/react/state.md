@@ -8,12 +8,12 @@ tags: [react, state, useState, hook]
 interview:
   prompt: "A counter increments by one instead of three when setState is called three times, and an object state update wipes other fields. In 90 seconds: explain batching, functional updates, and immutability."
   junior: "useState gives value and setter. Calling setter three times with count plus one uses same old value, so we should use previous value form."
-  senior: "State updates are queued and batched, and the value in the current render is a snapshot, so setCount(count + 1) three times still adds one. Functional updates receive the latest queued value and compose correctly. Objects and arrays are replaced, not mutated, because React compares references to decide re-render; spreading keeps untouched fields. Guard: never derive state you can compute during render, it only goes stale."
+  senior: "State updates are queued and batched, and the value in the current render is a snapshot, so setCount(count + 1) three times still adds one. Functional updates receive the latest queued value and compose correctly. Objects and arrays are replaced, not mutated: setting the same mutated reference can hit React's Object.is bailout and skip the update; spreading keeps untouched fields. Guard: never derive state you can compute during render, it only goes stale."
 ---
 
 ## Introduction
 
-Hook ek aisa function hai jiska naam `use` se shuru hota hai. Yeh component ko renders ke beech koi value yaad rakhne ya render ke bahar kisi cheez se judne deta hai, aur React in hooks ke call order par bharosa karta hai. Zomato quantity control `useState` hook use karta hai taaki count ek render se agle render tak bana rahe; hamara sample `1`, phir `2`, phir `3` print karta hai, jo us getter-aur-setter pair ko model karta hai. Hooks ko hamesha component ke top level par call karo, kisi `if` ke andar nahi, kyunki call order hi React ki memory hai. Hooks ko aam helper functions se alag samjho.
+Hook ek aisa function hai jiska naam convention se `use` se shuru hota hai. Yeh component ko renders ke beech koi value yaad rakhne ya render ke bahar kisi cheez se judne deta hai, aur React in hooks ke call order par bharosa karta hai. Hooks sirf components ya custom hooks mein chalte hain; React 19 ka `use()` woh exception hai jo conditionally call ho sakta hai. Zomato quantity control `useState` hook use karta hai taaki count ek render se agle render tak bana rahe; hamara sample `1`, phir `2`, phir `3` print karta hai, jo us getter-aur-setter pair ko model karta hai. Hooks ko hamesha component ke top level par call karo, kisi `if` ke andar nahi, kyunki call order hi React ki memory hai. Hooks ko aam helper functions se alag samjho.
 
 Kabhi `useState` ko ek aam variable ki tarah mat samjho jise aap `qty = 2` assign kar doge aur screen update ho jayegi. Local variable assignment function return hote hi gayab ho jaati hai; sirf setter (`setQty`) call karne se hi React nayi value yaad rakhta hai aur dubara render karta hai.
 
@@ -67,7 +67,7 @@ console.log(getQty());
 
 Do `useState` calls do alag slots banate hain, isliye ek ko update karne se doosra overwrite nahi hota. Zomato sample `2:mild` aur phir `2:hot` print karta hai, yani `qty` `2` hi raha aur `spice` badal gaya. Jab fields hamesha saath badlen to unhe ek object mein rakhna theek hai, lekin jab woh alag-alag badlen to alag hooks rakhna zyada saaf rehta hai.
 
-Single state object ko `setOrder({ qty: 2 })` se update karne se bacho, kyunki React ka `useState` setter state value ko merge karne ke bajaye poora replace kar deta hai. Jo bhi field aap chhod doge—jaise `spice`—woh gayab ho jayegi, jab tak aap function setter ke andar pichhle object ko spread na karo ya do alag hooks na use karo.
+Single state object ko `setOrder({ qty: 2 })` se update karne se bacho, kyunki React ka `useState` setter state value ko merge karne ke bajaye poora replace kar deta hai. Usi object ko mutate karke wahi reference wapas set karne par Object.is bailout se update bina render hue ruk sakta hai. Jo bhi field aap chhod doge—jaise `spice`—woh gayab ho jayegi, jab tak aap function setter ke andar pichhle object ko spread na karo ya do alag hooks na use karo.
 
 Yeh file ek concept model hai, asli React ya Next runtime nahi. Do state values alag hain, ek ko badalne se doosra nahi badalta. Print ko screen ka stand-in samajh kar padho, kyunki CI mein framework nahi chalta.
 
@@ -98,9 +98,9 @@ console.log(qtyState.get() + ":" + spice.get());
 
 ### 2.2 Function setter
 
-Jab aap setter ko ek updater function dete ho, to React use latest queued state ke saath call karta hai aur uski return value ko agli state banata hai. Hamara quantity sample `setQty((n) => n + 1)` se `2` se `3` par jaata hai, jisse purane `n` ka stale closure nahi banta. Ek simple click mein `setQty(qty + 1)` chal sakta hai, lekin jab bhi agli value pichhli value par depend kare to updater function use karna hi safe aadat hai.
+Updates queue hote hain, turant apply nahi hote: is render ki value ek snapshot hai. React 18+ updates automatically batch karta hai, timeouts aur promises mein bhi. Jab aap setter ko updater function dete ho, to React use latest queued state ke saath call karta hai aur uski return value ko agli state banata hai; updater pure rakho, kyunki StrictMode development mein use do baar chala sakta hai. Hamara quantity sample `setQty((n) => n + 1)` se `2` se `3` par jaata hai, jisse purane `n` ka stale closure nahi banta. Ek simple click mein `setQty(qty + 1)` chal sakta hai, lekin jab bhi agli value pichhli value par depend kare to updater function use karna hi safe aadat hai.
 
-Tez double-clicks par dhyan rakho jahan dono handlers render ke waqt dekhi gayi ek hi `qty` se calculate karte hain, jisse do clicks ke baad bhi sirf `1` judta hai. `n => n + 1` pass karne se har update latest value padhta hai aur Zomato stepper double tap par peeche nahi rehta.
+Ek hi handler mein kai updates par dhyan rakho: ek batch mein `setQty(qty + 1)` teen baar chalane par teeno ek hi snapshot padhte hain aur sirf `1` judta hai. Alag clicks ke beech re-render hota hai, isliye woh stale `qty` share nahi karte. `n => n + 1` pass karne se queued updates compose hote hain aur Zomato stepper sahi judta hai.
 
 ## 3. Props aur state
 
@@ -112,7 +112,7 @@ Pehle render par `dishName` jaise prop ko state mein copy karke yeh expect mat k
 
 ### 3.2 Pehli value
 
-`useState` ko diya gaya argument initial state hota hai: React use sirf pehle render par slot banate waqt use karta hai, har render par reset ki tarah nahi. `1` se shuru hui Zomato quantity plus clicks ke baad `3` par rehti hai, bhale hi code mein ab bhi `useState(1)` likha ho. Agar initial value nikalne mein mehenga kaam ho, to `useState(() => expensive())` ki tarah function pass karo taaki React use sirf ek baar call kare.
+`useState` ko diya gaya argument initial state hota hai: React use sirf pehle render par slot banate waqt use karta hai, har render par reset ki tarah nahi. `1` se shuru hui Zomato quantity plus clicks ke baad `3` par rehti hai, bhale hi code mein ab bhi `useState(1)` likha ho. Agar initial value nikalne mein mehenga kaam ho, to `useState(() => expensive())` ki tarah function pass karo taaki React use sirf initialise karne ke liye call kare (StrictMode development mein use do baar chala sakta hai, isliye pure rakho).
 
 `useState(props.qty)` likh kar yeh mat maano ki woh parent updates se live juda rahega. Agar parent quantity ka maalik hai, to use state mein copy mat karo—use prop aur change callback ke roop mein lo.
 
@@ -122,7 +122,7 @@ Pehle render par `dishName` jaise prop ko state mein copy karke yeh expect mat k
 
 Setter call karne ke baad React component ko dubara render karta hai taaki returned UI description nayi value dikhaye. Aap number ko khud DOM mein nahi daalte; aap bas agli render ki description mein use return karte ho. Hamara Node model bina component body dubara chalaye ek box update karta hai, isliye is seema ko dhyan mein rakho.
 
-Component ke render body ke andar bina condition ke kabhi state setter call mat karo. Render ke dauran `setState` call karne se turant agla render schedule ho jaata hai aur infinite loop ban jaata hai. Setters ko hamesha event handlers (agla chapter) ya external data sync karte waqt effects se call karo—Zomato plus button ka `onClick` `setQty` ke liye sahi jagah hai.
+Component ke render body ke andar bina condition ke kabhi state setter call mat karo: woh loop karke React se 'Too many re-renders' throw karwayega. Usi component ka conditional render-phase update supported pattern hai jise React commit se pehle re-render karta hai; render ke dauran doosre component ko update karna nahi. Setters ko hamesha event handlers (agla chapter) ya external data sync karte waqt effects se call karo—Zomato plus button ka `onClick` `setQty` ke liye sahi jagah hai.
 
 ### 4.2 Model ki seema
 
@@ -140,7 +140,7 @@ line: A hook is a function whose name starts with use. | React in calls ka order
 line: useState gives me the value and a setter. | Assignment agla render nahi mangti.
 line: I call hooks at the top level, in the same order. | if ke andar hook slot ko khiska deta hai.
 line: Two useState calls are two slots. | Quantity badalne se spice nahi badalti.
-line: If the next value depends on the previous one, I pass a function. | Tez clicks purani copy padh sakte hain.
+line: If the next value depends on the previous one, I pass a function. | Ek batch ke queued updates ek snapshot padhte hain.
 line: Props come from the parent. State is what this component remembers. | Naam prop hai, quantity state hai.
 :::
 
@@ -201,7 +201,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Stale qty 1 ho to qty + 1 galat 2 de sakta hai.
 3. Plus one ke liye function form use karo.
 
-**Edges:** Do tez clicks purani value dono baar padh sakte hain.
+**Edges:** Ek batch mein setQty(qty + 1) teen baar sirf ek jodta hai; alag clicks ke beech re-render hota hai.
 :::
 
 5. State props se kaise alag hai?
@@ -263,7 +263,7 @@ setQty(n => n + 1) seedhe setQty(qty + 1) se kab better hai?
 ---
 Seedha jawab yeh hai. Function wala setter latest value se agla number banata hai, taaki purani copy ke saath jod na ho. Sample teesri print 3 hai. Zomato jaisa chhota scene yeh point pakad leta hai. Stale qty 1 ho to qty + 1 galat 2 de sakta hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Do tez clicks purani value dono baar padh sakte hain. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Plus one ke liye function form use karo. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab naya value purane pe depend kare, function setter do.
+Edge bhi bolo. Ek batch mein setQty(qty + 1) teen baar sirf ek jodta hai; alag clicks ke beech re-render hota hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Plus one ke liye function form use karo. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab naya value purane pe depend kare, function setter do.
 :::
 
 :::qa

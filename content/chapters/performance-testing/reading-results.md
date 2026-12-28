@@ -18,7 +18,7 @@ Average ek number mein bahut si calls ko mila deta hai, isliye paanch slow calls
 
 ## Definition
 
-Result row mein samples, errors, aur ek percentile hota hai. p95 ka matlab hai ki 95 percent lesson samples us time pe ya usse kam pe the. Average un samples ka beech ka hisaab hai, aur woh slow tail ko chhupa sakta hai. English mein is number ko percentile kehte hain, aur is lesson ka percentile p95 hai.
+Result row mein samples, errors, aur ek percentile hota hai. p95 ka matlab hai ki 95 percent lesson samples us time pe ya usse kam pe the. Average un samples ke sum ko unke count se divide karna hai, aur woh slow tail ko chhupa sakta hai. Is page ke times milliseconds mein hain. English mein is number ko percentile kehte hain, aur is lesson ka percentile p95 hai.
 
 Chhota example: samples 100, errors 0, p95 200. Yeh lesson row hai. Doosri row mein average 50 hai aur p95 800 hai, isliye padhne ka rule `look-at-tail` hai. 50, 200, aur 800 lesson numbers hain, measurement nahi.
 
@@ -30,7 +30,7 @@ Samples woh calls hain jo row gin rahi hai. Bina sample count ke p95 yeh nahi ke
 
 ### p95 tail ka number hai
 
-p95 ka matlab hai 95 percent lesson samples us time pe ya usse kam pe the. Is lesson mein woh time 200 hai. Iska matlab yeh nahi ki har user ne 200 wait kiya. Paanch percent samples 200 se upar ho sakte hain. Percentile isliye useful hai kyunki woh ek akele bahut slow call ko poori kahani nahi banne deta, aur average ki tarah tail ko gayab bhi nahi karta. Aap p95 ko "typical user" mat kaho. Typical average ka kaam hai, aur average yahan dhoka de sakta hai. 200 lesson number hai. Yeh kisi company ka SLA nahi hai. Aap kehte ho in this lesson p95 is 200.
+p95 ka matlab hai 95 percent lesson samples us time pe ya usse kam pe the. Is lesson mein woh time 200 hai. Iska matlab yeh nahi ki har user ne 200 wait kiya. Paanch percent samples 200 se upar ho sakte hain. Percentile isliye useful hai kyunki woh ek akele bahut slow call ko poori kahani nahi banne deta, aur average ki tarah tail ko gayab bhi nahi karta. Aap p95 ko "typical user" mat kaho. Typical median, p50, ke zyada paas hai; average yahan dhoka de sakta hai. 200 lesson number hai. Yeh kisi company ka SLA nahi hai. Aap kehte ho in this lesson p95 is 200.
 
 ### Average tail chhupa sakta hai
 
@@ -42,9 +42,9 @@ p95 tab bhi padho jab errors zero na hon, par zero errors ko speed ka inaam mat 
 
 | | Average | p95 |
 | --- | --- | --- |
-| Kya hai | Samples ka beech ka hisaab | 95 percent samples is time ya usse kam |
+| Kya hai | Samples ka sum, count se divide | 95 percent samples is time ya usse kam |
 | Syntax | `average 50` | `p95 200` |
-| Kab use karo | Beech ka andaaza chahiye | Slow tail dekhna ho |
+| Kab use karo | Per call total work chahiye | Slow tail dekhna ho |
 | Speed ya memory | Slow calls ko neeche kheench sakta hai | Tail ko row pe rakhta hai |
 | Common pitfall | 50 ko poori kahani maan lena | 200 ko har user ka wait keh dena |
 
@@ -66,7 +66,7 @@ Pehli line 100 samples, 0 errors, aur p95 200 hai. 100, 0, aur 200 lesson number
 Khud try karo. Average 50 ho aur p95 bhi 50 ho. Padhne ka rule kaun sa word hai, aur aap tail ko kyun nahi pukaroge?
 
 :::answer
-look-at-tail tab hai jab average chhota ho aur p95 bada ho. p95 bhi 50 hai, isliye word `average-ok` hai. Tail alag nahi dikh raha, kyunki p95 average jitna hi hai. Yeh phir bhi lesson numbers hain, measured result nahi.
+Koi word pass sabit nahi karta. p95 average ke barabar ho tab bhi sabse slow 5 percent ka kuch pata nahi: 100 samples mein 94 zero pe, 95th 50 pe, aur paanch 990 pe hon to average 50 aur p95 50 banta hai, 990 ki tail ke saath. Fine kehne se pehle p99 ya max, errors, aur budget padho.
 :::
 
 ## Common mistakes
@@ -83,7 +83,7 @@ look-at-tail tab hai jab average chhota ho aur p95 bada ho. p95 bhi 50 hai, isli
 - **p95.** 95 percent lesson samples us time pe ya usse kam pe the. Har user ka wait nahi.
 - **Lesson row.** Samples 100, errors 0, p95 200 lesson numbers hain, measurement nahi.
 - **Tail.** Average 50 aur p95 800 pe pehle tail dekho. Chhota average slow calls chhupa sakta hai.
-- **Average.** Beech ka hisaab hai. Slow calls tez samples ke neeche chhup sakti hain.
+- **Average.** Sum ko count se divide. Slow calls tez samples ke neeche chhup sakti hain.
 
 Agla chapter Finding the Slow Part hai. Wahan aap pehle signal padhoge, jaise p95 up, phir part ka naam, aur server guess nahi karoge.
 

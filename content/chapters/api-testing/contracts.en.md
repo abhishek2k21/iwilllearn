@@ -9,18 +9,18 @@ template: concept
 interview:
   prompt: "The frontend breaks after a backend deploy even though every API test is green. In 90 seconds: what contract would you pin down, and how do you catch a renamed field or a new enum value before release?"
   junior: "I will check the response has all the fields and the values are correct. If backend changes something, our tests will fail and we will inform the team."
-  senior: "I pin the consumer contract: required keys, types, and the closed set of allowed states like draft and paid, asserted with exact matchers, not contains, so a mystery state fails. Field order is not part of the contract, so I never assert it. Running the contract suite against the provider in CI catches a rename at merge time; the trade-off is updating the contract deliberately when the API legitimately evolves."
+  senior: "I pin the consumer contract: required keys, types, and the closed set of allowed states like draft and paid, asserted with exact matchers, not containsString, so a mystery state fails. Field order is not part of the contract, so I never assert it. Running the contract suite against the provider in CI catches a rename at merge time; the trade-off is updating the contract deliberately when the API legitimately evolves."
 ---
 
 ## Why it matters
 
-The client reads the name and takes the next step from state paid or draft. If the name is missing, the client stops on null. If the state is mystery, the client treats it as paid and does the wrong work. A contract writes the list first, not after a sample body. Where you'll see this in a real job, the user breaks after the response changes, so an unknown state should fail in the test. An interviewer asks why `contains` does not make paid true.
+The client reads the name and takes the next step from state paid or draft. If the name is missing, the client gets no value at all and stops. If the state is mystery, the client treats it as paid and does the wrong work. A contract writes the list first, not after a sample body. Where you'll see this in a real job, the user breaks after the response changes, so an unknown state should fail in the test. An interviewer asks why `containsString` does not make paid true.
 
 ## Definition
 
 A contract is the list of required keys and allowed values the client can rely on. The English term is contract. If a required key is missing, the client breaks. A state outside the allowed values breaks the client too.
 
-On this page the name is required. The enum for state is `paid` and `draft`. Mystery is not in that enum, so the check fails. A small example keeps the required name and state in a schema file, and REST Assured matches the whole body with `matchesJsonSchemaInClasspath`. `contains("paid")` is not this check, because the text `not paid` hides those letters.
+On this page the name is required. The enum for state is `paid` and `draft`. Mystery is not in that enum, so the check fails. A small example keeps the required name and state in a schema file, and REST Assured matches the whole body with `matchesJsonSchemaInClasspath`. `containsString("paid")` is not this check, because the text `not paid` hides those letters.
 
 ## How it works
 
@@ -30,13 +30,13 @@ A contract is not one sample response. The sample can show paid today and myster
 
 `card-contract.json` keeps name and state in `required`. The `enum` array on `state` is `paid` and `draft`. Paid passes. Draft passes too. Mystery fails. Both allowed values should be proved, not only the reject. If you run only mystery, you will not know that paid is still in the list. A happy body and an unknown body are both samples in this chapter.
 
-### The matcher asks for the whole value, not contains
+### The matcher asks for the whole value, not containsString
 
-`body(matchesJsonSchemaInClasspath("card-contract.json"))` matches the file to the whole body. The file lives on the classpath under `src/test/resources`, like the schema file in the previous chapter. The enum keyword reads the whole value of state. `paid` matches. `draft` matches. `mystery` is not in the list, so the validator fails.
+`body(matchesJsonSchemaInClasspath("card-contract.json"))` matches the file to the whole body. The file lives on the classpath under `src/test/resources`, like the file in the JSON Schema chapter. The enum keyword reads the whole value of state. `paid` matches. `draft` matches. `mystery` is not in the list, so the validator fails.
 
-The same rule is written with Hamcrest, without a string contains. `body("name", notNullValue())` says the name is not null. `body("state", anyOf(equalTo("paid"), equalTo("draft")))` says the state is one of those two values. Mystery sits outside `anyOf`, so the matcher fails. `contains("paid")` is the wrong tool. A body with `"state":"not paid"` keeps those letters inside, and contains passes. The client does not treat `not paid` as paid. A whole-value `equalTo` or an enum stops that lie.
+Part of the rule is also written with Hamcrest, without a substring matcher. `body("name", notNullValue())` only says the name is not null; a number or an empty string passes it too, so it is weaker than the schema's `type: string`. `body("state", anyOf(equalTo("paid"), equalTo("draft")))` says the state is one of those two values. Mystery sits outside `anyOf`, so the matcher fails. `containsString("paid")` is the wrong tool. A body with `"state":"not paid"` keeps those letters inside, and containsString passes. The client does not treat `not paid` as paid. A whole-value `equalTo` or an enum stops that lie.
 
-A missing name and an unknown state break in different ways. A missing name means the key is not there. The client will read null. An unknown state means the key is present and the value is outside the enum. A developer should know whether to add the field or to remove the value. One word, fail, does not say that. The schema message writes the keyword: required, or enum. Copy that keyword into the report.
+A missing name and an unknown state break in different ways. A missing name means the key is not there. The client gets no value at all. An unknown state means the key is present and the value is outside the enum. A developer should know whether to add the field or to remove the value. One word, fail, does not say that. The schema message writes the keyword: required, or enum. Copy that keyword into the report.
 
 ### Order is not the contract
 
@@ -50,9 +50,9 @@ Keep `additionalProperties` true when the client does not rely on an extra key. 
 | Syntax | `name` inside `required` | `paid` and `draft` inside `enum` |
 | When to use | When the field must be read | When the next step depends on state |
 | Speed or memory | One missing-key check | One list, the whole value |
-| Common pitfall | Calling a missing key only an enum fail | Letting `not paid` pass through `contains("paid")` |
+| Common pitfall | Calling a missing key only an enum fail | Letting `not paid` pass through `containsString("paid")` |
 
-Pick the required key when the field is absent, because the client will read null. Pick the allowed enum when the state is outside the list, because mystery is not paid or draft. Both live together in one schema file.
+Pick the required key when the field is absent, because the client gets no value at all. Pick the allowed enum when the state is outside the list, because mystery is not paid or draft. Both live together in one schema file.
 
 ## Example
 
@@ -105,13 +105,12 @@ The body below is a sample, and this page does not call a server. The state is m
 
 ```output
 1 expectation failed.
-JSON path state doesn't match.
-Expected: "paid" or "draft"
-  Actual: mystery
+Response body doesn't match expectation.
+Expected: the content to match the given JSON schema.
 error: instance value ("mystery") not found in enum (possible values: ["paid","draft"])
 ```
 
-The name Meera satisfies required. The state mystery is not in the enum, so the schema fails and `anyOf` fails too. `contains("paid")` could still run on a body and hand out a false pass if the letters paid were hidden in the text. Here the whole value is compared. Paid or draft passes this same chain.
+The name Meera satisfies required. The state mystery is not in the enum, so the first `body(...)` call, the schema one, fails and throws, and the chain stops there; the `anyOf` call never runs in this run, though on its own it would fail mystery too. `containsString("paid")` could still run on a body and hand out a false pass if the letters paid were hidden in the text. Here the whole value is compared. Paid or draft passes this same chain.
 
 Try it yourself. The body is `{"state":"paid"}`, and the name is missing. Which part fails, and why is that different from mystery?
 
@@ -122,7 +121,7 @@ Try it yourself. The body is `{"state":"paid"}`, and the name is missing. Which 
 ## Common mistakes
 
 - Treating a sample response as the contract, then watching the client break on tomorrow's new state.
-- Checking state with `contains("paid")`, so `not paid` passes.
+- Checking state with `containsString("paid")`, so `not paid` passes.
 - Treating mystery as a default paid.
 - Joining a missing name and an unknown state into one word, fail.
 - Opening the state enum only because `additionalProperties` is true.
@@ -132,7 +131,7 @@ Try it yourself. The body is `{"state":"paid"}`, and the name is missing. Which 
 - **Contract.** A list of required keys and allowed values the client relies on.
 - **Enum.** State can only be `paid` or `draft`. Both pass.
 - **Mystery.** An unknown state is not in the list, so the schema and `anyOf` fail.
-- **Whole value.** `equalTo` and the enum ask for the whole state. `contains` passes a lie on letters.
+- **Whole value.** `equalTo` and the enum ask for the whole state. `containsString` passes a lie on letters.
 - **Separate breaks.** A missing name fails on required. Mystery fails on the enum.
 
 The next course is Test Frameworks. The test runner runs these chains as methods there.
@@ -148,7 +147,7 @@ Both pass. The enum holds `paid` and `draft`. The client can write the next step
 2. The body has state mystery and the name Meera. Why does the check fail?
 
 :::answer
-Mystery is not `paid` or `draft`. The schema enum fails, and `anyOf(equalTo("paid"), equalTo("draft"))` fails too. The name can pass required. The state fail is separate. `contains` is not the right tool for this question.
+Mystery is not `paid` or `draft`. The schema enum fails in the first `body(...)` call and the chain stops; `anyOf(equalTo("paid"), equalTo("draft"))` on its own would fail mystery too. The name can pass required. The state fail is separate. `containsString` is not the right tool for this question.
 :::
 
 ## Interview Q&A
@@ -166,13 +165,13 @@ The enum holds only paid and draft. Mystery is not a third value. The schema say
 :::
 
 :::qa
-Why is `contains("paid")` not the contract?
+Why is `containsString("paid")` not the contract?
 ---
-`contains` searches for letters, not for the whole value. A body can keep `not paid` and contains will pass. The client does not treat that text as paid. `equalTo("paid")` or an enum asks for the whole string. Mystery does not even hold the letters of paid, but the `not paid` lie slips through contains. That is why the main example is not contains.
+`containsString` searches for letters, not for the whole value. A body can keep `not paid` and containsString will pass. The client does not treat that text as paid. `equalTo("paid")` or an enum asks for the whole string. Mystery does not even hold the letters of paid, but the `not paid` lie slips through containsString. That is why the main example is not containsString.
 :::
 
 :::qa
 Why are a missing name and mystery different?
 ---
-A missing name means the key is not there, so the client reads null and required fails. Mystery means the key state is present and the value is not in the enum, so the enum fails. Both break the client, and the fix differs. One word, fail, does not say whether to add the field or to remove the value. Write the keyword from the message in the report.
+A missing name means the key is not there, so the client gets no value at all and required fails. Mystery means the key state is present and the value is not in the enum, so the enum fails. Both break the client, and the fix differs. One word, fail, does not say whether to add the field or to remove the value. Write the keyword from the message in the report.
 :::

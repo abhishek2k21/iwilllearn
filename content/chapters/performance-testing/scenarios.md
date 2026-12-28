@@ -18,7 +18,7 @@ Agar aap path aur count ek saath badal do, result yeh nahi kehta ki dheere kaun 
 
 ## Definition
 
-Scenario ek path hai jo ek chune hue count pe chalta hai. Path wahi rehta hai. Count sawal ko badalta hai. English mein ise scenario kehte hain. Path woh request hai, jaise checkout. Count woh scripts hain jo wahi path chalate hain.
+Scenario ek path hai jo ek chune hue count pe, chuni hui duration ke liye, ramp aur think time ke saath chalta hai. Is lesson mein path wahi rehta hai. Count sawal ko badalta hai. Asli scenario paths ko mix bhi kar sakta hai, jaise zyada search aur kuch checkout; tab mix bhi scenario ka hissa hai. English mein ise scenario kehte hain. Path woh request hai, jaise checkout. Count woh scripts hain jo wahi path chalate hain.
 
 Chhota example: checkout 10 pe, 50 pe, aur 100 pe, har line ke saath word `lesson`. Soak wahi path 20 pe pakadta hai. 10, 50, 100, aur 20 lesson numbers hain. Yeh measurement nahi hai.
 
@@ -34,7 +34,7 @@ Path scenario ki identity hai. Checkout ka matlab cart se order tak ki request h
 
 ### Soak wahi path, ek count
 
-Soak naya path nahi hai. Soak wahi checkout hai, count 20 pe ruka hua. Count climb nahi karta. Sawal time ka hai, size ka nahi. Soak ki line `soak checkout 20` path ko wahi rakhti hai aur count ko ek hi number pe rakhti hai. 20 bhi lesson number hai. Agar aap soak mein count 10 se 100 tak badalte ho, to woh soak nahi raha. Woh doosra scenario ban gaya, jismein size bhi badal raha hai. Naam alag rakho. Path alag mat karo jab tak aap jaan boojh kar naya sawal na likho.
+Soak naya path nahi hai. Soak wahi checkout hai, count 20 pe ruka hua. Count climb nahi karta. Sawal time ka hai, size ka nahi. Soak ki line `soak checkout 20` path ko wahi rakhti hai aur count ko ek hi number pe rakhti hai. 20 bhi lesson number hai. Soak ki line pe duration bhi chahiye; sirf `soak checkout 20` yeh nahi kehta ki kitni der. 20 tak ramp karke phir hold karna ab bhi soak hai; poori der climb karte rehna doosra scenario hai. Naam alag rakho. Path alag mat karo jab tak aap jaan boojh kar naya sawal na likho.
 
 ### Lesson word usi line pe
 
@@ -76,8 +76,8 @@ Line `checkout 50` ban jaati hai. Path aur count to hain, par label lesson nahi 
 - Path aur count ek saath badal dena, phir ek cause bata dena.
 - 10, 50, aur 100 ko kisi company ka peak keh dena. Yeh lesson numbers hain.
 - Har line se word lesson hata dena. Number akela measurement jaisa dikhta hai.
-- Soak mein count ko 10 se 100 tak badalte jaana. Woh soak nahi raha.
-- Checkout aur search ko ek scenario keh dena. Do path do sawal hain.
+- Soak line bina duration ke likhna, ya hold ki jagah poori der climb karte rehna.
+- Checkout aur search ko bina mix likhe mila dena, taaki result path ka naam na de sake.
 
 ## Summary
 
@@ -91,7 +91,7 @@ Agla chapter Reading a Result Table hai. Wahan aap samples, errors, aur p95 ko l
 
 ## Practice
 
-1. Checkout 10 aur checkout 100 same scenario kyun hain, aur sawal alag kyun hai?
+1. Checkout 10 aur checkout 100 same path kyun hain, aur sawal alag kyun hai?
 
 :::answer
 Path dono mein checkout hai, isliye scenario ki identity same hai. Count 10 se 100 ho gaya, isliye sawal ka size badal gaya. 10 aur 100 lesson numbers hain, measurement nahi. Word lesson har line pe isi liye hai taaki number live traffic na ban jaye.
@@ -126,5 +126,5 @@ Teeno lesson numbers hain. Kisi company ka traffic measure hoke yeh numbers nahi
 :::qa
 Soak scenario load scenario se kaise alag hai?
 ---
-Load wale teen lines count badalti hain: 10, 50, aur 100. Soak ek hi count rakhta hai, is lesson mein 20, aur path wahi checkout hai. Count climb nahi karta kyunki sawal time ka hai. Is page pe lamba run nahi hota. Line `soak checkout 20` sirf woh label print karti hai.
+Load wale teen lines count badalti hain: 10, 50, aur 100. Soak ek hi count hold karta hai, is lesson mein ramp ke baad 20, likhi hui duration ke liye, aur path wahi checkout hai. Sawal time ka hai. Is page pe lamba run nahi hota. Line `soak checkout 20` sirf woh label print karti hai.
 :::

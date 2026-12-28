@@ -28,7 +28,7 @@ Chhota example teen POST hain. Body mein amount key na ho to `statusCode(400)` h
 
 Happy case sahi input bhejta hai aur 200 maangta hai. Negative case galat input bhejta hai aur 400 maangta hai. Galat input pe 200 aana success nahi hai. Woh bug hai. Server ne woh amount accept kar liya jise use reject karna chahiye tha. Isliye teesri chain `statusCode(400)` likhti hai. Actual 200 ho to message kehta hai expected 400 tha aur actual 200 hai. Aap us fail ko test ki galti mat kaho. Test ne product ko pakda.
 
-400 validation ka code hai. Client ne kharab body bheji, aur server ne use samajh kar mana kar diya. 404 missing id hai. 401 header hai. 500 server ka crash hai. Negative case ko 500 mat banao. Crash expected nahi hai. Saaf 400 expected hai. `contentType("application/json")` isliye lagta hai kyunki body JSON hai. Bina content type ke server 415 de sakta hai, aur aap samajh baithoge ki amount ka rule fail hua. 415 alag ticket hai. Use 400 wali row mein mat jodo.
+Is lesson ki API mein validation ka code 400 hai; kuch APIs isi kaam ke liye 422 use karti hain, isliye expected code hamesha us API ke contract se lo. Client ne kharab body bheji, aur server ne use samajh kar mana kar diya. 404 missing id hai. 401 header hai. 500 server ka crash hai. Negative case ko 500 mat banao. Crash expected nahi hai. Saaf 400 expected hai. `contentType("application/json")` isliye lagta hai kyunki body JSON hai. Bina content type ke server 415 de sakta hai, aur aap samajh baithoge ki amount ka rule fail hua. 415 alag ticket hai. Use 400 wali row mein mat jodo.
 
 ### Missing, empty, aur negative alag rows hain
 
@@ -183,5 +183,5 @@ Amount zero se chhota hai, isliye chain `statusCode(400)` likhti hai. Actual 200
 :::qa
 400 ko 500 kyun nahi kehte?
 ---
-400 ka matlab server ne body padh li aur validation pe mana kar diya. 500 ka matlab server khud toot gaya. Negative amount client ki galti hai, crash nahi hota. Use 500 likhoge to developer form ki jagah crash log dekhega. Saaf 400 expected hai. Content type bhoolne se 415 aata hai, aur woh bhi 500 nahi hai.
+Is API mein 400 ka matlab hai server ne body padh li aur validation pe mana kar diya; doosri API yahi kaam 422 se bhi kar sakti hai. 500 ka matlab server khud toot gaya. Negative amount client ki galti hai, crash nahi hota. Use 500 likhoge to developer form ki jagah crash log dekhega. Saaf 400 expected hai. Content type bhoolne se 415 aata hai, aur woh bhi 500 nahi hai.
 :::

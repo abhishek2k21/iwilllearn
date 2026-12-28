@@ -38,13 +38,13 @@ The version `4.27.0` is in the pom so the class uses that API. `ChromeDriver(Chr
 
 ### --headless=new is today's headless
 
-`--headless=new` is Chrome's new headless mode. The window does not open on the desktop, and the render path stays close to current Chrome. The old argument `--headless` is the old headless mode. On a new Chrome that mode can show different bugs, such as a font or focus difference. Write the new argument with Selenium 4.27. Both modes hide the window. The difference is that the new mode uses the same engine headed Chrome uses. What you saw locally stays close in headless.
+`--headless=new` is Chrome's new headless mode. The window does not open on the desktop, and the render path stays close to current Chrome. On current Chrome the old headless mode is removed, so plain `--headless` also starts the new mode; `--headless=new` writes that choice explicitly. The new mode uses the same engine headed Chrome uses. What you saw locally stays close in headless.
 
 A headed session is what you want when you need to look at the screen yourself. That day, do not add the argument. `new ChromeDriver(options)` then opens a window. A window is expensive in CI, because the machine has no display. There, `--headless=new` is the right choice. Do not treat the argument as a system property. It goes on `ChromeOptions`, before the driver exists.
 
 ### quit stays in finally
 
-`driver.get("https://example.com/login")` opens that URL inside the session. `get` does not return until the browser treats the load as complete. Only after that is it sound to look for an element. `quit` ends the session and also ends the driver process. `close` closes one window only. If one window remains, the process can stay up after `close`. The end of a session is `quit`.
+`driver.get("https://example.com/login")` opens that URL inside the session. `get` does not return until the browser treats the load as complete. Only after that is it sound to look for an element. `quit` ends the session and also ends the driver process. `close` closes the current window only; if other windows remain the session stays up, and closing the last window ends the session. The end of a session is `quit`.
 
 Keep `get` inside `try` and `quit` inside `finally`. If an exception happens in the middle, `finally` still runs. If you write `quit` only on the happy path, the process remains after a failure. The next test can read the old window, or Chrome processes pile up on the machine. Do not call `get` again on the same `driver` after `quit`. The session is already over, and the call fails. A new URL needs a new `ChromeDriver`.
 
@@ -54,7 +54,7 @@ Keep `get` inside `try` and `quit` inside `finally`. If an exception happens in 
 | Syntax | `options.addArguments("--headless=new")` | `options.addArguments("--headless")` |
 | When you use it | Selenium 4.27 and current Chrome | An old Chrome line that has no new mode |
 | Speed or memory | No window is built, so the process stays lighter | Also no window, but the render path is the old one |
-| Common pitfall | Treating the argument as a system property | The old mode shows different gaps on new Chrome |
+| Common pitfall | Treating the argument as a system property | Assuming plain `--headless` still means the removed old mode |
 
 On Selenium 4.27, pick `--headless=new`, because current Chrome expects that headless mode. Keep the old `--headless` only when that Chrome line does not know the new mode.
 
@@ -134,7 +134,7 @@ The next chapter is Waits, where the wait for an element is written with `WebDri
 2. What is the difference between `quit` and `close`?
 
 :::answer
-`quit` ends the whole session and the driver process. `close` closes one window only. If one window remains, the process can stay up after `close`. The end of a session is `quit`, and it stays in `finally` so the session still ends when a call in the middle fails.
+`quit` ends the whole session and the driver process. `close` closes the current window only; if other windows remain the session stays up, and closing the last window ends the session. The end of a session is `quit`, and it stays in `finally` so the session still ends when a call in the middle fails.
 :::
 
 ## Interview Q&A

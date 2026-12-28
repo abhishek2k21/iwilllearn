@@ -32,13 +32,13 @@ The small example is three rows: `Meera, pass`, `Asha, pass`, and an empty name 
 
 ### CsvSource makes an empty name a row
 
-Each string in `@CsvSource` is one row. A comma separates the two values. The first value is the name, and the second is the expected result. `"Meera, pass"` is the name Meera and the expected pass. In `"'', fail"`, `''` is a quoted empty value, so the name is an empty string and the expected result is `fail`. Without the quotes, an empty column sometimes disappears and sometimes becomes null. The quotes are there so the empty name stays a real row.
+Each string in `@CsvSource` is one row. A comma separates the two values. The first value is the name, and the second is the expected result. `"Meera, pass"` is the name Meera and the expected pass. In `"'', fail"`, `''` is a quoted empty value, so the name is an empty string and the expected result is `fail`. Without the quotes, an empty column becomes `null` for a `String` parameter, not an empty string. The quotes are there so the empty name stays a real row.
 
 The order is the source order. Meera is first, Asha is next, and the empty name is last. Do not sort them, or the report line moves. Change the order only when you change it on purpose and you read the expected values in that same order. The row number shows in the report, so the first call is Meera and the third call is the empty name.
 
 ### An empty field fails, it is not a skip
 
-When the required name is empty, the product writes `fail` on the result. The check should ask for that same `fail`. `assertEquals("fail", actual)` passes when the product showed the block. This does not drop the whole suite. Meera and Asha stay `pass` on their own rows. The third row runs and matches its own expected `fail`. A skip would mean the row never ran and the result was missing. `Assumptions.assumeFalse` or `@Disabled` remove the row. The log looks green, and someone thinks the empty name is fine. It is not fine. This chapter has no assume and no disabled.
+When the required name is empty, the product writes `fail` on the result. The check should ask for that same `fail`. `assertEquals("fail", actual)` passes when the product showed the block. This does not drop the whole suite. Meera and Asha stay `pass` on their own rows. The third row runs and matches its own expected `fail`. A skip would mean the row never ran and the result was missing. `Assumptions.assumeFalse` aborts that row; `@Disabled` on the method disables every row. The log looks green, and someone thinks the empty name is fine. It is not fine. This chapter has no assume and no disabled.
 
 `page.signIn("")` sends the empty string. `resultText` is `getText` of `By.id("result")`, and it lives on the page class, not in a copy inside the test. The expected `fail` belongs to the row. The locator belongs to the page. That is the same split framework shape kept. A new name arrives in the csv, not in `LoginPage`.
 
@@ -58,7 +58,7 @@ For the same sign-in flow, pick `@CsvSource`, because the empty name's `fail` st
 
 ## Example
 
-`SignInRows` uses the real annotations. `resultText` lives on the page.
+`SignInRows` uses the real annotations. `resultText` lives on the page. Setup (not shown) builds a fresh `driver` and `page` and opens the login URL before each row, then quits; rows must not share typed state.
 
 ```java
 import org.junit.jupiter.params.ParameterizedTest;
@@ -93,6 +93,7 @@ class LoginPage {
     }
 
     void signIn(String who) {
+        driver.findElement(By.id("name")).clear();
         driver.findElement(By.id("name")).sendKeys(who);
         driver.findElement(By.id("login-button")).click();
     }

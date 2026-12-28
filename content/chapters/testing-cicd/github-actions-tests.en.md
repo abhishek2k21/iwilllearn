@@ -9,7 +9,7 @@ template: concept
 interview:
   prompt: "Tests pass on your laptop but nobody runs them on pull requests. In 90 seconds: how does a GitHub Actions workflow run the Maven suite on every push?"
   junior: "We will create a workflow file and GitHub will run tests automatically. It needs Java and Maven installed on the runner machine."
-  senior: "The workflow at .github/workflows/tests.yml triggers on push, checks out the code, sets up Temurin 21 with setup-java, then runs mvn -B test in batch mode so logs stay clean. Two-space YAML indentation matters; a misaligned step silently drops from the job. I cache Maven dependencies to cut minutes, but the gate is the test exit code: red job, no merge, regardless of whose laptop was green."
+  senior: "The workflow at .github/workflows/tests.yml triggers on push, checks out the code, sets up Temurin 21 with setup-java, then runs mvn -B test in batch mode so logs stay clean. Two-space YAML indentation matters; a misaligned step makes the workflow invalid, so the job never starts. I cache Maven dependencies to cut minutes, but the gate is the test exit code: make the job a required check on pull requests, and a red job blocks merge regardless of whose laptop was green."
 ---
 
 ## Why it matters
@@ -24,13 +24,13 @@ A GitHub Actions workflow is a YAML file that runs jobs on events. The English n
 
 ### Where the file lives, and the event
 
-GitHub looks for a workflow when the file is inside `.github/workflows/` and the extension is `.yml`. The name `tests.yml` is there so you can call it the tests file. `name: tests` is what the UI shows. The file name and `name` can differ. Do not treat them as one word. `on: [push]` means a push can consider this workflow. Here `[push]` is a scalar, not a block list. A scalar is easier to read because there is one event. A pull request event is not in this file. You add it when you mean to change the question. A push means a new commit arrived on a branch. Without `on`, the file sits there and no event picks it up.
+GitHub looks for a workflow when the file is inside `.github/workflows/` and the extension is `.yml` or `.yaml`. The name `tests.yml` is there so you can call it the tests file. `name: tests` is what the UI shows. The file name and `name` can differ. Do not treat them as one word. `on: [push]` means a push can consider this workflow. Here `[push]` is a one-line (flow) list with one event in it, instead of a block list spread over lines. A pull request event is not in this file. You add it when you mean to change the question. A push means a new commit arrived on a branch. Without `on`, the file sits there and no event picks it up.
 
 A workflow and a job are different. The workflow is the whole file. A job is a group of steps inside that file. In this file the job name is `test`. `runs-on: ubuntu-latest` gives that job the label of a Linux machine. The label is a promise that a runner, when one exists, will provide a machine with that label. The label is not itself the machine. You can change the label when a team asks for Windows. Linux is enough for a Java project, because Maven runs there.
 
 ### Checkout and Java, then Maven
 
-The first step is `actions/checkout@v4`. Checkout is first because, without the code, Maven cannot find `pom.xml`. `@v4` is the major version of the action. A major version is pinned so you upgrade on purpose, and new code does not arrive every day. The second step is `actions/setup-java@v4`. Under `with`, the keys are `distribution: temurin` and `java-version: "21"`. Temurin is the OpenJDK build from Eclipse. 21 is the release these course examples are written for. The version is a quoted string so YAML does not cut it as a number. Setup Java sets `JAVA_HOME` and puts `java` on the PATH. Without this step, `mvn` can run on the wrong Java, or Java can be missing entirely.
+The first step is `actions/checkout@v4`. Checkout is first because, without the code, Maven cannot find `pom.xml`. `@v4` is the major version of the action. Pinning the major version lets compatible fixes arrive under `v4`, while a breaking `v5` waits until you upgrade on purpose. The second step is `actions/setup-java@v4`. Under `with`, the keys are `distribution: temurin` and `java-version: "21"`. Temurin is the OpenJDK build from Eclipse. 21 is the release these course examples are written for. The version is a quoted string so YAML does not cut it as a number. Setup Java sets `JAVA_HOME` and puts `java` on the PATH. Without this step, `mvn` can run on the wrong Java, or Java can be missing entirely.
 
 The third step is `run: mvn -B test`. It is the same command the Jenkins stage used. `-B` is batch mode, so no prompt appears. A workflow also has nobody sitting in front of it. Maven Surefire runs the tests and writes XML under `target/surefire-reports`. This file has no `junit` publisher. Reading the report belongs to the next chapter. The question here is how the command is written inside a workflow. The same command in two places exists so you do not invent two suites. The Jenkinsfile and this YAML both say `mvn -B test`.
 
@@ -116,7 +116,7 @@ First actions/checkout@v4 fetches the repo. Then actions/setup-java@v4 installs 
 2. What does `on: [push]` do in the file?
 
 :::answer
-It is the event. On a push, the workflow can be considered. Without this line the file sits in the repo and no event picks it up. [push] is a scalar. The job test runs the steps after that. This line does not itself run Maven. Maven is the third step.
+It is the event. On a push, the workflow can be considered. Without this line the file sits in the repo and no event picks it up. [push] is a one-line list holding that one event. The job test runs the steps after that. This line does not itself run Maven. Maven is the third step.
 :::
 
 ## Interview Q&A
@@ -136,7 +136,7 @@ distribution temurin is the OpenJDK build the action downloads. java-version 21 
 :::qa
 Why is the checkout step first?
 ---
-Maven needs pom.xml and the src folder. Checkout brings those files into the workspace. The Java setup and mvn come after that. Without checkout, the run step executes the command in an empty folder and the project is missing. actions/checkout@v4 pins the major version of the action, so an upgrade is a choice.
+Maven needs pom.xml and the src folder. Checkout brings those files into the workspace. The Java setup and mvn come after that. Without checkout, the run step executes the command in an empty folder and the project is missing. actions/checkout@v4 pins the major version of the action, so compatible fixes can arrive but a breaking upgrade stays a choice.
 :::
 
 :::qa

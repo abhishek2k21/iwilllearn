@@ -60,7 +60,7 @@ Line ke liye feature file chuno, aur kaam ke liye step method, kyunki padhne wal
 
 ## Example
 
-`cucumber-java` 7.20.1 annotations laata hai.
+`cucumber-java` 7.20.1 annotations laata hai. Scenario chalane ke liye runner bhi chahiye, jaise JUnit Platform suite ke saath `cucumber-junit-platform-engine`; sirf annotations kuch nahi chalate. Matching sirf step ke text par hoti hai: Given/When/Then keyword match ka hissa nahi hai, aur `"the shopper adds size {word}"` jaisi expression size ko capture kar sakti hai, har size ke liye alag method nahi chahiye.
 
 ```xml
 <dependency>
@@ -156,7 +156,7 @@ Naya `Cart` khaali size rakhta hai. When wale object ka `S` is naye cart par nah
 ## Summary
 
 - **Gherkin.** Teen lines state, action, aur result bolti hain, Java method nahi.
-- **Glue.** Annotation ka string line ke barabar hota hai, warna step undefined rehta hai.
+- **Glue.** Annotation ki expression step ke text se match karti hai (keyword alag hai), warna step undefined rehta hai.
 - **Cart.** `@When` `cart.add("S")` karta hai aur `@Then` `assertEquals("S", cart.size())` karta hai.
 - **Ek object.** Scenario ka ek `CartSteps` teen methods ko ek field deta hai.
 - **Fail.** Galat size par assert expected S aur actual size likhta hai.

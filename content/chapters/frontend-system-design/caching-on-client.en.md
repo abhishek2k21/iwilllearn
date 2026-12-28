@@ -8,14 +8,14 @@ tags: [cache, memory, local-storage, stale]
 interview:
   prompt: "Your SPA refetches the same profile and catalogue on every route change, yet users sometimes see stale prices. In 90 seconds: what lives in memory, localStorage, or HTTP cache, and how do you bound staleness?"
   junior: "We will store API responses in localStorage so pages load fast. When data changes on server, user can refresh and get new data eventually."
-  senior: "I split by sensitivity and lifetime: server state in a query cache with a short staleTime, drafts in localStorage, and static assets in HTTP cache with hashed names. Prices get a TTL near 60 seconds plus revalidation on focus, while tokens never sit in localStorage because any XSS can read them. Trade-off is freshness versus requests, so each key carries its own TTL and an explicit invalidation on mutation."
+  senior: "I split by sensitivity and lifetime: server state in a query cache with a short staleTime, drafts in localStorage, and static assets in HTTP cache with hashed names. Prices get a TTL near 60 seconds plus revalidation on focus, while session tokens prefer an httpOnly cookie, since XSS can read localStorage and can still abuse an in-memory token. Trade-off is freshness versus requests, so each key carries its own TTL and an explicit invalidation on mutation."
 ---
 
 ## Introduction
 
-A client cache is the idea to name first. A client cache keeps a response in the browser so the next read can skip the network until it expires. A Swiggy menu prints hit:idli at time 5, stale at time 10, and miss for a cart that was never stored. A draft can sit in local storage. A token stays in memory. A password is rejected. Stale-while-revalidate shows the old menu and fetches a new one. Do not cache an order post as success. When you speak, keep a hit separate from a miss.
+A client cache is the idea to name first. A client cache keeps a response in the browser so the next read can skip the network until it expires. A Swiggy menu prints hit:idli at time 5, stale at time 10, and miss for a cart that was never stored. A draft can sit in local storage. A session token prefers an httpOnly cookie. A password is rejected. Stale-while-revalidate shows the old menu and fetches a new one. Do not cache an order post as success. When you speak, keep a hit separate from a miss.
 
-Retire this slip before it becomes a habit. The payment token is written to local storage so the tab can reopen faster. Any script on the origin can read local storage. Keep the token in memory. Keep only a non-secret draft in local storage. Swiggy prints local for a draft, memory for a token, and rejected for a password. I cache the menu. I do not put a token or a password in local storage.
+Retire this slip before it becomes a habit. The payment token is written to local storage so the tab can reopen faster. Any script on the origin can read local storage. Prefer an httpOnly cookie; memory only avoids persistence, not XSS. Keep only a non-secret draft in local storage. Swiggy prints local for a draft, memory for a token, and rejected for a password. I cache the menu. I do not put a token or a password in local storage.
 
 ## 1. Memory
 
@@ -61,11 +61,11 @@ Say the trap out loud so you can hear it. The key is only the word menu, so Delh
 
 ### 2.1 Local or memory
 
-One case you can retell is enough to show that you understand The store. Local storage survives a reload and any script on the origin can read it. Memory dies with the page and is the place for a token. A password is not stored. Swiggy prints local, memory, and rejected. A draft address is acceptable in local storage. A card number is not. Session storage is still readable by scripts on the page. It is not a secret box. When you speak, keep local storage separate from memory.
+One case you can retell is enough to show that you understand The store. Local storage survives a reload and any script on the origin can read it. Memory dies with the page; an in-memory token is still exposed to XSS while the page lives, so prefer an httpOnly cookie. A password is not stored. Swiggy prints local, memory, and rejected. A draft address is acceptable in local storage. A card number is not. Session storage is still readable by scripts on the page. It is not a secret box. When you speak, keep local storage separate from memory.
 
-Write the wrong move down, then replace it. The card number is saved in local storage so checkout is faster next time. A stored card number is a secret on disk in the browser. Reject it. Let the payment host remember the card if the user asks. Swiggy checkout should not keep a card number in local storage. Drafts can be local. Tokens stay in memory. Passwords and card numbers are rejected.
+Write the wrong move down, then replace it. The card number is saved in local storage so checkout is faster next time. A stored card number is a secret on disk in the browser. Reject it. Let the payment host remember the card if the user asks. Swiggy checkout should not keep a card number in local storage. Drafts can be local. Session tokens prefer httpOnly cookies. Passwords and card numbers are rejected.
 
-This file is plain Node. A draft can stay in local storage. A token stays in memory. A password is rejected. The comment states the compile-time idea, and the print is the runtime result, so match the two.
+This file is plain Node. A draft can stay in local storage. In this model a token is memory, not local; a real session prefers an httpOnly cookie. A password is rejected. The comment states the compile-time idea, and the print is the runtime result, so match the two.
 
 ```js StorePlace.js run
 "use strict";
@@ -130,7 +130,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 :::speak
 voice: en-US
 line: A hit is fresh. Stale means the clock passed. A miss means no key. | At time 10 the menu is stale.
-line: A draft can be local. A token stays in memory. | A password does not go into local storage.
+line: A draft can be local. A token prefers an httpOnly cookie. | A password does not go into local storage.
 line: The key includes the city when the menu changes by city. | A user id is not part of a public menu key.
 line: I can show a stale list and refresh it. I do not charge from it. | A wrong price can be worse than a spinner.
 line: Logout clears personal keys. A public menu can stay. | The next user does not see the old cart.
@@ -142,7 +142,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. Memory.** Hit, stale, miss is the idea to name first. A hit is a stored body before expires. Stale means the clock passed expires. A miss means the key is absent. Swiggy's menu is idli at time 5 and stale at time 10. now >= expires is stale in this model, so time 10 does not count as a hit. Show stale data only with a refresh, or hide it if a wrong price is worse than a spinner. When you speak, keep a hit separate from stale.
-- **2. Where to keep it.** One case you can retell is enough to show that you understand The store. Local storage survives a reload and any script on the origin can read it. Memory dies with the page and is the place for a token. A password is not stored. Swiggy prints local, memory, and rejected. A draft address is acceptable in local storage. A card number is not. Session storage is still readable by scripts on the page. It is not a secret box. When you speak, keep local storage separate from memory.
+- **2. Where to keep it.** One case you can retell is enough to show that you understand The store. Local storage survives a reload and any script on the origin can read it. Memory dies with the page; an in-memory token is still exposed to XSS while the page lives, so prefer an httpOnly cookie. A password is not stored. Swiggy prints local, memory, and rejected. A draft address is acceptable in local storage. A card number is not. Session storage is still readable by scripts on the page. It is not a secret box. When you speak, keep local storage separate from memory.
 - **3. Showing stale.** Stale while revalidate is the idea to name first. Show the cached body, fetch a new one, and replace or label the result. A failed refresh should not pretend to be new. Swiggy can show the last menu and then swap in today's prices. If a wrong price is harmful, show a spinner instead of stale. Tell the user a refresh is running when the old price might matter. When you speak, keep the old menu separate from a fresh read.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Say hit versus stale versus miss, say where a secret must not live, and say a write is not a cached success. Swiggy's two files show the clock and the store. Mention the city in the key if the menu changes by city. Do not quote a hit rate. When you speak, keep a read separate from a write.
 - **5. Edge.** A stale menu can show an old price.
@@ -164,7 +164,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. Why do a draft and a token use different stores?
 
 :::answer
-**Answer:** A draft note can stay in local storage because it is not a secret. A token stays in memory so a script cannot read it after you treat the page as closed.
+**Answer:** A draft note can stay in local storage because it is not a secret. A token is not persisted in local storage; memory still leaves it exposed to XSS, so a session prefers an httpOnly cookie.
 
 1. draft is local.
 2. token is memory.
@@ -218,7 +218,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. Another city is another key.
 3. A user id does not belong on a public menu key.
 
-**Edges:** A very long key makes the cache useless.
+**Edges:** Too many key parts fragment the cache into misses.
 :::
 
 ## Assignment
@@ -238,7 +238,7 @@ Name the edge as well. A stale menu can show an old price. It matters because a 
 :::qa
 Why not keep a token in local storage?
 ---
-The direct answer is this. A draft note can stay in local storage because it is not a secret. A token stays in memory so a script cannot read it after you treat the page as closed. draft is local. A small Swiggy scene makes the point concrete. token is memory. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. A draft note can stay in local storage because it is not a secret. A token is not persisted in local storage; memory still leaves it exposed to XSS, so a session prefers an httpOnly cookie. draft is local. A small Swiggy scene makes the point concrete. token is memory. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. Any script on that origin can read local storage. It matters because a later review gets stuck on this part. password is rejected. If that part is missing, the happy path still sounds fine and the review fails later. When the value is a secret, do not put it in local storage.
 :::
@@ -272,6 +272,6 @@ Why is the old menu wrong when the city changes?
 ---
 The direct answer is this. The key should include whatever changes the body, such as the city. The word menu alone is not enough when the city differs. The same city can share a body. A small Swiggy scene makes the point concrete. Another city is another key. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. A very long key makes the cache useless. It matters because a later review gets stuck on this part. A user id does not belong on a public menu key. If that part is missing, the happy path still sounds fine and the review fails later. When something changes the body, put it in the key.
+Name the edge as well. Too many key parts fragment the cache into misses. It matters because a later review gets stuck on this part. A user id does not belong on a public menu key. If that part is missing, the happy path still sounds fine and the review fails later. When something changes the body, put it in the key.
 :::
 

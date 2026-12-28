@@ -20,7 +20,7 @@ Where test levels describe how much of the product a check covers, test types de
 
 A test type defines the specific question a check asks, independent of its scope. **Functional** testing asks whether a written rule holds, **smoke** testing asks whether the build is alive enough to test, **sanity** testing asks whether one targeted fix works, and **regression** testing asks whether existing rules still hold after a change.
 
-For example, confirming the login page loads is smoke, verifying an unchanged fee rule still returns `110` is regression, and re-running a broken fee case right after its bug fix is sanity.
+For example, confirming the login page loads is smoke, verifying an unchanged fee rule still returns `110` is regression, and quickly checking a fee fix and its nearby area right after the fix is sanity.
 
 ## How it works
 
@@ -34,7 +34,7 @@ Test type is separate from test level because two checks at the exact same scope
 
 **Smoke** testing asks whether a new build is healthy enough to test at all—here, simply confirming the login page loads (`smoke:login-opens`). You don't test every fee rule during smoke; if the login door won't open, deeper tests behind it can't run anyway. A smoke failure doesn't mean every rule is broken, just that the main entry point is blocked and deeper testing should stop until it's fixed.
 
-**Sanity** testing runs when a targeted bug fix arrives and waiting for the full regression suite would take too long (`sanity:one-fix`). You re-run the exact broken case with the same data—never swap in random new inputs that might exercise a different rule—and remember that a green sanity check only proves that one fix holds on this build, never that the whole product is safe. Always run sanity after smoke, because if login is down you can't verify the fix.
+**Sanity** testing runs when a targeted bug fix arrives and waiting for the full regression suite would take too long (`sanity:one-fix`). You re-run the exact broken case with the same data (that rerun alone is retesting) and add a few nearby related checks, so the fix and its area look rational—and remember that a green sanity check only proves that fix area holds on this build, never that the whole product is safe. Always run sanity after smoke, because if login is down you can't verify the fix.
 
 **Regression** testing guards existing behaviour after a code change (`regression:old-fee-rule`). You aren't verifying a brand-new feature; you're making sure old rules like the fee calculation still produce their expected totals. Never change a regression test's expected result just to turn a red failure green—only update it if an approved requirement change explicitly asks for a new result.
 
@@ -63,7 +63,7 @@ The second table shows a `Sanity` case that checks only one bug fix.
 
 | Case ID | Test Type | Target | Check | Expected Result |
 | :--- | :--- | :--- | :--- | :--- |
-| TT-03 | `Sanity` | One fee bug fix | Re-run the exact broken fee case | Fixed total displays correctly |
+| TT-03 | `Sanity` | One fee bug fix | Re-run the broken fee case plus nearby fee checks | Fixed total displays correctly |
 
 `TT-03` is sanity because the question is one bug fix, not the whole old list. This case does not claim the other rules are safe; it only verifies this one fix.
 
@@ -122,7 +122,7 @@ Smoke proves the build is alive. In this lesson the login page opens. It is not 
 :::qa
 Why are sanity and regression different?
 ---
-Sanity reruns one fix when waiting for the whole list is too long. Regression asks whether the old rules still hold after the change. A green sanity does not call the whole product safe. A regression expected result changes when a change note writes a new result, not merely to get green.
+Sanity quickly checks one fix and its nearby area when waiting for the whole list is too long; rerunning only the exact failed case is retesting. Regression asks whether the old rules still hold after the change. A green sanity does not call the whole product safe. A regression expected result changes when a change note writes a new result, not merely to get green.
 :::
 
 :::qa

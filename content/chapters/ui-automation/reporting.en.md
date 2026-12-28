@@ -64,7 +64,7 @@ The XML of a failing suite has this shape. The XML below and the console line ar
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="tests.LoginTest" tests="1" failures="1" errors="0">
   <testcase name="meeraCanSignIn" classname="tests.LoginTest">
-    <failure message="expected Meera but was Register" type="org.opentest4j.AssertionFailedError"/>
+    <failure message="expected: &lt;Meera&gt; but was: &lt;Register&gt;" type="org.opentest4j.AssertionFailedError"/>
   </testcase>
 </testsuite>
 ```
@@ -75,7 +75,7 @@ tests.LoginTest.meeraCanSignIn FAILED
 attachment login-fail.png
 ```
 
-`testsuite` counts one test and one failure. The `testcase` name is `meeraCanSignIn` and the class is `tests.LoginTest`. The `failure` message says expected was Meera and actual was Register. The type is the assert's error, not a timeout. The console repeats those counts, then writes the method name as FAILED. `attachment login-fail.png` is a clue. When someone opens that file and sees Register, the shot becomes proof. On a pass, `failures="0"` and the `failure` element is not there at all.
+`testsuite` counts one test and one failure. The `testcase` name is `meeraCanSignIn` and the class is `tests.LoginTest`. The `failure` message says expected was Meera and actual was Register. The type is the assert's error, not a timeout. The console repeats those counts. The FAILED and `attachment login-fail.png` lines are a report-tool style sample, not Surefire console output; the attachment name is a clue. When someone opens that file and sees Register, the shot becomes proof. On a pass, `failures="0"` and the `failure` element is not there at all.
 
 Try it yourself. Remove `name` from the XML and leave only `failures="1"`. What does tomorrow's reader not know?
 
@@ -138,5 +138,5 @@ Why is a screenshot not proof?
 :::qa
 How does a passing testcase look different from a failing one?
 ---
-A passing `testcase` is empty, only name and classname. A failing one has a `failure` element inside, with message and type. On `testsuite`, `failures="0"` is the pass count. With `failures="1"` the message shows Register for meeraCanSignIn. Do not make both an empty tag, or a red test will look like a pass.
+A passing `testcase` is empty, only name and classname. A failing one has a `failure` element inside, with message and type. On `testsuite`, `failures="0"` means zero failures, not a pass count. With `failures="1"` the message shows Register for meeraCanSignIn. Do not make both an empty tag, or a red test will look like a pass.
 :::

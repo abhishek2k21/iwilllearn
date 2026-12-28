@@ -7,21 +7,21 @@ description: "JSX is tags inside JavaScript. A compiler turns them into an eleme
 tags: [react, jsx, create-element, expression]
 interview:
   prompt: "A new hire asks why JSX needs one root element, className instead of class, and braces for expressions. In 90 seconds: what does JSX compile to, and which mistakes does that explain?"
-  junior: "JSX lets us write HTML inside JavaScript. We use className because class is reserved, and curly braces for variables inside the markup."
+  junior: "JSX lets us write HTML-like tags inside JavaScript. We use className, the DOM property name, and curly braces for expressions inside the markup."
   senior: "JSX compiles to element-creation calls, so a component returns one tree; fragments group siblings without adding DOM nodes. Attributes follow JavaScript naming, hence className and htmlFor, and braces embed expressions, not statements, so if and for do not belong inside. Trade-off: JSX mixes markup with logic, which is productive once you see it as function calls, and confusing if you treat it as HTML strings."
 ---
 
 ## Introduction
 
-JSX is a syntax that lets you write HTML-like tags inside JavaScript, and a compiler turns those tags into a function call that builds an element. A Myntra title can be written as `function Title(props) { return <h2>{props.name}</h2>; }`, which declares an `h2` element and places the product name inside it. The runnable sample below does not parse JSX directly; instead, it calls `createElement` and prints `h2` and `Kurta`, which is the exact shape of that compiled call. Because CI runs plain Node without a JSX compiler, the executable model uses plain JavaScript while the tag syntax stays in prose as inline code. When explaining this, always distinguish the tags you write in source files from the function call they compile into.
+JSX is a syntax that lets you write HTML-like tags inside JavaScript, and a compiler turns those tags into a function call that builds an element. A Myntra title can be written as `function Title(props) { return <h2>{props.name}</h2>; }`, which declares an `h2` element and places the product name inside it. The runnable sample below does not parse JSX directly; instead, it calls `createElement` and prints `h2` and `Kurta`, which models the element-creation call it compiles to (modern setups emit `jsx()`/`jsxs()` from the automatic runtime; `createElement` is the classic/manual equivalent). Because CI runs plain Node without a JSX compiler, the executable model uses plain JavaScript while the tag syntax stays in prose as inline code. When explaining this, always distinguish the tags you write in source files from the function call they compile into.
 
-A common misconception is treating JSX as a string of HTML that the browser parses on its own. In reality, the browser receives compiled JavaScript, never the raw angle brackets from your source file. Always state clearly that a compiler rewrites the tags into `createElement` calls before the code ever ships. A Myntra product page delivers a bundle of these calls, and our sample's output of `h2` and `Kurta` is a simplified model of one such call.
+A common misconception is treating JSX as a string of HTML that the browser parses on its own. In reality, the browser receives compiled JavaScript, never the raw angle brackets from your source file. Always state clearly that a compiler rewrites the tags into element-creation calls (`jsx()` today, `createElement` in the classic transform) before the code ever ships. A Myntra product page delivers a bundle of these calls, and our sample's output of `h2` and `Kurta` is a simplified model of one such call.
 
 ## 1. Tags and a call
 
 ### 1.1 The syntax
 
-The compiled form of JSX is a function call with a tag type and children, which our sample writes by hand using `createElement`. A Myntra heading written as an `h2` around the word `Kurta` prints `h2` followed by `Kurta`. Match the inline example `function Title(props) { return <h2>{props.name}</h2>; }` with the output: the tag name is `h2` and the text is its child. When a tag has no attributes, `props` can be `null`, which is why the sample passes `null` as the second argument. Keep the source tag syntax distinct from the underlying function call.
+The compiled form of JSX is a function call with a tag type and children, which our sample models by hand using `createElement`, the classic equivalent of today's `jsx()` runtime call. A Myntra heading written as an `h2` around the word `Kurta` prints `h2` followed by `Kurta`. Match the inline example `function Title(props) { return <h2>{props.name}</h2>; }` with the output: the tag name is `h2` and the text is its child. In classic `createElement(type, config, ...children)`, `config` may be `null` when a tag has no attributes, which is why the sample passes `null` second; the resulting element still gets a props object. Keep the source tag syntax distinct from the underlying function call.
 
 Avoid pasting JSX angle brackets directly into a plain Node file, because Node cannot parse JSX without a compile step. Since this course's CI runs plain Node only, keep the tag syntax in prose and run the `createElement` model in code. The Myntra sample file `TitleElement.js` runs and prints without any JSX syntax inside it, letting you describe JSX with inline tags while running a plain call of the same shape.
 
@@ -47,7 +47,7 @@ Kurta
 
 ### 1.2 Children
 
-Children are the values placed between an opening tag and a closing tag, and they become the `children` array on the compiled element. For example, a Myntra price line can contain the text `"Rs "` followed by the number, giving one paragraph two children. The second sample joins those children into `Rs 799`, showing how multiple pieces combine into one line. A single child can be plain text, and multiple children still belong to one element because the parent tag is the single return value. Keep the parent tag separate from its children when describing the structure.
+Children are the values placed between an opening tag and a closing tag, and they become `props.children` on the compiled element: a single child stays a single value, several become an array (our model always uses an array). For example, a Myntra price line can contain the text `"Rs "` followed by the number, giving one paragraph two children. The second sample joins those children into `Rs 799`, showing how multiple pieces combine into one line. A single child can be plain text, and multiple children still belong to one element because the parent tag is the single return value. Keep the parent tag separate from its children when describing the structure.
 
 Do not return two sibling tags separated by a comma without a wrapper, because a JavaScript function can only return one value. Two adjacent elements need a single parent element or a fragment, which groups them in real React without adding an extra DOM node. A Myntra card can wrap its title and price inside one `section`, giving the component a single return value.
 
@@ -83,9 +83,9 @@ in stock
 
 ### 2.2 className
 
-`className` is the JSX equivalent of the HTML `class` attribute, because `class` is already a reserved keyword in JavaScript. A Myntra sale badge uses `className="sale"`, which becomes the `class` attribute on the rendered DOM element. Other HTML attributes that clash with JavaScript keywords also change—for example, `for` on a `<label>` becomes `htmlFor`—so always keep HTML attribute names separate from their JSX prop equivalents.
+`className` is the JSX equivalent of the HTML `class` attribute, because JSX attributes use DOM property names (`className`, `htmlFor`), not HTML attribute names; `class` is legal as a JS property key, so this is a React/DOM naming rule, not a keyword clash. A Myntra sale badge uses `className="sale"`, which becomes the `class` attribute on the rendered DOM element. Other attributes likewise follow DOM naming—for example, `for` on a `<label>` becomes `htmlFor`—so always keep HTML attribute names separate from their JSX prop equivalents.
 
-When reviewing code, watch out for HTML snippets copied into a component with `class` left intact, which prevents styles from attaching properly. The compiler does not treat `class` as the CSS hook in JSX, so rename `class` to `className` whenever HTML enters a component. A Myntra card copied from a static page needs `className` on its badge before the sale colour appears.
+When reviewing code, watch out for HTML snippets copied into a component with `class` left intact, React warns `Invalid DOM property 'class'. Did you mean 'className'?` and passes it through, so styles may still attach while the console fills with warnings. Rename `class` to `className` whenever HTML enters a component. A Myntra card copied from a static page needs `className` on its badge before the sale colour appears.
 
 ## 3. Text stays text
 
@@ -123,7 +123,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 voice: en-US
 line: JSX is syntax. A compiler turns the tags into a call. | The browser does not read the angle brackets directly.
 line: Curly braces hold an expression, not a statement. | An if block is not written inside the braces.
-line: In JSX I write className, not class. | class is a JavaScript keyword.
+line: In JSX I write className, not class. | JSX uses DOM property names.
 line: Adjacent tags need one parent or a fragment. | A function returns one value.
 line: User text in braces stays text. | Raw HTML is not the default path.
 line: I read a line as name, props, and children. | A capital name is a component.
@@ -133,7 +133,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. Tags and a call.** The compiled call is the idea to name first. The compiled form is a call with a type and children, which the sample writes by hand as createElement. A Myntra heading written as an h2 around the word Kurta prints h2 and then Kurta. Match the inline example `function Title(props) { return <h2>{props.name}</h2>; }` with the print: the tag name is h2 and the text is the child. props can be null when the tag has no attributes, which is why the sample passes null. When you speak, keep the tag separate from the call.
+- **1. Tags and a call.** The compiled call is the idea to name first. The compiled form is a call with a type and children, which the sample writes by hand as createElement. A Myntra heading written as an h2 around the word Kurta prints h2 and then Kurta. Match the inline example `function Title(props) { return <h2>{props.name}</h2>; }` with the print: the tag name is h2 and the text is the child. the classic createElement config can be null when the tag has no attributes, which is why the sample passes null. When you speak, keep the tag separate from the call.
 - **2. Expressions.** One case you can retell is enough to show that you understand An expression. Curly braces mark a JavaScript expression, such as a variable or a ternary, and the result becomes a child. A Myntra paragraph prints Rs 799, and a second line prints in stock because the price is greater than zero. You would write the price as `{price}` inside a tag. The model passes String(price) as a child instead. An expression is a value. It is not a place for a full if block or a for loop. When you speak, keep plain text separate from an expression.
 - **3. Text stays text.** Escaped text is the idea to name first. Text placed in braces is escaped, so characters that look like tags show up as characters, not as elements. A Myntra review that contains a less-than sign stays visible text instead of opening a new tag. The model puts String(price) in the children, which is text, not a snippet of HTML. This is a reason JSX is safer than stitching HTML strings by hand. When you speak, keep escaped text separate from a real tag.
 - **4. Reading it daily.** One case you can retell is enough to show that you understand Three parts. Read a JSX line as a name, then props, then children. That is the same order as the compiled call. A Myntra button with a label has the component name, maybe a className prop, and the label as a child. Point at each part on `function Title(props) { return <h2>{props.name}</h2>; }` : Title is the name, props.name is the expression, h2 is the tag. If the name is capital, it is your component. If it is lowercase, it is a host tag. When you speak, keep the name separate from the children.
@@ -168,13 +168,13 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 3. Why is className different from the HTML class attribute?
 
 :::answer
-**Answer:** class is a JavaScript keyword, so JSX uses the className attribute for styling.
+**Answer:** JSX attributes use DOM property names, so styling is className, not the HTML attribute name class.
 
 1. HTML uses class.
 2. JSX uses className.
 3. The model can keep className on the props object.
 
-**Edges:** Writing class can become a compile error or the wrong attribute.
+**Edges:** Writing class warns in React and passes through; it is not a compile error.
 :::
 
 4. Why does JSX want one parent?
@@ -204,11 +204,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. What does the compiler turn JSX into?
 
 :::answer
-**Answer:** The compiler turns tags into a call like createElement, which keeps a type and children.
+**Answer:** The compiler turns tags into an element-creation call—jsx() in the modern automatic runtime, createElement in the classic transform.
 
 1. h2 is the type.
 2. Kurta is the first child.
-3. Props can be null.
+3. The classic config argument can be null.
 
 **Edges:** Writing the call by hand is not required every day.
 :::
@@ -238,9 +238,9 @@ Name the edge as well. You do not write a whole if statement inside the braces. 
 :::qa
 Why do you not write class in JSX?
 ---
-The direct answer is this. class is a JavaScript keyword, so JSX uses the className attribute for styling. HTML uses class. A small Myntra scene makes the point concrete. JSX uses className. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. JSX attributes use DOM property names, so styling is className, not the HTML attribute name class. HTML uses class. A small Myntra scene makes the point concrete. JSX uses className. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. Writing class can become a compile error or the wrong attribute. It matters because a later review gets stuck on this part. The model can keep className on the props object. If that part is missing, the happy path still sounds fine and the review fails later. When you attach a style, say className.
+Name the edge as well. Writing class warns in React and passes through; it is not a compile error. It matters because a later review gets stuck on this part. The model can keep className on the props object. If that part is missing, the happy path still sounds fine and the review fails later. When you attach a style, say className.
 :::
 
 :::qa
@@ -262,8 +262,8 @@ Name the edge as well. dangerouslySetInnerHTML inserts raw HTML. It matters beca
 :::qa
 What is the relationship between createElement and JSX?
 ---
-The direct answer is this. The compiler turns tags into a call like createElement, which keeps a type and children. h2 is the type. A small Myntra scene makes the point concrete. Kurta is the first child. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. The compiler turns tags into an element-creation call—jsx() in the modern automatic runtime, createElement in the classic transform. h2 is the type. A small Myntra scene makes the point concrete. Kurta is the first child. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. Writing the call by hand is not required every day. It matters because a later review gets stuck on this part. Props can be null. If that part is missing, the happy path still sounds fine and the review fails later. When you debug, think about which call the compiler built.
+Name the edge as well. Writing the call by hand is not required every day. It matters because a later review gets stuck on this part. The classic config argument can be null. If that part is missing, the happy path still sounds fine and the review fails later. When you debug, think about which call the compiler built.
 :::
 

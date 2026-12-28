@@ -84,6 +84,7 @@ public class LoginPage {
 
     public void signIn(String who) {
         // type the name, then press the login button
+        driver.findElement(nameField).clear();
         driver.findElement(nameField).sendKeys(who);
         driver.findElement(loginButton).click();
     }

@@ -3,7 +3,7 @@ title: Performance
 slug: performance
 section: frontend-system-design
 code: js
-description: "Pehli paint late hero ya blocking script se rukti hai. Image aur script ke lesson byte limits alag hain. Route split home ko checkout ke code se bachata hai. Third party aur font ko baad mein aane do. Numbers lesson hain, shop ka score nahi."
+description: "LCP late hero se rukta hai; pehli paint blocking script se ruk sakti hai. Image aur script ke lesson byte limits alag hain. Route split home ko checkout ke code se bachata hai. Third party aur font ko baad mein aane do. Numbers lesson hain, shop ka score nahi."
 tags: [performance, lcp, bundle, split]
 interview:
   prompt: "Your product page has LCP of 4.5 seconds and INP of 600 ms on mobile. In 90 seconds: how do you find the real bottleneck and fix paint, bytes, and interaction cost in priority order?"
@@ -13,7 +13,7 @@ interview:
 
 ## Introduction
 
-First paint woh idea hai jiska naam pehle lena chahiye. First paint woh moment hai jab user main content dekh sake. Late hero image ya blocking script us moment ko rok sakta hai. Myntra product page hero:late, script:blocking, aur ready print karti hai. Byte budget lesson limit hai, publish hua company size nahi. Is sample mein 400000 bytes ki image large:image hai. Route split karo taaki home checkout download na kare. Chat widget ko tab tak defer karo jab tak product dikh na jaaye. Bolte waqt hero ko widget se alag rakho, kyunki yeh dono ek cheez nahi hote.
+First paint woh idea hai jiska naam pehle lena chahiye. First paint pehla text ya image hai; LCP tab hai jab main content paint ho. Late hero LCP ko der karta hai, aur blocking script dono ko der kar sakta hai. Myntra product page hero:late, script:blocking, aur ready print karti hai. Byte budget lesson limit hai, publish hua company size nahi. Is sample mein 400000 bytes ki image large:image hai. Route split karo taaki home checkout download na kare. Chat widget ko tab tak defer karo jab tak product dikh na jaaye. Bolte waqt hero ko widget se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Chat widget head mein load hota hai, isliye product image us script ka intezar karti hai jo shop ki nahi. First paint us kaam se ruki jo product nahi hai. Hero jaldi bhejo. Widget ko product dikhne ke baad load karo. Myntra ko chat box se pehle product dikhana chahiye. Main first paint ko bachata hoon. Third-party kaam baad mein aata hai.
 
@@ -25,7 +25,7 @@ The hero woh idea hai jiska naam pehle lena chahiye. Hero woh main image ya bloc
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Page har script ka intezar karti hai usse pehle ki product photo dikhe. Photo woh cheez thi jo shopper ko chahiye thi, aur woh scripts ke peeche line mein thi. Hero image ko priority do aur un scripts ko defer karo jo us paint ke liye nahi chahiye. Myntra product photo ko reviews widget ka intezar nahi karna chahiye. Main hero pehle dikhata hoon. Jo scripts zaroori nahi woh rukte hain.
 
-Yeh file plain Node hai. Late hero pehle paint ko rokta hai. Blocking script bhi rokta hai. Dono ready hon to ready. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file plain Node hai. Late hero main paint (LCP) ko der karta hai. Blocking script pehli paint ko bhi der kar sakta hai. Dono ready hon to ready. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
 
 ```js FirstPaint.js run
 "use strict";
@@ -50,7 +50,7 @@ ready
 
 ### 1.2 Font
 
-Tools se pehle picture ka naam lo. Naam A fallback font hai. Fallback font text abhi draw karti hai. Custom font baad mein use badal sakti hai. Invisible text khaali first paint hai. Myntra product name brand font khatam hone se pehle padha jaana chahiye. Baad ka swap lines hila sakta hai. Fallback ko size mein kareeb rakho. Font load hote hue price ko mat chhupao. Bolte waqt fallback ko invisible text se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Tools se pehle picture ka naam lo. Naam A fallback font hai. Fallback font text abhi draw karti hai. Custom font baad mein use badal sakti hai. Invisible text first paint ko wahan khaali chhod sakta hai jahan text hona chahiye. Myntra product name brand font khatam hone se pehle padha jaana chahiye. Baad ka swap lines hila sakta hai. Fallback ko size mein kareeb rakho. Font load hote hue price ko mat chhupao. Bolte waqt fallback ko invisible text se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Price tab tak invisible rehti hai jab tak custom font slow phone pe download na ho. Shopper price ke bina faisla nahi kar sakta. Price ko fallback font mein turant dikhao. Myntra price kabhi khaali gap nahi honi chahiye. Main text fallback ke saath dikhata hoon. Custom font ka intezar nahi karta.
 
@@ -89,7 +89,7 @@ large:script
 
 Pehle definition rakho, phir use asli screen pe baithao. Yeh definition A route split hai. Route split page ka code tab download karta hai jab woh page khule, taaki home checkout na le jaaye. Myntra home page mein payment form ka script nahi hona chahiye. Shared bundle bhi dekho. Split madad nahi karta agar sab shared ho. Widget ko split ke baad load karo, pehle script ke andar nahi. Bolte waqt home ko checkout se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
-Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Har page payment library import karti hai, isliye split use hataati hi nahi. Import shared tha, isliye woh pehle download mein reh gaya. Payment library ko sirf checkout route pe import karo. Myntra home card form ke code ke bina khulna chahiye. Main route se split karta hoon. Shared code sirf woh hai jo har page ko chahiye.
+Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Har page payment library import karti hai, isliye split use hataati hi nahi. Import shared tha, isliye woh pehle download mein reh gaya. Payment library ko sirf checkout route pe import karo. Myntra home card form ke code ke bina khulna chahiye. Main route se split karta hoon. Shared code woh hai jo kai routes use karein; use chhota rakho.
 
 ## 3. Baad ka kaam
 
@@ -97,7 +97,7 @@ Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Har pag
 
 A third party woh idea hai jiska naam pehle lena chahiye. Third-party script woh code hai jo aapka nahi. Woh product ko nahi rokna chahiye, aur failure widget ke andar rehni chahiye. Myntra chat box product photo ke baad load ho sakta hai. Poocho widget kya bhejta hai. Tracker speed choice nahi, privacy choice bhi hai. Use first paint ke baad rakho, head mein nahi. Bolte waqt product ko widget se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Widget parse ke dauran throw karta hai aur product page khaali reh jaati hai. Script critical path pe tha. Use baad mein load karo aur failure catch karo taaki product rahe. Myntra dress page ek mare hue chat script ke baad bhi rehni chahiye. Third-party code product ke baad load hota hai aur page ko blank nahi kar sakta.
+Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Widget script head mein slow hai, isliye parsing aur paint third party ka intezar karte hain. Use baad mein async load karo, taaki uski failure widget tak rahe. Myntra dress page ek mare hue chat script ke baad bhi rehni chahiye. Third-party code product ke baad load hota hai aur page ko blank nahi karna chahiye; same-page script use phir bhi tod sakta hai, isliye jahan ho sake isolate karo.
 
 ### 3.2 Measure
 
@@ -126,7 +126,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 :::speak
 voice: en-US
 line: The hero should show before a widget. | Blocking script paint rok sakta hai.
-line: A fallback font shows the price now. | Invisible text khaali paint hoti hai.
+line: A fallback font shows the price now. | Invisible text paint khaali chhod sakta hai.
 line: The byte numbers are a lesson limit, not a company budget. | Image aur script ki limit alag hai.
 line: Checkout code should not download on the home page. | Shared import split ko bekar kar sakta hai.
 line: A third-party script loads after the product. | Widget fail hone pe page rehni chahiye.
@@ -145,10 +145,10 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Practice Questions
 
-1. Pehli paint ko kaun rokta hai?
+1. Main paint ko kaun der karta hai?
 
 :::answer
-**Jawab:** Late hero pehli badi cheez ko rokta hai. Blocking script bhi paint ko rok sakta hai jab tak file na aa jaaye.
+**Jawab:** Late hero LCP, yani main badi cheez, ko der karta hai. Blocking script pehli paint ko bhi rok sakta hai jab tak woh chale na.
 
 1. late hero hero:late hai.
 2. blocking script script:blocking hai.
@@ -226,7 +226,7 @@ Aaj ek chhoti file khud likho aur chalao. Teen budget calls likho: badi image, c
 :::qa
 Hero image late ho to screen kyun khaali rehti hai?
 ---
-Seedha jawab yeh hai. Late hero pehli badi cheez ko rokta hai. Blocking script bhi paint ko rok sakta hai jab tak file na aa jaaye. late hero hero:late hai. Myntra jaisa chhota scene yeh point pakad leta hai. blocking script script:blocking hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Late hero LCP, yani main badi cheez, ko der karta hai. Blocking script pehli paint ko bhi rok sakta hai jab tak woh chale na. late hero hero:late hai. Myntra jaisa chhota scene yeh point pakad leta hai. blocking script script:blocking hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Chhota text ready ho to bhi hero late reh sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Dono ready hone pe ready hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab hero product ho, use jaldi aur sahi size mein bhejo.
 :::

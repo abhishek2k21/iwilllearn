@@ -64,7 +64,7 @@ Fail wali suite ki XML yahi shape rakhti hai. Neeche ka XML aur console line sam
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="tests.LoginTest" tests="1" failures="1" errors="0">
   <testcase name="meeraCanSignIn" classname="tests.LoginTest">
-    <failure message="expected Meera but was Register" type="org.opentest4j.AssertionFailedError"/>
+    <failure message="expected: &lt;Meera&gt; but was: &lt;Register&gt;" type="org.opentest4j.AssertionFailedError"/>
   </testcase>
 </testsuite>
 ```
@@ -75,7 +75,7 @@ tests.LoginTest.meeraCanSignIn FAILED
 attachment login-fail.png
 ```
 
-`testsuite` ek test aur ek failure gin raha hai. `testcase` ka naam `meeraCanSignIn` hai aur class `tests.LoginTest` hai. `failure` ka message kehta hai ki expected Meera tha aur actual Register. Type assert ki error hai, timeout nahi. Console wahi counts dohraati hai, phir method ka naam FAILED likhti hai. `attachment login-fail.png` clue hai. Koi us file ko khole aur Register dekhe, tab shot proof banta hai. Pass hoti to `failures="0"` hota aur `failure` element hota hi nahi.
+`testsuite` ek test aur ek failure gin raha hai. `testcase` ka naam `meeraCanSignIn` hai aur class `tests.LoginTest` hai. `failure` ka message kehta hai ki expected Meera tha aur actual Register. Type assert ki error hai, timeout nahi. Console wahi counts dohraati hai. FAILED aur `attachment login-fail.png` wali lines report-tool style ka sample hain, Surefire console ka output nahi; attachment ka naam clue hai. Koi us file ko khole aur Register dekhe, tab shot proof banta hai. Pass hoti to `failures="0"` hota aur `failure` element hota hi nahi.
 
 Khud try karo. XML mein `name` hata do aur sirf `failures="1"` chhod do. Kal ka reader kya nahi jaanta?
 
@@ -138,5 +138,5 @@ Screenshot proof kyun nahi hota?
 :::qa
 Pass wali testcase fail wali se alag kaise dikhti hai?
 ---
-Pass wali `testcase` khaali hoti hai, sirf name aur classname. Fail wali ke andar `failure` element hota hai, message aur type ke saath. `testsuite` par `failures="0"` pass ka count hai. `failures="1"` ke saath message meeraCanSignIn ka Register dikhata hai. Dono ko ek hi khaali tag mat bana dena, warna laal test bhi pass dikhega.
+Pass wali `testcase` khaali hoti hai, sirf name aur classname. Fail wali ke andar `failure` element hota hai, message aur type ke saath. `testsuite` par `failures="0"` ka matlab hai zero failures, pass ka count nahi. `failures="1"` ke saath message meeraCanSignIn ka Register dikhata hai. Dono ko ek hi khaali tag mat bana dena, warna laal test bhi pass dikhega.
 :::

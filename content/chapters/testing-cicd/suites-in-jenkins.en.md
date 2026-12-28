@@ -9,7 +9,7 @@ template: concept
 interview:
   prompt: "Jenkins runs Maven but the job page shows no test results. In 90 seconds: how do Surefire XML and the junit step connect in a pipeline stage?"
   junior: "Jenkins will automatically show test results if Maven runs. We just need to add a test stage with mvn test command in Jenkinsfile."
-  senior: "The test stage runs mvn -B test; Surefire writes XML reports under target/surefire-reports, and the junit step publishes that XML into the job's test report, even when tests fail, so trends and failure names are visible. Publishing must run in a post or always block, otherwise a failing build hides its own evidence. I archive the XML per build; without it, a red job is just a console log nobody reads."
+  senior: "The test stage runs mvn -B test; Surefire writes XML reports under target/surefire-reports, and the junit step publishes that XML into the job's test report, even when tests fail, so trends and failure names are visible. Publishing must run in a post or always block, otherwise a failing build hides its own evidence. Publishing per build keeps the trend; without it, a red job is just a console log nobody reads."
 ---
 
 ## Why it matters
@@ -26,11 +26,11 @@ A Jenkins pipeline is a Groovy file that runs stages in order. The English name 
 
 `pipeline` is the root of the whole job. `agent any` means any free machine can take this job. A machine label is a later choice. `any` is here so the file does not stick to one agent name. Inside `stages` there is one `stage('test')`. The name `test` does not turn the stage into a deploy. A deploy would be another stage, and that stage is not in this file. The name matters because the job timeline shows the stage name. Name it `build` and a reader thinks a package is being made, while the command is running tests. Inside steps, `sh` is a shell command. `sh 'mvn -B test'` is the Maven command that runs the project's tests.
 
-`-B` is batch mode. Batch mode exists because nobody sits in front of Jenkins to answer a prompt. Without `-B`, Maven can stop to confirm a version, and the job hangs there. `-B` turns that stop off. If a test fails, Maven exits with a non-zero code and the stage fails. The pipeline does not move to a later stage unless you write an ignore for that fail. This file has no ignore. A fail means the suite stops the line.
+`-B` is batch mode. Batch mode exists because nobody sits in front of Jenkins to answer a prompt. Without `-B`, a goal or plugin that asks for input can wait forever, because nobody answers in CI. `-B` turns interactive input off. If a test fails, Maven exits with a non-zero code and the stage fails. The pipeline does not move to a later stage unless you write an ignore for that fail. This file has no ignore. A fail means the suite stops the line.
 
 ### Surefire writes XML
 
-After compile, `mvn test` tells the Surefire plugin to find tests. Surefire runs the JUnit methods under `src/test/java` and writes each suite result as XML in `target/surefire-reports`. XML exists because the result has to travel from one tool to another. A coloured console line falls off when someone copies it. The file stays in the workspace on the machine where the stage ran. The file name comes from the class name, such as `TEST-desk.ui.LoginTest.xml`. Inside, `testsuite` holds the counts and each `testcase` says pass, failure, or skipped. You can read this XML yourself. Jenkins needs that same file.
+After compile, `mvn test` tells the Surefire plugin to find tests. Surefire runs the compiled test classes from `src/test/java` (JUnit or TestNG) and writes each suite result as XML in `target/surefire-reports`. XML exists because the result has to travel from one tool to another. A coloured console line falls off when someone copies it. The file stays in the workspace on the machine where the stage ran. The file name comes from the class name, such as `TEST-desk.ui.LoginTest.xml`. Inside, `testsuite` holds the counts and each `testcase` says pass, failure, or skipped. You can read this XML yourself. Jenkins needs that same file.
 
 Surefire still writes XML when a test fails. A failure does not mean the file is missing. A `<failure>` element appears inside the file. If the plugin exits without writing XML, the later step has nothing to publish. That is why the path `target/surefire-reports/*.xml` picks up every file Surefire wrote. The star is there because one project has many test classes and many files.
 
@@ -38,7 +38,7 @@ Surefire still writes XML when a test fails. A failure does not mean the file is
 
 `post { always { junit 'target/surefire-reports/*.xml' } }` runs after the stage. `always` is there because the report is needed on success and on failure. Write only `success` and the failed XML never gets published, which is the run where you most want to read the failure. `junit` here is a Jenkins step, not an annotation from the Java library. The step reads the XML and builds the test report in the job UI: how many passed, how many failed, which method, which message. Without this step the XML sits on disk and the job shows only a red ball. A red ball does not say whether `addsToFour` broke or `headingAfterSignIn` broke. The report says the method name.
 
-In this example, `post` is inside the stage, not outside the pipeline. Keeping it inside the stage ties this publish to the test stage. If you add another stage later, that stage gets its own post. If the path is wrong, the step finds no file and the report stays empty, even though the tests already ran. That is why the path is the folder where Surefire writes.
+In this example, `post` is inside the stage, not outside the pipeline. Keeping it inside the stage ties this publish to the test stage. If you add another stage later, that stage gets its own post. If the path is wrong, the step finds no file: by default it errors (no test results found) and the report stays empty, even though the tests already ran. That is why the path is the folder where Surefire writes.
 
 | | mvn -B test | junit publisher |
 | --- | --- | --- |
@@ -144,5 +144,5 @@ always runs after the stage, whether the tests passed or failed. success runs on
 :::qa
 What shows up when the publisher path is wrong?
 ---
-The tests can still run, and Surefire can still write XML in its own folder. If the junit step finds no file on that path, the job's test report stays empty. The path in this Jenkinsfile is target/surefire-reports/*.xml, the same folder where Surefire writes. The star picks up many class files at once. The path and the plugin output have to match.
+The tests can still run, and Surefire can still write XML in its own folder. If the junit step finds no file on that path, it errors by default and the job's test report stays empty. The path in this Jenkinsfile is target/surefire-reports/*.xml, the same folder where Surefire writes. The star picks up many class files at once. The path and the plugin output have to match.
 :::

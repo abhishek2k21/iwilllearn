@@ -9,7 +9,7 @@ template: concept
 interview:
   prompt: "Tests pass on your laptop but nobody runs them on pull requests. In 90 seconds: how does a GitHub Actions workflow run the Maven suite on every push?"
   junior: "We will create a workflow file and GitHub will run tests automatically. It needs Java and Maven installed on the runner machine."
-  senior: "The workflow at .github/workflows/tests.yml triggers on push, checks out the code, sets up Temurin 21 with setup-java, then runs mvn -B test in batch mode so logs stay clean. Two-space YAML indentation matters; a misaligned step silently drops from the job. I cache Maven dependencies to cut minutes, but the gate is the test exit code: red job, no merge, regardless of whose laptop was green."
+  senior: "The workflow at .github/workflows/tests.yml triggers on push, checks out the code, sets up Temurin 21 with setup-java, then runs mvn -B test in batch mode so logs stay clean. Two-space YAML indentation matters; a misaligned step makes the workflow invalid, so the job never starts. I cache Maven dependencies to cut minutes, but the gate is the test exit code: make the job a required check on pull requests, and a red job blocks merge regardless of whose laptop was green."
 ---
 
 ## Why it matters
@@ -24,13 +24,13 @@ GitHub Actions workflow ek YAML file hai jo events pe jobs chalati hai. English 
 
 ### File ka jagah aur event
 
-GitHub workflow tab dhoondhta hai jab file `.github/workflows/` ke andar ho aur extension `.yml` ho. Naam `tests.yml` isliye hai taaki aap use tests wali file keh sako. `name: tests` UI mein dikhta hai. File ka naam aur `name` alag ho sakte hain. Dono ko ek hi word mat samajhna. `on: [push]` ka matlab hai ki push is workflow ko consider kar sakta hai. Yahan `[push]` ek scalar hai, list ka block nahi. Scalar isliye padhna aasaan hai kyunki event ek hi hai. Pull request ka event is file mein nahi hai. Aap use tab jodte ho jab sawal badalna ho. Push ka matlab branch pe naya commit aaya. Bina `on` ke file padi rehti hai aur koi event use nahi uthata.
+GitHub workflow tab dhoondhta hai jab file `.github/workflows/` ke andar ho aur extension `.yml` ya `.yaml` ho. Naam `tests.yml` isliye hai taaki aap use tests wali file keh sako. `name: tests` UI mein dikhta hai. File ka naam aur `name` alag ho sakte hain. Dono ko ek hi word mat samajhna. `on: [push]` ka matlab hai ki push is workflow ko consider kar sakta hai. Yahan `[push]` ek line wali (flow) list hai jisme ek hi event hai, kai lines wala block list nahi. Pull request ka event is file mein nahi hai. Aap use tab jodte ho jab sawal badalna ho. Push ka matlab branch pe naya commit aaya. Bina `on` ke file padi rehti hai aur koi event use nahi uthata.
 
 Workflow aur job alag hain. Workflow poori file hai. Job us file ke andar steps ka group hai. Is file mein job ka naam `test` hai. `runs-on: ubuntu-latest` us job ko ek Linux machine ka label deta hai. Label ek promise hai ki runner, jab ho, us label ki machine de. Label khud machine nahi hai. Aap label badal sakte ho jab team Windows maange. Java project ke liye Linux kaafi hai, kyunki Maven wahan chalta hai.
 
 ### Checkout aur Java, phir Maven
 
-Pehla step `actions/checkout@v4` hai. Checkout isliye pehla hai kyunki bina code ke Maven ko `pom.xml` nahi milta. `@v4` action ka major version hai. Major version isliye pin hota hai taaki aap soch samajh kar upgrade karo, har din naya code na aa jaaye. Doosra step `actions/setup-java@v4` hai. `with` ke neeche `distribution: temurin` aur `java-version: "21"` hain. Temurin Eclipse ki OpenJDK build hai. 21 woh release hai jis pe yeh course ke examples likhe gaye hain. Version string quotes mein hai taaki YAML use number samajh kar kaat na de. Setup Java `JAVA_HOME` set karta hai aur `java` ko PATH pe lata hai. Bina is step ke `mvn` galat Java pe chal sakta hai, ya Java milti hi nahi.
+Pehla step `actions/checkout@v4` hai. Checkout isliye pehla hai kyunki bina code ke Maven ko `pom.xml` nahi milta. `@v4` action ka major version hai. Major version pin karne se `v4` ke andar compatible fixes aa sakte hain, par breaking `v5` tabhi aayega jab aap soch samajh kar upgrade karo. Doosra step `actions/setup-java@v4` hai. `with` ke neeche `distribution: temurin` aur `java-version: "21"` hain. Temurin Eclipse ki OpenJDK build hai. 21 woh release hai jis pe yeh course ke examples likhe gaye hain. Version string quotes mein hai taaki YAML use number samajh kar kaat na de. Setup Java `JAVA_HOME` set karta hai aur `java` ko PATH pe lata hai. Bina is step ke `mvn` galat Java pe chal sakta hai, ya Java milti hi nahi.
 
 Teesra step `run: mvn -B test` hai. Yeh wahi command hai jo Jenkins stage mein thi. `-B` batch mode hai, taaki koi prompt na aaye. Workflow ke paas bhi koi insaan nahi baitha hota. Maven Surefire tests chalata hai aur XML `target/surefire-reports` mein likhta hai. Is file mein `junit` publisher nahi hai. Report padhna agle chapter ka kaam hai. Yahan sawal yeh hai ki command workflow ke andar kaise likhi jaati hai. Do jagah same command isliye hai taaki aap do suites na bana do. Jenkinsfile aur yeh YAML ek hi `mvn -B test` kehte hain.
 
@@ -116,7 +116,7 @@ Pehle actions/checkout@v4 repo laata hai. Phir actions/setup-java@v4 Temurin 21 
 2. `on: [push]` file mein kya karta hai?
 
 :::answer
-Yeh event hai. Push hone pe workflow consider hoti hai. Bina is line ke file repo mein padi rehti hai aur koi event use nahi uthata. [push] ek scalar hai. Job test uske baad steps chalati hai. Yeh line khud Maven nahi chalati. Maven teesra step hai.
+Yeh event hai. Push hone pe workflow consider hoti hai. Bina is line ke file repo mein padi rehti hai aur koi event use nahi uthata. [push] ek line wali list hai jisme woh ek event hai. Job test uske baad steps chalati hai. Yeh line khud Maven nahi chalati. Maven teesra step hai.
 :::
 
 ## Interview Q&A
@@ -136,7 +136,7 @@ distribution temurin woh OpenJDK build hai jo action download karti hai. java-ve
 :::qa
 Checkout step pehla kyun hai?
 ---
-Maven ko pom.xml aur src folder chahiye. Checkout woh files workspace mein lata hai. Java setup aur mvn uske baad aate hain. Checkout ke bina run step khali folder mein command chalata hai aur project gayab hota hai. actions/checkout@v4 action ka major version pin hai, taaki upgrade jaan boojh kar ho.
+Maven ko pom.xml aur src folder chahiye. Checkout woh files workspace mein lata hai. Java setup aur mvn uske baad aate hain. Checkout ke bina run step khali folder mein command chalata hai aur project gayab hota hai. actions/checkout@v4 action ka major version pin hai, taaki compatible fixes aa saken par breaking upgrade jaan boojh kar ho.
 :::
 
 :::qa

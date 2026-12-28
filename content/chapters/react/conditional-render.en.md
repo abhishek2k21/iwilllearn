@@ -58,7 +58,7 @@ Avoid chaining nested ternaries to handle `loading`, `error`, `empty`, and the i
 
 ### 2.1 A falsy left side
 
-The `&&` operator does not always return `true` or `false`: whenever the left side is falsy, it returns that left-hand value directly. In our Amazon sample, `raw(0)` returns `0`—which React renders on screen—whereas `fixed(0)` returns `"empty"`. Numbers like `0`, empty strings, and `NaN` are the usual culprits, while `null` and `undefined` render nothing and hide the bug.
+The `&&` operator does not always return `true` or `false`: whenever the left side is falsy, it returns that left-hand value directly. In our Amazon sample, `raw(0)` returns `0`—which React renders on screen—whereas `fixed(0)` returns `"empty"`. `0` and `NaN` render as visible text, while `false`, `null`, `undefined`, and an empty string render nothing and hide the bug.
 
 Never write `count && <span>{count}</span>` on a badge, because `0` is both a valid count and a falsy value, so `&&` leaks `0` into the UI. Compare explicitly with `count > 0 && <span>{count}</span>` so an Amazon cart badge disappears at zero instead of showing `0` beside the icon.
 
@@ -143,7 +143,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. Three branches.** Status then item is the idea to name first. Branch on status first. Only a ready state with no item is empty. A present item is ready plus the name. Amazon prints loading, empty, and ready:Kindle in that order for the three objects. If the first line were empty, the loading check was skipped. This matches the data-fetching chapter. Conditional render is how those states become UI. When you speak, keep status separate from the item.
-- **2. Zero and &&.** One case you can retell is enough to show that you understand && returns a value. && does not always return true or false. If the left side is falsy, it returns that left value. Amazon's raw(0) is 0, which React can paint. fixed(0) is the word empty. 0, an empty string, and NaN are the usual surprises. null and undefined render nothing, which hides the bug. The sample prints the raw value so you can see the 0 before it reaches a screen. When you speak, keep the left value separate from a boolean.
+- **2. Zero and &&.** One case you can retell is enough to show that you understand && returns a value. && does not always return true or false. If the left side is falsy, it returns that left value. Amazon's raw(0) is 0, which React can paint. fixed(0) is the word empty. 0 and NaN render as text. false, null, undefined, and an empty string render nothing, which hides the bug. The sample prints the raw value so you can see the 0 before it reaches a screen. When you speak, keep the left value separate from a boolean.
 - **3. Before the hooks.** Return after hooks is the idea to name first. You may return early for loading, but only after every hook has been called, so the order stays stable. An Amazon cart can call useState for a coupon, then return loading, then later return the items. A hook below the loading return disappears on the loading render and shifts the slots. This is the rules-of-hooks chapter applied to conditional UI. When you speak, keep hooks separate from the early return.
 - **4. How to say it.** One case you can retell is enough to show that you understand Two examples. One example is loading versus empty versus Kindle. The other is raw 0 versus empty. Amazon's two files are enough for the interview answer. Say status first, then say && needs a boolean. If they ask about hooks, add that returns come after the hook calls. When you speak, keep the cart separate from the zero.
 - **5. Edge.** Stuffing three states into one ternary makes it hard to read.
@@ -171,7 +171,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. raw(2) is items:2.
 3. fixed(0) is empty.
 
-**Edges:** Boolean false can also print the word false.
+**Edges:** Boolean false renders nothing; only 0 and NaN leak as text.
 :::
 
 3. How do you keep loading and empty apart?
@@ -241,7 +241,7 @@ When does && become the wrong tool?
 ---
 The direct answer is this. Zero is falsy, so count && label returns the number 0, which can show as 0 on the screen. raw(0) is the string 0. A small Amazon scene makes the point concrete. raw(2) is items:2. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. Boolean false can also print the word false. It matters because a later review gets stuck on this part. fixed(0) is empty. If that part is missing, the happy path still sounds fine and the review fails later. When zero is valid, write if count > 0.
+Name the edge as well. Boolean false renders nothing; only 0 and NaN leak as text. It matters because a later review gets stuck on this part. fixed(0) is empty. If that part is missing, the happy path still sounds fine and the review fails later. When zero is valid, write if count > 0.
 :::
 
 :::qa

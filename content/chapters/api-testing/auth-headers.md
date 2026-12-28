@@ -28,13 +28,13 @@ Chhota example `.header("Authorization", "Bearer desk-40")` status 200 maangta h
 
 `header` call `given()` pe lagti hai, kyunki header call se pehle tay hota hai. `when().get("/cards/1")` tab chalta hai jab header request pe lag chuka ho. `then().statusCode(200)` tab chalega jab server ne us token ko accept kiya ho. Header ko `then()` pe mat likho. Then response padhta hai. Header request ka hissa hai.
 
-Naam `Authorization` hona chahiye. Koi aur naam, jaise `Auth`, server ke liye missing hai. Server us naam ko apni list mein dhundhta hai. Galat naam pe woh token padhta hi nahi. Isliye pehle naam sahi rakho, phir value. `Bearer` aur token ke beech ek space hota hai. Bina space ke server scheme aur value ko alag nahi kar pata, aur 401 aa sakta hai chahe token sahi ho. Sample mein space likha hai: `Bearer desk-40`.
+Naam `Authorization` hona chahiye; header ke naam case-insensitive hote hain, isliye `authorization` bhi wahi header hai. Koi aur naam, jaise `Auth`, server ke liye missing hai. Server us naam ko apni list mein dhundhta hai. Galat naam pe woh token padhta hi nahi. Isliye pehle naam sahi rakho, phir value. `Bearer` aur token ke beech ek space hota hai. Bina space ke server scheme aur value ko alag nahi kar pata, aur 401 aa sakta hai chahe token sahi ho. Sample mein space likha hai: `Bearer desk-40`.
 
 Server token ko is request mein invent nahi karta. Koi pehle se us value ko trust kar chuka hai. Test woh trust check karta hai. Match ka matlab yeh nahi ki aap token ko `log()` ya `System.out` pe likho. Print log mein chali jaati hai, aur log share hota hai. Assert ko sirf itna chahiye ki status 200 aaya ya 401. Value screen pe tab likho jab aap jaan kar header ki line padha rahe ho, output fence mein nahi.
 
 ### Missing header 401 hai
 
-Header call gayab ho to request pe `Authorization` aata hi nahi. Server caller ko pehchaan nahi paata. Status 401 hai. 401 client family hai. Server toota nahi. Client ne woh cheez nahi bheji jise server trust karta hai. 404 id ki baat hai. 500 server fail hai. 401 identity ki baat hai. Missing header ko 500 mat likho, warna developer desk ke crash ko dhundhega aur form ke header ko chhod dega.
+Header call gayab ho to request pe `Authorization` aata hi nahi. Server caller ko pehchaan nahi paata. Status 401 hai, aur sahi 401 response ke saath server ko `WWW-Authenticate` header bhi bhejna hota hai, jo batata hai ki kaun si scheme chahiye, jaise `Bearer`. 401 client family hai. Server toota nahi. Client ne woh cheez nahi bheji jise server trust karta hai. 404 id ki baat hai. 500 server fail hai. 401 identity ki baat hai. Missing header ko 500 mat likho, warna developer desk ke crash ko dhundhega aur form ke header ko chhod dega.
 
 Is row ka test `statusCode(401)` maangta hai. 401 aaye to yeh test pass hota hai, kyunki expected yahi tha. 200 aaye to yeh test fail hota hai, kyunki bina header ke card nahi milna chahiye. Pass ka matlab header theek hai, yeh nahi. Is row pe pass ka matlab server ne sahi reject diya. Dono results ko ek shabd mein mat jodo.
 
@@ -104,7 +104,7 @@ class RejectHeaderTest {
 Neeche ka result sample hai, aur yeh page kisi server ko call nahi karti.
 
 ```output
-Bearer desk-40 -> 200
+valid header -> 200
 missing header -> 401
 wrong token -> 401
 ```

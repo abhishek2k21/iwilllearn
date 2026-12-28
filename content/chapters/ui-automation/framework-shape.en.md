@@ -14,7 +14,7 @@ interview:
 
 ## Why it matters
 
-A locator inside the test method means one button id breaks every test. Once a token lands in git, history keeps that line even after the next commit. An interviewer asks for four folders: pages, tests, data, and config. Where you'll see this in a real job, the secret stays in config, not in a test class in the repo, and `LoginTest` only calls `page.signIn("Meera")`. One change should touch one folder, not two.
+A locator inside the test method means one button id breaks every test. Once a token lands in git, history keeps that line even after the next commit. An interviewer asks for four folders: pages, tests, data, and config. Where you'll see this in a real job, the secret stays in an environment variable, not in a test class or a committed config file, and `LoginTest` only calls `page.signIn("Meera")`. One change should touch one folder, not two.
 
 ## Definition
 
@@ -37,13 +37,13 @@ src/test/resources/data/names.csv
 src/test/resources/config/local.properties
 ```
 
-`pages` and `tests` are Java, so they sit under `src/test/java`. `data` and `config` are text, so they sit under `src/test/resources`. A test can read resources from the classpath. The Java folder does not compile resources. Put both in one directory and the csv starts to be treated like a class, and the url properties get lost among the compile.
+`pages` and `tests` are Java, so they sit under `src/test/java`. `data` and `config` are text, so they sit under `src/test/resources`. A test can read resources from the classpath. The Java folder does not compile resources. Put resources under the Java folder and Maven does not copy them to the classpath, so the csv and properties are not found at runtime.
 
 ### The locator stays in pages
 
 `LoginPage` keeps `By.id("name")` and `By.id("login-button")` in fields. `signIn` runs `sendKeys` and `click` on them. `shownName` returns `getText`. The test does not see those three `By` values. `LoginTest` builds the page, calls `signIn("Meera")`, and runs `assertEquals("Meera", page.shownName())`. When the id changes, one field on `LoginPage` changes. `LoginTest` does not change until the expected name changes.
 
-`shownName` lives on the page so the test does not write `By.id("name")` again. If a locator appears inside the assert, the pages folder is only half done. If a review shows `By.id` inside `tests`, stop. That line is in the wrong folder.
+`shownName` reads a separate `By.id("shown-name")` text element, not the `name` input, because `getText` on an input returns empty text. It lives on the page so the test does not write that `By` again. If a locator appears inside the assert, the pages folder is only half done. If a review shows `By.id` inside `tests`, stop. That line is in the wrong folder.
 
 ### Data and config are different questions
 
@@ -81,23 +81,25 @@ public class LoginPage {
     private final WebDriver driver;
     private final By nameField = By.id("name");
     private final By loginButton = By.id("login-button");
+    private final By shownName = By.id("shown-name");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
     }
 
     public void signIn(String who) {
+        driver.findElement(nameField).clear();
         driver.findElement(nameField).sendKeys(who);
         driver.findElement(loginButton).click();
     }
 
     public String shownName() {
-        return driver.findElement(nameField).getText();
+        return driver.findElement(shownName).getText();
     }
 }
 ```
 
-`LoginTest` is the class in the tests folder. It uses the page object.
+`LoginTest` is the class in the tests folder. It uses the page object. Setup (not shown) builds `driver`, opens the login URL, and quits after the test, as in the setup chapter; without it `driver` is null.
 
 ```java
 package tests;

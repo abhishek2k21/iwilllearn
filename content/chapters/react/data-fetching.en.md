@@ -8,7 +8,7 @@ tags: [react, fetch, loading, empty]
 interview:
   prompt: "A search screen fires a fetch per keystroke and slow earlier responses overwrite newer results, with no error UI. In 90 seconds: how do you handle race conditions, cleanup, and the four screen states?"
   junior: "We fetch in useEffect and set state when response comes. We add loading spinner and try-catch for error so user sees proper message."
-  senior: "Each request gets an AbortController and a sequence check in cleanup, so unmounting or a newer query cancels the old one and stale results are dropped. Status is explicit: loading, error with retry, empty, and ready are different screens, not one spinner. Trade-off: hand-rolled fetching repeats this logic everywhere, so past a couple of screens I use a query library with caching and dedupe built in."
+  senior: "Each request gets an AbortController aborted in cleanup plus a sequence check when it resolves, so unmounting or a newer query cancels the old one and stale results are dropped. Status is explicit: loading, error with retry, empty, and ready are different screens, not one spinner. Trade-off: hand-rolled fetching repeats this logic everywhere, so past a couple of screens I use a query library with caching and dedupe built in."
 ---
 
 ## Introduction
@@ -112,7 +112,7 @@ Do not clear `items` to `[]` every time `loading` becomes `true`, or the list wi
 
 A retry starts a new request with a fresh ID, sets `loading` or `refreshing`, and ignores any older in-flight responses. Disable the retry button while that latest request is still loading so repeated taps do not stack up blindly.
 
-Never reuse the old request ID on a retry, or the stale check will treat the retry's response as outdated and discard it. Always call `start()` to increment `latest`, then apply the response only when its ID still matches `latest`.
+Never reuse the old request ID on a retry, or a still in-flight older response with that same ID will pass the stale check and can overwrite the retry. Always call `start()` to increment `latest`, then apply the response only when its ID still matches `latest`.
 
 ## 4. How to say it
 

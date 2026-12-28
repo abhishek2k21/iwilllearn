@@ -60,7 +60,7 @@ Pick the feature file for the line, and the step method for the work, because th
 
 ## Example
 
-`cucumber-java` 7.20.1 brings the annotations.
+`cucumber-java` 7.20.1 brings the annotations. To run the scenario you also need a runner, such as `cucumber-junit-platform-engine` with the JUnit Platform suite; the annotations alone do not run anything. Matching uses only the step text: the Given/When/Then keyword is not part of the match, and an expression such as `"the shopper adds size {word}"` can capture the size instead of one method per size.
 
 ```xml
 <dependency>
@@ -156,7 +156,7 @@ A new `Cart` keeps an empty size. The `S` from the When object is not on this ne
 ## Summary
 
 - **Gherkin.** The three lines say the state, the action, and the result, not a Java method.
-- **Glue.** The annotation string equals the line, or the step stays undefined.
+- **Glue.** The annotation expression matches the step text (keyword aside), or the step stays undefined.
 - **Cart.** `@When` calls `cart.add("S")` and `@Then` calls `assertEquals("S", cart.size())`.
 - **One object.** One `CartSteps` for the scenario gives the three methods one field.
 - **Fail.** On the wrong size, the assert writes expected S and the actual size.

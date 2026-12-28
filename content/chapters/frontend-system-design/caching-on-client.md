@@ -8,14 +8,14 @@ tags: [cache, memory, local-storage, stale]
 interview:
   prompt: "Your SPA refetches the same profile and catalogue on every route change, yet users sometimes see stale prices. In 90 seconds: what lives in memory, localStorage, or HTTP cache, and how do you bound staleness?"
   junior: "We will store API responses in localStorage so pages load fast. When data changes on server, user can refresh and get new data eventually."
-  senior: "I split by sensitivity and lifetime: server state in a query cache with a short staleTime, drafts in localStorage, and static assets in HTTP cache with hashed names. Prices get a TTL near 60 seconds plus revalidation on focus, while tokens never sit in localStorage because any XSS can read them. Trade-off is freshness versus requests, so each key carries its own TTL and an explicit invalidation on mutation."
+  senior: "I split by sensitivity and lifetime: server state in a query cache with a short staleTime, drafts in localStorage, and static assets in HTTP cache with hashed names. Prices get a TTL near 60 seconds plus revalidation on focus, while session tokens prefer an httpOnly cookie, since XSS can read localStorage and can still abuse an in-memory token. Trade-off is freshness versus requests, so each key carries its own TTL and an explicit invalidation on mutation."
 ---
 
 ## Introduction
 
-A client cache woh idea hai jiska naam pehle lena chahiye. Client cache response ko browser mein rakhta hai taaki agla read network ko tab tak skip kar sake jab tak expire na ho. Swiggy menu time 5 pe hit:idli, time 10 pe stale, aur kabhi store na hue cart ke liye miss print karta hai. Draft local storage mein reh sakta hai. Token memory mein rehta hai. Password rejected hai. Stale-while-revalidate purana menu dikhata hai aur naya laata hai. Order post ko success bankar cache mat karo. Bolte waqt hit ko miss se alag rakho, kyunki yeh dono ek cheez nahi hote.
+A client cache woh idea hai jiska naam pehle lena chahiye. Client cache response ko browser mein rakhta hai taaki agla read network ko tab tak skip kar sake jab tak expire na ho. Swiggy menu time 5 pe hit:idli, time 10 pe stale, aur kabhi store na hue cart ke liye miss print karta hai. Draft local storage mein reh sakta hai. Session token ke liye httpOnly cookie behtar hai. Password rejected hai. Stale-while-revalidate purana menu dikhata hai aur naya laata hai. Order post ko success bankar cache mat karo. Bolte waqt hit ko miss se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Payment token local storage mein likh diya jaata hai taaki tab jaldi khule. Us origin ki koi bhi script local storage padh sakti hai. Token memory mein rakho. Local storage mein sirf non-secret draft rakho. Swiggy draft ke liye local, token ke liye memory, aur password ke liye rejected print karta hai. Main menu cache karta hoon. Token ya password local storage mein nahi rakhta.
+Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Payment token local storage mein likh diya jaata hai taaki tab jaldi khule. Us origin ki koi bhi script local storage padh sakti hai. httpOnly cookie behtar hai; memory sirf persistence hatati hai, XSS nahi. Local storage mein sirf non-secret draft rakho. Swiggy draft ke liye local, token ke liye memory, aur password ke liye rejected print karta hai. Main menu cache karta hoon. Token ya password local storage mein nahi rakhta.
 
 ## 1. Memory
 
@@ -61,11 +61,11 @@ Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Key sirf menu shabd hai, i
 
 ### 2.1 Local ya memory
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki The store kya hai. Local storage reload ke baad rehti hai aur origin ki koi script use padh sakti hai. Memory page ke saath jaati hai aur token ki jagah hai. Password store nahi hota. Swiggy local, memory, aur rejected print karta hai. Draft address local storage mein theek hai. Card number nahi. Session storage bhi page ki scripts padh sakti hain. Yeh secret box nahi hai. Bolte waqt local storage ko memory se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Agar aap ek case dobara suna sako to samajh aa gaya hai ki The store kya hai. Local storage reload ke baad rehti hai aur origin ki koi script use padh sakti hai. Memory page ke saath jaati hai; memory wala token page jeete hue XSS se phir bhi exposed hai, isliye httpOnly cookie behtar hai. Password store nahi hota. Swiggy local, memory, aur rejected print karta hai. Draft address local storage mein theek hai. Card number nahi. Session storage bhi page ki scripts padh sakti hain. Yeh secret box nahi hai. Bolte waqt local storage ko memory se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
-Galat move likh lo, phir use badal do. Yeh isliye karo. Card number local storage mein save ho jaata hai taaki agla checkout tez ho. Stored card number browser ke disk pe secret hai. Use reject karo. Payment host ko card yaad rakhne do agar user maange. Swiggy checkout ko card number local storage mein nahi rakhna chahiye. Drafts local ho sakte hain. Tokens memory mein rehte hain. Passwords aur card numbers rejected hain.
+Galat move likh lo, phir use badal do. Yeh isliye karo. Card number local storage mein save ho jaata hai taaki agla checkout tez ho. Stored card number browser ke disk pe secret hai. Use reject karo. Payment host ko card yaad rakhne do agar user maange. Swiggy checkout ko card number local storage mein nahi rakhna chahiye. Drafts local ho sakte hain. Session tokens ke liye httpOnly cookie behtar hai. Passwords aur card numbers rejected hain.
 
-Yeh file plain Node hai. Draft local storage mein reh sakta hai. Token memory mein rehta hai. Password rejected hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
+Yeh file plain Node hai. Draft local storage mein reh sakta hai. Is model mein token memory hai, local nahi; asli session ke liye httpOnly cookie behtar hai. Password rejected hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
 
 ```js StorePlace.js run
 "use strict";
@@ -130,7 +130,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 :::speak
 voice: en-US
 line: A hit is fresh. Stale means the clock passed. A miss means no key. | Time 10 pe menu stale hota hai.
-line: A draft can be local. A token stays in memory. | Password local storage mein nahi jaata.
+line: A draft can be local. A token prefers an httpOnly cookie. | Password local storage mein nahi jaata.
 line: The key includes the city when the menu changes by city. | User id public menu key mein nahi hota.
 line: I can show a stale list and refresh it. I do not charge from it. | Galat price spinner se bhi bura ho sakta hai.
 line: Logout clears personal keys. A public menu can stay. | Agla user purana cart nahi dekhta.
@@ -142,7 +142,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 ## Summary
 
 - **1. Memory.** Hit, stale, miss woh idea hai jiska naam pehle lena chahiye. Hit stored body hai expires se pehle. Stale ka matlab clock expires ke baad hai. Miss ka matlab key hai hi nahi. Swiggy ka menu time 5 pe idli hai aur time 10 pe stale. Is model mein now >= expires stale hai, isliye time 10 hit nahi hai. Stale data sirf refresh ke saath dikhao, ya chhupa do agar galat price spinner se bura ho. Bolte waqt hit ko stale se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **2. Kahan rakhein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The store kya hai. Local storage reload ke baad rehti hai aur origin ki koi script use padh sakti hai. Memory page ke saath jaati hai aur token ki jagah hai. Password store nahi hota. Swiggy local, memory, aur rejected print karta hai. Draft address local storage mein theek hai. Card number nahi. Session storage bhi page ki scripts padh sakti hain. Yeh secret box nahi hai. Bolte waqt local storage ko memory se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **2. Kahan rakhein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The store kya hai. Local storage reload ke baad rehti hai aur origin ki koi script use padh sakti hai. Memory page ke saath jaati hai; memory wala token page jeete hue XSS se phir bhi exposed hai, isliye httpOnly cookie behtar hai. Password store nahi hota. Swiggy local, memory, aur rejected print karta hai. Draft address local storage mein theek hai. Card number nahi. Session storage bhi page ki scripts padh sakti hain. Yeh secret box nahi hai. Bolte waqt local storage ko memory se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Stale dikhana.** Stale while revalidate woh idea hai jiska naam pehle lena chahiye. Cached body dikhao, naya fetch karo, aur result replace ya label karo. Fail refresh ko naya mat banao. Swiggy pichhla menu dikha kar aaj ki prices swap kar sakta hai. Agar galat price nuksaan kare, stale ki jagah spinner dikhao. Jab purani price matter kare, user ko batao refresh chal raha hai. Bolte waqt purana menu ko fresh read se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Hit versus stale versus miss kaho, kaho secret kahan nahi rehta, aur kaho write cached success nahi hai. Swiggy ki do files clock aur store dikhati hain. Agar menu city se badle to key mein city ka zikr karo. Hit rate quote mat karo. Bolte waqt read ko write se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Stale menu purana price dikha sakta hai.
@@ -164,7 +164,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Draft aur token alag store kyun hain?
 
 :::answer
-**Jawab:** Draft note local mein reh sakta hai kyunki woh secret nahi. Token memory mein rehta hai taaki page band hone pe script use na padhe.
+**Jawab:** Draft note local mein reh sakta hai kyunki woh secret nahi. Token local storage mein persist nahi hota; memory mein woh XSS se phir bhi exposed hai, isliye session ke liye httpOnly cookie behtar hai.
 
 1. draft local hai.
 2. token memory hai.
@@ -218,7 +218,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Doosri city doosri key hai.
 3. User id public menu key mein nahi aata.
 
-**Edges:** Bahut lambi key cache ko bekar kar deti hai.
+**Edges:** Key mein bahut zyada hisse cache ko misses mein baant dete hain.
 :::
 
 ## Assignment
@@ -238,7 +238,7 @@ Edge bhi bolo. Stale menu purana price dikha sakta hai. Yeh isliye matter karta 
 :::qa
 Token ko local storage mein kyun nahi rakhte?
 ---
-Seedha jawab yeh hai. Draft note local mein reh sakta hai kyunki woh secret nahi. Token memory mein rehta hai taaki page band hone pe script use na padhe. draft local hai. Swiggy jaisa chhota scene yeh point pakad leta hai. token memory hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Draft note local mein reh sakta hai kyunki woh secret nahi. Token local storage mein persist nahi hota; memory mein woh XSS se phir bhi exposed hai, isliye session ke liye httpOnly cookie behtar hai. draft local hai. Swiggy jaisa chhota scene yeh point pakad leta hai. token memory hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Local storage koi bhi script us origin pe padh sakti hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. password rejected hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab value secret ho, use local storage mein mat rakho.
 :::
@@ -272,6 +272,6 @@ City badle to purana menu kyun galat hai?
 ---
 Seedha jawab yeh hai. Key mein woh cheez honi chahiye jo body badal de, jaise city. Sirf menu naam kaafi nahi jab city alag ho. Same city same body de sakti hai. Swiggy jaisa chhota scene yeh point pakad leta hai. Doosri city doosri key hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Bahut lambi key cache ko bekar kar deti hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. User id public menu key mein nahi aata. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab body badalne wali cheez ho, use key mein rakho.
+Edge bhi bolo. Key mein bahut zyada hisse cache ko misses mein baant dete hain. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. User id public menu key mein nahi aata. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab body badalne wali cheez ho, use key mein rakho.
 :::
 

@@ -2,7 +2,7 @@
 title: "Load Scenarios"
 slug: scenarios
 section: performance-testing
-description: "A scenario is one path run at a chosen count. The path stays the same. The count changes the question. 10, 50, 100, and 20 are lesson numbers."
+description: "A scenario is one path run at a chosen count, for a chosen duration, with a ramp and think time. The path stays the same in this lesson. The count changes the question. A real scenario can also mix paths, such as mostly search with some checkout; the mix is then part of the scenario. 10, 50, 100, and 20 are lesson numbers."
 tags: ["scenario", "load", "soak"]
 code: none
 template: concept
@@ -18,7 +18,7 @@ If you change the path and the count together, the result does not say which cha
 
 ## Definition
 
-A scenario is one path run at a chosen count. The path stays the same. The count changes the question. The English term is scenario. The path is the request, such as checkout. The count is the scripts that run that same path.
+A scenario is one path run at a chosen count, for a chosen duration, with a ramp and think time. The path stays the same in this lesson. The count changes the question. A real scenario can also mix paths, such as mostly search with some checkout; the mix is then part of the scenario. The English term is scenario. The path is the request, such as checkout. The count is the scripts that run that same path.
 
 Tiny example: checkout at 10, at 50, and at 100, with the word `lesson` on each line. Soak holds the same path at 20. 10, 50, 100, and 20 are lesson numbers. They are not a measurement.
 
@@ -34,7 +34,7 @@ Checkout with 10 scripts and checkout with 100 scripts are the same path and a d
 
 ### Soak is the same path at one count
 
-Soak is not a new path. Soak is the same checkout, held at a count of 20. The count does not climb. The question is time, not size. The soak line `soak checkout 20` keeps the path the same and holds the count at one number. 20 is a lesson number too. If you move the count from 10 to 100 inside a soak, it is no longer a soak. It became another scenario, one where the size is also changing. Keep the name separate. Do not change the path unless you mean to write a new question.
+Soak is not a new path. Soak is the same checkout, held at a count of 20. The count does not climb. The question is time, not size. The soak line `soak checkout 20` keeps the path the same and holds the count at one number. 20 is a lesson number too. A soak still needs a duration on the line; `soak checkout 20` alone does not say how long. Ramping up to 20 and then holding is still a soak; climbing all the way through is a different scenario. Keep the name separate. Do not change the path unless you mean to write a new question.
 
 ### The lesson word is on the same line
 
@@ -76,8 +76,8 @@ The line becomes `checkout 50`. The path and the count are still there, but the 
 - Changing the path and the count together, then naming one cause.
 - Calling 10, 50, and 100 a company's peak. They are lesson numbers.
 - Dropping the word lesson from each line. The number alone looks like a measurement.
-- Climbing the count from 10 to 100 inside a soak. That is no longer a soak.
-- Calling checkout and search one scenario. Two paths are two questions.
+- Writing a soak line with no duration, or climbing all the way through instead of holding.
+- Mixing checkout and search without writing the mix, so the result cannot name a path.
 
 ## Summary
 
@@ -91,7 +91,7 @@ The next chapter is Reading a Result Table. There you will read samples, errors,
 
 ## Practice
 
-1. Why are checkout at 10 and checkout at 100 the same scenario, and why is the question different?
+1. Why are checkout at 10 and checkout at 100 the same path, and why is the question different?
 
 :::answer
 The path is checkout in both, so the identity of the scenario is the same. The count went from 10 to 100, so the size of the question changed. 10 and 100 are lesson numbers, not a measurement. The word lesson is on each line so the number does not become live traffic.
@@ -126,5 +126,5 @@ All three are lesson numbers. They were not measured from a company's traffic. T
 :::qa
 How is a soak scenario different from the load scenario?
 ---
-The three load lines change the count: 10, 50, and 100. Soak keeps one count, 20 in this lesson, and the path is still checkout. The count does not climb because the question is time. This page does not run a long test. The line `soak checkout 20` only prints that label.
+The three load lines change the count: 10, 50, and 100. Soak holds one count, 20 in this lesson after any ramp, for a stated duration, and the path is still checkout. The question is time. This page does not run a long test. The line `soak checkout 20` only prints that label.
 :::

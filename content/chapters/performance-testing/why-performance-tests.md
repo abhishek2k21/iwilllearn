@@ -30,7 +30,7 @@ Performance test tab shuru hota hai jab aap sawal likh chuke ho. Sawal do hisson
 
 ### Load expected count hai
 
-Load ka matlab expected count ko steady rakhna hai. Expected count woh number hai jo aapne sawal mein chuna. Is lesson mein woh 100 hai. Aap 100 ko beech run mein 500 nahi banaate, kyunki phir sawal badal gaya. Error rate ka limit is lesson mein 1 percent se neeche hai. 100 aur 1 percent lesson numbers hain, measurement nahi. Yeh kisi company ke traffic se nahi aaye. Aap inhe class ke assumption ki tarah bolte ho. Jab team apna real target de, tab aap number badalte ho. Tab tak label lesson rehta hai. Load roz ka test isliye hai kyunki roz aap yahi dekhna chahte ho: expected count pe error rate limit ke andar hai ya nahi. Ek fast page jo errors de, load ka pass nahi hai. Time theek dikhe aur requests fail hon, to sawal adhoora tha. Isliye count aur error rate ek hi line mein likhe jaate hain.
+Load ka matlab expected count ko steady rakhna hai. Expected count woh number hai jo aapne sawal mein chuna. Is lesson mein woh 100 hai. Aap 100 ko beech run mein 500 nahi banaate, kyunki phir sawal badal gaya. Error rate ka limit is lesson mein 1 percent se neeche hai. 100 aur 1 percent lesson numbers hain, measurement nahi. Yeh kisi company ke traffic se nahi aaye. Aap inhe class ke assumption ki tarah bolte ho. Jab team apna real target de, tab aap number badalte ho. Tab tak label lesson rehta hai. Load roz ka test isliye hai kyunki roz aap yahi dekhna chahte ho: expected count pe error rate limit ke andar hai ya nahi. Ek fast page jo errors de, load ka pass nahi hai. Time theek dikhe aur requests fail hon, to sawal adhoora tha. Isliye count aur error rate ek hi line mein likhe jaate hain. Line tab bhi adhoori hai jab tak time limit, jaise p95 budget, aur duration na ho: slow par successful replies error-only line pass kar dengi.
 
 ### Stress limit ke paar jaata hai
 
@@ -126,5 +126,5 @@ Dono is page ke lesson numbers hain. Kisi company ka traffic measure hoke yeh nu
 :::qa
 Error rate load ke sawal mein kyun likha jaata hai?
 ---
-Sirf count yeh nahi kehta ki pass kya hai. Page tez fail ho sakta hai aur time chhota dikhega. Error rate fails ko requests se compare karta hai. Is lesson mein limit 1 percent se neeche hai, aur woh lesson number hai. Bina limit ke tez ek feeling reh jaata hai, aur feeling har reader pe badalti hai.
+Sirf count yeh nahi kehta ki pass kya hai. Page tez fail ho sakta hai aur time chhota dikhega. Error rate fails ko requests se compare karta hai. Is lesson mein limit 1 percent se neeche hai, aur woh lesson number hai. Bina limit ke tez ek feeling reh jaata hai, aur feeling har reader pe badalti hai. Asli pass line ko time limit bhi chahiye, jaise p95, warna slow successes pass ho jaayenge.
 :::

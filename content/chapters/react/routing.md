@@ -8,12 +8,12 @@ tags: [react, routing, url, history]
 interview:
   prompt: "Design client routing for a shop: product pages, filtered lists, a not-found page, and back-button behavior. In 90 seconds: what goes in the path, what in the query, and how do you guard private routes?"
   junior: "We define routes for home, product, and cart pages. Product id comes from URL params, and filters can be stored in state or query string."
-  senior: "Identity goes in the path, like /products/42, while shareable view state like search and sort goes in the query so links reproduce the screen. Unknown paths render a real not-found route, and private routes check auth and redirect with a return URL. Trade-off: putting filters only in component state is simpler but breaks sharing and back-button expectations, which users notice immediately."
+  senior: "Identity goes in the path, like /products/42, while shareable view state like search and sort goes in the query so links reproduce the screen. Unknown paths render a not-found view (only SSR/server routing can also set a real 404 status), and private routes redirect to login with a validated return URL—but a client guard is UX only; the server must still authorise every request. Trade-off: putting filters only in component state is simpler but breaks sharing and back-button expectations, which users notice immediately."
 ---
 
 ## Introduction
 
-Route woh rule hai jo URL padhta hai aur tay karta hai ki kaun sa component dikhana hai, taaki address bar hamesha screen se match kare. Google Maps `/` ke liye `home`, `/place/delhi` ke liye `place:delhi`, aur `/nope` ke liye `not-found` print karta hai. ID ko URL path mein rakhne se page refresh karne ya link share karne par bhi bilkul wahi jagah khulti hai. Asli router browser navigation events sunta hai, jabki hamara Node model sirf pure matching function chalata hai taaki CI use test kar sake. URL aur usse render hone wale component ko alag-alag samjho.
+Route woh rule hai jo URL padhta hai aur tay karta hai ki kaun sa component dikhana hai, taaki address bar hamesha screen se match kare. Google Maps `/` ke liye `home`, `/place/delhi` ke liye `place:delhi`, aur `/nope` ke liye `not-found` print karta hai. ID ko URL path mein rakhne se page refresh ya link share karne par wahi jagah khul sakti hai—basharte server unknown paths ko app shell par rewrite kare (SPA fallback), warna deep link React load hone se pehle hi 404 dega. Asli router browser navigation events sunta hai, jabki hamara Node model sirf pure matching function chalata hai taaki CI use test kar sake. URL aur usse render hone wale component ko alag-alag samjho.
 
 Kabhi bhi URL ko `/` par chhod kar sirf local component state se screen ki jagah mat badlo. Agar address bar ko `delhi` ke baare mein pata nahi hoga, to page refresh karne par jagah gayab ho jayegi—hamesha URL ko hi open screen ka source of truth maano.
 
@@ -21,7 +21,7 @@ Kabhi bhi URL ko `/` par chhod kar sirf local component state se screen ki jagah
 
 ### 1.1 Match
 
-Route match karne ke liye URL path ko split karo, khaali tukde hatao, aur screen ke naam ke saath nikli hui ID return karo. Google Maps `/place/delhi` ko `place:delhi` banata hai aur `/nope` ko `not-found`. `/place` ya `/place/` jaisa adhoora path bina ID ke koi valid place nahi ban sakta. Kyunki matcher pure hai, wahi URL hamesha bilkul wahi screen naam deta hai.
+Route match karne ke liye URL path ko split karo, khaali tukde hatao, aur screen ke naam ke saath nikli hui ID return karo. Google Maps `/place/delhi` ko `place:delhi` banata hai aur `/nope` ko `not-found`. `/place` ya `/place/` jaisa adhoora path bina ID ke, aur `/place/delhi/extra` ek segment zyada ke saath, valid place nahi ban sakta. Matcher pehle query ya hash hata deta hai, isliye `/place/delhi?q=cafe` phir bhi `place:delhi` match karta hai. Kyunki matcher pure hai, wahi URL hamesha bilkul wahi screen naam deta hai.
 
 Har anjaan URL par fallback karke `home` mat dikhao, warna user toote hue link aur asli home screen mein farq nahi kar payega. `not-found` return karo aur ek saaf missing-page message dikhao taaki Google Maps link mein typo hone par bhi chupchap default map na khul jaye.
 
@@ -31,9 +31,13 @@ Yeh file ek concept model hai, asli React ya Next runtime nahi. URL path compone
 "use strict";
 // concept-model: Node stand-in for a framework idea. This file is not the real React or Next runtime.
 function match(url) {
-  if (url === "/") return "home";
-  const parts = String(url || "").split("/").filter(Boolean);
-  if (parts[0] === "place" && parts[1]) return "place:" + parts[1];
+  const path = String(url || "").split(/[?#]/)[0];
+  if (path === "/") return "home";
+  const parts = path.split("/").filter(Boolean);
+  if (parts.length === 2 && parts[0] === "place") {
+    try { return "place:" + decodeURIComponent(parts[1]); }
+    catch { return "not-found"; }
+  }
   return "not-found";
 }
 console.log(match("/"));
@@ -51,7 +55,7 @@ not-found
 
 ### 1.2 Param
 
-Path param woh URL segment hai jo kisi ek resource ko identify karta hai, jaise `/place/delhi` mein `delhi`. Google Maps place screen ko kisi chhupe hue variable ki bajaye seedha URL ke `delhi` se fetch karta hai, isliye refresh aur link sharing dono sahi kaam karte hain. Dhyan rakho ki screen par dikhane se pehle URL-encoded segments ko decode karo taaki `%20` jaisa text seedha na dikhe.
+Path param woh URL segment hai jo kisi ek resource ko identify karta hai, jaise `/place/delhi` mein `delhi`. Google Maps place screen ko kisi chhupe hue variable ki bajaye seedha URL ke `delhi` se fetch karta hai, isliye refresh aur link sharing dono sahi kaam karte hain. Screen par dikhane se pehle URL-encoded segments ko decode karo taaki `%20` seedha na dikhe—lekin safely decode karo, kyunki `%E0%A4%A` jaisa malformed input `decodeURIComponent` se `URIError` throw karwata hai, aur agar router (jaise React Router ka `useParams`) param pehle hi decode kar chuka ho to dobara decode mat karo.
 
 URL ko ignore karke pichhle click se set hue kisi global variable se place ID mat padho. Naye tab ya page reload mein koi purana global nahi hota—har render par ID ko seedha route match se padho.
 
@@ -97,15 +101,15 @@ Code review mein dhyan rakho ki primary place ID sirf `?id=delhi` mein na rakhi 
 
 ### 3.1 push aur replace
 
-`pushState` ek nayi history entry jodta hai taaki browser ka Back button pichhli screen par laut sake, jabki `replaceState` current entry ko overwrite karta hai. Google Maps home se `delhi` kholne par push karta hai taaki Back dabane par home wapas aaye. `popstate` par purani local state par bharosa karne ki bajaye naya URL padho aur route matcher dubara chalao.
+`pushState` ek nayi history entry jodta hai taaki browser ka Back button pichhli screen par laut sake, jabki `replaceState` current entry ko overwrite karta hai. Google Maps home se `delhi` kholne par push karta hai taaki Back dabane par home wapas aaye. `popstate` par purani local state par bharosa karne ki bajaye naya URL padho aur route matcher dubara chalao. Dhyan do `pushState` khud koi `popstate` fire nahi karta; push karne wale code ko hi nayi screen render karni hoti hai.
 
 Search box ke har keystroke par nayi history entry push mat karo, warna Back dabane par search se bahar aane ki bajaye `cafe`, `caf`, `ca` par peeche jana padega. Jagah badalne par push karo, aur search query edits ke liye `replaceState` (ya debounced update) use karo.
 
 ### 3.2 Link
 
-In-app client link click ko intercept karke full browser navigation rokta hai, history update karta hai, aur JavaScript se agli screen render karti hai—jisse Google Maps `/` se `/place/delhi` par bina app state khoye ja sakta hai. External links ko normal `<a href>` anchors hi rehne do taaki browser unhe bahar le ja sake.
+In-app client link click ko intercept karke full browser navigation rokta hai, history update karta hai, aur JavaScript se agli screen render karti hai—jisse Google Maps `/` se `/place/delhi` par bina app state khoye ja sakta hai. Asli app mein yeh haath se banane ki bajaye router ka link component use karo (React Router `<Link>`, padhne ke liye `useParams`/`useSearchParams`). External links ko normal `<a href>` anchors hi rehne do taaki browser unhe bahar le ja sake.
 
-Doosri websites ke links samet har `<a>` click ko bina soche intercept mat karo, warna user aapke router ke andar hi phans jayega. Sirf unhi links ko intercept karo jo aapke app routes se match karein, aur external links ko browser ke hawale chhod do.
+Doosri websites ke links samet har `<a>` click ko bina soche intercept mat karo, warna user aapke router ke andar hi phans jayega. Sirf same-app routes par plain left-click intercept karo: Ctrl/Cmd/Shift ya middle click, `target="_blank"`, ya `download` links kabhi hijack mat karo, user unse naya tab ya file expect karta hai.
 
 ## 4. Render
 
@@ -141,7 +145,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 - **1. Path.** Path match woh idea hai jiska naam pehle lena chahiye. Path ko todo, khaali tukde chhodo, aur screen ka naam aur mili hui id return karo. Google Maps /place/delhi ko place:delhi banata hai aur /nope ko not-found chhodta hai. Khaali id, jaise /place ya /place/, ko place banne ka natak nahi karna chahiye. Function pure hai. Wahi URL hamesha wahi screen naam deta hai. Bolte waqt path ko screen ka naam se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **2. Query.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A query kya hai. Query string optional filters rakhti hai. q search text hai. Use trim karo, aur blank ko empty maano. Google Maps empty, query:cafe, aur space ke liye empty print karta hai. Jab trimmed query khaali ho, search request mat chalao. Path /place/delhi reh sakta hai jab q badle. Woh alag sawal hain. Bolte waqt path ko query se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **3. History.** History entries woh idea hai jiska naam pehle lena chahiye. pushState ek entry jodta hai jahan back button laut sake. replaceState current entry ko overwrite karta hai. Google Maps ko push karna chahiye jab aap home se delhi kholo, taaki back home laute. Agar back app se bahar nikal jaye, to aapne push nahi kiya aur browser ne poora load kiya. popstate pe naya URL padho aur phir match karo. Purani jagah sirf state mein mat rakho. Bolte waqt push ko replace se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **3. History.** History entries woh idea hai jiska naam pehle lena chahiye. pushState ek entry jodta hai jahan back button laut sake. replaceState current entry ko overwrite karta hai. Google Maps ko push karna chahiye jab aap home se delhi kholo, taaki back home laute. Back ka app se bahar nikalna sirf yeh bhi matlab ho sakta hai ki pehle koi in-app entry thi hi nahi. popstate pe naya URL padho aur phir match karo. Purani jagah sirf state mein mat rakho. Bolte waqt push ko replace se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Render.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Render from match kya hai. Render match result padhta hai aur ek component return karta hai. Woh pichhle click se guess nahi karta. Google Maps place screen tabhi dikhata hai jab result place: se shuru ho aur id ho. not-found asli screen hai jisme sentence ho, khaali div nahi. Place component phir us id ko fetch kar sakta hai, data chapter ki loading aur error states se. Bolte waqt match ko component se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Har click pe poora document load karna client route nahi hai.
 
@@ -198,7 +202,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 5. Back button kya kare?
 
 :::answer
-**Jawab:** Har client navigation history entry honi chahiye, taaki back pichhle place pe laut aaye.
+**Jawab:** Har woh navigation jispar user laut sake history entry honi chahiye, taaki back pichhle place pe laut aaye; redirects aur search edits replace karte hain.
 
 1. pushState naya entry banata hai.
 2. replaceState tab jab entry replace karni ho.
@@ -260,7 +264,7 @@ Edge bhi bolo. Bina preventDefault ke browser poora page maangta hai. Yeh isliye
 :::qa
 History stack route se kaise judti hai?
 ---
-Seedha jawab yeh hai. Har client navigation history entry honi chahiye, taaki back pichhle place pe laut aaye. pushState naya entry banata hai. Google Maps jaisa chhota scene yeh point pakad leta hai. replaceState tab jab entry replace karni ho. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Har woh navigation jispar user laut sake history entry honi chahiye, taaki back pichhle place pe laut aaye; redirects aur search edits replace karte hain. pushState naya entry banata hai. Google Maps jaisa chhota scene yeh point pakad leta hai. replaceState tab jab entry replace karni ho. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Sirf replaceState se back kaam nahi karta. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. popstate pe phir se match chalao. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab naya place khule, push karo.
 :::

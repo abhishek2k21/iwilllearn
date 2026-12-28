@@ -38,7 +38,7 @@ Until the fee is in the DOM, the finder can throw `NotFoundException`. `WebDrive
 
 ### Visible, not merely present
 
-`ExpectedConditions.visibilityOfElementLocated(By.id("fee"))` is true when the element is found and shown. Being in the DOM is not enough. `presenceOfElementLocated` becomes true as soon as the node exists, even when it is `hidden`. `getText` on a hidden fee can be empty, or it can be an old number. The user must see the fee, so the condition is visibility. The id is the same `By.id("fee")` from the locator chapter. The wait does not invent a new `By`. It gives the old `By` some time.
+`ExpectedConditions.visibilityOfElementLocated(By.id("fee"))` is true when the element is found and shown. Being in the DOM is not enough. `presenceOfElementLocated` becomes true as soon as the node exists, even when it is `hidden`. `getText` on a hidden fee returns empty text, because it reads only visible text. The user must see the fee, so the condition is visibility. The id is the same `By.id("fee")` from the locator chapter. The wait does not invent a new `By`. It gives the old `By` some time.
 
 If the fee is still not visible at five seconds, `until` throws `TimeoutException`. The message names the condition and names the `By`. In the log you can see that the wait was for the visibility of `fee`, not for some other button. A sleep failure does not write that message. Reading the timeout is cheap, and a sleep `NoSuchElementException` leaves you guessing.
 
@@ -97,7 +97,7 @@ org.openqa.selenium.TimeoutException: Expected condition failed: waiting for vis
 Try it yourself. The fee is in the DOM but `hidden`. Does `presenceOfElementLocated` become true, or does `visibilityOfElementLocated`?
 
 :::answer
-`presenceOfElementLocated` becomes true, because the node exists. `visibilityOfElementLocated` does not, because the element is not shown. The user must see the fee, so `FeeWait` asks for visibility. Reading `getText` early on a hidden node can return the wrong number.
+`presenceOfElementLocated` becomes true, because the node exists. `visibilityOfElementLocated` does not, because the element is not shown. The user must see the fee, so `FeeWait` asks for visibility. Reading `getText` on a hidden node returns empty text, not the fee.
 :::
 
 ## Common mistakes
@@ -123,7 +123,7 @@ The next chapter is Page Object, where the locators leave the test and move into
 1. The fee becomes visible in two seconds and the sleep is `2000`. What is the time difference between the wait and the sleep?
 
 :::answer
-`WebDriverWait` returns as soon as the condition is true, so it stops at about two seconds and does not sleep the leftover limit. `Thread.sleep(2000)` always stops for two seconds, even if the fee arrived earlier. On a late run, `findElement` before the sleep can miss. The wait ignores that miss during the poll.
+`WebDriverWait` returns as soon as the condition is true, so it stops at about two seconds and does not sleep the leftover limit. `Thread.sleep(2000)` always stops for two seconds, even if the fee arrived earlier. On a late run, the `findElement` after the sleep can still miss, because the fee arrived after the fixed gap. The wait ignores that miss during the poll.
 :::
 
 2. Why does the `TimeoutException` line write `By.id: fee`?

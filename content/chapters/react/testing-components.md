@@ -21,7 +21,7 @@ Kabhi bhi private variable naamon ya internal CSS classes ko assert mat karo, ky
 
 ### 1.1 Output text
 
-Arrange, Act, Assert follow karo: pehle props arrange karo, component call karke act karo, aur phir assert karo ki returned text wahi hai jo user ko dikhna chahiye. Zerodha ka `Price({ rupees: 50 })` `"Rs 50"` ke barabar hona chahiye, warna script `pass` print karne se pehle hi throw kar degi. Ek assertion mein ek hi baat check karo, na ki do expectations ko ek dhundhli statement mein chhupao.
+Arrange, Act, Assert follow karo: pehle props arrange karo, act karo, aur phir assert karo ki text wahi hai jo user ko dikhna chahiye. Yeh model function ko seedha call karta hai; asli test `render(<Price ... />)` use karta hai, kyunki component ko plain function ki tarah call karna hooks aur context todta hai. Zerodha ka `Price({ rupees: 50 })` `"Rs 50"` ke barabar hona chahiye, warna script `pass` print karne se pehle hi throw kar degi. Ek assertion mein ek hi baat check karo, na ki do expectations ko ek dhundhli statement mein chhupao.
 
 Sirf itna check mat karo ki function ne koi truthy value return ki hai. `"Rs 0"` aur `"Rs 50"` dono truthy strings hain, isliye loose truthy check se zero-price bug aasani se nikal jayega—hamesha exact text `"Rs 50"` assert karo.
 
@@ -59,7 +59,7 @@ pass
 
 ### 1.2 Click assert
 
-Component ko ek mock `onPay` function do, click trigger karo, aur yeh assert karo ki callback ko sahi argument mila aur usne `"sent"` return kiya. Hamara Zerodha sample `paid` ko `50` set karta hai, `"sent"` return karta hai, aur `pass` print karta hai; agar `paid` `0` reh jaye to test throw kar dega. Mock use karne se test component boundary par isolated rehta hai aur asli broker call nahi hota.
+Component ko ek mock `onPay` function do, click trigger karo, aur assert karo ki callback ko sahi argument mila aur kitni baar chala. Dhyan do is model ka `clickPay` kisi asli button se nahi guzarta, isliye missing `onClick`, disabled button, ya galat `type` nahi pakad sakta; asli test rendered button click karta hai. Handler ki return value React ignore karta hai, isliye `"sent"` assert karna sirf model ki baat hai. Hamara Zerodha sample `paid` ko `50` set karta hai, `"sent"` return karta hai, aur `pass` print karta hai; agar `paid` `0` reh jaye to test throw kar dega. Mock use karne se test component boundary par isolated rehta hai aur asli broker call nahi hota.
 
 Test mein click trigger karke `onPay` ke baare mein assert karna kabhi mat bhoolo. Agar button ka handler kuch na kare to bina assertion ke test phir bhi pass ho jayega—argument record karo aur assert karo ki Zerodha Pay button sahi amount ke saath `onPay` call karta hai.
 
@@ -67,7 +67,7 @@ Test mein click trigger karke `onPay` ke baare mein assert karna kabhi mat bhool
 
 ### 2.1 Do calls
 
-Ek list component mein kam se kam do main branches hoti hain—empty aur ready—aur dono ke liye apna alag assertion chahiye. Zerodha ka `label([])` `"empty"` aur `label(["a"])` `"ready:1"` return karta hai, aur hamara sample dono check karne ke baad hi `pass` print karta hai. Loading aur error states ke liye bhi unke apne alag assertions hone chahiye.
+Ek list component mein kam se kam do main branches hoti hain—empty aur ready—aur dono ke liye apna alag assertion chahiye. Zerodha ka `label([])` `"empty"` aur `label(["a"])` `"ready:1"` return karta hai, aur hamara sample dono check karne ke baad hi `pass` print karta hai. Loading aur error states ke liye bhi unke apne alag assertions hone chahiye: `label` array leta hai, isliye `null` (abhi load nahi hua) caller ko handle karna hai, use chupchap empty kabhi mat dikhao.
 
 Jab zero items ke liye UI design mein `"empty"` likha ho to `"ready:0"` expect mat karo. Hamesha wahi exact branch aur shabd assert karo jo Zerodha watchlist screen par sach mein dikhati hai.
 
@@ -77,7 +77,7 @@ Yeh file ek concept model hai, asli React ya Next runtime nahi. Test empty aur r
 "use strict";
 // concept-model: Node stand-in for a framework idea. This file is not the real React or Next runtime.
 function label(items) {
-  if (!items || items.length === 0) return "empty";
+  if (items.length === 0) return "empty";
   return "ready:" + items.length;
 }
 function assertEqual(actual, expected) {
@@ -106,7 +106,7 @@ Assertions ko kabhi aise `catch` block mein mat band karo jo phir bhi `pass` pri
 
 User ko dikhne wala behaviour—visible text aur action ka result—assert karo, aur CSS class naamon ya private fields ko chhod do jab tak woh product contract ka hissa na hon. Zerodha ka `pass` `"Rs 50"` aur `paid === 50` par depend karta hai, kisi `price-lg` class par nahi, isliye visual refactor ke baad bhi behaviour tests green rehte hain.
 
-Elements ko `.btn_a1b2` jaise generated CSS module hashes se query mat karo, jo build badalne par toot jaate hain. `"Rs 50"` jaise visible text ya accessible role se query karo—Zerodha Pay button ko ek button ke roop mein dhoondo, hashed class name se nahi.
+Elements ko `.btn_a1b2` jaise generated CSS module hashes se query mat karo, jo build badalne par toot jaate hain. User jaise dhoondhta hai waise query karo, Testing Library priority order mein: `getByRole('button', { name: /pay/i })`, inputs ke liye `getByLabelText`, phir `getByText`. Absence assert karne ke liye `queryBy...` aur asynchronously aane wale elements ke liye `await screen.findBy...` use karo; `getBy...` missing hone par turant throw karta hai.
 
 ### 3.2 Ek cheez
 
@@ -118,7 +118,7 @@ Price, empty state, login aur colour sab ko ek hi lambi test script mein mat bha
 
 ### 4.1 Wahi ideas
 
-Ek asli testing library component ko render karti hai, `"Rs 50"` dhoondhti hai, Pay par click karti hai, aur mock check karti hai—bilkul wahi assertions jo hamara Node model bina browser ke dikhata hai. Jab aap asli test runner par jaate ho, to sirf render aur click karne ka tarika badalta hai jabki assertions bilkul same rehti hain.
+Ek asli testing library (React Testing Library, Vitest/Jest ke saath, realistic clicks ke liye `userEvent`, network boundary mock karne ke liye MSW) component render karti hai, `"Rs 50"` dhoondhti hai, Pay button ko role se click karti hai, aur mock check karti hai—wahi assertions jo hamara Node model dikhata hai, plus woh button wiring jo yeh model dekh hi nahi sakta. Jab aap asli test runner par jaate ho, to sirf render aur click karne ka tarika badalta hai jabki assertions bilkul same rehti hain.
 
 Component assertions likhne ke liye poore browser lab ka wait mat karo. Aap core contract—props in, text out, click invokes callback—abhi likh sakte ho aur baad mein kisi bhi runner par port kar sakte ho.
 
@@ -148,8 +148,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 - **1. Text aur click.** Arrange, act, assert woh idea hai jiska naam pehle lena chahiye. Props arrange karo, component call karke act karo, aur assert karo ki return hua text wahi hai jo user padhe. Zerodha ka Price({ rupees: 50 }) Rs 50 ke barabar hona chahiye, warna sample pass se pehle throw karta hai. Ek assert, ek fact. Do expectations ko ek dhundhli sentence mein mat chhupao. concept-model string return karta hai. Asli renderer us string ko screen pe query karne dega. Bolte waqt arrange ko assert se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **2. Empty branch.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Both branches kya hai. List component ke kam se kam do interesting outputs hain: empty aur ready. Har ek ko assert chahiye. Zerodha ka label([]) empty hai aur label(["a"]) ready:1 hai. Sample dono ke baad pass print karta hai. Jo test sirf ek item use kare woh empty sentence kabhi nahi dekhta. Loading aur error aur asserts ho sakte hain. Empty unka stand-in nahi hai. Bolte waqt empty ko ready se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **3. Kya assert na karein.** Behaviour woh idea hai jiska naam pehle lena chahiye. Behaviour assert karo: dikhta hua text aur action ka result. Class names aur private fields ko chhod do jab tak woh product na hon. Zerodha ki pass line Rs 50 aur paid 50 pe depend karti hai, price-lg class pe nahi. Visual refactor ke baad behaviour tests green rehne chahiye. Poore tree ka snapshot spacing pe fail hota hai. Text assert behtar hai. Bolte waqt behaviour ko class name se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **4. Asli library.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The same asserts kya hai. Asli testing library render karti hai, Rs 50 dhoondhti hai, Pay click karti hai, aur mock check karti hai. Ideas is chapter se milte hain. Zerodha ka Node sample unhi do facts ke liye pass print karta hai, bina browser start kiye. Jab library pe jao, asserts rakho. Sirf render aur click ka tarika badlo. Yahan CI React mount nahi kar sakti, isliye concept-model khada hai. Bolte waqt asserts ko runner se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **3. Kya assert na karein.** Behaviour woh idea hai jiska naam pehle lena chahiye. Behaviour assert karo: dikhta hua text aur action ka result. Class names aur private fields ko chhod do jab tak woh product na hon. Zerodha ki pass line Rs 50 aur paid 50 pe depend karti hai, price-lg class pe nahi. Visual refactor ke baad behaviour tests green rehne chahiye. Poore tree ka snapshot har markup change par fail hota hai, chaahe woh sahi ho ya galat, aur log use bina padhe update karna seekh jaate hain. Text assert behtar hai. Bolte waqt behaviour ko class name se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **4. Asli library.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The same asserts kya hai. Asli testing library render karti hai, Rs 50 dhoondhti hai, Pay click karti hai, aur mock check karti hai. Ideas is chapter se milte hain. Zerodha ka Node sample unhi do facts ke liye pass print karta hai, bina browser start kiye. Jab library pe jao, asserts rakho. Sirf render aur click ka tarika badlo. Is course ki CI React mount nahi karti, isliye concept-model khada hai. Bolte waqt asserts ko runner se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Implementation detail jaise class name hamesha assert mat karo.
 
 ## Practice Questions
@@ -217,7 +217,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 6. Yeh model asli React test library kyun nahi hai?
 
 :::answer
-**Jawab:** CI React render nahi karti, isliye Node function props le kar text return karti hai aur pass print karti hai.
+**Jawab:** Is course ki CI React render nahi karti, isliye Node function props le kar text return karti hai aur pass print karti hai.
 
 1. concept-model comment file mein hai.
 2. Asserts wahi ideas hain jo library check karti.
@@ -275,7 +275,7 @@ Edge bhi bolo. Snapshot poori HTML ka har badlav pe toot sakta hai. Yeh isliye m
 :::qa
 CI mein component test kaise chalta hai?
 ---
-Seedha jawab yeh hai. CI React render nahi karti, isliye Node function props le kar text return karti hai aur pass print karti hai. concept-model comment file mein hai. Zerodha jaisa chhota scene yeh point pakad leta hai. Asserts wahi ideas hain jo library check karti. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Is course ki CI React render nahi karti, isliye Node function props le kar text return karti hai aur pass print karti hai. concept-model comment file mein hai. Zerodha jaisa chhota scene yeh point pakad leta hai. Asserts wahi ideas hain jo library check karti. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Is file ko browser test samajhna galat hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. pass ka matlab asserts sach hue. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab asli app ho, wahi asserts testing library se likho.
 :::

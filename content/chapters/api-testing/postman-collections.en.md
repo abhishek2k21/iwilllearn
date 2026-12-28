@@ -2,23 +2,23 @@
 title: "Postman Collections"
 slug: postman-collections
 section: api-testing
-description: "A collection is a named list of requests. A folder groups one job, and the order in the folder is the order you run."
+description: "A collection is a named list of requests. A folder groups one job, and the order in the folder is the default run order."
 tags: ["postman", "collection"]
 code: java
 template: concept
 interview:
   prompt: "A teammate cannot run your Postman requests in the right order. In 90 seconds: how do you structure a collection so login, create, and verify run repeatably for anyone?"
   junior: "I will save all requests in one collection and share it. They can run requests one by one in the order I tell them on call."
-  senior: "I group by job into folders, because folder order is run order: auth first, then create, then read-back, with ids passed through collection or environment variables instead of copy-paste. Each request carries its own tests so a green run means assertions passed, not just calls sent. Secrets stay in the environment, never exported in the collection JSON, so sharing the file cannot leak a token."
+  senior: "I group by job into folders, because folder order is the default run order: auth first, then create, then read-back, with ids passed through collection or environment variables instead of copy-paste. Each request carries its own tests so a green run means assertions passed, not just calls sent. Secrets stay out of the collection JSON and out of exported environment initial values, because either file can leak a token when shared."
 ---
 
 ## Why it matters
 
-Three requests get lost in separate files when they do not share one name. Create, read, and delete are one card job, and delete can still run first if nobody writes the order. A collection is the name of that list, and a folder keeps that one job together. The order in the folder is the order you run, because a runner walks from top to bottom. Where you'll see this in a real job: a delete that sits before create has no card to remove, so the check says reject.
+Three requests get lost in separate files when they do not share one name. Create, read, and delete are one card job, and delete can still run first if nobody writes the order. A collection is the name of that list, and a folder keeps that one job together. The order in the folder is the default run order, because a runner walks from top to bottom unless you reorder in the runner or a script picks the next request. Where you'll see this in a real job: a delete that sits before create has no card to remove, so the check says reject.
 
 ## Definition
 
-A collection is a named list of requests. The English term is collection. A folder is a group inside that list for one job. On this page the collection is named desk-cards, and the folder is named cards. The folder holds three requests: create, then read, then delete. The order is the order you run. If delete sits before create, the result is reject, because the card does not exist yet. Tiny example: the first line is create, the second is read, and the third is delete. The second program places delete first and prints reject. This list is a model. The Postman window does not open here.
+A collection is a named list of requests. The English term is collection. A folder is a group inside that list for one job. On this page the collection is named desk-cards, and the folder is named cards. The folder holds three requests: create, then read, then delete. The order is the order that runs by default. If delete sits before create, the result is reject, because the card does not exist yet. Tiny example: the first line is create, the second is read, and the third is delete. The second program places delete first and prints reject. This list is a model. The Postman window does not open here.
 
 ## How it works
 
@@ -28,30 +28,31 @@ Without a name, three requests are three separate notes. The next tester cannot 
 
 A collection is not a test plan. A plan says which folder this round will run. A collection is the requests. Do not give both ideas one word. Do not paste the whole JSON into the plan. The name is enough. The JSON below is the shape, not a run.
 
-### Folder order is run order
+### Folder order is the default run order
 
-A runner reads a folder from top to bottom. There is no hidden sort. The first name in the array runs first. Writing create, read, delete is writing the order. Read comes after create, because the id comes from create. Delete is last, because the card has to exist before it can be removed. If you drag delete to the top, the next run deletes first. There is no card to remove. The check looks at two names. If the first is delete and the second is create, the method returns reject. That is not a network answer. It is a decision about order, and it stays the same on every machine.
+A runner reads a folder from top to bottom by default. There is no hidden sort, but you can reorder in the runner and a script can pick the next request with `pm.execution.setNextRequest`. The first name in the array runs first. Writing create, read, delete is writing the order. Read comes after create, because the id comes from create. Delete is last, because the card has to exist before it can be removed. If you drag delete to the top, the next run deletes first. There is no card to remove. The check looks at two names. If the first is delete and the second is create, the method returns reject. That is not a network answer. It is a decision about order, and it stays the same on every machine.
 
 On the right order the method can return ok. The program does not print that line, because the question is the wrong order. Expect ok when create comes first. Expect reject when delete comes first. Both results live in one method, so the rule stays in one place. The output shows only reject, because that is the call that runs.
 
 ### The JSON shape is an example, not a call
 
-The JSON below is a small collection shape. `info.name` is the name of the list. The outer `item` is the folder. The three inner `name` fields are the requests. That is the order written in the file. Postman does not import this file here. The shape is here so you can see the name and the order in a file, not only in a Java array. The check on a response comes in a later chapter. Here you have the home, not the check.
+The JSON below is a small collection shape. `info.name` is the name of the list and `info.schema` states the format version, which import needs. The outer `item` is the folder. The three inner items are requests because each one carries a `request`; an item with only a `name` is not a request. That is the order written in the file. Postman does not import this file here. The shape is here so you can see the name and the order in a file, not only in a Java array. The check on a response comes in a later chapter. Here you have the home, not the check.
 
 One saved request does not remember an order. Save create alone, read alone, and delete alone, and the next person can run any of them first. The folder exists because the sequence of the three calls stays written in one place. When the sequence breaks, the next case cannot see the card from the first case. That is why delete first is reject. The collection name desk-cards only calls the list. It does not say whether the card was created. The name is for finding the list. The order is for running it. Do not write both jobs on one line, or a reader treats the name as the result.
 
 ```json
 {
   "info": {
-    "name": "desk-cards"
+    "name": "desk-cards",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
       "name": "cards",
       "item": [
-        { "name": "create" },
-        { "name": "read" },
-        { "name": "delete" }
+        { "name": "create", "request": { "method": "POST", "header": [], "url": { "raw": "https://example.com/cards", "protocol": "https", "host": ["example", "com"], "path": ["cards"] } } },
+        { "name": "read", "request": { "method": "GET", "header": [], "url": { "raw": "https://example.com/cards/1", "protocol": "https", "host": ["example", "com"], "path": ["cards", "1"] } } },
+        { "name": "delete", "request": { "method": "DELETE", "header": [], "url": { "raw": "https://example.com/cards/1", "protocol": "https", "host": ["example", "com"], "path": ["cards", "1"] } } }
       ]
     }
   ]
@@ -84,7 +85,7 @@ The read request has its own shape. The method is GET and the url is card 1.
 | Speed or memory | One small JSON file | Three names, with the order written |
 | Common pitfall | Treating the name as the check | Placing delete before create |
 
-Pick the folder when order matters, because the folder order is the run order. The collection is the name of the list, not the check.
+Pick the folder when order matters, because the folder order is the default run order. The collection is the name of the list, not the check.
 
 ## Example
 
@@ -110,7 +111,7 @@ read
 delete
 ```
 
-The first line is create, because the card is made first. The second is read, because the id comes after create. The third is delete, because the card is removed later. The array order is the run order.
+The first line is create, because the card is made first. The second is read, because the id comes after create. The third is delete, because the card is removed later. The array order is the default run order.
 
 The second program places delete before create. Before the output, guess whether the line is ok or reject.
 
@@ -156,7 +157,7 @@ If delete comes first, the print is reject, because the card was never created. 
 
 - **Collection.** It is a named list of requests. On this page the name is desk-cards.
 - **Folder.** A folder groups one job. The cards job holds three requests.
-- **Order.** Folder order is run order. Create, then read, then delete.
+- **Order.** Folder order is the default run order. Create, then read, then delete.
 - **Reject.** If delete comes before create, there is no card, so the check says reject.
 - **Shape.** A small JSON shows the name and the order.
 
@@ -167,7 +168,7 @@ The next chapter is Postman Tests. A script check for status and name on the req
 1. In what order do the three folder names print, and why is read in the middle?
 
 :::answer
-The order is create, read, delete. Create makes the card. Read reads that card, so it sits in the middle. Delete is last, because the card has to exist first. The array order is the run order.
+The order is create, read, delete. Create makes the card. Read reads that card, so it sits in the middle. Delete is last, because the card has to exist first. The array order is the default run order.
 :::
 
 2. What prints when delete comes before create, and why?
@@ -191,9 +192,9 @@ A folder keeps the requests for one job together. The cards folder holds create,
 :::
 
 :::qa
-Why is folder order the run order?
+Why is folder order the default run order?
 ---
-A runner reads the list from top to bottom. There is no hidden sort. Create is first because the card is made. Read comes later because the id comes from create. Delete is last because the card has to exist first. If delete moves to the top, the next run deletes first.
+A runner reads the list from top to bottom by default. There is no hidden sort, but the runner order can change and a script can pick the next request. Create is first because the card is made. Read comes later because the id comes from create. Delete is last because the card has to exist first. If delete moves to the top, the next run deletes first.
 :::
 
 :::qa

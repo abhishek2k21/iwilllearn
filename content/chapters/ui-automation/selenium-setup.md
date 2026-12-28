@@ -38,13 +38,13 @@ Version `4.27.0` pom mein isliye likha hai taaki class wahi API use kare. `Chrom
 
 ### --headless=new aaj ka headless hai
 
-`--headless=new` Chrome ka naya headless mode hai. Window desktop par nahi khulti, aur render ka raasta current Chrome ke kareeb rehta hai. Purana argument `--headless` purana headless mode hai. Naye Chrome par woh mode alag bugs dikha sakta hai, jaise font ya focus ka farak. Selenium 4.27 ke saath naya argument likho. Dono modes window chhupate hain. Farq yeh hai ki naya mode wahi engine use karta hai jo headed Chrome use karta hai. Isliye local par jo dikha, headless par bhi kareeb rehta hai.
+`--headless=new` Chrome ka naya headless mode hai. Window desktop par nahi khulti, aur render ka raasta current Chrome ke kareeb rehta hai. Aaj ke Chrome mein purana headless mode hata diya gaya hai, isliye plain `--headless` bhi naya mode hi start karta hai; `--headless=new` woh choice saaf likhta hai. Naya mode wahi engine use karta hai jo headed Chrome use karta hai. Isliye local par jo dikha, headless par bhi kareeb rehta hai.
 
 Headed session tab chahiye jab aap khud screen dekhna chahte ho. Us din argument mat lagao. `new ChromeDriver(options)` phir window kholta hai. CI par window mahngi padti hai, kyunki machine par display nahi hota. Wahan `--headless=new` sahi choice hai. Argument ko system property mat samajhna. Woh `ChromeOptions` par jaata hai, driver banne se pehle.
 
 ### quit finally mein rehta hai
 
-`driver.get("https://example.com/login")` session ke andar woh URL kholta hai. `get` tab tak return nahi karta jab tak browser load complete na maane. Uske baad hi koi element dhoondhna theek hai. `quit` session ko band karta hai aur driver process ko bhi band karta hai. `close` sirf ek window band karta hai. Ek window bachi ho to `close` ke baad process khada reh sakta hai. Session ka ant `quit` hai.
+`driver.get("https://example.com/login")` session ke andar woh URL kholta hai. `get` tab tak return nahi karta jab tak browser load complete na maane. Uske baad hi koi element dhoondhna theek hai. `quit` session ko band karta hai aur driver process ko bhi band karta hai. `close` sirf current window band karta hai; doosri windows bachi hon to session khada rehta hai, aur aakhri window band karne se session khatam ho jaata hai. Session ka ant `quit` hai.
 
 `try` ke andar `get` rakho aur `finally` ke andar `quit` rakho. Beech mein exception aaye to `finally` phir bhi chalta hai. `quit` ko sirf happy path par likhoge to fail ke baad process reh jaayega. Agla test purani window padh sakta hai, ya machine par Chrome processes jam ho jaate hain. `quit` ke baad usi `driver` par dobara `get` mat chalao. Session khatam ho chuka hota hai, aur call fail hoti hai. Naya URL chahiye to naya `ChromeDriver` banao.
 
@@ -54,7 +54,7 @@ Headed session tab chahiye jab aap khud screen dekhna chahte ho. Us din argument
 | Syntax | `options.addArguments("--headless=new")` | `options.addArguments("--headless")` |
 | Kab use karo | Selenium 4.27 aur aaj ka Chrome | Purani Chrome line jahan naya mode na ho |
 | Speed ya memory | Window nahi banti, process halki rehti hai | Window nahi, par render path purana hai |
-| Common pitfall | Argument ko system property samajh lena | Naye Chrome par purana mode alag farak dikhata hai |
+| Common pitfall | Argument ko system property samajh lena | Plain `--headless` ko hata hua purana mode samajh lena |
 
 Selenium 4.27 par `--headless=new` chuno, kyunki current Chrome wahi headless mode maanta hai. Purana `--headless` tab rakho jab Chrome ki line naya mode na jaanti ho.
 
@@ -134,7 +134,7 @@ Pehle `ChromeOptions` banta hai, phir `addArguments("--headless=new")`, phir `ne
 2. `quit` aur `close` mein farak kya hai?
 
 :::answer
-`quit` poora session aur driver process band karta hai. `close` sirf ek window band karta hai. Ek window bachi ho to `close` ke baad process khada reh sakta hai. Session ka ant `quit` hai, aur woh `finally` mein rehta hai taaki beech ki call fail ho to bhi band ho.
+`quit` poora session aur driver process band karta hai. `close` sirf current window band karta hai; doosri windows bachi hon to session khada rehta hai, aur aakhri window band karne se session khatam ho jaata hai. Session ka ant `quit` hai, aur woh `finally` mein rehta hai taaki beech ki call fail ho to bhi band ho.
 :::
 
 ## Interview Q&A

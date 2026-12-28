@@ -127,9 +127,9 @@ Unknown user pe right password aur wrong password dono deny hain. Action same ha
 :::
 
 :::qa
-Refund ki kaun si do rows model print karta hai?
+Refund ki kaun si do rows table pehle dikhata hai?
 ---
-Paid aur not shipped refund print karta hai. Paid aur shipped deny print karta hai. Unpaid bhi deny hai, par woh teesri row paper pe rehti hai aur is run mein print nahi hoti. Use hataoge to unpaid refund lag sakta hai.
+Paid aur not shipped pe refund dikhta hai. Paid aur shipped pe deny dikhta hai. Unpaid bhi deny hai, aur woh teesri row bhi table pe rehti hai. Use hataoge to unpaid refund lag sakta hai.
 :::
 
 :::qa

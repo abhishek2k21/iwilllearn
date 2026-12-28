@@ -26,7 +26,7 @@ Chhota example: pass 2, fail 0, skip 0 ek saaf lesson row hai. Pass 2, fail 1, s
 
 ### Fail chala, aur galat tha
 
-Fail tab likha jaata hai jab check run hua aur actual expected se alag nikla. Check ne kaam kiya. Result galat tha. Isliye fail report ki sab se zaroori line hai. Aap use chhupaoge to bug report mein nahi aayega. Is lesson ki doosri row mein fail 1 hai. Ek check chala aur galat tha. Program us row ke baad `read-the-fail` print karta hai, taaki aap green pass 2 pe na ruk jao. Pass 2 yeh nahi kehta ki sab theek hai. Pass sirf un checks ko ginta hai jo chale aur sahi nikle. Fail alag column hai.
+Fail tab likha jaata hai jab check run hua aur actual expected se alag nikla. Check ne kaam kiya. Result galat tha. Isliye fail report ki sab se zaroori line hai. Aap use chhupaoge to bug report mein nahi aayega. Is lesson ki doosri row mein fail 1 hai. Ek check chala aur galat tha. Us row pe pehle failure padho, taaki aap green pass 2 pe na ruk jao. Pass 2 yeh nahi kehta ki sab theek hai. Pass sirf un checks ko ginta hai jo chale aur sahi nikle. Fail alag column hai.
 
 ### Skip chala hi nahi
 
@@ -70,12 +70,12 @@ Neeche wali Surefire file ek lesson sample hai. Fail wale testcase ka naam kya h
 </testsuite>
 ```
 
-`headingAfterSignIn` aur `cardTitle` ke andar koi failure ya skipped nahi hai, isliye woh pass hain. `blankEmail` ke andar `<failure>` hai, isliye woh fail hai. `slowCard` ke andar `<skipped/>` hai, isliye woh chala hi nahi. Pass 2, fail 1, aur skip 1 lesson counts hain. Yeh kisi company ki weekly report nahi hai. Pehle failure padho, green tests attribute pe mat ruko. Saaf row alag hoti: `failures="0"` aur `skipped="0"`. Zero likha hona chahiye, kyunki gayab attribute reader ko yeh nahi batata ki skip zero tha ya report ne use chhoda.
+`headingAfterSignIn` aur `cardTitle` ke andar koi failure ya skipped nahi hai, isliye woh pass hain. `blankEmail` ke andar `<failure>` hai, isliye woh fail hai. `slowCard` ke andar `<skipped/>` hai, isliye woh chala hi nahi. Pass `tests - failures - errors - skipped` hota hai, isliye 4 - 1 - 0 - 1 = 2; `<error>` ek unexpected exception hai, `<failure>` se alag jahan assertion galat tha. Pass 2, fail 1, aur skip 1 lesson counts hain. Yeh kisi company ki weekly report nahi hai. Pehle failure padho, green tests attribute pe mat ruko. Saaf row alag hoti: `failures="0"` aur `skipped="0"`. Zero likha hona chahiye, kyunki gayab attribute reader ko yeh nahi batata ki skip zero tha ya report ne use chhoda.
 
 Khud try karo. Sirf `pass 2` padho aur fail 1 aur skip 1 chhod do. Aap kya chhupa rahe ho?
 
 :::answer
-Aap ek galat result chhupa rahe ho aur ek check jo chala hi nahi. Pass 2 sirf sahi chale hue checks hain. Fail aur skip alag hain. Line `read-the-fail` isi liye hai. Counts lesson hain, kisi company ki report nahi.
+Aap ek galat result chhupa rahe ho aur ek check jo chala hi nahi. Pass 2 sirf sahi chale hue checks hain. Fail aur skip alag hain. Isliye pehle failure padhte ho. Counts lesson hain, kisi company ki report nahi.
 :::
 
 ## Common mistakes
@@ -101,10 +101,10 @@ Agla chapter The Test Pyramid hai. Wahan unit, API, aur UI ka lesson shape 70, 2
 1. Fail aur skip mein farak kya hai?
 
 :::answer
-Fail ka matlab check chala aur result galat tha. Skip ka matlab check chala hi nahi, isliye result hai hi nahi. Skip ko pass nahi kehte. Dono ko ek word mein mat milao. Is lesson ki mix row mein fail 1 aur skip 1 dono hain, aur line read-the-fail hai.
+Fail ka matlab check chala aur result galat tha. Skip ka matlab check chala hi nahi, isliye result hai hi nahi. Skip ko pass nahi kehte. Dono ko ek word mein mat milao. Is lesson ki mix row mein fail 1 aur skip 1 dono hain, isliye pehle failure padhte ho.
 :::
 
-2. Pass 2, fail 0, skip 0 pe bhi skip line kyun print hoti hai?
+2. Pass 2, fail 0, skip 0 pe bhi skip count kyun dikhta hai?
 
 :::answer
 Skip 0 dikhana yeh kehta hai ki column pada hai aur uski value zero hai. Column hataoge to reader yeh nahi jaanta ki zero tha ya report ne skip chhupa diya. Yeh lesson counts hain. XML ke attributes yahi numbers rakhte hain.
@@ -125,13 +125,13 @@ Pass ka matlab result sahi tha. Skip ka matlab check chala hi nahi, isliye resul
 :::
 
 :::qa
-read-the-fail kab aata hai?
+Failure pehle kab padhte ho?
 ---
-Jab lesson row pass 2, fail 1, aur skip 1 ho. Pass 2 akela green lagta hai. Fail 1 kehta hai ek check chala aur galat tha. Program aakhri line read-the-fail isliye print karta hai taaki aap pehle fail padho. Yeh live dashboard nahi hai. Counts lesson hain.
+Jab lesson row pass 2, fail 1, aur skip 1 ho. Pass 2 akela green lagta hai. Fail 1 kehta hai ek check chala aur galat tha. Isliye pehle fail padho. Yeh live dashboard nahi hai. Counts lesson hain.
 :::
 
 :::qa
 Fail aur skip ko ek red kyun nahi banana chahiye?
 ---
-Fail ne result diya, aur woh galat tha. Skip ne result diya hi nahi. Dono ko ek bucket mein daaloge to aap yeh nahi bata paoge ki check chala ya gayab raha. Report ka kaam yeh farak dikhana hai. Is lesson ki mix row dono numbers alag print karti hai.
+Fail ne result diya, aur woh galat tha. Skip ne result diya hi nahi. Dono ko ek bucket mein daaloge to aap yeh nahi bata paoge ki check chala ya gayab raha. Report ka kaam yeh farak dikhana hai. Is lesson ki mix row dono numbers alag dikhati hai.
 :::

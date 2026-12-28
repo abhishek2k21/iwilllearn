@@ -20,7 +20,7 @@ Jahan test level yeh batata hai ki check kitna bada hissa cover kar raha hai, wa
 
 Test type woh sawal hai jo aapka test poochta hai, chahe uska scope kuch bhi ho. **Functional** testing poochti hai ki likha hua rule sahi kaam kar raha hai ya nahi, **smoke** testing poochti hai ki build zinda aur test karne layak hai ya nahi, **sanity** testing poochti hai ki ek specific fix kaam kar raha hai ya nahi, aur **regression** testing poochti hai ki change ke baad purane rules ab bhi tikte hain ya nahi.
 
-Chhota example: login page load hona smoke hai, purana fee rule ab bhi `110` dena regression hai, aur ek bug fix ke baad usi toote hue case ko dubara chalana sanity hai.
+Chhota example: login page load hona smoke hai, purana fee rule ab bhi `110` dena regression hai, aur ek bug fix ke baad fix aur uske aas-paas ke area ko jaldi check karna sanity hai.
 
 ## How it works
 
@@ -34,7 +34,7 @@ Test type isliye alag concept hai kyunki ek hi scope ke do checks bilkul alag sa
 
 **Smoke** testing check karti hai ki nayi build aage testing ke layak hai ya nahi—jaise login page khulna (`smoke:login-opens`). Yahan aap har fee rule nahi chalate; agar login ka darwaza hi nahi khul raha to aage ke cases chalane ka koi fayda nahi. Smoke fail hone ka matlab yeh nahi ki poora product har rule pe toota hai, balki yeh ki main entry band hai isliye aage ka run roko.
 
-**Sanity** testing tab chalti hai jab ek chhota fix aaya ho aur poori regression list ka wait karna lamba ho (`sanity:one-fix`). Aap wahi purana toota hua case usi data ke saath dubara chalate ho—naye random inputs mat laao warna doosra rule chhu jayega—aur dhyan rakho ki green sanity sirf us ek fix ki tasalli deti hai, poore product ki nahi. Sanity hamesha smoke ke baad rakho, kyunki login band ho to fix verify hi nahi ho sakta.
+**Sanity** testing tab chalti hai jab ek chhota fix aaya ho aur poori regression list ka wait karna lamba ho (`sanity:one-fix`). Aap wahi purana toota hua case usi data ke saath dubara chalate ho (sirf woh rerun retesting hai) aur uske aas-paas ke kuch related checks bhi chalate ho, taaki fix aur uska area theek lage—aur dhyan rakho ki green sanity sirf us fix area ki tasalli deti hai, poore product ki nahi. Sanity hamesha smoke ke baad rakho, kyunki login band ho to fix verify hi nahi ho sakta.
 
 **Regression** testing change ke baad purane behaviour ki hifazat karti hai (`regression:old-fee-rule`). Aap naya feature nahi, balki yeh check kar rahe ho ki purane fee totals ab bhi sahi aa rahe hain. Agar regression test red ho jaaye to sirf green karne ke liye expected result mat badlo—expected tabhi badalta hai jab requirement change note mein naya result likha ho.
 
@@ -63,7 +63,7 @@ Doosra table `Sanity` ka ek case dikhata hai, jo sirf ek bug fix ko check karta 
 
 | Case ID | Test Type | Target | Check | Expected Result |
 | :--- | :--- | :--- | :--- | :--- |
-| TT-03 | `Sanity` | Ek fee bug fix | Wahi broken fee case dobara chalao | Fixed total sahi dikhe |
+| TT-03 | `Sanity` | Ek fee bug fix | Broken fee case aur aas-paas ke fee checks chalao | Fixed total sahi dikhe |
 
 `TT-03` sanity isliye hai kyunki sawal ek bug fix ka hai, poori purani list ka nahi. Yeh case yeh nahi kehta ki baaki saare rules safe hain; woh sirf is ek fix ki tasalli deta hai.
 
@@ -122,7 +122,7 @@ Smoke yeh prove karta hai ki build zinda hai. Is lesson mein login page khulta h
 :::qa
 Sanity aur regression alag kyun hain?
 ---
-Sanity ek fix ko dubara chalti hai jab poori list ka wait lamba ho. Regression poochta hai ki purane rules is change ke baad bhi tikte hain. Sanity green poore product ko safe nahi kehti. Regression ka expected tab badalta hai jab change note naya result likhe, sirf green ke liye nahi.
+Sanity ek fix aur uske aas-paas ke area ko jaldi check karti hai jab poori list ka wait lamba ho; sirf wahi failed case dubara chalana retesting hai. Regression poochta hai ki purane rules is change ke baad bhi tikte hain. Sanity green poore product ko safe nahi kehti. Regression ka expected tab badalta hai jab change note naya result likhe, sirf green ke liye nahi.
 :::
 
 :::qa

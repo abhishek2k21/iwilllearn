@@ -32,7 +32,7 @@ Page object ne yeh steps chhupa kar `signIn` bana diye the. Flow chapter unhe kh
 
 ### getText wahi padhta hai jo dikhta hai
 
-`driver.findElement(By.id("name")).getText()` element ka visible text lautaata hai. Input ke andar type ki hui value yahan nahi padi. Woh value `getAttribute("value")` se aati hai, aur yeh flow woh read nahi hai. Yahan click ke baad page naam ko text bana kar dikhati hai, isliye `getText` sahi read hai. Meera dikhe to string `Meera` hai. Register dikhe to string `Register` hai. Dono product ke text hain. Test andaaza nahi lagati.
+`driver.findElement(By.id("name")).getText()` element ka visible text lautaata hai. Input ke andar type ki hui value yahan nahi padi. Woh value `getDomProperty("value")` se aati hai, aur yeh flow woh read nahi hai. Yahan click ke baad page naam ko text bana kar dikhati hai, isliye `getText` sahi read hai. Meera dikhe to string `Meera` hai. Register dikhe to string `Register` hai. Dono product ke text hain. Test andaaza nahi lagati.
 
 `assertEquals("Meera", shown)` pehla argument expected hai aur doosra actual hai. Order ulta karoge to message bhi ulta padhega. JUnit 5 fail par `org.opentest4j.AssertionFailedError` throw karta hai. Message `expected: <Meera> but was: <Register>` jaisa hota hai jab actual Register ho. Pass par exception nahi hoti, aur agli line `System.out.println(shown)` `Meera` print karti hai. Fail par println chalta hi nahi, kyunki exception usse pehle method se bahar nikal jaati hai.
 
@@ -40,7 +40,7 @@ Page object ne yeh steps chhupa kar `signIn` bana diye the. Flow chapter unhe kh
 
 `assertEquals` throw kare to `try` ka baaki hissa skip ho jaata hai. `finally` phir bhi chalta hai, isliye `driver.quit()` fail par bhi session band karta hai. `quit` ko println ke baad likhoge, `try` ke bahar nahi, to Register wali run process chhod degi. Agli class purani window padh sakti hai. Flow ka ant tabhi saaf hai jab pass aur fail dono `quit` tak pahunchen.
 
-Ek hi `driver` poori class mein hai. Beech mein naya `ChromeDriver` mat banao. Naya driver nayi window hai, aur pehli window ka click doosri window ke text se match nahi karega. `getCurrentUrl` is flow ka assert nahi hai. URL sahi ho aur text Register ho to bhi check fail honi chahiye, kyunki user naam padhta hai, URL nahi.
+Naam click ke baad API call se aata ho to `getText` se pehle `WebDriverWait` se uski visibility ka wait karo (pichhla waits chapter); is lesson ke page par woh turant dikhta hai. Ek hi `driver` poori class mein hai. Beech mein naya `ChromeDriver` mat banao. Naya driver nayi window hai, aur pehli window ka click doosri window ke text se match nahi karega. `getCurrentUrl` is flow ka assert nahi hai. URL sahi ho aur text Register ho to bhi check fail honi chahiye, kyunki user naam padhta hai, URL nahi.
 
 ### Pass ek line hai, fail ek exception hai
 

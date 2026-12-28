@@ -20,7 +20,7 @@ If you say the name first, you blame a server while the signal is still sitting 
 
 A bottleneck is the part that makes the rest of the system wait. You read the signal first, then you name the part. You do not guess a server. The English term for this part is bottleneck. The signal is the change the result row shows, such as p95 up or errors up.
 
-Tiny example: the signal `p95-up` goes with the part `db`. The signal `errors-up` goes with the part `pool`. These are lesson pairs. You would confirm them on a real run later. This page only teaches the order.
+Tiny example: the signal `p95-up` makes `db` the first part to check. The signal `errors-up` makes `pool` the first part to check. These are lesson hypotheses, not conclusions: a full pool also raises p95 while requests queue, and a failing database also raises errors. You would confirm them on a real run later. This page only teaches the order.
 
 ## How it works
 
@@ -34,7 +34,7 @@ The first pair in this lesson is the signal `p95-up` and the part `db`. A databa
 
 ### errors-up and the pool
 
-The second pair is the signal `errors-up` and the part `pool`. A pool is the seats kept for connections. When the seats are gone, a new request can get an error while the CPU still looks fine. That is why errors up points at the pool in this lesson. This is still a lesson pair. You do not know that a company's pool is small. You are only practicing the reading order. Do not swap errors up onto a database guess, and do not swap p95 up onto a pool guess, inside this page's pairs. The signal decides which name comes next. The confirm happens on a real run.
+The second pair is the signal `errors-up` and the part `pool`. A pool is the seats kept for connections. When the seats are gone, a new request first waits in a queue, which raises p95, and errors follow when the wait times out, while the CPU still looks fine. That is why errors up points at the pool in this lesson. This is still a lesson pair. You do not know that a company's pool is small. You are only practicing the reading order. Do not treat the pair as proof. The signal decides which part you check first; the part's own metric, such as pool waiters or query time, decides whether the name stays. The confirm happens on a real run.
 
 ### Two lines, not one word
 
@@ -77,14 +77,14 @@ It is a guess. The part name did not come from the table, because the signal is 
 - Calling every slow tail a database. On this page that is one lesson pair.
 - Giving errors up the same name as p95 up. The two signals are different.
 - Calling a lesson pair an incident at a company. You would confirm on a real run later.
-- Skipping the pool because the CPU looks fine. Errors up points at the pool in this lesson.
+- Skipping the pool because the CPU looks fine, or calling the first check a diagnosis without the part's own metric.
 
 ## Summary
 
 - **Bottleneck.** The part that makes the rest wait. The name comes after the signal.
 - **Order.** Signal first, then the part. A server guess is not the first step on this page.
-- **p95-up.** In this lesson the part is `db`. That is a reading pair, not a diagnosis.
-- **errors-up.** In this lesson the part is `pool`. Fails and a slow tail are different signals.
+- **p95-up.** In this lesson `db` is the first check. That is a hypothesis, not a diagnosis.
+- **errors-up.** In this lesson `pool` is the first check. Fails and a slow tail are different signals.
 - **Confirm later.** You would confirm the pair on a real run. This page only teaches the order.
 
 The next course is Testing in CI/CD. There you will learn to run a suite in a stage, and Jenkins will not start in this build.
@@ -118,9 +118,9 @@ A name without a signal is a guess. A guess spends time on the wrong part. The o
 :::
 
 :::qa
-Why do you not pair p95-up with the pool in this lesson?
+Can p95-up also come from the pool?
 ---
-On this page p95-up pairs with db, because the tail shows a wait and the lesson joins that wait to the database. errors-up pairs with the pool, because fails can arrive when the seats are gone. Do not swap the signals. This is not a diagnosis. The confirm happens on a real run.
+Yes. When pool seats are gone, requests queue and p95 rises before errors appear, and a failing database raises errors too. On this page db is only the first check for p95-up and pool the first check for errors-up. The part's own metric confirms or rejects the guess on a real run.
 :::
 
 :::qa

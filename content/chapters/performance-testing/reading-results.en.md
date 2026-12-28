@@ -18,7 +18,7 @@ An average folds many calls into one number, so five slow calls can hide under n
 
 ## Definition
 
-A result row has samples, errors, and a percentile. p95 means 95 percent of the lesson samples were at or under that time. The average is the middle math of those samples, and it can hide a slow tail. The English term for this number is percentile, and the percentile in this lesson is p95.
+A result row has samples, errors, and a percentile. p95 means 95 percent of the lesson samples were at or under that time. The average is the sum of those samples divided by their count, and it can hide a slow tail. Times on this page are in milliseconds. The English term for this number is percentile, and the percentile in this lesson is p95.
 
 Tiny example: samples 100, errors 0, p95 200. That is a lesson row. On the other row the average is 50 and p95 is 800, so the reading rule is `look-at-tail`. 50, 200, and 800 are lesson numbers, not a measurement.
 
@@ -30,7 +30,7 @@ Samples are the calls the row is counting. Without a sample count, p95 does not 
 
 ### p95 is the tail's number
 
-p95 means 95 percent of the lesson samples were at or under that time. In this lesson that time is 200. It does not mean every user waited 200. Five percent of the samples can be over 200. A percentile is useful because it does not let one very slow call become the whole story, and it also does not hide the tail the way an average can. Do not call p95 the typical user. Typical is the average's job, and the average can mislead here. 200 is a lesson number. It is not a company's SLA. You say in this lesson p95 is 200.
+p95 means 95 percent of the lesson samples were at or under that time. In this lesson that time is 200. It does not mean every user waited 200. Five percent of the samples can be over 200. A percentile is useful because it does not let one very slow call become the whole story, and it also does not hide the tail the way an average can. Do not call p95 the typical user. Typical is closer to the median, p50; the average can mislead here. 200 is a lesson number. It is not a company's SLA. You say in this lesson p95 is 200.
 
 ### An average can hide the tail
 
@@ -42,9 +42,9 @@ You still read p95 when errors are not zero, but you do not treat zero errors as
 
 | | Average | p95 |
 | --- | --- | --- |
-| What it is | The middle math of the samples | 95 percent of samples at or under this time |
+| What it is | Sum of samples divided by count | 95 percent of samples at or under this time |
 | Syntax | `average 50` | `p95 200` |
-| When to use | You want a middle estimate | You want to see the slow tail |
+| When to use | You want total work per call | You want to see the slow tail |
 | Speed or memory | It can pull slow calls downward | It keeps the tail on the row |
 | Common pitfall | Treating 50 as the whole story | Calling 200 every user's wait |
 
@@ -66,7 +66,7 @@ The first line is 100 samples, 0 errors, and p95 200. 100, 0, and 200 are lesson
 Try it yourself. The average is 50 and p95 is also 50. Which word is the reading rule, and why do you not call it a tail?
 
 :::answer
-look-at-tail applies when the average is small and p95 is large. p95 is also 50, so the word is `average-ok`. The tail is not showing as separate, because p95 is the same as the average. These are still lesson numbers, not a measured result.
+Neither word proves a pass. p95 equal to the average still says nothing about the slowest 5 percent: with 100 samples, 94 at 0, the 95th at 50, and five at 990 give average 50 and p95 50, with a 990 tail. Read p99 or max, errors, and the budget before calling it fine.
 :::
 
 ## Common mistakes
@@ -83,7 +83,7 @@ look-at-tail applies when the average is small and p95 is large. p95 is also 50,
 - **p95.** 95 percent of the lesson samples were at that time or under. It is not every user's wait.
 - **Lesson row.** Samples 100, errors 0, and p95 200 are lesson numbers, not a measurement.
 - **The tail.** When the average is 50 and p95 is 800, the reading rule is `look-at-tail`.
-- **Average.** It is the middle math. Slow calls can hide under the fast samples.
+- **Average.** Sum divided by count. Slow calls can hide under the fast samples.
 
 The next chapter is Finding the Slow Part. There you will read the signal first, such as p95 up, then name the part, and you will not guess a server.
 

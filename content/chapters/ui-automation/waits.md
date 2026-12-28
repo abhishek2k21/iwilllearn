@@ -38,7 +38,7 @@ Jab tak fee DOM mein nahi, finder `NotFoundException` phenk sakta hai. `WebDrive
 
 ### Visible, sirf present nahi
 
-`ExpectedConditions.visibilityOfElementLocated(By.id("fee"))` tab true hota hai jab element mile aur dikhe. DOM mein hona kaafi nahi. `presenceOfElementLocated` node milte hi true ho jaata hai, chahe woh `hidden` ho. Chhupi hui fee ka `getText` khaali ho sakta hai, ya purana number ho sakta hai. User ko fee dikhni chahiye, isliye condition visibility hai. Id wahi `By.id("fee")` hai jo locator chapter mein seekha. Wait naya `By` nahi banata. Woh purane `By` ko time deta hai.
+`ExpectedConditions.visibilityOfElementLocated(By.id("fee"))` tab true hota hai jab element mile aur dikhe. DOM mein hona kaafi nahi. `presenceOfElementLocated` node milte hi true ho jaata hai, chahe woh `hidden` ho. Chhupi hui fee ka `getText` khaali aata hai, kyunki woh sirf dikhta hua text padhta hai. User ko fee dikhni chahiye, isliye condition visibility hai. Id wahi `By.id("fee")` hai jo locator chapter mein seekha. Wait naya `By` nahi banata. Woh purane `By` ko time deta hai.
 
 Paanch second tak fee visible na ho to `until` `TimeoutException` throw karta hai. Message mein condition ka naam hota hai aur `By` ka naam hota hai. Aap log mein dekh lete ho ki wait `fee` ki visibility ka tha, kisi aur button ka nahi. Sleep ka fail aisa message nahi likhta. Isliye timeout padhna sasta hai, aur sleep ka `NoSuchElementException` andaaza chhod jaata hai.
 
@@ -97,7 +97,7 @@ org.openqa.selenium.TimeoutException: Expected condition failed: waiting for vis
 Khud try karo. Fee DOM mein hai par `hidden` hai. `presenceOfElementLocated` true ho jaayega ya `visibilityOfElementLocated`?
 
 :::answer
-`presenceOfElementLocated` true ho jaayega, kyunki node maujood hai. `visibilityOfElementLocated` true nahi hoga, kyunki element dikhta nahi. User ko fee dikhni chahiye, isliye `FeeWait` visibility maangta hai. Chhupe node par `getText` jaldi padhna galat number de sakta hai.
+`presenceOfElementLocated` true ho jaayega, kyunki node maujood hai. `visibilityOfElementLocated` true nahi hoga, kyunki element dikhta nahi. User ko fee dikhni chahiye, isliye `FeeWait` visibility maangta hai. Chhupe node par `getText` khaali text dega, fee nahi.
 :::
 
 ## Common mistakes
@@ -123,7 +123,7 @@ Agle chapter mein Page Object aayega, jahan locators test se nikal kar page clas
 1. Fee do second mein dikh jaaye aur sleep `2000` ho. Wait aur sleep mein time ka farak kya hai?
 
 :::answer
-`WebDriverWait` condition true hote hi return kar deta hai, isliye lagbhag do second par ruk jaata hai aur bacha hua limit nahi sota. `Thread.sleep(2000)` hamesha do second rokta hai, chahe fee pehle aa chuki ho. Der wali run par sleep se pehle ka `findElement` miss kar sakta hai. Wait us miss ko poll ke dauran ignore karta hai.
+`WebDriverWait` condition true hote hi return kar deta hai, isliye lagbhag do second par ruk jaata hai aur bacha hua limit nahi sota. `Thread.sleep(2000)` hamesha do second rokta hai, chahe fee pehle aa chuki ho. Der wali run par sleep ke baad ka `findElement` bhi miss kar sakta hai, kyunki fee fixed gap ke baad aayi. Wait us miss ko poll ke dauran ignore karta hai.
 :::
 
 2. `TimeoutException` ki line mein `By.id: fee` kyun likha hota hai?

@@ -121,7 +121,7 @@ Title behaviour ka naam hota hai, jaise cart line shows size S. Steps chhote hot
 :::qa
 Expected result works weak kyun hai?
 ---
-Do log works ka alag matlab nikalte hain. Ek home screen ko works kehta hai. Doosra button ko. Size M bhi kisi ko works lag sakti hai. Cart line shows size S ek matlab rakhta hai. Model isliye works pe weak print karta hai, chahe title aur steps bhare hon.
+Do log works ka alag matlab nikalte hain. Ek home screen ko works kehta hai. Doosra button ko. Size M bhi kisi ko works lag sakti hai. Cart line shows size S ek matlab rakhta hai. Case isliye works pe weak hai, chahe title aur steps bhare hon.
 :::
 
 :::qa

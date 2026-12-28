@@ -93,10 +93,10 @@ addsToFour: pass
 
 In the sample, `addsZero` is first. It still passes, because it did not read the result of `addsToFour`. `addsToFour` passes too. Reverse the order and both facts still stand on their own assert. This is not a test report from a company.
 
-Try it yourself. Add a shared field so `addsZero` reads a result that `addsToFour` stored. What breaks when the order changes?
+Try it yourself. Add a field so `addsZero` reads a result that `addsToFour` stored. What breaks, with an instance field and with a `static` field?
 
 :::answer
-The field is set only when addsToFour runs first. If addsZero runs first, the field is empty or old and the assert compares the wrong number. A separate method helps only when each method keeps its own numbers. JUnit builds a new instance per test so a field is not shared.
+An instance field never carries the value: JUnit builds a new instance per test, so addsZero sees the default 0 whichever order runs. A static field does carry it, so addsZero then passes only if addsToFour ran first. Either way the test must keep its own numbers.
 :::
 
 ## Common mistakes
@@ -128,7 +128,7 @@ The report shows one method name. The second assert never runs, because the firs
 2. Why do you write version `5.11.4` for `junit-jupiter` in `pom.xml`?
 
 :::answer
-Pinning the version keeps the same API today and tomorrow. The junit-jupiter aggregator brings the API, the engine, and params. The scope is test, so this code does not go into the production jar. An empty version lets the build move to another release. @Test comes from that API.
+Pinning the version keeps the same API today and tomorrow. The junit-jupiter aggregator brings the API, the engine, and params. The scope is test, so this code does not go into the production jar. A missing version fails the build unless a parent or BOM manages it, so the version is written here. @Test comes from that API.
 :::
 
 ## Interview Q&A

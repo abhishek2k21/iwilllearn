@@ -32,7 +32,7 @@ By default JUnit runs tests one after another. Parallel runs only when you ask f
 junit.jupiter.execution.parallel.enabled=true
 ```
 
-`true` enables parallel support, and pairing it with `junit.jupiter.execution.parallel.mode.default=concurrent` lets test methods actually execute concurrently—without that second line, `enabled=true` still runs methods sequentially because the default mode is `same_thread`. Place this file under `src/test/resources/` so it stays out of your production JAR and JUnit actually loads it; putting it in the wrong directory silently leaves tests sequential.
+`true` enables parallel support, and pairing it with `junit.jupiter.execution.parallel.mode.default=concurrent` lets test methods actually execute concurrently—without that second line, `enabled=true` still runs methods sequentially because the default mode is `same_thread`. Place this file under `src/test/resources/` so it stays out of your production JAR. In `src/main/resources/` JUnit would still load it from the classpath, but the setting would ship with production code.
 
 ### A shared counter races
 
@@ -42,7 +42,7 @@ A shared counter fails because it sits in shared memory touched simultaneously b
 
 ### Each test keeps its own result
 
-Inside `cardA`, `String result = "a"` is a local variable that `cardB` can never see or overwrite, and `assertEquals("a", result)` verifies that local value directly. Never pass a result from one test to another—in parallel mode, the second test may run before the first has even finished. Keeping results independent first is what makes parallel execution both fast and trustworthy.
+Inside `cardA`, `String result = "a"` is a local variable that `cardB` can never see or overwrite, and `assertEquals("a", result)` verifies that local value directly. Never pass a result from one test to another through a shared field—in parallel mode, the second test may run before the first has even finished. Keeping results independent first is what makes parallel execution both fast and trustworthy.
 
 | | Local result | Shared counter |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ Two threads can read the old 0 and both can write 1. The final value can be 2 or
 - Turning parallel on and treating the order of `System.out` as proof.
 - Putting the properties file in `src/main/resources`.
 - Writing only `enabled=true` and forgetting `mode.default=concurrent`.
-- Returning one test's result and handing it to the other test.
+- Handing one test's result to the other test through a shared field.
 
 ## Summary
 
@@ -124,7 +124,7 @@ The next chapter is TestNG. There `@Test(priority = 1, groups = "smoke")` sits o
 1. Why do you write `mode.default` as `concurrent` after `enabled=true`?
 
 :::answer
-enabled true gives the runner permission for parallel. If the default mode is same_thread, the methods can still run one after another. concurrent lets the methods run together. Both lines live in junit-platform.properties under test resources. In the wrong folder the runner never sees the file.
+enabled true gives the runner permission for parallel. If the default mode is same_thread, the methods can still run one after another. concurrent lets the methods run together. Both lines live in junit-platform.properties under test resources, so the setting does not ship in the production jar.
 :::
 
 2. Why can the result in `cardA` not be changed by `cardB`?
@@ -154,7 +154,7 @@ Each method stores its own local string. cardA keeps "a" and assertEquals("a", r
 :::
 
 :::qa
-Why do you not return a test result to the other test?
+Why do you not hand a test result to the other test?
 ---
-If the other test stands on that return, parallel mode may not have produced the return yet. The order is something you can trust even less. The earlier rule still holds: one test does not read another test's result. A local assert stands on the value that method stored. A shared return is the same race the counter had.
+A @Test method returns no value to hand over, so the handover would need a shared field. In parallel mode the other test may read that field before it is written, or after another test overwrote it. The earlier rule still holds: one test does not read another test's result. A shared field is the same race the counter had.
 :::

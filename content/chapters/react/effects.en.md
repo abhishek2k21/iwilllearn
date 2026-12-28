@@ -8,7 +8,7 @@ tags: [react, effect, useEffect, rules-of-hooks]
 interview:
   prompt: "A chat component subscribes in useEffect, leaks listeners on every room change, and fetches data that could be derived during render. In 90 seconds: what belongs in an effect, and how do cleanup and dependencies work?"
   junior: "useEffect runs after render for API calls and subscriptions. We add dependency array so it runs when values change, and cleanup removes listener."
-  senior: "Effects synchronize with external systems: subscriptions, timers, and network. Cleanup runs before re-running and on unmount, so each subscription is torn down exactly once. Derived values are computed during render, not stored via effect, which avoids an extra render pass. Dependencies must list everything the effect reads; a missing one is a stale-closure bug. Guard: if an effect only sets state from props, it probably should not exist."
+  senior: "Effects synchronize with external systems: subscriptions, timers, and network. Cleanup runs before re-running and on unmount, so each setup's subscription is torn down once. Derived values are computed during render, not stored via effect, which avoids an extra render pass. Dependencies must list every reactive value the effect reads; a missing one is a stale-closure bug. Guard: if an effect only sets state from props, it probably should not exist."
 ---
 
 ## Introduction
@@ -23,7 +23,7 @@ Never start a subscription during render, because every re-render will open anot
 
 `useEffect` registers a function that React executes after the browser has painted, not while the component is returning its UI description. A WhatsApp thread paints the messages first, then the effect subscribes (`subscribe` in our sample). Our Node model runs the effect immediately so the output is visible, whereas real React waits until after paint. Network requests, timers, and subscriptions belong in effects; computing display text belongs in render.
 
-Avoid calling `setState` unconditionally inside an effect with no dependency plan, or you will trigger an infinite loop: state updates cause a re-render, which runs the effect again, which updates state again. Only update state when external data has actually changed, and list your real dependencies accurately.
+Avoid calling `setState` unconditionally inside an effect with no dependency array (or one listing the state it sets), or you will trigger an infinite loop: state updates cause a re-render, which runs the effect again, which updates state again. With `[]` it runs once, so no loop. Only update state when external data has actually changed, and list your real dependencies accurately.
 
 This file is a concept model, not the real React or Next runtime. The effect subscribes and returns a cleanup function. Read the print as a stand-in for the screen, because CI does not start the framework.
 
@@ -89,7 +89,7 @@ useState,useEffect,useMemo
 
 ### 2.2 A custom hook
 
-A custom hook is a function you write whose name starts with `use` and that may call other hooks, letting multiple components share a subscription pattern. For example, WhatsApp's `useChat` can encapsulate both the `useEffect` and its cleanup while each screen calls `useChat` at the top level. A plain helper named `connectChat` that calls `useEffect` violates the rules—rename it to `useChat` and keep its internal hook calls unconditional.
+A custom hook is a function you write whose name starts with `use` and that may call other hooks, letting multiple components share a subscription pattern. For example, WhatsApp's `useChat` can encapsulate both the `useEffect` and its cleanup while each screen calls `useChat` at the top level. A plain helper named `connectChat` that calls `useEffect` hides those hooks from the linter, which only checks `use`-named functions—rename it to `useChat` and keep its internal hook calls unconditional.
 
 Never call `useChat` inside a click handler just because that feels like the moment to subscribe. Hook order cannot depend on user clicks—call `useChat` at the top of the component, and let the click handler simply send a message.
 
@@ -97,7 +97,7 @@ Never call `useChat` inside a click handler just because that feels like the mom
 
 ### 3.1 The array
 
-The dependency array lists every reactive value the effect reads; whenever one changes, React runs cleanup and then re-runs the effect. A WhatsApp effect that lists `[chatId]` resubscribes whenever you switch threads, whereas an empty array `[]` runs once after the first paint and cleans up on unmount, ignoring later prop changes.
+The dependency array lists every reactive value the effect reads; whenever one changes, React runs cleanup and then re-runs the effect. A WhatsApp effect that lists `[chatId]` resubscribes whenever you switch threads, whereas an empty array `[]` runs after the first paint and cleans up on unmount, ignoring later prop changes (in development, StrictMode mounts, cleans up, and remounts once to surface missing cleanup).
 
 Do not leave the dependency array empty when the effect closes over `chatId`. React will skip re-running the effect when `chatId` changes, leaving the WhatsApp window subscribed to the first chat's typing events forever. If the effect reads a value, include it in the dependency array.
 
@@ -105,7 +105,7 @@ Do not leave the dependency array empty when the effect closes over `chatId`. Re
 
 Dependencies should only change when the underlying external fact changes. A fresh object or array literal created on every render looks "new" to React every time. Depend on primitive values like `chatId` (a string) or `chat.id` rather than passing a freshly created object into the dependency array.
 
-Never write an inline object like `options={{}}` in the dependency array, or the effect will tear down and resubscribe on every single render. If a WhatsApp socket reconnects every second, check for an unstable object or array dependency rather than blaming the network.
+Never depend on a fresh inline object (an `options={{}}` prop, or `[{}]`), or the effect will tear down and resubscribe on every single render. If a WhatsApp socket reconnects every second, check for an unstable object or array dependency rather than blaming the network.
 
 ## 4. Not an event
 
@@ -131,7 +131,7 @@ line: An effect runs after paint and can return a cleanup. | You do not subscrib
 line: Cleanup closes the same work the effect started. | The old socket should close.
 line: I call hooks at the top level, in the same order. | A hook inside an if changes the order.
 line: A custom hook starts with use and is called at the top. | A hook is not called from a click.
-line: If the effect reads a value, that value is a dependency. | An empty array means once.
+line: If the effect reads a value, that value is a dependency. | An empty array means mount only, plus a dev StrictMode remount.
 line: A click is an event. A subscription is an effect. | The send button sends the message, not the effect.
 :::
 
@@ -141,7 +141,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 - **1. After paint.** After paint is the idea to name first. useEffect registers a function that React runs after the browser has painted, not while the component is returning its description. A WhatsApp thread paints the messages, then the effect subscribes, which the sample shows as the word subscribe. The model runs the effect immediately so the print is visible. Real React waits until after paint. The comment says concept-model. Network, timers, and subscriptions belong here. Computing the message text belongs in render. When you speak, keep render separate from the effect.
 - **2. Rules of hooks.** One case you can retell is enough to show that you understand Rules of hooks. Call hooks only at the top level of a React function component or a custom hook, and call them in the same order on every render. The WhatsApp sample prints useState,useMemo and then useState,useEffect,useMemo, which is a shifted list. Do not put a hook in an if, a loop, or a nested function. Put the condition inside the hook instead. React's memory is a list keyed by position. The names useState and useEffect do not label the slots for you. When you speak, keep top level separate from inside an if.
-- **3. Dependencies.** Dependencies is the idea to name first. The dependency array lists values the effect reads. When one changes, React runs cleanup and then the effect again. A WhatsApp effect that lists chatId resubscribes when you open a different thread. An empty array means you asked to run after the first paint and clean up when the component goes away, ignoring later props. If you read chatId inside the effect, put chatId in the array. A missing entry is a stale value. When you speak, keep an empty array separate from an array with chatId.
+- **3. Dependencies.** Dependencies is the idea to name first. The dependency array lists values the effect reads. When one changes, React runs cleanup and then the effect again. A WhatsApp effect that lists chatId resubscribes when you open a different thread. An empty array means run after the first paint and clean up when the component goes away, ignoring later props; dev StrictMode adds one setup-cleanup-setup cycle. If you read chatId inside the effect, put chatId in the array. A missing entry is a stale value. When you speak, keep an empty array separate from an array with chatId.
 - **4. Not an event.** One case you can retell is enough to show that you understand Event versus effect. An event handler runs because the user did something. An effect runs because the screen was painted and must sync. WhatsApp send is a click. The online subscription is an effect. Mixing them sends a message when the thread merely opens. Ask what caused the work. A finger means an event. A painted screen means an effect. The next chapter is events. This chapter stays on after-paint sync. When you speak, keep a click separate from a subscription.
 - **5. Edge.** Do not paint directly from the effect as a substitute for render.
 
@@ -192,7 +192,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. It is itself called from the top level.
 3. The order of hooks inside it stays fixed.
 
-**Edges:** An ordinary helper that calls useState breaks the rule if its name does not start with use.
+**Edges:** An ordinary helper that calls useState hides its hooks from the linter if its name does not start with use.
 :::
 
 5. What does the dependency array say?
@@ -254,7 +254,7 @@ What rule does a function named useChat follow?
 ---
 The direct answer is this. A custom hook is your function whose name starts with use and which may call other hooks. The name starts with use. A small WhatsApp scene makes the point concrete. It is itself called from the top level. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. An ordinary helper that calls useState breaks the rule if its name does not start with use. It matters because a later review gets stuck on this part. The order of hooks inside it stays fixed. If that part is missing, the happy path still sounds fine and the review fails later. When two components want the same subscription, make useChat.
+Name the edge as well. An ordinary helper that calls useState hides its hooks from the linter if its name does not start with use. It matters because a later review gets stuck on this part. The order of hooks inside it stays fixed. If that part is missing, the happy path still sounds fine and the review fails later. When two components want the same subscription, make useChat.
 :::
 
 :::qa

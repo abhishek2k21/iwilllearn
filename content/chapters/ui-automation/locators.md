@@ -42,11 +42,11 @@ Jab id missing ho, ya id random ho, agla call `By.cssSelector("[data-test=login]
 
 Chhota CSS woh hota hai jo element ka apna naam leta hai. Lamba CSS har div ko gin kar neeche utarta hai, aur absolute path jitna hi kamzor hota hai. `div:nth-child(3)` tab badal jaata hai jab upar ek banner aa jaaye. Login button ka index nahi hona chahiye. List ka order alag sawal hai. Woh tab theek hai jab check order hi dekh rahi ho. Login ek fixed button hai, list ka teesra item nahi.
 
-Text aakhri choice hai. `By.linkText("Login")` tab lo jab product ka wada hi woh words hon. Button par likha `Login` badal kar `Sign in` ho sakta hai. Do buttons par same word ho sakta hai, jaise do jagah `Submit`. Copy badalti hai, isliye text order mein aakhri hai. Pehle id aur data-test try karo. Text se shuru mat karo.
+Text aakhri choice hai. `By.linkText("Login")` sirf link (`<a>`) se match karta hai, `<button>` se nahi; button ke text ke liye chhota relative XPath lo, jaise `By.xpath("//button[normalize-space()='Login']")`. Button par likha `Login` badal kar `Sign in` ho sakta hai. Do buttons par same word ho sakta hai, jaise do jagah `Submit`. Copy badalti hai, isliye text order mein aakhri hai. Pehle id aur data-test try karo. Text se shuru mat karo.
 
 ### Absolute XPath ek inserted div par tootta hai
 
-`By.xpath("/html/body/div[1]/div[2]/button")` root se har child ka index likhta hai. Har step ek slot hai. Beech mein ek div insert ho to uske baad ka har index ek slot khisak jaata hai. Button product mein wahi kaam karta rehta hai. XPath purane slot par pahunchta hai. Woh slot ab banner ho sakta hai, ya khaali wrapper. Path toot jaata hai. Button nahi toota. Browser ka tool aksar yahi lamba path de deta hai. Copy karna aasaan hai, aur agle din ka fail bhi aasaan hai.
+`By.xpath("/html/body/div[1]/div[2]/button")` root se har child ka index likhta hai. Har step ek slot hai. Us raaste par pehle ek sibling div insert ho to us level ka index ek slot khisak jaata hai. Button product mein wahi kaam karta rehta hai. XPath purane slot par pahunchta hai. Woh slot ab banner ho sakta hai, ya khaali wrapper. Path toot jaata hai. Button nahi toota. Browser ka tool aksar yahi lamba path de deta hai. Copy karna aasaan hai, aur agle din ka fail bhi aasaan hai.
 
 Relative form `//` se shuru ho sakti hai. Woh root se har parent nahi likhti. Phir bhi is chapter mein id aur data-test ke liye `By.id` aur `By.cssSelector` chhote aur seedhe hain. Absolute path ko check mein mat bhejo. Review mein `/html` dikhe to ruk jao aur id ya `data-test` maango. Index wala CSS bhi usi wajah se rukna chahiye. Dono parent ke slot par tikte hain, element ke naam par nahi.
 
@@ -165,7 +165,7 @@ Stable id element ki apni pehchaan hai aur wrapper se nahi tootti, isliye `By.id
 :::qa
 Absolute XPath ek naye div par kyun toot jaata hai?
 ---
-`By.xpath("/html/body/div[1]/div[2]/button")` root se har child ka index likhta hai. Beech mein ek div insert ho to uske baad ka har index ek slot khisak jaata hai. Button wahi rehta hai, lekin xpath purane slot par chala jaata hai. Review mein `/html` dikhe to `By.id` ya data-test wala `cssSelector` maango.
+`By.xpath("/html/body/div[1]/div[2]/button")` root se har child ka index likhta hai. Us raaste par pehle ek sibling div insert ho to us level ka index ek slot khisak jaata hai. Button wahi rehta hai, lekin xpath purane slot par chala jaata hai. Review mein `/html` dikhe to `By.id` ya data-test wala `cssSelector` maango.
 :::
 
 :::qa

@@ -48,7 +48,7 @@ Clipped ka matlab box chhota hai aur words bahar kat rahe hain. Click phir bhi h
 
 Teen engines ek saath tab chalao jab ek par flow hilna band ho chuka ho. Warna flake ko browser ka naam mil jaata hai, aur aap layout samajh baithte ho. Pichhla chapter sleep ki flake thi. Yahan naam layout ke liye hai. Pehle `LoginFlow` chrome par pass ho, phir wahi case `FirefoxOptions` par likho. WebKit ki row tab fail hai jab aapne kate hue letters dekhe hon.
 
-Safari ya WebKit ka session is snippet mein `FirefoxDriver` nahi hai. List par naam isliye hai taaki clipped text ki jagah likhi ja sake. Selenium ka yeh code Chrome aur Firefox ke options dikhata hai. Teesra naam list ki row hai.
+WebKit Playwright ke engine ka naam hai; Selenium ka Safari session `SafariDriver` use karta hai aur browser name `safari` hota hai, `webkit` nahi, aur woh is snippet mein `FirefoxDriver` nahi hai. List par naam isliye hai taaki clipped text ki jagah likhi ja sake. Selenium ka yeh code Chrome aur Firefox ke options dikhata hai. Teesra naam list ki row hai.
 
 | | ChromeOptions | FirefoxOptions |
 | --- | --- | --- |

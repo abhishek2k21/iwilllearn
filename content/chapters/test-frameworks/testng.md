@@ -34,7 +34,7 @@ Chhota `priority` number pehle chalta hai (`priority = 1` `priority = 2` se pehl
 
 ### JUnit tag order nahi lagata
 
-JUnit 5 mein `@Tag("smoke")` bhi ek selection label hai jise Maven Surefire filter kar sakta hai, par woh priority number nahi deta kyunki JUnit tests ko order-independent rakhta hai. Saath hi dono frameworks ke beech switch karte waqt `assertEquals` ke arguments ka order dhyan rakho: TestNG ka `Assert.assertEquals(actual, expected)` pehle **actual** rakhta hai (`Assert.assertEquals(statusOf("home"), 200)`), jabki JUnit ka `assertEquals(expected, actual)` pehle **expected** rakhta hai—galat order se failure message ulta padhta hai.
+JUnit 5 mein `@Tag("smoke")` bhi ek selection label hai jise Maven Surefire filter kar sakta hai, par tag khud koi order nahi deta. JUnit mein alag se `@Order` aur `@TestMethodOrder` hain, kabhi-kabhar wale ordered flow ke liye; tag woh number nahi hai. Saath hi dono frameworks ke beech switch karte waqt `assertEquals` ke arguments ka order dhyan rakho: TestNG ka `Assert.assertEquals(actual, expected)` pehle **actual** rakhta hai (`Assert.assertEquals(statusOf("home"), 200)`), jabki JUnit ka `assertEquals(expected, actual)` pehle **expected** rakhta hai—galat order se failure message ulta padhta hai.
 
 | | TestNG @Test | JUnit @Tag |
 | --- | --- | --- |
@@ -152,7 +152,7 @@ priority order number hai. 1, 2 se pehle chalta hai. groups selection ka naam ha
 2. JUnit `@Tag("smoke")` TestNG priority kyun nahi hai?
 
 :::answer
-Tag sirf subset ka label hai. JUnit method ko order number nahi deta, kyunki tests ko independent rehna chahiye. TestNG priority tab likhte ho jab product ka order sach ho. Tag se aap smoke chun sakte ho, home ko card se pehle nahi chala sakte. Assert ka order bhi alag hai: JUnit expected pehle rakhta hai.
+Tag sirf subset ka label hai; usmein order number nahi hota. JUnit methods ko tabhi order karta hai jab aap alag se @Order aur @TestMethodOrder lagao, jo independent tests ko nahi chahiye. Tag se aap smoke chun sakte ho, home ko card se pehle nahi chala sakte. Assert ka order bhi alag hai: JUnit expected pehle rakhta hai.
 :::
 
 ## Interview Q&A
@@ -166,7 +166,7 @@ priority ek order number hai. Chhota number pehle chalta hai, isliye priority 1 
 :::qa
 JUnit @Tag TestNG group se kahan milta hai aur kahan nahi?
 ---
-Dono selection ke naam hain. @Tag("smoke") method ko smoke subset mein rakhta hai, jaise groups = "smoke". JUnit us tag se order nahi lagata. TestNG priority alag number hai jo order maangta hai. Order tab likho jab product ka order sach ho. Fact ko us number pe mat tikao, kyunki doosra method apna data khud rakhta hai.
+Dono selection ke naam hain. @Tag("smoke") method ko smoke subset mein rakhta hai, jaise groups = "smoke". JUnit us tag se order nahi lagata; uska alag @Order mechanism tag nahi hai. TestNG priority alag number hai jo order maangta hai. Order tab likho jab product ka order sach ho. Fact ko us number pe mat tikao, kyunki doosra method apna data khud rakhta hai.
 :::
 
 :::qa

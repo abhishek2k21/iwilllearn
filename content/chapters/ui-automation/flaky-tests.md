@@ -58,7 +58,7 @@ Fee ke flake par `WebDriverWait` chuno, kyunki result visibility se judta hai. `
 
 ## Example
 
-`SleepFee` woh test hai jo hilaati hai.
+Setup (yahan nahi dikhaya) har test se pehle `driver` bana kar page kholta hai aur baad mein quit karta hai. `SleepFee` woh test hai jo hilaati hai.
 
 ```java
 import org.junit.jupiter.api.Test;
@@ -115,7 +115,7 @@ Pehli line `SleepFee` ki hai. `Thread.sleep(2000)` khatam hua, fee abhi nahi thi
 Khud try karo. Fee paanch second tak dikhe hi nahi. `WaitFee` flake hai ya sahi fail?
 
 :::answer
-Sahi fail hai. `TimeoutException` kehta hai ki `By.id: fee` ki visibility paanch second tak true nahi hui. Product ne fee nahi dikhayi, isliye result hilna nahi hai. Flake tab hoti hai jab wahi code bina product change ke kabhi pass ho aur kabhi fail. Sleep wahi karta hai. Timeout ek hi baat doosri run mein bhi kehta hai.
+Use pehle fail samajh kar dekho, akela saboot mat mano. `TimeoutException` kehta hai ki `By.id: fee` ki visibility paanch second tak true nahi hui; fee hati ho sakti hai, ya runner limit se dheema ho sakta hai. Har run timeout ho to sahi fail hai; sirf dheemi runs par ho to wait ya environment ab bhi flaky hai.
 :::
 
 ## Common mistakes
@@ -167,7 +167,7 @@ Thread.sleep ki jagah kaun sa wait likhte ho?
 :::qa
 TimeoutException flake se alag kaise hai?
 ---
-Timeout tab aata hai jab fee paanch second tak dikhe hi nahi. Woh result doosri run mein bhi wahi rehta hai, jab product ne fee hatayi ho. Flake tab hai jab sleep wali check kabhi pass ho aur kabhi miss ho, bina product change ke. Timeout ek sahi fail hai. Sleep ek hilti hui fail hai. Dono ko ek ticket mein mat mila dena.
+Timeout ka matlab hai fee paanch second tak nahi dikhi. Product ne fee hatayi ho to har run fail hota hai, woh sahi fail hai. Sirf dheemi runs par timeout ho to woh ab bhi flake hai, ab limit ya environment mein. Ticket band karne se pehle dekho ki kaun si baat hai.
 :::
 
 :::qa

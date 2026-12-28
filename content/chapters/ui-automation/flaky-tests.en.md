@@ -58,7 +58,7 @@ For a fee flake, pick `WebDriverWait`, because the result follows visibility. `T
 
 ## Example
 
-`SleepFee` is the test that moves.
+Setup (not shown) builds `driver` and opens the page before each test and quits after it. `SleepFee` is the test that moves.
 
 ```java
 import org.junit.jupiter.api.Test;
@@ -115,7 +115,7 @@ The first line is `SleepFee`. `Thread.sleep(2000)` ended, the fee was not there 
 Try it yourself. The fee never becomes visible within five seconds. Is `WaitFee` a flake or a real failure?
 
 :::answer
-It is a real failure. `TimeoutException` says the visibility of `By.id: fee` never became true within five seconds. The product did not show the fee, so the result is not moving. A flake is when the same code passes and fails with no product change. Sleep does that. A timeout says the same thing on the next run.
+Treat it as a failure to investigate, not proof by itself. `TimeoutException` says visibility of `By.id: fee` never became true within five seconds; the fee may be removed, or the runner may be slower than the limit. If it times out on every run, it is a real failure; if it only times out on slow runs, the wait or the environment is still flaky.
 :::
 
 ## Common mistakes
@@ -167,7 +167,7 @@ Which wait do you write instead of Thread.sleep?
 :::qa
 How is TimeoutException different from a flake?
 ---
-A timeout arrives when the fee is never shown within five seconds. That result stays the same on the next run, when the product removed the fee. A flake is when the sleep check sometimes passes and sometimes misses, with no product change. A timeout is a real failure. Sleep is a moving failure. Do not mix the two in one ticket.
+A timeout means the fee was not visible within five seconds. When the product removed the fee, it fails every run and is a real failure. When it only times out on slow runs, it is still flake, now in the limit or the environment. Read which one you have before closing the ticket.
 :::
 
 :::qa

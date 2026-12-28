@@ -94,7 +94,7 @@ Try it yourself. The real rule is now `fee < 100`, not inclusive. Should `100` p
 - **Inclusive.** The fee runs from `1` to `100`, and both ends count.
 - **Four values.** `0` and `101` fail. `1` and `100` pass.
 - **Off-by-one.** `fee < 100` fails the legal value `100`. `99` still passes.
-- **Model.** These programs show pass and fail. They are not a test tool.
+- **Tables.** These tables show pass and fail for each edge value.
 
 The next chapter is Equivalence Partitioning. There the edge is not the point. One representative runs for the whole class.
 
@@ -106,10 +106,10 @@ The next chapter is Equivalence Partitioning. There the edge is not the point. O
 `50` can pass under both signs, `<= 100` and `< 100`. The sign is decided at `1` and at `100`. `0` and `101` show that an outside number is rejected. The four values are separate cases.
 :::
 
-2. The code is `fee >= 1 && fee < 100`. What prints for `100`, and why is that a bug?
+2. The code is `fee >= 1 && fee < 100`. What is the result for `100`, and why is that a bug?
 
 :::answer
-It prints `100:fail`. The requirement keeps `100` inside, so this is an off-by-one. `99` still passes, which is why a case that only sends `99` misses the bug. The expected result is not copied from the code.
+`100` fails. The requirement keeps `100` inside, so this is an off-by-one. `99` still passes, which is why a case that only sends `99` misses the bug. The expected result is not copied from the code.
 :::
 
 ## Interview Q&A

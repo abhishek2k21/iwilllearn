@@ -28,13 +28,13 @@ A small example, `.header("Authorization", "Bearer desk-40")`, asks for status 2
 
 The `header` call sits on `given()`, because the header is fixed before the call. `when().get("/cards/1")` runs after the header is already on the request. `then().statusCode(200)` runs when the server has accepted that token. Do not write the header on `then()`. Then reads the response. The header is part of the request.
 
-The name must be `Authorization`. Any other name, such as `Auth`, is missing as far as the server is concerned. The server looks up that name in its list. On the wrong name it never reads the token. Put the name right first, then the value. One space sits between `Bearer` and the token. Without the space the server cannot split the scheme from the value, and 401 can arrive even when the token is right. The sample writes the space: `Bearer desk-40`.
+The name must be `Authorization`; header names are case-insensitive, so `authorization` is the same header. Any other name, such as `Auth`, is missing as far as the server is concerned. The server looks up that name in its list. On the wrong name it never reads the token. Put the name right first, then the value. One space sits between `Bearer` and the token. Without the space the server cannot split the scheme from the value, and 401 can arrive even when the token is right. The sample writes the space: `Bearer desk-40`.
 
 The server does not invent the token inside this request. Someone already trusts that value. The test checks that trust. A match does not mean you write the token to `log()` or to `System.out`. A print lands in the log, and the log gets shared. The assert only needs to know whether the status was 200 or 401. Write the value on the screen when you are teaching the header line on purpose, not in the output fence.
 
 ### A missing header is 401
 
-If the header call is absent, `Authorization` never arrives on the request. The server cannot tell who the caller is. The status is 401. 401 is the client family. The server did not break. The client did not send the thing the server trusts. 404 is about the id. 500 is a server failure. 401 is about identity. Do not write a missing header as 500, or the developer will hunt a desk crash and skip the header on the form.
+If the header call is absent, `Authorization` never arrives on the request. The server cannot tell who the caller is. The status is 401, and a correct 401 response also carries a `WWW-Authenticate` header from the server, naming the scheme it wants, such as `Bearer`. 401 is the client family. The server did not break. The client did not send the thing the server trusts. 404 is about the id. 500 is a server failure. 401 is about identity. Do not write a missing header as 500, or the developer will hunt a desk crash and skip the header on the form.
 
 The test for this row asks for `statusCode(401)`. If 401 arrives, this test passes, because that was expected. If 200 arrives, this test fails, because the card should not be returned without the header. Pass does not mean the header is fine. On this row, pass means the server sent the right reject. Do not join the two results into one word.
 
@@ -104,7 +104,7 @@ class RejectHeaderTest {
 The result below is a sample, and this page does not call a server.
 
 ```output
-Bearer desk-40 -> 200
+valid header -> 200
 missing header -> 401
 wrong token -> 401
 ```

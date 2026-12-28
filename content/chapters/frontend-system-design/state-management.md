@@ -53,7 +53,7 @@ context
 
 Tools se pehle picture ka naam lo. Naam URL state hai. URL state us value ke liye hai jise share karna ho ya refresh ke baad rakhna ho, jaise city. Yeh panel ya secret ke liye nahi. Uber city link wahi area dubara khol sakta hai. Query history aur logs mein dikhti hai. Token wahan mat daalo. Pickup id URL mein ho sakti hai agar support ko link chahiye. Fare phir bhi server se aati hai. Bolte waqt URL ko memory se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
-Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Access token query mein store ho jaata hai taaki refresh session rakhe. Query logs, chats, aur history mein copy ho jaati hai. Session ko safe cookie ya memory mein rakho. URL mein sirf public city rakho. Uber link city ka naam le sakta hai aur token nahi le jaana chahiye. URL shareable facts rakhta hai. Secrets nahi rakhta.
+Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Access token query mein store ho jaata hai taaki refresh session rakhe. Query logs, chats, aur history mein copy ho jaati hai. Session ko httpOnly cookie mein rakho; sirf memory reload pe use kho deti hai. URL mein sirf public city rakho. Uber link city ka naam le sakta hai aur token nahi le jaana chahiye. URL shareable facts rakhta hai. Secrets nahi rakhta.
 
 ## 2. Server ya client
 

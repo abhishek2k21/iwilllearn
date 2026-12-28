@@ -21,7 +21,7 @@ JSX attribute ke andar `pay()` mat call karo, kyunki curly braces expression ko 
 
 ### 1.1 Handler
 
-`onClick` ek function leta hai, jise React user ke click karne par event object ke saath call karta hai. Hamara Paytm sample click ke liye `narrowed:click:pay` aur submit ke liye `rejected` print karta hai. `event.id` par bharosa karne se pehle `event.type` check karo, kyunki kisi aur type ka event is button ka action nahi hai. Hamara model plain object pass karta hai, jabki asli React aisi hi `type` field ke saath synthetic event deta hai.
+`onClick` ek function leta hai, jise React user ke click karne par event object ke saath call karta hai. Hamara Paytm sample click ke liye `narrowed:click:pay` aur submit ke liye `rejected` print karta hai. Model ke `event.id` par bharosa karne se pehle `event.type` check karo, kyunki kisi aur type ka event is button ka action nahi hai. Hamara model invented `id` ke saath plain object pass karta hai, jabki asli React `type` field aur `currentTarget` ke saath synthetic event deta hai, `id` nahi.
 
 Kisi shared handler mein `event.type` ko ignore karke bina check ke kaam mat karo. Agar wahi function click aur keyboard dono par use ho raha ho, to non-click bhi payment chala sakta hai. Jab tak `event.type === "click"` na ho tab tak jaldi return karo, taaki click handler sirf click hi handle kare.
 
@@ -90,9 +90,9 @@ rejected
 
 ### 2.2 Amount turant lo
 
-Handler ke shuru mein hi event se zaroori fields padh kar kisi bhi `await` se pehle local variables mein rakh lo. Paytm handler pehle `amount` (`50`) ko local variable mein copy kar sakta hai aur phir network request `await` karne par bhi amount yaad rehta hai. Purane React versions events ko pool karke clear kar dete the, aur aaj bhi pehle copy karna ek saaf aadat hai. Dhyan do ki hamara sample `event.amount` tabhi padhta hai jab type `"submit"` par narrow ho chuka ho.
+Zaroori values handler ke shuru mein, kisi bhi `await` se pehle, local variables mein copy kar lo. Asli app mein amount state ya `FormData` se aata hai, `event.amount` se nahi—yeh field hamare model ki invented hai, jo use tabhi padhta hai jab type `"submit"` par narrow ho chuka ho. Pehle copy karne se dispatch ke baad `event.currentTarget` clear hone ki dikkat bhi nahi aati.
 
-Pehle network call `await` karke baad mein `event.amount` padhne se bacho. Event object user ke action ka ek snapshot hai, isliye top par `const amount = event.amount` nikaal lo taaki Paytm pay call hamesha wahi exact amount bheje jo user ne submit kiya tha.
+Pehle network call `await` karke baad mein form values padhne se bacho. Top par `const amount = amountState` nikaal lo (ya `FormData` padho) taaki Paytm pay call hamesha wahi exact amount bheje jo user ne submit kiya tha.
 
 ## 3. State se jod
 

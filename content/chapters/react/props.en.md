@@ -15,13 +15,13 @@ interview:
 
 Props are the input object a parent passes into a component, and the component reads those fields to build its UI description. A Swiggy dish card receives a name, a price, and a `veg` flag, and our sample prints `Idli:40:veg`. In JSX, `name="Idli"` becomes `props.name`, while a number needs curly braces like `price={40}` so it stays a number rather than text. The child must treat `props` as read-only, because mutating them would surprise the parent that still holds the same object. Always keep the parent's ownership separate from the child's read-only view.
 
-Never let a child write `props.price = 0` when a price is missing, because that mutates the parent's shared object and leaks the change outside the child. Instead, read into a local variable and apply a default there without writing back onto `props`. The fallback sample prints `Idli:0:no-note` without mutating the object that was passed in.
+Never let a child write `props.price = 0` when a price is missing: that props object is a per-render snapshot (frozen in development), so the write neither updates the parent nor triggers a render and is lost on the next render. Mutating a nested object or array inside props does leak, because that reference is shared. Instead, read into a local variable and apply a default there without writing back onto `props`. The fallback sample prints `Idli:0:no-note` without mutating the object that was passed in.
 
 ## 1. The input object
 
 ### 1.1 Reading props
 
-The child function receives a single object, conventionally named `props`, and uses its fields in the returned description. A Swiggy card for `Idli` prints `veg` and a card for `Omlette` prints `not-veg` because the flag differs; if you flip `veg` to `false` for `Idli`, the third part becomes `not-veg`. This works just like a plain function input, and React calls your component again whenever the parent passes new props. Keep the `props` object itself distinct from the individual fields you read from it.
+The child function receives a single object, conventionally named `props`, and uses its fields in the returned description. A Swiggy card for `Idli` prints `veg` and a card for `Omlette` prints `not-veg` because the flag differs; if you flip `veg` to `false` for `Idli`, the third part becomes `not-veg`. This works just like a plain function input, and React calls your component again when the parent renders—even with unchanged props, unless memoisation bails out. Keep the `props` object itself distinct from the individual fields you read from it.
 
 Do not write a component expecting separate positional arguments like `(name, price)`, because React always passes one `props` object. Read `props.name` and `props.price`—or destructure that single object in the parameter list. The Swiggy sample would print `undefined` prices if it tried to read a second argument that nobody passed.
 
@@ -54,13 +54,13 @@ Avoid writing `price="40"` with quotes when the child expects a number, because 
 
 ### 2.1 Do not write back
 
-Props are read-only from the child's point of view because the parent owns the object and may share it elsewhere. A Swiggy cart row and a dish card can both reference the same price object, so mutating it in the card would corrupt the cart. The fallback sample computes `price` in a local `const` and never assigns to `props.price`. If a component needs values that change over time, that belongs in state (covered in the next chapter)—props are purely the values for this render.
+Props are read-only from the child's point of view because the parent owns the data. A Swiggy cart row and a dish card can both reference the same nested object or array, so mutating that shared reference in the card would corrupt the cart; writing a top-level field only corrupts this render's snapshot. The fallback sample computes `price` in a local `const` and never assigns to `props.price`. If a value must change, the owner holds it in state (next chapter) and the child asks via a callback prop such as `onPriceChange`—props are purely the values for this render. `key` is never a prop; in React 19 `ref` can be passed as a prop to function components.
 
 Never push a topping directly into `props.toppings` assuming the array is private. Because arrays are objects, `.push()` mutates the parent's array. Copy or build a new array if you need a derived list, and leave `props.toppings` untouched—a Swiggy customisation preview should copy toppings for display rather than mutating the cart's array.
 
 ### 2.2 A default
 
-A default is a local fallback value used when a prop is missing, without writing that value back onto the `props` object. The Swiggy sample prints `Dosa:80:crisp` when both fields exist, and `Idli:0:no-note` when they are omitted. Notice that checking `typeof props.price === "number"` preserves a real price of `0`, whereas a loose truthy check like `if (props.price)` would mistakenly treat `0` as missing. Keep a missing prop distinct from a legitimate zero.
+A default is a local fallback value used when a prop is missing, without writing that value back onto the `props` object. A destructuring default (`{ price = 0 }`) fires only for `undefined`, not `null`; the typeof check below also turns strings and `null` into `0`, while `NaN` passes it because `typeof NaN` is `"number"`. The Swiggy sample prints `Dosa:80:crisp` when both fields exist, and `Idli:0:no-note` when they are omitted. Notice that checking `typeof props.price === "number"` preserves a real price of `0`, whereas a loose truthy check like `if (props.price)` would mistakenly treat `0` as missing. Keep a missing prop distinct from a legitimate zero.
 
 In code reviews, watch out for `if (props.note)` or `if (props.price)` patterns that lump empty strings, `0`, and `undefined` into the same branch. Test the exact condition you mean: `undefined` for absence, and `typeof` or `length` for the value. A free Swiggy item with price `0` should still display `0`, not the fallback meant for a missing field.
 
@@ -131,7 +131,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 ## Summary
 
-- **1. The input object.** Reading props is the idea to name first. The child function receives one object, conventionally named props, and uses its fields in the returned description. A Swiggy card for Idli prints veg, and a card for Omlette prints not-veg, because the flag was different. Change veg to false in your head for Idli. The third piece of the line should become not-veg. This is the same input idea as a plain function. React will call your component again when the parent passes new props. When you speak, keep the object separate from the fields.
+- **1. The input object.** Reading props is the idea to name first. The child function receives one object, conventionally named props, and uses its fields in the returned description. A Swiggy card for Idli prints veg, and a card for Omlette prints not-veg, because the flag was different. Change veg to false in your head for Idli. The third piece of the line should become not-veg. This is the same input idea as a plain function. React will call your component again when the parent renders, even with unchanged props unless memoised. When you speak, keep the object separate from the fields.
 - **2. Read only.** One case you can retell is enough to show that you understand Read-only props. Props are read-only from the child's point of view, because the parent owns the object and may use it elsewhere. A Swiggy cart row and a dish card can both see the same price object, so a write in the card would change the cart. The fallback sample computes price in a local const and never assigns props.price. If the screen must change, that is state, which the next chapter covers. Props are the values for this render. When you speak, keep props separate from state.
 - **3. children.** props.children is the idea to name first. props.children is the content between the opening and closing tags, passed like any other prop. A Swiggy button written with the word Pay between its tags receives Pay as props.children. A wrapper that forgets to place children renders an empty button even though the parent wrote a label. children can be text or elements. Do not assume it is always one string. When you speak, keep attributes separate from children.
 - **4. A new render.** One case you can retell is enough to show that you understand A new call. When the parent has new data, React calls the child again with new props. The function does not keep the old props by itself. A Swiggy card called with Idli and later with Dosa is two calls, and each description matches that call's object. There is no hidden box inside DishCard in the sample. The text comes only from the argument. Remembering a value across calls is state, not props. Do not stash props in a variable outside the function to fake memory. When you speak, keep this call's props separate from the next call.
@@ -166,7 +166,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 3. Why does the child not change props?
 
 :::answer
-**Answer:** Props belong to the parent, so if the child changes them the parent's view can change quietly too.
+**Answer:** Props belong to the parent: a top-level write is lost next render, and mutating a shared nested object changes the parent's view quietly too.
 
 1. The child only reads.
 2. If you need a new object, build a new one.
@@ -182,7 +182,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 1. Dosa has both a price and a note.
 2. Idli is missing both.
-3. A typeof number check can stop a bad string from becoming zero by accident.
+3. A typeof number check turns a bad string into zero on purpose; NaN still passes it.
 
 **Edges:** Zero can be a real price, different from missing.
 :::
@@ -193,7 +193,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** children is the prop that receives the content inside a tag, such as the label of a button.
 
 1. The child sits between the opening and closing tags.
-2. The parent reads that content from props.children.
+2. The child component receives that content as props.children.
 3. It is an ordinary prop, not a magic store.
 
 **Edges:** Do not always assume children is a string. It can be an element too.
@@ -236,7 +236,7 @@ Name the edge as well. A string attribute and an expression attribute are differ
 :::qa
 Why are props treated as read-only?
 ---
-The direct answer is this. Props belong to the parent, so if the child changes them the parent's view can change quietly too. The child only reads. A small Swiggy scene makes the point concrete. If you need a new object, build a new one. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. Props belong to the parent: a top-level write is lost next render, and mutating a shared nested object changes the parent's view quietly too. The child only reads. A small Swiggy scene makes the point concrete. If you need a new object, build a new one. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. Pushing into an object prop is still a change. It matters because a later review gets stuck on this part. State is the topic of the next chapter. If that part is missing, the happy path still sounds fine and the review fails later. When a list must change, give the parent new data.
 :::
@@ -252,7 +252,7 @@ Name the edge as well. Zero can be a real price, different from missing. It matt
 :::qa
 Why is the content between tags called props.children?
 ---
-The direct answer is this. children is the prop that receives the content inside a tag, such as the label of a button. The child sits between the opening and closing tags. A small Swiggy scene makes the point concrete. The parent reads that content from props.children. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. children is the prop that receives the content inside a tag, such as the label of a button. The child sits between the opening and closing tags. A small Swiggy scene makes the point concrete. The child component receives that content as props.children. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. Do not always assume children is a string. It can be an element too. It matters because a later review gets stuck on this part. It is an ordinary prop, not a magic store. If that part is missing, the happy path still sounds fine and the review fails later. When you write a wrapper, place children in the description.
 :::

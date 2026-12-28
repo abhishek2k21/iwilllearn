@@ -21,7 +21,7 @@ Never assert against private variable names or internal CSS classes, because tho
 
 ### 1.1 The output text
 
-Follow Arrange, Act, Assert: arrange the props, act by calling the component, and assert that the returned text matches what the user should see. Zerodha's `Price({ rupees: 50 })` must equal `"Rs 50"`, or the script throws before printing `pass`. Keep one expectation per assertion rather than hiding two checks inside one vague statement.
+Follow Arrange, Act, Assert: arrange the props, act, and assert that the text matches what the user should see. This model calls the function directly; a real test uses `render(<Price ... />)`, because calling a component as a plain function breaks hooks and context. Zerodha's `Price({ rupees: 50 })` must equal `"Rs 50"`, or the script throws before printing `pass`. Keep one expectation per assertion rather than hiding two checks inside one vague statement.
 
 Do not merely check that the returned value is truthy. Both `"Rs 0"` and `"Rs 50"` are truthy strings, so a loose truthy check lets a zero-price bug slip straight through—always assert the exact text `"Rs 50"`.
 
@@ -59,7 +59,7 @@ pass
 
 ### 1.2 The click assert
 
-Pass a mock `onPay` function to the component, trigger the click, and assert both the argument it received and the return value. Our Zerodha sample records `paid = 50`, returns `"sent"`, and prints `pass`; if `paid` stayed `0`, the test throws. Using a mock keeps the test isolated at the component boundary without calling a real broker.
+Pass a mock `onPay` function to the component, trigger the click, and assert the argument and call count it received. Note this model's `clickPay` bypasses any real button, so it cannot catch a missing `onClick`, a disabled button, or wrong `type`; a real test clicks the rendered button. A handler's return value is ignored by React, so asserting `"sent"` is model-only. Our Zerodha sample records `paid = 50`, returns `"sent"`, and prints `pass`; if `paid` stayed `0`, the test throws. Using a mock keeps the test isolated at the component boundary without calling a real broker.
 
 Never trigger a click in a test without asserting what `onPay` received. A broken button whose handler does nothing would still pass—record the argument and assert that a Zerodha Pay button actually invokes `onPay` with the right amount.
 
@@ -67,7 +67,7 @@ Never trigger a click in a test without asserting what `onPay` received. A broke
 
 ### 2.1 Two calls
 
-A list component has at least two core branches—empty and ready—and each needs its own assertion. Zerodha's `label([])` returns `"empty"` and `label(["a"])` returns `"ready:1"`, and our sample prints `pass` only after verifying both. Loading and error states should also have their own separate assertions rather than being collapsed into empty.
+A list component has at least two core branches—empty and ready—and each needs its own assertion. Zerodha's `label([])` returns `"empty"` and `label(["a"])` returns `"ready:1"`, and our sample prints `pass` only after verifying both. Loading and error states should also have their own separate assertions rather than being collapsed into empty: `label` takes an array, so `null` (not loaded yet) must be handled by the caller, never silently shown as empty.
 
 Do not assert `"ready:0"` when the UI design specifies `"empty"` for zero items. Always assert the exact branch and wording the UI actually renders on a Zerodha watchlist.
 
@@ -77,7 +77,7 @@ This file is a concept model, not the real React or Next runtime. The test asser
 "use strict";
 // concept-model: Node stand-in for a framework idea. This file is not the real React or Next runtime.
 function label(items) {
-  if (!items || items.length === 0) return "empty";
+  if (items.length === 0) return "empty";
   return "ready:" + items.length;
 }
 function assertEqual(actual, expected) {
@@ -106,7 +106,7 @@ Never wrap assertions in a `catch` block that still prints `pass` and exits `0`.
 
 Assert user-facing behaviour—visible text and action outcomes—and leave CSS class names and private fields alone unless they are part of the product contract. Zerodha's `pass` depends on `"Rs 50"` and `paid === 50`, not on a `price-lg` class, so behaviour tests remain green after visual refactors.
 
-Do not query elements by generated CSS module hashes like `.btn_a1b2`, which break whenever the build changes. Query by visible text like `"Rs 50"` or by accessible role—find a Zerodha Pay button as a button, not by a hashed class name.
+Do not query elements by generated CSS module hashes like `.btn_a1b2`, which break whenever the build changes. Query the way users find things, in Testing Library priority order: `getByRole('button', { name: /pay/i })`, `getByLabelText` for inputs, then `getByText`. Use `queryBy...` to assert absence and `await screen.findBy...` for elements that appear asynchronously; `getBy...` throws immediately if missing.
 
 ### 3.2 One thing
 
@@ -118,7 +118,7 @@ Avoid stuffing price, empty state, login, and colour checks into one giant test 
 
 ### 4.1 The same ideas
 
-A real testing library renders the component, queries `"Rs 50"`, clicks Pay, and inspects the mock—the exact same assertions our Node model expresses without a browser. When you move to a real test runner, only the rendering and click helpers change while the assertions stay identical.
+A real testing library (React Testing Library with Vitest/Jest, `userEvent` for realistic clicks, MSW to mock the network boundary) renders the component, queries `"Rs 50"`, clicks the Pay button by role, and inspects the mock—the same assertions our Node model expresses, plus the button wiring this model cannot see. When you move to a real test runner, only the rendering and click helpers change while the assertions stay identical.
 
 Do not wait for a full browser lab before writing component assertions. You can define the core contract—props in, text out, click invokes callback—right away and port it to any runner.
 
@@ -148,8 +148,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 
 - **1. Text and a click.** Arrange, act, assert is the idea to name first. Arrange the props, act by calling the component, and assert that the returned text is what the user should read. Zerodha's Price({ rupees: 50 }) must equal Rs 50, or the sample throws before pass. One assert, one fact. Do not hide two expectations in a single vague sentence. The concept-model returns a string. A real renderer would let you query that string on the screen. When you speak, keep arrange separate from assert.
 - **2. The empty branch.** One case you can retell is enough to show that you understand Both branches. A list component has at least two interesting outputs: empty and ready. Each needs an assert. Zerodha's label([]) is empty and label(["a"]) is ready:1. The sample prints pass after both. A test that only uses one item never sees the empty sentence. Loading and error can be further asserts. Empty is not a stand-in for them. When you speak, keep empty separate from ready.
-- **3. What not to assert.** Behaviour is the idea to name first. Assert behaviour: visible text and the result of an action. Leave class names and private fields alone unless they are the product. Zerodha's pass line depends on Rs 50 and paid 50, not on a class called price-lg. After a visual refactor, behaviour tests should stay green. A snapshot of the whole tree fails on spacing. Prefer a text assert. When you speak, keep behaviour separate from a class name.
-- **4. A real library.** One case you can retell is enough to show that you understand The same asserts. A real testing library renders, finds Rs 50, clicks Pay, and checks the mock. The ideas match this chapter. Zerodha's Node sample prints pass for those same two facts without starting a browser. When you move to a library, keep the asserts. Change only the way you render and click. CI here cannot mount React, so the concept-model stands in. When you speak, keep the asserts separate from the runner.
+- **3. What not to assert.** Behaviour is the idea to name first. Assert behaviour: visible text and the result of an action. Leave class names and private fields alone unless they are the product. Zerodha's pass line depends on Rs 50 and paid 50, not on a class called price-lg. After a visual refactor, behaviour tests should stay green. A whole-tree snapshot fails on any markup change, wanted or not, and trains people to blindly update it. Prefer a text assert. When you speak, keep behaviour separate from a class name.
+- **4. A real library.** One case you can retell is enough to show that you understand The same asserts. A real testing library renders, finds Rs 50, clicks Pay, and checks the mock. The ideas match this chapter. Zerodha's Node sample prints pass for those same two facts without starting a browser. When you move to a library, keep the asserts. Change only the way you render and click. This course's CI does not mount React, so the concept-model stands in. When you speak, keep the asserts separate from the runner.
 - **5. Edge.** Do not always assert an implementation detail such as a class name.
 
 ## Practice Questions
@@ -217,7 +217,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. Why is this model not a real React test library?
 
 :::answer
-**Answer:** CI does not render React, so a Node function takes props, returns text, and prints pass.
+**Answer:** This course's CI does not render React, so a Node function takes props, returns text, and prints pass.
 
 1. The concept-model comment is in the file.
 2. The asserts are the same ideas a library checks.
@@ -275,7 +275,7 @@ Name the edge as well. A snapshot can break on every HTML change. It matters bec
 :::qa
 How does the component test run in CI?
 ---
-The direct answer is this. CI does not render React, so a Node function takes props, returns text, and prints pass. The concept-model comment is in the file. A small Zerodha scene makes the point concrete. The asserts are the same ideas a library checks. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. This course's CI does not render React, so a Node function takes props, returns text, and prints pass. The concept-model comment is in the file. A small Zerodha scene makes the point concrete. The asserts are the same ideas a library checks. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. Treating this file as a browser test is wrong. It matters because a later review gets stuck on this part. pass means the asserts held. If that part is missing, the happy path still sounds fine and the review fails later. When you have a real app, write the same asserts with a testing library.
 :::

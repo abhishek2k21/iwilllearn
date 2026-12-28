@@ -8,7 +8,7 @@ tags: [react, lifting-state, props, shared]
 interview:
   prompt: "A temperature input in Celsius and one in Fahrenheit must stay in sync, and a sibling shows a boiling warning. In 90 seconds: where does state live, and what do you store versus derive?"
   junior: "We keep state in parent component and pass value and setter to both children as props, so both inputs show same updated value always."
-  senior: "The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source, say Celsius text, and derive Fahrenheit and the warning during render instead of storing three copies that can disagree. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further."
+  senior: "The shared value lifts to the nearest common parent, children receive value plus onChange and stay controlled. I store one source—{value, scale} for the field last edited—and derive the other temperature and the warning during render, instead of storing three copies that can disagree or reformatting the field being typed in. Trade-off: lifting too high re-renders a big subtree, so lift only as far as the readers require, no further."
 ---
 
 ## Introduction
@@ -53,7 +53,7 @@ pickup:Airport
 
 ### 1.2 A setter prop
 
-The parent passes `setPickup` down as a prop, and the child calls it with the next location while the parent holds the state. An Uber text field calls that setter prop as the rider types, and the map reads the exact same `pickup`. Lifting state does not replace props—it simply decides which component owns the state.
+The parent passes a callback down as a prop—prefer a named `onPickupChange` wrapper over the raw setter, so the child cannot pass an updater function or set unrelated shapes—and the child calls it with the next location while the parent holds the state. An Uber text field calls that setter prop as the rider types, and the map reads the exact same `pickup`. Lifting state does not replace props—it simply decides which component owns the state.
 
 Avoid calling a local `setState` inside the child alongside or instead of the parent's setter prop. A local update never reaches sibling components—for any shared field, always call the parent's setter prop so both the Uber form and the map stay in sync.
 
@@ -100,13 +100,13 @@ In code reviews, delete any `useEffect` that copies `pickup` into a separate `la
 
 Lift state only to the closest common parent of the children that need it; lifting any higher widens unnecessary re-renders. An Uber `pickup` belongs in the trip screen rather than the app root if only the map and form use it. Passing props down one or two levels is completely normal, while Context is reserved for values read by many distant branches.
 
-Do not put every piece of state in the root `App` component on day one, or a single keystroke in one form will re-render the entire component tree. Start local, and lift to the closest parent only when a second child actually needs the value.
+Do not put every piece of state in the root `App` component on day one, or a single keystroke re-renders that whole subtree unless memoisation or composition bails parts out. Start local, and lift to the closest parent only when a second child actually needs the value.
 
 ### 3.2 Drilling
 
 Prop drilling means passing a prop through intermediate components that do not use it themselves just to reach a deeper child. Uber might pass `setPickup` through a layout wrapper that only positions the form, and one or two extra hops are completely fine—a handful of explicit props is often clearer than Context, which is covered in the next chapter.
 
-Avoid reaching for Context just for one `pickup` shared by two siblings under a nearby parent. Context hides the explicit data flow when a parent can already see both children—pass props for short hops, and save Context for many distant readers.
+Avoid reaching for Context just for one `pickup` shared by two siblings under a nearby parent. Context hides the explicit data flow and re-renders every consumer when its value changes—pass props for short hops, and save Context for many distant readers.
 
 ## 4. How to say it
 
@@ -205,7 +205,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. Pickup is shared by two widgets.
 3. Extra lifting makes the parent heavy.
 
-**Edges:** Keeping all state in the parent can re-render a large tree on each keystroke.
+**Edges:** Keeping all state in the parent can re-render a large subtree on each keystroke.
 :::
 
 6. Why is a derived value not state?
@@ -263,7 +263,7 @@ Why not lift every input into the parent?
 ---
 The direct answer is this. Keep a value local when nobody else needs it. Lift only a value that is shared. Whether one dropdown is open can be local. A small Uber scene makes the point concrete. Pickup is shared by two widgets. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. Keeping all state in the parent can re-render a large tree on each keystroke. It matters because a later review gets stuck on this part. Extra lifting makes the parent heavy. If that part is missing, the happy path still sounds fine and the review fails later. When only this component reads it, keep useState here.
+Name the edge as well. Keeping all state in the parent can re-render a large subtree on each keystroke. It matters because a later review gets stuck on this part. Extra lifting makes the parent heavy. If that part is missing, the happy path still sounds fine and the review fails later. When only this component reads it, keep useState here.
 :::
 
 :::qa

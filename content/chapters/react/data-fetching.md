@@ -8,7 +8,7 @@ tags: [react, fetch, loading, empty]
 interview:
   prompt: "A search screen fires a fetch per keystroke and slow earlier responses overwrite newer results, with no error UI. In 90 seconds: how do you handle race conditions, cleanup, and the four screen states?"
   junior: "We fetch in useEffect and set state when response comes. We add loading spinner and try-catch for error so user sees proper message."
-  senior: "Each request gets an AbortController and a sequence check in cleanup, so unmounting or a newer query cancels the old one and stale results are dropped. Status is explicit: loading, error with retry, empty, and ready are different screens, not one spinner. Trade-off: hand-rolled fetching repeats this logic everywhere, so past a couple of screens I use a query library with caching and dedupe built in."
+  senior: "Each request gets an AbortController aborted in cleanup plus a sequence check when it resolves, so unmounting or a newer query cancels the old one and stale results are dropped. Status is explicit: loading, error with retry, empty, and ready are different screens, not one spinner. Trade-off: hand-rolled fetching repeats this logic everywhere, so past a couple of screens I use a query library with caching and dedupe built in."
 ---
 
 ## Introduction
@@ -112,7 +112,7 @@ Har baar `loading` `true` hone par `items` ko `[]` par clear mat karo, warna har
 
 Retry nayi ID ke saath ek nayi request shuru karta hai, `loading` ya `refreshing` set karta hai, aur kisi bhi purani in-flight response ko ignore karta hai. Jab tak woh latest request loading mein ho tab tak retry button disable rakho taaki baar-baar taps ek ke upar ek jama na hon.
 
-Retry par kabhi purani request ID reuse mat karo, warna stale check retry ke response ko bhi purana maan kar gira dega. Hamesha `start()` call karke `latest` badhao, aur response tabhi apply karo jab uski ID abhi bhi `latest` se match kare.
+Retry par kabhi purani request ID reuse mat karo, warna usi ID wali purani in-flight response stale check pass karke retry ko overwrite kar sakti hai. Hamesha `start()` call karke `latest` badhao, aur response tabhi apply karo jab uski ID abhi bhi `latest` se match kare.
 
 ## 4. Kaise bolein
 

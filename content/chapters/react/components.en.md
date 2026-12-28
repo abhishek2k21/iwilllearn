@@ -49,13 +49,13 @@ Hello Asha
 
 React treats a capitalised name as your own component and a lowercase name as a built-in host tag such as `p` or `div`. A Netflix card component might be named `TitleCard`, while the paragraph inside it remains the lowercase tag `p`. If you rename `Greeting` to `greeting`, a real JSX compiler would look for a host tag instead of calling your function. Our model mirrors that split by using a string `type` for host tags and a function for components.
 
-A common mistake is naming a new component `card` and wondering why React never calls it. Because lowercase means a host tag, the function sits unused. Rename it to `Card` and call `Card` from the parent—a Netflix row of cards should use `Card` or `TitleCard`, never `card`.
+A common mistake is naming a new component `card` and wondering why React never calls it. Because lowercase means a host tag, the function sits unused. Rename it to `Card` and render `<Card />` from the parent—a Netflix row of cards should use `Card` or `TitleCard`, never `card`.
 
 ## 2. A tree
 
 ### 2.1 Parent and child
 
-A parent component calls child components, and their return values nest into a tree of descriptions. A Netflix list of two titles prints `ul` followed by `Idli,Dosa`, representing a parent holding two child items. The `children` array length matches the number of labels passed in. Data flows downward through arguments, so the child never reaches into the parent's local variables.
+A parent component renders child components (model: plain calls; real React: `<Line />`, never `Line()`), and their return values nest into a tree of descriptions. A Netflix list of two titles prints `ul` followed by `Idli,Dosa`, representing a parent holding two child items. The `children` array length matches the number of labels passed in. Data flows downward through arguments, so the child never reaches into the parent's local variables.
 
 Avoid having a child component import a private list directly from the parent file instead of receiving `labels` as props. Doing so couples the child to that single parent and forces tests to set up hidden module state. Pass `labels` as props so the child stays reusable—`Line` can render either a Netflix title or a help label as long as it receives the text.
 
@@ -135,7 +135,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. One function.** Greeting is the idea to name first. Greeting takes props and returns an object whose text is Hello plus the name, which stands in for a paragraph on screen. A Netflix greeting for Asha prints p and then Hello Asha, so you can see the description without a browser. Change the name in your head to Ravi. The text should become Hello Ravi and the type should stay p. The comment in the file says concept-model, which means this is not the real React renderer. When you speak, keep props separate from the returned object.
-- **2. A tree.** One case you can retell is enough to show that you understand A tree. A parent component calls child components, and the return values nest into a tree of descriptions. A Netflix list of two titles prints ul and then Idli,Dosa, which is the parent holding two children. Count the children array. It should match the number of labels you passed in. Data goes down through arguments. The child does not reach into the parent's local variables. When you speak, keep the parent separate from the child.
+- **2. A tree.** One case you can retell is enough to show that you understand A tree. A parent component renders child components, and the return values nest into a tree of descriptions. A Netflix list of two titles prints ul and then Idli,Dosa, which is the parent holding two children. Count the children array. It should match the number of labels you passed in. Data goes down through arguments. The child does not reach into the parent's local variables. When you speak, keep the parent separate from the child.
 - **3. Same input.** Pure render is the idea to name first. A pure render means the same props produce the same description, with no hidden read of the clock or the network. A Netflix card for the title Wednesday should return that title every time those props are passed. Call the function twice with Asha. Both texts should be Hello Asha. React can skip work when it trusts this rule. A surprise write during render breaks that trust. When you speak, keep props separate from the description.
 - **4. How to say it.** One case you can retell is enough to show that you understand The sentence. The sentence is: a component is a function that takes input and returns a description of a piece of the screen. You can add that a Netflix title card is one such function, and a row is a parent of many cards. Say it once without the word HTML. If HTML is the whole answer, the definition is missing. Then mention the capital name and the tree if they ask how pieces fit. When you speak, keep function separate from description.
 - **5. Edge.** A component does not paint the screen by itself.
@@ -205,7 +205,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 6. What does the component tree mean?
 
 :::answer
-**Answer:** The component that calls another one is the parent, and the one that is called is the child.
+**Answer:** The component that renders another one is the parent, and the one it renders is the child.
 
 1. ShowList is the parent.
 2. Line is the child.
@@ -263,7 +263,7 @@ Name the edge as well. A network call during render can change the screen on eve
 :::qa
 How do you recognise a parent and a child?
 ---
-The direct answer is this. The component that calls another one is the parent, and the one that is called is the child. ShowList is the parent. A small Netflix scene makes the point concrete. Line is the child. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. The component that renders another one is the parent, and the one it renders is the child. ShowList is the parent. A small Netflix scene makes the point concrete. Line is the child. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. A child does not receive the parent's private variables directly. It matters because a later review gets stuck on this part. Both labels sit in the children array. If that part is missing, the happy path still sounds fine and the review fails later. When data must go down, send it through props.
 :::

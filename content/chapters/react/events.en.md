@@ -21,7 +21,7 @@ Never call `pay()` inside the JSX attribute, because curly braces evaluate their
 
 ### 1.1 The handler
 
-`onClick` expects a function, which React invokes with an event object when the user clicks. Our Paytm sample prints `narrowed:click:pay` for a click and `rejected` for a submit. Narrow on `event.type` before trusting `event.id`, because a different event type is not this button's action. While our model passes a plain object, real React passes a synthetic event with a matching `type` field. Keep the handler function distinct from the event object it receives.
+`onClick` expects a function, which React invokes with an event object when the user clicks. Our Paytm sample prints `narrowed:click:pay` for a click and `rejected` for a submit. Narrow on `event.type` before trusting the model's `event.id`, because a different event type is not this button's action. While our model passes a plain object with an invented `id`, real React passes a synthetic event with a `type` field and `currentTarget`, not `id`. Keep the handler function distinct from the event object it receives.
 
 Do not let a shared handler ignore `event.type` and proceed unconditionally. If the same function is reused across click and keyboard handlers, a non-click could still trigger a payment. Return early unless `event.type === "click"` so a click handler handles only clicks.
 
@@ -90,9 +90,9 @@ rejected
 
 ### 2.2 Take the amount now
 
-Read the event fields you need immediately at the top of the handler and store them in local variables before any `await`. A Paytm handler can copy `amount` (`50`) into a local variable first, then `await` a network request without losing track of it. While older React versions pooled and cleared events, copying fields upfront remains a clean habit. Notice our sample reads `event.amount` only after narrowing the type to `"submit"`.
+Copy the values you need into local variables at the top of the handler, before any `await`. In a real app the amount comes from state or `FormData`, not `event.amount`—that field is invented by our model, which reads it only after narrowing the type to `"submit"`. Copying upfront also avoids `event.currentTarget` being cleared after dispatch.
 
-Avoid awaiting a network call first and reading `event.amount` afterward. The event object represents a snapshot of the user's action, so extract `const amount = event.amount` at the top before awaiting so a Paytm pay call always sends the exact submitted amount.
+Avoid awaiting a network call first and reading form values afterward. Extract `const amount = amountState` (or read `FormData`) at the top before awaiting so a Paytm pay call always sends the exact submitted amount.
 
 ## 3. Connect to state
 

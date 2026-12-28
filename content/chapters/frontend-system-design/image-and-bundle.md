@@ -96,7 +96,7 @@ Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Team ha
 
 ### 3.1 Box
 
-Reserved space woh idea hai jiska naam pehle lena chahiye. Image box ko width aur height, ya aspect ratio, file aane se pehle do. Phir neeche ka text apni jagah rehta hai. Flipkart price ko neeche nahi kudna chahiye jab shoe photo aaye. Bina height ke CSS width box ko baad mein badhne deti hai. Galat ratio crop kar sakta hai. Yeh buy button ko hilane se behtar hai. Bolte waqt reserved box ko jump se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Reserved space woh idea hai jiska naam pehle lena chahiye. Image box ko width aur height, ya aspect ratio, file aane se pehle do. Phir neeche ka text apni jagah rehta hai. Flipkart price ko neeche nahi kudna chahiye jab shoe photo aaye. Height ya aspect ratio na ho to box baad mein badh sakta hai. Galat ratio crop kar sakta hai. Yeh buy button ko hilane se behtar hai. Bolte waqt reserved box ko jump se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Photo ki height nahi, isliye image load hote hi add button neeche sarak jaata hai. Layout ko box ka size nahi pata tha. Box pe aspect ratio set karo. Flipkart buy button photo load hote hue sthir rehna chahiye. Main box reserve karta hoon. File aane pe page nahi kudti.
 
@@ -128,7 +128,7 @@ Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Po
 voice: en-US
 line: A small screen gets a small file. The sample widths are a lesson. | Original har phone pe nahi jaata.
 line: The hero is eager. Images below are lazy. | Har image ko eager mark karna priority khatam kar deta hai.
-line: I reserve width and height so the text does not jump. | Sirf CSS width height baad mein aane deti hai.
+line: I reserve width and height so the text does not jump. | Height ya ratio na ho to box baad mein badh sakta hai.
 line: Checkout code stays off the product page. | Shared import split ko bekar kar sakta hai.
 line: A product photo alt is the product name. | File naam alt nahi hota.
 line: I would measure the built file. I do not invent a byte count. | Lesson bucket company ka CDN nahi hai.
@@ -140,7 +140,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 - **1. Size.** A sized file woh idea hai jiska naam pehle lena chahiye. Woh sabse chhoti file chuno jo us width pe sharp lage. Teen naam lesson buckets hain, kisi company ka CDN nahi. Flipkart img-400, img-800, aur img-1600 print karta hai. High density screen agla bucket chahe to theek hai. Use original camera file nahi chahiye. Kaho built file measure karoge. Byte count invent mat karo. Bolte waqt sized file ko original se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **2. Kab load karein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Eager, lazy, split kya hai. Eager hero ko ab load karta hai. Lazy neeche ki images ka intezar karta hai. Split code ko tab tak download nahi karta jab tak woh route na khule. Flipkart eager, lazy, aur split print karta hai. Sirf ek hero eager hona chahiye. Fold ke neeche gallery lazy hai. Widget image lazy hai chahe script baad mein aaye. Bolte waqt eager ko lazy se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **3. Layout aur bundle.** Reserved space woh idea hai jiska naam pehle lena chahiye. Image box ko width aur height, ya aspect ratio, file aane se pehle do. Phir neeche ka text apni jagah rehta hai. Flipkart price ko neeche nahi kudna chahiye jab shoe photo aaye. Bina height ke CSS width box ko baad mein badhne deti hai. Galat ratio crop kar sakta hai. Yeh buy button ko hilane se behtar hai. Bolte waqt reserved box ko jump se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **3. Layout aur bundle.** Reserved space woh idea hai jiska naam pehle lena chahiye. Image box ko width aur height, ya aspect ratio, file aane se pehle do. Phir neeche ka text apni jagah rehta hai. Flipkart price ko neeche nahi kudna chahiye jab shoe photo aaye. Height ya aspect ratio na ho to box baad mein badh sakta hai. Galat ratio crop kar sakta hai. Yeh buy button ko hilane se behtar hai. Bolte waqt reserved box ko jump se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Size ka rule kaho, eager versus lazy kaho, aur kaho kaun sa code apne route ka intezar karta hai. Agar jump poochein to reserved box ka zikr karo. Flipkart ki do files width label aur load label cover karti hain. Agar woh naam poochein to product photo ka alt jod do. Company ka byte size quote mat karo. Bolte waqt rule ko byte count se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **5. Edge.** Lesson width ko company CDN fact mat banao.
 
@@ -179,7 +179,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. Text apni jagah rehta hai.
 3. Ratio galat ho to image kat sakti hai, jump nahi.
 
-**Edges:** Sirf CSS width se height baad mein aati hai.
+**Edges:** Height ya ratio na ho to box baad mein badh sakta hai.
 :::
 
 4. Route split bundle se kya hatata hai?
@@ -188,7 +188,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Jawab:** Split doosre route ka code tab lata hai jab woh route khule. Product page checkout ka script shuru mein nahi leti.
 
 1. route split print hota hai.
-2. Shared code sirf woh hai jo har page use kare.
+2. Shared code woh hai jo kai routes use karein; use chhota rakho.
 3. Image split se alag faisla hai.
 
 **Edges:** Shared import split ko bekar kar deta hai.
@@ -245,13 +245,13 @@ Image aane pe page kyun neeche kudti hai?
 ---
 Seedha jawab yeh hai. Agar box ka size pehle se na ho to image aate hi neeche ka text hilta hai. Width aur height jagah rok ke rakhte hain. Box pehle se height leta hai. Flipkart jaisa chhota scene yeh point pakad leta hai. Text apni jagah rehta hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Sirf CSS width se height baad mein aati hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Ratio galat ho to image kat sakti hai, jump nahi. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab image lagao, aspect ratio pehle do.
+Edge bhi bolo. Height ya ratio na ho to box baad mein badh sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Ratio galat ho to image kat sakti hai, jump nahi. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab image lagao, aspect ratio pehle do.
 :::
 
 :::qa
 Product page ko checkout code kyun nahi chahiye?
 ---
-Seedha jawab yeh hai. Split doosre route ka code tab lata hai jab woh route khule. Product page checkout ka script shuru mein nahi leti. route split print hota hai. Flipkart jaisa chhota scene yeh point pakad leta hai. Shared code sirf woh hai jo har page use kare. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Split doosre route ka code tab lata hai jab woh route khule. Product page checkout ka script shuru mein nahi leti. route split print hota hai. Flipkart jaisa chhota scene yeh point pakad leta hai. Shared code woh hai jo kai routes use karein; use chhota rakho. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Shared import split ko bekar kar deta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Image split se alag faisla hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab code ek route ka ho, use wahan rakho.
 :::

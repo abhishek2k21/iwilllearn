@@ -14,7 +14,7 @@ interview:
 
 ## Why it matters
 
-Locator test method mein pada ho to button ka ek id har test ko tod deta hai. Token git mein chala jaaye to history us line ko commit ke baad bhi rakhti hai. Interviewer chaar folders poochta hai: pages, tests, data, aur config. Asli job mein secret config mein rehta hai, repo ke test class mein nahi, aur `LoginTest` sirf `page.signIn("Meera")` call karta hai. Ek change ek folder chhue, do nahi.
+Locator test method mein pada ho to button ka ek id har test ko tod deta hai. Token git mein chala jaaye to history us line ko commit ke baad bhi rakhti hai. Interviewer chaar folders poochta hai: pages, tests, data, aur config. Asli job mein secret environment variable mein rehta hai, test class ya commit hui config file mein nahi, aur `LoginTest` sirf `page.signIn("Meera")` call karta hai. Ek change ek folder chhue, do nahi.
 
 ## Definition
 
@@ -37,13 +37,13 @@ src/test/resources/data/names.csv
 src/test/resources/config/local.properties
 ```
 
-`pages` aur `tests` Java hain, isliye `src/test/java` ke andar hain. `data` aur `config` text hain, isliye `src/test/resources` ke andar hain. Test classpath resources ko padh sakti hai. Java folder resources ko compile nahi karta. Dono ko ek directory mein daal doge to csv bhi class ki tarah treat hone lagegi, aur url properties compile ke beech kho jaayegi.
+`pages` aur `tests` Java hain, isliye `src/test/java` ke andar hain. `data` aur `config` text hain, isliye `src/test/resources` ke andar hain. Test classpath resources ko padh sakti hai. Java folder resources ko compile nahi karta. Resources ko Java folder mein daal doge to Maven unhe classpath par copy nahi karega, isliye csv aur properties runtime par nahi milengi.
 
 ### Locator pages mein rehta hai
 
 `LoginPage` fields mein `By.id("name")` aur `By.id("login-button")` rakhti hai. `signIn` un par `sendKeys` aur `click` chalata hai. `shownName` `getText` lautaata hai. Test yeh teeno `By` nahi dekhta. `LoginTest` page banata hai, `signIn("Meera")` call karta hai, aur `assertEquals("Meera", page.shownName())` chalata hai. Id badle to `LoginPage` ki ek field badalti hai. `LoginTest` tab tak nahi badalta jab tak expected naam na badle.
 
-`shownName` page par isliye hai taaki test `By.id("name")` dobara na likhe. Agar assert ke andar locator aa jaaye to pages ka folder adhoora reh jaata hai. Review mein `tests` ke andar `By.id` dikhe to ruk jao. Woh line galat folder mein hai.
+`shownName` alag `By.id("shown-name")` text element padhta hai, `name` input nahi, kyunki input par `getText` khaali aata hai. Woh page par isliye hai taaki test woh `By` dobara na likhe. Agar assert ke andar locator aa jaaye to pages ka folder adhoora reh jaata hai. Review mein `tests` ke andar `By.id` dikhe to ruk jao. Woh line galat folder mein hai.
 
 ### Data aur config alag sawal hain
 
@@ -81,23 +81,25 @@ public class LoginPage {
     private final WebDriver driver;
     private final By nameField = By.id("name");
     private final By loginButton = By.id("login-button");
+    private final By shownName = By.id("shown-name");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
     }
 
     public void signIn(String who) {
+        driver.findElement(nameField).clear();
         driver.findElement(nameField).sendKeys(who);
         driver.findElement(loginButton).click();
     }
 
     public String shownName() {
-        return driver.findElement(nameField).getText();
+        return driver.findElement(shownName).getText();
     }
 }
 ```
 
-`LoginTest` tests folder ki class hai. Woh page object use karti hai.
+`LoginTest` tests folder ki class hai. Woh page object use karti hai. Setup (yahan nahi dikhaya) `driver` banata hai, login URL kholta hai, aur test ke baad quit karta hai, setup chapter ki tarah; uske bina `driver` null hai.
 
 ```java
 package tests;

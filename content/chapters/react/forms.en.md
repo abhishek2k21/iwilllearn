@@ -90,7 +90,7 @@ ok:Asha
 
 Attach `onSubmit` to the `<form>` element, call `preventDefault()`, and then run your trim check. Both pressing Enter and clicking the submit button hit that single handler, preventing an IRCTC booking form from reloading the page and wiping the typed name.
 
-Never put `preventDefault()` only on the button's `onClick` handler. Pressing Enter submits the `<form>` directly without necessarily firing the button's click handler—always handle `onSubmit` on the form itself so Enter and the button share one safe path.
+Do not rely on `preventDefault()` only on the button's `onClick` handler: it stops that click's submission, but other paths (such as `requestSubmit()` or a form with no default button) bypass it. Always handle `onSubmit` on the form itself so Enter, the button, and programmatic submits share one safe path.
 
 ## 3. Errors
 
@@ -191,7 +191,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. preventDefault is called first.
 3. Then trim and the empty check run.
 
-**Edges:** Stopping it only on a button click sometimes misses the form.
+**Edges:** Stopping it only on a button click misses other submit paths.
 :::
 
 5. Where should one field's error show?
@@ -253,7 +253,7 @@ How do you stop submit from reloading?
 ---
 The direct answer is this. A form's default is a reload, and preventDefault lets your state-based submit run instead. The onSubmit handler receives the event. A small IRCTC scene makes the point concrete. preventDefault is called first. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. Stopping it only on a button click sometimes misses the form. It matters because a later review gets stuck on this part. Then trim and the empty check run. If that part is missing, the happy path still sounds fine and the review fails later. When Enter is pressed, keep preventDefault on the form onSubmit.
+Name the edge as well. Stopping it only on a button click misses other submit paths. It matters because a later review gets stuck on this part. Then trim and the empty check run. If that part is missing, the happy path still sounds fine and the review fails later. When Enter is pressed, keep preventDefault on the form onSubmit.
 :::
 
 :::qa

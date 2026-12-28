@@ -7,8 +7,8 @@ description: "map har item ka element banata hai. key stable id honi chahiye, in
 tags: [react, list, key, map]
 interview:
   prompt: "A reorderable todo list loses checkbox state and input text when items move, because keys are array indexes. In 90 seconds: how do keys drive reconciliation, and when is index acceptable?"
-  junior: "We map over array and give key as index or id. Key helps React identify items, so list updates correctly when items are added or removed."
-  senior: "Keys tell React which item is which across renders, so state follows the item, not the position. Index keys break that identity on reorder or delete: state sticks to the slot and lands on the wrong row. I use stable server ids, never random values, which remount everything each render. Index is acceptable only for a static list that never reorders, filters, or holds per-row state."
+  junior: "We map over the array and give each row a stable id as key. Key helps React identify items, so state stays with the right row when items move."
+  senior: "Keys tell React which item is which across renders, so state follows the item, not the position. Index keys break that identity on reorder or delete: state sticks to the slot and lands on the wrong row. I use stable server ids, never random values, which remount everything each render. Index is acceptable only for a static or append-only list that never reorders, filters, or deletes from the middle."
 ---
 
 ## Introduction
@@ -21,7 +21,7 @@ Aisi list mein kabhi array index ko `key` mat banao jo sort, filter ya reorder h
 
 ### 1.1 Ek array
 
-`.map()` array par chalta hai aur UI descriptions ki ek nayi array return karta hai—har item ke liye ek—jise React children ki tarah render karta hai. Flipkart `a:Idli,b:Dosa` aur phir `b:Dosa,a:Idli` print karta hai, yani identity product ke saath chalti hai. Mapped list ke bahar phir bhi ek single parent element chahiye. Asli JSX mein yeh `items.map((item) => <Row key={item.id} name={item.name} />)` jaisa dikhta hai, jahan raw data array aur mapped element array alag-alag rehte hain.
+`.map()` array par chalta hai aur UI descriptions ki ek nayi array return karta hai—har item ke liye ek—jise React children ki tarah render karta hai. Flipkart `a:Idli,b:Dosa` aur phir `b:Dosa,a:Idli` print karta hai, yani identity product ke saath chalti hai. Mapped array parent ya fragment ke andar reh sakta hai, ya seedha array ke roop mein return ho sakta hai—dono mein keys chahiye. Asli JSX mein yeh `items.map((item) => <Row key={item.id} name={item.name} />)` jaisa dikhta hai, jahan raw data array aur mapped element array alag-alag rehte hain.
 
 `.map()` ko side effects ke liye—jaise kisi bahar ke array mein push karna aur return value ignore karna—kabhi use mat karo. `.map()` nayi array banane ke liye hai (render ke bahar side effects ke liye `forEach` hota hai), isliye `.map()` callback se hamesha har row ka element return karo.
 
@@ -55,13 +55,13 @@ Parent function ke andar har product ki quantity yaad rakhne ke liye `.map()` ke
 
 ### 2.1 Id key
 
-Stable key woh ID hai jo item ki position badalne par bhi wahi rehti hai, taaki React us row ki state bacha sake. Flipkart ka stable sample `b:Dosa` ko aage laata hai aur uski key `b` hi rehti hai. Keys loop counter se nahi balki data se aani chahiye (jaise `item.id`), aur unhe sirf siblings ke beech unique hona hota hai—do alag lists apni-apni IDs use kar sakti hain.
+Stable key woh ID hai jo item ki position badalne par bhi wahi rehti hai, taaki React us row ki state bacha sake. Flipkart ka stable sample `b:Dosa` ko aage laata hai aur uski key `b` hi rehti hai. Keys loop counter se nahi balki data se aani chahiye (jaise `item.id`), aur unhe sirf siblings ke beech unique hona hota hai—do alag lists apni-apni IDs use kar sakti hain. Keys string mein badal jaati hain, isliye `1` aur `"1"` takraate hain, aur identity key plus element type hai: same key, alag type matlab remount.
 
 `item.name` ko key mat banao, kyunki duplicate naamon se takrav hota hai—do `Dosa` items ya `Case` naam ki do Flipkart rows par React warning dega aur galat row reuse kar sakta hai. Hamesha siblings mein unique aur stable ID chuno, jaise SKU ya database ID.
 
 ### 2.2 Index key
 
-Array index ko key banane ka matlab hai ki React ko lagta hai position `0` par jo bhi item hai woh data reorder hone ke baad bhi wahi item hai. Hamara Flipkart index sample `0:Idli,1:Dosa` aur phir `0:Dosa,1:Idli` print karta hai: position `0` ka product badal gaya. Agar sort karne ke baad bhi pehli row par likhi quantity pehli row par hi atki rahe, to key index par lagi thi. Index keys sirf un static ya append-only lists ke liye rakho jinmein rows ki koi local state na ho.
+Array index ko key banane ka matlab hai ki React ko lagta hai position `0` par jo bhi item hai woh data reorder hone ke baad bhi wahi item hai. Hamara Flipkart index sample `0:Idli,1:Dosa` aur phir `0:Dosa,1:Idli` print karta hai: position `0` ka product badal gaya. Agar sort karne ke baad bhi pehli row par likhi quantity pehli row par hi atki rahe, to key index par lagi thi. Index keys sirf un static ya append-only lists ke liye rakho jo kabhi reorder, filter, ya beech se delete na hon.
 
 Code review mein kisi tutorial se copy kiye gaye `key={index}` par dhyan rakho jo sortable cart par chhoot gaya ho. Kyunki tutorial ki list kabhi reorder nahi hui, bug chhupa raha—list mein sorting, filtering ya deleting aane se pehle `index` ko `item.id` se badal do.
 
@@ -89,7 +89,7 @@ console.log(line([items[1], items[0]]));
 
 ### 3.1 Random
 
-Unstable key har render par badal jaati hai bhale hi item na badla ho, jisse React purani row tod kar har baar nayi row banata hai. Agar row ke andar Flipkart search box ki key `Math.random()` ho, to har keystroke par likha hua text gayab ho jayega. Same item ke liye key har render par bilkul same rehni chahiye—`Math.random()` aur `Date.now()` unstable hain, jabki API se aayi ID stable hoti hai.
+Unstable key har render par badal jaati hai bhale hi item na badla ho, jisse React purani row tod kar har baar nayi row banata hai. `Math.random()` key wali Flipkart row har render par remount hogi, local state, uncontrolled input text aur focus kho degi (parent ke paas rakhi controlled value bachegi, DOM node nahi). Same item ke liye key har render par bilkul same rehni chahiye—`Math.random()` aur `Date.now()` unstable hain, jabki API se aayi ID stable hoti hai.
 
 Sirf missing-key console warning chup karane ke liye `key={Math.random()}` kabhi mat lagao. Warning to chali jayegi lekin usse kahin zyada kharab state-loss bugs shuru ho jayenge—data ko ek asli ID do aur wahi use karo.
 
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Summary
 
-- **1. map.** map woh idea hai jiska naam pehle lena chahiye. map array pe chalta hai aur descriptions ki nayi array return karta hai, ek per item, jise React children maanti hai. Flipkart a:Idli,b:Dosa aur phir b:Dosa,a:Idli print karta hai, identity product ke saath gayi. Parent ek element hai. Children mapped array hain. List ke gird phir bhi ek parent chahiye. Yeh file concept-model hai. Asli JSX aisi dikhti hai: items.map((item) => <Row key={item.id} name={item.name} />). Bolte waqt data array ko element array se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **1. map.** map woh idea hai jiska naam pehle lena chahiye. map array pe chalta hai aur descriptions ki nayi array return karta hai, ek per item, jise React children maanti hai. Flipkart a:Idli,b:Dosa aur phir b:Dosa,a:Idli print karta hai, identity product ke saath gayi. Mapped array parent ya fragment mein reh sakta hai, ya keys ke saath seedha array return ho sakta hai. Yeh file concept-model hai. Asli JSX aisi dikhti hai: items.map((item) => <Row key={item.id} name={item.name} />). Bolte waqt data array ko element array se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **2. Stable key.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A stable key kya hai. Stable key woh id hai jo item ke hilne pe nahi badalti, taaki React us row ki state rakh sake. Flipkart ka stable print b:Dosa ko aage le jaata hai aur id phir bhi b hai. key data se aani chahiye, jaise item.id, loop counter se nahi. Keys siblings mein unique honi chahiye, poori app mein nahi. Do lists apni apni ids use kar sakti hain. Bolte waqt item.id ko index se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Kharab keys.** Unstable key woh idea hai jiska naam pehle lena chahiye. Unstable key tab bhi badalti hai jab item na badla ho, isliye React row ko hata kar doosri bana deti hai. Row ke andar Flipkart search box apna typed text kho dega agar key Math.random() ho. key agle render pe same item ke liye wahi string honi chahiye. Math.random aur Date.now unstable hain. API ki id stable hai. Bolte waqt stable id ko random key se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Khaali list.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Empty kya hai. Khaali list successful response hai jisme zero items hon. Yeh loading state nahi aur error nahi. Jo Flipkart filter kuch match na kare use no products kehna chahiye, spinner nahi, aur network failed bhi nahi. Pehle status dekho. Agar status loading ho, length mat dekho. Agar status ready ho aur length 0 ho, empty dikhao. Khaali array ka map kuch render nahi karta. Message condition se jodte ho. Bolte waqt loading ko empty se alag rakho, kyunki yeh dono ek cheez nahi hote.

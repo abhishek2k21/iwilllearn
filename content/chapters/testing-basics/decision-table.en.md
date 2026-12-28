@@ -127,9 +127,9 @@ For an unknown user, a right password and a wrong password both deny. The action
 :::
 
 :::qa
-Which two refund rows does the model print?
+Which two refund rows does the table show first?
 ---
-It prints refund for paid and not shipped. It prints deny for paid and shipped. Unpaid is also deny, but that third row stays on the paper and does not print in this run. Drop it and an unpaid order can look like a refund.
+The table shows refund for paid and not shipped, and deny for paid and shipped. Unpaid is also deny, and that third row stays on the table too. Drop it and an unpaid order can look like a refund.
 :::
 
 :::qa

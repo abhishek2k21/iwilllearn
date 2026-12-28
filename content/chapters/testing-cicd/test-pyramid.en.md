@@ -38,7 +38,7 @@ A UI check drives the screen. That is the most expensive time, because a window,
 
 ### 70 is not a quota
 
-If someone treats 70 as a quota and deletes API checks so the unit share grows, the shape looks won and the suite gets weaker. A bug where two parts meet does not show in a unit check. That is why the API share sits in the middle. The picture is not a quota you complete by chasing a number. 60, 30, 10 is still a fair picture when the UI is the smallest share and unit is the largest. Warn is for the case when the UI is 70 and unit is 10. That means the slow share got large. You do not match 70 to a company's dashboard. You say the shape, not a measured percent. No suite on this page runs enough checks to measure 70. The program prints the numbers and adds the word lesson.
+If someone treats 70 as a quota and deletes API checks so the unit share grows, the shape looks won and the suite gets weaker. A bug where two parts meet does not show in a unit check. That is why the API share sits in the middle. The picture is not a quota you complete by chasing a number. 60, 30, 10 is still a fair picture when the UI is the smallest share and unit is the largest. Warn is for the case when the UI is 70 and unit is 10. That means the slow share got large. You do not match 70 to a company's dashboard. You say the shape, not a measured percent. No suite on this page runs enough checks to measure 70. The sample lists the numbers with the word lesson.
 
 | | Unit | API | UI |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ warn is for ui 70 and unit 10. In the lesson shape ui is 10 and unit is 70, so t
 ## Common mistakes
 
 - Calling 70, 20, 10 a law or a company's target.
-- Making UI checks the largest share. The program says `warn` on that pair.
+- Making UI checks the largest share. The sample says `warn` on that pair.
 - Turning every API check into a UI check. The screen is slow.
 - Leaving unit at zero and trusting only the screen.
 - Dropping the word lesson. The number alone looks like a measurement.
@@ -108,7 +108,7 @@ A UI check drives the screen, so the time of a window and a click shows up. A un
 :::qa
 What does the test pyramid say?
 ---
-Most checks are small and fast, fewer checks go through the API, and the fewest checks drive the UI. In this lesson the picture is unit 70, api 20, ui 10, with the word lesson. This is not a law and it is not a measured mix from a company. When UI is 70 and unit is 10, the program says warn.
+Most checks are small and fast, fewer checks go through the API, and the fewest checks drive the UI. In this lesson the picture is unit 70, api 20, ui 10, with the word lesson. This is not a law and it is not a measured mix from a company. When UI is 70 and unit is 10, the sample says warn.
 :::
 
 :::qa

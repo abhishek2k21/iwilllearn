@@ -121,7 +121,7 @@ The title names the behaviour, such as the cart line shows size S. The steps are
 :::qa
 Why is an expected result of works weak?
 ---
-Two people take two meanings from works. One calls the home screen works. Another calls the button works. Size M can look like works to someone. Cart line shows size S means one thing. That is why the model prints weak on works, even when the title and the steps are filled.
+Two people take two meanings from works. One calls the home screen works. Another calls the button works. Size M can look like works to someone. Cart line shows size S means one thing. That is why the case is weak on works, even when the title and the steps are filled.
 :::
 
 :::qa

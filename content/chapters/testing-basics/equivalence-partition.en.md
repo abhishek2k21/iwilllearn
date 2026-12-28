@@ -38,7 +38,7 @@ Notice there are two separate invalid classes because the failure reasons differ
 
 ### When one class splits
 
-Whenever a second rule hides inside an existing class, that class has to split. Suppose fees from `1` to `100` are valid, but any fee above `80` requires an extra confirmation step. Now `1` to `79` and `80` to `100` are treated differently by the system, so they become two separate valid classes with two separate representatives. Always base these splits on actual requirements rather than guesses—if the requirement never mentions an extra confirmation, one valid class is enough.
+Whenever a second rule hides inside an existing class, that class has to split. Suppose fees from `1` to `100` are valid, but any fee above `80` requires an extra confirmation step. Now `1` to `80` and `81` to `100` are treated differently by the system, so they become two separate valid classes with two separate representatives. Always base these splits on actual requirements rather than guesses—if the requirement never mentions an extra confirmation, one valid class is enough.
 
 Boundary values and equivalence classes are not two names for the same thing, and both belong in a solid test suite. A boundary value proves the comparison sign at the edge (`1` and `100`), while a class representative (`40`) covers the middle of the set in a single run. Testing only edges can miss a rule hidden in the middle, and testing only `40` can miss an off-by-one bug at the edge.
 

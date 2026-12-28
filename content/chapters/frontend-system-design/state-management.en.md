@@ -53,7 +53,7 @@ context
 
 Give the picture a name before you touch the tools. The name is URL state. URL state is for a value you want to share or keep across refresh, such as a city. It is not for a panel or a secret. An Uber city link can reopen the same area. The query is visible in history and in logs. Do not put a token there. A pickup id can be in the URL if support needs the link. The fare still comes from the server. When you speak, keep the URL separate from memory.
 
-Say the trap out loud so you can hear it. The access token is stored in the query so refresh keeps the session. The query is copied into logs, chats, and history. Keep the session in a safe cookie or memory. Put only a public city in the URL. An Uber link can name a city and must not carry a token. The URL holds shareable facts. It does not hold secrets.
+Say the trap out loud so you can hear it. The access token is stored in the query so refresh keeps the session. The query is copied into logs, chats, and history. Keep the session in an httpOnly cookie; memory alone loses it on reload. Put only a public city in the URL. An Uber link can name a city and must not carry a token. The URL holds shareable facts. It does not hold secrets.
 
 ## 2. Server or client
 

@@ -30,7 +30,7 @@ A performance test starts when the question is already written. The question has
 
 ### Load is the expected count
 
-Load means you hold the expected count steady. The expected count is the number you chose in the question. In this lesson that number is 100. You do not turn 100 into 500 in the middle of the run, because then the question changed. The error-rate limit in this lesson is under 1 percent. 100 and 1 percent are lesson numbers, not a measurement. They did not come from a company's traffic. You say them as a class assumption. When a team gives a real target, you change the number. Until then the label stays lesson. Load is the daily test because each day you want the same check: at the expected count, is the error rate inside the limit? A fast page that returns errors is not a load pass. If the time looks fine and the requests fail, the question was incomplete. That is why the count and the error rate sit on one line.
+Load means you hold the expected count steady. The expected count is the number you chose in the question. In this lesson that number is 100. You do not turn 100 into 500 in the middle of the run, because then the question changed. The error-rate limit in this lesson is under 1 percent. 100 and 1 percent are lesson numbers, not a measurement. They did not come from a company's traffic. You say them as a class assumption. When a team gives a real target, you change the number. Until then the label stays lesson. Load is the daily test because each day you want the same check: at the expected count, is the error rate inside the limit? A fast page that returns errors is not a load pass. If the time looks fine and the requests fail, the question was incomplete. That is why the count and the error rate sit on one line. The line is still incomplete without a time limit, such as a p95 budget, and a duration: slow-but-successful replies would pass an error-only line.
 
 ### Stress goes past the limit
 
@@ -126,5 +126,5 @@ Both are lesson numbers on this page. They were not measured from a company's tr
 :::qa
 Why does the load question include an error rate?
 ---
-A count alone does not say what pass means. A page can fail quickly and the time will look small. The error rate compares fails with requests. In this lesson the limit is under 1 percent, and that is a lesson number. Without a limit, fast stays a feeling, and a feeling changes for every reader.
+A count alone does not say what pass means. A page can fail quickly and the time will look small. The error rate compares fails with requests. In this lesson the limit is under 1 percent, and that is a lesson number. Without a limit, fast stays a feeling, and a feeling changes for every reader. A real pass line also needs a time limit, such as p95, or slow successes pass.
 :::

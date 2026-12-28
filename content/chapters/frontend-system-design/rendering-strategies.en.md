@@ -165,7 +165,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. A private dashboard is often CSR.
 3. For a public poster, CSR can leave the first paint empty.
 
-**Edges:** A search engine does not get a title from an empty shell.
+**Edges:** A crawler may render CSR content late; the shell can still carry a title.
 :::
 
 3. What is hydration?
@@ -189,7 +189,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 2. Today's row can be SSR per request.
 3. Both can hydrate in the browser.
 
-**Edges:** A static page can show an old list until a rebuild.
+**Edges:** A static page can show an old list until a rebuild or revalidation.
 :::
 
 5. What is the idea of streaming?
@@ -235,7 +235,7 @@ When is an empty shell acceptable?
 ---
 The direct answer is this. CSR builds HTML in the browser, so the first paint can be an empty shell when the data is private. csr prints html:empty. A small Netflix scene makes the point concrete. A private dashboard is often CSR. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. A search engine does not get a title from an empty shell. It matters because a later review gets stuck on this part. For a public poster, CSR can leave the first paint empty. If that part is missing, the happy path still sounds fine and the review fails later. When the page is after login, CSR can be a fit.
+Name the edge as well. A crawler may render CSR content late; the shell can still carry a title. It matters because a later review gets stuck on this part. For a public poster, CSR can leave the first paint empty. If that part is missing, the happy path still sounds fine and the review fails later. When the page is after login, CSR can be a fit.
 :::
 
 :::qa
@@ -251,7 +251,7 @@ How is build-time HTML different from request-time HTML?
 ---
 The direct answer is this. Static HTML is built once and stays the same for many people. SSR can be built on each request. A help article can be static. A small Netflix scene makes the point concrete. Today's row can be SSR per request. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
-Name the edge as well. A static page can show an old list until a rebuild. It matters because a later review gets stuck on this part. Both can hydrate in the browser. If that part is missing, the happy path still sounds fine and the review fails later. When the content changes rarely, keep it static.
+Name the edge as well. A static page can show an old list until a rebuild or revalidation. It matters because a later review gets stuck on this part. Both can hydrate in the browser. If that part is missing, the happy path still sounds fine and the review fails later. When the content changes rarely, keep it static.
 :::
 
 :::qa

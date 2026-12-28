@@ -90,7 +90,7 @@ ok:Asha
 
 `<form>` element par `onSubmit` lagao, `preventDefault()` call karo, aur phir apna trim check chalao. Enter dabana aur submit button click karna dono isi ek handler par aate hain, jisse IRCTC booking form page reload karke user ka likha naam nahi khota.
 
-`preventDefault()` sirf button ke `onClick` handler par mat lagao. Enter dabane par `<form>` seedha submit hota hai aur zaroori nahi ki button ka click handler chale—hamesha form ke `onSubmit` par handle karo taaki Enter aur button ek hi safe path use karein.
+`preventDefault()` sirf button ke `onClick` handler par bharosa mat karo: woh us click ka submission rokta hai, lekin doosre paths (jaise `requestSubmit()` ya bina default button wala form) use bypass kar dete hain. Hamesha form ke `onSubmit` par handle karo taaki Enter, button aur programmatic submit ek hi safe path use karein.
 
 ## 3. Errors
 
@@ -191,7 +191,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 2. preventDefault pehle call hota hai.
 3. Phir trim aur empty check hota hai.
 
-**Edges:** Button click pe rokna kabhi form ko nahi rokta.
+**Edges:** Button click pe rokna doosre submit paths ko nahi rokta.
 :::
 
 5. Ek field ki error kahan dikhe?
@@ -253,7 +253,7 @@ Submit reload ko kaise rokte hain?
 ---
 Seedha jawab yeh hai. Form ka default reload hai, preventDefault uske baad aapka state wala submit chalta hai. onSubmit handler event leta hai. IRCTC jaisa chhota scene yeh point pakad leta hai. preventDefault pehle call hota hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
-Edge bhi bolo. Button click pe rokna kabhi form ko nahi rokta. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Phir trim aur empty check hota hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab Enter dabे, form onSubmit pe preventDefault rakho.
+Edge bhi bolo. Button click pe rokna doosre submit paths ko nahi rokta. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Phir trim aur empty check hota hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab Enter dabे, form onSubmit pe preventDefault rakho.
 :::
 
 :::qa

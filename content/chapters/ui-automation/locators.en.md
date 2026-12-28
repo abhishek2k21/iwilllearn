@@ -42,11 +42,11 @@ When the id is missing, or the id is random, the next call is `By.cssSelector("[
 
 A short CSS selector names the element itself. A long CSS selector that counts every div on the way down is as weak as an absolute path. `div:nth-child(3)` changes when a banner appears above the form. The login button should not be an index. Order in a list is a different question. An index is fine when the check is about that order. Login is a fixed button, not the third item in a list.
 
-Text is the last choice. Take `By.linkText("Login")` when the product's promise is those words. The label `Login` can become `Sign in`. Two buttons can show the same word, such as `Submit` in two places. Copy changes, so text is last in the order. Try the id and data-test first. Do not start with text.
+Text is the last choice. `By.linkText("Login")` matches only a link (`<a>`), not a `<button>`; for button text use a short relative XPath such as `By.xpath("//button[normalize-space()='Login']")`. The label `Login` can become `Sign in`. Two buttons can show the same word, such as `Submit` in two places. Copy changes, so text is last in the order. Try the id and data-test first. Do not start with text.
 
 ### An absolute XPath breaks on an inserted div
 
-`By.xpath("/html/body/div[1]/div[2]/button")` writes the index of every child from the root. Each step is a slot. Insert one div in the middle and every later index shifts by one slot. The button still does the same job in the product. The XPath arrives at the old slot. That slot can now be a banner, or an empty wrapper. The path breaks. The button does not break. The browser tool often offers this long path. Copying it is easy, and tomorrow's failure is easy too.
+`By.xpath("/html/body/div[1]/div[2]/button")` writes the index of every child from the root. Each step is a slot. Insert one div as an earlier sibling on that path and the index at that level shifts by one slot. The button still does the same job in the product. The XPath arrives at the old slot. That slot can now be a banner, or an empty wrapper. The path breaks. The button does not break. The browser tool often offers this long path. Copying it is easy, and tomorrow's failure is easy too.
 
 A relative form can start with `//`. It does not name every parent from the root. Even then, `By.id` and `By.cssSelector` are shorter and clearer for an id and for data-test in this chapter. Do not ship the absolute path in a check. If a review shows `/html`, stop and ask for an id or for `data-test`. An indexed CSS selector should stop for the same reason. Both stand on a parent's slot, not on the element's name.
 
@@ -165,7 +165,7 @@ A stable id is the element's own name and does not break on a wrapper, so `By.id
 :::qa
 Why does an absolute XPath break when a new div appears?
 ---
-`By.xpath("/html/body/div[1]/div[2]/button")` writes the index of every child from the root. Insert one div in the middle and every later index shifts by one slot. The button stays, but the xpath walks to the old slot. If a review shows `/html`, ask for `By.id` or for a data-test `cssSelector`.
+`By.xpath("/html/body/div[1]/div[2]/button")` writes the index of every child from the root. Insert one div as an earlier sibling on that path and the index at that level shifts by one slot. The button stays, but the xpath walks to the old slot. If a review shows `/html`, ask for `By.id` or for a data-test `cssSelector`.
 :::
 
 :::qa

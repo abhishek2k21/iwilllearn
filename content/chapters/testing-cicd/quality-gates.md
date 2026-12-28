@@ -9,7 +9,7 @@ template: concept
 interview:
   prompt: "A pull request merges with the API suite skipped and breaks production. In 90 seconds: how does a quality gate work, and why is not-run not a pass?"
   junior: "Quality gate checks test coverage and code quality. If tests are skipped due to some issue, we can merge and run them later."
-  senior: "A gate is a chosen check wired to block merge: the required status must report success on the exact commit. Skipped or never-started is not pass, because the evidence the gate exists for was never produced. I keep gates few and fast, unit plus contract suites on every PR, heavier suites nightly, since a 40-minute gate teaches developers to bypass it. One failing required check blocks; overrides need a named approver and a follow-up ticket."
+  senior: "A gate is a chosen check wired to block merge: the required status must report success on the exact commit. Skipped or never-started is not pass, because the evidence the gate exists for was never produced, so I never let a skipped job count as the required success. I keep gates few and fast, unit plus contract suites on every PR, heavier suites nightly, since a 40-minute gate teaches developers to bypass it. One failing required check blocks; overrides need a named approver and a follow-up ticket."
 ---
 
 ## Why it matters
@@ -26,19 +26,19 @@ Chhota example: tests `fail` hon to line `block` hai. Tests `not-run` hon to bhi
 
 ### Gate ek chuna hua check padhta hai
 
-Gate har file nahi padhta. Woh woh check padhta hai jo aapne chuna, is lesson mein tests. Tests ka word `pass`, `fail`, ya `not-run` ho sakta hai. Gate in teen ko alag rakhta hai. Agar aap doosra check baad mein jodna chaaho, use alag rule chahiye. Is page pe sirf tests hain, taaki ek rule saaf dikhe. Merge ka matlab hai code ko agle hisse mein jaane dena. Gate us jaane ko rokta hai jab word pass na ho. Koi git server yahan nahi chal raha. Program sirf word print karta hai.
+Gate har file nahi padhta. Woh woh check padhta hai jo aapne chuna, is lesson mein tests. Tests ka word `pass`, `fail`, ya `not-run` ho sakta hai. Gate in teen ko alag rakhta hai. Agar aap doosra check baad mein jodna chaaho, use alag rule chahiye. Is page pe sirf tests hain, taaki ek rule saaf dikhe. Merge ka matlab hai code ko agle hisse mein jaane dena. Gate us jaane ko rokta hai jab word pass na ho. Koi git server yahan nahi chal raha. Yahan sirf word padha jaata hai.
 
 ### Fail block hai
 
-Tests `fail` hon to program `block` print karta hai. Wajah wahi hai jo stage mein thi: galat check ke baad aage badhna galat code ko aage le jaata hai. Gate stage se ek kadam aage hai. Stage pipeline rokta hai. Gate merge rokta hai. Dono ka idea same hai, jagah alag hai. Aap word `fail` se `block` dekhte ho. Fail ko warning mat banao jo merge hone de. Warning chhup jaati hai. Block rukta hai.
+Tests `fail` hon to gate ki line `block` hai. Wajah wahi hai jo stage mein thi: galat check ke baad aage badhna galat code ko aage le jaata hai. Gate stage se ek kadam aage hai. Stage pipeline rokta hai. Gate merge rokta hai. Dono ka idea same hai, jagah alag hai. Aap word `fail` se `block` dekhte ho. Fail ko warning mat banao jo merge hone de. Warning chhup jaati hai. Block rukta hai.
 
 ### Not-run pass nahi hai
 
-Tests `not-run` hon to bhi `block` hai. Yeh is chapter ka naya hissa hai. Not-run ka matlab check chala hi nahi. Report wale chapter mein ise skip kaha gaya tha. Gate ke liye skip aur not-run dono ka matlab yahi hai: result bana hi nahi. Result bina pass nahi hota. Isliye gate use pass nahi maanta. Sirf word `pass` line `pass` deta hai. Program doosri file pehle not-run pe `block` print karta hai, phir pass pe `pass`. Dono lines isliye hain taaki aap dekh sako ki block default hai aur pass ek khaas word hai. Khaali report, gayab job, ya skip, teeno not-run ki tarah padhe jaate hain is lesson mein. Unhe green mat likho.
+Tests `not-run` hon to bhi `block` hai. Yeh is chapter ka naya hissa hai. Not-run ka matlab check chala hi nahi. Report wale chapter mein ise skip kaha gaya tha. Gate ke liye skip aur not-run dono ka matlab yahi hai: result bana hi nahi. Result bina pass nahi hota. Isliye gate use pass nahi maanta. Sirf word `pass` line `pass` deta hai. Neeche wala sample not-run pe `block` aur sirf pass pe `pass` dikhata hai. Dono lines isliye hain taaki aap dekh sako ki block default hai aur pass ek khaas word hai. Khaali report, gayab job, ya skip, teeno not-run ki tarah padhe jaate hain is lesson mein. Unhe green mat likho.
 
 ### Ek fail kaafi hai
 
-Gate average nahi nikalta. Teen checks mein se do pass hon aur ek fail, to word pass nahi banta. Is lesson mein program ek hi check dikhata hai, tests, taaki rule saaf rahe. Wahi rule kai checks pe lagta hai: koi ek chosen check pass na ho, merge rukta hai. Khali string bhi pass nahi hai. `""` word `pass` ke barabar nahi. Not-run, skip, aur khali, teeno block hain. Report ka green count gate ko dhokha de sakta hai agar us count mein skip chhupa ho. Gate count nahi padhta. Gate word padhta hai. Word pass ke alawa sab block hai. Isliye doosra program do cases print karta hai, ek block aur ek pass, taaki aap dekh sako pass kitna patla rule hai. Koi server is word ko merge button se nahi jodta. Yeh page sirf rule hai.
+Gate average nahi nikalta. Teen checks mein se do pass hon aur ek fail, to word pass nahi banta. Is lesson mein sample ek hi check dikhata hai, tests, taaki rule saaf rahe. Wahi rule kai checks pe lagta hai: koi ek chosen check pass na ho, merge rukta hai. Khali string bhi pass nahi hai. `""` word `pass` ke barabar nahi. Not-run, skip, aur khali, teeno block hain. Report ka green count gate ko dhokha de sakta hai agar us count mein skip chhupa ho. Gate count nahi padhta. Gate word padhta hai. Word pass ke alawa sab block hai. Isliye sample dono cases dikhata hai, block aur pass, taaki aap dekh sako pass kitna patla rule hai. Koi server is word ko merge button se nahi jodta. Yeh page sirf rule hai.
 
 | | Pass | Fail | Not-run |
 | --- | --- | --- | --- |
@@ -107,13 +107,13 @@ Skip ka matlab check chala nahi, report wale chapter ki tarah. Result bana hi na
 :::qa
 Quality gate kya karta hai?
 ---
-Quality gate merge rokta hai jab chuna hua check pass na ho. Is lesson mein woh check tests hai. Fail pe block hai, not-run pe bhi block hai, aur sirf word pass pe pass hai. Koi merge server is page pe nahi chal raha. Aap fixed strings se rule dikhate ho.
+Quality gate merge rokta hai jab chuna hua check pass na ho. Is lesson mein woh check tests hai. Fail pe block hai, not-run pe bhi block hai, aur sirf word pass pe pass hai. Koi merge server is page pe nahi chal raha. Sample lines rule dikhati hain.
 :::
 
 :::qa
 Not-run pass kyun nahi hai?
 ---
-Not-run ka matlab check chala hi nahi. Result bana hi nahi, isliye use sahi nahi keh sakte. Report mein ise skip bhi kehte hain. Gate ke liye dono ka matlab same hai: pass nahi. Program pehli line block print karta hai jab word not-run ho. Green count is baat ko chhupa sakta hai, gate nahi chhupata.
+Not-run ka matlab check chala hi nahi. Result bana hi nahi, isliye use sahi nahi keh sakte. Report mein ise skip bhi kehte hain. Gate ke liye dono ka matlab same hai: pass nahi. Sample ki line block hai jab word not-run ho. Green count is baat ko chhupa sakta hai, gate nahi chhupata.
 :::
 
 :::qa
@@ -125,5 +125,5 @@ Stage pipeline rokta hai jab suite fail ho. Gate merge rokta hai jab chuna hua c
 :::qa
 Sirf pass hi gate kyun kholta hai?
 ---
-Pass ka matlab chuna hua check chala aur sahi nikla. Fail galat result hai. Not-run missing result hai. Teeno mein se sirf pass merge ko jaane de sakta hai, is lesson mein. Program do lines dikhata hai: not-run pe block, pass pe pass. Koi company pipeline yahan merge nahi kar rahi.
+Pass ka matlab chuna hua check chala aur sahi nikla. Fail galat result hai. Not-run missing result hai. Teeno mein se sirf pass merge ko jaane de sakta hai, is lesson mein. Sample lines dikhata hai: not-run pe block, pass pe pass. Koi company pipeline yahan merge nahi kar rahi.
 :::

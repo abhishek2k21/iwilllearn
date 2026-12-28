@@ -93,10 +93,10 @@ addsToFour: pass
 
 Sample mein `addsZero` pehle hai. Phir bhi pass hai, kyunki usne `addsToFour` ka result nahi padha. `addsToFour` bhi pass hai. Order ulta ho to bhi dono facts apne assert pe khade rehte hain. Yeh kisi company ki test report nahi hai.
 
-Khud try karo. `addsZero` ke andar `addsToFour` ka result padhne ke liye ek shared field laga do. Order badalne pe kya bigadta hai?
+Khud try karo. `addsZero` ke andar `addsToFour` ka result padhne ke liye ek field laga do. Instance field ho ya `static` field, kya bigadta hai?
 
 :::answer
-Field tabhi set hoti hai jab addsToFour pehle chale. addsZero pehle chale to field khali ya purani rehti hai aur assert galat number se compare karta hai. Alag method ka fayda tab hai jab har method apne numbers khud rakhe. JUnit har test pe naya object isliye banata hai taaki field share na ho.
+Instance field value kabhi laati hi nahi: JUnit har test pe naya object banata hai, isliye addsZero ko har order mein default 0 milta hai. Static field value laati hai, par tab addsZero sirf tab pass hota hai jab addsToFour pehle chale. Dono haal mein har test apne numbers khud rakhe.
 :::
 
 ## Common mistakes
@@ -128,7 +128,7 @@ Report ek hi method ka naam dikhati hai. Doosra assert chalta hi nahi, kyunki pe
 2. `pom.xml` mein `junit-jupiter` ka version `5.11.4` kyun likhte hain?
 
 :::answer
-Version pin karne se aaj aur kal same API milti hai. junit-jupiter aggregator API, engine, aur params laata hai. Scope test hai, taaki yeh code production jar mein na jaaye. Version khali ho to build kisi aur release pe chal sakti hai. @Test usi API se aata hai.
+Version pin karne se aaj aur kal same API milti hai. junit-jupiter aggregator API, engine, aur params laata hai. Scope test hai, taaki yeh code production jar mein na jaaye. Version na ho to build fail hoti hai, jab tak parent ya BOM use manage na kare, isliye version yahan likha hai. @Test usi API se aata hai.
 :::
 
 ## Interview Q&A

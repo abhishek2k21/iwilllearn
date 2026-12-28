@@ -3,17 +3,17 @@ title: "Accessibility in design"
 slug: accessibility-in-design
 section: frontend-system-design
 code: js
-description: "The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology, with a role, a name, and a state. A button has a name. A div is not a button. Tab skips what is hidden. Error text is separate from colour. The focus ring stays."
+description: "The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology, where controls expose role, name, and state. A button has a name. A div is not a button. Tab skips what is hidden. Error text is separate from colour. The focus ring stays."
 tags: [a11y, focus, label, keyboard]
 interview:
   prompt: "Your checkout modal looks fine but screen-reader and keyboard users cannot complete payment. In 90 seconds: how do you design roles, names, focus order, and announcements so the flow works without a mouse?"
   junior: "We will add aria-labels everywhere and make sure tab works. Buttons will have text, and we will test with keyboard once before release."
-  senior: "I start with native elements so role and keyboard behavior come free, then give every control an accessible name and trap focus inside the modal, returning it to the opener on close. Status changes go to an aria-live region instead of moving focus. Trade-off: custom widgets cost far more than native ones, so I audit the full tab order and require zero keyboard traps before shipping."
+  senior: "I start with native elements so role and keyboard behavior come free, then give every control an accessible name and contain focus inside the modal, returning it to the opener on close. Status changes go to an aria-live region instead of moving focus. Trade-off: custom widgets cost far more than native ones, so I audit the full tab order and require zero unintended keyboard traps, with Escape always exiting, before shipping."
 ---
 
 ## Introduction
 
-The accessibility tree is the idea to name first. The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Each node has a role, a name, and a state. An IRCTC search prints button:Search, nameless for an empty label, and rejected for a div. Tab order visits visible controls only. from, hidden, search becomes from,search. An error needs text, not only a red border. The focus ring stays so a keyboard user can see the position. When you speak, keep the role separate from the name.
+The accessibility tree is the idea to name first. The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Control nodes expose a role, a name, and state where they apply. An IRCTC search prints button:Search, nameless for an empty label, and rejected for a div. Tab order visits visible controls only. from, hidden, search becomes from,search. An error needs text, not only a red border. The focus ring stays so a keyboard user can see the position. When you speak, keep the role separate from the name.
 
 Retire this slip before it becomes a habit. Search is a div with a click handler and no name. The accessibility tree does not get a button role or a name, and the keyboard may never reach it. Use a button named Search, in tab order after the fields. IRCTC should reject a div that pretends to be Search. A control has a role and a name. A div with a click is not a button.
 
@@ -52,13 +52,13 @@ rejected
 
 Give the picture a name before you touch the tools. The name is A label. A label is the visible name of a field and it remains while the user types. A placeholder is only an example. IRCTC From and To should keep their labels after the user types a station. Tie the error text to the same field, not to a banner far away. Two fields must not share one name. When you speak, keep a label separate from a placeholder.
 
-Say the trap out loud so you can hear it. The only hint is the placeholder From, so it disappears when the user types. The name left at the moment the user needed to check it. Keep a label above the field. Use the placeholder only as an example. An IRCTC station field should still say From after the first letter. The label stays. The placeholder is not the name.
+Say the trap out loud so you can hear it. The only hint is the placeholder From, so it disappears when the user types. The name left at the moment the user needed to check it. Keep a label above the field. Use the placeholder only as an example. An IRCTC station field should still say From after the first letter. The label stays. Do not rely on the placeholder as the name.
 
 ## 2. Keyboard
 
 ### 2.1 Order
 
-One case you can retell is enough to show that you understand Tab order. Tab order is the sequence of visible controls. Hidden items are skipped. The sequence should match the visual top to bottom. IRCTC prints from,search, empty, and from,to,search. Do not use a positive tab index to force a clever order. Fix the source order. A dialog should trap tab until it closes, then return focus to the button that opened it. When you speak, keep visual order separate from tab order.
+One case you can retell is enough to show that you understand Tab order. Tab order is the sequence of visible controls. Hidden items are skipped. The sequence should match the visual top to bottom. IRCTC prints from,search, empty, and from,to,search. Do not use a positive tab index to force a clever order. Fix the source order. A modal dialog should contain tab until it closes, then return focus to the button that opened it. When you speak, keep visual order separate from tab order.
 
 Write the wrong move down, then replace it. The search button is first in the DOM and the fields come after, so tab hits Search too soon. The source order did not match the visual order. Put From, then To, then Search in the source. An IRCTC form should tab through the stations before the button. Tab follows the visual order. Hidden controls are skipped.
 
@@ -125,7 +125,7 @@ Shadowing means you hear a line and speak with it, a little behind the voice. Do
 
 :::speak
 voice: en-US
-line: The accessibility tree gives each control a role, a name, and a state. | A button without a name is nameless.
+line: The accessibility tree should give each control a role, a name, and a state. | A button without a name is nameless.
 line: A div with a click is not a button. | The keyboard does not reach that div.
 line: Tab follows the visual order and skips hidden items. | Do not fix the order with a positive tab index.
 line: The label stays while the user types. A placeholder does not. | From and To should have different names.
@@ -138,7 +138,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 ## Summary
 
 - **1. Role and name.** Role and name is the idea to name first. The role says what the control is. The name says what it does. A button named Search has both. A div does not. IRCTC prints button:Search, nameless, and rejected. An icon button still needs a name, even if the picture seems obvious. State, such as disabled or pressed, is the third part of the node. When you speak, keep the role separate from the name.
-- **2. Keyboard.** One case you can retell is enough to show that you understand Tab order. Tab order is the sequence of visible controls. Hidden items are skipped. The sequence should match the visual top to bottom. IRCTC prints from,search, empty, and from,to,search. Do not use a positive tab index to force a clever order. Fix the source order. A dialog should trap tab until it closes, then return focus to the button that opened it. When you speak, keep visual order separate from tab order.
+- **2. Keyboard.** One case you can retell is enough to show that you understand Tab order. Tab order is the sequence of visible controls. Hidden items are skipped. The sequence should match the visual top to bottom. IRCTC prints from,search, empty, and from,to,search. Do not use a positive tab index to force a clever order. Fix the source order. A modal dialog should contain tab until it closes, then return focus to the button that opened it. When you speak, keep visual order separate from tab order.
 - **3. Errors.** An error message is the idea to name first. An error message is text tied to the field. Colour can support it. Colour cannot be the only signal. IRCTC should say the station was not found, not only turn the box red. Move focus to the first error or announce it, so the user does not hunt. Do not put the only message in a placeholder. When you speak, keep text separate from colour.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Define the accessibility tree, say the tab order, and say errors are text. IRCTC's two files show the name and the tab sequence. Mention the focus ring if they ask what not to remove. Do not quote a company accessibility score. When you speak, keep the tree separate from a score.
 - **5. Edge.** A node without a name stays nameless.
@@ -148,7 +148,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 1. What is the accessibility tree?
 
 :::answer
-**Answer:** The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Each node has a role, a name, and a state.
+**Answer:** The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Control nodes expose a role, a name, and state where they apply.
 
 1. A button's role is button.
 2. The name is Search.
@@ -172,7 +172,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 3. Why is colour not enough for an error?
 
 :::answer
-**Answer:** Many people do not perceive colour. An error needs text that is tied to the field.
+**Answer:** Some people cannot tell some colours apart. An error needs text that is tied to the field.
 
 1. The text says what is wrong.
 2. The field stays linked to that text.
@@ -199,7 +199,7 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** A label is the field name and it stays visible while someone types. A placeholder disappears as soon as the user writes.
 
 1. The From field's label is From.
-2. A placeholder is an example, not the name.
+2. A placeholder is an example, not a reliable name.
 3. The button name is Search.
 
 **Edges:** Two fields with the same name are confusing.
@@ -226,7 +226,7 @@ Write one small file yourself today and run it. Print the labels for a Search bu
 :::qa
 What does a screen reader read instead of the raw DOM?
 ---
-The direct answer is this. The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Each node has a role, a name, and a state. A button's role is button. A small IRCTC scene makes the point concrete. The name is Search. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Control nodes expose a role, a name, and state where they apply. A button's role is button. A small IRCTC scene makes the point concrete. The name is Search. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. A node without a name stays nameless. It matters because a later review gets stuck on this part. Do not turn a div into a button. If that part is missing, the happy path still sounds fine and the review fails later. When you show a control, give it both a role and a name.
 :::
@@ -242,7 +242,7 @@ Name the edge as well. The user gets lost when visual order and tab order differ
 :::qa
 Why is a red border alone not the message?
 ---
-The direct answer is this. Many people do not perceive colour. An error needs text that is tied to the field. The text says what is wrong. A small IRCTC scene makes the point concrete. The field stays linked to that text. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. Some people cannot tell some colours apart. An error needs text that is tied to the field. The text says what is wrong. A small IRCTC scene makes the point concrete. The field stays linked to that text. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. A placeholder is not the error text. It matters because a later review gets stuck on this part. A red border alone is not enough. If that part is missing, the happy path still sounds fine and the review fails later. When the form fails, show a text error.
 :::
@@ -256,9 +256,9 @@ Name the edge as well. A custom control needs a ring you draw yourself. It matte
 :::
 
 :::qa
-Why is a placeholder not the name?
+Why is a placeholder not a reliable name?
 ---
-The direct answer is this. A label is the field name and it stays visible while someone types. A placeholder disappears as soon as the user writes. The From field's label is From. A small IRCTC scene makes the point concrete. A placeholder is an example, not the name. Stop there if the interviewer nods, and add the scene only when they ask for a case.
+The direct answer is this. A label is the field name and it stays visible while someone types. A placeholder disappears as soon as the user writes. The From field's label is From. A small IRCTC scene makes the point concrete. A placeholder is an example, not a reliable name. Stop there if the interviewer nods, and add the scene only when they ask for a case.
 
 Name the edge as well. Two fields with the same name are confusing. It matters because a later review gets stuck on this part. The button name is Search. If that part is missing, the happy path still sounds fine and the review fails later. When there is an input, show a label.
 :::

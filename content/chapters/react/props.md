@@ -15,13 +15,13 @@ interview:
 
 Props woh input object hai jo parent component ko deta hai, aur component un fields ko padh kar apna UI description banata hai. Swiggy dish card naam, price aur `veg` flag leta hai, aur hamara sample `Idli:40:veg` print karta hai. JSX mein `name="Idli"` `props.name` ban jaata hai, jabki number ke liye curly braces chahiye hote hain—jaise `price={40}`—taaki woh text na reh jaye. Child ko `props` ko read-only maanna chahiye, kyunki unhe badalna us parent ke liye problem khadi kar sakta hai jiske paas abhi bhi wahi object hai. Hamesha parent ki ownership aur child ke read-only view ko alag rakho.
 
-Agar price missing ho to child mein `props.price = 0` mat likho, kyunki isse parent ka shared object mutate ho jaata hai aur badlav child ke bahar bhi dikhne lagta hai. Uski jagah ek local variable mein value padho aur default wahin lagao, bina `props` par wapas likhe. Fallback sample pass kiye gaye object ko mutate kiye bina `Idli:0:no-note` print karta hai.
+Agar price missing ho to child mein `props.price = 0` mat likho: woh props object per-render snapshot hai (development mein frozen), isliye write na parent ko update karta hai na render trigger karta hai, aur agle render par gayab ho jaata hai. Props ke andar ke nested object ya array ko mutate karna leak hota hai, kyunki woh reference shared hai. Uski jagah ek local variable mein value padho aur default wahin lagao, bina `props` par wapas likhe. Fallback sample pass kiye gaye object ko mutate kiye bina `Idli:0:no-note` print karta hai.
 
 ## 1. Input object
 
 ### 1.1 Props padhna
 
-Child function ek single object leti hai, jise aam taur par `props` kehte hain, aur returned description mein uski fields use karti hai. `Idli` ka Swiggy card `veg` print karta hai aur `Omlette` ka `not-veg` kyunki flag alag hai; agar aap `Idli` ke liye `veg` ko `false` kar do to teesra hissa `not-veg` ban jayega. Yeh bilkul ek plain function ke input jaisa hai, aur jab bhi parent naye props bhejta hai React aapke component ko phir se call karta hai. `props` object ko uske andar ki individual fields se alag samjho.
+Child function ek single object leti hai, jise aam taur par `props` kehte hain, aur returned description mein uski fields use karti hai. `Idli` ka Swiggy card `veg` print karta hai aur `Omlette` ka `not-veg` kyunki flag alag hai; agar aap `Idli` ke liye `veg` ko `false` kar do to teesra hissa `not-veg` ban jayega. Yeh bilkul ek plain function ke input jaisa hai, aur parent ke render hone par React aapke component ko phir se call karta hai—props unchanged hon tab bhi, jab tak memoisation bail out na kare. `props` object ko uske andar ki individual fields se alag samjho.
 
 Component ko kabhi aise mat likho ki woh alag-alag positional arguments `(name, price)` expect kare, kyunki React hamesha ek hi `props` object pass karta hai. `props.name` aur `props.price` padho, ya function ke parameter list mein hi us ek object ko destructure kar lo. Agar Swiggy sample koi doosra argument padhta jise kisi ne pass hi nahi kiya, to price `undefined` print hota.
 
@@ -54,13 +54,13 @@ Jab child number expect kare to `price="40"` quotes mein mat likho, kyunki baad 
 
 ### 2.1 Wapas mat likho
 
-Child ke nazariye se `props` read-only hote hain, kyunki object ka maalik parent hai aur woh use kahin aur bhi use kar sakta hai. Swiggy cart row aur dish card dono ek hi price object ko dekh sakte hain, isliye card mein kiya gaya badlav cart ko kharab kar dega. Fallback sample `price` ko ek local `const` mein nikalta hai aur kabhi `props.price` ko assign nahi karta. Agar screen par koi value badalni ho, to woh state ka kaam hai (jo agle chapter mein hai)—props sirf is render ki values hain.
+Child ke nazariye se `props` read-only hote hain, kyunki data ka maalik parent hai. Swiggy cart row aur dish card dono ek hi nested object ya array ko dekh sakte hain, isliye us shared reference ko card mein mutate karna cart ko kharab kar dega; top-level field likhna sirf is render ka snapshot kharab karta hai. Fallback sample `price` ko ek local `const` mein nikalta hai aur kabhi `props.price` ko assign nahi karta. Agar value badalni ho, to owner use state mein rakhta hai (agla chapter) aur child `onPriceChange` jaise callback prop se maangta hai—props sirf is render ki values hain. `key` kabhi prop nahi hota; React 19 mein `ref` function components ko prop ke roop mein mil sakta hai.
 
 Yeh soch kar `props.toppings` mein topping push mat karo ki array private hai. Kyunki arrays bhi objects hote hain, `.push()` parent ke array ko mutate kar deta hai. Agar derived list chahiye to nayi array banao ya copy karo, aur `props.toppings` ko bilkul mat chhedo—Swiggy customisation preview ko display ke liye toppings copy karni chahiye, cart ke array mein push karne ki jagah.
 
 ### 2.2 Default
 
-Default woh local fallback value hai jo tab use hoti hai jab koi prop missing ho, bina us value ko `props` object par wapas likhe. Swiggy sample dono fields hone par `Dosa:80:crisp` print karta hai, aur missing hone par `Idli:0:no-note`. Dhyan do ki `typeof props.price === "number"` check karne se asli `0` price bacha rehta hai, jabki `if (props.price)` jaisa truthy check `0` ko bhi missing maan lega. Missing prop aur asli zero ko hamesha alag rakho.
+Default woh local fallback value hai jo tab use hoti hai jab koi prop missing ho, bina us value ko `props` object par wapas likhe. Destructuring default (`{ price = 0 }`) sirf `undefined` par chalta hai, `null` par nahi; neeche wala typeof check string aur `null` ko bhi `0` bana deta hai, jabki `NaN` use pass kar jaata hai kyunki `typeof NaN` `"number"` hai. Swiggy sample dono fields hone par `Dosa:80:crisp` print karta hai, aur missing hone par `Idli:0:no-note`. Dhyan do ki `typeof props.price === "number"` check karne se asli `0` price bacha rehta hai, jabki `if (props.price)` jaisa truthy check `0` ko bhi missing maan lega. Missing prop aur asli zero ko hamesha alag rakho.
 
 Code review mein `if (props.note)` ya `if (props.price)` jaise patterns par nazar rakho jo empty string, `0` aur `undefined` ko ek hi branch mein daal dete hain. Wahi exact condition test karo jo aap chahte ho: absence ke liye `undefined`, aur value ke liye `typeof` ya `length`. Price `0` wali free Swiggy item par `0` hi dikhna chahiye, missing field wala default nahi.
 
@@ -131,7 +131,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 ## Summary
 
-- **1. Input object.** Reading props woh idea hai jiska naam pehle lena chahiye. Child function ek object leti hai, jise aam taur pe props kehte hain, aur uski fields returned description mein use karti hai. Idli ka Swiggy card veg print karta hai, aur Omlette ka not-veg, kyunki flag alag tha. Idli ke liye dimagh mein veg ko false kar do. Line ka teesra tukda not-veg banna chahiye. Yahi input idea plain function ka hai. React aapke component ko phir call karegi jab parent naye props de. Bolte waqt object ko fields se alag rakho, kyunki yeh dono ek cheez nahi hote.
+- **1. Input object.** Reading props woh idea hai jiska naam pehle lena chahiye. Child function ek object leti hai, jise aam taur pe props kehte hain, aur uski fields returned description mein use karti hai. Idli ka Swiggy card veg print karta hai, aur Omlette ka not-veg, kyunki flag alag tha. Idli ke liye dimagh mein veg ko false kar do. Line ka teesra tukda not-veg banna chahiye. Yahi input idea plain function ka hai. React aapke component ko phir call karegi jab parent render kare, props unchanged hon tab bhi jab tak memoised na ho. Bolte waqt object ko fields se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **2. Read only.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Read-only props kya hai. Child ke nazariye se props read-only hain, kyunki parent object ka maalik hai aur use kahin aur bhi use kar sakta hai. Swiggy cart row aur dish card dono wahi price object dekh sakte hain, isliye card ki write cart ko badal degi. Fallback sample price ko local const mein nikalta hai aur props.price pe kabhi assign nahi karta. Agar screen ko badalna hai, woh state hai, agla chapter. Props is render ki values hain. Bolte waqt props ko state se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. children.** props.children woh idea hai jiska naam pehle lena chahiye. props.children opening aur closing tags ke beech ka content hai, jo kisi aur prop ki tarah pass hota hai. Swiggy button jiske tags ke beech Pay shabd ho, Pay ko props.children ki tarah leta hai. Jo wrapper children ko place karna bhoole woh khaali button render karta hai chahe parent ne label likha ho. children text ya elements ho sakte hain. Yeh mat maano ki woh hamesha ek string hai. Bolte waqt attributes ko children se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Naya render.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A new call kya hai. Jab parent ke paas naya data ho, React child ko naye props ke saath phir call karti hai. Function purane props apne aap nahi rakhti. Swiggy card pehle Idli aur baad mein Dosa ke saath do calls hain, aur har description usi call ke object se milti hai. Sample ke DishCard ke andar koi chhupa hua box nahi hai. Text sirf argument se aata hai. Calls ke beech value yaad rakhna state hai, props nahi. Memory ka natak karne ke liye props ko function ke bahar variable mein mat chhupao. Bolte waqt is call ke props ko agli call se alag rakho, kyunki yeh dono ek cheez nahi hote.
@@ -166,7 +166,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 3. Child props ko change kyun nahi karta?
 
 :::answer
-**Jawab:** Props parent ka data hai, isliye child use badle to parent ka view bhi chupchap badal sakta hai.
+**Jawab:** Props parent ka data hai: top-level write agle render par gayab ho jaata hai, aur shared nested object mutate karne se parent ka view bhi chupchap badal sakta hai.
 
 1. Child sirf padhe.
 2. Naya object banana ho to naya banao.
@@ -182,7 +182,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 
 1. Dosa ke paas price aur note dono hain.
 2. Idli ke paas dono missing hain.
-3. typeof number check galat string ko zero banne se rok sakti hai.
+3. typeof number check galat string ko jaan-bujh kar zero banata hai; NaN phir bhi pass ho jaata hai.
 
 **Edges:** Zero ek asli price ho sakti hai, missing se alag.
 :::
@@ -193,7 +193,7 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 **Jawab:** children woh prop hai jisme tag ke andar ka content aata hai, jaise button ka label.
 
 1. Opening aur closing tag ke beech child hota hai.
-2. Parent us content ko props.children se padhta hai.
+2. Child component us content ko props.children ke roop mein leta hai.
 3. Yeh ordinary prop hai, magic store nahi.
 
 **Edges:** children ko hamesha string mat maano, woh element bhi ho sakta hai.
@@ -236,7 +236,7 @@ Edge bhi bolo. String attribute aur expression attribute alag hote hain. Yeh isl
 :::qa
 Props read-only kyun maane jaate hain?
 ---
-Seedha jawab yeh hai. Props parent ka data hai, isliye child use badle to parent ka view bhi chupchap badal sakta hai. Child sirf padhe. Swiggy jaisa chhota scene yeh point pakad leta hai. Naya object banana ho to naya banao. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. Props parent ka data hai: top-level write agle render par gayab ho jaata hai, aur shared nested object mutate karne se parent ka view bhi chupchap badal sakta hai. Child sirf padhe. Swiggy jaisa chhota scene yeh point pakad leta hai. Naya object banana ho to naya banao. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. Object prop ke andar push karna bhi change hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. State agle chapter ka topic hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab list badalni ho, parent ko naya data do.
 :::
@@ -252,7 +252,7 @@ Edge bhi bolo. Zero ek asli price ho sakti hai, missing se alag. Yeh isliye matt
 :::qa
 Tags ke beech ka content props.children kyun hota hai?
 ---
-Seedha jawab yeh hai. children woh prop hai jisme tag ke andar ka content aata hai, jaise button ka label. Opening aur closing tag ke beech child hota hai. Swiggy jaisa chhota scene yeh point pakad leta hai. Parent us content ko props.children se padhta hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
+Seedha jawab yeh hai. children woh prop hai jisme tag ke andar ka content aata hai, jaise button ka label. Opening aur closing tag ke beech child hota hai. Swiggy jaisa chhota scene yeh point pakad leta hai. Child component us content ko props.children ke roop mein leta hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.
 
 Edge bhi bolo. children ko hamesha string mat maano, woh element bhi ho sakta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Yeh ordinary prop hai, magic store nahi. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab wrapper likho, children ko description mein rakho.
 :::

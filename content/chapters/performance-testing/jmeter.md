@@ -18,13 +18,13 @@ Graph akela yeh nahi batata ki kitne threads chale, kaun sa URL maanga gaya, aur
 
 ## Definition
 
-JMeter test plan ek XML file hai jo load test ka shape rakhti hai. English mein ise test plan kehte hain. Thread group threads ka count aur ramp rakhta hai. HTTP sampler ek request likhta hai. Result collector samples ko file mein save karta hai. Chhota example: `num_threads` 10 hai, `ramp_time` 5 hai, request GET `https://example.com/cards/1` hai, aur file `result.jtl` hai. 10, 5, aur baad ka p95 lesson numbers hain.
+JMeter test plan ek XML file hai jo load test ka shape rakhti hai. English mein ise test plan kehte hain. Thread group threads ka count aur ramp rakhta hai. HTTP sampler ek request likhta hai. CLI mode mein `-l` flag samples ko file mein save karta hai; plan ka listener GUI mein dekhne ke liye hai. Chhota example: `num_threads` 10 hai, `ramp_time` 5 hai, request GET `https://example.com/cards/1` hai, aur file `result.jtl` hai. 10, 5, aur baad ka p95 lesson numbers hain.
 
 ## How it works
 
 ### CLI plan ko GUI ke bina chalati hai
 
-JMeter ki window plan likhne ke liye hoti hai. Job window nahi khol sakti, kyunki window ek insaan ka click maangti hai. Isliye command non-GUI mode use karti hai. `-n` ka matlab window band hai. `-t desk.jmx` plan file ka path hai. `-l result.jtl` har sample ki row us file mein likhta hai. `-e -o report` us file se HTML report folder banata hai. Char flags isliye ek saath hain kyunki run, log, aur report alag kaam hain. Sirf `-n -t` chalaoge to test chal sakta hai aur padhne ko file na bache. Report folder khali tab banta hai jab jtl pehle se maujood ho. Isliye `-l` `-e` se pehle aata hai.
+JMeter ki window plan likhne ke liye hoti hai. Job window nahi khol sakti, kyunki window ek insaan ka click maangti hai. Isliye command non-GUI mode use karti hai. `-n` ka matlab window band hai. `-t desk.jmx` plan file ka path hai. `-l result.jtl` har sample ki row us file mein likhta hai. `-e -o report` us file se HTML report folder banata hai. Char flags isliye ek saath hain kyunki run, log, aur report alag kaam hain. Sirf `-n -t` chalaoge to test sirf console summary dekar khatam ho sakta hai, result file nahi bachegi. Report folder us jtl se banta hai jo `-l` likhta hai, isliye `-e -o` ko usi command mein `-l` chahiye.
 
 ```sh
 jmeter -n -t desk.jmx -l result.jtl -e -o report
@@ -44,15 +44,15 @@ HTTP sampler ek request hai. JMeter URL ko ek lambi string ki tarah nahi rakhta.
 
 ### Result collector row ko yaad nahi rehne deta
 
-Result collector request nahi bhejta. Woh har sample ki row `result.jtl` mein likhta hai. `-l` aur collector ka filename same rakho, warna ek command ek file likhe aur collector doosri. HTML report usi jtl ko padhti hai. Bina collector ya bina `-l` ke run khatam ho sakti hai aur aapke paas sirf ek feeling reh jaati hai ki tez tha. Feeling har reader pe badalti hai. File wahi rehti hai. Listener ka purana naam bhi yahi kaam hai: result save karna. Is fragment mein class `ResultCollector` hai aur test name `Summary` hai. Graph ki zaroorat tab padti hai jab rows pehle se file mein hon.
+Result collector request nahi bhejta. CLI mode mein `-l result.jtl` writer hai, aur HTML report usi jtl ko padhti hai. Plan ke Summary listener ko CLI run ke liye disable rakho: same filename ke saath enabled raha to har sample usi file mein doosri baar likhega aur count bigaad dega. Bina `-l` ke run khatam ho sakti hai aur aapke paas sirf ek feeling reh jaati hai ki tez tha. Feeling har reader pe badalti hai. File wahi rehti hai. Listener ka purana naam bhi yahi kaam hai: result save karna. Is fragment mein class `ResultCollector` hai aur test name `Summary` hai. Graph ki zaroorat tab padti hai jab rows pehle se file mein hon.
 
 | | Thread group | HTTP sampler | Result collector |
 | --- | --- | --- | --- |
 | Kya hai | Threads ka count aur ramp | Ek HTTP request | Samples ki file |
-| Syntax | `num_threads` 10, `ramp_time` 5 | GET `https://example.com/cards/1` | `filename` `result.jtl` |
+| Syntax | `num_threads` 10, `ramp_time` 5 | GET `https://example.com/cards/1` | CLI mein disabled; `-l result.jtl` likhta hai |
 | Kab use karo | Sawal ka size likhna ho | Kaun sa URL hai yeh likhna ho | Rows baad mein padhni hon |
 | Speed ya memory | Khud request nahi bhejta | Ek path, ek method | Rows rakhta hai, request nahi |
-| Common pitfall | 10 ko company traffic keh dena | Path khali chhod dena | Run ko yaad se pass keh dena |
+| Common pitfall | 10 ko company traffic keh dena | Path khali chhod dena | Listener ko `-l` ke saath enabled chhod dena |
 
 Teeno rakho, kyunki count, request, aur saved rows alag kaam hain. Ek gayab ho to report ka sawal adhoora reh jaata hai.
 
@@ -60,13 +60,17 @@ Lesson summary yeh hai: 10 samples, 0 errors, p95 180 ms. Yeh kisi company ka me
 
 ## Example
 
-Plan ka hissa neeche hai. Thread group pehle aata hai, sampler uske hash tree mein aata hai, collector usi tree mein result file ka naam rakhta hai. Aap in elements ko `desk.jmx` ke test plan ke neeche paste kar sakte ho.
+Plan ka hissa neeche hai. Thread group pehle aata hai, sampler uske hash tree mein aata hai, aur usi tree ka Summary listener CLI run ke liye disabled hai, jahan `-l` file likhta hai. Aap in elements ko `desk.jmx` ke test plan ke neeche paste kar sakte ho.
 
 ```xml
 <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Readers">
   <stringProp name="ThreadGroup.num_threads">10</stringProp>
   <stringProp name="ThreadGroup.ramp_time">5</stringProp>
   <boolProp name="ThreadGroup.scheduler">false</boolProp>
+  <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+    <boolProp name="LoopController.continue_forever">false</boolProp>
+    <stringProp name="LoopController.loops">1</stringProp>
+  </elementProp>
 </ThreadGroup>
 <hashTree>
   <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get card">
@@ -76,14 +80,12 @@ Plan ka hissa neeche hai. Thread group pehle aata hai, sampler uske hash tree me
     <stringProp name="HTTPSampler.method">GET</stringProp>
   </HTTPSamplerProxy>
   <hashTree/>
-  <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary">
-    <stringProp name="filename">result.jtl</stringProp>
-  </ResultCollector>
+  <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary" enabled="false"/>
   <hashTree/>
 </hashTree>
 ```
 
-`num_threads` 10 lesson count hai. `ramp_time` 5 lesson seconds hain. Path `/cards/1` card number 1 maangta hai. Collector `result.jtl` likhta hai, wahi naam jo `-l` flag use karta hai.
+`num_threads` 10 lesson count hai. `ramp_time` 5 lesson seconds hain. Path `/cards/1` card number 1 maangta hai. Loop controller har thread ko ek baar chalata hai. Listener disabled hai, isliye sirf `-l` `result.jtl` likhta hai.
 
 Neeche wali summary ek lesson sample hai. Errors kitne hain, yeh guess karo.
 
@@ -104,7 +106,7 @@ Das threads ek hi pal mein start ho jaate hain. Steady load ki jagah sawal spike
 - Sirf GUI ka screenshot rakhna aur `desk.jmx` repo mein na rakhna.
 - `num_threads` 10 ko kisi company ka live traffic keh dena.
 - Sampler ka path khali chhod dena, taaki row yeh na kahe ki card maanga gaya.
-- `-l` ka naam aur collector ka `filename` alag rakh dena.
+- Summary listener ko CLI run mein enabled chhod dena, taaki woh aur `-l` dono samples likhein.
 - p95 180 ms ko har user ka wait keh dena. Yeh lesson summary ka percentile hai.
 
 ## Summary
@@ -112,7 +114,7 @@ Das threads ek hi pal mein start ho jaate hain. Steady load ki jagah sawal spike
 - **Command.** `jmeter -n -t desk.jmx -l result.jtl -e -o report` plan chalati hai aur report folder banati hai.
 - **Thread group.** `num_threads` 10 hai aur `ramp_time` 5 hai. Dono lesson numbers hain.
 - **Sampler.** GET `https://example.com/cards/1` protocol, domain, path, aur method mein likha hai.
-- **Collector.** `ResultCollector` rows `result.jtl` mein likhta hai, taaki report ke paas file ho.
+- **Collector.** CLI mode mein `-l` rows `result.jtl` mein likhta hai; plan ka listener wahan disabled rehta hai.
 - **Lesson summary.** 10 samples, 0 errors, p95 180 ms ek lesson sample hai, company ka measurement nahi.
 
 Agla chapter k6 hai. Wahan ek script `vus` aur `duration` options mein rakhti hai aur `k6 run script.js` se chalti hai.
@@ -136,7 +138,7 @@ Agla chapter k6 hai. Wahan ek script `vus` aur `duration` options mein rakhti ha
 :::qa
 JMeter plan ke teen hisse kaun se hain, aur command kaun si hai?
 ---
-Thread group threads ka count aur ramp rakhta hai. HTTP sampler ek request hai, is lesson mein GET https://example.com/cards/1. Result collector rows result.jtl mein likhta hai. Command jmeter -n -t desk.jmx -l result.jtl -e -o report hai. -n window band rakhta hai taaki job wahi file chala sake.
+Thread group threads ka count aur ramp rakhta hai. HTTP sampler ek request hai, is lesson mein GET https://example.com/cards/1. CLI mode mein -l flag rows result.jtl mein likhta hai, plan ka listener disabled rehta hai. Command jmeter -n -t desk.jmx -l result.jtl -e -o report hai. -n window band rakhta hai taaki job wahi file chala sake.
 :::
 
 :::qa
@@ -154,5 +156,5 @@ Path yeh kehta hai ki kaun sa card maanga gaya. Khali path pe home page aur /car
 :::qa
 Result collector request kyun nahi bhejta?
 ---
-Collector ka kaam sample ki row file mein rakhna hai. Request HTTP sampler bhejta hai. Agar collector bhi request bheje, to aap yeh nahi bata paoge ki time kahan se aaya. result.jtl woh file hai jise -l flag aur HTML report dono padhte hain. Bina file ke 180 ms sirf ek yaad reh jaati hai.
+Collector ka kaam sample ki row file mein rakhna hai. Request HTTP sampler bhejta hai. Agar collector bhi request bheje, to aap yeh nahi bata paoge ki time kahan se aaya. result.jtl woh file hai jo -l flag likhta hai aur HTML report padhti hai; disabled listener CLI mode mein kuch nahi likhta. Bina file ke 180 ms sirf ek yaad reh jaati hai.
 :::

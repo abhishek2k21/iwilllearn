@@ -2,7 +2,7 @@
 title: "Test Data"
 slug: test-data
 section: api-testing
-description: "Test data woh row hai jo REST Assured khud laati hai. Doosra test pehle test ka id nahi padhta, kyunki har row apna card hai."
+description: "Test data woh row hai jo JUnit ka `@CsvSource` har call ko deta hai. Doosra test pehle test ka id nahi padhta, kyunki har row apna card hai."
 tags: ["test-data", "csvsource"]
 code: none
 template: concept
@@ -20,7 +20,7 @@ Ek shared id pe pehla test card banata hai aur doosra test wahi id padh leta hai
 
 Test data woh row hai jise check compare karta hai. English mein ise test data kehte hain. Har case apni row lata hai. Shared id agle case ko pehle case pe tika deta hai.
 
-Is page pe `@CsvSource` do rows deta hai. Pehli row id 1, name Meera, aur fee 40 hai. Doosri row id 2, name Asha, aur fee 50 hai. REST Assured har row pe `/cards/` usi id se padhti hai. Doosra test pehle test ke response se id nahi nikalta. Chhota example do cards aur do calls dikhata hai, aur static id nahi rakhta.
+Is page pe `@CsvSource` do rows deta hai, aur dono cards server pe pehle se maujood maane gaye hain; asli suite mein har test apna card bana kar saaf bhi karta hai, taaki seed data badalne pe test na toote. Pehli row id 1, name Meera, aur fee 40 hai. Doosri row id 2, name Asha, aur fee 50 hai. REST Assured har row pe `/cards/` usi id se padhti hai. Doosra test pehle test ke response se id nahi nikalta. Chhota example do cards aur do calls dikhata hai, aur static id nahi rakhta.
 
 ## How it works
 
@@ -28,7 +28,7 @@ Is page pe `@CsvSource` do rows deta hai. Pehli row id 1, name Meera, aur fee 40
 
 `@ParameterizedTest` method ko har row pe ek baar chalata hai. `@CsvSource` woh rows text mein rakhta hai. `"1, Meera, 40"` pehli row hai. `"2, Asha, 50"` doosri row hai. JUnit columns ko `int id`, `String name`, aur `int fee` mein baantta hai. Method ke andar `get("/cards/" + id)` usi row ka card maangta hai. `body("name", equalTo(name))` usi row ka naam maangta hai. `body("fee", equalTo(fee))` usi row ka fee maangta hai.
 
-Arguments isliye hain kyunki expected usi call ke andar hai. Aap rows ka order badal do to har call phir bhi apna card check karti hai. Pehli row doosri ko chhuti nahi. Id 2 kabhi id 1 ki body nahi padhti. Yahi azadi flake rokti hai. Shared field ulta karta hai. Pehla test id ko static mein likh deta hai. Doosra test us static ko padhta hai. Pehla test chala hi nahi, to static 0 hota hai ya pichhli run ki value rehti hai. GET galat path pe chali jaati hai.
+Arguments isliye hain kyunki expected usi call ke andar hai. Aap rows ka order badal do to har call phir bhi apna card check karti hai. Pehli row doosri ko chhuti nahi. Id 2 kabhi id 1 ki body nahi padhti. Yahi azadi flake rokti hai. Shared field ulta karta hai. Pehla test id ko static mein likh deta hai. Doosra test us static ko padhta hai. Pehla test chala hi nahi, to static 0 hota hai; wahi JVM dobara use ho to purani value bhi reh sakti hai, nayi run ke naye JVM mein nahi. GET galat path pe chali jaati hai.
 
 ### Doosra test pehle test ka id kyun nahi padhta
 
@@ -150,7 +150,7 @@ Path `/cards/2` hai, kyunki id 2 hai. Naam Asha hai aur fee 50 hai. `equalTo(nam
 2. `savedId` pehle test se aaye aur doosra test use padhe. Akela doosra test kya galat karta hai?
 
 :::answer
-Uske paas apna id nahi hota. Static 0 ho sakta hai ya purani run ki value ho sakti hai. GET galat card maangti hai. Expected Asha tab bhi pehle card ke Meera se mil sakta hai, ya path toot sakta hai. Row apna id khud laati hai, isliye yeh dependence nahi chahiye.
+Uske paas apna id nahi hota. Static 0 ho sakta hai, ya wahi JVM dobara use ho to purani value ho sakti hai. GET galat card maangti hai. Expected Asha tab bhi pehle card ke Meera se mil sakta hai, ya path toot sakta hai. Row apna id khud laati hai, isliye yeh dependence nahi chahiye.
 :::
 
 ## Interview Q&A

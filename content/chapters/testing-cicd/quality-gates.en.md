@@ -9,7 +9,7 @@ template: concept
 interview:
   prompt: "A pull request merges with the API suite skipped and breaks production. In 90 seconds: how does a quality gate work, and why is not-run not a pass?"
   junior: "Quality gate checks test coverage and code quality. If tests are skipped due to some issue, we can merge and run them later."
-  senior: "A gate is a chosen check wired to block merge: the required status must report success on the exact commit. Skipped or never-started is not pass, because the evidence the gate exists for was never produced. I keep gates few and fast, unit plus contract suites on every PR, heavier suites nightly, since a 40-minute gate teaches developers to bypass it. One failing required check blocks; overrides need a named approver and a follow-up ticket."
+  senior: "A gate is a chosen check wired to block merge: the required status must report success on the exact commit. Skipped or never-started is not pass, because the evidence the gate exists for was never produced, so I never let a skipped job count as the required success. I keep gates few and fast, unit plus contract suites on every PR, heavier suites nightly, since a 40-minute gate teaches developers to bypass it. One failing required check blocks; overrides need a named approver and a follow-up ticket."
 ---
 
 ## Why it matters
@@ -30,15 +30,15 @@ The gate does not read every file. It reads the check you chose, tests in this l
 
 ### Fail is a block
 
-When tests are `fail`, the program prints `block`. The reason is the same one the stage had: moving on after a wrong check carries the wrong code forward. The gate is one step past the stage. The stage stops a pipeline. The gate stops a merge. The idea is the same, and the place is different. Jenkins is not running on this page, and there is no merge button. You see `block` from the fixed string `fail`. Do not turn a fail into a warning that still allows the merge. A warning gets missed. A block stops.
+When tests are `fail`, the gate line is `block`. The reason is the same one the stage had: moving on after a wrong check carries the wrong code forward. The gate is one step past the stage. The stage stops a pipeline. The gate stops a merge. The idea is the same, and the place is different. Jenkins is not running on this page, and there is no merge button. You read `block` for the word `fail`. Do not turn a fail into a warning that still allows the merge. A warning gets missed. A block stops.
 
 ### Not-run is not a pass
 
-When tests are `not-run`, the line is still `block`. This is the new part of this chapter. Not-run means the check did not run. The report chapter called that a skip. For the gate, skip and not-run both mean the same thing: no result was produced. Without a result there is no pass. That is why the gate does not treat it as pass. Only the word `pass` produces the line `pass`. The second program prints `block` for not-run first, then `pass` for pass. Both lines are there so you can see that block is the ordinary answer and pass is one specific word. An empty report, a missing job, or a skip are all read like not-run in this lesson. Do not write them as green.
+When tests are `not-run`, the line is still `block`. This is the new part of this chapter. Not-run means the check did not run. The report chapter called that a skip. For the gate, skip and not-run both mean the same thing: no result was produced. Without a result there is no pass. That is why the gate does not treat it as pass. Only the word `pass` produces the line `pass`. The sample below shows `block` for not-run and `pass` only for pass. Both lines are there so you can see that block is the ordinary answer and pass is one specific word. An empty report, a missing job, or a skip are all read like not-run in this lesson. Do not write them as green.
 
 ### One fail is enough
 
-The gate does not take an average. If two of three checks are pass and one is fail, the word pass is not earned. In this lesson the program shows one check, tests, so the rule stays clear. The same rule applies to many checks: if any one chosen check is not pass, the merge stops. An empty string is not pass either. `""` is not equal to the word `pass`. Not-run, skip, and empty are all block. A green count in a report can fool the gate if a skip is hiding inside that count. The gate does not read the count. The gate reads the word. Everything other than the word pass is block. That is why the second program prints two cases, one block and one pass, so you can see how narrow pass is. No server joins this word to a merge button. This page is only the rule.
+The gate does not take an average. If two of three checks are pass and one is fail, the word pass is not earned. In this lesson the sample shows one check, tests, so the rule stays clear. The same rule applies to many checks: if any one chosen check is not pass, the merge stops. An empty string is not pass either. `""` is not equal to the word `pass`. Not-run, skip, and empty are all block. A green count in a report can fool the gate if a skip is hiding inside that count. The gate does not read the count. The gate reads the word. Everything other than the word pass is block. That is why the sample shows both cases, block and pass, so you can see how narrow pass is. No server joins this word to a merge button. This page is only the rule.
 
 | | Pass | Fail | Not-run |
 | --- | --- | --- | --- |
@@ -107,13 +107,13 @@ Skip means the check did not run, as in the report chapter. No result was produc
 :::qa
 What does a quality gate do?
 ---
-A quality gate blocks the merge when a chosen check did not pass. In this lesson that check is tests. Fail is block, not-run is also block, and only the word pass is pass. No merge server is running on this page. You show the rule with fixed strings.
+A quality gate blocks the merge when a chosen check did not pass. In this lesson that check is tests. Fail is block, not-run is also block, and only the word pass is pass. No merge server is running on this page. The sample lines show the rule.
 :::
 
 :::qa
 Why is not-run not a pass?
 ---
-Not-run means the check did not run. No result was produced, so you cannot call it right. The report also calls that a skip. For the gate both mean the same thing: not a pass. The program prints block on the first line when the word is not-run. A green count can hide this. The gate does not hide it.
+Not-run means the check did not run. No result was produced, so you cannot call it right. The report also calls that a skip. For the gate both mean the same thing: not a pass. The sample line is block when the word is not-run. A green count can hide this. The gate does not hide it.
 :::
 
 :::qa
@@ -125,5 +125,5 @@ A stage stops a pipeline when the suite fails. A gate stops a merge when a chose
 :::qa
 Why does only pass open the gate?
 ---
-Pass means the chosen check ran and came out right. Fail is a wrong result. Not-run is a missing result. Of the three, only pass can let the merge move, in this lesson. The program shows two lines: block for not-run, pass for pass. No company pipeline is merging here.
+Pass means the chosen check ran and came out right. Fail is a wrong result. Not-run is a missing result. Of the three, only pass can let the merge move, in this lesson. The sample shows the lines: block for not-run, pass for pass. No company pipeline is merging here.
 :::

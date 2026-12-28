@@ -28,7 +28,7 @@ A small example is three POST calls. If the body has no amount key, the check is
 
 A happy case sends good input and asks for 200. A negative case sends bad input and asks for 400. A 200 on bad input is not a success. It is a bug. The server accepted an amount it should have rejected. That is why the third chain writes `statusCode(400)`. If the actual status is 200, the message says expected was 400 and actual was 200. Do not call that fail a mistake in the test. The test caught the product.
 
-400 is the validation code. The client sent a bad body, and the server understood it and refused. 404 is a missing id. 401 is the header. 500 is a server crash. Do not turn a negative case into a 500. A crash is not expected. A clean 400 is expected. `contentType("application/json")` is set because the body is JSON. Without a content type the server can return 415, and you will think the amount rule failed. 415 is a different ticket. Do not file it on the 400 row.
+In this lesson's API, 400 is the validation code; some APIs use 422 for the same job, so take the expected code from that API's contract. The client sent a bad body, and the server understood it and refused. 404 is a missing id. 401 is the header. 500 is a server crash. Do not turn a negative case into a 500. A crash is not expected. A clean 400 is expected. `contentType("application/json")` is set because the body is JSON. Without a content type the server can return 415, and you will think the amount rule failed. 415 is a different ticket. Do not file it on the 400 row.
 
 ### Missing, empty, and negative are separate rows
 
@@ -183,5 +183,5 @@ The amount is below zero, so the chain writes `statusCode(400)`. If the actual s
 :::qa
 Why not call 400 a 500?
 ---
-400 means the server read the body and refused it on validation. 500 means the server itself broke. A negative amount is a client mistake, not a crash. If you write 500, the developer reads a crash log instead of the form. A clean 400 is expected. Forgetting the content type returns 415, and that is not a 500 either.
+In this API, 400 means the server read the body and refused it on validation; another API can do the same job with 422. 500 means the server itself broke. A negative amount is a client mistake, not a crash. If you write 500, the developer reads a crash log instead of the form. A clean 400 is expected. Forgetting the content type returns 415, and that is not a 500 either.
 :::
