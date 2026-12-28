@@ -196,6 +196,8 @@ Doosra: leaky version permit wapas nahi karta, 0 par khatam hota hai, agla probe
 - **Permit `finally` mein release hota hai.** Leak hua permit half-open ko atka deta hai; nateeja record karo aur har raste par release karo, interrupt samet.
 - **Fallback par label zaroori hai.** Purana ya degraded jawab label ke saath theek hai; zaroori mutations imaandaari se fast fail hon.
 
+**Break & Fix Lab:** Atke hue [HALF_OPEN circuit breaker permit leak](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/half-open-circuit-breaker) ko local Docker par khud tod kar theek karo.
+
 Aage bulkheads chapter padosi chaukasi dikhata hai: ek dependency kitni concurrency kha sakti hai, is par cap.
 
 ## Practice

@@ -1,0 +1,13 @@
+--- a/src/main/resources/application.yml
++++ b/src/main/resources/application.yml
+@@ -6,8 +6,8 @@
+     username: ${DB_USER:labuser}
+     password: ${DB_PASSWORD:labpass}
+     hikari:
+-      maximum-pool-size: 2
+-      connection-timeout: 1200
++      maximum-pool-size: 20
++      connection-timeout: 5000
+   jpa:
+     hibernate:
+       ddl-auto: update

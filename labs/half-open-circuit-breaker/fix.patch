@@ -1,0 +1,11 @@
+--- a/src/main/java/com/iwilllearn/labs/breaker/CircuitBreakerLabApplication.java
++++ b/src/main/java/com/iwilllearn/labs/breaker/CircuitBreakerLabApplication.java
+@@ -52,6 +52,8 @@
+             } catch (RuntimeException ex) {
+                 openedAt.set(System.currentTimeMillis());
+                 throw ex;
++            } finally {
++                halfOpenPermit.release();
+             }
+         }
+ 

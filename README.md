@@ -67,6 +67,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHAPTER_GUIDE.md](CHAPTER_GUIDE.md).
 Open-core: code is MIT, learning content is CC BY-SA 4.0. See
 [LICENSE](LICENSE).
 
+## Break & Fix Production Labs (`labs/`)
+
+Reproducible Spring Boot 3.4.1 / Java 21 failure labs with `docker-compose.lab.yml`, load scripts, `verify.sh`, and a 2-line `fix.patch`:
+
+- [hikaricp-pool-exhaustion](labs/hikaricp-pool-exhaustion/README.md) — pool starvation under slow `@Transactional` calls
+- [n-plus-one-queries](labs/n-plus-one-queries/README.md) — `1 + N` lazy-loading queries exposed via Hibernate statistics
+- [half-open-circuit-breaker](labs/half-open-circuit-breaker/README.md) — leaked `HALF_OPEN` semaphore permit wedging recovery
+
 ## Phase 2 (backend, in `api/`)
 
 The static site still runs on GitHub Pages / Vercel as-is. Alongside it,

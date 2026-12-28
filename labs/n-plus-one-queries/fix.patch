@@ -1,0 +1,18 @@
+--- a/src/main/java/com/iwilllearn/labs/nplusone/NPlusOneLabApplication.java
++++ b/src/main/java/com/iwilllearn/labs/nplusone/NPlusOneLabApplication.java
+@@ -16,6 +16,7 @@
+ import org.springframework.boot.SpringApplication;
+ import org.springframework.boot.autoconfigure.SpringBootApplication;
+ import org.springframework.context.annotation.Bean;
++import org.springframework.data.jpa.repository.EntityGraph;
+ import org.springframework.data.jpa.repository.JpaRepository;
+ import org.springframework.data.jpa.repository.Query;
+ import org.springframework.transaction.annotation.Transactional;
+@@ -85,6 +86,7 @@
+ 
+ interface OrderRepo extends JpaRepository<CustomerOrder, Long> {
+     @Query("SELECT o FROM CustomerOrder o")
++    @EntityGraph(attributePaths = "items")
+     List<CustomerOrder> findAllOrders();
+ }
+ 

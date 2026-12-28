@@ -292,6 +292,8 @@ Do failures ek ke upar ek hain. Compose bina `DB_PASSWORD` chala, isliye `${DB_P
 - **create-drop.** Sirf is process ke liye. Production schema Flyway aur `validate` hai; `update` sirf local-dev.
 - **Hikari.** Default pool cap 10, 30-second wait. Bade pool kuch nahi bachate; pehle slow queries theek karo.
 
+**Break & Fix Labs:** [HikariCP pool exhaustion](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/hikaricp-pool-exhaustion) aur [N+1 queries](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/n-plus-one-queries) ko local Docker par khud tod kar theek karo.
+
 Agla chapter do saves ek transaction mein rakhta hai. Throw pe count `0` hota hai.
 
 ## Practice

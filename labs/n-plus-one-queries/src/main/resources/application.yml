@@ -1,0 +1,21 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/labdb}
+    username: ${DB_USER:labuser}
+    password: ${DB_PASSWORD:labpass}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate.generate_statistics: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics

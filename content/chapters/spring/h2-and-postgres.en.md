@@ -292,6 +292,8 @@ Two failures stack. Compose started with no `DB_PASSWORD`, so `${DB_PASSWORD:?..
 - **create-drop.** Only for this process. Production schema is Flyway plus `validate`; `update` is local-dev only.
 - **Hikari.** Default pool cap 10, 30-second wait. Bigger pools protect nothing; fix slow queries first.
 
+**Break & Fix Labs:** Reproduce and fix [HikariCP pool exhaustion](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/hikaricp-pool-exhaustion) and [N+1 queries](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/n-plus-one-queries) locally with Docker.
+
 The next chapter keeps two saves in one transaction. A throw leaves a count of `0`.
 
 ## Practice

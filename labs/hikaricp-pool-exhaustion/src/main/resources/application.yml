@@ -1,0 +1,21 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/labdb}
+    username: ${DB_USER:labuser}
+    password: ${DB_PASSWORD:labpass}
+    hikari:
+      maximum-pool-size: 2
+      connection-timeout: 1200
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics

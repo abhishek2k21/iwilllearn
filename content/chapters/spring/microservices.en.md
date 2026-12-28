@@ -532,6 +532,8 @@ Twice. For pay the key is the only identity: `charge-order-99-2` is new, so it c
 - **Circuit breaker.** CLOSED, OPEN, then 2 HALF_OPEN trial permits — 2 `charge()` calls, up to 6 HTTP attempts: both pass closes, one failure reopens, `finally` returns the permit on interrupt or unexpected exception so HALF_OPEN cannot stick. Honest `payment-pending` fallback. The Resilience4j config shown is not wired and not equivalent.
 - **Saga and outbox.** No 2PC; compensating actions and the outbox give eventual consistency. Mark published only after the ack; on failure resend with the same `eventId` header, and the consumer's dedupe store skips duplicates.
 
+**Break & Fix Lab:** Reproduce and fix a stuck [HALF_OPEN circuit breaker permit leak](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/half-open-circuit-breaker) locally with Docker.
+
 The Spring course ends here. Next is Low Level Design: small classes and their rules.
 
 ## Practice

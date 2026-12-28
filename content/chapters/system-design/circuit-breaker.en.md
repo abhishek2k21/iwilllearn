@@ -196,6 +196,8 @@ Second program: the leaky version spends one permit per throwing probe and never
 - **Permits are released in `finally`.** A leaked permit wedges half-open; record the outcome and release on every path, interrupts included.
 - **Fallbacks must be labelled.** Stale or degraded answers are fine when marked as such; critical mutations fail fast and honestly.
 
+**Break & Fix Lab:** Reproduce and fix a stuck [HALF_OPEN circuit breaker permit leak](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/half-open-circuit-breaker) locally with Docker.
+
 Next, the bulkheads chapter covers the neighbouring guard: capping how much concurrency one dependency may consume.
 
 ## Practice

@@ -532,6 +532,8 @@ Do baar. `charge-order-99-2` nayi key hai, naya charge banta hai, pehla ho chuka
 - **Circuit breaker.** CLOSED, OPEN, phir 2 HALF_OPEN permit — 2 `charge()` call, 6 HTTP attempt tak: dono pass to band, ek fail to open, `finally` interrupt/unexpected exception par permit wapas karta hai. Fallback `payment-pending`. Resilience4j config wired nahi, barabar ka rule bhi nahi.
 - **Saga aur outbox.** 2PC nahi; compensating action aur outbox se eventual consistency. Mark ack ke baad hi; fail par wahi `eventId` header dobara jaata hai, consumer dedupe store se duplicate skip karta hai.
 
+**Break & Fix Lab:** Atke hue [HALF_OPEN circuit breaker permit leak](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/half-open-circuit-breaker) ko local Docker par khud tod kar theek karo.
+
 Spring course yahin khatam hota hai. Agla course Low Level Design hai: chhoti classes aur unke rules.
 
 ## Practice
