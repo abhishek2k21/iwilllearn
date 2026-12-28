@@ -49,7 +49,7 @@ export function renderInline(text) {
           const src = text.slice(close + 2, end).trim();
           const alt = text.slice(i + 2, close);
           if (safeHref(src)) {
-            out += `<img src="${esc(src)}" alt="${esc(alt)}">`;
+            out += `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
             i = end + 1;
             continue;
           }
@@ -860,6 +860,8 @@ export function layout({ title, description: rawDescription, titleEn, descriptio
     })();
   </script>
   <link rel="icon" href="${esc(asset("favicon.svg"))}" type="image/svg+xml">
+  <link rel="preload" href="${esc(asset("fonts/plus-jakarta-sans-latin-400.woff2"))}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${esc(asset("fonts/plus-jakarta-sans-latin-700.woff2"))}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${esc(asset("site.css"))}">
   ${extraHead}
 </head>
