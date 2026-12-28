@@ -172,7 +172,7 @@
 <p>Prometheus format mein <code>HELP</code> comment optional hota hai; sample mein ek <code>HELP</code> line sirf yeh batane ke liye hai ki yeh ek lesson line hai, kisi company ka live documentation nahi.</p>
 <h3 id="hi-32-no-p99"><a href="#hi-32-no-p99" tabindex="-1">3.2 No p99</a></h3>
 <p><code>p99</code> tab calculate hota hai jab histogram buckets maujood hon, lekin is sample mein buckets nahi diye gaye hain—isliye yahan koi <code>200 ms</code> <code>p99</code> ya Swiggy ka number nahi hai. Metric labels mein secrets ya account IDs se bacho aur yaad rakho ki yahan Prometheus nahi chal raha.</p>
-<p>Average latency ko apna primary golden signal mat banao, kyunki ek hi bahut slow request pure average ko upar kheench leti hai. Jab real bucket data ho tab percentile dekhna hamesha behtar hota hai, aur usse pehle metric type zaroor verify karo.</p>
+<p>Average latency ko apna primary golden signal mat banao, kyunki ek outlier mean ko upar kheenchta hai aur aaramdayak mean bhi woh slow tail chhupa sakta hai jo user sach mein mehsoos karta hai. Jab real bucket data ho tab percentile dekhna hamesha behtar hota hai, aur usse pehle metric type zaroor verify karo.</p>
 <h2 id="hi-4-read-the-text"><a href="#hi-4-read-the-text" tabindex="-1">4. Read the text</a></h2>
 <h3 id="hi-41-lines"><a href="#hi-41-lines" tabindex="-1">4.1 Lines</a></h3>
 <p>Text ko upar se neeche padhein to usmein ek <code>TYPE</code> histogram comment, ek <code>HELP</code> sample line, aur phir do counters hain. Example output saaf kehta hai ki yeh lesson lines hain aur koi live scrape nahi hua, isliye <code>1</code> aur <code>3</code> ka ratio nikal kar use live mat samajhna.</p>
@@ -184,9 +184,18 @@
 <p>Yeh samples asli commands aur asli config ka shape hain. Neeche ka output example output hai. Yeh site build ke time Docker, Kubernetes, Jenkins, ya AWS start nahi karti.</p>
 <h3 id="hi-51-file"><a href="#hi-51-file" tabindex="-1">5.1 File</a></h3>
 <p>Yeh golden signal sample lines asli config ya exposition ka shape hai. Jo number dikhe use lesson line samajhna, live dashboard nahi. Yeh site Prometheus ya Grafana start nahi karti.</p>
-<figure class="code code--out"><figcaption><span>signals.txt</span><span class="code__lang">Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code># TYPE http_request_duration_seconds histogram
+<figure class="code code--out"><figcaption><span>signals.txt</span><span class="code__lang">Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code># HELP http_request_duration_seconds checkout duration, lesson lines
+# TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{le=&quot;0.1&quot;} 2
+http_request_duration_seconds_bucket{le=&quot;0.5&quot;} 3
+http_request_duration_seconds_bucket{le=&quot;+Inf&quot;} 3
+http_request_duration_seconds_sum 0.9
+http_request_duration_seconds_count 3
 # HELP checkout_errors_total failed checkouts, sample line
+# TYPE checkout_errors_total counter
 checkout_errors_total 1
+# HELP http_requests_total all checkouts, sample line
+# TYPE http_requests_total counter
 http_requests_total 3</code></pre></figure>
 <p>Example output, CI mein nahi chalta:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>checkout_errors_total 1 lesson line
@@ -305,10 +314,10 @@ no p99 and no scrape</code></pre></figure>
 <p>A <code>HELP</code> comment is optional in Prometheus exposition format; the sample includes one <code>HELP</code> line simply to mark it as a lesson example, not production documentation from a company. Any percentage mentioned in these lessons is an assumption for learning, not an actual SLO.</p>
 <h3 id="en-32-no-p99"><a href="#en-32-no-p99" tabindex="-1">3.2 No p99</a></h3>
 <p>Calculating a <code>p99</code> percentile requires histogram buckets, which this sample intentionally omits—so there is no <code>200 ms</code> <code>p99</code> or Swiggy latency figure here. As a reminder, never put secrets or account IDs into metric labels, and note that Prometheus is not running on this page.</p>
-<p>Avoid using average latency as your primary golden signal, because a single outlier request can pull the mean upward and hide what most users experience. Once you have real bucket data, percentiles give a much clearer picture; until then, always verify the metric type before reading the value.</p>
+<p>Avoid using average latency as your primary golden signal, because one outlier pulls the mean upward and a comfortable mean can still hide the slow tail users actually feel. Once you have real bucket data, percentiles give a much clearer picture; until then, always verify the metric type before reading the value.</p>
 <h2 id="en-4-read-the-text"><a href="#en-4-read-the-text" tabindex="-1">4. Read the text</a></h2>
 <h3 id="en-41-lines"><a href="#en-41-lines" tabindex="-1">4.1 Lines</a></h3>
-<p>Reading the sample from top to bottom, you see a <code>TYPE</code> histogram comment, a <code>HELP</code> line, and two counter lines. The example output confirms these are static lesson lines with no live scrape, so do not divide <code>1</code> by <code>3</code> and report it as a production error rate.</p>
+<p>Reading the sample from top to bottom, you see a histogram with its cumulative <code>le</code> buckets, <code>_sum</code>, and <code>_count</code>, then two counters, each with its own <code>HELP</code> and <code>TYPE</code>. The bucket counts are lesson lines too, chosen so the total matches the 3 requests. The example output confirms these are static lesson lines with no live scrape, so do not divide <code>1</code> by <code>3</code> and report it as a production error rate.</p>
 <p>In the dashboard chapter, you will place these signals into panels without inventing fake numbers. For now, focus on memorizing the four signal names and keeping placeholders clearly separated from real production values.</p>
 <h3 id="en-42-order-of-learning"><a href="#en-42-order-of-learning" tabindex="-1">4.2 Order of learning</a></h3>
 <p>So far, the learning path has moved from metric types, scraping, and dashboards to application counters, SLIs, alerts, and now golden signals. Together, the golden signals give you a single, practical checklist rather than a set of rigid numbers.</p>
@@ -316,10 +325,19 @@ no p99 and no scrape</code></pre></figure>
 <h2 id="en-5-commands-and-config"><a href="#en-5-commands-and-config" tabindex="-1">5. Commands and config</a></h2>
 <p>These samples are real commands and real config shapes. The output under them is example output. This site does not start Docker, Kubernetes, Jenkins, or AWS while it builds.</p>
 <h3 id="en-51-the-file"><a href="#en-51-the-file" tabindex="-1">5.1 The file</a></h3>
-<p>This golden signal sample lines is the shape of real config or exposition. If you see a number, treat it as a lesson line, not a live dashboard. This site does not start Prometheus or Grafana.</p>
-<figure class="code code--out"><figcaption><span>signals.txt</span><span class="code__lang">Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code># TYPE http_request_duration_seconds histogram
+<p>These golden signal sample lines are the shape of real exposition, with lesson values. If you see a number, treat it as a lesson line, not a live dashboard. This site does not start Prometheus or Grafana.</p>
+<figure class="code code--out"><figcaption><span>signals.txt</span><span class="code__lang">Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code># HELP http_request_duration_seconds checkout duration, lesson lines
+# TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{le=&quot;0.1&quot;} 2
+http_request_duration_seconds_bucket{le=&quot;0.5&quot;} 3
+http_request_duration_seconds_bucket{le=&quot;+Inf&quot;} 3
+http_request_duration_seconds_sum 0.9
+http_request_duration_seconds_count 3
 # HELP checkout_errors_total failed checkouts, sample line
+# TYPE checkout_errors_total counter
 checkout_errors_total 1
+# HELP http_requests_total all checkouts, sample line
+# TYPE http_requests_total counter
 http_requests_total 3</code></pre></figure>
 <p>Example output, not run in CI:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>checkout_errors_total 1 lesson line

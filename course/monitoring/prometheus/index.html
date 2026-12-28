@@ -122,7 +122,7 @@
       <p class="kicker"><a href="../">Monitoring &amp; Alerting</a> · Chapter 2 of 8</p>
       <p class="lede">Prometheus targets se text exposition scrape karta hai. localhost:9464 example hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=prometheus">prometheus</a> <a class="tag" href="../../../search/?tag=scrape">scrape</a> <a class="tag" href="../../../search/?tag=metrics">metrics</a> <a class="tag" href="../../../search/?tag=devops">devops</a></li>
@@ -164,7 +164,7 @@
 <p><code>scrape_interval: 15s</code> ka matlab hai har 15 second mein metrics pull karna. Zyada tez scrape karne se CPU aur network load badhta hai, jabki zyada slow scrape se chhote traffic spikes miss ho sakte hain.</p>
 <p><code>global</code> interval sabhi jobs par lagu hota hai jab tak koi job apna alag interval na likhe. Is sample mein sirf global setting hai; kisi ek job ke liye <code>5s</code> tabhi rakho jab uske dashboard ko sach mein itni chhoti window chahiye ho.</p>
 <h3 id="hi-22-timeout"><a href="#hi-22-timeout" tabindex="-1">2.2 Timeout</a></h3>
-<p><code>scrape_timeout</code> hamesha <code>scrape_interval</code> se chhota hona chahiye. Sample mein timeout nahi likha gaya hai isliye yeh docs ke default par chalta hai; agar target interval se zyada time le le to scrape fail ho jati hai.</p>
+<p><code>scrape_timeout</code> <code>scrape_interval</code> se bada nahi hona chahiye; Prometheus aisi config reject kar deta hai. Sample mein timeout nahi likha gaya hai, isliye 10 seconds ka default lagta hai, interval par capped; agar target timeout se zyada time le le to scrape fail ho jati hai aur us target ka <code>up</code> 0 padhta hai, wahi value jo refused connection deta hai, isliye app down maan ne se pehle target ka last error dekho. Default <code>metrics_path</code> <code>/metrics</code> hai, scrape na mile to samples lagbhag paanch minute mein stale ho jaate hain, aur local storage default mein 15 din rakhta hai.</p>
 <p>Failure ko chhupane ke liye timeout ko interval se bada mat karo, balki pehle apne target ko fast banao aur <code>/metrics</code> endpoint par heavy database calls mat chalao.</p>
 <h2 id="hi-3-what-you-query-later"><a href="#hi-3-what-you-query-later" tabindex="-1">3. What you query later</a></h2>
 <h3 id="hi-31-promql-later"><a href="#hi-31-promql-later" tabindex="-1">3.1 PromQL later</a></h3>
@@ -176,7 +176,7 @@
 <h2 id="hi-4-read-the-yaml"><a href="#hi-4-read-the-yaml" tabindex="-1">4. Read the YAML</a></h2>
 <h3 id="hi-41-shape"><a href="#hi-41-shape" tabindex="-1">4.1 Shape</a></h3>
 <p>YAML mein do spaces ki indentation use hui hai: upar <code>global.scrape_interval</code>, phir <code>scrape_configs</code> list, ek job, <code>static_configs</code>, aur ek target. Example output inhi cheezon ko confirm karta hai aur batata hai ki Prometheus process start nahi hua hai.</p>
-<p>Tabs YAML ko tod dete hain, aur YAML anchors se bhi bacho kyunki kai parsers unhe support nahi karte. Live Prometheus isse zyada keys accept karta hai, lekin yeh minimal shape bilkul valid hai.</p>
+<p>Tabs YAML ko tod dete hain. YAML anchors aur aliases Prometheus khud support karta hai, isliye is file mein woh legal hain; unhe padhne layak rakho, kyunki raat 3 baje debug karne wala insaan asli constraint hai. Alerting aur recording rules alag rule files mein rehti hain jinhe Prometheus load karta hai, aur Alertmanager routing, grouping, aur silences sambhalta hai; naya Prometheus remote-write aur OTLP receivers se pushed metrics bhi leta hai, isliye pull default model hai, ekmatra nahi. Live Prometheus isse zyada keys accept karta hai, lekin yeh minimal shape bilkul valid hai.</p>
 <h3 id="hi-42-replace"><a href="#hi-42-replace" tabindex="-1">4.2 Replace</a></h3>
 <p>Jab aap apna app chalayein, to target ko us port se badal dein jahan <code>/metrics</code> serve ho raha hai, aur agar Prometheus kisi doosri machine par ho to <code>localhost</code> ki jagah server ka address daalein.</p>
 <p>Homepage par Google box unke internal scrape interval ka koi claim nahi hai; <code>15s</code> sirf seekhne ke liye ek starting point hai, aur metric labels mein secrets kabhi mat daalna.</p>
@@ -301,7 +301,7 @@ process not started</code></pre></figure>
 <p>Setting <code>scrape_interval: 15s</code> tells Prometheus to pull metrics every 15 seconds. Faster scrapes increase CPU and network load, while slower scrapes can miss brief traffic spikes, though no live lag is measured here.</p>
 <p>The <code>global</code> interval applies to every job unless a specific job overrides it. In this sample, only the global setting is defined; consider dropping to <code>5s</code> for a single job only when its dashboards genuinely require finer resolution.</p>
 <h3 id="en-22-timeout"><a href="#en-22-timeout" tabindex="-1">2.2 Timeout</a></h3>
-<p><code>scrape_timeout</code> must always be shorter than <code>scrape_interval</code>. Our sample omits the timeout so it falls back to the documented default; if a target takes longer than the interval to respond, the scrape fails.</p>
+<p><code>scrape_timeout</code> must not exceed <code>scrape_interval</code>; Prometheus rejects a config where it does. Our sample omits the timeout, so the default of 10 seconds applies, capped at the interval; if a target takes longer than the timeout to respond, the scrape fails and <code>up</code> for that target reads 0, the same value as a refused connection, so check the target's last error before concluding the app is down. The default <code>metrics_path</code> is <code>/metrics</code>, samples go stale after about five minutes without a scrape, and local storage keeps 15 days by default.</p>
 <p>Never mask a slow <code>/metrics</code> endpoint by raising the timeout above the scrape interval. Instead, make the target respond faster and avoid running heavy database queries inside <code>/metrics</code>.</p>
 <h2 id="en-3-what-you-query-later"><a href="#en-3-what-you-query-later" tabindex="-1">3. What you query later</a></h2>
 <h3 id="en-31-promql-later"><a href="#en-31-promql-later" tabindex="-1">3.1 PromQL later</a></h3>
@@ -313,7 +313,7 @@ process not started</code></pre></figure>
 <h2 id="en-4-read-the-yaml"><a href="#en-4-read-the-yaml" tabindex="-1">4. Read the YAML</a></h2>
 <h3 id="en-41-shape"><a href="#en-41-shape" tabindex="-1">4.1 Shape</a></h3>
 <p>The YAML config uses consistent two-space indentation: <code>global.scrape_interval</code> at the top, followed by <code>scrape_configs</code> with one job, <code>static_configs</code>, and a single target. The example output confirms these fields and notes that no Prometheus process was started.</p>
-<p>Tabs break YAML parsing, and you should avoid YAML anchors since many simplified parsers do not support them. A production Prometheus server accepts many additional keys, but this minimal shape is completely valid.</p>
+<p>Tabs break YAML parsing. YAML anchors and aliases are supported by Prometheus itself, so they are legal in this file; keep them readable, because the next person debugging at 3 AM is the real constraint. Alerting and recording rules live in separate rule files loaded by Prometheus, with Alertmanager handling routing, grouping, and silences; newer Prometheus also accepts pushed metrics through remote-write and OTLP receivers, so pull is the default model, not the only one. A production Prometheus server accepts many additional keys, but this minimal shape is completely valid.</p>
 <h3 id="en-42-replace"><a href="#en-42-replace" tabindex="-1">4.2 Replace</a></h3>
 <p>When you run your own application, update the target port to match where <code>/metrics</code> is actually served, and replace <code>localhost</code> with the server's real address if Prometheus runs on another host.</p>
 <p>The Google card on the homepage is simply a company reference, not a claim about Google's internal scrape interval. Keep <code>15s</code> as a learning starting point and never store secrets in metric labels.</p>

@@ -122,7 +122,7 @@
       <p class="kicker"><a href="../">Next.js</a> · Chapter 7 of 8</p>
       <p class="lede">Public catalogue cache ho sakta hai jab tak ttl khatam na ho. Cart aur token cache nahi hote. revalidate purana price hamesha nahi chhodta. Router cache back ko tez karta hai.</p>
       <ul class="meta">
-        <li>16 min read</li>
+        <li>17 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=revalidate">revalidate</a> <a class="tag" href="../../../search/?tag=static">static</a></li>
@@ -140,7 +140,7 @@
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h2>Junior phrasing (kamzor)</h2>
-          <p lang="en">Next.js caches fetch responses by default. We set revalidate time for catalogue, and use no-store for cart so user always sees fresh data.</p>
+          <p lang="en">Since Next.js 15, fetch is not cached by default, so we opt in with revalidate for the catalogue and keep the cart uncached so the user always sees fresh data.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h2>Senior phrasing (mazboot)</h2>
@@ -176,7 +176,7 @@ console.log(fetchCached(&quot;menu&quot;, () =&gt; &quot;menu-v2&quot;, 11, 10))
 hit:menu-v1
 miss:menu-v2</code></pre></figure>
 <h3 id="hi-12-revalidate"><a href="#hi-12-revalidate" tabindex="-1">1.2 revalidate</a></h3>
-<p>Tools se pehle picture ka naam lo. Naam revalidate hai. revalidate woh seconds hain jin tak aap cached copy doge, usse pehle ki naya read maango. Flipkart catalogue ko kuch minute pe revalidate kar sakta hai aur price page ko jaldi. revalidate 0 ka matlab hai aap lambi shared copy nahi chahte. Yeh browser ke back-button cache jaisa nahi hai. Woh router cache hai. Bolte waqt revalidate ko router cache se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Tools se pehle picture ka naam lo. Naam revalidate hai. revalidate woh seconds hain jin tak aap cached copy doge, usse pehle ki naya read maango; us window ke baad pehli request ko stale copy mil sakti hai jabki fresh copy background mein banti hai (stale-while-revalidate). Next.js 15 se yeh caching opt-in hai: plain fetch default mein cached nahi hota. Flipkart catalogue ko kuch minute pe revalidate kar sakta hai aur price page ko jaldi. revalidate 0 ka matlab hai aap lambi shared copy nahi chahte. Yeh browser ke back-button cache jaisa nahi hai. Woh router cache hai. Bolte waqt revalidate ko router cache se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Har page revalidate ko bahut bada number isliye set karti hai kyunki demo tez ho gaya. Demo ne cost chhupa di: purani prices aur purana stock. revalidate har page pe us hisaab se rakho jitni jaldi woh data badle. Flipkart stock count help article se jaldi refresh hona chahiye. revalidate us speed se milta hai jitni jaldi data badle. Ek bahut bada number default nahi hai.</p>
 <h2 id="hi-2-kya-cache-na-karein"><a href="#hi-2-kya-cache-na-karein" tabindex="-1">2. Kya cache na karein</a></h2>
 <h3 id="hi-21-private-data"><a href="#hi-21-private-data" tabindex="-1">2.1 Private data</a></h3>
@@ -275,7 +275,7 @@ rejected</code></pre></figure>
       <p class="kicker"><a href="../">Next.js</a> · Chapter 7 of 8</p>
       <p class="lede">A public catalogue can be cached until the ttl ends. A cart and a token are not cached. revalidate stops an old price from lasting forever. The router cache makes back feel fast.</p>
       <ul class="meta">
-        <li>16 min read</li>
+        <li>17 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=cache">cache</a> <a class="tag" href="../../../search/?tag=revalidate">revalidate</a> <a class="tag" href="../../../search/?tag=static">static</a></li>
@@ -293,7 +293,7 @@ rejected</code></pre></figure>
       <div class="interview-mode__answer" data-interview-answer hidden>
         <div class="interview-mode__card interview-mode__card--junior">
           <h2>Junior phrasing (weak)</h2>
-          <p lang="en">Next.js caches fetch responses by default. We set revalidate time for catalogue, and use no-store for cart so user always sees fresh data.</p>
+          <p lang="en">Since Next.js 15, fetch is not cached by default, so we opt in with revalidate for the catalogue and keep the cart uncached so the user always sees fresh data.</p>
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h2>Senior phrasing (strong)</h2>
@@ -329,7 +329,7 @@ console.log(fetchCached(&quot;menu&quot;, () =&gt; &quot;menu-v2&quot;, 11, 10))
 hit:menu-v1
 miss:menu-v2</code></pre></figure>
 <h3 id="en-12-revalidate"><a href="#en-12-revalidate" tabindex="-1">1.2 revalidate</a></h3>
-<p>Give the picture a name before you touch the tools. The name is revalidate. revalidate is the number of seconds you will serve the cached copy before asking for a new one. Flipkart can revalidate the catalogue every few minutes and revalidate a price page sooner. revalidate 0 means you do not want a long-lived shared copy. This is not the same as the browser's back-button cache. That is the router cache. When you speak, keep revalidate separate from the router cache.</p>
+<p>Give the picture a name before you touch the tools. The name is revalidate. revalidate is the number of seconds you will serve the cached copy before asking for a new one; the first request after that window can still receive the stale copy while a fresh one is generated in the background (stale-while-revalidate). Since Next.js 15 this caching is opt-in: a plain fetch is not cached by default. Flipkart can revalidate the catalogue every few minutes and revalidate a price page sooner. revalidate 0 means you do not want a long-lived shared copy. This is not the same as the browser's back-button cache. That is the router cache. When you speak, keep revalidate separate from the router cache.</p>
 <p>Say the trap out loud so you can hear it. Every page sets revalidate to a huge number because it made the demo fast. The demo hid the cost: stale prices and stale stock. Set revalidate per page from how fast that data changes. A Flipkart stock count should refresh sooner than a help article. revalidate matches how fast the data changes. One giant number is not a default.</p>
 <h2 id="en-2-what-not-to-cache"><a href="#en-2-what-not-to-cache" tabindex="-1">2. What not to cache</a></h2>
 <h3 id="en-21-private-data"><a href="#en-21-private-data" tabindex="-1">2.1 Private data</a></h3>

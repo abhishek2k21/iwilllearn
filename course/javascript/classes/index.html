@@ -215,7 +215,7 @@ console.log(captain.label());</code></pre></figure>
 <p>Class ko JSON mein mat bhejo. Methods gir jayengi. Data fields bhejo, dusri taraf new se phir banao. instanceof network ke baad false ho sakta hai. Type field string rakho, jaise kind: &quot;captain&quot;, aur usse check karo. Sample kind print nahi karti. label string kaafi hai. Inheritance gehra mat karo. Rider aur Captain do level hain. Teesra VehicleUser mat jodo jab tak farq saaf na ho. Flat classes zyada clear hoti hain.</p>
 <h3 id="hi-32-hoist-nahi"><a href="#hi-32-hoist-nahi" tabindex="-1">3.2 Hoist nahi</a></h3>
 <p>class Cart {} let ki tarah temporal dead zone mein hai jab tak line na aa jaye. Upar new Cart() error hai. function Cart() {} upar se chal sakti hai. Is farak se copy-paste toot-ta hai. Sample class pehle likhti hai, phir new. Export karte waqt bhi order yahi rakho. Class expression const Cart = class {} bhi line se pehle nahi milti. Ek style rakho: declaration class, file ke top ke paas, phir uses.</p>
-<p>Static method instance pe nahi, constructor pe hota hai. Cart.from(data) new ke bina class se call hota hai. this static mein class hota hai, instance nahi. Sample static use nahi karti. Janiye ki add instance method hai. Galat call Cart.add(1) this ko class bana sakta hai aur count set nahi karega jaisa aap sochte ho. Hamesha instance se call karo. Sample cart.add karti hai, Cart.add nahi.</p>
+<p>Static method instance pe nahi, constructor pe hota hai. Cart.from(data) new ke bina class se call hota hai. this static mein class hota hai, instance nahi. Sample static use nahi karti. Janiye ki add instance method hai. Galat call Cart.add(1) TypeError throw karega, kyunki add Cart.prototype par hai, class par nahi, isliye Cart.add undefined hai. Hamesha instance se call karo. Sample cart.add karti hai, Cart.add nahi.</p>
 <h2 id="hi-4-chhoti-class"><a href="#hi-4-chhoti-class" tabindex="-1">4. Chhoti class</a></h2>
 <h3 id="hi-41-do-fields-ek-method"><a href="#hi-41-do-fields-ek-method" tabindex="-1">4.1 Do fields, ek method</a></h3>
 <p>Chhoti class padhi jati hai. Owner aur count kaafi hain. add sirf count badalti hai. Discount, tax, aur print ek hi class mein mat ghuso. Print caller kare, jaise functions chapter mein return aur console.log alag the. Sample class return karti hai aur bahar console.log hai. Yeh test ke liye better hai. Aap add ka result variable mein rakh sakte ho. Side effect constructor mein mat daalo. Constructor sirf fields. Method kaam.</p>
@@ -260,7 +260,7 @@ console.log(captain.label());</code></pre></figure>
 <p><strong>Edges:</strong> Gehra extends mushkil ho jata hai.</p></div></details>
 <ol start="6"><li>class hoist kyun nahi hoti?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Woh let ki tarah TDZ mein hai. function declaration hoist hoti hai.</p>
-<ol><li>new ko class ke baad likho.</li><li>Class expression bhi pehle nahi milti.</li><li>Cart.add galat this de sakta hai.</li></ol>
+<ol><li>new ko class ke baad likho.</li><li>Class expression bhi pehle nahi milti.</li><li>Cart.add undefined hai aur TypeError throw karta hai; add prototype par hai.</li></ol>
 <p><strong>Edges:</strong> Static method instance pe nahi hota.</p></div></details>
 <h2 id="hi-assignment"><a href="#hi-assignment" tabindex="-1">Assignment</a></h2>
 <p>CartClass.js chalao aur Asha, 2, 3 match karo. Do carts banao, ek pe add karo, doosre ka count 0 dikhao. cart.add === other.add true hona chahiye. Extend.js chalao aur Ravi / bike match karo. super se pehle this.vehicle likh kar error dekho, phir sahi order wapas lao. instanceof Captain aur Rider print karo. Note mein likho ki field own hai, method prototype pe hai, aur super se pehle this nahi.</p>
@@ -276,7 +276,7 @@ console.log(captain.label());</code></pre></figure>
 <details class="note qa" id="hi-q5"><summary>Class ko JSON mein kyun nahi bhejte?</summary><div class="qa__a prose"><p>Methods stringify mein gir jate hain. Dusri taraf sirf data milta hai. new se phir banao. instanceof network ke baad bharosa nahi.</p>
 <p>kind string rakho. Gehra extends mat karo. Ek config ke liye literal better hai. Class kai instances ke liye hai.</p></div></details>
 <details class="note qa" id="hi-q6"><summary>class hoist na hone se kya toot-ta hai?</summary><div class="qa__a prose"><p>new ko class line se pehle likhna TDZ error hai. function declaration chalegi, class nahi. Sample class pehle, new baad mein rakhti hai.</p>
-<p>Static method par this class hota hai. Instance method ko Cart.add se mat chalao. cart.add sahi hai.</p></div></details></div>
+<p>Static method par this class hota hai. Instance method class par nahi hota, isliye Cart.add throw karta hai; cart.add sahi hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../prototypes/"><span>Pichla</span><strong>Prototypes</strong></a><a class="pager__next" href="../promises/"><span>Agla</span><strong>Promises</strong></a></nav>
     </div>
@@ -377,7 +377,7 @@ console.log(captain.label());</code></pre></figure>
 <p>Do not send a class over JSON. Methods will drop. Send data fields, and build again with new on the other side. instanceof can be false after the network. Keep a type field as a string, such as kind: &quot;captain&quot;, and check that. The sample does not print kind. The label string is enough. Do not make inheritance deep. Rider and Captain are two levels. Do not add a third VehicleUser until the difference is clear. Flat classes are clearer.</p>
 <h3 id="en-32-not-hoisted"><a href="#en-32-not-hoisted" tabindex="-1">3.2 Not hoisted</a></h3>
 <p>class Cart {} is in the temporal dead zone, like let, until the line runs. new Cart() above it is an error. function Cart() {} can run from above. Copy-paste breaks on that difference. The sample writes the class first, then new. Keep that order when you export too. A class expression const Cart = class {} is also missing before the line. Keep one style: a class declaration, near the top of the file, then the uses.</p>
-<p>A static method is on the constructor, not on the instance. Cart.from(data) is called on the class without a particular new at the call. this inside static is the class, not an instance. The sample does not use static. Know that add is an instance method. The wrong call Cart.add(1) can set this to the class and will not update count the way you think. Always call from the instance. The sample calls cart.add, not Cart.add.</p>
+<p>A static method is on the constructor, not on the instance. Cart.from(data) is called on the class without a particular new at the call. this inside static is the class, not an instance. The sample does not use static. Know that add is an instance method. The wrong call Cart.add(1) throws a TypeError, because add lives on Cart.prototype, not on the class itself, so Cart.add is undefined. Always call from the instance. The sample calls cart.add, not Cart.add.</p>
 <h2 id="en-4-a-small-class"><a href="#en-4-a-small-class" tabindex="-1">4. A small class</a></h2>
 <h3 id="en-41-two-fields-one-method"><a href="#en-41-two-fields-one-method" tabindex="-1">4.1 Two fields, one method</a></h3>
 <p>A small class can be read. Owner and count are enough. add only changes count. Do not push discount, tax, and print into one class. Let the caller print, the way the functions chapter kept return and console.log apart. The sample class returns, and console.log is outside. That is better for a test. You can keep the result of add in a variable. Do not put a side effect in the constructor. The constructor is only fields. The method is the job.</p>
@@ -422,7 +422,7 @@ console.log(captain.label());</code></pre></figure>
 <p><strong>Edges:</strong> Deep extends gets hard.</p></div></details>
 <ol start="6"><li>Why is a class not hoisted?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> It is in the TDZ like let. A function declaration is hoisted.</p>
-<ol><li>Write new after the class.</li><li>A class expression is also missing earlier.</li><li>Cart.add can give the wrong this.</li></ol>
+<ol><li>Write new after the class.</li><li>A class expression is also missing earlier.</li><li>Cart.add is undefined and throws a TypeError; add is on the prototype.</li></ol>
 <p><strong>Edges:</strong> A static method is not on the instance.</p></div></details>
 <h2 id="en-assignment"><a href="#en-assignment" tabindex="-1">Assignment</a></h2>
 <p>Run CartClass.js and match Asha, 2, and 3. Build two carts, add on one, and show the other count stays 0. cart.add === other.add should be true. Run Extend.js and match Ravi / bike. Write this.vehicle before super, see the error, then put the right order back. Print instanceof Captain and Rider. In a note, write that a field is own, a method is on the prototype, and this is not available before super.</p>
@@ -438,7 +438,7 @@ console.log(captain.label());</code></pre></figure>
 <details class="note qa" id="en-q5"><summary>Why not send a class in JSON?</summary><div class="qa__a prose"><p>Methods drop in stringify. The other side gets only data. Build again with new. instanceof is not reliable after the network.</p>
 <p>Keep a kind string. Do not make extends deep. A literal is better for one config. A class is for many instances.</p></div></details>
 <details class="note qa" id="en-q6"><summary>What breaks because a class is not hoisted?</summary><div class="qa__a prose"><p>Writing new before the class line is a TDZ error. A function declaration would run. A class would not. The sample keeps the class first and new after.</p>
-<p>On a static method, this is the class. Do not run an instance method as Cart.add. cart.add is right.</p></div></details></div>
+<p>On a static method, this is the class. An instance method is not on the class, so Cart.add throws; cart.add is right.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../prototypes/"><span>Previous</span><strong>Prototypes</strong></a><a class="pager__next" href="../promises/"><span>Next</span><strong>Promises</strong></a></nav>
     </div>

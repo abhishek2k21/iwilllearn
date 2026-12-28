@@ -180,6 +180,7 @@ rejected</code></pre></figure>
 function view(state) {
   if (state.status === &quot;loading&quot;) return &quot;loading&quot;;
   if (state.status === &quot;error&quot;) return &quot;error:&quot; + state.message;
+  if (state.status !== &quot;ready&quot;) return &quot;rejected&quot;;
   if (!state.items || state.items.length === 0) return &quot;empty&quot;;
   return &quot;ready:&quot; + state.items.join(&quot;,&quot;);
 }
@@ -332,6 +333,7 @@ rejected</code></pre></figure>
 function view(state) {
   if (state.status === &quot;loading&quot;) return &quot;loading&quot;;
   if (state.status === &quot;error&quot;) return &quot;error:&quot; + state.message;
+  if (state.status !== &quot;ready&quot;) return &quot;rejected&quot;;
   if (!state.items || state.items.length === 0) return &quot;empty&quot;;
   return &quot;ready:&quot; + state.items.join(&quot;,&quot;);
 }

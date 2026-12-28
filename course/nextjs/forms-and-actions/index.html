@@ -163,7 +163,7 @@ function pay(form) {
   const name = String(form.get(&quot;name&quot;) || &quot;&quot;).trim();
   const amount = String(form.get(&quot;amount&quot;) || &quot;&quot;).trim();
   if (!name) return &quot;empty:name&quot;;
-  if (!amount || Number(amount) &lt;= 0) return &quot;empty:amount&quot;;
+  if (!amount || !Number.isFinite(Number(amount)) || Number(amount) &lt;= 0) return &quot;empty:amount&quot;;
   return &quot;ok:&quot; + name + &quot;:&quot; + amount;
 }
 console.log(pay(new Map()));
@@ -175,7 +175,7 @@ empty:amount
 ok:Asha:50</code></pre></figure>
 <h3 id="hi-12-secret-yahin"><a href="#hi-12-secret-yahin" tabindex="-1">1.2 Secret yahin</a></h3>
 <p>Tools se pehle picture ka naam lo. Naam Keep the key hai. Action server-only key use kar sakti hai. Form fields post karta hai, key nahi. Razorpay ok:Asha:50 printed result mein secret nahi hai. Agar key client bundle mein dikhe, to action file client component ne import ki. Server-only modules mark karo taaki client import build fail kare. Bolte waqt key ko fields se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
-<p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Action file convenience ke liye use client button mein import ho jaati hai. Yeh server module ko browser ki taraf kheenchta hai. Action ko server component se form ke action prop ki tarah do, ya form ko server form rehne do. Razorpay button fields submit kare, key bundle na kare. Secret server action ke andar rehta hai. Form sirf fields post karta hai.</p>
+<p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Key wala plain server module convenience ke liye use client button mein import ho jaata hai. Woh server code ko browser ki taraf kheenchta hai aur leak ya build break kar sakta hai. Use server action file ko client component mein import karna alag hai aur supported hai: client ko sirf reference milta hai, action ki body aur uski key server par rehti hai. Razorpay button fields submit kare, key bundle na kare. Secret server action ke andar rehta hai. Form sirf fields post karta hai.</p>
 <h2 id="hi-2-pending"><a href="#hi-2-pending" tabindex="-1">2. Pending</a></h2>
 <h3 id="hi-21-teen-status"><a href="#hi-21-teen-status" tabindex="-1">2.1 Teen status</a></h3>
 <p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki Pending kya hai. Jab action chale, status pending hota hai aur submit button disabled hota hai. Error aur ok endings hain. Razorpay pending, error:retry, aur ok print karta hai. Dono endings pe pending clear karo warna button mara rehta hai. Client hook form status padh sakta hai. Action khud result return karti hai. Bolte waqt pending ko ending se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -315,7 +315,7 @@ function pay(form) {
   const name = String(form.get(&quot;name&quot;) || &quot;&quot;).trim();
   const amount = String(form.get(&quot;amount&quot;) || &quot;&quot;).trim();
   if (!name) return &quot;empty:name&quot;;
-  if (!amount || Number(amount) &lt;= 0) return &quot;empty:amount&quot;;
+  if (!amount || !Number.isFinite(Number(amount)) || Number(amount) &lt;= 0) return &quot;empty:amount&quot;;
   return &quot;ok:&quot; + name + &quot;:&quot; + amount;
 }
 console.log(pay(new Map()));
@@ -327,7 +327,7 @@ empty:amount
 ok:Asha:50</code></pre></figure>
 <h3 id="en-12-the-secret-stays-here"><a href="#en-12-the-secret-stays-here" tabindex="-1">1.2 The secret stays here</a></h3>
 <p>Give the picture a name before you touch the tools. The name is Keep the key. The action can use a server-only key. The form posts fields, not the key. Razorpay ok:Asha:50 does not include a secret in the printed result. If the key appears in the client bundle, the action file was imported by a client component. Mark server-only modules so a client import fails the build. When you speak, keep the key separate from the fields.</p>
-<p>Say the trap out loud so you can hear it. The action file is imported into a use client button for convenience. That pulls the server module toward the browser. Pass the action to the form as the action prop from a server component, or keep the form as a server form. A Razorpay button should submit fields, not bundle the key. The secret stays inside the server action. The form only posts fields.</p>
+<p>Say the trap out loud so you can hear it. A plain server module with the key is imported into a use client button for convenience. That does pull server code toward the browser and can leak or break the build. Importing a use server action file into a client component is different and supported: the client gets a reference, and the action body and its key stay on the server. A Razorpay button should submit fields, not bundle the key. The secret stays inside the server action. The form only posts fields.</p>
 <h2 id="en-2-pending"><a href="#en-2-pending" tabindex="-1">2. Pending</a></h2>
 <h3 id="en-21-three-statuses"><a href="#en-21-three-statuses" tabindex="-1">2.1 Three statuses</a></h3>
 <p>One case you can retell is enough to show that you understand Pending. While the action runs, the status is pending and the submit button is disabled. Error and ok are the endings. Razorpay prints pending, error:retry, and ok. Clear pending on both endings or the button stays dead. A client hook can read the form status. The action itself still returns the result. When you speak, keep pending separate from the ending.</p>

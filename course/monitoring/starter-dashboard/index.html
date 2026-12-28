@@ -169,7 +169,7 @@
 <h2 id="hi-3-when-it-breaks"><a href="#hi-3-when-it-breaks" tabindex="-1">3. When it breaks</a></h2>
 <h3 id="hi-31-no-data"><a href="#hi-31-no-data" tabindex="-1">3.1 No data</a></h3>
 <p>Agar panel khali dikhe to teen cheezein check karo: metric ka naam wahi hai jo app export kar raha hai, Prometheus target <code>up</code> hai, aur series sach mein ek counter hai. Khali panel ko kabhi zero traffic mat samajhna—aur yahan yeh checks nahi hue kyunki koi server nahi chal raha.</p>
-<p>Agar aap gauge par <code>rate()</code> laga doge to query error ya bekaar graph milega. Isliye hamesha pehle metric type verify karo aur labels mein secrets mat daalna.</p>
+<p>Agar aap gauge par <code>rate()</code> laga doge to koi error nahi milega, sirf bekaar graph milega, kyunki PromQL ko pata hi nahi ki series gauge thi; wahi khamoshi wajah hai ki type check aapka kaam hai. Isliye hamesha pehle metric type verify karo aur labels mein secrets mat daalna.</p>
 <h3 id="hi-32-labels"><a href="#hi-32-labels" tabindex="-1">3.2 Labels</a></h3>
 <p>Bina <code>by</code> clause ke <code>sum(...)</code> sabhi series ko ek total mein jod deta hai. Aap baad mein <code>by (job)</code> seekh kar laga sakte ho, lekin kabhi <code>user_id</code> par sum mat karna kyunki isse cardinality phat jati hai. Hamare sample mein query ko chhota rakhne ke liye <code>by</code> nahi lagaya gaya hai.</p>
 <p>Scrape chapter mein humne <code>demo-app</code> job naam use kiya tha, aur yahan <code>expr</code> us naam ko filter nahi karta taaki query simple rahe; jab kai jobs hon tab filter lagana.</p>
@@ -294,7 +294,7 @@ no datapoint</code></pre></figure>
 <p><code>rate()</code> belongs on a counter like <code>http_requests_total</code>, not on a gauge, and <code>sum(...)</code> aggregates rates across all running instances rather than showing just one. This sample shows a single <code>expr</code> string rather than live time series, and any percentage or threshold in examples is purely an assumption.</p>
 <p>Do not confuse <code>5m</code> with a <code>p95</code> percentile—it is a range vector window. There is no result value or Amazon request rate in this file, and you should never put secrets or account IDs inside metric labels.</p>
 <h3 id="en-12-no-datapoints"><a href="#en-12-no-datapoints" tabindex="-1">1.2 No datapoints</a></h3>
-<p>The Grafana panel JSON defines a <code>targets</code> array with <code>refId: &quot;A&quot;</code> and an <code>expr</code> string, without any <code>snapshotData</code> or <code>values</code> keys. That is why there is no live rate claim here, and the example output notes that it is query-only.</p>
+<p>The Grafana panel JSON defines a <code>targets</code> array with <code>refId: &quot;A&quot;</code> and an <code>expr</code> string, without any <code>snapshotData</code> or <code>values</code> keys. It is a panel fragment, not an importable dashboard: a real export also carries <code>gridPos</code>, a datasource reference, and panel options. The <code>5m</code> window also needs at least two samples inside it, so it must stay comfortably larger than your scrape interval. That is why there is no live rate claim here, and the example output notes that it is query-only.</p>
 <p>If you take a screenshot of your own running Grafana panel, it will display your real data, which belongs to your environment rather than this static course.</p>
 <h2 id="en-2-four-panels-later"><a href="#en-2-four-panels-later" tabindex="-1">2. Four panels later</a></h2>
 <h3 id="en-21-one-now"><a href="#en-21-one-now" tabindex="-1">2.1 One now</a></h3>
@@ -306,7 +306,7 @@ no datapoint</code></pre></figure>
 <h2 id="en-3-when-it-breaks"><a href="#en-3-when-it-breaks" tabindex="-1">3. When it breaks</a></h2>
 <h3 id="en-31-no-data"><a href="#en-31-no-data" tabindex="-1">3.1 No data</a></h3>
 <p>If your panel renders empty, check three things: the metric name matches what your app exports, the Prometheus target is <code>up</code>, and the underlying metric is actually a counter. Never assume an empty panel means zero traffic—and note that none of these checks ran here since no server is running.</p>
-<p>Applying <code>rate()</code> to a gauge produces a query error or a meaningless chart. Always double-check the metric type first, and never put secrets or account IDs in labels.</p>
+<p>Applying <code>rate()</code> to a gauge produces no error, just a meaningless chart, because PromQL cannot know the series was a gauge; that silence is exactly why the type check is yours. Always double-check the metric type first, and never put secrets or account IDs in labels.</p>
 <h3 id="en-32-labels"><a href="#en-32-labels" tabindex="-1">3.2 Labels</a></h3>
 <p>Calling <code>sum(...)</code> without a <code>by</code> clause collapses all series into one total; you can add <code>by (job)</code> later, though you should never group by <code>user_id</code> because that explodes cardinality. Our sample keeps the query short by omitting <code>by</code>.</p>
 <p>In the scrape chapter, we used <code>demo-app</code> as a job name, and here the expression leaves out any job filter so it stays concise. Add a label filter once you are scraping multiple jobs.</p>
@@ -381,7 +381,7 @@ no datapoint</code></pre></figure>
 <p>It is not Amazon traffic. Grafana did not start.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why do you not treat 5m as a percentile?</summary><div class="qa__a prose"><p>It is a range vector, not a p95. The result number is not in the file at all. The title has no number either.</p>
 <p>When a number appears it will be yours. The course will not repeat it.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why does rate belong on a counter?</summary><div class="qa__a prose"><p>A counter rises, and rate computes its speed. rate on a gauge gives a bad graph. The sample expr uses a counter name.</p>
+<details class="note qa" id="en-q3"><summary>Why does rate belong on a counter?</summary><div class="qa__a prose"><p>A counter rises, and rate computes its speed. rate on a gauge gives a bad graph and no error to warn you. The sample expr uses a counter name.</p>
 <p>sum adds many instances. Do not add by (user).</p></div></details>
 <details class="note qa" id="en-q4"><summary>Why is an empty panel not zero?</summary><div class="qa__a prose"><p>The name might be wrong, the target might be down, or the type might be a gauge. Those checks did not happen here. A zero claim would be a lie.</p>
 <p>No process started on this page.</p></div></details>
