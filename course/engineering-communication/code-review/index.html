@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn" data-title-hi="Code Review — Engineering Communication" data-title-en="Code Review — Engineering Communication" data-desc-hi="Retry pe double charge hoga. Kya key pehle store kar sakte hain? Sawal, attack nahi. Review code ka hai, insaan ka nahi. Bug, risk, aur sawal. Style tab jab…" data-desc-en="This will double charge on retry. Can we store the key first? This will double charge on retry. Can we store the key first? A question, not an attack. Review…" data-chapter="true" data-noindex="true">
+<html lang="hi-Latn" data-title-hi="Code Review — Engineering Communication" data-title-en="Code Review — Engineering Communication" data-desc-hi="Retry pe double charge hoga. Kya key pehle store kar sakte hain? Sawal, attack nahi. Review code ka hai, insaan ka nahi. Bug, risk, aur sawal. Style tab jab…" data-desc-en="Review the code, not the person: name the bug, the risk, and a question. Style only when it is on the team list." data-chapter="true" data-noindex="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -209,6 +209,7 @@
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
 <ul><li><strong>1. Pehle line bolo.</strong> Pehle yeh bolo: &quot;This will double charge on retry. Can we store the key first?&quot; Retry pe double charge hoga. Kya key pehle store kar sakte hain? Sawal, attack nahi.</li><li><strong>3. Teen jagah, ek fact.</strong> Char line ka chhota turn kaafi hai. Notes mat dekho.</li><li><strong>4. Galti aur repair.</strong> &quot;This is bad code. Did you even test it?&quot; mat bolo. &quot;This will double charge on retry. Can we store the key first?&quot; bolo.</li><li><strong>4. Edge.</strong> Apna naam ya sheher mat badlo is drill mein.</li><li><strong>5. Edge.</strong> Agar ending gir jaye to line do baar bolo.</li></ul>
+<p> <strong>Sudhaar:</strong> Sirf key store karna kaafi nahi: key call ke saath bhejo aur result atomically record karo, taaki retry pehla outcome hi lautaaye.</p>
 <h2 id="hi-practice-questions"><a href="#hi-practice-questions" tabindex="-1">Practice Questions</a></h2>
 <ol><li>Apni line bolo, jaise aap khud bol rahe ho.</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Model: This will double charge on retry. Can we store the key first? Apna naam ya sheher mat badlo is drill mein.</p>
@@ -254,7 +255,7 @@
     </div>
       <div class="lang-en">
       <p class="kicker"><a href="../">Engineering Communication</a> · Chapter 3 of 6</p>
-      <p class="lede">This will double charge on retry. Can we store the key first? This will double charge on retry. Can we store the key first? A question, not an attack. Review the code, not the person. A bug, a risk, and a question. Style only when it is on the team list.</p>
+      <p class="lede">Review the code, not the person: name the bug, the risk, and a question. Style only when it is on the team list.</p>
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
@@ -278,7 +279,7 @@
         </div>
         <div class="interview-mode__card interview-mode__card--senior">
           <h2>Senior phrasing (strong)</h2>
-          <p lang="en">One risk here: if this retry fires after the first charge actually succeeded, the customer gets charged twice. Could we store an idempotency key before the call and check it on retry? That keeps the retry safe, and a test with two identical calls would prove only one charge happens.</p>
+          <p lang="en">One risk here: if this retry fires after the first charge actually succeeded, the customer gets charged twice. Could we send an idempotency key with the call and atomically record its result, so a retry returns the first outcome? Storing a key alone, without that atomic check, does not keep the retry safe, and a test with two identical calls would prove only one charge happens.</p>
         </div>
       </div>
     </section>

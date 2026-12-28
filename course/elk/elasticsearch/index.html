@@ -122,7 +122,7 @@
       <p class="kicker"><a href="../">Logging with ELK / Kibana</a> · Chapter 4 of 8</p>
       <p class="lede">Index documents ka collection hai. Mapping batati hai cid keyword hai aur msg text hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=elasticsearch">elasticsearch</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=mapping">mapping</a> <a class="tag" href="../../../search/?tag=keyword">keyword</a></li>
@@ -168,7 +168,7 @@
 <p>Amazon box ka matlab yeh nahi ki unka search cluster yahan describe hai; yeh bas itna dikhata hai ki badi sites logs ko searchable documents ki tarah rakhti hain.</p>
 <h2 id="hi-3-write-path"><a href="#hi-3-write-path" tabindex="-1">3. Write path</a></h2>
 <h3 id="hi-31-create-empty"><a href="#hi-31-create-empty" tabindex="-1">3.1 Create empty</a></h3>
-<p>Documents likhne se pehle hamesha explicit mapping ke saath index define karo; warna Elasticsearch field types khud guess karta hai aur <code>cid</code> ko <code>text</code> bana sakta hai. Hamara sample saare types saaf likh deta hai.</p>
+<p>Documents likhne se pehle hamesha explicit mapping ke saath index define karo; warna dynamic mapping guess karta hai, aur string field <code>text</code> ban jaata hai <code>.keyword</code> sub-field ke saath, isliye exact matching <code>cid.keyword</code> se phir bhi chalta hai par aggregations aur sorting ko wahi sub-field chahiye, 256 characters se lambi values default <code>ignore_above</code> se keyword copy se gir jaati hain, aur pehle document ka shape guess ko bandh deta hai. Hamara sample saare types saaf likh deta hai.</p>
 <p>Bulk write aage ka topic hai; abhi ke liye pichle chapter ke document shape ko mapping se match karo (<code>cid</code> as <code>keyword</code>, <code>msg</code> as <code>text</code>), aur kabhi secret fields mat bhejo.</p>
 <h3 id="hi-32-localhost-later"><a href="#hi-32-localhost-later" tabindex="-1">3.2 Localhost later</a></h3>
 <p>Is mapping file mein koi cluster URL nahi hai; agle chapter mein Filebeat sample local testing ke liye <code>localhost</code> use karta hai, production nahi.</p>
@@ -265,7 +265,7 @@ msg text
       <p class="kicker"><a href="../">Logging with ELK / Kibana</a> · Chapter 4 of 8</p>
       <p class="lede">An index is a collection of documents. The mapping says cid is a keyword and msg is text.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=elasticsearch">elasticsearch</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=mapping">mapping</a> <a class="tag" href="../../../search/?tag=keyword">keyword</a></li>
@@ -298,10 +298,10 @@ msg text
 <h2 id="en-1-index-and-document"><a href="#en-1-index-and-document" tabindex="-1">1. Index and document</a></h2>
 <h3 id="en-11-two-nouns"><a href="#en-11-two-nouns" tabindex="-1">1.1 Two nouns</a></h3>
 <p>In our lesson, <code>app-logs</code> is an index name, a document is one JSON log object containing <code>cid</code> and <code>msg</code>, and <code>cid</code> is a field key inside that document. Keep those three terms distinct—an index is not a directory you browse over SSH.</p>
-<p>A single index can hold many documents, though this static mapping shows only the creation shape rather than a populated index. Remember to include a correlation ID on every log line, not just on errors.</p>
+<p>A single index can hold many documents, though this static mapping shows only the creation shape rather than a populated index. One ever-growing <code>app-logs</code> index is a lesson shape, not production: real log setups roll over by time or size through index templates, data streams, and ILM retention, and a document becomes searchable after a refresh, about a second by default, not instantly. On a single-node cluster the health sits at <code>yellow</code> because replica shards have nowhere to go, which is expected, not an outage. Remember to include a correlation ID on every log line, not just on errors.</p>
 <h3 id="en-12-keyword-versus-text"><a href="#en-12-keyword-versus-text" tabindex="-1">1.2 Keyword versus text</a></h3>
 <p>Map <code>cid</code> as <code>keyword</code> so that an ID like <code>ord-1042</code> matches as one exact token instead of being split on the hyphen. <code>level</code> and <code>service</code> are <code>keyword</code> fields too so filters for <code>ERROR</code> or <code>checkout</code> match exactly, while <code>msg</code> is <code>text</code> so individual words like <code>order</code> and <code>placed</code> are searchable.</p>
-<p>If you accidentally map <code>cid</code> as <code>text</code>, exact-ID lookups behave unpredictably, and changing a field's type after indexing data is difficult—so get the initial mapping right.</p>
+<p>If you accidentally map <code>cid</code> as <code>text</code> only, exact-ID lookups behave unpredictably. You may add new fields to a mapping later, but changing an existing field's type is not allowed in place; the fix is a new index and a reindex, so get the initial mapping right.</p>
 <h2 id="en-2-health-words-not-a-reading"><a href="#en-2-health-words-not-a-reading" tabindex="-1">2. Health words, not a reading</a></h2>
 <h3 id="en-21-three-colors-as-names"><a href="#en-21-three-colors-as-names" tabindex="-1">2.1 Three colors as names</a></h3>
 <p>Elasticsearch cluster health uses three status names: <code>green</code> (all primary and replica shards are assigned), <code>yellow</code> (all primaries are assigned, but some replicas are unassigned), and <code>red</code> (at least one primary shard is missing). Because this page never pings a live cluster, we do not claim any health color here.</p>
@@ -311,7 +311,7 @@ msg text
 <p>The Amazon reference simply illustrates that large-scale platforms store logs as searchable documents, not that their internal cluster is described here.</p>
 <h2 id="en-3-write-path"><a href="#en-3-write-path" tabindex="-1">3. Write path</a></h2>
 <h3 id="en-31-create-empty"><a href="#en-31-create-empty" tabindex="-1">3.1 Create empty</a></h3>
-<p>Define your index with an explicit mapping before writing documents; otherwise Elasticsearch guesses field types dynamically and may turn <code>cid</code> into <code>text</code>. Our sample explicitly declares every field type.</p>
+<p>Define your index with an explicit mapping before writing documents; otherwise dynamic mapping guesses, and a string field becomes <code>text</code> with a <code>.keyword</code> sub-field, so exact matching still works as <code>cid.keyword</code> but aggregations and sorting need that sub-field, values longer than 256 characters are dropped from the keyword copy by the default <code>ignore_above</code>, and the first document's shape locks the guess in. Our sample explicitly declares every field type.</p>
 <p>Bulk indexing comes later; for now, match the single-document shape from the previous chapter (<code>cid</code> as <code>keyword</code>, <code>msg</code> as <code>text</code>), and never send secret fields into your index.</p>
 <h3 id="en-32-localhost-later"><a href="#en-32-localhost-later" tabindex="-1">3.2 Localhost later</a></h3>
 <p>This mapping file contains no cluster URL; in the next chapter, the Filebeat sample points to <code>localhost</code> for local testing rather than production.</p>

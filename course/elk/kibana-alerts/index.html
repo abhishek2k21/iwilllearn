@@ -175,7 +175,7 @@
 <p>Uber box sirf homepage reference hai, unka on-call schedule nahi; aapki apni team decide karti hai ki page kaun uthayega.</p>
 <h2 id="hi-4-read-the-json"><a href="#hi-4-read-the-json" tabindex="-1">4. Read the JSON</a></h2>
 <h3 id="hi-41-fields"><a href="#hi-41-fields" tabindex="-1">4.1 Fields</a></h3>
-<p>JSON mein <code>name</code>, <code>consumer: &quot;alerts&quot;</code>, <code>schedule.interval</code>, aur <code>params</code> (<code>index</code>, <code>filter</code>, <code>threshold</code>, aur <code>window</code>) diye gaye hain. Example output confirm karta hai ki rule ka syntax valid hai aur yeh fire nahi hua.</p>
+<p>JSON mein <code>name</code>, <code>consumer: &quot;alerts&quot;</code>, <code>rule_type_id: &quot;.es-query&quot;</code>, <code>schedule.interval</code>, aur <code>params</code> diye gaye hain: query, <code>threshold</code> ek array mein <code>thresholdComparator</code> ke saath, aur window <code>timeWindowSize</code> aur <code>timeWindowUnit</code> mein. Akeli rule kuch bhejti nahi; notification ke liye <code>actions</code> mein connector ki entry chahiye, aur yahan khali list jaan-boojh kar hai. Example output rule ka shape confirm karta hai aur yeh fire nahi hua.</p>
 <p><code>filter</code> string mein escaped quotes hain kyunki KQL ke quotes ek JSON string ke andar likhe gaye hain. <code>app-logs</code> aur <code>checkout</code> dono lesson placeholders hain.</p>
 <h3 id="hi-42-what-you-set"><a href="#hi-42-what-you-set" tabindex="-1">4.2 What you set</a></h3>
 <p>Apna threshold aur interval apne real log volume ko dekhne ke baad set karo, <code>20</code> ko blindly production mein copy mat karna, aur alert notification mein hamesha query ka link rakho taaki responder andhere mein na rahe.</p>
@@ -187,13 +187,20 @@
 <figure class="code"><figcaption><span>alert-rule.json</span><span class="code__lang">JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{
   &quot;name&quot;: &quot;checkout-error-lesson&quot;,
   &quot;consumer&quot;: &quot;alerts&quot;,
+  &quot;rule_type_id&quot;: &quot;.es-query&quot;,
   &quot;schedule&quot;: { &quot;interval&quot;: &quot;1m&quot; },
   &quot;params&quot;: {
-    &quot;index&quot;: &quot;app-logs&quot;,
-    &quot;filter&quot;: &quot;level: \&quot;ERROR\&quot; and service: \&quot;checkout\&quot;&quot;,
-    &quot;threshold&quot;: 20,
-    &quot;window&quot;: &quot;5m&quot;
-  }
+    &quot;searchType&quot;: &quot;esQuery&quot;,
+    &quot;esQuery&quot;: &quot;{\&quot;query\&quot;:{\&quot;bool\&quot;:{\&quot;filter\&quot;:[{\&quot;term\&quot;:{\&quot;level\&quot;:\&quot;ERROR\&quot;}},{\&quot;term\&quot;:{\&quot;service\&quot;:\&quot;checkout\&quot;}}]}}}&quot;,
+    &quot;timeWindowSize&quot;: 5,
+    &quot;timeWindowUnit&quot;: &quot;m&quot;,
+    &quot;threshold&quot;: [20],
+    &quot;thresholdComparator&quot;: &quot;&gt;&quot;,
+    &quot;aggType&quot;: &quot;count&quot;,
+    &quot;groupBy&quot;: &quot;all&quot;,
+    &quot;size&quot;: 100
+  },
+  &quot;actions&quot;: []
 }</code></pre></figure>
 <p>Example output, CI mein nahi chalta:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>rule shape accepted
@@ -264,7 +271,7 @@ no fire count</code></pre></figure>
       <p class="kicker"><a href="../">Logging with ELK / Kibana</a> · Chapter 8 of 8</p>
       <p class="lede">An alert rule is a filter plus a threshold. 20 is a lesson choice, not a measured spike.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=alerts">alerts</a> <a class="tag" href="../../../search/?tag=threshold">threshold</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
@@ -317,8 +324,8 @@ no fire count</code></pre></figure>
 <p>The Uber card is simply a homepage reference rather than their on-call schedule; your own team decides who receives pages.</p>
 <h2 id="en-4-read-the-json"><a href="#en-4-read-the-json" tabindex="-1">4. Read the JSON</a></h2>
 <h3 id="en-41-fields"><a href="#en-41-fields" tabindex="-1">4.1 Fields</a></h3>
-<p>The JSON defines <code>name</code>, <code>consumer: &quot;alerts&quot;</code>, <code>schedule.interval</code>, and <code>params</code> (<code>index</code>, <code>filter</code>, <code>threshold</code>, and <code>window</code>). The example output confirms the rule shape is valid and that it did not fire.</p>
-<p>Notice the escaped quotes inside the <code>filter</code> string because KQL quotes sit inside a JSON string value. Both <code>app-logs</code> and <code>checkout</code> are lesson placeholders.</p>
+<p>The JSON defines <code>name</code>, <code>consumer: &quot;alerts&quot;</code>, <code>rule_type_id: &quot;.es-query&quot;</code>, <code>schedule.interval</code>, and <code>params</code>: the query, <code>threshold</code> as an array with a <code>thresholdComparator</code>, and the window as <code>timeWindowSize</code> plus <code>timeWindowUnit</code>. A rule alone sends nothing; notifications need an entry in <code>actions</code> pointing at a connector, and the empty list here is deliberate. The example output confirms the rule shape and that it did not fire.</p>
+<p>Notice the escaped quotes inside the <code>esQuery</code> string because a JSON query sits inside a JSON string value. Both the index choice behind the query and <code>checkout</code> are lesson placeholders. Two tuning facts the shape hides: an absolute count has no traffic denominator, so 20 errors means different things at peak and at night, and late-arriving logs can make a window look clean when it was not; recovery notifications and flap control live in the action's <code>notifyWhen</code> setting.</p>
 <h3 id="en-42-what-you-set"><a href="#en-42-what-you-set" tabindex="-1">4.2 What you set</a></h3>
 <p>Choose your own threshold and interval after observing your real log volume rather than copying <code>20</code> into production, and always include a query link in the alert notification so responders are not flying blind.</p>
 <p>Later courses connect log alerts with SLIs and on-call rotations; for now, focus on reading the rule condition clearly.</p>
@@ -329,13 +336,20 @@ no fire count</code></pre></figure>
 <figure class="code"><figcaption><span>alert-rule.json</span><span class="code__lang">JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{
   &quot;name&quot;: &quot;checkout-error-lesson&quot;,
   &quot;consumer&quot;: &quot;alerts&quot;,
+  &quot;rule_type_id&quot;: &quot;.es-query&quot;,
   &quot;schedule&quot;: { &quot;interval&quot;: &quot;1m&quot; },
   &quot;params&quot;: {
-    &quot;index&quot;: &quot;app-logs&quot;,
-    &quot;filter&quot;: &quot;level: \&quot;ERROR\&quot; and service: \&quot;checkout\&quot;&quot;,
-    &quot;threshold&quot;: 20,
-    &quot;window&quot;: &quot;5m&quot;
-  }
+    &quot;searchType&quot;: &quot;esQuery&quot;,
+    &quot;esQuery&quot;: &quot;{\&quot;query\&quot;:{\&quot;bool\&quot;:{\&quot;filter\&quot;:[{\&quot;term\&quot;:{\&quot;level\&quot;:\&quot;ERROR\&quot;}},{\&quot;term\&quot;:{\&quot;service\&quot;:\&quot;checkout\&quot;}}]}}}&quot;,
+    &quot;timeWindowSize&quot;: 5,
+    &quot;timeWindowUnit&quot;: &quot;m&quot;,
+    &quot;threshold&quot;: [20],
+    &quot;thresholdComparator&quot;: &quot;&gt;&quot;,
+    &quot;aggType&quot;: &quot;count&quot;,
+    &quot;groupBy&quot;: &quot;all&quot;,
+    &quot;size&quot;: 100
+  },
+  &quot;actions&quot;: []
 }</code></pre></figure>
 <p>Example output, not run in CI:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>rule shape accepted
@@ -358,7 +372,7 @@ no fire count</code></pre></figure>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. Rule parts.</strong> The interval says how soon the rule runs again. The window says how much time of data it looks at. The sample uses 1m and 5m so you see the difference: the check can be faster than the window is long. This is not a measured latency. If a sample contains a count, treat it as a lesson choice, not a live stat from a cluster.</li><li><strong>2. Actionable.</strong> An alert is useful when a person knows the next step. The message should include a link to the filter, not only the word error. A runbook, a written next step, is in a later course. Here you have the shape of the rule. The docs link is there so you can check a field name yourself.</li><li><strong>3. Tune without drama.</strong> When you change a threshold, change one number, not the interval and the filter together. Otherwise you cannot tell what helped. Write the reason in one line: demo noise was high. There is no before-after percent here.</li><li><strong>4. Read the JSON.</strong> The JSON has a name, consumer alerts, a schedule interval, and params: index, filter, threshold, and window. The example output says the rule shape was accepted, it did not fire, and 20 is a lesson choice. There is no active alert id.</li><li><strong>5. Edge.</strong> It was chosen because it is round.</li></ul>
+<ul><li><strong>1. Rule parts.</strong> The interval says how soon the rule runs again. The window says how much time of data it looks at. The sample uses 1m and 5m so you see the difference: the check can be faster than the window is long. This is not a measured latency. If a sample contains a count, treat it as a lesson choice, not a live stat from a cluster.</li><li><strong>2. Actionable.</strong> An alert is useful when a person knows the next step. The message should include a link to the filter, not only the word error. A runbook, a written next step, is in a later course. Here you have the shape of the rule. The docs link is there so you can check a field name yourself.</li><li><strong>3. Tune without drama.</strong> When you change a threshold, change one number, not the interval and the filter together. Otherwise you cannot tell what helped. Write the reason in one line: demo noise was high. There is no before-after percent here.</li><li><strong>4. Read the JSON.</strong> The JSON has a name, consumer alerts, rule_type_id .es-query, a schedule interval, and params: the query, a threshold array with its comparator, and the window size and unit. Actions is empty, so nothing would be notified. The example output says the rule shape was accepted, it did not fire, and 20 is a lesson choice. There is no active alert id.</li><li><strong>5. Edge.</strong> It was chosen because it is round.</li></ul>
 <h2 id="en-practice-questions"><a href="#en-practice-questions" tabindex="-1">Practice Questions</a></h2>
 <ol><li>What is 20?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A lesson threshold, not a measured spike.</p>

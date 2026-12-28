@@ -122,7 +122,7 @@
       <p class="kicker"><a href="../">Logging with ELK / Kibana</a> · Chapter 3 of 8</p>
       <p class="lede">Correlation id ek request ka naam hai jo har service ki line pe jaata hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=correlation-id">correlation-id</a> <a class="tag" href="../../../search/?tag=logging">logging</a> <a class="tag" href="../../../search/?tag=json">json</a> <a class="tag" href="../../../search/?tag=tracing">tracing</a></li>
@@ -154,7 +154,7 @@
 <p>User ID ko kabhi correlation ID mat samajhna: ek user din mein kai requests bhejta hai, isliye agar aap sirf <code>user_id</code> log karoge to aaj ki failed request aur kal ki successful request aapas mein mix ho jayengi. Request ki <code>cid</code> hamesha alag JSON field mein rakho, aur logs mein kabhi secrets, passwords, ya customer body mat daalna.</p>
 <h2 id="hi-1-where-the-id-starts"><a href="#hi-1-where-the-id-starts" tabindex="-1">1. Where the id starts</a></h2>
 <h3 id="hi-11-edge-then-services"><a href="#hi-11-edge-then-services" tabindex="-1">1.1 Edge then services</a></h3>
-<p>Correlation ID hamesha edge par (jaise API gateway mein) create karo, aur andar ki services ko kaho ki woh naya ID banane ke bajaye aaye hue header ko hi aage pass karein, warna poori chain toot jayegi. Naya ID tabhi banao jab incoming header khali ho.</p>
+<p>Correlation ID hamesha edge par (jaise API gateway mein) create karo, aur andar ki services ko kaho ki woh naya ID banane ke bajaye aaye hue header ko hi aage pass karein, warna poori chain toot jayegi. Naya ID tabhi banao jab incoming header khali ho. Open internet se aaye header par aankh band karke bharosa mat karo: uski length aur character set validate karo, ya use badal do, kyunki attacker ke control wala value nakli log lines ghusa sakta hai ya searches kharab kar sakta hai. Shabdon ko bhi alag rakho: correlation id ek request ke logs jodta hai, jabki W3C <code>traceparent</code> distributed-tracing ids aur sampling flags le jaata hai; dono jude hue par alag problems hain.</p>
 <p>Header ka naam <code>X-Request-Id</code> ho ya <code>cid</code>, isse zyada zaroori yeh hai ki har service wahi same header padhe aur aage bheje. Hamare sample mein header-parsing code ke bajaye sirf JSON log ka structure dikhaya gaya hai.</p>
 <h3 id="hi-12-not-a-user-id"><a href="#hi-12-not-a-user-id" tabindex="-1">1.2 Not a user id</a></h3>
 <p><code>user_id</code> debugging mein kaam aata hai, lekin use apni ek alag JSON key mein rakho, <code>cid</code> ke saath merge mat karo. Alag keys rakhne se search seedha aur fast hota hai, aur correlation ID har log line par hona chahiye—sirf error lines par nahi.</p>
@@ -171,7 +171,7 @@
 <p>Service ko jo correlation ID header mila hai, wahi har outgoing HTTP call aur har log line par copy karo. Agar beech ki kisi service ne naya UUID bana diya, to aadhi logs purani ID par aur aadhi nayi ID par chali jayengi.</p>
 <p>Agar woh request koi background job trigger karti hai, to us job ko bhi wahi <code>cid</code> pass karo taaki async kaam ka context na khoye.</p>
 <h3 id="hi-32-missing-id"><a href="#hi-32-missing-id" tabindex="-1">3.2 Missing id</a></h3>
-<p>Agar kabhi <code>cid</code> khali aaye, to log line ko chhupao mat—<code>cid=missing</code> likho taaki turant pakad mein aaye ki edge par propagation kahan toota. Aage Logstash chapter mein yahi rule ek filter mein dikhaya gaya hai.</p>
+<p>Agar kabhi <code>cid</code> khali aaye, to log line ko chhupao mat—<code>cid=missing</code> likho taaki turant pakad mein aaye ki edge par propagation kahan toota. Trade-off jaano: aisi har request ek hi <code>missing</code> bucket share karti hai, isliye baad mein unhe alag nahi kar sakte; naya id bana kar use flag karna requests ko alag rakhta hai aur tootta hua propagation bhi dikhata hai. Aage Logstash chapter mein yahi rule ek filter mein dikhaya gaya hai.</p>
 <p><code>cid=missing</code> ko normal traffic ke bajaye ek propagation bug ka signal samjho, halanki yahan koi cluster missing lines count karne ke liye nahi chal raha.</p>
 <h2 id="hi-4-read-the-json"><a href="#hi-4-read-the-json" tabindex="-1">4. Read the JSON</a></h2>
 <h3 id="hi-41-keys"><a href="#hi-41-keys" tabindex="-1">4.1 Keys</a></h3>
@@ -288,7 +288,7 @@ msg order placed</code></pre></figure>
 <p>Never confuse a user ID with a correlation ID: one user makes many requests over time, so logging only <code>user_id</code> mixes today's failed request with yesterday's successful one. Keep the request's <code>cid</code> in its own JSON field, and never put secrets, passwords, or customer payloads in log lines.</p>
 <h2 id="en-1-where-the-id-starts"><a href="#en-1-where-the-id-starts" tabindex="-1">1. Where the id starts</a></h2>
 <h3 id="en-11-edge-then-services"><a href="#en-11-edge-then-services" tabindex="-1">1.1 Edge then services</a></h3>
-<p>Generate the correlation ID at the edge—such as an API gateway—and have internal services forward the incoming header rather than minting a new ID, which would break the chain. Create a new ID only when the incoming header is empty.</p>
+<p>Generate the correlation ID at the edge—such as an API gateway—and have internal services forward the incoming header rather than minting a new ID, which would break the chain. Create a new ID only when the incoming header is empty. Do not blindly trust a header arriving from the open internet: validate its length and character set, or replace it, because an attacker-controlled value can inject fake log lines or poison your searches. Also keep the terms apart: a correlation id joins logs for one request, while W3C <code>traceparent</code> carries distributed-tracing ids and sampling flags; they solve related but different problems.</p>
 <p>Whether you name the header <code>X-Request-Id</code> or <code>cid</code> matters less than ensuring every service reads and forwards the exact same header name. Our sample focuses on the resulting JSON log shape rather than header-parsing code.</p>
 <h3 id="en-12-not-a-user-id"><a href="#en-12-not-a-user-id" tabindex="-1">1.2 Not a user id</a></h3>
 <p>A <code>user_id</code> is useful for debugging, but it belongs in its own separate JSON key rather than being merged into <code>cid</code>. Separate keys make filtering clean and direct, and a correlation ID should appear on every log line for the request—not only on errors.</p>
@@ -305,7 +305,7 @@ msg order placed</code></pre></figure>
 <p>Copy the incoming correlation ID header onto every outgoing HTTP call and every log entry. If an intermediate service generates a fresh UUID, half of your trace ends up under the old ID and half under the new one.</p>
 <p>Pass the same <code>cid</code> into any background jobs triggered by that request so asynchronous work does not lose its request context.</p>
 <h3 id="en-32-missing-id"><a href="#en-32-missing-id" tabindex="-1">3.2 Missing id</a></h3>
-<p>If a service receives a request with an empty <code>cid</code>, do not silently drop or hide the log line—write <code>cid=missing</code> so you can immediately spot where edge propagation broke. Later, the Logstash sample applies this same rule in a filter.</p>
+<p>If a service receives a request with an empty <code>cid</code>, do not silently drop or hide the log line—write <code>cid=missing</code> so you can immediately spot where edge propagation broke. Know the trade-off: every such request shares one <code>missing</code> bucket, so you cannot separate them later; generating a fresh id and flagging it keeps requests apart while still showing the break. Later, the Logstash sample applies this same rule in a filter.</p>
 <p>Treat <code>cid=missing</code> as a propagation bug signal rather than normal traffic, even though no cluster ran here to count missing lines.</p>
 <h2 id="en-4-read-the-json"><a href="#en-4-read-the-json" tabindex="-1">4. Read the JSON</a></h2>
 <h3 id="en-41-keys"><a href="#en-41-keys" tabindex="-1">4.1 Keys</a></h3>

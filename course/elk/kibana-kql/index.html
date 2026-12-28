@@ -157,7 +157,7 @@
 <p>KQL mein <code>level: &quot;ERROR&quot;</code> ka matlab hai <code>level</code> field ke andar exact <code>&quot;ERROR&quot;</code> value dhoondhna. Quotes tab madad karte hain jab value mein space ya hyphen ho, ya jab aapko exact match chahiye ho; bina field ke sirf <code>ERROR</code> likhne par search kai fields mein fail kar sakti hai.</p>
 <p><code>keyword</code> mapped fields—jaise <code>level</code> aur <code>cid</code>—exact filters ke liye best hain, jabki <code>msg</code> <code>text</code> hai taaki <code>order placed</code> jaise alag words match ho sakein.</p>
 <h3 id="hi-12-and-or-not"><a href="#hi-12-and-or-not" tabindex="-1">1.2 and or not</a></h3>
-<p><code>and</code> ka matlab hai dono conditions match hon, <code>or</code> ka matlab koi ek match ho, aur <code>not</code> matching documents ko exclude karta hai. Yeh SQL operators jaise dikhte hain, lekin KQL mein koi <code>SELECT</code> ya <code>FROM</code> nahi hota.</p>
+<p><code>and</code> ka matlab hai dono conditions match hon, <code>or</code> ka matlab koi ek match ho, aur <code>not</code> matching documents ko exclude karta hai. Precedence pehle <code>not</code>, phir <code>and</code>, phir <code>or</code> hai, isliye <code>a or b and c</code> ka matlab <code>a or (b and c)</code> banta hai; jahan insaan galat padh sake wahan parentheses likho. KQL mein range comparisons (<code>response_ms &gt;= 500</code>), existence (<code>cid:*</code>), aur wildcards (<code>service: check*</code>) bhi hain. Yeh SQL operators jaise dikhte hain, lekin KQL mein koi <code>SELECT</code> ya <code>FROM</code> nahi hota.</p>
 <p>Galti se <code>ERROR or INFO</code> jaisi lambi <code>or</code> query mat likho jo lagbhag saare logs le aaye. Pehle ek chhoti <code>and</code> query se shuru karo, <code>or</code> tabhi lagao jab sach mein do values chahiye hon, aur logs mein kabhi secrets ya customer body mat daalna.</p>
 <h2 id="hi-2-not-a-count"><a href="#hi-2-not-a-count" tabindex="-1">2. Not a count</a></h2>
 <h3 id="hi-21-filter-only"><a href="#hi-21-filter-only" tabindex="-1">2.1 Filter only</a></h3>
@@ -249,7 +249,7 @@ hits not shown</code></pre></figure>
       <p class="kicker"><a href="../">Logging with ELK / Kibana</a> · Chapter 6 of 8</p>
       <p class="lede">KQL is the Kibana Query Language. The example is a filter, not a hit count.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kibana">kibana</a> <a class="tag" href="../../../search/?tag=kql">kql</a> <a class="tag" href="../../../search/?tag=search">search</a> <a class="tag" href="../../../search/?tag=logs">logs</a></li>
@@ -281,10 +281,10 @@ hits not shown</code></pre></figure>
 <p>Our sample query combines <code>level: &quot;ERROR&quot;</code>, <code>service: &quot;checkout&quot;</code>, and <code>cid: &quot;ord-1042&quot;</code> with <code>and</code>. It makes no claim about three documents or thirty thousand documents—it is purely a filter, and <code>ord-1042</code> is a placeholder rather than a Myntra order ID.</p>
 <h2 id="en-1-field-and-value"><a href="#en-1-field-and-value" tabindex="-1">1. Field and value</a></h2>
 <h3 id="en-11-colon"><a href="#en-11-colon" tabindex="-1">1.1 Colon</a></h3>
-<p>In KQL, <code>level: &quot;ERROR&quot;</code> searches for that exact value inside the <code>level</code> field. Quotes are helpful whenever a value contains spaces or hyphens, or when you want an exact match; typing bare <code>ERROR</code> without a field name searches across many fields unnecessarily.</p>
+<p>In KQL, <code>level: &quot;ERROR&quot;</code> searches for that exact value inside the <code>level</code> field. Quotes are helpful whenever a value contains spaces or hyphens, or when you want an exact match; on a <code>text</code> field a quoted value is a phrase match over analysed words, while on a <code>keyword</code> field it is an exact, case-sensitive match, so <code>level: &quot;error&quot;</code> finds nothing when the stored value is <code>ERROR</code>. Typing bare <code>ERROR</code> without a field name searches the default fields, which is broad and slow to reason about.</p>
 <p>Fields mapped as <code>keyword</code>—such as <code>level</code> and <code>cid</code>—are ideal for exact filters, whereas <code>msg</code> is mapped as <code>text</code> so individual words like <code>order placed</code> match cleanly.</p>
 <h3 id="en-12-and-or-not"><a href="#en-12-and-or-not" tabindex="-1">1.2 and or not</a></h3>
-<p><code>and</code> requires both conditions to match, <code>or</code> matches either condition, and <code>not</code> excludes matching documents. While these look similar to SQL operators, KQL has no <code>SELECT</code> or <code>FROM</code> clauses.</p>
+<p><code>and</code> requires both conditions to match, <code>or</code> matches either condition, and <code>not</code> excludes matching documents. Precedence runs <code>not</code> first, then <code>and</code>, then <code>or</code>, so <code>a or b and c</code> groups as <code>a or (b and c)</code>; write parentheses when a human could misread it. KQL also has range comparisons (<code>response_ms &gt;= 500</code>), existence (<code>cid:*</code>), and wildcards (<code>service: check*</code>). While these look similar to SQL operators, KQL has no <code>SELECT</code> or <code>FROM</code> clauses.</p>
 <p>Avoid writing broad <code>or</code> queries like <code>ERROR or INFO</code> by accident, which return almost everything. Start with a narrow <code>and</code> query and add <code>or</code> only when you genuinely need multiple values, and never log secrets or customer payloads.</p>
 <h2 id="en-2-not-a-count"><a href="#en-2-not-a-count" tabindex="-1">2. Not a count</a></h2>
 <h3 id="en-21-filter-only"><a href="#en-21-filter-only" tabindex="-1">2.1 Filter only</a></h3>
