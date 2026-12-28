@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=network">network</a> <a class="tag" href="../../../search/?tag=dns">dns</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">API container cannot reach postgres by name, and browser cannot reach the web container on 8080. In 90 seconds: Docker networking fix for both?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Use container IP address in config and publish all ports. Default bridge should resolve names if containers start together.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Put both on a user-defined bridge where container name is DNS name - api calls postgres:5432 - because default bridge has no name resolution and IPs change on recreate; --link is legacy. Publishing is separate: -p 127.0.0.1:8080:80 maps host loopback to container port 80, while other containers still use web:80, not 8080. Trade-off: binding loopback is safer but not reachable from LAN. Guard: app must listen on 0.0.0.0 inside container, not 127.0.0.1, or published port stays blind.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-default-bridge-aur-user-defined-bridge">Default bridge aur user-defined bridge</a></li><li><a href="#hi-publish-host-aur-none">Publish, host, aur none</a></li><li><a href="#hi-teen-errors-aur-unstable-ip">Teen errors aur unstable IP</a></li><li><a href="#hi-alias-internal-network-aur-busy-port">Alias, internal network, aur busy port</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap do containers ko <code>localhost</code> se jodenge, to har container doosre ke bajay khud se hi baat karne lagega aur app connection par fail ho jaayegi. Interviews mein user-defined bridge, port publishing, aur container IP copy karne ki galti ke baare mein pucha jaata hai. Asli job mein aap web service ko loopback par publish karte hain aur database ko sirf service name se reachable chhodte hain. &quot;Could not resolve host,&quot; &quot;connection refused,&quot; aur timeout—yeh teen alag-alag network faults hain. Is chapter mein hum container DNS aur port publishing ko samjhenge.</p>
@@ -190,10 +210,30 @@ b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1</code></pre></f
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=network">network</a> <a class="tag" href="../../../search/?tag=dns">dns</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">API container cannot reach postgres by name, and browser cannot reach the web container on 8080. In 90 seconds: Docker networking fix for both?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Use container IP address in config and publish all ports. Default bridge should resolve names if containers start together.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Put both on a user-defined bridge where container name is DNS name - api calls postgres:5432 - because default bridge has no name resolution and IPs change on recreate; --link is legacy. Publishing is separate: -p 127.0.0.1:8080:80 maps host loopback to container port 80, while other containers still use web:80, not 8080. Trade-off: binding loopback is safer but not reachable from LAN. Guard: app must listen on 0.0.0.0 inside container, not 127.0.0.1, or published port stays blind.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-default-bridge-and-a-user-defined-one">The default bridge and a user-defined one</a></li><li><a href="#en-publish-host-and-none">Publish, host, and none</a></li><li><a href="#en-three-errors-and-an-unstable-ip">Three errors and an unstable IP</a></li><li><a href="#en-aliases-internal-networks-and-busy-ports">Aliases, internal networks, and busy ports</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you connect two containers using <code>localhost</code>, each container ends up talking to itself instead of the other, and your app fails to connect. In interviews, you will be asked about user-defined bridges, port publishing, and why copying container IPs is a mistake. Where you'll see this in a real job is publishing the web service on loopback while keeping the database reachable only by service name. Knowing the difference between &quot;could not resolve host,&quot; &quot;connection refused,&quot; and a timeout helps you diagnose three distinct network faults. This chapter explains container DNS and port publishing.</p>

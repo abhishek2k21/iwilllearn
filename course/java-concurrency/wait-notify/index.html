@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>13 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=wait">wait</a> <a class="tag" href="../../../search/?tag=notify">notify</a> <a class="tag" href="../../../search/?tag=monitor">monitor</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A worker polls a ready flag inside synchronized and burns CPU while blocking the writer, another uses if instead of while, and notify wakes the wrong waiter. In 90 seconds: design the wait correctly.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Polling flag in loop is simple and works if we check frequently. If condition is checked once with if, notify will wake thread when ready, and notify is better than notifyAll because only one thread wakes.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Wait and notify need that object monitor held, else IllegalMonitorStateException; holding it makes checking the flag and waiting atomic, and wait releases the lock so the writer can enter. I recheck in a while loop because spurious wakeups and notifyAll can wake a thread whose condition is false. The flag remembers a signal sent before anyone waited, preventing a missed signal. Notify wakes one arbitrary waiter, so with 2 conditions on one object it can lose the wakeup; notifyAll is safe but costs extra wakeups. Spinning inside synchronized blocks the writer from ever setting the flag.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-wait-lock-chhodta-hai-notify-use-haath-mein-nahi-deta">wait lock chhodta hai, notify use haath mein nahi deta</a></li><li><a href="#hi-while-flag-aur-missed-signal">while, flag, aur missed signal</a></li><li><a href="#hi-notify-banam-notifyall-aur-lost-wakeup">notify banam notifyAll aur lost wakeup</a></li><li><a href="#hi-yeh-spin-se-kaise-alag-hai">Yeh spin se kaise alag hai</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Kabhi thread ko tab tak rukna padta hai jab tak doosri thread condition true na kar de, bina poori der lock pakde hue. Flag ko loop mein check karna CPU core khaata hai, aur lock pakde rehna usi thread ko rok deta hai jo flag set karegi. Interviewer poochta hai ki check <code>if</code> ke bajaye <code>while</code> se kyun hota hai, missed signal kya hai, aur <code>notify()</code> kab wakeup kho deta hai. Asli job mein ek worker tab tak rukta hai jab tak doosra result ready mark na kar de, aur beech mein lock us doosre worker ke liye khaali rehta hai.</p>
@@ -230,10 +250,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=wait">wait</a> <a class="tag" href="../../../search/?tag=notify">notify</a> <a class="tag" href="../../../search/?tag=monitor">monitor</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A worker polls a ready flag inside synchronized and burns CPU while blocking the writer, another uses if instead of while, and notify wakes the wrong waiter. In 90 seconds: design the wait correctly.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Polling flag in loop is simple and works if we check frequently. If condition is checked once with if, notify will wake thread when ready, and notify is better than notifyAll because only one thread wakes.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Wait and notify need that object monitor held, else IllegalMonitorStateException; holding it makes checking the flag and waiting atomic, and wait releases the lock so the writer can enter. I recheck in a while loop because spurious wakeups and notifyAll can wake a thread whose condition is false. The flag remembers a signal sent before anyone waited, preventing a missed signal. Notify wakes one arbitrary waiter, so with 2 conditions on one object it can lose the wakeup; notifyAll is safe but costs extra wakeups. Spinning inside synchronized blocks the writer from ever setting the flag.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-wait-releases-the-lock-notify-does-not-hand-it-over">wait releases the lock, notify does not hand it over</a></li><li><a href="#en-while-the-flag-and-a-missed-signal">while, the flag, and a missed signal</a></li><li><a href="#en-notify-versus-notifyall-and-the-lost-wakeup">notify versus notifyAll and the lost wakeup</a></li><li><a href="#en-how-this-differs-from-a-spin">How this differs from a spin</a></li><li><a href="#en-production-trade-offs">Production trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Sometimes a thread must pause until another thread makes a condition true, without holding the lock the whole time. Polling a flag in a loop burns a CPU core, and holding the lock while polling blocks the very thread that would set the flag. Interviewers ask why the check uses <code>while</code> instead of <code>if</code>, what a missed signal is, and when <code>notify()</code> loses a wakeup. Where you'll see this in a real job: one worker pauses until another marks a result ready, leaving the lock free for that other worker in between.</p>

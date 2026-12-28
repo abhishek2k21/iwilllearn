@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=recursion">recursion</a> <a class="tag" href="../../../search/?tag=base-case">base-case</a> <a class="tag" href="../../../search/?tag=stack">stack</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Compute factorial and digit sum recursively. In 90 seconds: your base case, how the call stack grows and unwinds, and the time and space complexity including overflow risk.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will call the same function with n-1 until n is 0 or 1, then multiply. Recursion is like a loop so space is O(1) and time is O(n).</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Each call must shrink toward a reachable base case: fact(0) equals 1, then fact(n) equals n times fact(n-1), multiplying on the way back as frames pop. That is O(n) time and O(n) stack space, not O(1), because n frames wait at once; digit sum is O(d) time and O(d) space for d digits. Guard huge n twice over: int factorial overflows by 13! long before the stack does, and deep recursion risks StackOverflowError, so use long or BigInteger and convert to a loop when depth is unbounded.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-base-case">1. Base case</a></li><li><a href="#hi-2-the-call-stack">2. The call stack</a></li><li><a href="#hi-3-digit-sum">3. Digit sum</a></li><li><a href="#hi-4-branching-recursion-and-tco">4. Branching recursion and TCO</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Recursion ka matlab hai ek method khud ko chhote input par call kare aur base case par ruk jaaye. Yahan char ideas hain: base case, call stack par wait, <code>O(log10 n)</code> digit sum, aur branching <code>O(2^n)</code> Fibonacci (plus Java mein TCO na hona).</p>
@@ -308,10 +328,30 @@ sum(0)   = 0</code></pre></figure>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=recursion">recursion</a> <a class="tag" href="../../../search/?tag=base-case">base-case</a> <a class="tag" href="../../../search/?tag=stack">stack</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Compute factorial and digit sum recursively. In 90 seconds: your base case, how the call stack grows and unwinds, and the time and space complexity including overflow risk.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will call the same function with n-1 until n is 0 or 1, then multiply. Recursion is like a loop so space is O(1) and time is O(n).</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Each call must shrink toward a reachable base case: fact(0) equals 1, then fact(n) equals n times fact(n-1), multiplying on the way back as frames pop. That is O(n) time and O(n) stack space, not O(1), because n frames wait at once; digit sum is O(d) time and O(d) space for d digits. Guard huge n twice over: int factorial overflows by 13! long before the stack does, and deep recursion risks StackOverflowError, so use long or BigInteger and convert to a loop when depth is unbounded.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-base-case">1. Base case</a></li><li><a href="#en-2-the-call-stack">2. The call stack</a></li><li><a href="#en-3-digit-sum">3. Digit sum</a></li><li><a href="#en-4-branching-recursion-and-tco">4. Branching recursion and TCO</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Recursion means a method calls itself on a smaller input and stops at a base case. Here we cover the base case, the call stack, <code>O(log10 n)</code> digit sum, and branching <code>O(2^n)</code> Fibonacci (plus why Java has no TCO).</p>

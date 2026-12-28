@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=race">race</a> <a class="tag" href="../../../search/?tag=synchronized">synchronized</a> <a class="tag" href="../../../search/?tag=happens-before">happens-before</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Two requests read the same balance and both write back, one payment disappears, marking the counter volatile did not help, and synchronizing on two different objects changed nothing. In 90 seconds: diagnose and fix the lost update.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Balance update is single write so it is atomic, and volatile makes sure both threads see latest balance. Synchronized on any object in method should stop other threads, because synchronized keyword itself is the lock.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A single int write never tears, but read-modify-write is load, add, store: two threads read the same balance and one store overwrites the other. Volatile gives visibility, not atomicity. Synchronized locks one object monitor by identity; two different lock objects give no exclusion, and this does not exclude the Class object. I put the whole read and write in one block on a private final lock, or use an atomic for a single counter, accepting contention as the price. One run printing 100 proves nothing; I stress it many times.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-teen-steps-ek-slot">Teen steps, ek slot</a></li><li><a href="#hi-monitor-ek-object-hai">Monitor ek object hai</a></li><li><a href="#hi-sirf-write-ko-lock-karna-kaafi-nahi-hai">Sirf write ko lock karna kaafi nahi hai</a></li><li><a href="#hi-volatile-visibility-deta-hai-atomicity-nahi">volatile visibility deta hai, atomicity nahi</a></li><li><a href="#hi-do-locks-ko-ek-order-chahiye">Do locks ko ek order chahiye</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Shared counters chup-chaap updates kho dete hain. Koi exception throw nahi hota, aur lucky run sahi jawab print bhi kar sakta hai jabki bug code mein abhi bhi hai. Interviewer poochta hai ki lost update kya hai, kaun sa object monitor hai, aur kya <code>volatile</code> <code>count++</code> ko theek kar deta hai. Asli job mein do requests ek hi account balance padhti hain aur dono us purani read ke basis par naya balance wapas likh deti hain, isliye ek payment gayab ho jaata hai.</p>
@@ -211,10 +231,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=race">race</a> <a class="tag" href="../../../search/?tag=synchronized">synchronized</a> <a class="tag" href="../../../search/?tag=happens-before">happens-before</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Two requests read the same balance and both write back, one payment disappears, marking the counter volatile did not help, and synchronizing on two different objects changed nothing. In 90 seconds: diagnose and fix the lost update.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Balance update is single write so it is atomic, and volatile makes sure both threads see latest balance. Synchronized on any object in method should stop other threads, because synchronized keyword itself is the lock.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A single int write never tears, but read-modify-write is load, add, store: two threads read the same balance and one store overwrites the other. Volatile gives visibility, not atomicity. Synchronized locks one object monitor by identity; two different lock objects give no exclusion, and this does not exclude the Class object. I put the whole read and write in one block on a private final lock, or use an atomic for a single counter, accepting contention as the price. One run printing 100 proves nothing; I stress it many times.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-three-steps-one-slot">Three steps, one slot</a></li><li><a href="#en-the-monitor-is-an-object">The monitor is an object</a></li><li><a href="#en-locking-only-the-write-is-not-enough">Locking only the write is not enough</a></li><li><a href="#en-volatile-gives-visibility-not-atomicity">volatile gives visibility, not atomicity</a></li><li><a href="#en-two-locks-need-one-order">Two locks need one order</a></li><li><a href="#en-production-trade-offs">Production trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Shared counters lose updates silently. No exception is thrown, and a lucky run can even print the right answer while the bug is still in the code. Interviewers ask what a lost update is, which object acts as the monitor, and whether <code>volatile</code> fixes <code>count++</code>. Where you'll see this in a real job: two requests read the same account balance and both write back a new balance based on that stale read, so one payment disappears.</p>

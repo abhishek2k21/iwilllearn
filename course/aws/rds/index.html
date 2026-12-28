@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=rds">rds</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=postgres">postgres</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Your RDS database must survive an AZ failure, serve heavy reads, and never be reachable from the internet. In 90 seconds: Multi-AZ or read replica, and what network settings?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will enable Multi-AZ so reads go to the standby and reduce load, and open the database port to my IP for debugging. Automated backups will restore it if something fails.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Multi-AZ is a synchronous standby in another AZ that is not readable and fails over automatically; it buys availability. A read replica is asynchronous, readable, and can lag; it buys read scale, and production often runs both. PubliclyAccessible stays false in private subnets, with a security group allowing the DB port only from the app tier group, and humans use a bastion or tunnel. A restore creates a new instance with a new endpoint, so I test restores and keep the endpoint in config, not code.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-aap-sql-likhte-ho-host-aws-sambhalta-hai">Aap SQL likhte ho, host AWS sambhalta hai</a></li><li><a href="#hi-password-file-se-bahar-rakho">Password file se bahar rakho</a></li><li><a href="#hi-public-flag-false-rakho">Public flag false rakho</a></li><li><a href="#hi-backup-aur-delete">Backup aur delete</a></li><li><a href="#hi-json-mein-kya-hai-aur-kya-nahi">JSON mein kya hai aur kya nahi</a></li><li><a href="#hi-multi-az-read-replica-nahi-hai">Multi-AZ read replica nahi hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Database ko public internet par khol dene se koi bhi port scan aur brute-force attack try kar sakta hai, aur master password ko JSON mein likhne se woh Git history mein leak ho jaata hai. Production mein aap schema aur SQL likhte ho, jabki OS patching AWS sambhalta hai aur master password Secrets Manager mein safe rehta hai. Interviewer aksar database engine, <code>PubliclyAccessible</code> flag, aur Secrets Manager ke baare mein poochta hai.</p>
@@ -189,10 +209,30 @@
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=rds">rds</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=postgres">postgres</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Your RDS database must survive an AZ failure, serve heavy reads, and never be reachable from the internet. In 90 seconds: Multi-AZ or read replica, and what network settings?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will enable Multi-AZ so reads go to the standby and reduce load, and open the database port to my IP for debugging. Automated backups will restore it if something fails.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Multi-AZ is a synchronous standby in another AZ that is not readable and fails over automatically; it buys availability. A read replica is asynchronous, readable, and can lag; it buys read scale, and production often runs both. PubliclyAccessible stays false in private subnets, with a security group allowing the DB port only from the app tier group, and humans use a bastion or tunnel. A restore creates a new instance with a new endpoint, so I test restores and keep the endpoint in config, not code.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-you-write-sql-aws-handles-the-host">You write SQL, AWS handles the host</a></li><li><a href="#en-keeping-the-password-out-of-the-file">Keeping the password out of the file</a></li><li><a href="#en-keeping-the-public-flag-false">Keeping the public flag false</a></li><li><a href="#en-backups-and-deletion">Backups and deletion</a></li><li><a href="#en-what-is-in-the-json-and-what-is-not">What is in the JSON and what is not</a></li><li><a href="#en-multi-az-is-not-a-read-replica">Multi-AZ is not a read replica</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Exposing a database directly to the public internet invites constant brute-force and port-scanning attacks, while hardcoding a master password in JSON leaks credentials into Git history. In production, you design schemas and write SQL while AWS handles OS patching and stores the master password in Secrets Manager. Interviewers ask about the engine, the <code>PubliclyAccessible</code> flag, and Secrets Manager integration to test whether you can run a database safely.</p>

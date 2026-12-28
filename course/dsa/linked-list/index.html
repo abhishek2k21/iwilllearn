@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=linked-list">linked-list</a> <a class="tag" href="../../../search/?tag=reverse">reverse</a> <a class="tag" href="../../../search/?tag=two-pointers">two-pointers</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Reverse a singly linked list, find its middle, detect a cycle and merge two sorted lists. In 90 seconds: pointer moves for each, and time and space complexity.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will store nodes in an array and reverse from there. For cycle I can keep visited nodes in a set. Merge by comparing heads one by one.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Reverse in place with prev, curr and a saved nxt before rewiring curr.next, else the rest of the chain is lost; return prev, not the old head. That is O(n) time, O(1) space. Slow/fast pointers find the middle and detect cycles in O(n) time and O(1) space versus O(n) for a visited set, guarding fast and fast.next for null before the double step. Merge two sorted lists with a dummy head in O(n+m) time and O(1) extra space, attaching the leftover tail whole.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-nodes-insert-and-delete">1. Nodes, insert, and delete</a></li><li><a href="#hi-2-reverse">2. Reverse</a></li><li><a href="#hi-3-slow-and-fast">3. Slow and fast</a></li><li><a href="#hi-4-merge-two-sorted-lists">4. Merge two sorted lists</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Array mein <code>a[2]</code> seedha teesre slot par le jaata hai, par linked list mein aisa koi index nahi hota. Har node ek value aur agle node ka address (<code>next</code>) rakhta hai, aur jab <code>next</code> <code>null</code> ho to list khatam ho jaati hai.</p>
@@ -408,10 +428,30 @@ true</code></pre></figure></div></details>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=linked-list">linked-list</a> <a class="tag" href="../../../search/?tag=reverse">reverse</a> <a class="tag" href="../../../search/?tag=two-pointers">two-pointers</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Reverse a singly linked list, find its middle, detect a cycle and merge two sorted lists. In 90 seconds: pointer moves for each, and time and space complexity.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will store nodes in an array and reverse from there. For cycle I can keep visited nodes in a set. Merge by comparing heads one by one.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Reverse in place with prev, curr and a saved nxt before rewiring curr.next, else the rest of the chain is lost; return prev, not the old head. That is O(n) time, O(1) space. Slow/fast pointers find the middle and detect cycles in O(n) time and O(1) space versus O(n) for a visited set, guarding fast and fast.next for null before the double step. Merge two sorted lists with a dummy head in O(n+m) time and O(1) extra space, attaching the leftover tail whole.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-nodes-insert-and-delete">1. Nodes, insert, and delete</a></li><li><a href="#en-2-reverse">2. Reverse</a></li><li><a href="#en-3-slow-and-fast">3. Slow and fast</a></li><li><a href="#en-4-merge-two-sorted-lists">4. Merge two sorted lists</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>In an array, <code>a[2]</code> jumps straight to the third slot, whereas a linked list has no such index. Instead, each node holds a value and the address of the next node—called <code>next</code>—and when <code>next</code> is <code>null</code>, the list ends.</p>

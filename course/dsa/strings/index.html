@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=strings">strings</a> <a class="tag" href="../../../search/?tag=anagram">anagram</a> <a class="tag" href="../../../search/?tag=frequency">frequency</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Check whether two lowercase strings are anagrams, like listen and silent, without sorting. In 90 seconds: your counting approach, its time and space complexity, and what input breaks it.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will sort both strings and compare them, or count letters using a map. Sorting is simple and if equal after sort then anagram.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">First reject different lengths in O(1). Then one pass increments a 26-slot count for the first string and decrements for the second using char minus 'a'; all zeros means anagram. That is O(n) time and O(1) space since 26 slots never grow, versus O(n log n) sorting. Guard the alphabet assumption: uppercase, spaces or digits index outside 0 to 25, so normalise case or switch to a HashMap, and never compare strings with == which checks the object, not the letters.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-a-count-of-letters">1. A count of letters</a></li><li><a href="#hi-2-anagrams">2. Anagrams</a></li><li><a href="#hi-3-limits">3. Limits</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>String characters ki ek line hai, aur aap <code>length()</code> aur <code>charAt()</code> jaante ho. DSA mein aksar yeh sawal aata hai ki har letter kitni baar aaya, ya do words anagram hain ya nahi. Fixed lowercase alphabet par <code>26</code> slots ka count array sorting se sasta padta hai—aur <code>String</code> immutable hone ke kaaran loop mein <code>StringBuilder</code> use karna zaroori hota hai.</p>
@@ -285,10 +305,30 @@ h</code></pre></figure></div></details>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=strings">strings</a> <a class="tag" href="../../../search/?tag=anagram">anagram</a> <a class="tag" href="../../../search/?tag=frequency">frequency</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Check whether two lowercase strings are anagrams, like listen and silent, without sorting. In 90 seconds: your counting approach, its time and space complexity, and what input breaks it.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will sort both strings and compare them, or count letters using a map. Sorting is simple and if equal after sort then anagram.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">First reject different lengths in O(1). Then one pass increments a 26-slot count for the first string and decrements for the second using char minus 'a'; all zeros means anagram. That is O(n) time and O(1) space since 26 slots never grow, versus O(n log n) sorting. Guard the alphabet assumption: uppercase, spaces or digits index outside 0 to 25, so normalise case or switch to a HashMap, and never compare strings with == which checks the object, not the letters.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-a-count-of-letters">1. A count of letters</a></li><li><a href="#en-2-anagrams">2. Anagrams</a></li><li><a href="#en-3-limits">3. Limits</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A string is a line of characters, and you already know <code>length()</code> and <code>charAt()</code>. On a fixed lowercase alphabet, a <code>26</code>-slot count array beats sorting for frequency and anagram checks—and because <code>String</code> is immutable, loops should use <code>StringBuilder</code> instead of <code>+</code>.</p>

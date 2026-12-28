@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sorting">sorting</a> <a class="tag" href="../../../search/?tag=bubble">bubble</a> <a class="tag" href="../../../search/?tag=merge">merge</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Sort n numbers and defend your choice. In 90 seconds: compare bubble, merge and quick sort on time, extra space and stability, and say when you just call Arrays.sort.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will use bubble sort, swapping neighbours until sorted. Or Arrays.sort because Java already gives it. All sorts are O(n log n) mostly.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Bubble sort is O(n^2) time, O(1) space, fine only for tiny or nearly sorted input with an early-exit flag. Merge sort guarantees O(n log n) time but needs O(n) buffer, and stays stable only if the merge takes the left element on ties with &lt;=. Quick sort averages O(n log n) with O(log n) stack but degrades to O(n^2) on bad pivots, e.g. sorted input with first-element pivot. In production I call Arrays.sort, dual-pivot quicksort for primitives and TimSort for objects, and guard stability needs before choosing.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-bubble-sort">1. Bubble sort</a></li><li><a href="#hi-2-merge-sort">2. Merge sort</a></li><li><a href="#hi-3-the-library">3. The library</a></li><li><a href="#hi-4-quick-sort">4. Quick sort</a></li><li><a href="#hi-5-selection-and-insertion-sort">5. Selection and Insertion sort</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Sorting ka matlab hai numbers ko badhte order mein rakhna. Yahan bubble sort (<code>swapped</code> flag se <code>O(n)</code> best case), merge sort (<code>O(n log n)</code>), quick sort partition, selection/insertion sort, aur <code>Arrays.sort</code> (plus <code>Comparator</code>) ek saath aate hain.</p>
@@ -409,10 +429,30 @@ split</code></pre></figure></div></details>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sorting">sorting</a> <a class="tag" href="../../../search/?tag=bubble">bubble</a> <a class="tag" href="../../../search/?tag=merge">merge</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Sort n numbers and defend your choice. In 90 seconds: compare bubble, merge and quick sort on time, extra space and stability, and say when you just call Arrays.sort.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will use bubble sort, swapping neighbours until sorted. Or Arrays.sort because Java already gives it. All sorts are O(n log n) mostly.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Bubble sort is O(n^2) time, O(1) space, fine only for tiny or nearly sorted input with an early-exit flag. Merge sort guarantees O(n log n) time but needs O(n) buffer, and stays stable only if the merge takes the left element on ties with &lt;=. Quick sort averages O(n log n) with O(log n) stack but degrades to O(n^2) on bad pivots, e.g. sorted input with first-element pivot. In production I call Arrays.sort, dual-pivot quicksort for primitives and TimSort for objects, and guard stability needs before choosing.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-bubble-sort">1. Bubble sort</a></li><li><a href="#en-2-merge-sort">2. Merge sort</a></li><li><a href="#en-3-the-library">3. The library</a></li><li><a href="#en-4-quick-sort">4. Quick sort</a></li><li><a href="#en-5-selection-and-insertion-sort">5. Selection and Insertion sort</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Sorting puts values into increasing order. Here we cover bubble sort (with <code>swapped</code> for <code>O(n)</code> best case), merge sort (<code>O(n log n)</code>), quick sort partition, selection/insertion sort, and <code>Arrays.sort</code> with <code>Comparator</code>.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=virtual-thread">virtual-thread</a> <a class="tag" href="../../../search/?tag=completable-future">completable-future</a> <a class="tag" href="../../../search/?tag=carrier">carrier</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Ten thousand requests block on database calls, a CPU loop got no faster on virtual threads, and a long call inside synchronized stalls everything on Java 21. In 90 seconds: where do virtual threads help, where do they not, and how does CompletableFuture fit?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Virtual threads are lightweight so they speed up every workload including CPU loops. We can create unlimited virtual threads for database calls, and synchronized block works same as before without any problem.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A virtual thread mounts on a carrier only while running; on blocking IO it unmounts, so few carriers serve thousands of waiting requests. A CPU loop never blocks, so nothing unmounts and there is no speedup. In Java 21 a long call inside synchronized pins the carrier, so I move it outside or use ReentrantLock. Cheap threads do not make the database infinite: I bound downstream work, say 50 permits for 50 connections. CompletableFuture chains stages: exceptionally supplies a fallback, handle runs either way, whenComplete observes, join throws CompletionException, get ExecutionException.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-carrier-unmount-aur-pinning">Carrier, unmount, aur pinning</a></li><li><a href="#hi-completablefuture-chain-hai">CompletableFuture chain hai</a></li><li><a href="#hi-stage-fail-ho-to-exceptionally-handle-whencomplete">Stage fail ho to: exceptionally, handle, whenComplete</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Platform thread ek operating-system thread ka wrapper hota hai, isliye har blocked request ke liye ek naya platform thread rakhna kaafi mehnga padta hai. Virtual thread bhi <code>java.lang.Thread</code> hi hai, lekin JVM use sirf kaam ke waqt ek carrier thread par mount karta hai. <code>CompletableFuture</code> doosra tool hai: jab async value aati hai to agla function chalta hai aur <code>join()</code> final result ka intezaar karta hai. Interviewer aksar Java 21 mein pinning aur <code>join()</code> bhoolne ke asar ke baare mein poochta hai. Asli job mein hazaaron requests database ke jawab ka intezaar karti hain, aur carrier threads un waits ke beech doosre kaam chala sakti hain.</p>
@@ -227,10 +247,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=virtual-thread">virtual-thread</a> <a class="tag" href="../../../search/?tag=completable-future">completable-future</a> <a class="tag" href="../../../search/?tag=carrier">carrier</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Ten thousand requests block on database calls, a CPU loop got no faster on virtual threads, and a long call inside synchronized stalls everything on Java 21. In 90 seconds: where do virtual threads help, where do they not, and how does CompletableFuture fit?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Virtual threads are lightweight so they speed up every workload including CPU loops. We can create unlimited virtual threads for database calls, and synchronized block works same as before without any problem.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A virtual thread mounts on a carrier only while running; on blocking IO it unmounts, so few carriers serve thousands of waiting requests. A CPU loop never blocks, so nothing unmounts and there is no speedup. In Java 21 a long call inside synchronized pins the carrier, so I move it outside or use ReentrantLock. Cheap threads do not make the database infinite: I bound downstream work, say 50 permits for 50 connections. CompletableFuture chains stages: exceptionally supplies a fallback, handle runs either way, whenComplete observes, join throws CompletionException, get ExecutionException.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-carrier-unmount-and-pinning">Carrier, unmount, and pinning</a></li><li><a href="#en-a-completablefuture-is-a-chain">A CompletableFuture is a chain</a></li><li><a href="#en-when-a-stage-fails-exceptionally-handle-whencomplete">When a stage fails: exceptionally, handle, whenComplete</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A platform thread wraps an operating-system thread, so dedicating one to every blocked request gets expensive quickly. A virtual thread is still a <code>java.lang.Thread</code>, but the JVM mounts it onto a carrier thread only while it is actively running. <code>CompletableFuture</code> solves a complementary problem: when a value arrives asynchronously, a function transforms it and <code>join()</code> waits for the final result. Interviewers ask about carrier pinning in Java 21 and what happens if you forget <code>join()</code>. Where you'll see this in a real job: thousands of requests block waiting on database responses, and virtual threads let a small set of carrier threads handle other work during those waits.</p>

@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=atomic">atomic</a> <a class="tag" href="../../../search/?tag=compare-and-set">compare-and-set</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Two threads increment a volatile counter 50 times each and the total keeps landing below 100, and a compareAndSet that returns false is being ignored. In 90 seconds: what do you use and why does volatile not save you?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Volatile means latest value is visible to all threads, so increment on volatile counter is thread safe. AtomicInteger is just faster version, and if compareAndSet returns false we can ignore because value will update next time.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Volatile gives visibility, but increment is load, add, store, so two threads read the same old value and one update is lost. AtomicInteger addAndGet runs a compare-and-set loop: read, add, swap only if unchanged, retry if another thread won, so 50 plus 50 ends at 100 without a monitor. A false compareAndSet means the expected value was stale and nothing stored, so I re-read and retry. Two atomics are not one atomic pair; I swap one immutable object, and add a stamp for the ABA case. Heavy contention can spin the retry loop, the trade-off against a lock.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-addandget-andar-loop-hai">addAndGet andar loop hai</a></li><li><a href="#hi-volatile-latest-value-dikhata-hai-increment-nahi-bachata">volatile latest value dikhata hai, increment nahi bachata</a></li><li><a href="#hi-ek-variable-ek-kahani">Ek variable, ek kahani</a></li><li><a href="#hi-aba-problem-value-wahi-history-alag">ABA problem: value wahi, history alag</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>synchronized</code> poora block ek waqt par ek thread ko deta hai, jo sirf ek number update karne ke liye zaroorat se zyada bhaari pad sakta hai. <code>AtomicInteger</code> wahi read, add, aur write bina monitor lock ke ek atomic step mein karta hai. Interviewer aksar isko <code>volatile</code> se mix karke poochta hai kyunki dono latest value dikhane ki baat karte hain. Asli job mein jab do requests ek shared counter badhati hain, to <code>volatile</code> par likha <code>++</code> ek request ka update kho sakta hai.</p>
@@ -227,10 +247,30 @@ A
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=atomic">atomic</a> <a class="tag" href="../../../search/?tag=compare-and-set">compare-and-set</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Two threads increment a volatile counter 50 times each and the total keeps landing below 100, and a compareAndSet that returns false is being ignored. In 90 seconds: what do you use and why does volatile not save you?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Volatile means latest value is visible to all threads, so increment on volatile counter is thread safe. AtomicInteger is just faster version, and if compareAndSet returns false we can ignore because value will update next time.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Volatile gives visibility, but increment is load, add, store, so two threads read the same old value and one update is lost. AtomicInteger addAndGet runs a compare-and-set loop: read, add, swap only if unchanged, retry if another thread won, so 50 plus 50 ends at 100 without a monitor. A false compareAndSet means the expected value was stale and nothing stored, so I re-read and retry. Two atomics are not one atomic pair; I swap one immutable object, and add a stamp for the ABA case. Heavy contention can spin the retry loop, the trade-off against a lock.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-addandget-is-a-loop-inside">addAndGet is a loop inside</a></li><li><a href="#en-volatile-shows-the-latest-value-it-does-not-save-an-increment">volatile shows the latest value, it does not save an increment</a></li><li><a href="#en-one-variable-one-story">One variable, one story</a></li><li><a href="#en-the-aba-problem-same-value-different-history">The ABA problem: same value, different history</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>synchronized</code> hands an entire block to one thread at a time, which can be heavier than necessary when the only job is updating a single number. <code>AtomicInteger</code> performs that read, add, and write as one indivisible operation without a monitor lock. Interviewers often test the difference between <code>AtomicInteger</code> and <code>volatile</code>, because both deal with seeing the latest value. Where you'll see this in a real job: multiple requests increment a shared counter, and using <code>++</code> on a <code>volatile</code> field silently drops updates.</p>

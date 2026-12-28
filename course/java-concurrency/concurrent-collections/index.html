@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=concurrent-hash-map">concurrent-hash-map</a> <a class="tag" href="../../../search/?tag=merge">merge</a> <a class="tag" href="../../../search/?tag=put-if-absent">put-if-absent</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Two requests update the same subject score in a HashMap and entries vanish, containsKey then put overwrites, and someone stores a null value. In 90 seconds: which collection and which methods fix this?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">HashMap is fine if we synchronize the put method, and containsKey check before put prevents overwrite. ConcurrentHashMap is same as HashMap but faster, and its iterator gives snapshot of map at that time.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">HashMap makes no promise under concurrent put; entries can vanish without a clean exception. ConcurrentHashMap makes one key atomic: merge combines two 50s into 100 and putIfAbsent keeps check and store in one step, while containsKey then put is still a race. Null keys and values are rejected so null means absent. The iterator is weakly consistent, not a snapshot, and size can be transient. I keep compute functions short because the bin stays locked while they run, and use CopyOnWriteArrayList only for read-heavy lists, since every write copies the whole array.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-merge-ek-key-pe-atomic-hai">merge ek key pe atomic hai</a></li><li><a href="#hi-putifabsent-aur-null">putIfAbsent aur null</a></li><li><a href="#hi-iterator-snapshot-nahi-hai">Iterator snapshot nahi hai</a></li><li><a href="#hi-compute-atomic-hai-lekin-function-chhota-rakho">compute: atomic hai, lekin function chhota rakho</a></li><li><a href="#hi-copyonwritearraylist-write-par-kharcha-read-muft">CopyOnWriteArrayList: write par kharcha, read muft</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p><code>HashMap</code> do threads ke ek saath <code>put()</code> karne ke liye bana hi nahi hai: entries chupchaap gayab ho sakti hain, aur koi saaf exception milega iski bhi guarantee nahi hoti. <code>ConcurrentHashMap</code> concurrent <code>put()</code>, <code>get()</code>, aur <code>merge()</code> ke liye bana hai aur har call par poori table ko lock nahi karta. Interviewer aksar check-then-act aur <code>null</code> values ke baare mein poochta hai. Asli job mein jab do requests ek hi subject ka score badhati hain, to <code>containsKey()</code> ke baad alag se <code>put()</code> karne par ek request doosri ka score mita sakti hai.</p>
@@ -241,10 +261,30 @@ null rejected
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=concurrent-hash-map">concurrent-hash-map</a> <a class="tag" href="../../../search/?tag=merge">merge</a> <a class="tag" href="../../../search/?tag=put-if-absent">put-if-absent</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Two requests update the same subject score in a HashMap and entries vanish, containsKey then put overwrites, and someone stores a null value. In 90 seconds: which collection and which methods fix this?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">HashMap is fine if we synchronize the put method, and containsKey check before put prevents overwrite. ConcurrentHashMap is same as HashMap but faster, and its iterator gives snapshot of map at that time.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">HashMap makes no promise under concurrent put; entries can vanish without a clean exception. ConcurrentHashMap makes one key atomic: merge combines two 50s into 100 and putIfAbsent keeps check and store in one step, while containsKey then put is still a race. Null keys and values are rejected so null means absent. The iterator is weakly consistent, not a snapshot, and size can be transient. I keep compute functions short because the bin stays locked while they run, and use CopyOnWriteArrayList only for read-heavy lists, since every write copies the whole array.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-merge-is-atomic-on-one-key">merge is atomic on one key</a></li><li><a href="#en-putifabsent-and-null">putIfAbsent and null</a></li><li><a href="#en-the-iterator-is-not-a-snapshot">The iterator is not a snapshot</a></li><li><a href="#en-compute-atomic-but-keep-the-function-short">compute: atomic, but keep the function short</a></li><li><a href="#en-copyonwritearraylist-pay-on-write-read-for-free">CopyOnWriteArrayList: pay on write, read for free</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A <code>HashMap</code> is not built for concurrent <code>put()</code> calls from multiple threads: entries can silently vanish, and the JDK does not even guarantee a clean exception. <code>ConcurrentHashMap</code> supports concurrent <code>put()</code>, <code>get()</code>, and <code>merge()</code> without locking the entire table on every call. Interviewers frequently ask about check-then-act bugs and why <code>null</code> keys and values are rejected. Where you'll see this in a real job: two requests update the same subject's score, and doing a <code>containsKey()</code> check followed by <code>put()</code> lets one request overwrite the other.</p>

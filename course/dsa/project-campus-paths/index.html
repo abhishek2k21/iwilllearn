@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=capstone">capstone</a> <a class="tag" href="../../../search/?tag=union-find">union-find</a> <a class="tag" href="../../../search/?tag=bfs">bfs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Four buildings with paths 0-1 and 1-3: how many connected parts, and how many hops from 0 to 3? In 90 seconds: tool for each question and time complexity.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will run BFS from every building to find groups and also distance. Building 2 alone means maybe it is 0 hops from itself. Answer parts 2 and hops 2.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Two different questions, two tools. Connected parts is union-find or component DFS: union 0-1 and 1-3 leaves components {0,1,3} and {2}, so 2 parts, near O(n+e) with path compression. Hops is BFS from 0 on the undirected graph: dist[3] equals 2 via 1, and BFS layers guarantee fewest hops in O(n+e) time and O(n) space. Guard unreachable: dist[2] stays -1, not 0, and do not take a topological order here because undirected paths have no before-and-after direction.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Graph, union-find, aur shortest path alag chapters the, aur yeh project unhein ek saath chaar buildings (<code>0</code>, <code>1</code>, <code>2</code>, aur <code>3</code>) par laata hai. Yahan do alag sawal hain: kitne alag groups hain, aur ek building se doosri building kitne hops door hai?</p>
@@ -236,10 +256,30 @@
       <ul class="meta">
         <li>6 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=capstone">capstone</a> <a class="tag" href="../../../search/?tag=union-find">union-find</a> <a class="tag" href="../../../search/?tag=bfs">bfs</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Four buildings with paths 0-1 and 1-3: how many connected parts, and how many hops from 0 to 3? In 90 seconds: tool for each question and time complexity.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will run BFS from every building to find groups and also distance. Building 2 alone means maybe it is 0 hops from itself. Answer parts 2 and hops 2.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Two different questions, two tools. Connected parts is union-find or component DFS: union 0-1 and 1-3 leaves components {0,1,3} and {2}, so 2 parts, near O(n+e) with path compression. Hops is BFS from 0 on the undirected graph: dist[3] equals 2 via 1, and BFS layers guarantee fewest hops in O(n+e) time and O(n) space. Guard unreachable: dist[2] stays -1, not 0, and do not take a topological order here because undirected paths have no before-and-after direction.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Graphs, union-find, and shortest path were separate chapters, and this project brings them together on four buildings numbered <code>0</code>, <code>1</code>, <code>2</code>, and <code>3</code>. It asks two separate questions: how many separate groups exist, and how many hops one building is from another.</p>

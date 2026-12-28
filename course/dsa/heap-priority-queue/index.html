@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=heap">heap</a> <a class="tag" href="../../../search/?tag=priority-queue">priority-queue</a> <a class="tag" href="../../../search/?tag=top-k">top-k</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Find the top K largest of n numbers where n is huge and K is small, and repeatedly get the minimum. In 90 seconds: heap choice, and time and space complexity versus sorting.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will sort all numbers descending and take first K. Or put everything in a PriorityQueue and poll K times. Sorting is O(n log n).</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Keep a min-heap capped at K: offer each value, poll the smallest whenever size exceeds K, so the heap always holds the current top K and its top is the Kth largest. That is O(n log K) time and O(K) space versus O(n log n) and O(n) for a full sort, a big win when K is much smaller than n. Java PriorityQueue polls the smallest by default, so reverse the comparator for a max-heap. Guard K equals 0 or K greater than n, and remember only the top is ordered; the heap interior is not a sorted list.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-min-heap-basics">1. Min-heap basics</a></li><li><a href="#hi-2-top-k-largest">2. Top K largest</a></li><li><a href="#hi-3-array-layout-index-math-and-max-heap">3. Array layout, index math, and max-heap</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>BST mein chhota key left jaata tha aur bada right, par heap alag rule follow karta hai: min-heap mein sabse chhota number root par rehta hai, aur left-right children ka sorted hona zaroori nahi hota, isliye left-right search nahi likhna padta.</p>
@@ -294,10 +314,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=heap">heap</a> <a class="tag" href="../../../search/?tag=priority-queue">priority-queue</a> <a class="tag" href="../../../search/?tag=top-k">top-k</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Find the top K largest of n numbers where n is huge and K is small, and repeatedly get the minimum. In 90 seconds: heap choice, and time and space complexity versus sorting.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will sort all numbers descending and take first K. Or put everything in a PriorityQueue and poll K times. Sorting is O(n log n).</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Keep a min-heap capped at K: offer each value, poll the smallest whenever size exceeds K, so the heap always holds the current top K and its top is the Kth largest. That is O(n log K) time and O(K) space versus O(n log n) and O(n) for a full sort, a big win when K is much smaller than n. Java PriorityQueue polls the smallest by default, so reverse the comparator for a max-heap. Guard K equals 0 or K greater than n, and remember only the top is ordered; the heap interior is not a sorted list.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-min-heap-basics">1. Min-heap basics</a></li><li><a href="#en-2-top-k-largest">2. Top K largest</a></li><li><a href="#en-3-array-layout-index-math-and-max-heap">3. Array layout, index math, and max-heap</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>In a BST, a smaller key goes left and a larger key goes right, whereas a heap keeps the smallest number at the root without sorting left and right children against each other, so you never write a left-right search.</p>

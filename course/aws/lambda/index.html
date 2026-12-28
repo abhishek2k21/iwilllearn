@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=lambda">lambda</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=serverless">serverless</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">An image-processing Lambda times out on big files, cold starts hurt p99, and one noisy function starves the others. In 90 seconds: what limits and settings do you use?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Lambda scales automatically and we pay per request, so I will increase memory and timeout. For cold starts we can ping the function every few minutes to keep it warm.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Timeout caps at 15 minutes, so long jobs move to a queue plus workers, with SQS visibility timeout above the function timeout or messages reappear mid-work. Memory 128 MB to 10 GB also scales CPU, so raising memory can cut duration and sometimes total cost. Provisioned concurrency pre-warms environments for p99 but bills around the clock, while reserved concurrency caps one function and guarantees its share of the shared regional quota, protecting neighbours. Events can arrive twice, so the handler must be idempotent, Secrets come from the execution role, never hardcoded.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-event-aata-hai-handler-chalta-hai">Event aata hai, handler chalta hai</a></li><li><a href="#hi-timeout-memory-aur-idempotency">Timeout, memory, aur idempotency</a></li><li><a href="#hi-role-field-aur-secrets">Role field aur secrets</a></li><li><a href="#hi-paanch-fields-teen-missing">Paanch fields, teen missing</a></li><li><a href="#hi-cold-starts-concurrency-aur-15-minute-ki-deewaar">Cold starts, concurrency, aur 15 minute ki deewaar</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Har chhoti event-based call ke liye EC2 instance 24/7 chalu rakhoge to bekaar ka bill banta rahega, aur agar Lambda ka timeout bahut chhota rakhoge to lamba kaam beech mein hi kat jayega. Production mein Lambda function sirf event aane par chalta hai, aur uske IAM role ko sirf logs aur zaroori APIs ki permission di jaati hai. Interviewer aksar handler, timeout, memory-to-CPU scaling, aur IAM role ke baare mein poochta hai.</p>
@@ -194,10 +214,30 @@ cat response.json</code></pre></figure>
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=lambda">lambda</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=serverless">serverless</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">An image-processing Lambda times out on big files, cold starts hurt p99, and one noisy function starves the others. In 90 seconds: what limits and settings do you use?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Lambda scales automatically and we pay per request, so I will increase memory and timeout. For cold starts we can ping the function every few minutes to keep it warm.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Timeout caps at 15 minutes, so long jobs move to a queue plus workers, with SQS visibility timeout above the function timeout or messages reappear mid-work. Memory 128 MB to 10 GB also scales CPU, so raising memory can cut duration and sometimes total cost. Provisioned concurrency pre-warms environments for p99 but bills around the clock, while reserved concurrency caps one function and guarantees its share of the shared regional quota, protecting neighbours. Events can arrive twice, so the handler must be idempotent, Secrets come from the execution role, never hardcoded.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-an-event-arrives-the-handler-runs">An event arrives, the handler runs</a></li><li><a href="#en-timeout-memory-and-idempotency">Timeout, memory, and idempotency</a></li><li><a href="#en-the-role-field-and-secrets">The role field and secrets</a></li><li><a href="#en-five-fields-three-missing">Five fields, three missing</a></li><li><a href="#en-cold-starts-concurrency-and-the-15-minute-wall">Cold starts, concurrency, and the 15-minute wall</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Running an EC2 instance around the clock for occasional background hooks wastes money when no events arrive, while setting a Lambda timeout too low cuts off legitimate work mid-flight. In production, a Lambda function executes in response to an event with an execution role scoped down to logs and only the specific APIs it needs. Interviewers ask about the handler, timeout, memory-to-CPU scaling, and IAM roles to test your serverless fundamentals.</p>

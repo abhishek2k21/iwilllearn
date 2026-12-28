@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=vpc">vpc</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=cidr">cidr</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Design the network for a web app: public load balancer, private app and database, outbound patching. In 90 seconds: subnets, routes, security groups, and the NAT cost trap?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will make one public subnet for everything and use security groups to block unwanted ports. A NAT gateway in one AZ is enough for the private servers to reach internet.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Public or private is decided by the route table, not the name: public routes 0.0.0.0/0 to an Internet Gateway, private has no IGW route, so ALB sits public while app and DB sit private across 2 AZs. Security groups are stateful and instance-level with allow rules only; NACLs are stateless subnet guards needing both directions including ephemeral ports. NAT bills per hour plus per GB, about 32.85 dollars a month idle at 0.045 an hour, and one per AZ multiplies it, so I use gateway endpoints for S3 and DynamoDB to skip NAT where possible.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-cidr-ek-range-hai">CIDR ek range hai</a></li><li><a href="#hi-public-subnet-aur-private-subnet">Public subnet aur private subnet</a></li><li><a href="#hi-security-group-aur-network-acl">Security group aur network ACL</a></li><li><a href="#hi-jo-ids-gayab-hain">Jo ids gayab hain</a></li><li><a href="#hi-route-table-decide-karta-hai-ki-public-kya-hai">Route table decide karta hai ki public kya hai</a></li><li><a href="#hi-failure-modes-jinka-naam-lena-chahiye">Failure modes jinka naam lena chahiye</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar do VPCs ke CIDR ranges overlap kar jayein to baad mein unhe connect (peer) karna mushkil ho jaata hai, aur SSH (<code>22</code>) ko <code>0.0.0.0/0</code> par kholne se poora internet aapke server par brute-force kar sakta hai. Production mein databases private subnets mein rehte hain aur sirf load balancers ya web tier public subnets mein hote hain. Interviewer aksar CIDR, public vs private subnets, aur security groups ke baare mein poochta hai.</p>
@@ -195,10 +215,30 @@ aws ec2 describe-route-tables \
       <ul class="meta">
         <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=vpc">vpc</a> <a class="tag" href="../../../search/?tag=aws">aws</a> <a class="tag" href="../../../search/?tag=cidr">cidr</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Design the network for a web app: public load balancer, private app and database, outbound patching. In 90 seconds: subnets, routes, security groups, and the NAT cost trap?</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will make one public subnet for everything and use security groups to block unwanted ports. A NAT gateway in one AZ is enough for the private servers to reach internet.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Public or private is decided by the route table, not the name: public routes 0.0.0.0/0 to an Internet Gateway, private has no IGW route, so ALB sits public while app and DB sit private across 2 AZs. Security groups are stateful and instance-level with allow rules only; NACLs are stateless subnet guards needing both directions including ephemeral ports. NAT bills per hour plus per GB, about 32.85 dollars a month idle at 0.045 an hour, and one per AZ multiplies it, so I use gateway endpoints for S3 and DynamoDB to skip NAT where possible.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-cidr-is-a-range">A CIDR is a range</a></li><li><a href="#en-public-subnets-vs-private-subnets">Public subnets vs private subnets</a></li><li><a href="#en-security-groups-vs-network-acls">Security groups vs network ACLs</a></li><li><a href="#en-the-ids-that-are-absent">The ids that are absent</a></li><li><a href="#en-route-tables-decide-what-public-means">Route tables decide what public means</a></li><li><a href="#en-failure-modes-worth-naming">Failure modes worth naming</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Overlapping CIDR ranges make peering two VPCs painful later, and opening SSH (<code>22</code>) to <code>0.0.0.0/0</code> exposes your servers to the entire internet. In production, databases live in private subnets while only load balancers or web tiers sit in public subnets. Interviewers ask about CIDRs, public versus private subnets, and security groups to test your cloud networking fundamentals.</p>

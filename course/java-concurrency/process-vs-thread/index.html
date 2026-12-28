@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=process">process</a> <a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=heap">heap</a> <a class="tag" href="../../../search/?tag=stack">stack</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">A static counter is shared by request threads but a second JVM shows a different value, a local variable is invisible to a worker, and someone wants 10000 raw threads. In 90 seconds: explain the memory boundaries and the limit.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">Each thread is like small process with its own memory, so static field is separate per thread. Starting many threads is cheap because they share everything, and local variable can be read by worker thread if it is final.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">A process has its own address space, so each JVM has its own static field; threads share the heap, where statics and objects live, but each has its own stack, so locals are private. A lambda captures a copy of an effectively final local, though a captured reference points at the same heap object both threads can mutate. Join makes worker writes visible to the caller; reading before join can see the old value. Threads trade isolation for cheap sharing and race risk, and 10000 raw threads each reserve stack memory, so I bound them with a pool.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-process-apni-memory-alag-rakhta-hai">Process apni memory alag rakhta hai</a></li><li><a href="#hi-ek-heap-har-thread-ka-apna-stack">Ek heap, har thread ka apna stack</a></li><li><a href="#hi-happens-before-visibility-ke-edges">Happens-before: visibility ke edges</a></li><li><a href="#hi-thread-ki-keemat-kya-hai">Thread ki keemat kya hai</a></li><li><a href="#hi-production-trade-offs">Production trade-offs</a></li><li><a href="#hi-failure-modes-aur-mitigations">Failure modes aur mitigations</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-dry-run">Dry run</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Do alag programs ek doosre ke variables nahi padh sakte, lekin ek hi program ke do threads padh sakte hain. Agar aap yeh do boundaries mix kar doge to shared counter galat jagah dhoondhoge aur purani ya missing value milegi. Interviewer poochta hai ki static field kahan rehta hai, local variable kahan rehta hai, aur <code>join()</code> visibility ki kya guarantee deta hai. Asli job mein server ki har request thread heap par rakha ek hi configuration object padhti hai, aur har method ke local variables usi call ke private rehte hain.</p>
@@ -216,10 +236,30 @@
       <ul class="meta">
         <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=process">process</a> <a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=heap">heap</a> <a class="tag" href="../../../search/?tag=stack">stack</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">A static counter is shared by request threads but a second JVM shows a different value, a local variable is invisible to a worker, and someone wants 10000 raw threads. In 90 seconds: explain the memory boundaries and the limit.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">Each thread is like small process with its own memory, so static field is separate per thread. Starting many threads is cheap because they share everything, and local variable can be read by worker thread if it is final.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">A process has its own address space, so each JVM has its own static field; threads share the heap, where statics and objects live, but each has its own stack, so locals are private. A lambda captures a copy of an effectively final local, though a captured reference points at the same heap object both threads can mutate. Join makes worker writes visible to the caller; reading before join can see the old value. Threads trade isolation for cheap sharing and race risk, and 10000 raw threads each reserve stack memory, so I bound them with a pool.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-a-process-keeps-separate-memory">A process keeps separate memory</a></li><li><a href="#en-one-heap-a-stack-per-thread">One heap, a stack per thread</a></li><li><a href="#en-happens-before-the-visibility-edges">Happens-before: the visibility edges</a></li><li><a href="#en-what-a-thread-costs">What a thread costs</a></li><li><a href="#en-production-trade-offs">Production trade-offs</a></li><li><a href="#en-failure-modes-and-mitigations">Failure modes and mitigations</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-dry-run">Dry run</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Two separate programs cannot read each other's variables, but two threads inside one program can. If you mix up these two boundaries, you will look for a shared counter in the wrong place and get a stale or missing value. Interviewers ask where a static field lives versus where a local variable lives, and what <code>join()</code> guarantees about visibility. Where you'll see this in a real job: every request thread on a server reads the same configuration object on the heap, while each method's local variables stay private to that call.</p>

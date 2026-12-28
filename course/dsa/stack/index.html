@@ -119,10 +119,30 @@
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=stack">stack</a> <a class="tag" href="../../../search/?tag=parentheses">parentheses</a> <a class="tag" href="../../../search/?tag=next-greater">next-greater</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-hi" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>90 second shuru karo</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Phrasing dikhao</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Pehle khud English me bolo — hints aur jawab reveal tak chhupe rahenge.</p>
+      <p class="interview-mode__prompt" lang="en">Validate brackets like ([{}]) and find the next greater element for every array value. In 90 seconds: why a stack fits both, and the time and space complexity.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (kamzor)</h3>
+          <p lang="en">I will push opening brackets and pop on closing. For next greater I will scan right from each element until I find a bigger one, that is simple.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (mazboot)</h3>
+          <p lang="en">Last-in-first-out matches nesting: push openers, on a closer pop and check it is the matching pair, so ([)] fails; at the end the stack must be empty or an opener is unclosed. Guard pop on empty, which means a closer came first. For next greater, keep a monotonic decreasing stack of indexes: each index is pushed and popped at most once, so O(n) time and O(n) space instead of O(n^2) rescanning. Store indexes, not values, when distances like daily temperatures are asked.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-last-in-first-out">1. Last in first out</a></li><li><a href="#hi-2-next-greater">2. Next greater</a></li><li><a href="#hi-3-monotonic-stack-variants">3. Monotonic stack variants</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Stack beech se nahi khulta: aap ek hi end par add karte ho aur usi end se remove karte ho.</p>
@@ -302,10 +322,30 @@ false</code></pre></figure></div></details>
       <ul class="meta">
         <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
-        
+        <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=stack">stack</a> <a class="tag" href="../../../search/?tag=parentheses">parentheses</a> <a class="tag" href="../../../search/?tag=next-greater">next-greater</a></li>
       </ul>
-      
+      <section class="interview-mode" id="interview-panel-en" data-interview-panel hidden aria-label="Interview Mode">
+      <div class="interview-mode__bar">
+        <strong>Interview Mode</strong>
+        <span class="interview-mode__timer" data-interview-timer role="timer" aria-label="Time remaining">1:30</span>
+        <button type="button" class="tool" data-interview-start>Start 90 seconds</button>
+        <button type="button" class="tool" data-interview-reveal disabled>Reveal phrasing</button>
+        <span class="interview-mode__status" data-interview-status role="status" aria-live="polite"></span>
+      </div>
+      <p class="interview-mode__intro">Answer out loud in English. Hints and answers stay hidden until you reveal.</p>
+      <p class="interview-mode__prompt" lang="en">Validate brackets like ([{}]) and find the next greater element for every array value. In 90 seconds: why a stack fits both, and the time and space complexity.</p>
+      <div class="interview-mode__answer" data-interview-answer hidden>
+        <div class="interview-mode__card interview-mode__card--junior">
+          <h3>Junior phrasing (weak)</h3>
+          <p lang="en">I will push opening brackets and pop on closing. For next greater I will scan right from each element until I find a bigger one, that is simple.</p>
+        </div>
+        <div class="interview-mode__card interview-mode__card--senior">
+          <h3>Senior phrasing (strong)</h3>
+          <p lang="en">Last-in-first-out matches nesting: push openers, on a closer pop and check it is the matching pair, so ([)] fails; at the end the stack must be empty or an opener is unclosed. Guard pop on empty, which means a closer came first. For next greater, keep a monotonic decreasing stack of indexes: each index is pushed and popped at most once, so O(n) time and O(n) space instead of O(n^2) rescanning. Store indexes, not values, when distances like daily temperatures are asked.</p>
+        </div>
+      </div>
+    </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-last-in-first-out">1. Last in first out</a></li><li><a href="#en-2-next-greater">2. Next greater</a></li><li><a href="#en-3-monotonic-stack-variants">3. Monotonic stack variants</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>A stack does not open from the middle: you add at one end and remove from that same end.</p>
