@@ -123,7 +123,7 @@ export function needsJpaCode(code) {
 }
 
 export function needsTestCode(code) {
-  return /org\.mockito|org\.junit|org\.springframework\.test|org\.springframework\.boot\.webmvc\.test/.test(code);
+  return /org\.mockito|org\.junit|org\.testcontainers|org\.springframework\.test|org\.springframework\.boot\.[a-z.]+\.test\.autoconfigure|org\.springframework\.boot\.testcontainers/.test(code);
 }
 
 export function needsSecurityCode(code) {
@@ -131,7 +131,7 @@ export function needsSecurityCode(code) {
 }
 
 export function needsActuatorCode(code) {
-  return /\/actuator\/health|management\.endpoints\.web\.exposure/.test(code);
+  return /\/actuator\/health|management\.endpoints\.web\.exposure|io\.micrometer/.test(code);
 }
 
 export async function springProfileClasspath(profiles, testName) {
@@ -302,7 +302,7 @@ export async function checkJava(jobs, springCp = "", jpaCp = "", testCp = "", se
       if (needsActuator && !needsSecurity && !actuatorJars.length) {
         return `${job.where} :: ${job.filename}\nmissing Spring actuator classpath from learn/projects/spring-library-jpa`;
       }
-      if (needsTest && !needsSecurity && !testJars.length) {
+      if (needsTest && !testJars.length) {
         return `${job.where} :: ${job.filename}\nmissing Spring test classpath from learn/projects/spring-library-jpa`;
       }
       if (needsJpa && !needsTest && !needsSecurity && !needsActuator && !jpaJars.length) {
@@ -311,19 +311,17 @@ export async function checkJava(jobs, springCp = "", jpaCp = "", testCp = "", se
       if (needsSpring && !needsJpa && !needsTest && !needsSecurity && !needsActuator && !springJars.length) {
         return `${job.where} :: ${job.filename}\nmissing Spring classpath from learn/projects/spring-library`;
       }
-      const stackJars = needsSecurity && needsActuator
-        ? serviceJars
-        : needsSecurity
-          ? securityJars
-          : needsActuator
-            ? actuatorJars
-            : needsTest
-              ? [jpaClasses, ...testJars]
-              : needsJpa
-                ? jpaJars
-                : needsSpring
-                  ? springJars
-                  : [];
+      // Union every stack the snippet actually imports: a security test
+      // needs security runtime jars AND test jars, a JPA test needs the
+      // data-jpa test starter, Micrometer needs the actuator profile.
+      const stackJars = [...new Set([
+        ...(needsSecurity && needsActuator ? serviceJars : []),
+        ...(needsSecurity && !needsActuator ? securityJars : []),
+        ...(needsActuator && !needsSecurity ? actuatorJars : []),
+        ...(needsTest ? [jpaClasses, ...testJars] : []),
+        ...(needsJpa && !needsTest ? jpaJars : []),
+        ...(needsSpring && !needsJpa && !needsTest && !needsSecurity && !needsActuator ? springJars : []),
+      ])];
       const extraJars = [
         ...stackJars,
         ...(needsH2 && !needsJpa && !needsSecurity && !needsActuator && !needsTest ? [h2] : []),

@@ -1441,6 +1441,44 @@ export function renderSection(section, depth = 2) {
   });
 }
 
+const CI_WORKFLOW_URL = "https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml";
+
+/**
+ * "Zero-Lie" badge: claims only what the full CI build actually checks for
+ * this chapter (counts recorded by code-verifier.recordVerified). A failed
+ * check fails the build, so a rendered badge means the last full build's
+ * checks passed. Concept-only / code:none chapters get an honest muted
+ * chip instead of a verified claim.
+ */
+export function verifiedBadge(chapter, lang) {
+  const v = chapter.verified || {};
+  const parts = [];
+  if (v.java) parts.push(`Java ×${v.java} run (JDK 21)`);
+  if (v.javaCompiled) parts.push(lang === "en" ? `Java ×${v.javaCompiled} compile-check (JDK 21)` : `Java ×${v.javaCompiled} compile-check (JDK 21)`);
+  if (v.sql) parts.push(`SQL ×${v.sql} run`);
+  if (v.js) parts.push(`JS ×${v.js} run`);
+  if (v.yaml) parts.push(`YAML ×${v.yaml} syntax`);
+  if (v.json) parts.push(`JSON ×${v.json} syntax`);
+  if (v.groovy) parts.push(`Groovy ×${v.groovy} syntax`);
+  if (v.docker) parts.push(`Dockerfile ×${v.docker} syntax`);
+  if (!parts.length) {
+    const label = v.concept
+      ? (lang === "en" ? "Concept model — code is not executed" : "Concept model — code run nahi hota")
+      : (lang === "en" ? "Concept chapter — no runnable code" : "Concept chapter — runnable code nahi hai");
+    return `<li><span class="verified-badge verified-badge--concept">${esc(label)}</span></li>`;
+  }
+  const conceptNote = v.concept
+    ? (lang === "en" ? ` · concept-model ×${v.concept} (not run)` : ` · concept-model ×${v.concept} (run nahi)`)
+    : "";
+  const label = lang === "en"
+    ? `✓ CI-verified: ${parts.join(" · ")}${conceptNote}`
+    : `✓ CI me verified: ${parts.join(" · ")}${conceptNote}`;
+  const title = lang === "en"
+    ? "The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs."
+    : "Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.";
+  return `<li><a class="verified-badge" href="${CI_WORKFLOW_URL}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(`${label}. ${title}`)}">${esc(label)}</a></li>`;
+}
+
 export function chapterView(section, chapter, index, lang) {
   const blocks = lang === "en" ? chapter.enBlocks : chapter.blocks;
   if (!blocks) return "";
@@ -1459,6 +1497,7 @@ export function chapterView(section, chapter, index, lang) {
       <p class="lede">${esc(description)}</p>
       <ul class="meta">
         <li>${readingTime(words)} min read</li>
+        ${verifiedBadge(chapter, lang)}
         <li>${tagsHtml(chapter.tags, 3)}</li>
       </ul>
       ${renderToc(buildToc(blocks), lang)}
