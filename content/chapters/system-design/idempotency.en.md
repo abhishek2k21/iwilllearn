@@ -168,6 +168,10 @@ First program: `k1` with 100 is new, so it charges and the total is 100. `k1` wi
 
 Second program: putting `PAID` twice leaves status `PAID`, removing it twice leaves it absent, and appending a create twice leaves 2 orders. Same state for PUT and DELETE repeats; new work for every POST repeat.
 
+Below is the real upsert from this repo's `api/` backend — resending the same PUT updates the same single row instead of creating a duplicate.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L44-L58 "orElseGet"
+
 ## Common mistakes
 
 - Generating a new key on every retry attempt instead of once per user action.

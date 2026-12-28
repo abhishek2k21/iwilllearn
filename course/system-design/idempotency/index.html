@@ -117,7 +117,7 @@
       <p class="kicker"><a href="../">System Design</a> · Chapter 10 of 60</p>
       <p class="lede">Client ki banayi idempotency key, stored response ka replay, TTL window, concurrent duplicate race aur fingerprint check, charge hisaab ke saath.</p>
       <ul class="meta">
-        <li>11 min read</li>
+        <li>12 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=idempotency">idempotency</a> <a class="tag" href="../../../search/?tag=retry">retry</a> <a class="tag" href="../../../search/?tag=key">key</a></li>
@@ -244,6 +244,22 @@ after POST twice, orders created=2</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
 <p>Pehla program: 100 ke saath <code>k1</code> nayi hai, charge karti hai, total 100. 100 ke saath <code>k1</code> dobara stored fingerprint se match karti hai, toh stored response replay hota hai aur total 100 rehta hai. 40 ke saath <code>k2</code> naya action hai, charge karta hai, total 140 ho jaata hai. 999 ke saath <code>k1</code> key ko alag request ke liye reuse karti hai, isliye reject hoti hai aur total 140 rehta hai. Bina key store ke pehli teen calls hi 100 + 100 + 40 = 240 charge karti.</p>
 <p>Doosra program: <code>PAID</code> do baar rakhna status <code>PAID</code> chhodta hai, do baar hatana use gayab chhodta hai, aur create do baar jodna 2 orders chhodta hai. PUT aur DELETE repeats par wahi state; har POST repeat par naya kaam.</p>
+<p>Is repo ke <code>api/</code> backend ka asal upsert neeche hai — wahi PUT dobara bhejo toh wahi ek row update hoti hai, duplicate nahi banta.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L44-L58">api/src/main/java/com/iwilllearn/api/service/ProgressService.java:L44–L58</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-c">/**
+     * Create-or-update one chapter row (unique on user+course+chapter).
+     * DONE stamps completedAt (first completion time wins, via markDone);
+     * moving away from DONE clears it (DB check constraint requires that).
+     */</span>
+    <span class="tok-a">@Transactional</span>
+    <span class="tok-k">public</span> ProgressResponse upsert(UUID userId, ProgressUpsertRequest request) {
+        UserProgress progress = progressRepository
+                .findByUserIdAndCourseSlugAndChapterSlug(
+                        userId, request.courseSlug(), request.chapterSlug())
+                .orElseGet(() -&gt; {
+                    <span class="tok-c">// getReferenceById: lazy proxy, no SELECT; FK still enforced on insert.</span>
+                    User user = userRepository.getReferenceById(userId);
+                    <span class="tok-k">return</span> <span class="tok-k">new</span> UserProgress(user, request.courseSlug(), request.chapterSlug());
+                });</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Har retry attempt par nayi key banana, user action par ek baar ki jagah.</li><li>Key store check karke charge karna, bina atomic claim ke, taaki concurrent duplicates dono execute kar dein.</li><li>Client ke maximum retry window ke khatam hone se pehle keys expire karna.</li><li>Sirf boolean &quot;seen&quot; flag store karna, taaki retry original status aur body lauta hi na sake.</li><li>Wahi key alag amount ke saath aane par bhi stored response replay karna.</li><li>Endpoint ko idempotent kehna kyunki verb PUT hai, jabki handler har call par email bhejta hai ya version badhata hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -401,6 +417,22 @@ after POST twice, orders created=2</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
 <p>First program: <code>k1</code> with 100 is new, so it charges and the total is 100. <code>k1</code> with 100 again matches the stored fingerprint, so the stored response replays and the total stays 100. <code>k2</code> with 40 is a new action, charges, and the total becomes 140. <code>k1</code> with 999 reuses the key for a different request, so it is rejected and the total stays 140. Without any key store, the first three calls alone would charge 100 + 100 + 40 = 240.</p>
 <p>Second program: putting <code>PAID</code> twice leaves status <code>PAID</code>, removing it twice leaves it absent, and appending a create twice leaves 2 orders. Same state for PUT and DELETE repeats; new work for every POST repeat.</p>
+<p>Below is the real upsert from this repo's <code>api/</code> backend — resending the same PUT updates the same single row instead of creating a duplicate.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L44-L58">api/src/main/java/com/iwilllearn/api/service/ProgressService.java:L44–L58</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-c">/**
+     * Create-or-update one chapter row (unique on user+course+chapter).
+     * DONE stamps completedAt (first completion time wins, via markDone);
+     * moving away from DONE clears it (DB check constraint requires that).
+     */</span>
+    <span class="tok-a">@Transactional</span>
+    <span class="tok-k">public</span> ProgressResponse upsert(UUID userId, ProgressUpsertRequest request) {
+        UserProgress progress = progressRepository
+                .findByUserIdAndCourseSlugAndChapterSlug(
+                        userId, request.courseSlug(), request.chapterSlug())
+                .orElseGet(() -&gt; {
+                    <span class="tok-c">// getReferenceById: lazy proxy, no SELECT; FK still enforced on insert.</span>
+                    User user = userRepository.getReferenceById(userId);
+                    <span class="tok-k">return</span> <span class="tok-k">new</span> UserProgress(user, request.courseSlug(), request.chapterSlug());
+                });</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Generating a new key on every retry attempt instead of once per user action.</li><li>Checking the key store and then charging, without an atomic claim, so concurrent duplicates both execute.</li><li>Expiring keys before the client's maximum retry window ends.</li><li>Storing only a boolean &quot;seen&quot; flag, so the retry cannot return the original status and body.</li><li>Replaying the stored response even when the same key arrives with a different amount.</li><li>Calling an endpoint idempotent because the verb is PUT, while the handler sends an email or bumps a version on every call.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

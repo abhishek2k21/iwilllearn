@@ -329,6 +329,18 @@ true</code></pre></figure>
 <p><code>TwoDesks</code> <code>new Fee</code> ek baar call karta hai. Dono gates woh reference rakhti hain, isliye dono charges 40 hain. Reference ka matlab variable usi object ki taraf dikhata hai. <code>SameBean</code> us idea ko naam ke neeche rakhta hai. Cast caller ka kaam hai, kyunki box <code>Object</code> store karta hai. <code>true</code> ka matlab doosri <code>get</code> ne fee construct nahi ki. Agar gets ke beech <code>put</code> nayi fee ke saath hota, <code>==</code> false hota. Yeh program ek baar put karta hai.</p>
 <p>Khud try karo. Ek box pehle <code>put(&quot;fee&quot;, new Fee(60))</code> karta hai aur ek <code>get</code> karta hai, phir <code>put(&quot;fee&quot;, new Fee(70))</code> karke doosra <code>get</code> karta hai. Dono prices kya hain, aur dono objects par <code>==</code> kya dega?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>60, phir 70, aur == false. Pehla get 60 wali fee deta hai. Doosra put usi naam par nayi 70 wali fee rakh deta hai, isliye doosra get woh nayi fee deta hai. Do alag objects hain, isliye == false hai.</p></div></details>
+<p>Is repo ke <code>api/</code> backend ki asal service neeche hai — dependencies <code>final</code> fields mein constructor se aati hain, Spring khud inject karta hai.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L23-L33">api/src/main/java/com/iwilllearn/api/service/ProgressService.java:L23–L33</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@Service</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> ProgressService {
+
+    <span class="tok-k">private</span> <span class="tok-k">final</span> UserProgressRepository progressRepository;
+    <span class="tok-k">private</span> <span class="tok-k">final</span> UserRepository userRepository;
+
+    <span class="tok-k">public</span> ProgressService(UserProgressRepository progressRepository,
+                           UserRepository userRepository) {
+        <span class="tok-k">this</span>.progressRepository = progressRepository;
+        <span class="tok-k">this</span>.userRepository = userRepository;
+    }</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>IoC aur DI ko ek hi sentence maan lena. Injection parameter hai. Inversion yeh hai ki object kaun rokta hai aur kaun call karta hai.</li><li>Setter jo fee ko khali chhod de jab tak koi <code>setFee</code> yaad na kare. Setter ya field injection ko circular dependency ka fix maan lena bhi galat hai: Boot default mein woh circle bhi startup pe fail hota hai.</li><li>Number 40 ko do classes mein copy karke use ek rule kehna.</li><li>Sharing saabit karne ke liye identity hash print karna. References ko <code>==</code> se compare karo.</li><li>Private field pe <code>@Autowired</code> wali field injection. Constructor use karo, taaki field <code>final</code> rahe aur test ko Spring na chahiye.</li><li><code>this.inner()</code> call karke <code>@Transactional</code> chalne ki ummeed. Proxy skip ho jaata hai; method doosre bean mein rakho.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -564,6 +576,18 @@ true</code></pre></figure>
 <p><code>TwoDesks</code> calls <code>new Fee</code> once. Both gates hold that reference, so both charges are 40. A reference means the variable points at that object. <code>SameBean</code> stores that idea under a name. The cast is the caller's job because the box stores <code>Object</code>. <code>true</code> means the second get did not construct a fee. A <code>put</code> of a new fee between the gets would make <code>==</code> false. This program puts once.</p>
 <p>Try it yourself. A box first does <code>put(&quot;fee&quot;, new Fee(60))</code> and one <code>get</code>, then <code>put(&quot;fee&quot;, new Fee(70))</code> and a second <code>get</code>. What are the two prices, and what does <code>==</code> give for the two objects?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>60, then 70, and == is false. The first get returns the 60 fee. The second put stores a new 70 fee under the same name, so the second get returns that new fee. They are two different objects, so == is false.</p></div></details>
+<p>Below is a real service from this repo's <code>api/</code> backend — dependencies arrive through the constructor into <code>final</code> fields, injected by Spring.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L23-L33">api/src/main/java/com/iwilllearn/api/service/ProgressService.java:L23–L33</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@Service</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> ProgressService {
+
+    <span class="tok-k">private</span> <span class="tok-k">final</span> UserProgressRepository progressRepository;
+    <span class="tok-k">private</span> <span class="tok-k">final</span> UserRepository userRepository;
+
+    <span class="tok-k">public</span> ProgressService(UserProgressRepository progressRepository,
+                           UserRepository userRepository) {
+        <span class="tok-k">this</span>.progressRepository = progressRepository;
+        <span class="tok-k">this</span>.userRepository = userRepository;
+    }</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Using the words IoC and DI as one sentence. Injection is the parameter. Inversion is who holds the object and who calls.</li><li>A setter that leaves the fee empty until someone calls <code>setFee</code>. Treating setter or field injection as a fix for a circular dependency is also wrong: under Boot's default that circle fails at startup too.</li><li>Copying the number 40 into two classes and calling that one rule.</li><li>Printing an identity hash to prove sharing. Compare the references with <code>==</code>.</li><li>Field injection with <code>@Autowired</code> on a private field. Use a constructor, so the field is <code>final</code> and tests need no Spring.</li><li>Calling <code>this.inner()</code> and expecting <code>@Transactional</code> to run. The proxy is skipped; move the method to another bean.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

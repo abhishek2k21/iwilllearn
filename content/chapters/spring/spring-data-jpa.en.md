@@ -396,6 +396,10 @@ Try it yourself. What is the total in `JpaPage`, and who is the first holder on 
 The total is 2. The first holder is Meera. Meera is saved with the desk first. Asha is saved after that. The sort is by id, so the smaller id comes first. The size is 1, so the content has one seat.
 :::
 
+Below is the real repository from this repo's `api/` backend — method names only, Spring Data derives the queries, `Pageable` included.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/repository/UserProgressRepository.java#L14-L30 "JpaRepository"
+
 ## Common mistakes
 
 - Setting only one side of the relationship, then seeing an empty list.

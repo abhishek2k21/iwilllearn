@@ -194,6 +194,10 @@ Khud try karo. `HelloDesk` pe GET `/desk`. Do lines kya hain?
 200, phir Meera. 200 status hai. Meera body hai, desk() ki return value. Port startup pe chunta hai aur output ka hissa nahi. open doosre program ka hai, /hours pe.
 :::
 
+Is repo ke `api/` backend ka asal controller neeche hai — `@RestController`, constructor injection aur principal se ownership, koi `userId` parameter nahi.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/web/ProgressController.java#L24-L41 "@RestController"
+
 ## Common mistakes
 
 - Web type `none` set karke phir path GET karna.

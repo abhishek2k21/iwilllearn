@@ -213,6 +213,10 @@ Try it yourself. New input: `{"name":" ","fee":60}` is posted (the name is a sin
 Status 400 and body {"error":"name"}. `@NotBlank` rejects a space-only name too, so `CardAdvice` runs the same handler. The word name is what the handler writes; it is not a timestamp.
 :::
 
+Below is the real global handler from this repo's `api/` backend — validation errors leave as RFC 9457 `ProblemDetail`, never as a stack trace.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/web/GlobalExceptionHandler.java#L29-L48 "@RestControllerAdvice"
+
 ## Common mistakes
 
 - Throwing `MissingCard` with no `@ExceptionHandler`. The client sees 500.

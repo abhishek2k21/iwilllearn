@@ -217,6 +217,26 @@ volumes:
 <p>YAML teen services, ek network, aur ek volume dikhati hai. Sample mein <code>Healthy</code> ka matlab hai ki <code>api</code> start hone se pehle <code>db</code> ka healthcheck pass ho gaya. Yeh page stack start nahi karti.</p>
 <p>Khud try karo. <code>depends_on</code> ready kyun nahi, aur <code>down</code> volume kyun chhodta hai?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>List form sirf itna kehti hai ki doosra container pehle start ho. Port sun raha hai ya nahi, healthcheck batata hai, isliye <code>api</code> <code>db</code> par <code>service_healthy</code> ka wait karta hai. <code>down</code> containers aur network hatata hai. Volume tab mitaata hai jab <code>-v</code> ho. Bina <code>-v</code> ke data rehta hai.</p></div></details>
+<p>Is repo ke asal <code>docker-compose.yml</code> ka Redis service neeche hai — AOF persistence, volume aur healthcheck ke saath.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/docker-compose.yml#L29-L47">docker-compose.yml:L29–L47</a><span class="code__lang">YAML</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    # AOF persistence; password only if REDIS_PASSWORD is set in .env.
+    command:
+      - sh
+      - -c
+      - |
+        if [ -n &quot;$$REDIS_PASSWORD&quot; ]; then
+          exec redis-server --appendonly yes --requirepass &quot;$$REDIS_PASSWORD&quot;
+        else
+          exec redis-server --appendonly yes
+        fi
+    ports:
+      - &quot;${REDIS_PORT:-6379}:6379&quot;
+    volumes:
+      - redis-data:/data</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>depends_on</code> ko ready samajhna. <code>service_started</code> process start hai. Port ke liye healthcheck chahiye.</li><li>Cycle banana. Dono services ek doosre pe depend karein to start atak sakta hai. Retry use karo.</li><li>Sirf <code>pull</code> karke sochna ki chal raha container badal gaya. Naye image ke liye <code>up -d</code> recreate karta hai.</li><li>Do folders ko same project naam de dena. Woh ek project ban kar ek doosre ko overwrite kar sakte hain.</li><li>Compose ko kai machines ka scheduler samajhna. Yeh ek Docker host ka file hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -343,6 +363,26 @@ volumes:
 <p>The YAML shows three services, one network, and one volume. <code>Healthy</code> in the sample means the <code>db</code> healthcheck passed before <code>api</code> started. This page does not start the stack.</p>
 <p>Try it yourself. Why is <code>depends_on</code> not ready, and why does <code>down</code> leave the volume?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The list form only says the other container starts first. Whether the port is listening is what a healthcheck reports, which is why <code>api</code> waits for <code>service_healthy</code> on <code>db</code>. <code>down</code> removes containers and the network. It deletes the volume only when <code>-v</code> is set. Without <code>-v</code> the data stays.</p></div></details>
+<p>Below is the Redis service from this repo's real <code>docker-compose.yml</code> — AOF persistence, a named volume, and a healthcheck.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/docker-compose.yml#L29-L47">docker-compose.yml:L29–L47</a><span class="code__lang">YAML</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    # AOF persistence; password only if REDIS_PASSWORD is set in .env.
+    command:
+      - sh
+      - -c
+      - |
+        if [ -n &quot;$$REDIS_PASSWORD&quot; ]; then
+          exec redis-server --appendonly yes --requirepass &quot;$$REDIS_PASSWORD&quot;
+        else
+          exec redis-server --appendonly yes
+        fi
+    ports:
+      - &quot;${REDIS_PORT:-6379}:6379&quot;
+    volumes:
+      - redis-data:/data</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Treating <code>depends_on</code> as ready. <code>service_started</code> is process start. A port needs a healthcheck.</li><li>Building a cycle. If both services depend on each other, the start can stall. Use a retry.</li><li>Pulling and thinking the running container changed. A new image needs <code>up -d</code> to recreate.</li><li>Giving two folders the same project name. They become one project and can overwrite each other.</li><li>Treating Compose as a scheduler for many machines. This file is one Docker host.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

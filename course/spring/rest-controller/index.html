@@ -262,6 +262,25 @@ open</code></pre></figure>
 <p><code>run</code> server start karta hai. Client path GET karta hai. Status 200 default hai jab method aam taur pe return kare. Body woh string hai jo method ne return ki. <code>/desk</code> Meera hai. <code>/hours</code> open hai. Jis path pe method na ho woh 404 hota, jo yeh programs call nahi karti. Context print ke baad band hota hai, jo server rokta hai. Method ke andar <code>System.out.println</code> body nahi hai. Return value body hai.</p>
 <p>Khud try karo. <code>HelloDesk</code> pe GET <code>/desk</code>. Do lines kya hain?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>200, phir Meera. 200 status hai. Meera body hai, desk() ki return value. Port startup pe chunta hai aur output ka hissa nahi. open doosre program ka hai, /hours pe.</p></div></details>
+<p>Is repo ke <code>api/</code> backend ka asal controller neeche hai — <code>@RestController</code>, constructor injection aur principal se ownership, koi <code>userId</code> parameter nahi.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/web/ProgressController.java#L24-L41">api/src/main/java/com/iwilllearn/api/web/ProgressController.java:L24–L41</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@RestController</span>
+<span class="tok-a">@RequestMapping</span>(<span class="tok-s">&quot;/api/v1/progress&quot;</span>)
+<span class="tok-k">public</span> <span class="tok-k">class</span> ProgressController {
+
+    <span class="tok-k">private</span> <span class="tok-k">final</span> ProgressService progressService;
+
+    <span class="tok-k">public</span> ProgressController(ProgressService progressService) {
+        <span class="tok-k">this</span>.progressService = progressService;
+    }
+
+    <span class="tok-c">/** GET /api/v1/progress?course=java-core&amp;page=0&amp;size=20 (course optional). */</span>
+    <span class="tok-a">@GetMapping</span>
+    <span class="tok-k">public</span> PageResponse&lt;ProgressResponse&gt; list(
+            <span class="tok-a">@AuthenticationPrincipal</span> AuthPrincipal principal,
+            <span class="tok-a">@RequestParam</span>(name = <span class="tok-s">&quot;course&quot;</span>, required = <span class="tok-l">false</span>) String course,
+            <span class="tok-a">@PageableDefault</span>(size = <span class="tok-n">20</span>) Pageable pageable) {
+        <span class="tok-k">return</span> progressService.list(principal.userId(), course, pageable);
+    }</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Web type <code>none</code> set karke phir path GET karna.</li><li>Record return karke yeh ummeed ki body shabd Meera hogi. Woh baad mein JSON banta hai.</li><li><code>@RestController</code> bhoolna aur yeh sochna ki string body kyun nahi.</li><li>Do programs jo saath chalen unme port 8080 hardcoded karna. Port 0 usse bachata hai.</li><li>Method ke andar <code>System.out.println</code> ko HTTP body maan lena. Return value body hai.</li><li>Upload ki file user ke filename se seedha disk par likhna. Generated naam rakho, size limit lagao.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -430,6 +449,25 @@ open</code></pre></figure>
 <p><code>run</code> starts the server. The client GETs the path. Status 200 is the default for a method that returns in the normal way. The body is the string the method returned. <code>/desk</code> is Meera. <code>/hours</code> is open. A path with no method would be 404, which these programs do not call. The context closes after the print, which stops the server. A <code>System.out.println</code> inside the method is separate from the body. The return value is the body.</p>
 <p>Try it yourself. GET <code>/desk</code> on <code>HelloDesk</code>. What are the two lines?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>200, then Meera. 200 is the status. Meera is the body, the return value of desk(). The port is chosen at startup and is absent from the output. open is the other program, on /hours.</p></div></details>
+<p>Below is the real controller from this repo's <code>api/</code> backend — <code>@RestController</code>, constructor injection, and ownership from the principal, with no <code>userId</code> parameter.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/web/ProgressController.java#L24-L41">api/src/main/java/com/iwilllearn/api/web/ProgressController.java:L24–L41</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@RestController</span>
+<span class="tok-a">@RequestMapping</span>(<span class="tok-s">&quot;/api/v1/progress&quot;</span>)
+<span class="tok-k">public</span> <span class="tok-k">class</span> ProgressController {
+
+    <span class="tok-k">private</span> <span class="tok-k">final</span> ProgressService progressService;
+
+    <span class="tok-k">public</span> ProgressController(ProgressService progressService) {
+        <span class="tok-k">this</span>.progressService = progressService;
+    }
+
+    <span class="tok-c">/** GET /api/v1/progress?course=java-core&amp;page=0&amp;size=20 (course optional). */</span>
+    <span class="tok-a">@GetMapping</span>
+    <span class="tok-k">public</span> PageResponse&lt;ProgressResponse&gt; list(
+            <span class="tok-a">@AuthenticationPrincipal</span> AuthPrincipal principal,
+            <span class="tok-a">@RequestParam</span>(name = <span class="tok-s">&quot;course&quot;</span>, required = <span class="tok-l">false</span>) String course,
+            <span class="tok-a">@PageableDefault</span>(size = <span class="tok-n">20</span>) Pageable pageable) {
+        <span class="tok-k">return</span> progressService.list(principal.userId(), course, pageable);
+    }</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Setting the web type to <code>none</code> and then trying to GET a path.</li><li>Returning a record and expecting the body to be the word Meera. That becomes JSON later.</li><li>Forgetting <code>@RestController</code> and wondering why the string is missing from the body.</li><li>Hardcoding port 8080 in two programs that run together. Port 0 avoids that.</li><li>Treating <code>System.out.println</code> inside the method as the HTTP body. The return value is the body.</li><li>Writing an uploaded file to disk under the user's filename. Use a generated name and set a size limit.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

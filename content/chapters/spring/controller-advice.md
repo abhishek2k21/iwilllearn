@@ -213,6 +213,10 @@ Khud try karo. Naya input: `{"name":" ","fee":60}` post hua (naam mein sirf ek s
 Status 400 aur body {"error":"name"}. `@NotBlank` sirf-space wale naam ko bhi reject karta hai, isliye `CardAdvice` wahi handler chalata hai. Shabd name wahi hai jo handler likhta hai, timestamp nahi hai.
 :::
 
+Is repo ke `api/` backend ka asal global handler neeche hai — validation errors RFC 9457 `ProblemDetail` bankar jaate hain, stack trace kabhi nahi.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/web/GlobalExceptionHandler.java#L29-L48 "@RestControllerAdvice"
+
 ## Common mistakes
 
 - `MissingCard` throw karna bina `@ExceptionHandler` ke. Client 500 dekhta hai.

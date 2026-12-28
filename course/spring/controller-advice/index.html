@@ -295,6 +295,27 @@
 <p>Khali naam kabhi stored card nahi banta. Advice validation exception ko 400 aur <code>{&quot;error&quot;:&quot;name&quot;}</code> banati hai. Anjaan id <code>MissingCard</code> throw karti hai. Advice use 404 aur <code>{&quot;error&quot;:&quot;missing&quot;}</code> banati hai. Kisi body mein time nahi. Advice class hatao to dono calls ek jaise nahi bigadti: khali naam phir bhi 400 rahega (validation bina advice ke bhi 400 deta hai, bas body Boot ka default document hogi), jabki gayab card wala throw bina handler 500 ban jaayega. Handler body ka shape aur throw ka status tay karta hai.</p>
 <p>Khud try karo. Naya input: <code>{&quot;name&quot;:&quot; &quot;,&quot;fee&quot;:60}</code> post hua (naam mein sirf ek space hai). Status aur body kya hogi?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Status 400 aur body {&quot;error&quot;:&quot;name&quot;}. <code>@NotBlank</code> sirf-space wale naam ko bhi reject karta hai, isliye <code>CardAdvice</code> wahi handler chalata hai. Shabd name wahi hai jo handler likhta hai, timestamp nahi hai.</p></div></details>
+<p>Is repo ke <code>api/</code> backend ka asal global handler neeche hai — validation errors RFC 9457 <code>ProblemDetail</code> bankar jaate hain, stack trace kabhi nahi.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/web/GlobalExceptionHandler.java#L29-L48">api/src/main/java/com/iwilllearn/api/web/GlobalExceptionHandler.java:L29–L48</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@RestControllerAdvice</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> GlobalExceptionHandler {
+
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.<span class="tok-k">class</span>);
+
+    <span class="tok-a">@ExceptionHandler</span>(MethodArgumentNotValidException.<span class="tok-k">class</span>)
+    <span class="tok-k">public</span> ResponseEntity&lt;ProblemDetail&gt; handleValidation(MethodArgumentNotValidException ex,
+                                                          HttpServletRequest request) {
+        Map&lt;String, String&gt; errors = <span class="tok-k">new</span> LinkedHashMap&lt;&gt;();
+        <span class="tok-k">for</span> (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
+            errors.putIfAbsent(fieldError.getField(), fieldError.getDefaultMessage());
+        }
+        <span class="tok-c">// Class-level constraints (e.g. @AssertTrue on the record) land here.</span>
+        ex.getBindingResult().getGlobalErrors().forEach(error -&gt;
+                errors.putIfAbsent(error.getObjectName(), error.getDefaultMessage()));
+        ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, <span class="tok-s">&quot;Validation failed&quot;</span>,
+                <span class="tok-s">&quot;One or more fields are invalid&quot;</span>, request);
+        problem.setProperty(<span class="tok-s">&quot;errors&quot;</span>, errors);
+        <span class="tok-k">return</span> ResponseEntity.badRequest().body(problem);
+    }</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>MissingCard</code> throw karna bina <code>@ExceptionHandler</code> ke. Client 500 dekhta hai.</li><li>Handler se Boot ki default error body return karna. Aap timestamp wapas rakh dete ho.</li><li><code>@RestControllerAdvice</code> bhoolna, isliye handler ordinary unused method reh jaye.</li><li><code>Exception</code> sambhalna aur har bug ko <code>{&quot;error&quot;:&quot;name&quot;}</code> chhupa dena.</li><li>Boot 4 ki <code>ProblemDetail</code> body mein <code>type:&quot;about:blank&quot;</code> dhoondhna. Woh shape Boot 3 ki hai; Boot 4 mein default <code>about:blank</code> par <code>type</code> field aata hi nahi. Stack trace bhi JSON mein mat bhejo; record ka ek field hai.</li><li>Yeh maan lena ki advice hatane se validation bhi 500 ho jaayega. Bina advice ke bhi khali naam 400 hai; sirf body Boot ki default hogi.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -496,6 +517,27 @@
 <p>The blank name never reaches a stored card. Advice turns the validation exception into 400 and <code>{&quot;error&quot;:&quot;name&quot;}</code>. The unknown id throws <code>MissingCard</code>. Advice turns that into 404 and <code>{&quot;error&quot;:&quot;missing&quot;}</code>. Neither body has a time. Delete the advice class and the two calls do not break the same way: the blank name is still 400 (validation returns 400 even without advice; only the body becomes Boot's default document), while the missing-card throw with no handler becomes 500. The handler decides the body's shape and the throw's status.</p>
 <p>Try it yourself. New input: <code>{&quot;name&quot;:&quot; &quot;,&quot;fee&quot;:60}</code> is posted (the name is a single space). What are the status and the body?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Status 400 and body {&quot;error&quot;:&quot;name&quot;}. <code>@NotBlank</code> rejects a space-only name too, so <code>CardAdvice</code> runs the same handler. The word name is what the handler writes; it is not a timestamp.</p></div></details>
+<p>Below is the real global handler from this repo's <code>api/</code> backend — validation errors leave as RFC 9457 <code>ProblemDetail</code>, never as a stack trace.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/web/GlobalExceptionHandler.java#L29-L48">api/src/main/java/com/iwilllearn/api/web/GlobalExceptionHandler.java:L29–L48</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@RestControllerAdvice</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> GlobalExceptionHandler {
+
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.<span class="tok-k">class</span>);
+
+    <span class="tok-a">@ExceptionHandler</span>(MethodArgumentNotValidException.<span class="tok-k">class</span>)
+    <span class="tok-k">public</span> ResponseEntity&lt;ProblemDetail&gt; handleValidation(MethodArgumentNotValidException ex,
+                                                          HttpServletRequest request) {
+        Map&lt;String, String&gt; errors = <span class="tok-k">new</span> LinkedHashMap&lt;&gt;();
+        <span class="tok-k">for</span> (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
+            errors.putIfAbsent(fieldError.getField(), fieldError.getDefaultMessage());
+        }
+        <span class="tok-c">// Class-level constraints (e.g. @AssertTrue on the record) land here.</span>
+        ex.getBindingResult().getGlobalErrors().forEach(error -&gt;
+                errors.putIfAbsent(error.getObjectName(), error.getDefaultMessage()));
+        ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, <span class="tok-s">&quot;Validation failed&quot;</span>,
+                <span class="tok-s">&quot;One or more fields are invalid&quot;</span>, request);
+        problem.setProperty(<span class="tok-s">&quot;errors&quot;</span>, errors);
+        <span class="tok-k">return</span> ResponseEntity.badRequest().body(problem);
+    }</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Throwing <code>MissingCard</code> with no <code>@ExceptionHandler</code>. The client sees 500.</li><li>Returning Boot's default error body from the handler. You just put the timestamp back.</li><li>Forgetting <code>@RestControllerAdvice</code>, so the handler is an ordinary unused method.</li><li>Handling <code>Exception</code> and hiding every bug as <code>{&quot;error&quot;:&quot;name&quot;}</code>.</li><li>Looking for <code>type:&quot;about:blank&quot;</code> in a Boot 4 <code>ProblemDetail</code> body. That shape is Boot 3's; on Boot 4 the <code>type</code> field is omitted when it is the default <code>about:blank</code>. Keep stack traces out of the JSON too; the record has one field.</li><li>Assuming deleting the advice makes validation a 500 too. Without advice a blank name is still 400; only the body becomes Boot's default.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

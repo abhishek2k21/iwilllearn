@@ -202,6 +202,10 @@ combo_id|dish_id|qty
 3. Query 3 deletes `dish` 4 (`poha`); because of `ON DELETE CASCADE`, `sale` 4 (`dish_id = 4`) is automatically deleted as well.
 4. Query 4 allows `(101, 1)` and `(101, 2)` because each pair is unique, while inserting `(101, 1)` again would violate the composite primary key.
 
+Below is a real Flyway migration from this repo's `api/` backend — PK, FK, CHECK, and UNIQUE constraints on one table.
+
+:::code-ref api/src/main/resources/db/migration/V3__learning.sql#L17-L36 "UNIQUE (user_id"
+
 ## Common mistakes
 
 - Claiming a `UNIQUE` column allows only one `NULL`. PostgreSQL, MySQL, and SQLite all allow multiple `NULL`s in a `UNIQUE` column.

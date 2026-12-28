@@ -270,6 +270,10 @@ Khud try karo. Ek box pehle `put("fee", new Fee(60))` karta hai aur ek `get` kar
 60, phir 70, aur == false. Pehla get 60 wali fee deta hai. Doosra put usi naam par nayi 70 wali fee rakh deta hai, isliye doosra get woh nayi fee deta hai. Do alag objects hain, isliye == false hai.
 :::
 
+Is repo ke `api/` backend ki asal service neeche hai — dependencies `final` fields mein constructor se aati hain, Spring khud inject karta hai.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L23-L33 "public ProgressService"
+
 ## Common mistakes
 
 - IoC aur DI ko ek hi sentence maan lena. Injection parameter hai. Inversion yeh hai ki object kaun rokta hai aur kaun call karta hai.

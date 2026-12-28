@@ -396,6 +396,10 @@ Khud try karo. `JpaPage` ka total kitna hai, aur page ki pehli holder kaun hai?
 Total 2 hai. Pehli holder Meera hai. Meera desk ke saath pehle save hoti hai. Asha baad mein aati hai. Sort id pe hai, isliye chhoti id pehle aati hai. Size 1 hai, isliye content mein sirf ek seat hai.
 :::
 
+Is repo ke `api/` backend ka asal repository neeche hai — sirf method names, Spring Data query khud banata hai, `Pageable` ke saath.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/repository/UserProgressRepository.java#L14-L30 "JpaRepository"
+
 ## Common mistakes
 
 - Relationship ki ek hi taraf set karna, phir khali list dekhna.

@@ -168,6 +168,10 @@ Pehla program: 100 ke saath `k1` nayi hai, charge karti hai, total 100. 100 ke s
 
 Doosra program: `PAID` do baar rakhna status `PAID` chhodta hai, do baar hatana use gayab chhodta hai, aur create do baar jodna 2 orders chhodta hai. PUT aur DELETE repeats par wahi state; har POST repeat par naya kaam.
 
+Is repo ke `api/` backend ka asal upsert neeche hai — wahi PUT dobara bhejo toh wahi ek row update hoti hai, duplicate nahi banta.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L44-L58 "orElseGet"
+
 ## Common mistakes
 
 - Har retry attempt par nayi key banana, user action par ek baar ki jagah.

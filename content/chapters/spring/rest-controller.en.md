@@ -194,6 +194,10 @@ Try it yourself. GET `/desk` on `HelloDesk`. What are the two lines?
 200, then Meera. 200 is the status. Meera is the body, the return value of desk(). The port is chosen at startup and is absent from the output. open is the other program, on /hours.
 :::
 
+Below is the real controller from this repo's `api/` backend — `@RestController`, constructor injection, and ownership from the principal, with no `userId` parameter.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/web/ProgressController.java#L24-L41 "@RestController"
+
 ## Common mistakes
 
 - Setting the web type to `none` and then trying to GET a path.

@@ -202,6 +202,10 @@ combo_id|dish_id|qty
 3. Query 3 mein `dish` 4 (`poha`) delete hota hai; `ON DELETE CASCADE` ki wajah se `sale` id 4 (`dish_id = 4`) apne aap delete ho jaati hai.
 4. Query 4 mein `(101, 1)` aur `(101, 2)` allowed hain kyunki pair unique hai, par `(101, 1)` dubara insert karne par composite PK error degi.
 
+Is repo ke `api/` backend ki asal Flyway migration neeche hai — PK, FK, CHECK aur UNIQUE constraints ek hi table par.
+
+:::code-ref api/src/main/resources/db/migration/V3__learning.sql#L17-L36 "UNIQUE (user_id"
+
 ## Common mistakes
 
 - Yeh bolna ki `UNIQUE` column sirf ek `NULL` allow karta hai. PostgreSQL, MySQL, aur SQLite teeno mein `UNIQUE` column multiple `NULL`s allow karta hai.

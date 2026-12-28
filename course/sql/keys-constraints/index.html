@@ -117,7 +117,7 @@
       <p class="kicker"><a href="../">SQL &amp; Databases</a> · Chapter 8 of 20</p>
       <p class="lede">Primary key ek row ko pehchanti hai. Foreign key doosri table ki row ki taraf point karti hai.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         
         <li><a class="tag" href="../../../search/?tag=sql">sql</a> <a class="tag" href="../../../search/?tag=primary-key">primary-key</a> <a class="tag" href="../../../search/?tag=foreign-key">foreign-key</a> <a class="tag" href="../../../search/?tag=constraint">constraint</a></li>
@@ -242,6 +242,27 @@ SELECT combo_id, dish_id, qty FROM combo_item ORDER BY combo_id, dish_id;</code>
 103|5|1</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
 <ol><li>Query 1 dikhati hai ki <code>idli</code> aur <code>vada</code> dono ke <code>code</code> <code>NULL</code> hain phir bhi <code>UNIQUE</code> constraint pass hota hai, kyunki SQLite/Postgres/MySQL mein multiple <code>NULL</code>s allowed hain.</li><li>Query 2 <code>sale.dish_id</code> ko <code>dish.id</code> se milakar har sale ka total (<code>qty * price</code>) nikalta hai.</li><li>Query 3 mein <code>dish</code> 4 (<code>poha</code>) delete hota hai; <code>ON DELETE CASCADE</code> ki wajah se <code>sale</code> id 4 (<code>dish_id = 4</code>) apne aap delete ho jaati hai.</li><li>Query 4 mein <code>(101, 1)</code> aur <code>(101, 2)</code> allowed hain kyunki pair unique hai, par <code>(101, 1)</code> dubara insert karne par composite PK error degi.</li></ol>
+<p>Is repo ke <code>api/</code> backend ki asal Flyway migration neeche hai — PK, FK, CHECK aur UNIQUE constraints ek hi table par.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/resources/db/migration/V3__learning.sql#L17-L36">api/src/main/resources/db/migration/V3__learning.sql:L17–L36</a><span class="code__lang">SQL</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    CONSTRAINT pk_user_progress PRIMARY KEY (id),
+    CONSTRAINT fk_user_progress_user
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT ck_user_progress_status
+        CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'DONE')),
+    CONSTRAINT ck_user_progress_course_slug_format
+        CHECK (course_slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+    CONSTRAINT ck_user_progress_chapter_slug_format
+        CHECK (chapter_slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+    -- A completion time only makes sense for a finished chapter.
+    -- (DONE without completed_at is allowed; the service should still set it.)
+    CONSTRAINT ck_user_progress_completed_at_only_when_done
+        CHECK (completed_at IS NULL OR status = 'DONE'),
+    CONSTRAINT uq_user_progress_user_course_chapter
+        UNIQUE (user_id, course_slug, chapter_slug),
+    CONSTRAINT ck_user_progress_updated_not_before_created CHECK (updated_at &gt;= created_at)
+);
+
+CREATE INDEX idx_user_progress_user_course ON user_progress (user_id, course_slug);
+CREATE INDEX idx_user_progress_user_status ON user_progress (user_id, status);</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Yeh bolna ki <code>UNIQUE</code> column sirf ek <code>NULL</code> allow karta hai. PostgreSQL, MySQL, aur SQLite teeno mein <code>UNIQUE</code> column multiple <code>NULL</code>s allow karta hai.</li><li>Yeh maan lena ki SQLite by default foreign keys check karta hai; har connection par <code>PRAGMA foreign_keys = ON</code> chalana padta hai.</li><li><code>id INTEGER PRIMARY KEY</code> ko Postgres/MySQL mein auto-increment samajhna (Postgres mein <code>GENERATED ... AS IDENTITY</code>, MySQL mein <code>AUTO_INCREMENT</code> chahiye).</li><li><code>ON DELETE</code> action soche bina foreign key banana—default <code>RESTRICT</code>/<code>NO ACTION</code> parent delete hone par error dega agar child rows maujood hain.</li><li>Composite key ka order ya uniqueness na samajhna: <code>(101, 1)</code> aur <code>(102, 1)</code> alag pairs hain, par <code>(101, 1)</code> repeat nahi ho sakta.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -396,6 +417,27 @@ SELECT combo_id, dish_id, qty FROM combo_item ORDER BY combo_id, dish_id;</code>
 103|5|1</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
 <ol><li>Query 1 shows both <code>idli</code> and <code>vada</code> inserted with <code>code = NULL</code> even though <code>code</code> is <code>UNIQUE</code>, because SQLite/Postgres/MySQL allow multiple <code>NULL</code>s in <code>UNIQUE</code> columns.</li><li>Query 2 matches <code>sale.dish_id</code> with <code>dish.id</code> and calculates <code>qty * price</code> for each of the 5 sales.</li><li>Query 3 deletes <code>dish</code> 4 (<code>poha</code>); because of <code>ON DELETE CASCADE</code>, <code>sale</code> 4 (<code>dish_id = 4</code>) is automatically deleted as well.</li><li>Query 4 allows <code>(101, 1)</code> and <code>(101, 2)</code> because each pair is unique, while inserting <code>(101, 1)</code> again would violate the composite primary key.</li></ol>
+<p>Below is a real Flyway migration from this repo's <code>api/</code> backend — PK, FK, CHECK, and UNIQUE constraints on one table.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/resources/db/migration/V3__learning.sql#L17-L36">api/src/main/resources/db/migration/V3__learning.sql:L17–L36</a><span class="code__lang">SQL</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    CONSTRAINT pk_user_progress PRIMARY KEY (id),
+    CONSTRAINT fk_user_progress_user
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT ck_user_progress_status
+        CHECK (status IN ('NOT_STARTED', 'IN_PROGRESS', 'DONE')),
+    CONSTRAINT ck_user_progress_course_slug_format
+        CHECK (course_slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+    CONSTRAINT ck_user_progress_chapter_slug_format
+        CHECK (chapter_slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+    -- A completion time only makes sense for a finished chapter.
+    -- (DONE without completed_at is allowed; the service should still set it.)
+    CONSTRAINT ck_user_progress_completed_at_only_when_done
+        CHECK (completed_at IS NULL OR status = 'DONE'),
+    CONSTRAINT uq_user_progress_user_course_chapter
+        UNIQUE (user_id, course_slug, chapter_slug),
+    CONSTRAINT ck_user_progress_updated_not_before_created CHECK (updated_at &gt;= created_at)
+);
+
+CREATE INDEX idx_user_progress_user_course ON user_progress (user_id, course_slug);
+CREATE INDEX idx_user_progress_user_status ON user_progress (user_id, status);</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Claiming a <code>UNIQUE</code> column allows only one <code>NULL</code>. PostgreSQL, MySQL, and SQLite all allow multiple <code>NULL</code>s in a <code>UNIQUE</code> column.</li><li>Assuming SQLite enforces foreign keys by default; every connection must run <code>PRAGMA foreign_keys = ON</code>.</li><li>Assuming <code>id INTEGER PRIMARY KEY</code> auto-increments in Postgres or MySQL (Postgres uses <code>GENERATED ... AS IDENTITY</code>, MySQL uses <code>AUTO_INCREMENT</code>).</li><li>Adding a foreign key without choosing an <code>ON DELETE</code> action—default <code>RESTRICT</code>/<code>NO ACTION</code> rejects parent deletes when child rows exist.</li><li>Misunderstanding composite keys: <code>(101, 1)</code> and <code>(102, 1)</code> are distinct pairs, whereas <code>(101, 1)</code> cannot appear twice.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

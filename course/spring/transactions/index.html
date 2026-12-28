@@ -323,6 +323,22 @@
 <p>Line by line, <code>TxRoll</code> pehle properties set karta hai, phir context start karta hai. <code>getBean</code> proxy deta hai. <code>both</code> Meera ki row likhta hai, phir Asha ki row, phir exception phekta hai. Proxy group ko rollback karta hai, catch se pehle. <code>count</code> <code>0</code> print karta hai. <code>TxSelf</code> mein <code>self</code> usi object pe call karta hai, isliye har save alag commit ho jaati hai aur pehli line <code>2</code> hai. <code>through</code> pehle rows mitaata hai, phir <code>self.getObject().both()</code> se proxy wali call karta hai, isliye doosri line <code>0</code> hai. Main method mein comment nahi hai. Comment <code>self</code> aur <code>through</code> ke catch blocks mein hai, isliye file ka comment rule poora hai.</p>
 <p>Khud try karo. <code>this.both()</code> ke baad count kyun <code>2</code> hai?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>this proxy nahi hai. @Transactional nahi chalta. Har save apna transaction commit kar leta hai, throw se pehle. Meera aur Asha rehte hain. Count 2 hai. self.getObject().both() proxy se jaata hai, isliye uske baad count 0 hai.</p></div></details>
+<p>Is repo ke <code>api/</code> backend ka asal transactional method neeche hai — read-modify-write ek hi <code>@Transactional</code> boundary ke andar.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L44-L58">api/src/main/java/com/iwilllearn/api/service/ProgressService.java:L44–L58</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-c">/**
+     * Create-or-update one chapter row (unique on user+course+chapter).
+     * DONE stamps completedAt (first completion time wins, via markDone);
+     * moving away from DONE clears it (DB check constraint requires that).
+     */</span>
+    <span class="tok-a">@Transactional</span>
+    <span class="tok-k">public</span> ProgressResponse upsert(UUID userId, ProgressUpsertRequest request) {
+        UserProgress progress = progressRepository
+                .findByUserIdAndCourseSlugAndChapterSlug(
+                        userId, request.courseSlug(), request.chapterSlug())
+                .orElseGet(() -&gt; {
+                    <span class="tok-c">// getReferenceById: lazy proxy, no SELECT; FK still enforced on insert.</span>
+                    User user = userRepository.getReferenceById(userId);
+                    <span class="tok-k">return</span> <span class="tok-k">new</span> UserProgress(user, request.courseSlug(), request.chapterSlug());
+                });</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>this.both()</code> ko transactional samajhna. Count <code>2</code> rehta hai, kyunki call proxy tak nahi pahunchti.</li><li><code>@Transactional</code> <code>private</code> (ya <code>final</code>) method par lagana. Proxy use rok nahi sakta, isliye woh chup chaap kuch nahi karta.</li><li>Checked exception se rollback ki ummeed rakhna. Default sirf <code>RuntimeException</code> aur <code>Error</code> pe rollback karta hai; matlab ho to <code>rollbackFor</code> jodo.</li><li>Transactional method ke andar exception catch karke normal return karna. Proxy ko success dikhta hai aur woh commit kar deta hai; rethrow karo.</li><li>Proxy tak pahunchne ke liye bean ko method parameter bana kar bhejna. Alag service bean use karo, ya <code>ObjectProvider</code> self-injection.</li><li><code>readOnly</code> method ke andar <code>save</code> karna. Woh method padhne ke liye hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -552,6 +568,22 @@
 <p>Line by line, <code>TxRoll</code> sets the properties and then starts the context. <code>getBean</code> returns the proxy. <code>both</code> writes Meera's row, then Asha's row, then throws. The proxy rolls the group back before the catch. <code>count</code> prints <code>0</code>. In <code>TxSelf</code>, <code>self</code> calls the same object, so each save commits on its own and the first line is <code>2</code>. <code>through</code> deletes the rows and then uses the proxy, so the second line is <code>0</code>. The <code>main</code> method has no comment. The comments sit in the catch blocks of <code>self</code> and <code>through</code>, so the file still has a comment.</p>
 <p>Try it yourself. Why is the count <code>2</code> after <code>this.both()</code>?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>this is not the proxy. @Transactional does not run. Each save commits its own transaction before the throw. Meera and Asha remain. The count is 2. self.getObject().both() goes through the proxy, so the count after that call is 0.</p></div></details>
+<p>Below is a real transactional method from this repo's <code>api/</code> backend — the read-modify-write sits inside one <code>@Transactional</code> boundary.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L44-L58">api/src/main/java/com/iwilllearn/api/service/ProgressService.java:L44–L58</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>    <span class="tok-c">/**
+     * Create-or-update one chapter row (unique on user+course+chapter).
+     * DONE stamps completedAt (first completion time wins, via markDone);
+     * moving away from DONE clears it (DB check constraint requires that).
+     */</span>
+    <span class="tok-a">@Transactional</span>
+    <span class="tok-k">public</span> ProgressResponse upsert(UUID userId, ProgressUpsertRequest request) {
+        UserProgress progress = progressRepository
+                .findByUserIdAndCourseSlugAndChapterSlug(
+                        userId, request.courseSlug(), request.chapterSlug())
+                .orElseGet(() -&gt; {
+                    <span class="tok-c">// getReferenceById: lazy proxy, no SELECT; FK still enforced on insert.</span>
+                    User user = userRepository.getReferenceById(userId);
+                    <span class="tok-k">return</span> <span class="tok-k">new</span> UserProgress(user, request.courseSlug(), request.chapterSlug());
+                });</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Treating <code>this.both()</code> as transactional. The count stays <code>2</code>, because the call never enters the proxy.</li><li>Putting <code>@Transactional</code> on a <code>private</code> (or <code>final</code>) method. The proxy cannot intercept it, so it silently does nothing.</li><li>Expecting a checked exception to roll back. The default rolls back <code>RuntimeException</code> and <code>Error</code> only; add <code>rollbackFor</code> when you mean it.</li><li>Catching the exception inside the transactional method and returning normally. The proxy sees success and commits; rethrow instead.</li><li>Passing the bean in as a method parameter to reach the proxy. Use a separate service bean, or <code>ObjectProvider</code> self-injection.</li><li>Saving inside a <code>readOnly</code> method. That method is for a read.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

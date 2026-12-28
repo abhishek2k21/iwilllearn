@@ -248,6 +248,10 @@ Khud try karo. `this.both()` ke baad count kyun `2` hai?
 this proxy nahi hai. @Transactional nahi chalta. Har save apna transaction commit kar leta hai, throw se pehle. Meera aur Asha rehte hain. Count 2 hai. self.getObject().both() proxy se jaata hai, isliye uske baad count 0 hai.
 :::
 
+Is repo ke `api/` backend ka asal transactional method neeche hai — read-modify-write ek hi `@Transactional` boundary ke andar.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L44-L58 "@Transactional"
+
 ## Common mistakes
 
 - `this.both()` ko transactional samajhna. Count `2` rehta hai, kyunki call proxy tak nahi pahunchti.

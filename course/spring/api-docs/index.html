@@ -259,6 +259,26 @@ paths:
 <p><code>get</code> par <code>id</code> path mein required hai. <code>post</code> par body required hai, aur uske andar <code>name</code> aur <code>fee</code> required hain. <code>GET /cards</code> naam ki koi query is file mein nahi hai. <code>200</code> card hai, <code>404</code> missing id hai, <code>201</code> create hai <code>Location</code> header ke saath, aur <code>400</code> galat body hai. Is file ka har code woh hai jo method sach mein return kar sakta hai.</p>
 <p>Khud try karo. Client <code>GET /cards?name=Meera</code> bheje aur <code>name</code> required query ho. Is chapter ka contract use theek kyun nahi maanta?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Is contract mein card ka identifier path <code>id</code> hai. <code>GET /cards/{id}</code> bina id ke banta hi nahi. <code>name</code> create ki body ka required field hai, read ki query nahi. <code>GET /cards?name=Meera</code> is yaml ke kisi get path se nahi milta. Padhne ke liye client <code>GET /cards/c1</code> call karta hai.</p></div></details>
+<p>Is repo ke <code>api/</code> backend ki asal OpenAPI config neeche hai — <code>@Bean</code> se <code>OpenAPI</code> object, JWT bearer scheme ke saath.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/OpenApiConfig.java#L17-L35">api/src/main/java/com/iwilllearn/api/config/OpenApiConfig.java:L17–L35</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@Configuration</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> OpenApiConfig {
+
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> String BEARER_SCHEME = <span class="tok-s">&quot;bearerAuth&quot;</span>;
+
+    <span class="tok-a">@Bean</span>
+    <span class="tok-k">public</span> OpenAPI iwilllearnOpenApi() {
+        <span class="tok-k">return</span> <span class="tok-k">new</span> OpenAPI()
+                .info(<span class="tok-k">new</span> Info()
+                        .title(<span class="tok-s">&quot;iwilllearn API&quot;</span>)
+                        .version(<span class="tok-s">&quot;v1&quot;</span>)
+                        .description(<span class="tok-s">&quot;Progress, bookmarks and quiz attempts for iwilllearn. &quot;</span>
+                                + <span class="tok-s">&quot;All /api/v1 endpoints need a Bearer JWT except auth endpoints.&quot;</span>))
+                .components(<span class="tok-k">new</span> Components().addSecuritySchemes(BEARER_SCHEME,
+                        <span class="tok-k">new</span> SecurityScheme()
+                                .type(SecurityScheme.Type.HTTP)
+                                .scheme(<span class="tok-s">&quot;bearer&quot;</span>)
+                                .bearerFormat(<span class="tok-s">&quot;JWT&quot;</span>)))
+                .addSecurityItem(<span class="tok-k">new</span> SecurityRequirement().addList(BEARER_SCHEME));</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>GET /cards</code> par <code>name</code> ko required query bana dena. Identifier path <code>id</code> hai.</li><li>Create ke <code>name</code> aur <code>fee</code> ko path par chipka dena. Woh POST body ke required fields hain.</li><li><code>@ApiResponse</code> se <code>404</code> hata dena, ya 404 document karke har id par wahi card return karna. Lookup asli hona chahiye, varna document jhooth bolta hai.</li><li>Annotation badal kar yaml purani chhod dena. Dono contract hain, aur drift client ko galat URL deta hai.</li><li>Swagger UI ki drawing ko chal rahe method ka proof maan lena. Drawing document dikhati hai.</li><li>Yeh samajhna ki <code>@ApiResponse</code> ya <code>@Schema</code> galat input rokta hai. Sirf <code>@Valid</code> jakarta validation ke saath enforce karta hai; baaki sirf document karte hain.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -424,6 +444,26 @@ paths:
 <p>On <code>get</code>, <code>id</code> is required in the path. On <code>post</code>, the body is required, and inside it <code>name</code> and <code>fee</code> are required. No query on <code>GET /cards</code> appears in this file. <code>200</code> is the card, <code>404</code> is a missing id, <code>201</code> is the create with its <code>Location</code> header, and <code>400</code> is the invalid body. Every code in this file is a code the method can really return.</p>
 <p>Try it yourself. The client sends <code>GET /cards?name=Meera</code> and <code>name</code> is a required query. Why does this chapter's contract not accept that call?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>In this contract the card's identifier is the path <code>id</code>. <code>GET /cards/{id}</code> cannot be built without the id. <code>name</code> is a required field of the create body, not of the read query. <code>GET /cards?name=Meera</code> matches no get path in this yaml. To read, the client calls <code>GET /cards/c1</code>.</p></div></details>
+<p>Below is the real OpenAPI config from this repo's <code>api/</code> backend — an <code>OpenAPI</code> bean with the JWT bearer scheme declared.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/OpenApiConfig.java#L17-L35">api/src/main/java/com/iwilllearn/api/config/OpenApiConfig.java:L17–L35</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@Configuration</span>
+<span class="tok-k">public</span> <span class="tok-k">class</span> OpenApiConfig {
+
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> String BEARER_SCHEME = <span class="tok-s">&quot;bearerAuth&quot;</span>;
+
+    <span class="tok-a">@Bean</span>
+    <span class="tok-k">public</span> OpenAPI iwilllearnOpenApi() {
+        <span class="tok-k">return</span> <span class="tok-k">new</span> OpenAPI()
+                .info(<span class="tok-k">new</span> Info()
+                        .title(<span class="tok-s">&quot;iwilllearn API&quot;</span>)
+                        .version(<span class="tok-s">&quot;v1&quot;</span>)
+                        .description(<span class="tok-s">&quot;Progress, bookmarks and quiz attempts for iwilllearn. &quot;</span>
+                                + <span class="tok-s">&quot;All /api/v1 endpoints need a Bearer JWT except auth endpoints.&quot;</span>))
+                .components(<span class="tok-k">new</span> Components().addSecuritySchemes(BEARER_SCHEME,
+                        <span class="tok-k">new</span> SecurityScheme()
+                                .type(SecurityScheme.Type.HTTP)
+                                .scheme(<span class="tok-s">&quot;bearer&quot;</span>)
+                                .bearerFormat(<span class="tok-s">&quot;JWT&quot;</span>)))
+                .addSecurityItem(<span class="tok-k">new</span> SecurityRequirement().addList(BEARER_SCHEME));</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Making <code>name</code> a required query on <code>GET /cards</code>. The identifier is the path <code>id</code>.</li><li>Sticking create <code>name</code> and <code>fee</code> onto the path. Those are required fields of the POST body.</li><li>Dropping <code>404</code> from <code>@ApiResponse</code>, or documenting 404 while returning the same card for every id. The lookup must be real, or the document lies.</li><li>Changing the annotation and leaving the yaml old. Both are the contract, and drift gives the client the wrong URL.</li><li>Treating the Swagger UI drawing as proof of the running method. The drawing shows the document.</li><li>Thinking <code>@ApiResponse</code> or <code>@Schema</code> rejects bad input. Only <code>@Valid</code> with jakarta validation annotations enforces; the rest only documents.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

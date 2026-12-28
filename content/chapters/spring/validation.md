@@ -231,6 +231,10 @@ Khud try karo. Naya input: `{"name":"   ","fee":60}` post hua (naam mein sirf sp
 400. `@NotBlank` sirf-spaces wali string ko bhi reject karta hai, isliye `@Valid` check fail hota hai aur method `card()` nahi chalti. `@NotEmpty` hota to yeh naam pass ho jaata, aur `@NotNull` hota to `""` bhi pass ho jaata.
 :::
 
+Is repo ke `api/` backend ka asal request DTO neeche hai — `@NotBlank`, `@Size` aur `@Pattern` teeno ek hi record par, messages ke saath.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/web/dto/ProgressUpsertRequest.java#L13-L26 "@NotBlank"
+
 ## Common mistakes
 
 - `@NotBlank` bina `@Valid` ke. Khali naam method mein chala jata hai.

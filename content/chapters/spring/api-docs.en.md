@@ -198,6 +198,10 @@ Try it yourself. The client sends `GET /cards?name=Meera` and `name` is a requir
 In this contract the card's identifier is the path `id`. `GET /cards/{id}` cannot be built without the id. `name` is a required field of the create body, not of the read query. `GET /cards?name=Meera` matches no get path in this yaml. To read, the client calls `GET /cards/c1`.
 :::
 
+Below is the real OpenAPI config from this repo's `api/` backend — an `OpenAPI` bean with the JWT bearer scheme declared.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/config/OpenApiConfig.java#L17-L35 "@Bean"
+
 ## Common mistakes
 
 - Making `name` a required query on `GET /cards`. The identifier is the path `id`.

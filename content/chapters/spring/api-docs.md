@@ -198,6 +198,10 @@ Khud try karo. Client `GET /cards?name=Meera` bheje aur `name` required query ho
 Is contract mein card ka identifier path `id` hai. `GET /cards/{id}` bina id ke banta hi nahi. `name` create ki body ka required field hai, read ki query nahi. `GET /cards?name=Meera` is yaml ke kisi get path se nahi milta. Padhne ke liye client `GET /cards/c1` call karta hai.
 :::
 
+Is repo ke `api/` backend ki asal OpenAPI config neeche hai — `@Bean` se `OpenAPI` object, JWT bearer scheme ke saath.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/config/OpenApiConfig.java#L17-L35 "@Bean"
+
 ## Common mistakes
 
 - `GET /cards` par `name` ko required query bana dena. Identifier path `id` hai.

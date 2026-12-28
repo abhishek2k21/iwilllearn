@@ -270,6 +270,10 @@ Try it yourself. A box first does `put("fee", new Fee(60))` and one `get`, then 
 60, then 70, and == is false. The first get returns the 60 fee. The second put stores a new 70 fee under the same name, so the second get returns that new fee. They are two different objects, so == is false.
 :::
 
+Below is a real service from this repo's `api/` backend — dependencies arrive through the constructor into `final` fields, injected by Spring.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/service/ProgressService.java#L23-L33 "public ProgressService"
+
 ## Common mistakes
 
 - Using the words IoC and DI as one sentence. Injection is the parameter. Inversion is who holds the object and who calls.

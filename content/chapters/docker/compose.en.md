@@ -128,6 +128,10 @@ Try it yourself. Why is `depends_on` not ready, and why does `down` leave the vo
 The list form only says the other container starts first. Whether the port is listening is what a healthcheck reports, which is why `api` waits for `service_healthy` on `db`. `down` removes containers and the network. It deletes the volume only when `-v` is set. Without `-v` the data stays.
 :::
 
+Below is the Redis service from this repo's real `docker-compose.yml` — AOF persistence, a named volume, and a healthcheck.
+
+:::code-ref docker-compose.yml#L29-L47 "appendonly"
+
 ## Common mistakes
 
 - Treating `depends_on` as ready. `service_started` is process start. A port needs a healthcheck.

@@ -457,6 +457,24 @@ Meera</code></pre></figure>
 1</code></pre></figure>
 <p>Khud try karo. <code>JpaPage</code> ka total kitna hai, aur page ki pehli holder kaun hai?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Total 2 hai. Pehli holder Meera hai. Meera desk ke saath pehle save hoti hai. Asha baad mein aati hai. Sort id pe hai, isliye chhoti id pehle aati hai. Size 1 hai, isliye content mein sirf ek seat hai.</p></div></details>
+<p>Is repo ke <code>api/</code> backend ka asal repository neeche hai — sirf method names, Spring Data query khud banata hai, <code>Pageable</code> ke saath.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/repository/UserProgressRepository.java#L14-L30">api/src/main/java/com/iwilllearn/api/repository/UserProgressRepository.java:L14–L30</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">interface</span> UserProgressRepository <span class="tok-k">extends</span> JpaRepository&lt;UserProgress, UUID&gt; {
+
+    Optional&lt;UserProgress&gt; findByUserIdAndCourseSlugAndChapterSlug(
+            UUID userId, String courseSlug, String chapterSlug);
+
+    <span class="tok-c">/** All chapter progress for one course (course page / progress bar). */</span>
+    List&lt;UserProgress&gt; findByUserIdAndCourseSlug(UUID userId, String courseSlug);
+
+    Page&lt;UserProgress&gt; findByUserId(UUID userId, Pageable pageable);
+
+    Page&lt;UserProgress&gt; findByUserIdAndStatus(UUID userId, ProgressStatus status, Pageable pageable);
+
+    <span class="tok-k">long</span> countByUserIdAndCourseSlugAndStatus(
+            UUID userId, String courseSlug, ProgressStatus status);
+
+    <span class="tok-c">/** Paged variant for GET /api/v1/progress?course= (added by REST layer). */</span>
+    Page&lt;UserProgress&gt; findByUserIdAndCourseSlug(UUID userId, String courseSlug, Pageable pageable);</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Relationship ki ek hi taraf set karna, phir khali list dekhna.</li><li><code>findAll</code> ka order bina <code>Sort</code> ke lock karna, ya woh khali constructor chhod dena jo Hibernate ko chahiye.</li><li>Yeh kehna ki component scan repositories dhoondhta hai. Spring Data auto-configuration dhoondhti hai; interface ko <code>@Repository</code> nahi chahiye.</li><li><code>@ManyToOne</code> ko uske EAGER default par chhod dena. Dono taraf LAZY saaf likho.</li><li>LAZY collections par bina <code>JOIN FETCH</code> ya <code>@EntityGraph</code> ke loop chalana. Yahi N+1 hai: queries gino.</li><li>Entity <code>equals</code>/<code>hashCode</code> generated id par banana. Save se pehle woh null hoti hai aur sets todti hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -820,6 +838,24 @@ Meera</code></pre></figure>
 1</code></pre></figure>
 <p>Try it yourself. What is the total in <code>JpaPage</code>, and who is the first holder on the page?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The total is 2. The first holder is Meera. Meera is saved with the desk first. Asha is saved after that. The sort is by id, so the smaller id comes first. The size is 1, so the content has one seat.</p></div></details>
+<p>Below is the real repository from this repo's <code>api/</code> backend — method names only, Spring Data derives the queries, <code>Pageable</code> included.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/repository/UserProgressRepository.java#L14-L30">api/src/main/java/com/iwilllearn/api/repository/UserProgressRepository.java:L14–L30</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">interface</span> UserProgressRepository <span class="tok-k">extends</span> JpaRepository&lt;UserProgress, UUID&gt; {
+
+    Optional&lt;UserProgress&gt; findByUserIdAndCourseSlugAndChapterSlug(
+            UUID userId, String courseSlug, String chapterSlug);
+
+    <span class="tok-c">/** All chapter progress for one course (course page / progress bar). */</span>
+    List&lt;UserProgress&gt; findByUserIdAndCourseSlug(UUID userId, String courseSlug);
+
+    Page&lt;UserProgress&gt; findByUserId(UUID userId, Pageable pageable);
+
+    Page&lt;UserProgress&gt; findByUserIdAndStatus(UUID userId, ProgressStatus status, Pageable pageable);
+
+    <span class="tok-k">long</span> countByUserIdAndCourseSlugAndStatus(
+            UUID userId, String courseSlug, ProgressStatus status);
+
+    <span class="tok-c">/** Paged variant for GET /api/v1/progress?course= (added by REST layer). */</span>
+    Page&lt;UserProgress&gt; findByUserIdAndCourseSlug(UUID userId, String courseSlug, Pageable pageable);</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Setting only one side of the relationship, then seeing an empty list.</li><li>Locking the order of <code>findAll</code> without <code>Sort</code>, or leaving out the empty constructor Hibernate needs.</li><li>Saying component scan finds repositories. Spring Data auto-configuration does; the interface needs no <code>@Repository</code>.</li><li>Leaving <code>@ManyToOne</code> on its EAGER default. Write LAZY explicitly on both sides.</li><li>Looping over LAZY collections without <code>JOIN FETCH</code> or <code>@EntityGraph</code>. That is N+1: count the queries.</li><li>Basing entity <code>equals</code>/<code>hashCode</code> on the generated id. It is null before save and breaks sets.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

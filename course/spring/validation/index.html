@@ -296,6 +296,21 @@ Meera</code></pre></figure>
 <p>Khali naam kabhi stored card nahi banta. Method call nahi hoti. Status 400 Boot ka jawab hai. Meera guzarti hai. Method naam return karti hai. Status 200 hai. <code>GoodCard</code> woh naam print karta hai taaki aap dekho method chali. Koi program Boot ka error document print nahi karta.</p>
 <p>Khud try karo. Naya input: <code>{&quot;name&quot;:&quot;   &quot;,&quot;fee&quot;:60}</code> post hua (naam mein sirf spaces hain). Kaun sa status milega?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><ol start="400"><li><code>@NotBlank</code> sirf-spaces wali string ko bhi reject karta hai, isliye <code>@Valid</code> check fail hota hai aur method <code>card()</code> nahi chalti. <code>@NotEmpty</code> hota to yeh naam pass ho jaata, aur <code>@NotNull</code> hota to <code>&quot;&quot;</code> bhi pass ho jaata.</li></ol></div></details>
+<p>Is repo ke <code>api/</code> backend ka asal request DTO neeche hai — <code>@NotBlank</code>, <code>@Size</code> aur <code>@Pattern</code> teeno ek hi record par, messages ke saath.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/web/dto/ProgressUpsertRequest.java#L13-L26">api/src/main/java/com/iwilllearn/api/web/dto/ProgressUpsertRequest.java:L13–L26</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">record</span> ProgressUpsertRequest(
+        <span class="tok-a">@NotBlank</span>(message = <span class="tok-s">&quot;courseSlug is required&quot;</span>)
+        <span class="tok-a">@Size</span>(max = <span class="tok-n">100</span>, message = <span class="tok-s">&quot;courseSlug must be at most 100 characters&quot;</span>)
+        <span class="tok-a">@Pattern</span>(regexp = <span class="tok-s">&quot;^[a-z0-9]+(?:-[a-z0-9]+)*$&quot;</span>, message = <span class="tok-s">&quot;courseSlug must be a lowercase slug&quot;</span>)
+        String courseSlug,
+
+        <span class="tok-a">@NotBlank</span>(message = <span class="tok-s">&quot;chapterSlug is required&quot;</span>)
+        <span class="tok-a">@Size</span>(max = <span class="tok-n">200</span>, message = <span class="tok-s">&quot;chapterSlug must be at most 200 characters&quot;</span>)
+        <span class="tok-a">@Pattern</span>(regexp = <span class="tok-s">&quot;^[a-z0-9]+(?:-[a-z0-9]+)*$&quot;</span>, message = <span class="tok-s">&quot;chapterSlug must be a lowercase slug&quot;</span>)
+        String chapterSlug,
+
+        <span class="tok-a">@NotNull</span>(message = <span class="tok-s">&quot;status is required&quot;</span>)
+        ProgressStatus status) {
+}</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>@NotBlank</code> bina <code>@Valid</code> ke. Khali naam method mein chala jata hai.</li><li>Default 400 JSON print karna. Usme timestamp hai.</li><li>Naam ko <code>if</code> se check karna aur annotation bhi bhoolna, isliye do rules alag ho jaayein.</li><li>Naam par <code>@NotNull</code> ya <code>@NotEmpty</code> lagana. <code>@NotNull</code> <code>&quot;&quot;</code> ko pass kar deta hai aur <code>@NotEmpty</code> sirf-spaces wale naam ko; <code>@NotBlank</code> <code>null</code>, <code>&quot;&quot;</code> aur sirf spaces, teeno reject karta hai. Sample <code>&quot;&quot;</code> use karta hai.</li><li><code>Content-Type: application/json</code> bhoolna, isliye body <code>Card</code> nahi banti aur failure blank check nahi hai.</li><li>Nested object par <code>@Valid</code> bhoolna. Andar ke checks nahi chalenge aur khali city pass ho jaayegi.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -498,6 +513,21 @@ Meera</code></pre></figure>
 <p>The blank name never becomes a stored card. The method is not called. Status 400 is Boot's answer. Meera passes. The method returns the name. The status is 200. <code>GoodCard</code> prints that name so you can see the method did run. Neither program prints Boot's error document.</p>
 <p>Try it yourself. New input: <code>{&quot;name&quot;:&quot;   &quot;,&quot;fee&quot;:60}</code> is posted (the name is spaces only). What status comes back?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><ol start="400"><li><code>@NotBlank</code> rejects a spaces-only string too, so the <code>@Valid</code> check fails and the method <code>card()</code> does not run. With <code>@NotEmpty</code> that name would have passed, and with <code>@NotNull</code> even <code>&quot;&quot;</code> would pass.</li></ol></div></details>
+<p>Below is the real request DTO from this repo's <code>api/</code> backend — <code>@NotBlank</code>, <code>@Size</code>, and <code>@Pattern</code> on one record, each with its message.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/web/dto/ProgressUpsertRequest.java#L13-L26">api/src/main/java/com/iwilllearn/api/web/dto/ProgressUpsertRequest.java:L13–L26</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">record</span> ProgressUpsertRequest(
+        <span class="tok-a">@NotBlank</span>(message = <span class="tok-s">&quot;courseSlug is required&quot;</span>)
+        <span class="tok-a">@Size</span>(max = <span class="tok-n">100</span>, message = <span class="tok-s">&quot;courseSlug must be at most 100 characters&quot;</span>)
+        <span class="tok-a">@Pattern</span>(regexp = <span class="tok-s">&quot;^[a-z0-9]+(?:-[a-z0-9]+)*$&quot;</span>, message = <span class="tok-s">&quot;courseSlug must be a lowercase slug&quot;</span>)
+        String courseSlug,
+
+        <span class="tok-a">@NotBlank</span>(message = <span class="tok-s">&quot;chapterSlug is required&quot;</span>)
+        <span class="tok-a">@Size</span>(max = <span class="tok-n">200</span>, message = <span class="tok-s">&quot;chapterSlug must be at most 200 characters&quot;</span>)
+        <span class="tok-a">@Pattern</span>(regexp = <span class="tok-s">&quot;^[a-z0-9]+(?:-[a-z0-9]+)*$&quot;</span>, message = <span class="tok-s">&quot;chapterSlug must be a lowercase slug&quot;</span>)
+        String chapterSlug,
+
+        <span class="tok-a">@NotNull</span>(message = <span class="tok-s">&quot;status is required&quot;</span>)
+        ProgressStatus status) {
+}</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>@NotBlank</code> without <code>@Valid</code>. The blank name walks into the method.</li><li>Printing the default 400 JSON. It has a timestamp.</li><li>Checking the name with <code>if</code> and also forgetting the annotation, so two rules drift.</li><li>Putting <code>@NotNull</code> or <code>@NotEmpty</code> on the name. <code>@NotNull</code> lets <code>&quot;&quot;</code> pass and <code>@NotEmpty</code> lets a spaces-only name pass; <code>@NotBlank</code> rejects <code>null</code>, <code>&quot;&quot;</code>, and spaces only. The sample uses <code>&quot;&quot;</code>.</li><li>Forgetting <code>Content-Type: application/json</code>, so the body is not a <code>Card</code> and the failure is not the blank check.</li><li>Forgetting <code>@Valid</code> on a nested object. The inner checks never run and an empty city passes.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

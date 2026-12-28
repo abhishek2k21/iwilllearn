@@ -174,6 +174,29 @@ abc123def456   ENTRYPOINT [&quot;java&quot; &quot;-jar&quot; &quot;app.jar&quot;
 <p>Dockerfile do stacks dikhati hai. History sirf final ki layers dikhati hai. Yeh page build nahi karti.</p>
 <p>Khud try karo. Doosra <code>FROM</code> pehli stage ki files apne aap kyun nahi lata, aur <code>--target build</code> production tag kyun nahi hai?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Doosra <code>FROM</code> naya stack hai. Sirf <code>COPY --from</code> file lata hai. <code>--target build</code> JDK wali stage pe rukta hai. Use <code>demo-api:1</code> mat do. Final tag aakhri stage pe lagao, jisme JRE aur jar hon.</p></div></details>
+<p>Is repo ke <code>api/</code> backend ka asal Dockerfile neeche hai — Maven build stage alag, runtime sirf JRE Alpine par non-root user ke saath.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/Dockerfile#L4-L25">api/Dockerfile:L4–L25</a><span class="code__lang">Text</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code># ---------- Build stage ----------
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+WORKDIR /workspace
+
+# Dependencies first, so this layer is cached until pom.xml changes.
+COPY pom.xml .
+RUN mvn -B -q dependency:go-offline
+
+COPY src ./src
+RUN mvn -B -q package -DskipTests \
+    &amp;&amp; cp target/iwilllearn-api-*.jar /workspace/app.jar
+
+# ---------- Runtime stage ----------
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+
+# wget is used by the HEALTHCHECK below.
+RUN apk add --no-cache wget \
+    &amp;&amp; addgroup -S app \
+    &amp;&amp; adduser -S app -G app
+
+COPY --from=build --chown=app:app /workspace/app.jar /app/app.jar</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Doosre <code>FROM</code> ko pehli stage ka stack samajhna. Woh nayi image hai. Files <code>COPY --from</code> se aati hain.</li><li><code>COPY --from=build /src /app</code> likhna. Poora source aur cache final mein chala jaata hai. Sirf jar ka path likho.</li><li><code>--target build</code> ko production tag de dena. Aap JDK wali badi image chala doge.</li><li>Build stage mein <code>COPY . .</code> pehle rakhna. Multi-stage cache order ko nahi bachata. <code>pom</code> pehle, source baad.</li><li>Final stage mein password <code>ENV</code> likhna. Multi-stage secret ko apne aap nahi hataata. Runtime <code>-e</code> use karo.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -257,6 +280,29 @@ abc123def456   ENTRYPOINT [&quot;java&quot; &quot;-jar&quot; &quot;app.jar&quot;
 <p>The Dockerfile shows two stacks. History shows only the final layers. This page does not run the build.</p>
 <p>Try it yourself. Why does the second <code>FROM</code> not bring the first stage's files by itself, and why is <code>--target build</code> not the production tag?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The second <code>FROM</code> is a new stack. Only <code>COPY --from</code> brings a file. <code>--target build</code> stops on the JDK stage. Do not tag that as <code>demo-api:1</code>. Put the final tag on the last stage, which holds the JRE and the jar.</p></div></details>
+<p>Below is the real Dockerfile from this repo's <code>api/</code> backend — a separate Maven build stage, runtime on JRE Alpine as a non-root user.</p>
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/Dockerfile#L4-L25">api/Dockerfile:L4–L25</a><span class="code__lang">Text</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code># ---------- Build stage ----------
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+WORKDIR /workspace
+
+# Dependencies first, so this layer is cached until pom.xml changes.
+COPY pom.xml .
+RUN mvn -B -q dependency:go-offline
+
+COPY src ./src
+RUN mvn -B -q package -DskipTests \
+    &amp;&amp; cp target/iwilllearn-api-*.jar /workspace/app.jar
+
+# ---------- Runtime stage ----------
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+
+# wget is used by the HEALTHCHECK below.
+RUN apk add --no-cache wget \
+    &amp;&amp; addgroup -S app \
+    &amp;&amp; adduser -S app -G app
+
+COPY --from=build --chown=app:app /workspace/app.jar /app/app.jar</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Treating the second <code>FROM</code> as a stack on the first stage. It is a new image. Files arrive with <code>COPY --from</code>.</li><li>Writing <code>COPY --from=build /src /app</code>. The whole source and cache enter the final image. Write only the jar path.</li><li>Giving <code>--target build</code> the production tag. You would run the large JDK image.</li><li>Putting <code>COPY . .</code> first in the build stage. Multi-stage does not save a bad cache order. <code>pom</code> first, source later.</li><li>Writing a password <code>ENV</code> in the final stage. Multi-stage does not remove a secret for you. Use runtime <code>-e</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>

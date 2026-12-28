@@ -128,6 +128,10 @@ Khud try karo. `depends_on` ready kyun nahi, aur `down` volume kyun chhodta hai?
 List form sirf itna kehti hai ki doosra container pehle start ho. Port sun raha hai ya nahi, healthcheck batata hai, isliye `api` `db` par `service_healthy` ka wait karta hai. `down` containers aur network hatata hai. Volume tab mitaata hai jab `-v` ho. Bina `-v` ke data rehta hai.
 :::
 
+Is repo ke asal `docker-compose.yml` ka Redis service neeche hai — AOF persistence, volume aur healthcheck ke saath.
+
+:::code-ref docker-compose.yml#L29-L47 "appendonly"
+
 ## Common mistakes
 
 - `depends_on` ko ready samajhna. `service_started` process start hai. Port ke liye healthcheck chahiye.

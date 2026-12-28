@@ -231,6 +231,10 @@ Try it yourself. New input: `{"name":"   ","fee":60}` is posted (the name is spa
 400. `@NotBlank` rejects a spaces-only string too, so the `@Valid` check fails and the method `card()` does not run. With `@NotEmpty` that name would have passed, and with `@NotNull` even `""` would pass.
 :::
 
+Below is the real request DTO from this repo's `api/` backend — `@NotBlank`, `@Size`, and `@Pattern` on one record, each with its message.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/web/dto/ProgressUpsertRequest.java#L13-L26 "@NotBlank"
+
 ## Common mistakes
 
 - `@NotBlank` without `@Valid`. The blank name walks into the method.

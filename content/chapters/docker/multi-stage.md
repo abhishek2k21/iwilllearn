@@ -105,6 +105,10 @@ Khud try karo. Doosra `FROM` pehli stage ki files apne aap kyun nahi lata, aur `
 Doosra `FROM` naya stack hai. Sirf `COPY --from` file lata hai. `--target build` JDK wali stage pe rukta hai. Use `demo-api:1` mat do. Final tag aakhri stage pe lagao, jisme JRE aur jar hon.
 :::
 
+Is repo ke `api/` backend ka asal Dockerfile neeche hai — Maven build stage alag, runtime sirf JRE Alpine par non-root user ke saath.
+
+:::code-ref api/Dockerfile#L4-L25 "AS build"
+
 ## Common mistakes
 
 - Doosre `FROM` ko pehli stage ka stack samajhna. Woh nayi image hai. Files `COPY --from` se aati hain.

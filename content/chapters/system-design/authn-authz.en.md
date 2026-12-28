@@ -197,6 +197,10 @@ First program: the expired token fails identity, so `401` even though the role w
 
 Second program: the unexpired, unlisted token is allowed; once its `jti` is denylisted, the same token is refused. Refresh `r1` rotates to `r2`; when dead `r1` reappears, reuse detection clears the family, so even legitimate `r2` dies and the user logs in again — the price of treating replay as theft.
 
+Below are the real authorization rules from this repo's `api/` backend — public health, ADMIN-only actuator, everything else authenticated.
+
+:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L144 "authorizeHttpRequests"
+
 ## Common mistakes
 
 - `403` for an expired token, or `401` for missing permission — the two failures need different client behaviour.
