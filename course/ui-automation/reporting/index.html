@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-naam-result-aur-jagah">Naam, result, aur jagah</a></li><li><a href="#hi-surefire-xml-maven-ka-record-hai">Surefire XML Maven ka record hai</a></li><li><a href="#hi-screenshot-clue-hai-proof-nahi">Screenshot clue hai, proof nahi</a></li><li><a href="#hi-green-bar-report-nahi-hai">Green bar report nahi hai</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Test report us delivery register jaisi hoti hai jo parcel ka naam, woh pahuncha ya nahi, aur na pahunche to kahan dekhna hai, yeh sab likhti hai. Poore din ke liye ek green tick agli shift ko kuch nahi batata.</p>
 <p>Sirf green bar yeh nahi kehti kaun sa test tha aur fail par kya text mila. Kal koi aur log padhega, aur woh aapko phone nahi karega. Interviewer poochta hai ki Surefire ki <code>testcase</code> line naam kyun rakhti hai. Asli job mein <code>meeraCanSignIn</code> ki failure expected Meera aur actual Register likhti hai, aur shot ka naam usi fail ke paas hota hai. Naam ke bina suite ka rang kisi kaam ka nahi.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
 <p>Report woh record hai jo check ka naam, pass ya fail, aur dekhne ki jagah likhta hai. English mein ise test report kehte hain. Maven Surefire yeh record XML mein likhta hai. Screenshot ka naam ek clue hai. Woh proof tab banta hai jab koi insaan file kholta hai.</p>
@@ -203,7 +204,7 @@ attachment login-fail.png</code></pre></figure>
       <p class="kicker"><a href="../">UI Automation with Selenium &amp; Playwright</a> · Chapter 11 of 12</p>
       <p class="lede">A Surefire report writes the test name, the failure, and the message. A screenshot name is a clue. It is proof when someone opens it.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=report">report</a> <a class="tag" href="../../../search/?tag=surefire">surefire</a> <a class="tag" href="../../../search/?tag=failure">failure</a></li>
@@ -231,6 +232,7 @@ attachment login-fail.png</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-name-result-and-a-place">Name, result, and a place</a></li><li><a href="#en-surefire-xml-is-mavens-record">Surefire XML is Maven's record</a></li><li><a href="#en-a-screenshot-is-a-clue-not-proof">A screenshot is a clue, not proof</a></li><li><a href="#en-a-green-bar-is-not-a-report">A green bar is not a report</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>A test report is like a delivery register that writes the parcel name, whether it arrived, and where to look when it did not. A single green tick for the whole day tells the next shift nothing.</p>
 <p>A green bar alone does not say which test it was, or what text arrived on a failure. Tomorrow someone else will read the log, and they will not call you. An interviewer asks why Surefire's <code>testcase</code> line keeps the name. Where you'll see this in a real job, the failure of <code>meeraCanSignIn</code> writes expected Meera and actual Register, and the shot's name sits next to that failure. Without the name, the colour of the suite does no work.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
 <p>A report is the record that writes the check's name, pass or fail, and a place to look. That record is called a test report. Maven Surefire writes it as XML. A screenshot's name is a clue. It becomes proof when a person opens the file.</p>
